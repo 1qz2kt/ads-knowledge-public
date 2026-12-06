@@ -1,0 +1,5 @@
+{"fid": "F1", "topic": "T01", "lane": "official", "url": "PAGE1", "quote": "A cached prefix must be at least 1,024 tokens long.", "claim": "A cached prefix must be at least 1,024 tokens long."}
+{"fid": "F2", "topic": "T01", "lane": "official", "url": "PAGE1", "quote": "the cache has a default lifetime of 5 minutes", "claim": "Default cache lifetime is 5 minutes."}
+{"fid": "F3", "topic": "T01", "lane": "official", "url": "PAGE1", "quote": "You can set up to 4 cache breakpoint per request.", "claim": "Up to 4 cache breakpoints per request."}
+{"fid": "F4", "topic": "T01", "lane": "official", "url": "PAGE1", "quote": "Prompt caching is free and unlimited for everyone forever.", "claim": "Caching is free."}
+{"fid": "F5", "topic": "T01", "lane": "official", "url": "http://127.0.0.1:1/nowhere", "quote": "anything", "claim": "x"}

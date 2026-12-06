@@ -1,0 +1,424 @@
+# 15 — Sources and changelog
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags)
+
+**Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
+**Read first:** [README](README.md)
+**After this you can:**
+- Tell which kinds of source stand behind a claim in this knowledge base, and how far to trust each kind.
+- Look up a dated platform change (policy, tax, placement, account rules) and jump to the module it affects.
+- Check the API version timetable and the developer changes that matter if your tools or agency platform call the API.
+- Separate practitioner reports from changes the platform itself has confirmed.
+- Spot what is scheduled to change next, so you know which settings and integrations to review.
+
+## 1. How this knowledge base was sourced
+
+The knowledge base rests on three kinds of source. The platform's own pages (help articles, policies, the business site and the developer documentation) settle definitions, limits and dated changes. Practitioner pages (agencies, tool makers, trade press) and creator videos show how people use the platform in practice; they are always attributed and never override a platform page. The platform's AI assistant was not used, so this knowledge base contains no [A] facts. Every fact was extracted with a short exact quote, checked against the source text and de-duplicated before it was used.
+
+| Kind of source | Tier | Sources read | Facts taken | What it is used for |
+|---|---|---|---|---|
+| Platform help centre and policy pages | [M] | about 1,690 | about 12,930 | Definitions, limits, settings, policy rules, tax notices and dated changes |
+| Platform business site and blog (including the inspiration pages) | [M] | about 21 | about 253 | Product announcements and brand-reported case studies, each labelled as the platform's own account |
+| Platform developer documentation (version timetable, breaking changes, What's New) | [M] | 4 pages | read directly for this module | API versions, deprecations and developer changes in sections 2 and 5 |
+| Practitioner pages: agencies, tool makers, trade press | [P] | 28 | 354 | Benchmarks and practice, always attributed to the author or site |
+| Creator videos (read through NotebookLM) | [S] | 18 | 418 | Hypotheses to test, never rules |
+
+In total about 1,711 platform pages were read, and the crawler touched 1,937 pages: 1,853 were fetched normally, 76 came back as short pages (kept), and 8 failed (see section 4). Counts are rounded where the table says "about".
+
+How far to trust it: pairs of facts that seemed to disagree were judged, and the hard ones ruled on. A number audit checked 2,135 sentences with numbers against the facts each section cites; 24 held a number no fact holds, and a reviewer found these were section references, unit conversions or worked examples (the few unsupported ones were removed). On 5 December 2026 every statement saying something is "not known" (511 statements) was searched against the platform's own facts: 74 turned out to be answered fully or in part by a platform page and were corrected, with the page linked. Platform pages change often, so each module states its date, and numbers marked "as of" are the ones most likely to move.
+
+## 2. Official timeline of platform changes, 2024 → 2026
+
+This section lists changes that affect campaigns, delivery, cost, measurement, policy or account administration, with dates as the platform gives them, newest first. Dated blog posts that only report campaign results are left out.
+
+| Date | What changed | Affects | Source |
+|---|---|---|---|
+| 2026-08 | Precious metals trading ads are newly allowed in France, Italy, Germany and the UK, subject to strict policy compliance | [05-audiences](05-audiences.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/update-to-precious-metals-trading-policy-august-2026?lang=en)) |
+| 2026-07 | Alcohol-related establishment ads are newly allowed in KH, PH, SG, LK and VN, subject to strict ad-policy compliance | [05-audiences](05-audiences.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/update-to-alcohol-market-specific-requirements-july-2026?lang=en)) |
+| 2026-07 | Dating app ads are newly allowed in Algeria, Bangladesh, Egypt, Pakistan, Turkey and the UAE, subject to strict policy compliance | [05-audiences](05-audiences.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/update-to-adult-content-policy-july-2026?lang=en)) |
+| 2026-06-08 | TikTok charges 15% VAT in Bangladesh on customers who do not give a valid Bangladesh BIN | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/bangladesh-about-value-added-tax?lang=en)) |
+| 2026-06 | Political advertising update: landing pages may reference otherwise prohibited content, entities or individuals if their primary focus is not prohibited | [13-policy-privacy](13-policy-privacy.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/update-to-political-advertising-june-2026?lang=en)) |
+| 2026-05-13 | TopReach launched: it combines TopView and Top Feed into one buy that can reach all of the day's available audience, with a built-in cap of one impression per person per 24 hours. TikTok's early internal tests report 59% incremental reach at 3X lower cost per reach than TopView alone | [20-awareness-reach](20-awareness-reach.md) | [M] ([source](https://ads.tiktok.com/business/en-US/blog/introducing-topreach)) |
+| 2026-05-13 | TikTok One: Content Suite is in Global Beta (access through a TikTok rep). A brand can request 365 days of ad usage through one-click creator invitations, and chosen creator videos sync to Ads Manager. Creator AI Search returns up to 200 matches per search | [23-creators-branded-content](23-creators-branded-content.md) | [M] ([source](https://ads.tiktok.com/business/en-US/blog/tiktok-one-creative-platform)) |
+| 2026-03-31 | The post-roll placement is no longer available for brand auction reach and video view campaigns | [22-placements-brand-safety](22-placements-brand-safety.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/about-tiktok-post-roll-placement?lang=en)) |
+| 2026-03-15 | The minimum age for creators in Spark Ads is 18, and only users aged 18 and above can generate an Ad Authorization Code | [20-awareness-reach](20-awareness-reach.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/about-updates-to-the-spark-ads-creator-age-requirement?lang=en)) |
+| 2026-01-30 | A promotional credit tied to a WooCommerce coupon programme expired and had to be used before this date | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/woocommerce-coupon-program?lang=en)) |
+| 2026-01 | All new campaigns must be linked to a TikTok account instead of using Custom Identity, with listed exceptions | [03-campaign-structure](03-campaign-structure.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/about-changes-coming-to-custom-identity?lang=en)) |
+| 2025-11-24 | Platform blog describes Creator Marketplace features: unified organic and paid reporting, anchor links, access through APIs, and Partner Exchange for overseeing creative production. Its case-study figures are brand-reported and not verified by TikTok | [23-creators-branded-content](23-creators-branded-content.md) | [M] ([source](https://ads.tiktok.com/business/en-US/blog/tiktok-creator-advantage)) |
+| 2025-11-13 | The Change Log tab in Events Manager records changes to the CRM funnel from this date onward | [08-leads](08-leads.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-map-crm-events-to-standard-events-in-tiktok-events-manager?lang=en)) |
+| 2025-10-01 | Online advertising in Washington state is subject to sales tax at the applicable state and local rate | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/united-states-sales-tax?lang=en)) |
+| 2025-10 | New TopView ad groups are delivered by default on TikTok Lite in Japan and Korea | [20-awareness-reach](20-awareness-reach.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/about-topview?lang=en)) |
+| 2025-07 | GMV Max becomes the default and only supported campaign type for TikTok Shop Ads; existing LIVE, Product and Video Shopping Ad campaigns stay active (migration date 2025-07-01) | [04-bidding-budget](04-bidding-budget.md), [07-catalog-commerce](07-catalog-commerce.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/considerations-for-product-shopping-ads?lang=en)), [M] ([source](https://ads.tiktok.com/resources/help/article/gmv-max-migration-tiktok-shop-ads?lang=en)) |
+| 2025-07-01 | The VAT rate for foreign digital-platform services delivered in Vietnam rises to 10% | [13-policy-privacy](13-policy-privacy.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/vietnam-vat-cit?lang=en)) |
+| 2025-05-01 | Standard Event name updates take effect for Web, Offline and CRM; App changes follow in H2 2025 | [03-campaign-structure](03-campaign-structure.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-adopt-tiktoks-updated-standard-events?lang=en)) |
+| 2025-04-01 | Nova Scotia ad purchases carry 14% HST | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/canada-gst-hst?lang=en)) |
+| 2025-03-07 | Selected campaign times are converted automatically to the Business Center account time zone; the converter adjusts for daylight saving, and a pop-up appears when start and end times fall in different zones (the end time may then need a one-hour adjustment) | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/time-zone?lang=en)) |
+| 2025-03-06 | Ads Manager gets an embedded Timezone Converter for scheduling LIVE Shopping Ads | [07-catalog-commerce](07-catalog-commerce.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/daylight-saving-time-scheduling-live-shopping-ads?lang=en)) |
+| 2025-01-01 | Slovakia's E-Services VAT rate is 23% | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/eu-uk-vat?lang=en)) |
+| 2024-07-31 | An assignable ad credit can be assigned to at most 10 campaigns, or 30 campaigns if it was issued after this date | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-allocate-assignable-coupons-to-campaigns?lang=en)) |
+| 2024-06-27 | By default the Pixel counts a pageview each time the URL changes in a single page application | [00-foundations](00-foundations.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/pixel-release-notes?lang=en)) |
+| 2024-05-31 | Catalog match rates in Catalog Manager are calculated for the catalog's origin country | [07-catalog-commerce](07-catalog-commerce.md), [02-signals](02-signals.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/about-catalog-event-match-rates?lang=en)), [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-set-up-and-view-catalog-match-rate?lang=en)) |
+| 2024-01-01 | UK Model Reporting Rules for Digital Platforms took effect: platforms like TikTok must collect and report seller taxpayer information | [24-reporting-brand-measurement](24-reporting-brand-measurement.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/united-kingdom-model-reporting-rules-for-sellers-on-digital-platforms?lang=en)) |
+| 2024-01-01 | Swiss VAT on ad services: 7.7% → 8.1%; invoices issued from this date may still show 7.7% for services provided before 31 December 2023 | [25-admin-billing](25-admin-billing.md) | [M] ([source](https://ads.tiktok.com/resources/help/article/switzerland-vat?lang=en)) |
+
+### Changes without a published date
+
+These platform statements describe a change but give no date on the page. Treat them as current wording, not as a timeline.
+
+- Bid protection now covers the whole campaign duration instead of only the first 3 days [M] ([source](https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection?lang=en)). See [03-campaign-structure](03-campaign-structure.md).
+- If the bid changes mid-flight, one Smart+ bid protection page says the new, less strict bid applies; another says the incentive uses the higher bid [M] ([source](https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en)), [M] ([source](https://ads.tiktok.com/resources/help/article/about-smart-bid-protection-for-iaa-troas?lang=en)). See [00-foundations](00-foundations.md).
+- Auto-Fix changes the billing method to oCPM because oCPC is no longer available [M] ([source](https://ads.tiktok.com/resources/help/article/import-ads-auto-fix?lang=en)). See [01-system-model](01-system-model.md).
+- The Creative enhancements section is now called Ad enhancements and display options [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-use-automatic-enhancements?lang=en)). See [03-campaign-structure](03-campaign-structure.md).
+- ClickButton and PlaceAnOrder events are soft-deprecated: removed from documentation in 2025 and sunset in 2027 [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-adopt-tiktoks-updated-standard-events?lang=en)). See [03-campaign-structure](03-campaign-structure.md).
+- Deep funnel optimisation for lead generation is becoming an automated backend strategy and no longer appears as a standalone option; only newly created or duplicated campaigns follow the new flow, and existing ones keep running [M] ([source](https://ads.tiktok.com/resources/help/article/about-updates-to-deep-funnel-optimization-for-lead-generation-campaigns?lang=en)). See [08-leads](08-leads.md).
+- Smart+ is now a supported ad format option in Bulk Import and Export [M] ([source](https://ads.tiktok.com/resources/help/article/about-bulk-import-and-export-for-smart-plus-campaigns?lang=en)). See [08-leads](08-leads.md).
+- The option to choose a TikTok Shop for a LIVE Shopping Ads campaign was removed [M] ([source](https://ads.tiktok.com/resources/help/article/gmv-max-migration-tiktok-shop-ads?lang=en)). See [07-catalog-commerce](07-catalog-commerce.md).
+- Changing the GMV Max ad account in Seller Center turns off all existing GMV Max campaigns, which must be recreated in the new account [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-create-product-gmv-max-ads-in-seller-center?lang=en)). See [07-catalog-commerce](07-catalog-commerce.md).
+- If another ad account becomes the shop's primary ad account, GMV Max access is revoked from the previous one [M] ([source](https://ads.tiktok.com/resources/help/article/gmv-max-guidelines?lang=en)). See [07-catalog-commerce](07-catalog-commerce.md).
+- Custom and external video templates are no longer supported [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-create-a-template-video?lang=en)). See [07-catalog-commerce](07-catalog-commerce.md).
+- After the Sora deprecation, Symphony Agent access depends on the ad spend of the linked Ads Manager account [M] ([source](https://ads.tiktok.com/resources/help/article/about-sora-model-deprecation-and-symphony-agent-access-changes?lang=en)). See [06-creative](06-creative.md).
+- The Performance Comparison lookback window is now 90 days [M] ([source](https://ads.tiktok.com/resources/help/article/about-attribution-analytics-performance-comparison?lang=en)). See [10-measurement](10-measurement.md).
+- SKAN 4.0 replaces the rolling 24-hour attribution window with three windows (0-2, 3-7 and 8-35 days) and the two-digit campaign identifier with a four-digit source_id [M] ([source](https://ads.tiktok.com/resources/help/article/about-skan-4-0-and-tiktok?lang=en)). See [10-measurement](10-measurement.md).
+- Editing a Saved Audience after importing it makes it a new audience [M] ([source](https://ads.tiktok.com/resources/help/article/about-saved-audience?lang=en)). See [05-audiences](05-audiences.md).
+- Hightouch's file upload API integration for custom audiences is deprecated, though TikTok still supports the API [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-hightouch-eapi-implementation-guide?lang=en)). See [02-signals](02-signals.md).
+- Once billing is changed to automatic payment, it cannot be changed back to manual payment [M] ([source](https://ads.tiktok.com/resources/help/article/manual-payment?lang=en)). See [25-admin-billing](25-admin-billing.md).
+- Partner Exchange was formerly called TikTok Creative Exchange, and key experiences such as Creator Marketplace were migrated into TikTok One after its 2024 launch [M] ([source](https://ads.tiktok.com/business/en-US/blog/tiktok-one-creative-platform)). See [23-creators-branded-content](23-creators-branded-content.md).
+- Advertisers cannot yet respond to buyer reviews; the page planned this feature for the end of 2025 [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-ad-after-conversion-experience-customer-review-guidelines?lang=en)). See [25-admin-billing](25-admin-billing.md).
+
+### API versions and developer changes
+
+These matter to anyone whose tools or agency platform use the API, because a version or endpoint change can break a connection without any change in Ads Manager.
+
+| Interface | Version | Introduced | Available until | Note | Source |
+|---|---|---|---|---|---|
+| Marketing API | v1.3 | August 15, 2022 | TBD | Current version in the timetable | [M] ([source](https://business-api.tiktok.com/portal/docs/timelines/v1.3)) |
+| Marketing API | v1.2 | March 19, 2021 | August 15, 2023 | | [M] ([source](https://business-api.tiktok.com/portal/docs/timelines/v1.3)) |
+| Marketing API | v1.1 | August 19, 2020 | July 29, 2021 | | [M] ([source](https://business-api.tiktok.com/portal/docs/timelines/v1.3)) |
+| Marketing API | v1.0 | not shown | January 20th, 2021 | | [M] ([source](https://business-api.tiktok.com/portal/docs/timelines/v1.3)) |
+| Events API | 2.0 | July 18, 2023 | TBD | One endpoint, /event/track/, for web, app and offline events, replacing the six Events API 1.0 endpoints | [M] ([source](https://business-api.tiktok.com/portal/docs/changelog/v1.3)) |
+| Events API | 1.0 | August 15, 2022 | H2 2024 | | [M] ([source](https://business-api.tiktok.com/portal/docs/changelog/v1.3)) |
+| Reporting API | v2.0 (separate "v2.0" documentation set) | October 23rd, 2026 | not shown | Basic, Audience and DSA reports merged into one Ad Report; advertisers per request 5 → 20; weekly and monthly time dimensions added | [M] ([source](https://business-api.tiktok.com/portal/docs/changelog/v2.0)) |
+
+The Marketing API timetable page was read in a browser on 2026-12-06; the other developer pages were read the same day.
+
+| Date | Change | Who it affects | Source |
+|---|---|---|---|
+| 2027-02-01 (upcoming) | The legacy industry field for ad account creation and industry retrieval is deprecated; use industry_id and /bc/industry/get/ | Agencies and tools that create ad accounts | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2027-01-01 (upcoming) | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation; requests return an error. Migrate to the Upgraded Smart+ endpoints | Tools that build or copy manual campaigns | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2026-12-07 (upcoming) | Upgraded Smart+ App Install and App Retargeting ad groups for apps eligible for Attribution Source Optimization must set app_attribution_source and app_data_source explicitly | App advertisers and their tools | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2026-12-01 (in effect) | The sandbox environment and all sandbox accounts are fully deprecated; create test accounts in production | Developers testing integrations | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2026-11-21 (in effect) | All ad accounts targeting Singapore must complete business verification; ad group creation, change and copy requests targeting Singapore are blocked otherwise | Advertisers targeting Singapore | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2026-12-04 | New endpoints upload and retrieve HTML end cards; end_card_list added to Upgraded Smart+ Ad endpoints; catalog image carousel format added for Upgraded Smart+ Streaming Ads | Creative and catalog advertisers | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-11-20 | Support for multi-country E-commerce, hotel, flight and destination catalogs, including Upgraded Smart+ ads that use them | Catalog advertisers selling in several countries | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-10-30 | Creative Fatigue endpoint revamped to cover Upgraded Smart+ creatives; new endpoints for value rule sets | Creative and bidding teams | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-09-18 | Upgraded Smart+ Campaigns support Search Ads Campaigns for the Sales objective (App Promotion and Lead Generation followed on 2026-08-21 as stated) | Search and Smart+ advertisers | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-09-04 | New endpoints return bid protection status, history and ad credits | Teams monitoring bid protection | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-08-21 | Creative Pre-review endpoints added for a pre-review process | Creative and policy teams | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-07-24 | Verification API released with four endpoints, including document upload | Agencies handling account verification | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-07-03 | TikTok for Business MCP Server introduced, a bridge between AI agents and the Ads platform; the first Agent-to-Agent tool (an ads diagnosis tool) followed on 2026-08-28 | Teams building AI agents on top of the platform | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-06-05 | TikTok Native Growth metrics added to synchronous basic reports for Upgraded Smart+ Minis Campaigns | Reporting and app teams | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-05-08 | Pulse ad groups support the 6-second view-through rate (View+) optimisation goal | Awareness advertisers | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-04-24 | New social metrics cost_per_consideration, new_consideration_rate and new_consideration_size in reports | Reporting teams | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-04-17 | Age targeting for Upgraded Smart+ App Install and App Retargeting campaigns expanded to users aged 13-17 | App advertisers | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-03-20 | Reporting Subscription API launched for minute-level notifications of changes to metrics such as spend and impressions | Reporting and monitoring tools | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-03-06 | GMV Max: the item_group_ids limit rises from 50 to 400 in create and update requests | Shop advertisers | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2026-01-23 | Upgraded Smart+ API made available, with a campaign structure that has the upgraded Smart+ experience built in | All tools that create campaigns | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2025-12-12 | Pixel endpoints gain parameters for automatic advanced matching, first-party cookies and expanded data sharing | Measurement and tracking teams | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2025-11-28 | Automatic budget increase added for Smart+ Campaigns | Budget and Smart+ teams | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2025-08-01 | Search Ads API launched in Closed Beta; Payment Portfolios API launched | Search advertisers; agencies managing payments | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+| 2025-01-24 | GMV Max API launched, for creating Product and LIVE GMV Max campaigns | Shop advertisers | [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) |
+
+## 3. Changes reported by practitioners and not confirmed on a platform page
+
+Read these as leads: each row is what one author or channel says, and "Status" shows whether a platform page backs it. Videos are hypotheses to test, never rules.
+
+| Reported | What is claimed | By | Tier | Status | Source |
+|---|---|---|---|---|---|
+| 2025-12-11 | Post-roll stopped serving brand auction reach and video view campaigns on March 31, 2026 | tikadsuite.com blog | P | confirmed by [M] ([source](https://ads.tiktok.com/resources/help/article/about-tiktok-post-roll-placement?lang=en)) | [P] ([source](https://tikadsuite.com/blog/tiktok-ad-placement-options.md)) |
+| 2026-10-30 | From January 2026 new campaigns must be linked to a real TikTok account, ending the Custom Identity approach | LeadsBridge | P | confirmed by [M] ([source](https://ads.tiktok.com/resources/help/article/about-changes-coming-to-custom-identity?lang=en)) | [P] ([source](https://leadsbridge.com/blog/tiktok-lead-generation/)) |
+| 2025-07 | From July 2025 GMV Max became the default and only supported ad type for TikTok Shop | Influencer Marketing Hub | P | confirmed by [M] ([source](https://ads.tiktok.com/resources/help/article/considerations-for-product-shopping-ads?lang=en)) | [P] ([source](https://influencermarketinghub.com/tiktok-shop-gmv-max-campaigns-explained)) |
+| 2026-02-26 | Only the primary Shop-linked ad account can launch GMV Max Shop ads | Influencer Marketing Hub | P | partly confirmed by [M] ([source](https://ads.tiktok.com/resources/help/article/gmv-max-guidelines?lang=en)), which says access is revoked from the previous account when another becomes primary | [P] ([source](https://influencermarketinghub.com/tiktok-shop-gmv-max-campaigns-explained)) |
+| 2026-07-09 | TikTok's August 2026 budget FAQ labels bidding options as Target Cost per Result and Maximum Results; older guides may use other names | admanage.ai | P | partly confirmed by [M] ([source](https://ads.tiktok.com/resources/help/article/about-enabling-maximum-delivery-for-search-campaigns-in-tiktok-ads-manager?lang=en)), which uses both names for Search campaigns | [P] ([source](https://admanage.ai/blog/how-to-use-tiktok-ads-manager)) |
+| 2026-11-02 | ROI protection has applied since February 25, 2026 | Pattern (pattern.com) | P | not confirmed; developer notes already mention an ROI protection field on 2025-06-27 [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)) | [P] ([source](https://www.pattern.com/blog/tiktok-gmv-max)) |
+| 2026-11-02 | GMV Max Pro is available only to some advertisers in supported markets and is still rolling out | Pattern (pattern.com) | P | not confirmed | [P] ([source](https://www.pattern.com/blog/tiktok-gmv-max)) |
+| 2026-11-02 | For a new shop, TikTok recommends Max delivery with a set daily budget for 5 to 7 days, then Target ROI | Pattern (pattern.com) | P | not confirmed | [P] ([source](https://www.pattern.com/blog/tiktok-gmv-max)) |
+| 2026-02-26 | TikTok guidance cited by the article suggests starting LIVE GMV Max with a budget 2 to 3 times higher than traditional live shopping ads | Influencer Marketing Hub | P | not confirmed | [P] ([source](https://influencermarketinghub.com/tiktok-shop-gmv-max-campaigns-explained)) |
+| 2026-07-22 | TikTok CPM rose 16% and CTR rose 13.74% in 2025 versus 2024; median CPM $13.26, below Meta's $14.19 | influee.co benchmarks article | P | not confirmed | [P] ([source](https://influee.co/ca/blog/tiktok-ads-benchmarks)) |
+| 2026-07-22 | In 2025 TikTok conversion rate fell 6.2% and ROAS fell 5.7% versus 2024 while clicks rose | influee.co benchmarks article | P | not confirmed | [P] ([source](https://influee.co/ca/blog/tiktok-ads-benchmarks)) |
+| 2026-03-24 | Median TikTok CPM fell 19.05% year over year to $4.08, below Meta's $15.72 (this conflicts with the row above) | n/k (triplewhale.com) | P | not confirmed | [P] ([source](https://www.triplewhale.com/blog/tiktok-benchmarks.md)) |
+| 2026-05-11 | Budget changes above 20% and other major edits restart the seven-day learning window | Journify | P | not confirmed | [P] ([source](https://www.journify.io/resources/tiktok-ads-not-optimizing/)) |
+| 2026-03-22 | Learning can restart after a new campaign or ad group, a significant budget change, a bid or ROAS target change, a targeting change or a strategy switch; start with a budget of about 30 times target CPA | Ecomdy | P | not confirmed | [P] ([source](https://ecomdymedia.com/blog/tiktok-learning-phase)) |
+| 2026-01-16 | Start with a budget that delivers at least 50 conversions per week | Mobvista (xmp.mobvista.com) | P | not confirmed | [P] ([source](https://xmp.mobvista.com/en-blog/docs/tiktok-smart-plus-campaign-guide-for-business-growth)) |
+| 2026-10-30 | New lead forms can take up to 24 hours for TikTok to review | LeadsBridge | P | not confirmed | [P] ([source](https://leadsbridge.com/blog/tiktok-lead-generation/)) |
+| 2026-10-30 | Perfume brand Dossier moved 20% of its GMV Max budget into a Smart+ campaign; conversion rate rose 362% and new buyer rate 311% | LeadsBridge | P | not confirmed (brand-reported result) | [P] ([source](https://leadsbridge.com/blog/tiktok-lead-generation/)) |
+| 2026-09-11 | A new pixel loses the conversion history that Smart+ uses, so claim or request access to the existing pixel and catalog | Stackmatix | P | not confirmed | [P] ([source](https://www.stackmatix.com/blog/tiktok-business-center-guide-2026)) |
+| 2023-09-21 to 2026-12-04 | Do not open a new ad account during a suspension review or appeal; it can hurt the appeal or get the new account suspended | Ecomdy, Strike Social, Nest Scale | P | not confirmed | [P] ([source](https://ecomdymedia.com/blog/why-your-tiktok-ad-account-gets-suspended-and-how-to-fix-it)) |
+| 2023-09-21 | New business TikTok accounts are often suspended before ads are published because of missing or incorrect information | Nest Scale | P | not confirmed | [P] ([source](https://nestscale.com/blog/tiktok-ads-account-suspended.html)) |
+| 2026-11-17 | After parallel tracking is set up, web-pixel and server-event data can take some hours to appear; no exact figure given | Usercentrics | P | not confirmed | [P] ([source](https://usercentrics.com/docs/sst/sgtm/use-cases/tiktok/)) |
+| not dated | A 7-day attribution window removes TikTok conversion credit because the median buyer takes 8 days to decide | Video "Why a Seven Day Attribution Window Is Too Short" | S | not confirmed | [S] ([source](https://www.youtube.com/shorts/aO-7rViw0lw)) |
+| not dated | New advertiser accounts can get up to $1,500 in 1-to-1 ad credit matching | Video "The NEW Way To Run TikTok LEAD Ads" | S | not confirmed | [S] ([source](https://www.youtube.com/watch?v=tXs9Jj0t9LE)) |
+| not dated | Ad review can take up to 24 hours or longer for new accounts, and editing an ad during review restarts approval | Video "Outside of Schedule" | S | not confirmed | [S] ([source](https://www.youtube.com/watch?v=jtG9m_V3qj4)) |
+| not dated | TikTok recommends launching lead gen campaigns with 3 to 5 ad groups using different targeting and creative | Video "TikTok Lead Generation 2026" | S | not confirmed | [S] ([source](https://www.youtube.com/watch?v=jNPuACjjYP0)) |
+| not dated | Rules in Vietnam require platforms to remove illegal content within 24 hours of notification | Video "Vietnam Just Changed the Rules for Online Ads" | S | not confirmed | [S] ([source](https://www.youtube.com/watch?v=vwTTDLlJz3Q)) |
+
+## 4. What could not be accessed
+
+- The crawler could not fetch 8 of 1,937 pages. Two sites refused it with an HTTP 403 error: www.triplewhale.com (2 pages) and www.emarketer.com (1 page). Other practitioner pages from these sites were read where they loaded.
+- megadigital.ai (3 pages) disallows reading in its robots.txt, so those pages were not read; the crawler respects robots.txt.
+- Two pages failed for technical reasons: www.wordstream.com (1 page, a secure-connection error) and www.sprinklr.com (1 page, an incomplete download).
+- 76 pages came back as short pages (under the length threshold). They were kept, so a few may hold less than a full article.
+- LinkedIn could not be read, and Reddit blocks automated reading. X and Threads were left out by the owner's choice. The platform's AI assistant was not used, so no answer from it appears anywhere in this knowledge base.
+- The developer pages (the Marketing API version timetable, Events API versions, breaking changes and What's New) load only in a browser and were read that way on 6 December 2026. In the What's New text, each line was cut at about 220 characters, so long entries may lack detail, and no 2024 entries were captured.
+- No scheduled change dated after 2026-12-06 was found on the help pages; the upcoming items in section 5 all come from the developer documentation or from wording on help pages.
+
+## 5. What is most likely to change next
+
+- **2026-12-07:** Upgraded Smart+ App Install and App Retargeting ad groups for eligible apps must set the attribution source and data source explicitly in the API [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)).
+- **2027-01-01:** Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)). If a tool still builds manual campaigns this way, plan the move to Upgraded Smart+ [I].
+- **2027-02-01:** The legacy industry field for ad account creation is deprecated; use industry_id [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)).
+- **2027 (no day given):** ClickButton and PlaceAnOrder events are sunset [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-adopt-tiktoks-updated-standard-events?lang=en)). Check event names in [03-campaign-structure](03-campaign-structure.md).
+- **API version sunsets:** Marketing API v1.3 and Events API 2.0 both show "TBD" as the end date, so no sunset is announced yet [M] ([source](https://business-api.tiktok.com/portal/docs/timelines/v1.3)). A separate v2.0 documentation set already exists, with Reporting API v2.0 launched on 2026-10-23 [M] ([source](https://business-api.tiktok.com/portal/docs/changelog/v2.0)); watch for the older reporting endpoints to be retired [I].
+- **In beta:** TikTok One Content Suite is in Global Beta, with access through a TikTok rep (announced 2026-05-13) [M] ([source](https://ads.tiktok.com/business/en-US/blog/tiktok-one-creative-platform)).
+- **Rolling out:** one practitioner reports GMV Max Pro is still rolling out to some advertisers [P] ([source](https://www.pattern.com/blog/tiktok-gmv-max)); no platform page in the sources confirms this.
+- **Planned, status unknown:** a help page said advertisers would be able to respond to buyer reviews by the end of 2025, and still described it as not yet possible [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-ad-after-conversion-experience-customer-review-guidelines?lang=en)). The Search Ads API was launched in Closed Beta on 2025-08-01 [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)); its current status is not shown, though later notes add Search Ads support to Upgraded Smart+.
+
+The platform's pages win over this module whenever they differ; check the date on the page.
+
+## 6. Open questions
+
+These are the questions the platform's public pages do not answer, or answer in two different ways. Where a number or rule is missing, check your own Ads Manager account or ask your account representative before you commit budget. Each module's own "What is not known" section has the full list.
+
+### Where the platform's own pages contradict each other
+
+| Topic | One page says | Another page says | What to do | Sources |
+|---|---|---|---|---|
+| Buyer rating scale for an advertised product | Buyers can rate their experience on a 0 to 5 scale. | Customers rate their overall experience on a 1 to 5 star scale. | Neither page is dated, so the current scale is unclear. Do not build reporting that depends on one scale; check what Ads Manager shows for your account [I]. | [M] ([source](https://ads.tiktok.com/resources/help/article/about-ad-account-health-in-tiktok-ads-manager?lang=en)); [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-ad-after-conversion-experience-customer-review-guidelines?lang=en)) |
+| Genre field limit in streaming ad catalogs | A streaming title can have at most 2 genres, comma separated. | The genre field is required and allows at most 5 comma-separated values. | Neither page is dated, so the current limit is unclear. Send no more than 2 genres per title, which fits both readings [I]. | [M] ([source](https://ads.tiktok.com/resources/help/article/available-fields-for-streaming-ads-catalogs?lang=en)); [M] ([source](https://ads.tiktok.com/resources/help/article/creative-specifications-for-streaming-ads?lang=en)) |
+
+### Foundations ([00](00-foundations.md))
+
+- The spend level at which business verification becomes mandatory is not published; the pages say only "a set threshold" or "the market threshold". Check Ads Manager for your account.
+- The ad group quota depends on the account's monthly spend: 50 under $1,500, 200 from $1,500 to under $150,000, and 1,000 from $150,000 up [M] ([source](https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en)). The limits on active campaigns and on ads in total are not known; only 50 ads per ad group is stated.
+- It is not known whether the $50 campaign and $20 ad group minimum budgets apply to every objective, market and currency.
+- No single learning phase threshold exists: pages give 50, 20 or about 25 results with 7 days depending on context, and another page says 10 conversions is enough. No page reconciles them.
+- Two ROAS ad-credit formulas for bid protection come from different pages, one with a 1.2 factor and one without, and no page reconciles them.
+- It is not known whether Budget Manager caps count credit-funded spend, or whether a monthly cap resumes ads by itself at the start of the next month.
+
+Full list: [00, section 5](00-foundations.md#5-what-is-not-known).
+
+### How the system works ([01](01-system-model.md))
+
+- The rule that scores an auction (how a bid and predicted outcomes combine, what the winner pays, how ad quality counts) is not on any platform page found.
+- Two budget pages disagree on how much you may raise a budget after learning (50% versus 30%), and two search pages disagree on learning duration (3 to 7 days versus about 5 days).
+- One page says the campaign budget must be at least 10% of its ad groups' total budget [M] ([source](https://ads.tiktok.com/resources/help/article/avoid-suspicious-behaviors-auctions?lang=en)); another advises keeping it at or above that total to avoid unstable delivery.
+- Reach and Frequency campaigns cannot be paused, withdrawn or terminated [M] ([source](https://ads.tiktok.com/resources/help/article/reach-frequency-campaigns-manage?lang=en)).
+- Which edits restart learning is not listed; only a sudden large budget increase is named. Some edits to approved ads trigger a new review [M] ([source](https://ads.tiktok.com/resources/help/article/changes-trigger-review-process?lang=en)), but no page gives the full list or the review time.
+- What the platform does when it flags suspicious auction behaviour (less delivery, a warning or an account action) is not stated.
+
+Full list: [01, section 5](01-system-model.md#5-what-is-not-known).
+
+### Signals and tracking ([02](02-signals.md))
+
+- No platform page says how an optimisation event steers delivery. For app events, one page says an event can be optimised once one conversion is reported.
+- Auto Event Setup is in beta, offered to a limited number of advertisers and being phased out [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-enable-auto-event-setup?lang=en)). If you do not see it, you may not have access.
+- Pages disagree on the recommended web setup path: Event Builder on one, custom code with the Pixel and Events API on another.
+- Pages disagree on the cookie default: first-party cookies on by default with the pixel [M] ([source](https://ads.tiktok.com/resources/help/article/using-cookies-with-tiktok-pixel?lang=en)), or first- and third-party cookies on another page.
+- No platform page publishes a formula or target for event match quality, or says how much the Events API raises conversions or ROAS. Figures you see come from vendors and videos.
+- The offline events page states two file-size limits, 50 MB and 10 MB, and no page reconciles them.
+- Allowlisting for Google Analytics campaign optimisation, and the minimum spend for a Conversion Lift Study, are not published.
+
+Full list: [02, section 5](02-signals.md#5-what-is-not-known).
+
+### Campaign structure ([03](03-campaign-structure.md))
+
+- No page maps the names "Sales", "Product Sales", "Web Conversions" and "Conversion" to one another, or gives a full grid of objectives against conversion locations and goals.
+- No page gives the algorithm, learning thresholds or minimum budgets for Smart+. The 50 conversions a week and $20 a day figures come only from a vendor blog [P].
+- Which advertisers have the upgraded Smart+ experience is not published; ask an account manager. As of December 2026 several features are not available to every advertiser (goal-based increase, Safe Budget Increase, lead bid protection, Stabilized CPA Delivery), and no page lists eligible accounts.
+- No compensation formula was found for Safe Budget Increase, or for cost-per-result bid protection outside lead generation. Two pages word the bid protection window differently (whole campaign versus at least 3 full days).
+- The ad limit per ad group is 30 unique ads on one page and 50 on another; no page reconciles this.
+- The exceptions to the January 2026 Custom Identity rule are not listed.
+- The post-roll end date of March 31, 2026 comes only from an agency blog [P] and is not confirmed on a platform page found.
+
+Full list: [03, section 5](03-campaign-structure.md#5-what-is-not-known).
+
+### Bidding and budget ([04](04-bidding-budget.md))
+
+- No page describes how the platform splits a campaign budget between ad groups under campaign budget optimisation.
+- No page gives the formula that turns a Cost Cap or minimum ROAS into the bid in each auction, or the size of a bid change that resets learning.
+- Official starting-budget multiples differ by page (5, 10, 20, 40 and 300 times CPA) and no page ranks them.
+- Whether an automatic budget increase resets learning is not stated.
+- The ROAS incentive formula gives a negative number in its own example, so its sign convention is unverified.
+- Target cost per result aims for your target CPA, but actual CPA can land slightly above or below it [M] ([source](https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en)).
+- No platform page gives a review time for new ads; only an agency blog does [P]. The 50-conversion learning rule is only a practitioner statement [P].
+
+Full list: [04, section 5](04-bidding-budget.md#5-what-is-not-known).
+
+### Audiences and targeting ([05](05-audiences.md))
+
+- The platform's figures of 15% lower CPA and 20% higher conversions come from testing it dates to Q2 2023. No sample size or range is published, and no page says whether they still hold in December 2026.
+- Smart Targeting's 5% average CPA improvement is for web conversion advertisers only; no figure exists for other objectives.
+- A lookalike source audience needs at least 1000 users [M] ([source](https://ads.tiktok.com/resources/help/article/lookalike-audience?lang=en)). No page gives a minimum size for other audiences or a seed size that makes a lookalike perform well.
+- The audience expiry rule is stated in two forms (no qualifying change versus not used in an active ad group in 12 months).
+- No help page lists the allowed retention windows for Website Traffic or App Activity audiences.
+- Audience Insights is in testing as of December 2026 and is not available to all users or markets.
+
+Full list: [05, section 5](05-audiences.md#5-what-is-not-known).
+
+### Creative ([06](06-creative.md))
+
+- No platform page explains how creative quality changes who sees an ad or what it costs, or defines creative fatigue with a number such as a frequency or click-through drop.
+- No page gives a general table of in-feed video or image specifications; check the format's page in Ads Manager.
+- The power calculation behind split test budgets is not published.
+- Symphony Auto Mode time is given as about 5 to 6 minutes in the text and 5 to 10 minutes in a table on the same page. The Neonail case gives ROAS lift as 31.16% in one place and 31.6% in another.
+- Market lists for Prime Time, Identity and Destination Links say only "select markets" or "certain customers".
+- The lead-generation case pages give no creative details, so the cause of the results is unknown.
+
+Full list: [06, section 5](06-creative.md#5-what-is-not-known).
+
+### Catalog and commerce ([07](07-catalog-commerce.md))
+
+- Feed size limits disagree: fewer than 20 million products per file on one page, up to 50 million on another.
+- ROI protection is not defined on any help page used. Its 90% figure and exclusions come from articles only [P].
+- The recommended budget for Product GMV Max is 2 times historical non-LIVE GMV divided by the ROI target [M] ([source](https://ads.tiktok.com/resources/help/article/best-practices-for-product-gmv-max?lang=en)). The length of the historical period is not known.
+- GMV Max market lists differ between Ads Manager, Seller Center and Promote (the United Kingdom appears only in the Seller Center list).
+- The attribution rule that an order counts without an ad click or view sits oddly with an example where a purchase 3 days after a view or click is not attributed; no page explains it.
+- The product limit for Specific products is 50 in Ads Manager and 300 in the Seller Center app; it is unclear whether the difference is intended.
+- One help page names the catalog event parameter content_ids and another content_id.
+
+Full list: [07, section 5](07-catalog-commerce.md#5-what-is-not-known).
+
+### Lead generation ([08](08-leads.md))
+
+- No page defines a "lead" or says how conversion rate and qualified rate are calculated in the published cases.
+- No page says whether business verification is required to run an Instant Form campaign; pages only say what verification unlocks.
+- How much phone verification, Higher Intent or Form Card changes cost per lead or lead quality is not published. It is also not stated whether submissions removed for inactive phone numbers drop out of billing.
+- The size of the new advertiser rebate, who qualifies, and the minimum rebate days are shown only in the ad creation screen or not stated.
+- Two help pages give different routes to download leads (Download Lead Data in Ads Manager, or Web Business Suite with Verified Business Account credentials).
+- Google Sheets and Zapier connections in Leads Center are in testing, so availability varies by advertiser as of December 2026.
+- Vendor figures on B2B cost per lead and a 35% saving over Meta are unsourced and unverified [P].
+
+Full list: [08, section 5](08-leads.md#5-what-is-not-known).
+
+### App promotion ([09](09-app.md))
+
+- It is unclear whether the 26 in-app events on the requirements page and the 15 standard events for iOS 14+ event optimisation are the same list.
+- Loan Approval is labelled Alpha on one page and Beta on another.
+- A limit of 11 for dedicated iOS 14.5+ campaigns appears, and how it relates to the 15-campaign limit is not explained.
+- App event optimisation on iOS dedicated campaigns uses Maximum Results only, while iOS regular and Android campaigns allow Target Cost per Result too [M] ([source](https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en)). Deferred deep links are not supported on iOS 14.5+ dedicated campaigns [M] ([source](https://ads.tiktok.com/resources/help/article/about-deferred-deeplinks?lang=en)).
+- No page gives the crowd anonymity thresholds, the conversion value bit layout, or the date SKAN 3.0 stops being used.
+- No page explains why store download counts exceed Ads Manager install counts.
+- Enhanced data postback is in limited closed testing; eligibility and rollout are not stated.
+
+Full list: [09, section 5](09-app.md#5-what-is-not-known).
+
+### Measurement ([10](10-measurement.md))
+
+- Conversion Lift Study needs minimum ad spend based on your objectives and study scope, with no fixed amount given [M] ([source](https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en)).
+- Experiment manager is described as Alpha, and no page gives minimum conversion counts or what counts as sufficient testing power.
+- Pages disagree on view-through options: 1 to 48 hours on the reporting-discrepancy page, 1 to 24 hours on the view-through attribution page. Other pages list different window options for ad groups and for self-attributing network app ad groups.
+- The six-second view rule is worded "more than six seconds" on one page and "at least 6 seconds" on another.
+- The Triple Whale benchmark has a period label (Nov 2025 to Oct 2026) later than its page date, so treat the period as unverified [P].
+- How long the "set period" for a SKAN 4.0 freeze lasts is not stated, and no page says how lead quality or later sales are measured beyond the listed signals.
+
+Full list: [10, section 5](10-measurement.md#5-what-is-not-known).
+
+### Diagnostics ([11](11-diagnostics.md))
+
+- Diagnosis is available for performance auction ad groups only [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-use-the-diagnosis-feature-with-ad-assistant?lang=en)); whether it covers other auction objectives is not clear.
+- No page lists every Diagnosis result category and its trigger thresholds.
+- No official page defines an Outside of Schedule status.
+- The Take Rate threshold for the shop-level Commission Savings waiver is not given.
+- The 640 x 640 pixel low-impression check reads as a maximum rather than a minimum, and the wording awaits verification.
+
+Full list: [11, section 5](11-diagnostics.md#5-what-is-not-known).
+
+### Playbooks ([12](12-playbooks.md))
+
+- The spend level that makes business verification mandatory is not stated.
+- How event deduplication is set up (which field links a browser event to its server twin) is not described; only the need for it.
+- The budget guidance after learning differs by page: 30% per adjustment on one, within 50% on another.
+- The auto budget increase rule (50%, up to 10 times a day) does not say whether each step applies to the original or the current budget.
+- Help pages differ on whether a live Instant Form can be edited (resubmit and review) or must be replaced.
+- No minimum sample size for creative split tests is published beyond "estimated testing power must be sufficient".
+- What the Growth Investment tiers mean in numbers is not described, and neither is a first-review window for GMV Max.
+
+Full list: [12, section 5](12-playbooks.md#5-what-is-not-known).
+
+### Policy and privacy ([13](13-policy-privacy.md))
+
+- Market lists are often incomplete in the reviewed text, for example for the financial "not allowed" list and for cosmetic procedure bans, so check your market's own policy page.
+- The June 2026 political advertising update lets landing pages reference otherwise prohibited content if their main focus is not prohibited [M] ([source](https://ads.tiktok.com/resources/help/article/update-to-political-advertising-june-2026?lang=en)).
+- What the August 2026 NGO ad policy update requires is not known; only its seven markets are.
+- TikTok Shop availability is listed as 8, 11 and 15 countries on different pages, and no page explains the difference.
+- No page gives an ad review time limit; the 24-hour figure comes from a video only [S].
+- The Promote terms state both a seven-day and a 30-day dispute window, and which governs is not stated. It is also unclear how a prepayment above the US$2,000 limit is handled.
+- Vietnam rules on skip buttons, closable pop-ups and a reporting channel come from creator videos [S]; no platform page found mentions them. It is not known whether Vietnam prices in Ads Manager already include 10% VAT.
+
+Full list: [13, section 5](13-policy-privacy.md#5-what-is-not-known).
+
+### Awareness and reach ([20](20-awareness-reach.md))
+
+- What "qualified customers" means for Reach and Frequency, TopView and Logo Takeover is not stated. Reserving Logo Takeover may also require minimum TopView and brand ad spend, depending on market [M] ([source](https://ads.tiktok.com/resources/help/article/about-logo-takeover?lang=en)).
+- How long a tentative reservation hold lasts before it expires is not stated.
+- The method behind TopReach's "3X lower cost per reach" is unclear (one third of the cost, or 67% lower), and the Thai brand's offline sales uplift has no stated method.
+- The policy text gives no charge for withdrawing or changing some orders; ask the account team.
+- Custom split tests do not support reservation formats (TopView, TopReach) or TikTok instant messaging ads [M] ([source](https://ads.tiktok.com/resources/help/article/about-custom-split-testing?lang=en)).
+- Which objectives support frequency caps, and whether the counting period is rolling or fixed, are not stated.
+
+Full list: [20, section 5](20-awareness-reach.md#5-what-is-not-known).
+
+### Traffic and engagement ([21](21-traffic-engagement.md))
+
+- No page says how much a landing page view costs relative to a click, or what a good engaged session rate is.
+- The minimum audience for a follower-based custom audience is 1,000 in a creator video only [S]; help pages recommend 10,000 followers for a Business Account Audience.
+- Streaming-length guidance for LIVE GMV Max differs (3 hours or more versus more than 8 hours a day), and the pages do not say which applies when.
+- Cost per follower and cost per profile visit benchmarks are not published.
+- The reasons behind the 50x-CPA first-week budget and the $20 minimum are not published.
+- The two lists of Page visit target pages differ (four versus six types).
+
+Full list: [21, section 5](21-traffic-engagement.md#5-what-is-not-known).
+
+### Placements and brand safety ([22](22-placements-brand-safety.md))
+
+- The Inventory Filter tier tables (what Expanded, Standard and Limited each remove), the default tier for auction campaigns, and the effect of each tier on reach or cost are not published.
+- Dedicated iOS 14 or later campaigns are limited to 15 campaigns and 5 ad groups per campaign for each SKAN 3.0 and 4.0 app [M] ([source](https://ads.tiktok.com/resources/help/article/bidding-optimization-considerations-ios14?lang=en)). Another page says 11, and a third gives 30 in total with 15 for the TikTok placement.
+- The post-roll page says it is gone for brand auction reach and video view campaigns from March 31, 2026, but another list still shows four placements including it.
+- No page says whether a failed review after an edit can be resubmitted in place or needs a new ad, or how long a triggered review takes.
+- Duplicating into Smart+ is limited to select customers, and no page lists who qualifies.
+- Creator-video claims in the module still await checking in a live account [S].
+
+Full list: [22, section 5](22-placements-brand-safety.md#5-what-is-not-known).
+
+### Creators and branded content ([23](23-creators-branded-content.md))
+
+- Per-tier feature limits and weekly creative request numbers for Essential, Classic and Premium are not published.
+- Pages differ on when a project brief stops being editable: after submission, before the project is Active, or until creators start producing.
+- Content Suite is in beta as of May 2026, with no general availability date.
+- The platform quotes different engagement-lift figures (159% and 83%) without saying why.
+- The 50% minimum creator payment can be raised by TikTok, but the pages do not say what it is a share of or when it applies.
+- The old limit was 1,000 ads per account's posts at one time; a page now states 2,000 across owned and other authorised identities [M] ([source](https://ads.tiktok.com/resources/help/article/identity?lang=en)).
+- Branded Mission payout terms are in each Mission brief; no standard rate is published.
+
+Full list: [23, section 5](23-creators-branded-content.md#5-what-is-not-known).
+
+### Reporting and brand measurement ([24](24-reporting-brand-measurement.md))
+
+- No platform page lists the exact formulas for CPM, CPC or CTR in Ads Manager; the module's formulas are standard arithmetic [I].
+- Custom Conversion Rate (Clicks) can exceed 100 percent because it divides custom conversions by clicks [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-view-custom-conversion-reporting?lang=en)).
+- A platform page says ad-level pixel tracking for Landing Page View is optional, while one creator says a pixel is needed on the destination page [S].
+- Data delay differs by tool (T-1 for Summary, 24 to 48 hours for TikTok One, about 8 hours for Search ads), so there is no single latency rule.
+- It is not stated whether tax is included in or added to the spend figure.
+- Some report tabs, Custom Conversions, Market Scope and enhanced Smart+ reporting are limited to eligible customers, and no page lists the rules.
+
+Full list: [24, section 5](24-reporting-brand-measurement.md#5-what-is-not-known).
+
+### Admin and billing ([25](25-admin-billing.md))
+
+- The spend level that triggers mandatory business verification is not stated.
+- How many failed payments block a card, the threshold figures for automatic threshold increases, and the starting threshold for a new automatic-payment account are not published.
+- How many days an unpaid balance can run before campaigns pause or the account is suspended is not published.
+- One page says to pay an outstanding balance with Pay Now on an unpaid invoice; another says it can only be paid by automatic payment. No page reconciles them.
+- Credit line rules conflict: one page says only a Finance Manager can apply, and only for self-serve accounts; another page names more roles.
+- Whether the 30-day fix-or-appeal window and the 180-day appeal limit are the same clock is not clear, and whether a suspended account's balance is frozen during an appeal is not stated.
+- Eligibility for monthly invoicing, credit limit size, and the ad content appeals quota are not published.
+
+Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).

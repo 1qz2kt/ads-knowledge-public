@@ -1,0 +1,14 @@
+{
+  "support.google.com": {
+    "main": "//div[contains(@class,'article-content-container')]",
+    "updated": null
+  },
+  "ads.tiktok.com": {
+    "main": "//div[@id='article_wrapper_slug_content']",
+    "updated": "//div[contains(@class,'article_wrapper_slug_updated_time')]"
+  },
+  "ppc.land": {
+    "main": "//article[@id='content']",
+    "updated": null
+  }
+}

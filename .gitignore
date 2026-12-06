@@ -1,0 +1,11 @@
+# Built or downloaded locally; never commit
+*.sqlite
+*.sqlite3
+*.duckdb
+corpus*/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+research-kit/social/
