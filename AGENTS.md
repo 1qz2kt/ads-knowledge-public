@@ -9,7 +9,7 @@ The main copy of a free library on how Meta, Google and TikTok advertising work,
 ## Answering a question from the library (agents helping someone at work)
 
 1. Stay in one platform folder. Start from its `README.md` and `14-glossary.md`, then read only the modules the question needs. If you cannot see the files, fetch `llms.txt` from the top of the repository first: it lists every module with one line on what it covers and a direct link.
-2. Answer from the text, and cite **module, section and evidence tag** for every claim, for example "04-bidding-budget §2.2.3 [M]".
+2. For "which objective, goal, structure or bid strategy" questions on Meta, walk the decision trees in `meta/trees/` (how: `meta/trees/README.md`), node by node, and cite the node with its module section. Answer from the text, and cite **module, section and evidence tag** for every claim, for example "04-bidding-budget §2.2.3 [M]".
 3. Read the tag before relying on a claim: `[M]` platform's own page, `[E]` Meta engineering, `[P]` practitioner, `[S]` social or video, `[A]` platform AI assistant, `[K]` background knowledge, `[I]` our own explanation or arithmetic. `[P]`, `[S]` and `[A]` are leads, not rules.
 4. Give the date: every module states when it was checked, and platforms change often. For a decision that costs money, tell the person to confirm on the platform's current page.
 5. If the library does not answer it, say so. Never fill the gap with a guess presented as a fact. Each module's section 5 lists what is not known.

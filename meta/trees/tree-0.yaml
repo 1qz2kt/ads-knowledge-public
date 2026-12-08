@@ -1,0 +1,160 @@
+# Generated from meta/17-project-runbook.md section 2.1 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "0"
+title: "Tree 0: which objective, which optimisation event"
+module: "17-project-runbook"
+section: "2.1"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#21-tree-0-which-objective-which-optimisation-event"
+verified_on: "2026-12-01"
+updated_on: "2026-12-05"
+use_when: "a project starts, and again whenever the business changes what it sells or Meta changes the options. This tree decides three things in order: the objective (and the conversion location inside it), the event the system will optimise for, and whether the budget can feed that event."
+start: "0.1"
+nodes:
+  - id: "0.1"
+    title: "What outcome pays the business, and where does the person complete it?"
+    next: "0.2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "02-signals"
+        section: "2.18"
+      - module: "10-measurement"
+        section: "2.13"
+      - module: "03-campaign-structure"
+        section: "2.1 and 2.3"
+      - module: "00-foundations"
+        section: "2.2"
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "08-leads-messaging"
+        section: "2.9 and 2.10"
+    text: |-
+      [table 1]
+
+      *Why.* Meta names six objectives. The objective is a menu that decides which conversion locations and goals appear; the performance goal is what the system actually bids on, so the event you choose decides which people the system favours `[M]` (why: [03-campaign-structure, 2.1 and 2.3](03-campaign-structure.md)). This module covers the three objectives whose delivery is tuned to a conversion (Sales, Leads, App promotion), which we call lower-funnel campaigns; "lower funnel" is our label, not Meta's `[I]` (why: [00-foundations, 2.2](00-foundations.md)). Messaging and calls are conversion locations inside Sales and Leads, not separate objectives, and get their own short tree in 2.5 `[M]` (why: [03-campaign-structure, 2.2](03-campaign-structure.md), [08-leads-messaging, 2.9 and 2.10](08-leads-messaging.md)).
+    tables:
+      - columns: ["The outcome that pays", "Where the person completes it", "Objective", "Conversion location", "Typical optimisation event", "Example"]
+        rows:
+          - ["A purchase", "Website (checkout)", "Sales", "Website", "Purchase (number or value of conversions)", "Shop"]
+          - ["A purchase", "App", "Sales", "App", "Purchase as an app event", "An app with in-app shop"]
+          - ["A purchase", "Website and in the app", "Sales", "Website and app", "Number of conversions", "A brand with both"]
+          - ["A purchase", "A platform you do not own (a mini app inside a super-app, a marketplace shop, a chat)", "Sales, if the account can use it; Meta documents no conversion location for it", "Not documented; options in [02-signals, 2.18](02-signals.md)", "An event at the last step you own, or a server Purchase sent from the platform's data (test in the account)", "A seller whose checkout is inside a mini app"]
+          - ["A purchase paid in cash when the parcel arrives (cash on delivery, COD)", "Website or chat; payment at the door", "Sales", "Website or messaging", "Purchase counts placed orders, not kept ones; see [10-measurement, 2.13](10-measurement.md) for events nearer a kept order and for judging on net orders", "A seller in a cash-on-delivery market"]
+          - ["A person's contact details, later sold to by staff", "Form inside Facebook or Instagram, or on the website", "Leads", "Instant forms, website, or both", "Lead, or qualified lead after the CRM (the business's own customer-records system) sends stages back", "Cleaning company"]
+          - ["A phone call or a chat that starts a sale", "Calls; Messenger, Instagram Direct, WhatsApp", "Leads or Sales", "Calls; messaging apps", "Calls of 60 seconds or more; conversations; leads or purchases through messaging", "See 2.5"]
+          - ["A new user who may pay", "App store, then the app", "App promotion", "App", "Install, app event (for example start trial), or value", "Fitness app"]
+          - ["People who already have the app, brought back", "The app", "Sales, Leads, Traffic or Engagement", "App", "An app event", "Fitness app, later"]
+          - ["Awareness, reach, plain visits", "", "Awareness, Traffic or Engagement", "", "", "Outside this module"]
+  - id: "0.2"
+    title: "Which event, how far down the funnel?"
+    next: "0.3"
+    tags: ["I", "M"]
+    refers_to: ["0.3"]
+    see:
+      - module: "01-system-model"
+        section: "2.3"
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "08-leads-messaging"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.4"
+    text: |-
+      The funnel is the chain of steps between seeing an ad and the outcome that pays. The system finds people likely to do the event you ask for, not the event you want `[I]` (why: [01-system-model, 2.3](01-system-model.md), [03-campaign-structure, 2.3](03-campaign-structure.md)). So the rule is:
+
+      > Choose the deepest event that (a) the business can send reliably, (b) arrives soon enough to fall inside the attribution setting, and (c) passes the volume test in node 0.3.
+
+      *Why.* A deeper event is closer to the money, so the system aims at better people; a shallower event is more frequent, so the system gets enough examples to learn. The volume test is where the two pull against each other `[I]`. The ladders for the three businesses:
+
+      [table 1]
+    tables:
+      - columns: ["Business", "Deepest event", "Middle", "Shallowest", "Notes"]
+        rows:
+          - ["Shop", "Purchase with value", "Initiate checkout", "Add to cart, view content", "Purchase carries `value` and `currency`; checked in 12, 2.1 step 4"]
+          - ["Cleaning company", "Contract signed (CRM stage)", "Qualified lead (CRM stage)", "Lead (form submitted)", "Stages need the lead ID sent back by the CRM `[M]` (why: [08-leads-messaging, 2.5](08-leads-messaging.md))"]
+          - ["Fitness app", "Purchase (paid subscription) with value", "Start trial", "Install", "Start trial is an event inside the app; installs need only the SDK (the software kit inside the app that reports its events) `[M]` (why: [09-app, 2.4](09-app.md))"]
+  - id: "0.3"
+    title: "The volume test"
+    next: "0.4"
+    tags: ["M", "I"]
+    refers_to: ["A2"]
+    see:
+      - module: "01-system-model"
+        section: "2.7"
+      - module: "04-bidding-budget"
+        section: "2.6.5"
+      - module: "03-campaign-structure"
+        section: "2.6"
+    text: |-
+      An ad set usually leaves the learning phase after about 50 results in the week after its last significant edit `[M]` (why: [01-system-model, 2.7](01-system-model.md)). Meta's formula for how many ad sets a budget can feed is weekly budget ÷ (cost per result × 50) `[M]` (why: [04-bidding-budget, 2.6.5](04-bidding-budget.md)). For one ad set:
+
+      - Results per week = weekly budget ÷ cost per event.
+      - The test passes when that figure is at least 50.
+      - The daily budget one ad set needs is 50 × cost per event ÷ 7, which is about 7.1 × the cost per event (7.14 to two decimals) `[I]`.
+
+      *Worked, all three businesses `[I]`.*
+
+      [table 1]
+
+      Two readings. First, the number of ad sets is a ceiling, not a target: the formula says how many ad sets could each reach 50 results, and Meta's direction is to run fewer `[M]` `[I]` (why: [03-campaign-structure, 2.6](03-campaign-structure.md)). Second, the paid-subscription event for the app passes the volume test on paper, but it happens at least a week after the ad (the free trial lasts 7 days), which on iPhone runs into Apple's reporting windows; node A2 in 2.4 uses that fact `[I]`.
+    tables:
+      - columns: ["Business and event", "Cost per event", "Weekly budget", "Events a week", "Passes (≥ 50)?", "Daily budget for one ad set (50 × cost ÷ 7)", "Ad sets the budget can feed"]
+        rows:
+          - ["Shop, purchase", "30 (target)", "2,100", "2,100 ÷ 30 = 70", "Yes", "50 × 30 ÷ 7 = 214.29", "2,100 ÷ (30 × 50) = 1.4, so 1"]
+          - ["Shop, purchase", "47 (a poor learning week, from 12, 2.11)", "2,100", "2,100 ÷ 47 = 44.7", "No", "335.71", "0.89, so none"]
+          - ["Cleaning, lead", "30 (target)", "1,050", "1,050 ÷ 30 = 35", "**No** (70% of 50)", "214.29", "1,050 ÷ 1,500 = 0.7, so none"]
+          - ["Cleaning, qualified lead", "30 ÷ 0.5 = 60", "1,050", "1,050 ÷ 60 = 17.5", "No", "428.57", "0.35"]
+          - ["Cleaning, signed contract", "30 ÷ (0.5 × 0.2) = 300", "1,050", "1,050 ÷ 300 = 3.5", "No (far below)", "2,142.86", "0.07"]
+          - ["App, start trial", "12", "3,500", "3,500 ÷ 12 = 291.7", "Yes", "85.71", "3,500 ÷ 600 = 5.83, so 5"]
+          - ["App, paid subscription", "12 ÷ 0.35 = 34.29", "3,500", "3,500 ÷ 34.29 = 102.1", "Yes", "244.90", "3,500 ÷ 1,714.29 = 2.04, so 2"]
+  - id: "0.4"
+    title: "If the test fails: the options, in the order to consider them"
+    next: "0.5"
+    tags: ["I", "M", "P", "S"]
+    refers_to: ["0.3", "A2"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.2.7"
+      - module: "12-playbooks"
+        section: "2.5"
+      - module: "08-leads-messaging"
+        section: "2.3 and 2.6"
+      - module: "08-leads-messaging"
+        section: "2.5"
+    text: |-
+      Each has a cost; none is free. The running example is the cleaning company (35 leads a week against 50).
+
+      [table 1]
+
+      *Why these options, in this order.* They are the changes Meta's own pages list for an ad set that cannot reach enough results: more budget, fewer ad sets, or a more frequent event `[M]` (why: [03-campaign-structure, 2.3](03-campaign-structure.md), [04-bidding-budget, 2.2.7](04-bidding-budget.md), [12-playbooks, 2.5](12-playbooks.md)); the order is by what the decision costs and how reversible it is `[I]`. Option 4 is a decision, not a failure: the arithmetic shows whether the business can afford it.
+
+      *Option 3 for a lead business, worked `[I]`.* A lighter form (the "more volume" form type, fewer questions) produces more submissions per click but admits less serious people; Meta publishes no effect size for any form tool (why: [08-leads-messaging, 2.3 and 2.6](08-leads-messaging.md)). The test is what would have to be true. Suppose the lighter form brings cost per lead to USD 21 and 50 leads a week. Value per lead is q × 0.2 × 720 = 144q, where q is the share of leads that qualify. Break-even needs 144q ≥ 21, so q ≥ 14.6%. To earn the same weekly contribution as before (35 × (72 − 30) = USD 1,470) it needs 50 × (144q − 21) = 1,470, so 144q = 50.40 and q = 35%. So the lighter form is worth it only if the qualify rate stays at or above 35% (from 50%); below that, the extra volume does not replace the lost quality. The learning benefit is then the tie-breaker.
+
+      *The three businesses at node 0.3.*
+      - **Shop:** passes at target cost (70 a week) and at the break-even cost (2,100 ÷ 36 = 58.3), fails only in a poor learning week. Decision: Sales, website, purchases; one ad set (the shape is in 2.2).
+      - **Cleaning company:** fails at the first event. Decision `[I]`: Leads, optimise for the lead (not for qualified or signed, which fail by a larger margin), accept "Learning limited" for the first weeks (option 4, still profitable on the arithmetic above), and plan option 1 (about USD 214 a day) once the first month shows the cost per lead and the qualify rate. A second constraint comes from the CRM goal itself: 35 leads a week is 35 × 30 ÷ 7 = 150 leads a month, below the "about 200 leads a month" Meta's pages give for the qualified-leads goal `[M]` (why: [08-leads-messaging, 2.5](08-leads-messaging.md)); 200 leads a month at USD 30 needs USD 6,000 a month, or USD 200 a day.
+      - **Fitness app:** passes at trials (291.7 a week). Decision `[I]`: App promotion with the trial as the app event, once the event is verified in the SDK or measurement partner; installs first only if the event is not yet flowing or the iPhone delays hide it (node A2).
+    tables:
+      - columns: ["#", "Option", "What it does", "Trade-off", "Arithmetic for the cleaning company `[I]`"]
+        rows:
+          - ["1", "Raise the budget until the event passes", "Buys the missing results", "Spends more before the economics are proven; the extra results may cost more than the average", "50 × 30 = 1,500 a week = 214.29 a day = about USD 6,429 a month, which is +64.29 a day (+43%) over 150. Each lead is worth USD 72 against a USD 30 cost, so the extra money pays if the extra leads cost under USD 72"]
+          - ["2", "Run fewer ad sets", "Puts all results in one place", "Only helps when there is more than one ad set; loses the split", "Already one ad set; nothing to merge"]
+          - ["3", "Lower the effort the event asks of the person (or choose a more frequent event earlier in the funnel, within the same objective)", "More results per dollar", "Meta suggests a more frequent event `[M]`; practitioners and creators report lower quality `[P]` `[S]`; the mechanism is that the system finds people for the event named `[I]`. For a lead event the \"earlier event\" is a lighter form, not a different event (see below)", "Cost per lead must fall to 1,050 ÷ 50 = USD 21 (−30%) to reach 50 a week"]
+          - ["4", "Accept \"Learning limited\" knowingly", "Delivery continues, less optimised", "Meta says the status is not a penalty but delivery is less stable and cost usually higher `[M]`; Meta's figure of about 28% more cost per purchase below 50 conversions a week has no published method `[M, 2026-10-21]`", "If cost per lead rose 28% to 30 × 1.28 = 38.40 (assuming the purchase figure holds for leads, which Meta does not say), profit per week = 35 × (72 − 38.40) = USD 1,176, still positive"]
+  - id: "0.5"
+    title: "Gate before building"
+    next: null
+    tags: ["I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.1"
+      - module: "02-signals"
+        section: "2.17"
+    text: "Before the tree for the chosen objective, run [12, 2.1](12-playbooks.md) (signal, account, feed readiness). The trees below assume it has passed. *Why:* a tree decides settings; it cannot repair an event that does not arrive `[I]` (why: [02-signals, 2.17](02-signals.md))."
+revisit_if: ["Meta publishes a different learning threshold, or documents a threshold specific to an objective (Meta's pages today give one general figure of about 50 in 7 days, and separate figures for Shops ads: 17 website purchases and 5 Meta purchases in 7 days `[M]`).", "A Conversion Lift test or a holdout shows the campaign's results are mostly not incremental, which would change which event is worth optimising for.", "Event volume per ad set falls below 50 a week for four weeks running, or the cost per event moves by more than 25% from the planning figure (our trigger, not Meta's) `[I]`.", "Meta changes the list of objectives, conversion locations or performance goals (the current lists are in [03, 2.1 to 2.3](03-campaign-structure.md)).", "The business changes its margin, price or funnel rates: the break-even costs in the table above move, and so does the deepest event worth chasing."]
+sources: "T03 official#F80–F86, F187, F192–F195, F219–F223; T04 official#F3–F5, F21–F27, F28, F32, F64–F66, F120–F123; T08 official#F4, F7, F36–F41; T09 official#F19–F32, F58–F62; T01 official (learning threshold); T11 (budget arithmetic); T14 official#F7, F41, F17, F35 (platform-you-do-not-own and cash-on-delivery rows)."
+facts: ["v1-T03-official-F80-S10", "v1-T03-official-F81-S10", "v1-T03-official-F82-S10", "v1-T03-official-F83-S10", "v1-T03-official-F84-S10", "v1-T03-official-F85-S10", "v1-T03-official-F86-S10", "v1-T03-official-F187-S27", "v1-T03-official-F192-S29", "v1-T03-official-F193-S29", "v1-T03-official-F194-S29", "v1-T03-official-F195-S29", "v1-T03-official-F219-S39", "v1-T03-official-F220-S39", "v1-T03-official-F221-S39", "v1-T03-official-F222-S39", "v1-T03-official-F223-S39", "v1-T04-official-F3-S2", "v1-T04-official-F4-S2", "v1-T04-official-F5-S2", "v1-T04-official-F21-S7", "v1-T04-official-F22-S7", "v1-T04-official-F23-S7", "v1-T04-official-F24-S7", "v1-T04-official-F25-S7", "v1-T04-official-F26-S7", "v1-T04-official-F27-S7", "v1-T04-official-F28-S4", "v1-T04-official-F32-S6", "v1-T04-official-F64-S12", "v1-T04-official-F65-S12", "v1-T04-official-F66-S12", "v1-T04-official-F120-S37", "v1-T04-official-F121-S37", "v1-T04-official-F122-S37", "v1-T04-official-F123-S37", "v1-T08-official-F4-S22", "v1-T08-official-F7-S22", "v1-T08-official-F36-S15", "v1-T08-official-F37-S18", "v1-T08-official-F38-S21", "v1-T08-official-F39-S16", "v1-T08-official-F40-S17", "v1-T08-official-F41-S17", "v1-T09-official-F19-S2", "v1-T09-official-F20-S2", "v1-T09-official-F21-S2", "v1-T09-official-F22-S2", "v1-T09-official-F23-S2", "v1-T09-official-F24-S2", "v1-T09-official-F25-S2", "v1-T09-official-F26-S2", "v1-T09-official-F27-S2", "v1-T09-official-F28-S2", "v1-T09-official-F29-S2", "v1-T09-official-F30-S2", "v1-T09-official-F31-S2", "v1-T09-official-F32-S3", "v1-T09-official-F58-S11", "v1-T09-official-F59-S11", "v1-T09-official-F60-S11", "v1-T09-official-F61-S11", "v1-T09-official-F62-S11", "v1-T14-official-F7-S1, S2", "v1-T14-official-F41-S25", "v1-T14-official-F17-S1, S6, S16", "v1-T14-official-F35-S22"]
+facts_not_found: []

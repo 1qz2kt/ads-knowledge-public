@@ -27,6 +27,8 @@ jobs:
           done
       - name: llms.txt is up to date
         run: python3 -I .github/scripts/build_llms_txt.py --check
+      - name: Meta decision trees are up to date
+        run: python3 -I .github/scripts/build_trees.py --check
       - name: Checks on what this pull request changes
         env:
           KB_BAN_WORDS: ${{ secrets.KB_BAN_WORDS }}

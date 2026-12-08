@@ -86,6 +86,17 @@ def build():
                 base = f.replace("-update.md", ".md")
                 text = (f"Dated supplement to {base[:-3]}: {t}" if f.endswith("-update.md") and base in files else t)
             lines.append(f"- [{f[:-3]}]({RAW}{p}/{f}): {text}")
+    trees = os.path.join(ROOT, "meta", "trees")
+    if os.path.isdir(trees):
+        lines += ["", "## Meta decision trees (data)", "",
+                  f"- [How to walk them]({RAW}meta/trees/README.md): format, walking order, and the example businesses"]
+        def section(f):
+            m = re.search(r'^section: "([\d.]+)"$', open(os.path.join(trees, f), encoding="utf-8").read(), re.M)
+            return [int(x) for x in m.group(1).split(".")] if m else [99]
+        for f in sorted((x for x in os.listdir(trees) if x.endswith(".yaml")), key=section):
+            t = re.search(r'^title: "(.*)"$', open(os.path.join(trees, f), encoding="utf-8").read(), re.M)
+            lines.append(f"- [{f[:-5]}]({RAW}meta/trees/{f}): {t.group(1) if t else f}; nodes, branches, tags and fact IDs "
+                         "from 17-project-runbook")
     lines += ["", "## Facts and tools", ""]
     for p, name in PLATFORMS:
         lines.append(f"- [{name} facts]({RAW}{p}/research/facts.jsonl): every recorded fact, one JSON object per line "

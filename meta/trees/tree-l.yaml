@@ -1,0 +1,239 @@
+# Generated from meta/17-project-runbook.md section 2.3 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "L"
+title: "Tree L: Leads"
+module: "17-project-runbook"
+section: "2.3"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#23-tree-l-leads"
+verified_on: "2026-12-01"
+updated_on: "2026-12-05"
+use_when: "the result is a person's contact details or a conversation, and the money is made later, inside the business's own funnel. The difference from Tree S is that a \"good result\" is decided after the form, so the tree includes the loop that tells Meta which leads were good. The running example is the cleaning company: USD 150 a day, target USD 30 per lead, break-even USD 72 per lead (0.5 × 0.2 × 720), a CRM and a customer list available. Do [12, 2.1](12-playbooks.md) first; the lead ID, the dataset and the CRM link are part of readiness here (see [12, 2.3](12-playbooks.md) steps 1 and 6)."
+start: "L1"
+nodes:
+  - id: "L1"
+    title: "Where is the lead captured?"
+    next: "L2"
+    tags: ["I", "M", "P"]
+    refers_to: ["L3"]
+    see:
+      - module: "08-leads-messaging"
+        section: "2.2"
+      - module: "08-leads-messaging"
+        section: "2.3"
+      - module: "08-leads-messaging"
+        section: "2.4"
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "08-leads-messaging"
+        section: "2.10"
+      - module: "08-leads-messaging"
+        section: "3.1"
+    text: |-
+      The conversion location decides what the system can see and learn `[I]` (why: [08-leads-messaging, 2.2](08-leads-messaging.md)).
+
+      [table 1]
+
+      *Decision for the cleaning company `[I]`:* **instant forms** as the first location, because the budget is short of volume (35 leads a week against 50) and the in-app form gives the most submissions per click, and because the CRM link is built for instant forms (node L3). Evidence on lead quality by source is one controlled test: in 2024 one practitioner found equal quality (about 29% for instant forms and for website leads) with a lower cost per quality lead for instant forms, in a single account with a free lead magnet `[P]` (why: [08-leads-messaging, 3.1](08-leads-messaging.md)). It is not a rule for cleaning contracts. A website location becomes the next test once volume allows two ad sets, and a call campaign (2.5) is the add-on to try, since the sale is made by phone.
+    tables:
+      - columns: ["Location", "What the system sees", "What it lets the system learn", "Costs and cautions"]
+        rows:
+          - ["Instant forms (the form inside Facebook or Instagram)", "The submission, directly", "Who submits; with a CRM, who later reaches a stage", "Submissions work only inside the Facebook or Instagram mobile app; the ease also admits less serious people `[M]` (why: [08-leads-messaging, 2.3](08-leads-messaging.md))"]
+          - ["Website", "Only the events your page sends through the Pixel or Conversions API", "Who completes your own form; a Pixel must be installed first", "Extra step for the person; usually fewer submissions per click `[I]` (why: [08-leads-messaging, 2.4](08-leads-messaging.md))"]
+          - ["Website and instant forms", "Both, in one ad set; Meta decides per person which path to show (a practitioner's report; Meta's page lists the location)", "Both paths together", "Cost per result cannot be split by location `[M]` `[P]`; which goals it supports is not settled across Meta's pages ([03, 2.3](03-campaign-structure.md))"]
+          - ["Calls", "Calls of at least 60 seconds (\"quality calls\")", "Who stays on the line", "Mobile only; needs staff to answer during the hours the ads run `[M]` (why: [08-leads-messaging, 2.10](08-leads-messaging.md))"]
+          - ["Messenger, Instagram Direct, WhatsApp", "The start of a conversation; deeper outcomes only if the inbox, labels or the Conversions API report them", "Who starts a conversation; with signals, who shares details", "Each has an eligibility rule for the leads-through-messaging goal (2.5) `[M]`"]
+  - id: "L2"
+    title: "Form type and verification"
+    next: "L3"
+    tags: ["I", "M", "A", "K"]
+    refers_to: []
+    see:
+      - module: "08-leads-messaging"
+        section: "2.3 and 2.6"
+      - module: "08-leads-messaging"
+        section: "2.3"
+    text: |-
+      [table 1]
+
+      *Why.* A form is a filter with a price: each extra step removes some submissions, and if the people removed are mostly the uninterested, quality per lead rises while volume falls `[I]` (why: [08-leads-messaging, 2.3 and 2.6](08-leads-messaging.md)). Meta's own advice is fewer questions for more submissions, more multiple-choice questions for more quality leads, prefill, and an A/B test of form length `[M]`.
+
+      *Phone verification.* It asks the person to enter a one-off password before submitting; it is a separate feature from the higher-intent form type, and it is greyed out unless a phone number is a required field `[M]`. From Marketing API v27.0 (4 November 2026) the form field `phone_otp_verification_type` takes `NOT_ENABLED`, `OTP_REQUIRED` or `OTP_OPTIONAL` (the optional value only for eligible ad accounts), and the older `is_phone_sms_verify_enabled` still works if the new field is omitted `[M]` (why: [08-leads-messaging, 2.3](08-leads-messaging.md)). Meta does not publish what it does to lead volume or lead quality; its AI assistant says it can reduce volume and raise cost per lead `[A]`.
+
+      *Decision for the cleaning company `[I]`:* phone number as a required field (the salesperson phones), the more-volume type, two multiple-choice questions that qualify the lead (type of home and size), an up-to-date privacy policy link, treated as required (`[K]`; Meta's pages say an existing policy can be linked). Test phone verification and the higher-intent type one at a time, never together, and read each on cost per qualified lead. A concurrent A/B test at 35 leads a week needs 100 events a version, which is 200 ÷ 35 = 5.7 weeks, so run the tests in sequence, each for at least 3 weeks, and log the form change (a new form is a new creative, which is a significant edit) `[M]` `[I]`.
+    tables:
+      - columns: ["Form type", "What Meta says", "Fit"]
+        rows:
+          - ["More volume (the default)", "Quick submission on mobile, larger number of leads", "Volume is the constraint; use first"]
+          - ["Higher intent", "Adds a review screen where the person confirms the details; Meta says this stops submissions from people only marginally interested; Facebook Feed and Instagram feed, mobile only", "When quality matters more than volume, or when staff time is the constraint"]
+          - ["Rich creative", "Brand context, benefits and promotions; an intro section is mandatory; Meta says it can raise quality; Facebook mobile app", "When the offer needs explaining"]
+  - id: "L3"
+    title: "Goal path"
+    next: "L4"
+    tags: ["M", "A", "I"]
+    refers_to: ["L8", "0.4"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "08-leads-messaging"
+        section: "2.5 and 2.8"
+      - module: "08-leads-messaging"
+        section: "2.5"
+    text: |-
+      Three goals exist for leads; take them in order of the data they need.
+
+      [table 1]
+
+      (why: [08-leads-messaging, 2.5 and 2.8](08-leads-messaging.md), [03-campaign-structure, 2.3](03-campaign-structure.md).) *The mechanism:* the auction's estimated action rate predicts the event the ad set is optimised for. With only the lead as the event, the system's examples are "submitted" and "did not submit"; with a stage event, the examples include "submitted and later reached the stage" against "submitted and did not", so it can find what separates them, if there are enough of each `[I]` (why: [08-leads-messaging, 2.5](08-leads-messaging.md)).
+
+      *The cleaning company's stages `[I]`.* The CRM records: lead (100% of leads), qualified (50%), signed (0.5 × 0.2 = 10%).
+
+      [table 2]
+
+      So qualified leads, though the natural choice, cannot be the optimised stage (50% is above 40%). Signed contracts fit the band only if the phone sales process closes within 28 days; at USD 150 a day that is 150 leads a month and about 15 signed contracts a month, a thin base. If the CRM can record an intermediate stage that falls between 1% and 40% of leads (for example a booked home visit, if one exists in the sales process), that is the better stage to optimise, and the three stages sent are lead, intermediate and signed `[I]`. If no stage fits, the honest alternative is the standard lead goal with a strong form and the business's own quality tracking (node L8).
+
+      *Decision `[I]`.* Phase 1 (weeks 1 to about 8): maximise number of leads, while the CRM loop is built and verified: store the lead ID with each CRM record, connect the CRM dataset in Events Manager, send the first stage events, wait for the first verification (about one to two days), configure the funnel, and let funnel analysis pass. Phase 2: switch the goal only when every requirement in the table holds. At USD 30 a lead the 200-leads-a-month requirement needs USD 6,000 a month (USD 200 a day), so the switch is conditional on the budget in node 0.4 `[M]` `[I]`.
+    tables:
+      - columns: ["Goal", "What it optimises", "Requirements as Meta documents them", "Where Meta's pages disagree"]
+        rows:
+          - ["Maximise number of leads", "People most likely to share contact details", "Nothing beyond the form", "The goal list for combined locations ([03, 2.3](03-campaign-structure.md))"]
+          - ["Maximise number of qualified leads (also called conversion leads optimisation)", "People likely to reach a later stage in your own funnel", "A CRM sending stage events through the Conversions API with the lead ID (15 to 17 digits); at least about 200 leads a month; the optimised stage reached within 28 days of the lead and converting at between 1% and 40% of leads; at least 60% of leads with matching uploaded events; at least two stages sent including the raw lead (three or more recommended); upload at least daily, up to 1,000 events a batch, event time after the lead's creation; do not change the dataset during learning. Since April 2026 a CRM through the Conversions API is required to create new campaigns with this goal, and existing campaigns were affected from August 2026 `[M]`", "Lead source (instant forms only, or website forms too); learning period (2 to 4 weeks, or 1 to 2 months); whether the 200-lead minimum was removed (a snippet's report, unverified `[A]`)"]
+          - ["Maximise value of conversions", "People likely to become high-value leads, using values you send", "Meta's lead-goals page: at least 5 distinct values, at least 100 conversions in the past 14 days, a run of at least 3 weeks aiming for 50 or more a week `[M]`", "Listed among the lead goals in Ads Manager, but the general requirements page does not mention leads"]
+      - columns: ["Stage", "Share of leads", "Inside Meta's 1% to 40% band?", "Weekly count at 35 leads a week", "At 50 leads a week"]
+        rows:
+          - ["Lead", "100%", "Not an optimisation stage; it must still be sent", "35", "50"]
+          - ["Qualified", "50%", "**No**, above 40%", "17.5", "25"]
+          - ["Signed", "10%", "Yes, if signing happens within 28 days of the lead", "3.5", "5"]
+  - id: "L4"
+    title: "Special ad category check"
+    next: "L5"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "13-policy-privacy"
+        section: "2.2"
+    text: |-
+      Four categories are declared in Ads Manager: financial products and services, employment, housing, and social issues, elections or politics; a developer page on goal restrictions also names education and online gambling and gaming `[M]` (why: [13-policy-privacy, 2.2](13-policy-privacy.md)). The limits apply to advertisers in or showing ads to the US and its territories, Canada and certain European countries, and remove or restrict, depending on the page: location targeting, age, gender, detailed targeting and exclusions, Advantage+ lookalike, ZIP or postcode, lookalike audiences and saved audiences `[M]`. If the ads fall in a category and it is not declared, the ad may be rejected `[M]`.
+
+      *Decision `[I]`.* The pages read name the categories and not every product they cover. A cleaning service is not on the list, so the cleaning company runs without a category. Where the offer is close to a listed one (for example a lead ad for rental accommodation, a job, or a loan), read Meta's current definitions in the live Help Centre and declare when in doubt: the cost of declaring when it was not needed is the loss of the targeting tools above; the cost of not declaring when it was needed is rejection `[I]` `[M]`. The recheck belongs in the quarterly structure review.
+  - id: "L5"
+    title: "Structure by budget and lead volume"
+    next: "L6"
+    tags: ["M", "I"]
+    refers_to: ["0.4", "0.3"]
+    see:
+      - module: "04-bidding-budget"
+        section: "2.6.5"
+      - module: "04-bidding-budget"
+        section: "2.7"
+      - module: "08-leads-messaging"
+        section: "2.10"
+    text: |-
+      Meta's formula, weekly budget ÷ (cost per lead × 50), applies to the optimised event, here the lead `[M]` (why: [04-bidding-budget, 2.6.5](04-bidding-budget.md)). At USD 30 per lead: one ad set needs USD 214.29 a day, two need 428.57, three need 642.86 `[I]`.
+
+      [table 1]
+
+      The arithmetic for the cleaning company at USD 150 a day is in node 0.3: 35 leads a week, 70% of 50. At USD 214.29 a day, 50 a week and about 214 leads a month, which also clears the 200-a-month guide for the qualified-leads goal `[I]`.
+
+      **Structure A: the cleaning company at USD 150 a day (Tier A).**
+
+      ```
+      Ad account: Cleaning company
+      └─ Campaign  L | IF | LEAD | CORE | CBO | 2612               USD 150/day
+         │   Objective Leads · location Instant forms · goal Maximise number of leads
+         │   highest volume · Advantage+ budget, audience, placements on
+         │   no special ad category
+         └─ Ad set  ALLAREAS | ADV+AUD | service area | 25+          gets all 150/day (1,050/week)
+            │   hard limits: service-area location, minimum age; exclusion = current customers (CRM list)
+            ├─ Ad 1  concept A + form "Quote" (phone required; 2 qualifying questions)
+            ├─ Ad 2  concept B + the same form
+            └─ Ad 3  concept C + the same form
+      CRM: lead ID stored with each lead; stage events sent daily once the CRM loop is live
+      Expect at USD 30: 1,050 / 30 = 35 leads a week (Learning limited, accepted knowingly)
+      ```
+
+      **Structure B: the same company at USD 450 a day (Tier B, with the goal switched).**
+
+      ```
+      Ad account: Cleaning company
+      ├─ Campaign  L | IF | QLEAD | CORE | CBO | 2612             USD 350/day (2,450/week)
+      │  └─ Ad set  ALLAREAS | ADV+AUD | service area              goal Maximise number of qualified leads
+      │        CRM stage events flowing, lead ID stored, funnel configured, dataset never changed
+      │        3 to 5 ads, one form per ad
+      └─ Campaign  L | CALL | CALLS | TEST | LIFE | 2612          USD 100/day as a lifetime budget (700/week)
+         └─ Ad set  STAFFED-HOURS | ADV+AUD | mobile                  call ads only in staffed hours
+      Check at USD 30: core 2,450 / 30 = 81.7 leads a week (above 50; capacity 2,450 / 1,500 = 1.6, so one ad set)
+      ```
+
+      *Why a lifetime budget for the call test:* ad scheduling (running only in chosen hours) works only with lifetime budgets, and a call ad is worth little when nobody answers `[M]` (why: [04-bidding-budget, 2.7](04-bidding-budget.md), [08-leads-messaging, 2.10](08-leads-messaging.md)).
+
+      **Decision table: "if your situation is X, use structure Y".**
+
+      [table 2]
+    tables:
+      - columns: ["Tier", "Daily budget (at USD 30 a lead)", "Ad sets it can feed", "Structure"]
+        rows:
+          - ["A", "Below 214.29 (the cleaning company today: 150, so 35 leads a week)", "None", "One campaign, one ad set, goal maximise leads, instant form. Options in order (node 0.4): raise the budget to 214.29; lighten the form (the 35% break-even test); accept \"Learning limited\". Do not add a second ad set"]
+          - ["B", "214.29 to 642.85", "1 or 2", "One campaign; one ad set up to about 428; add the qualified-leads goal once the CRM requirements hold. A call campaign (2.5) alongside, on its own lifetime budget"]
+          - ["C", "642.86 or more", "3 or more", "Not within the cleaning company's budget; the structure is as in Tree S, with ad sets by purpose"]
+      - columns: ["If", "Then", "Reason"]
+        rows:
+          - ["Leads a week at target cost below 50", "Structure A; options from node 0.4 in order", "The learning threshold `[M]`"]
+          - ["50 or more leads a week, CRM loop working, 200 or more leads a month, a stage between 1% and 40% reached within 28 days", "Switch to qualified leads (structure B)", "Meta's documented requirements `[M]`"]
+          - ["The only stage that fits is signed contracts and it closes after 28 days", "Stay on maximise leads; track quality yourself (L8)", "The stage would fall outside Meta's window `[M]`"]
+          - ["Sales are made by phone and staff are on hand only part of the day", "Add a call campaign on a lifetime budget with ad scheduling", "Calls are optimised for 60 seconds or more; ads outside staffed hours waste spend `[M]`"]
+          - ["Quality is the problem, not volume", "Higher-intent form or phone verification, one at a time; read on cost per qualified lead", "Friction filters volume against intent `[I]`"]
+          - ["The offer is in or close to a special ad category", "Declare it and plan without age, gender or postcode targeting", "The category's rules `[M]`"]
+          - ["The business has no CRM or cannot send stage events", "Standard lead goal; weekly quality sheet kept by hand", "The qualified goal needs the CRM `[M]`"]
+  - id: "L6"
+    title: "Bid strategy"
+    next: "L7"
+    tags: ["M", "I"]
+    refers_to: ["S7"]
+    see:
+      - module: "04-bidding-budget"
+        section: "2.2.3 and 2.2.6"
+    text: "The same sequence as Sales: highest volume for at least two weeks, a cost per result goal later from history (10% to 20% above the 30-day average), and a daily budget of at least 5 × the goal; Meta says cost and ROAS goals work best with 50 to 100 or more conversions a week per ad set `[M]` (why: [04-bidding-budget, 2.2.3 and 2.2.6](04-bidding-budget.md)). *The cleaning company `[I]`:* with a 30-day average near USD 30 the start value would be 33 to 36, and 5 × that is 165 to 180 a day, above today's USD 150, and the volume (35 a week) is below the 50 to 100 Meta wants; so stay on highest volume. The goal ceiling is the break-even cost per lead, USD 72: any goal below it protects profit, so the start value is no problem here, unlike for the shop. Bid cap: not used (see node S7)."
+  - id: "L7"
+    title: "Sales cycle against the attribution window, and offline events"
+    next: "L8"
+    tags: ["M", "I"]
+    refers_to: ["S8"]
+    see:
+      - module: "08-leads-messaging"
+        section: "2.5"
+      - module: "02-signals"
+        section: "2.14"
+    text: "The attribution setting counts conversions that happen within its window after an interaction; for the lead itself (the form submission) the delay between click and form is short, so the default setting fits and should be left alone (node S8) `[M]` `[I]`. The weeks between lead and contract are not handled by the attribution window at all: they are handled by CRM events sent back with the lead ID, and the rule that matters is Meta's 28 days between the lead and the optimised stage `[M]` (why: [08-leads-messaging, 2.5](08-leads-messaging.md)). Three timing rules for what the CRM sends: upload at least once a day, ideally in real time; events must be stamped after the lead's creation time; a backfill reaches back up to 7 days `[M]`. For events that happen outside the CRM (for example a signed paper contract), the route is the Conversions API to a dataset; the standalone Offline Conversions API was announced for discontinuation in May 2025, so nothing new should be built on it `[M]` (why: [02-signals, 2.14](02-signals.md)). *Our check `[I]`:* open the CRM, take 20 signed contracts and list the days from lead to signature; if most fall beyond 28 days, no later stage can be optimised and the plan is the standard goal with a quality sheet."
+  - id: "L8"
+    title: "The lead-quality loop"
+    next: null
+    tags: ["M", "I", "P"]
+    refers_to: []
+    see:
+      - module: "08-leads-messaging"
+        section: "2.6"
+      - module: "08-leads-messaging"
+        section: "2.11"
+      - module: "11-diagnostics"
+        section: "2.2 and 2.14"
+      - module: "08-leads-messaging"
+        section: "2.7"
+    text: |-
+      Meta has no single measure of lead quality; the "Qualified leads" metric in Ads Manager is an estimate built from your own CRM events `[M]` (why: [08-leads-messaging, 2.6](08-leads-messaging.md)). So the loop is the business's own:
+
+      [table 1]
+
+      *Worked.* At USD 30 per lead, a 50% qualify rate and a 20% sign rate: cost per qualified lead = 30 ÷ 0.5 = USD 60; cost per signed contract = 30 ÷ (0.5 × 0.2) = USD 300, against USD 720 of gross profit per contract, so the margin is USD 420 per contract `[I]`.
+
+      *When quality drops (qualify rate falls from 50% to 30%, cost per lead unchanged at 30).* Value per lead becomes 0.3 × 0.2 × 720 = USD 43.20; profit per lead falls from 72 − 30 = 42 to 43.20 − 30 = USD 13.20; cost per qualified lead rises from 60 to 100 `[I]`. Check in this order, cheapest first (the order of [11, 2.2 and 2.14](11-diagnostics.md)): (1) is the CRM sending events and are the stage definitions unchanged (a measurement change, not a real change); (2) did follow-up slow down; (3) did the form change (a new form or a new question changes the filter); (4) did a new creative bring a different audience; (5) did delivery drift towards a cheap segment (one practitioner reports Advantage+ sending budget to cheap leads from people aged 65 and over, and an age maximum inside Advantage+ audience is only a suggestion `[P]`); (6) only then change the goal or the form. Group the changes into one edit and log it `[M]` `[I]` (why: [11-diagnostics, 2.2 and 2.14](11-diagnostics.md), [08-leads-messaging, 2.7](08-leads-messaging.md)).
+    tables:
+      - columns: ["What", "Why", "How often"]
+        rows:
+          - ["Send lead, qualified and signed (and any stage in between) with the lead ID", "At least two stages including the raw lead are required, three or more recommended `[M]`", "Daily upload"]
+          - ["Check match coverage (at least 60% of leads with matching events) and the Diagnostics tab", "Missing events starve the goal `[M]`", "Weekly"]
+          - ["Compute cost per qualified lead = cost per lead ÷ qualify rate, and cost per signed contract = cost per lead ÷ (qualify rate × sign rate)", "The only honest yardstick; two ad sets with the same cost per lead can differ in quality `[I]`", "Weekly, on leads at least 14 days old"]
+          - ["Check how quickly the phone follow-up happens", "If the stage sent back depends on slow follow-up, the system learns from a weaker, delayed picture; Meta publishes no study of speed against outcome `[I]` (why: [08-leads-messaging, 2.11](08-leads-messaging.md))", "Weekly"]
+revisit_if: ["Meta settles which lead sources the qualified-leads goal accepts, or publishes a single learning period (today its pages give 2 to 4 weeks and 1 to 2 months).", "Meta removes or changes the 200-leads-a-month guide or the 1% to 40% band for the optimised stage.", "Meta documents lead value optimisation requirements that include leads on the general page.", "A holdout shows that many of the leads would have contacted the business anyway.", "The qualify rate or the sign rate moves by more than a third of its value, which moves the break-even cost per lead.", "Special ad category definitions change, or the offer changes."]
+sources: "T08 official#F1–F9, F14, F16, F20, F26, F28, F30, F36–F41, F73, F102, F133, F143, F162; T08 official-dev#F35–F37, F58–F99; T03 official#F186–F195; T12 official#F38–F41, F120; T04 official#F8–F14, F40–F44, F98–F99; practitioner#F1–F3, F80, F111, F119."
+facts: ["v1-T08-official-F1-S22", "v1-T08-official-F2-S22", "v1-T08-official-F3-S22", "v1-T08-official-F4-S22", "v1-T08-official-F5-S22", "v1-T08-official-F6-S22", "v1-T08-official-F7-S22", "v1-T08-official-F8-S22", "v1-T08-official-F9-S22", "v1-T08-official-F14-S1", "v1-T08-official-F16-S1, S14", "v1-T08-official-F20-S7", "v1-T08-official-F26-S2", "v1-T08-official-F28-S2", "v1-T08-official-F30-S2", "v1-T08-official-F36-S15", "v1-T08-official-F37-S18", "v1-T08-official-F38-S21", "v1-T08-official-F39-S16", "v1-T08-official-F40-S17", "v1-T08-official-F41-S17", "v1-T08-official-F73-S22, S5", "v1-T08-official-F102-S39", "v1-T08-official-F133-S51", "v1-T08-official-F143-S60", "v1-T08-official-F162-S78", "v1-T08-official-dev-F35-S9", "v1-T08-official-dev-F36-S9", "v1-T08-official-dev-F37-S8", "v1-T08-official-dev-F58-S13", "v1-T08-official-dev-F59-S13", "v1-T08-official-dev-F60-S13", "v1-T08-official-dev-F61-S13", "v1-T08-official-dev-F62-S13", "v1-T08-official-dev-F63-S13", "v1-T08-official-dev-F64-S13", "v1-T08-official-dev-F65-S13", "v1-T08-official-dev-F66-S13", "v1-T08-official-dev-F67-S13", "v1-T08-official-dev-F68-S13", "v1-T08-official-dev-F69-S13", "v1-T08-official-dev-F70-S13", "v1-T08-official-dev-F71-S13", "v1-T08-official-dev-F72-S14, S15", "v1-T08-official-dev-F73-S14", "v1-T08-official-dev-F74-S14", "v1-T08-official-dev-F75-S14", "v1-T08-official-dev-F76-S14, S15", "v1-T08-official-dev-F77-S14", "v1-T08-official-dev-F78-S15", "v1-T08-official-dev-F79-S15", "v1-T08-official-dev-F80-S15", "v1-T08-official-dev-F81-S15", "v1-T08-official-dev-F82-S15", "v1-T08-official-dev-F83-S15", "v1-T08-official-dev-F84-S15", "v1-T08-official-dev-F85-S15", "v1-T08-official-dev-F86-S15, S13", "v1-T08-official-dev-F87-S13", "v1-T08-official-dev-F88-S13", "v1-T08-official-dev-F89-S13", "v1-T08-official-dev-F90-S13", "v1-T08-official-dev-F91-S16", "v1-T08-official-dev-F92-S17", "v1-T08-official-dev-F93-S17", "v1-T08-official-dev-F94-S17", "v1-T08-official-dev-F95-S17", "v1-T08-official-dev-F96-S17", "v1-T08-official-dev-F97-S17", "v1-T08-official-dev-F98-S17", "v1-T08-official-dev-F99-S17", "v1-T03-official-F186-S27", "v1-T03-official-F187-S27", "v1-T03-official-F188-S27", "v1-T03-official-F189-S27", "v1-T03-official-F190-S28", "v1-T03-official-F191-S28", "v1-T03-official-F192-S29", "v1-T03-official-F193-S29", "v1-T03-official-F194-S29", "v1-T03-official-F195-S29", "v1-T12-official-F38-S7", "v1-T12-official-F39-S7", "v1-T12-official-F40-S7", "v1-T12-official-F41-S7", "v1-T12-official-F120-S45", "v1-T04-official-F8-S5", "v1-T04-official-F9-S5", "v1-T04-official-F10-S5", "v1-T04-official-F11-S5", "v1-T04-official-F12-S5", "v1-T04-official-F13-S5, S3, S1", "v1-T04-official-F14-S1, S4, S5", "v1-T04-official-F40-S9", "v1-T04-official-F41-S9", "v1-T04-official-F42-S9", "v1-T04-official-F43-S10", "v1-T04-official-F44-S10", "v1-T04-official-F98-S20", "v1-T04-official-F99-S20"]
+facts_not_found: []
