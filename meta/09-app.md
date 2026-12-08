@@ -83,7 +83,7 @@ No Ads Manager screen was observed for this topic; every Ads Manager path below 
 - Sending sensitive personal data in app events; Meta's Business Tools Terms forbid it `[M]`.
 - Using a URL where an app ID is required; see section 4.
 
-Sources: T09 official#F20, F33–F35, F37, F60, F65, F69, F73–F77, F81, F91–F92, F99, F106–F109, F119, F121, F128, F131; official-dev#F5.
+Sources: F1–F25; F26.
 
 ### 2.2 The App promotion objective: objective, conversion location, performance goal
 
@@ -105,7 +105,7 @@ Sources: T09 official#F20, F33–F35, F37, F60, F65, F69, F73–F77, F81, F91–
 
 **Common mistake.** Treating "App promotion" and "iOS 14+ campaign" as two campaign types. The second is the same objective aimed at a group of people, with extra rules (2.6).
 
-Sources: T09 official#F68, F89–F90, F123–F125, F127, F129; official-dev#F11–F12; changelog#F2, F3, F8, F32, F49, F58; T03 official#F290–F293.
+Sources: F27–F34; F35, F36; F37–F42; F43–F46.
 
 ### 2.3 Advantage+ app campaigns and what remains manual
 
@@ -132,7 +132,7 @@ Whether other legacy campaigns were paused is not stated. The developer pages th
 
 **Decision it drives.** For iOS 14.5+ there is no decision between manual and Advantage+ to make; elsewhere the choice is yours and the only comparisons available are practitioner reports (section 3).
 
-Sources: T09 official#F93, F115–F116, F120, F125, F127, F138; official-dev#F9; changelog#F6, F26, F30, F41, F68.
+Sources: F47–F50, F32, F33, F51; F52; F53–F57.
 
 ### 2.4 Optimising for installs, app events or value
 
@@ -191,7 +191,7 @@ Meta's general statement is that an ad set usually leaves the learning phase aft
 
 **Common mistakes.** Optimising for a rare event with a small budget and then splitting it across several ad sets; sending value-less purchase events to a value goal; expecting 28-day windows on events that do not support them.
 
-Sources: T09 official#F19–F32, F58–F62, F64–F67, F111, F118, F135–F137, F140, F146–F151; official-dev#F11; changelog#F29.
+Sources: F58, F1, F59–F72, F6, F73–F75, F7, F76–F89; F35; F90.
 
 ### 2.5 Why iOS is different
 
@@ -201,7 +201,7 @@ Sources: T09 official#F19–F32, F58–F62, F64–F67, F111, F118, F135–F137, 
 
 **AdAttributionKit.** No Meta page read for this module mentions Apple's AdAttributionKit, Apple's newer attribution framework. Whether, when and how Meta supports it is not stated in any Meta page read for this module; section 5.
 
-Sources: T09 official#F13, F86–F87, F112–F113.
+Sources: F91–F95.
 
 ### 2.6 SKAdNetwork, explained from zero
 
@@ -230,7 +230,7 @@ Sources: T09 official#F13, F86–F87, F112–F113.
 
 **Common mistakes.** Judging a SKAN campaign on its first two days; changing the conversion-value map or promoted object mid-flight; defining the same event name differently in SKAN and AEM, which makes the two sets of numbers differ `[A]` (a Meta AI answer; consistent with the idea that definitions must match but not confirmed by a Meta page).
 
-Sources: T09 official#F1–F16, F63–F64, F83–F87, F112–F117, F142; practitioner#F78–F81, F84–F85.
+Sources: F96–F107, F91, F108–F111, F75, F112–F114, F92–F95, F115, F48, F49, F116, F117; F118–F123.
 
 ### 2.7 Aggregated Event Measurement for apps
 
@@ -248,7 +248,7 @@ Sources: T09 official#F1–F16, F63–F64, F83–F87, F112–F117, F142; practit
 
 **Common mistakes.** Not testing deep link verification; treating AEM and SKAN as complementary in one campaign (a campaign uses one); relying on the old eight-event limit when configuring.
 
-Sources: T09 official#F17, F50, F62–F63, F82, F142–F145, F146, F150.
+Sources: F124, F125, F74, F111, F126, F117, F127–F129, F84, F88.
 
 ### 2.8 Measurement partners, and why numbers differ
 
@@ -260,7 +260,7 @@ Sources: T09 official#F17, F50, F62–F63, F82, F142–F145, F146, F150.
 
 **Duplicate events when both Meta's SDK and an MMP send events.** The practitioner check for duplicate events when both send is in section 3.
 
-Sources: T09 official#F99–F105; changelog#F7, F54, F62.
+Sources: F17, F130–F135; F136–F138.
 
 ### 2.9 Deep links and deferred deep links
 
@@ -278,7 +278,7 @@ Sources: T09 official#F99–F105; changelog#F7, F54, F62.
 
 **Common mistakes.** Using deep links to attribute installs; forgetting that a deferred deep link needs the SDK; skipping deep link verification where AEM needs it.
 
-Sources: T09 official#F9, F39–F51, F78–F82, F103, F105, F139, F152; official-dev#F14, F17.
+Sources: F104, F139–F149, F125, F150–F153, F14, F126, F133, F135, F154, F155; F156, F157.
 
 ### 2.10 Re-engagement, catalogue ads for apps, web-to-app
 
@@ -288,13 +288,13 @@ Sources: T09 official#F9, F39–F51, F78–F82, F103, F105, F139, F152; official
 
 **Web-to-app.** Meta's pages read describe nothing on web-to-app flows (an ad sends people to a web page, which sends them on to the app or store); everything known comes from vendors and posts (sections 3 and 4).
 
-Sources: T09 official#F53–F57, F127, F129, F132–F134; official-dev#F1–F4, F6–F8, F10, F18; changelog#F12; T05 official#F53.
+Sources: F158–F162, F33, F34, F163–F165; F166–F174; F175; F176.
 
 ### 2.11 Creative for app ads
 
 Meta's statements `[M]`: mobile install ads support photo, video, carousel and Playable; mobile engagement ads support photo, video and carousel (not Playable). Meta recommends using the maximum number of creatives: up to 50 unique images or videos at a time, up to 5 primary texts and up to 5 headlines, and bulk creation of up to 50 ads. Meta recommends changing creative 2–4 times a month to sustain performance. Guidance for install ads: show the device, show numbers and statistics, show what the app does, use a clear call to action, test video against images. Call-to-action types for apps include INSTALL_MOBILE_APP, USE_MOBILE_APP, DOWNLOAD, SHOP_NOW, LEARN_MORE and SIGN_UP. The 50-ads-per-ad-set limit and the creative testing mechanics are in [06-creative](06-creative.md).
 
-Sources: T09 official#F38–F39, F94–F95, F130; official-dev#F13–F15.
+Sources: F177, F139, F178–F180; F181, F156, F182.
 
 ## 3. Practitioner evidence
 
@@ -315,7 +315,7 @@ Meta's figures as reported by trade press and vendors; Meta's own page for each 
 | Trade press relaying Meta (the requirement is attributed to Meta by Adapty) | Advertisers sending predicted lifetime value must meet conversion-volume and prediction-quality requirements, and predictions must differ meaningfully between customers | Vendor-relayed | Adds to the "other optimisations" line in 2.4 |
 | Trade press, June 2025, relaying Meta | Value rules launched with the value-optimisation expansion; placement-specific bidding control added July 2025 | Needs official check | Adds; the Meta page for value rules was not read |
 
-Sources: T09 practitioner#F27–F32, F50, F93; practitioner#F28 merged with U28, U29.
+Sources: F183–F190; F184 merged with U28, U29.
 
 ### 3.2 Advantage+ app campaigns versus manual
 
@@ -331,7 +331,7 @@ Evidence amounts to vendor playbooks and a few experiments, none of them recent 
 | Adapty (vendor), February–March 2026 | In creative discovery start with manual install campaigns; test about 200 creatives on Android install campaigns, then about 10 winners on iOS | Playbook; no results shown | Consistent only for Android or low-spend cases |
 | Adapty Q3 2026 report | Has an Advantage+ versus manual section | Numbers not in the public preview | Gap |
 
-Sources: T09 practitioner#F8–F13, F24–F26, F53–F55, F71, F100–F102; practitioner#F7.
+Sources: F191–F206; F207.
 
 ### 3.3 Optimisation depth, event choice and volume
 
@@ -350,7 +350,7 @@ Practitioners agree with Meta's general direction: pick the deepest event with e
 | RocketShip (agency), March 2026 | ROAS goal: start 10–20% below recent ROAS; with no history start with highest value; wait at least 7 days after an adjustment; access to value optimisation can take a few weeks after thresholds are met | Agency; the first part is Meta's guidance relayed | Agrees with 2.4 |
 | RocketShip and Adapty, 2026 | Scale about 20% every 1–3 days when numbers have been stable 3–7 days; or 50–100% a week when cohort economics hold; seven consecutive 20% steps multiply budget by about 3.58 | Rule of thumb; arithmetic checked: 1.2⁷ ≈ 3.58, so USD 100 becomes about USD 358 `[I]` | Meta publishes no step size (see [11-diagnostics](11-diagnostics.md)) |
 
-Sources: T09 practitioner#F17–F18, F45–F51, F65–F70, F89–F92, F94, F96.
+Sources: F208–F214, F189, F215–F227.
 
 ### 3.4 iOS measurement, SKAdNetwork and what the reports can show
 
@@ -367,7 +367,7 @@ Sources: T09 practitioner#F17–F18, F45–F51, F65–F70, F89–F92, F94, F96.
 | AppsFlyer, 2022, dated | AEM allowed up to eight prioritised events per domain, each received by Meta in the past 90 days; deferred deep linking not available for iOS 14+ install campaigns | Dated; web-era rules | Superseded in part by the notes in 2.7 and 2.9 |
 | Airbridge, October 2024 | Provided AEM attribution data for events collected on or after 10 October 2024; with AEM on, both SKAN and AEM data are collected and Meta iOS campaigns may show higher reported performance | MMP integration date, not a Meta change | Adds |
 
-Sources: T09 practitioner#F14–F16, F33–F36, F39, F56–F59, F73, F82–F86.
+Sources: F228–F242, F122, F123, F243.
 
 ### 3.5 Why Meta's, the MMP's and your own numbers differ
 
@@ -383,7 +383,7 @@ Sources: T09 practitioner#F14–F16, F33–F36, F39, F56–F59, F73, F82–F86.
 
 **Worked example of the gap rule** `[I]`: Meta reports 500 installs and the MMP 430. The gap is (500 − 430) ÷ 500 = 14%, inside the 10–20% range that one vendor calls normal; at 400 the gap would be 20%, the edge of the range. This is not a Meta tolerance.
 
-Sources: T09 practitioner#F35–F44, F59, F73, F88; practitioner#F40.
+Sources: F233, F234, F244, F245, F235, F246–F250, F239, F240, F251; F246.
 
 ### 3.6 Costs, benchmarks and subscription-app economics
 
@@ -402,7 +402,7 @@ No Meta benchmark exists in the sources. The vendor figures below use different 
 
 **Worked example of the commission effect** `[I]`: a USD 10 subscription payment nets USD 7.00 after a 30% commission and USD 8.50 after 15%; the same ad cost therefore returns about 21% more at the lower rate (8.50 ÷ 7.00 = 1.21).
 
-Sources: T09 practitioner#F2–F7, F21, F60–F65, F74, F92, F95–F98.
+Sources: F252–F256, F207, F257–F262, F216, F263, F225, F264, F227, F265, F266.
 
 ### 3.7 Web-to-app
 
@@ -413,7 +413,7 @@ Sources: T09 practitioner#F2–F7, F21, F60–F65, F74, F92, F95–F98.
 | Adapty (vendor), March 2026 | Web-to-app flows exist that can give better attribution than AEM | No test or data | Unverified |
 | Admiral and RevenueCat | Run web and app routes in parallel with a holdout | Neither publishes results | Method suggestion |
 
-Sources: T09 practitioner#F75, F104–F106.
+Sources: F267–F270.
 
 ### 3.8 Creative and operating rules of thumb for app advertisers
 
@@ -423,7 +423,7 @@ Sources: T09 practitioner#F75, F104–F106.
 | Adapty, June 2026 | Most Meta creatives last about 2–3 weeks at typical spend; signs are falling click-through rate, flat or rising CPM, prospecting frequency above 2.5–3 and rising cost per acquisition | Vendor | Meta's own advice is 2–4 changes a month (2.11) |
 | Adapty, June 2026 | Allow 5–7 days before judging after changes; after a few hundred dollars with zero purchases, check cost per install, paywall and onboarding | Rule of thumb | Meta's learning figure is the only anchor (2.4) |
 
-Sources: T09 practitioner#F6, F91, F93.
+Sources: F256, F224, F190.
 
 ## 4. Field hypotheses (untested)
 
@@ -453,7 +453,7 @@ Everything here is a claim to test, not advice. Where a claim contradicts a Meta
 | Branch (vendor), 2021 (historical, not current) | Effective tracking rate 25.6% (September 2021), opt-in 31.9% for apps showing the prompt, 89% of iOS devices on 14.5+ by 22 September 2021 | Not applicable | Historical; opt-in figures are not comparable across months |
 | Recorded Meta announcement, February 2021 | Meta announced changes to its Marketing API, Ads Insights API, SDKs and ad platform to align with Apple's tracking prompt, with separate guidance for app advertisers and developers | Read Meta's page | Meta's own announcement, recorded in a post |
 
-Sources: T09 social#F1–F7, F9–F13, F15–F20, F22–F23, F26–F34, F35–F37, F39–F40, F42–F47, F51–F57.
+Sources: F271–F317.
 
 ### 4.2 Answers from Meta's AI business assistant `[A]`
 
@@ -478,7 +478,7 @@ These are answers to questions put to Meta's AI assistant on 30 November 2026. N
 | Same | For value optimisation use at least 8 value ranges when 50–70% of budget is on Maximise Value and 16 when 70% or more | Check Events Manager's value-set screen | Meta's page gives a minimum of four ranges; the 8/16 figures are unconfirmed |
 | Same | Advantage+ app campaigns cannot be filtered in Ads Manager, so name them clearly | Try the filter | Unconfirmed |
 
-Sources: T09 meta-ai#F1–F2, F6–F15, F17–F28, F31, F37, F40–F44; meta-ai-extra#F1–F2.
+Sources: F318–F348; F349, F350.
 
 ### 4.3 AI summaries of creator videos `[A]` over `[S]`
 
@@ -503,7 +503,7 @@ These come from AI summaries (NotebookLM or a video "Ask" feature) of creator vi
 | Creator, via AI summary | Target tier-1 countries (US, Canada, UK, Australia, New Zealand); US traffic is the most expensive on Meta and TikTok | Compare cost per install by country | Meta publishes no country benchmark |
 | Creator, via AI summary | Apple's tracking prompt should appear at the first app open | Not testable through Meta | An Apple rule |
 
-Sources: T09 youtube#F1–F126 (selected: F8–F12, F16–F20, F22–F23, F26–F34, F36–F39, F43–F50, F52–F55, F57–F67, F69–F82, F85–F91, F93–F103, F106–F115, F119–F126); T03 official#F290–F293.
+Sources: F351–F448; F43–F46.
 
 ## 5. What is not known
 

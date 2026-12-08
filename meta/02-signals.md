@@ -98,7 +98,7 @@ Two documented facts make this concrete. First, Meta states that sending events 
 
 **Common mistakes.** Treating the Pixel installation as "done" because some events show up; judging an ad set before checking that the counted events are complete; assuming a lost event can be recovered later (see 2.16 and section 5 on backfilling).
 
-Sources: T02-A official#F1–F2, F45, F123–F124, F167; T02-B official#F123, F124; engineering#F1–F7; rulings C4 (T1); module 01.
+Sources: F1–F6; F4, F5; F7–F13; rulings C4 (T1); module 01.
 
 ### 2.2 The Meta Pixel
 
@@ -120,7 +120,7 @@ Sources: T02-A official#F1–F2, F45, F123–F124, F167; T02-B official#F123, F1
 
 **Common mistakes.** Installing the Pixel on some pages only; adding events both by hand and through a codeless tool without checking the result (section 4); sending a Purchase event without `value` and `currency`.
 
-Sources: T02-A official#F14, F172–F174, F228, F241–F242, F270, F279, F287–F289, F288; official-dev-gateway#F67; official-dev-capi#F81, F210.
+Sources: F14–F25; F26; F27, F28.
 
 ### 2.3 Standard events and their parameters
 
@@ -167,7 +167,7 @@ Custom properties (your own keys) can be added to events to define audiences; ke
 
 **Common mistakes.** Omitting `value` or `currency` on Purchase; sending `content_ids` without a matching `content_type`; reading ViewContent as proof the person saw a product.
 
-Sources: T02-A official#F25–F42, F172–F180, F248; official-dev-capi#F46–F54.
+Sources: F29–F46, F15–F17, F47–F53; F54–F62.
 
 ### 2.4 Custom events and custom conversions
 
@@ -196,7 +196,7 @@ Sources: T02-A official#F25–F42, F172–F180, F248; official-dev-capi#F46–F5
 
 **Common mistakes.** Using "URL equals" with a URL that carries tracking parameters; using the same custom conversion for two different goals; deleting one still used by an active ad set.
 
-Sources: T02-A official#F172, F175–F178, F207–F217, F229–F234; changelog#F47.
+Sources: F15, F47–F50, F63–F79; F80.
 
 ### 2.5 Datasets
 
@@ -216,7 +216,7 @@ Sources: T02-A official#F172, F175–F178, F207–F217, F229–F234; changelog#F
 
 **Common mistakes.** Relinking an app to a different dataset ID without expecting the totals to change; sharing a custom conversion without giving access to the dataset behind it.
 
-Sources: T02-A official#F3, F144, F149, F218, F237–F240, F265, F282–F283; official-dev-capi#F66, F85–F86, F90, F164; ui#UI4-F1; T02-B official#F144–F145.
+Sources: F81–F91; F92–F96; F97; F82, F98.
 
 ### 2.6 The Conversions API: what it is, why it exists, and the four setup options
 
@@ -269,7 +269,7 @@ Meta's page that says which advertisers are offered the one-click option was not
 
 **Common mistakes.** Running two server routes and the Pixel with no shared event ID (2.10); assuming "one-click" removes the need to check deduplication; treating hosting cost as zero for the Gateway.
 
-Sources: T02-A official#F1–F9, F45, F153–F158, F163–F171, F186, F198, F244–F246, F259, F284; official-dev-capi#F66, F75–F78, F100, F102, F105, F121, F127, F205–F209; official-dev-gateway#F1–F31, F33–F39, F55, F67–F68; youtube#F1, F4, F5; practitioner#F10, F38–F40, F125; ui#UI4-F2–F5; changelog (dated list in T02-A cluster 3).
+Sources: F1, F2, F81, F99–F104, F3, F105–F114, F6, F115–F125; F92, F126–F139; F140–F178, F26, F179; F180–F182; F183–F187; F188–F191; changelog (dated list in T02-A cluster 3).
 
 ### 2.7 What a server event contains
 
@@ -306,7 +306,7 @@ Website events through the API need `client_user_agent`, `action_source` and `ev
 
 **Common mistakes.** Sending an `event_time` older than 7 days; omitting `event_source_url` on website events; hashing `fbp`, `fbc` or the IP address; changing the case of `fbc`.
 
-Sources: T02-A official#F66–F88, F251, F265, F284; official-dev-capi#F1–F18, F46–F61, F66–F68, F72–F74, F86–F87, F118, F128, F138, F181–F196, F206, F214–F217, F229.
+Sources: F192–F215, F89, F125; F216–F233, F54–F62, F234–F240, F92, F241–F245, F94, F246–F265, F136, F266–F270.
 
 ### 2.8 Telling Meta who the event is about: customer information, hashing, fbp, fbc
 
@@ -354,7 +354,7 @@ Offline events use different names (`email`, `phone`, `gen`, `zip`) `[M]`. Not h
 
 **Common mistakes.** Hashing `fbp`, `fbc` or the IP address; lowercasing `fbc`; sending phone numbers without country codes; sending placeholder email or phone values (2.11); relying on `external_id` alone for customer-file audiences.
 
-Sources: T02-A official#F63–F64, F66, F69–F70, F89–F112, F147, F252, F269; official-dev-capi#F19–F44, F120, F122, F181–F196, F231; T02-B official#F99–F106, F254.
+Sources: F271, F272, F192, F195, F196, F273–F299; F300–F327, F250–F265, F328; F283–F290, F329.
 
 ### 2.9 Timing: how fast events should arrive
 
@@ -380,7 +380,7 @@ Meta describes three bands: the recommended time frame (best results), the maxim
 
 **Common mistakes.** Treating the maximum window as the target; batching events for convenience without checking freshness.
 
-Sources: T02-A official#F50, F123–F130, F255; official-dev-capi#F101.
+Sources: F330, F4, F5, F331–F337; F338.
 
 ### 2.10 Deduplication: counting one purchase once
 
@@ -410,7 +410,7 @@ Result: one Purchase is counted. The two copies differ by less than 5 minutes, s
 
 **Common mistakes.** Using a random ID on the server and a different random ID in the browser; sending the ID from only one side; dropping the server event's `event_name` into a different casing or naming scheme; assuming a platform route is deduplicated without looking (Shopify posters report duplicates on the official app route, a Gateway practitioner says it is automatic on the Shopify route; both are anecdotes, section 4).
 
-Sources: T02-A official#F11–F23, F47, F73, F79, F151, F193–F194, F250, F266; official-dev-capi#F3, F9, F80–F84, F88–F89, F92–F93, F121, F171, F212, F249; official-dev-gateway#F8.
+Sources: F339–F341, F14, F342–F351, F199, F205, F352–F356; F218, F224, F357, F27, F358–F364, F133, F365, F366; F147.
 
 ### 2.11 Event Match Quality, advanced matching, coverage, freshness, diagnostics and test events
 
@@ -457,7 +457,7 @@ A 2026 best-practice page (updated 2026-06-28) names email, client IP address, f
 
 **Common mistakes.** Chasing a score without looking at which events carry it (a Purchase with weak match keys matters more than a PageView); reading Test Events as proof of correctness (it shows arrival, not completeness or deduplication); leaving `test_event_code` in production.
 
-Sources: T02-A official#F46, F48, F59–F64, F131–F142, F159–F160, F183–F184, F189–F195, F235–F236, F253, F257–F258, F267–F268, F270, F278, F280–F281, F286, F290; official-dev-capi#F34, F62–F65, F69, F108–F117, F119, F123; official-dev-gateway#F33–F39, F69; rulings A-C1–C3, A-C8–C9.
+Sources: F367–F372, F271, F272, F373–F392, F353, F354, F393–F400, F21, F401–F405; F315, F406–F422; F171–F177, F423; rulings A-C1–C3, A-C8–C9.
 
 ### 2.12 Aggregated Event Measurement, then and now
 
@@ -479,7 +479,7 @@ Sources: T02-A official#F46, F48, F59–F64, F131–F142, F159–F160, F183–F1
 
 **Common mistakes.** Following older guides that rank eight events; assuming domain verification is needed for event setup; believing AEM replaces SKAdNetwork (a vendor says it does not; Meta pages say each campaign uses one or the other).
 
-Sources: T02-B official#F54–F57, F113–F122, F199–F201, F271–F275, F301–F314, F319; practitioner#F28–F31, F36–F37, F64–F65, F117–F118; T09 ruling C3.
+Sources: F424–F460; F461–F470; T09 ruling C3.
 
 ### 2.13 On-device measurement ("Measure conversions on customer devices")
 
@@ -505,7 +505,7 @@ Sources: T02-B official#F54–F57, F113–F122, F199–F201, F271–F275, F301�
 
 **Common mistakes.** Reading a rise in reported conversions after the setting starts as a performance gain without comparing against orders; assuming it is active in the EU and UK; assuming it needs a new API integration (a vendor reading says it does not; Meta's page does not say).
 
-Sources: rulings 0.1; T02-B official#F291–F299; practitioner#F1–F8, F66–F70, F72, F86–F88, F102–F103; meta-ai#F1–F2, F26.
+Sources: rulings 0.1; F471–F479; F480–F498; F499–F501.
 
 ### 2.14 Offline and CRM events
 
@@ -551,7 +551,7 @@ Sources: rulings 0.1; T02-B official#F291–F299; practitioner#F1–F8, F66–F7
 
 **Common mistakes.** Sending only the final sale and not the middle stages; losing the Lead ID or click ID when the CRM merges contacts (a vendor recommends storing the `fbclid` on the contact at lead creation `[P]`); expecting the offline column to equal the rows uploaded (match quality and windows differ).
 
-Sources: rulings A-C7, A-C11–C12, A-C28, B-C8–C11; T02-B official#F137, F141–F152, F168, F196–F197, F218–F225, F290; official-dev-capi#F85, F91–F96, F124, F129–F152, F166–F167; official-dev-gateway#F42–F43, F66; changelog#F5.
+Sources: rulings A-C7, A-C11–C12, A-C28, B-C8–C11; F379, F383, F384, F502, F82, F98, F503, F297, F504, F83, F505, F352, F506, F115, F507, F508, F84, F509–F515, F405; F93, F516, F363, F364, F517–F529, F249, F530–F545; F546–F548; F549.
 
 ### 2.15 Consent, Limited Data Use, first-party cookies, page and product information, sensitive data
 
@@ -584,7 +584,7 @@ Sources: rulings A-C7, A-C11–C12, A-C28, B-C8–C11; T02-B official#F137, F141
 
 **Common mistakes.** Sending server events for people who declined consent; leaving LDU out of server events while setting it in the Pixel, or the reverse (a vendor says a server event can override a browser restriction when settings differ `[P]`); putting sensitive terms in URLs or event names.
 
-Sources: T02-B official#F65, F81–F83, F100–F107, F132, F160–F165, F175, F202–F206, F226–F227, F254, F263–F264, F277; official-dev-capi#F12–F14, F44, F70, F105, F193; changelog#F43, F47; rulings B-C14–C16, A-C19–C20.
+Sources: F550, F207–F209, F284–F291, F374, F386, F551, F552, F111–F113, F47, F553–F559, F329, F560–F562; F227–F229, F325, F563, F132, F262; F564, F80; rulings B-C14–C16, A-C19–C20.
 
 ### 2.16 Signal loss and modelled conversions
 
@@ -608,7 +608,7 @@ Sources: T02-B official#F65, F81–F83, F100–F107, F132, F160–F165, F175, F2
 
 **Common mistakes.** Quoting a vendor "30–60% of conversions are missed" figure as fact; assuming Meta backfills lost events (no Meta page says it does, and posters say it does not).
 
-Sources: T02-B official#F45, F123–F124, F273; official-dev-capi#F100, F121, F210; engineering#F8–F17; practitioner#F14, F144–F147; meta-ai#F10–F11; T10 official#F20–F23.
+Sources: F3–F5, F443; F130, F133, F28; F565–F574; F575–F579; F580, F581; F582–F585.
 
 ### 2.17 A signal-health checklist
 
@@ -674,7 +674,7 @@ Two rules apply to any server route. Give every order its own `event_id`: Meta's
 
 **Common mistakes.** Assuming that a click-through to a mini app is recorded as a purchase; sending `website` as the `action_source` for an event that did not happen on a page; reusing one `event_id` for different orders; reading Meta's 11% purchase gain as a promise for any account.
 
-Sources: T14 official#F1–F7, F15–F16, F29, F32–F34, F38–F43; practitioner#F34–F38.
+Sources: F586–F604; F605–F609.
 
 ## 3. Practitioner evidence
 
@@ -693,7 +693,7 @@ Evidence amounts to: trade press and vendors report two 2026 automation changes 
 | Vaizle, 2026 | Automatic Events do not replace the API, do not guarantee events when consent, browser limits or blockers stop the Pixel, and are not optimisation events by themselves | vendor | agrees with 2.2 and 2.6 |
 | Aimerce, 2026 | Landing Page Views were affected by a Pixel reporting bug from 2026-01-06 to 2026-01-14 (fixed 2026-01-13); the share of events with `fbc` dipped slightly then recovered across 1,000+ brands | vendor; aggregated, no method; Meta has not confirmed | adds |
 
-Sources: T02-A practitioner#F9, F41, F73, F126–F130, F132, F134, F167, F182–F190; T02-B practitioner#F127–F130, F187–F190.
+Sources: F610–F629; F614–F617, F626–F629.
 
 ### 3.2 Conversions API: setup options and benefit claims
 
@@ -713,7 +713,7 @@ Evidence amounts to: vendors describe the setup options with their own products 
 | Usercentrics (consent vendor) | its "Meta Signals Gateway" is a hosted, no-code layer joining website, CRM and offline sources; Pixel plus API leaves fragmented data with inconsistent deduplication | vendor; no data | the description differs from Meta's own definition of Signals Gateway (a self-hosted product in the business's cloud) |
 | Stape (vendor) | Meta Signals Gateway needs working Meta web tracking first | vendor; Meta's page lists Pixel-based pipelines but not this prerequisite | unverified |
 
-Sources: T02-A practitioner#F10, F38–F42, F48, F52–F55, F61–F63, F112–F114, F119, F125, F143; T02-B practitioner#F42, F143, F119.
+Sources: F183–F186, F611, F630–F642, F187, F643; F630, F643, F642.
 
 ### 3.3 Parameters, click IDs, Apple and Safari
 
@@ -729,7 +729,7 @@ Evidence amounts to: vendors and one consultant agree that click IDs can be lost
 | Stape (vendor) | the cookies are first-party when the Pixel sets them; a custom subdomain for the server container makes them first-party and improves EMQ; Stape's own parameter priority table puts click ID and Facebook Login ID in the medium tier | vendor; layout of the table was ambiguous | partly disagrees with the Help Centre tiers in 2.11 |
 | Trackingplan (vendor) | normalise before hashing; keep `fbp`/`fbc` unhashed; richer keys on Purchase and Lead than on PageView; one unnamed source says hashed email alone lifts EMQ by up to 4 points | vendor; the lift is unsourced | the rules match Meta; the lift is unsupported |
 
-Sources: T02-A practitioner#F18–F25, F58, F73–F79, F93, F121, F123, F179; T02-B practitioner#F74–F79, F93, F179.
+Sources: F644–F652, F612, F653–F662; F653–F659, F662.
 
 ### 3.4 Deduplication, Event Match Quality and testing
 
@@ -749,7 +749,7 @@ Evidence amounts to: vendors repeat Meta's event-ID rule and add audit routines;
 | Angler AI (vendor) | A/B test in Ads Manager Experiments: one campaign optimising Purchase through a predictive API, one through a basic or advanced API; same budget; cost per website purchase as the metric; about two weeks | vendor; no results published | a method, not a finding |
 | Tracify (vendor) | dataset A/B test: two campaigns differing only in the conversion dataset; primary metric new-customer CPA; switch if at least 10% lower; at least one week of data; about 100 conversions per campaign; budget at least 2–3 times the expected CPA; Experiments tool and manual splits need about double budget | vendor; "90% confidence by default" and "no audience overlap" are unverified | adds a testing design; see [10-measurement](10-measurement.md) |
 
-Sources: T02-A practitioner#F18–F24, F49, F56–F57, F105–F108, F120–F123, F156, F173, F175; T02-B practitioner#F106–F109, F122, F148–F155.
+Sources: F644–F650, F663–F670, F660, F671, F661, F672–F674; F667–F669, F675, F671, F676–F683.
 
 ### 3.5 Aggregated Event Measurement and on-device measurement
 
@@ -767,7 +767,7 @@ Evidence amounts to: practitioners date the web AEM simplification to May 2023, 
 | Stape and Aimerce (vendors), 2026 | reported CPA may fall and ROAS rise with no change in real sales; do not opt out by default; export Meta-attributed purchases beside paid orders by day; keep the API on; opt out only if numbers stop reconciling; Meta does not document how the device match interacts with server events | vendors | consistent with 2.13's "what follows" |
 | Captain Compliance, 2026-10-18 | four open questions: opt-out handling, what the on-device code reads, which identifier links a conversion to a campaign, sensitive sectors | question list | same gaps as section 5 |
 
-Sources: T02-B practitioner#F1–F8, F15–F16, F27–F37, F64–F66, F72, F86–F88, F102–F103, F117–F118; T02-B official#F199–F201.
+Sources: F480–F487, F684–F686, F461–F464, F687–F690, F465–F468, F488, F493–F498, F469, F470; F438–F440.
 
 ### 3.6 Offline and CRM events
 
@@ -782,7 +782,7 @@ Evidence amounts to: agencies describe operational routines for uploads; none gi
 | Creators (YouTube) | send only qualified leads back through the API, filter at form level; a workflow tool fires the event on a stage change; one creator enters a purchase value per won job (example USD 5,000); run "maximise leads" in month 1, then "qualified leads" in months 2–3 | creators' own funnels; no data | illustrations of 2.14 |
 | Make blog, Zapier, a Meta case study | 21%, about 9.5% and 8% lower cost per qualified lead in different cases | vendor snippets; the 21% and 9.5% are on Meta's Help page "About performance goals for lead ads" (undated, no method; see 08); not independent | Meta claim without method; the 8% is unsupported |
 
-Sources: T02-B practitioner#F89–F94, F138, F169–F181, youtube#F15–F20, F65–F70; T03 official#F193.
+Sources: F691–F694, F659, F695–F700, F673, F701, F674, F702–F704, F662, F705–F718; F719.
 
 ### 3.7 Consent, Limited Data Use, EU model and court items
 
@@ -800,7 +800,7 @@ Evidence amounts to: vendors describe how consent and the US-state flag behave i
 | Reported Meta DMA compliance report, March 2026 | a segment of EU users choosing less personalised ads gave about a 90% reduction in data signals used for targeting | secondhand; report not read | the only quantified signal effect of the EU option; unverified |
 | Researchers, June 2025 | Meta's Pixel script sent packets to localhost ports on Android despite Incognito Mode and permissions; reported stopped | secondhand | adds; not a claim about advertiser results |
 
-Sources: T02-B practitioner#F17, F43–F45, F76, F80–F83, F111, F116, F135, F139–F144, F159–F165, F191–F194.
+Sources: F720–F723, F655, F724–F734, F643, F576, F735–F745.
 
 ## 4. Field hypotheses (untested)
 
@@ -829,7 +829,7 @@ Each row is a hypothesis to test, not advice. `[S]` rows come from social posts 
 | Seufert, 2026-04-23 | Meta's April 2026 Pixel and API automation is an effort to expand Meta's optimisation into advertisers' own properties | none; opinion | not a Meta statement |
 | Merchant reply | Meta counts view-through conversions that Shopify never records, so counts never match exactly | compare Meta's attribution breakdown to store orders; see [10-measurement](10-measurement.md) | consistent with Meta counting view-through (10) |
 
-Sources: T02-A social#F7, F15, F17, F20–F26, F38–F39, F48–F50, F54–F56; youtube#F47, F50, F52, F55, F59, F62–F63, F76; T02-B social#F2–F7, F11–F12, F27–F32, F44, F46, F53, F55; youtube#F12, F17.
+Sources: F746–F763; F764–F771; F772–F776, F746, F777–F787, F762; F788, F709.
 
 ### 4.2 AI assistant answers `[A]`
 
@@ -849,7 +849,7 @@ Sources: T02-A social#F7, F15, F17, F20–F26, F38–F39, F48–F50, F54–F56; 
 | Same | missing `fbc` removes the direct link between a website action and an ad click; `fbp` alone is usable but `fbc` adds much stronger matching | compare match rates on events with and without `fbc` | consistent in spirit with the High tier for click ID (2.11); the wording is not Meta's |
 | Same | events are accepted up to 7 days after occurring for web, app and offline | as in 2.14 | conflates two rules: 7 days for `event_time`, 62 days for `physical_store` uploads |
 
-Sources: T02-A meta-ai#F3–F6, F12, F16–F18, F20–F21, F24–F25, F29; T02-B meta-ai#F1–F2, F10–F11, F13, F26–F29.
+Sources: F789–F801; F499, F500, F580, F581, F802, F501, F803, F804, F801.
 
 ## 5. What is not known
 

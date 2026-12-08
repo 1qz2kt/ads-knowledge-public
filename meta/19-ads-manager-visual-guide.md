@@ -66,7 +66,7 @@ The steps follow the order in which a beginner meets the screens: finding the to
 
 **Common mistakes.** Looking for a setting in Ads Manager that lives in Advertising settings or Events Manager (the account-wide minimum age and the dataset settings are examples); using the Business settings entry, which controls who has access, when you wanted Advertising settings, which controls how ads are built.
 
-Sources: T15 ui UI5-F33; T00 ui UI3-F18–F21; official#F140–F146.
+Sources: F1; F2–F5; F6–F12.
 
 #### 2.1.2 The campaigns table, the toolbar and the Meta AI assistant panel
 
@@ -87,7 +87,7 @@ Sources: T15 ui UI5-F33; T00 ui UI3-F18–F21; official#F140–F146.
 
 **Common mistakes.** Pressing Publish while an editor is still open on a campaign you meant only to read; reading the "Priorities" strip as a verdict (it says "no notable trends" when it has nothing to show); trusting an assistant answer that cites a page you cannot find.
 
-Sources: T00 ui UI3-F1–F10; T15 ui UI5-F34.
+Sources: F13–F22; F23.
 
 ### 2.2 Creating a campaign: the objective dialog
 
@@ -116,7 +116,7 @@ Hovering over Sales fills the right-hand panel with a heading, the sentence "Fin
 
 **Common mistakes.** Choosing the objective by how it sounds and discovering in the ad set that the goal you wanted is not offered; assuming that an objective alone guarantees purchase-oriented delivery (a Sales campaign optimised for link clicks delivers like a clicks campaign) `[M]` ([03 §2.1](03-campaign-structure.md#21-the-three-settings-that-define-a-conversion-campaign)); following old guides that use the retired objective names.
 
-Sources: ui#UI6-F1; T03 official#F80–F86, F205–F206, F219; changelog#F2, F8; official#F4–F12.
+Sources: F24; F25–F34; F35, F36; F37–F45.
 
 ### 2.3 Campaign settings
 
@@ -138,7 +138,7 @@ Sources: ui#UI6-F1; T03 official#F80–F86, F205–F206, F219; changelog#F2, F8;
 
 **Common mistakes.** Editing a live campaign in the editor and then closing the window while thinking the change is saved; renaming campaigns mid-test and losing the thread of a report; treating a spending limit as a bid control (it stops spend, it does not steer cost).
 
-Sources: ui#UI6-F2; T00 official#F208–F209.
+Sources: F46; F47, F48.
 
 #### 2.3.2 Budget strategy: campaign budget or ad set budget
 
@@ -161,7 +161,7 @@ Sources: ui#UI6-F2; T00 official#F208–F209.
 
 **Common mistakes.** Judging an ad set by its share of campaign spend; putting minimum and maximum limits on every ad set until the budget cannot move; changing the budget structure of a running campaign without knowing whether it restarts learning (Meta does not document it) ([03 §2.5](03-campaign-structure.md#25-budget-structure-campaign-budget-ad-set-budgets-and-spend-limits)).
 
-Sources: ui#UI6-F3; T03 official#F54–F58, F114–F119, F143–F155; T04 official-dev#F49.
+Sources: F49; F50–F73; F74.
 
 #### 2.3.3 A/B test switch and audience segment reporting
 
@@ -177,7 +177,7 @@ Sources: ui#UI6-F3; T03 official#F54–F58, F114–F119, F143–F155; T04 offici
 
 **Common mistakes.** Treating segment reporting as an exclusion (it does not stop ads reaching existing customers; the exclusion belongs in the ad set audience, see 2.7); starting an A/B test with overlapping audiences.
 
-Sources: ui#UI6-F2; modules 03 §2.7, 06 §2.7, 10 §2.7.
+Sources: F46; modules 03 §2.7, 06 §2.7, 10 §2.7.
 
 #### 2.3.4 Special ad categories
 
@@ -198,7 +198,7 @@ Sources: ui#UI6-F2; modules 03 §2.7, 06 §2.7, 10 §2.7.
 
 **Common mistakes.** Publishing a housing, job or loan campaign without declaring it; declaring a category and then wondering why the age and location controls vanished from the ad set (2.7); relying on a creator's claim about which products count (Meta's own list is on the screen).
 
-Sources: ui#UI6-F4; T12 changelog#F11, F14–F16, F20–F21; official#F38–F41.
+Sources: F75; F76–F81; F82–F85.
 
 ### 2.4 Ad set: the conversion section
 
@@ -224,7 +224,7 @@ Sources: ui#UI6-F4; T12 changelog#F11, F14–F16, F20–F21; official#F38–F41.
 
 **Common mistakes.** Picking a location whose events you are not sending; optimising for a cheap proxy such as clicks and judging the result by sales; expecting to edit these fields after publishing; forgetting that the dataset shown here must be the one that really receives the shop's purchases (check in 2.11).
 
-Sources: ui#UI6-F6; T03 official#F80, F83, F137, F186–F203, F246–F255; module 07 §2.4, §2.6.
+Sources: F86; F25, F28, F87–F115; module 07 §2.4, §2.6.
 
 #### 2.4.2 Attribution model, bid strategy and the cost per result goal
 
@@ -247,7 +247,7 @@ Sources: ui#UI6-F6; T03 official#F80, F83, F137, F186–F203, F246–F255; modul
 
 **Common mistakes.** Setting the cost goal at the figure the business wishes for rather than the figure the account achieves; changing it daily; reading unspent budget as a fault rather than as the goal protecting itself; leaving a goal on an ad set that cannot reach about 50 results a week `[M]` ([04 §2.2.3](04-bidding-budget.md#223-cost-per-result-goal)).
 
-Sources: ui#UI6-F5, F6; T04 official#F2–F14, F29–F32, F57–F62, F116–F119.
+Sources: F116, F86; F117–F143.
 
 #### 2.4.3 Show more settings: attribution settings, conversion count and delivery type
 
@@ -265,7 +265,7 @@ Sources: ui#UI6-F5, F6; T04 official#F2–F14, F29–F32, F57–F62, F116–F119
 
 **Common mistakes.** Comparing ad sets that have different attribution settings as if the numbers meant the same thing; judging a change in results that began in March 2026 without allowing for the redefinition; changing the setting to make a report look better.
 
-Sources: ui#UI6-F7; T10 official#F33–F39, F88–F93; module 01 §2.6.
+Sources: F144; F145–F157; module 01 §2.6.
 
 ### 2.5 Ad set: value rules
 
@@ -284,7 +284,7 @@ Sources: ui#UI6-F7; T10 official#F33–F39, F88–F93; module 01 §2.6.
 
 **Common mistakes.** Stacking rules and expecting the percentages to multiply (only the first applies); giving a premium to a group that is most of the audience, which can use up the budget early in the day `[P]`; applying rules without proof that the groups differ in value; confusing value rules with the older bid multipliers (an ad set cannot use both) `[M]` ([04 §2.4](04-bidding-budget.md#24-value-rules)).
 
-Sources: ui#UI6-F5, F24; T04 official#F45–F55, F83–F91; practitioner#F146–F149.
+Sources: F116, F158; F159–F178; F179–F182.
 
 ### 2.6 Ad set: budget and schedule
 
@@ -307,7 +307,7 @@ Sources: ui#UI6-F5, F24; T04 official#F45–F55, F83–F91; practitioner#F146–
 
 **Common mistakes.** Treating a day that spends 75% more as an error; applying the recommended budget without the arithmetic; changing the budget several times a day (Meta advises avoiding sudden spikes) `[M]` ([03 §2.5](03-campaign-structure.md#25-budget-structure-campaign-budget-ad-set-budgets-and-spend-limits)); setting an end date by accident and finding the ads uneditable later.
 
-Sources: ui#UI6-F8; T03 official#F54–F58, F114–F119; T04 official#F40–F44, F98–F99, F124–F127; modules 01 §2.6, 04 §2.6.4–2.6.5.
+Sources: F183; F50–F60; F184–F194; modules 01 §2.6, 04 §2.6.4–2.6.5.
 
 ### 2.7 Ad set: audience
 
@@ -332,7 +332,7 @@ Sources: ui#UI6-F8; T03 official#F54–F58, F114–F119; T04 official#F40–F44,
 
 **Common mistakes.** Adding "Women" as a suggestion and expecting no men; expecting a custom audience added as a suggestion to receive all the spend; assuming account controls reach special-category ads (they do not) `[M]` ([05 §2.2](05-audiences.md#22-advantage-audience-controls-and-suggestions), [05 §2.3](05-audiences.md#23-audience-controls-ad-set-and-account-level-age-location-language-device)).
 
-Sources: ui#UI6-F9; T05 official#F1–F14, F19–F27, F76–F80, F108–F113.
+Sources: F195; F196–F229.
 
 #### 2.7.2 What a saved audience contains, and how suggestions are marked
 
@@ -353,7 +353,7 @@ Sources: ui#UI6-F9; T05 official#F1–F14, F19–F27, F76–F80, F108–F113.
 
 **Common mistakes.** Assuming Meta's reporting segments exclude anyone; leaving a very small audience in a controls block, which can stop delivery; pasting an old saved audience into a new campaign and carrying its fences along unnoticed.
 
-Sources: ui#UI6-F9; T05 official#F1–F14, F19–F27, F82–F83; module 05 §2.6–2.7.
+Sources: F195; F196–F218, F230, F231; module 05 §2.6–2.7.
 
 ### 2.8 Ad set: placements and brand safety
 
@@ -379,7 +379,7 @@ After "Show more settings": "Devices and operating systems: All"; "Platforms: Fa
 
 **Common mistakes.** Following an old guide that tells you to exclude Audience Network without checking what turns the label off; treating an exclusion as absolute despite the 5% allowance; cutting a placement because its average cost per result looks high (the breakdown effect) `[M]` ([03 §2.8](03-campaign-structure.md#28-placements), [01 §2.11](01-system-model.md#211-audience-saturation-frequency-first-time-impression-ratio-and-the-breakdown-effect)).
 
-Sources: ui#UI6-F10; T03 official#F70–F72, F125–F126, F204, F212, F260–F263, F289–F300; changelog#F28, F36, F49, F50, F53.
+Sources: F232; F233–F255; F256–F260.
 
 #### 2.8.2 Brand safety and suitability
 
@@ -399,7 +399,7 @@ Sources: ui#UI6-F10; T03 official#F70–F72, F125–F126, F204, F212, F260–F26
 
 **Common mistakes.** Selecting Audience Network alone; setting the strictest filter everywhere and then wondering why reach fell; forgetting that these controls act per ad set.
 
-Sources: ui#UI6-F11; T05 official-dev#F52–F74b/S21–S31; official#F17, F81, F130.
+Sources: F261; F262–F289; F290–F292.
 
 ### 2.9 Ad level
 
@@ -425,7 +425,7 @@ The ad editor is a long column of cards on the left and a live preview on the ri
 
 **Common mistakes.** Running an ad from an unfamiliar Page; deleting an ad that was rejected before asking for review `[M]` ([00 §2.10](00-foundations.md#210-ad-review-and-delivery-statuses)); editing an ad on a running ad set and forgetting that edits to creative or links send it back to review `[M]` ([00 §2.10](00-foundations.md#210-ad-review-and-delivery-statuses)).
 
-Sources: ui#UI6-F12, F21; modules 00 §2.10, 06 §2.6.
+Sources: F293, F294; modules 00 §2.10, 06 §2.6.
 
 #### 2.9.2 Ad setup and format
 
@@ -447,7 +447,7 @@ Sources: ui#UI6-F12, F21; modules 00 §2.10, 06 §2.6.
 
 **Common mistakes.** Using an existing post whose text and image were made for one placement; leaving multi-advertiser ads on without noticing that the creative may be cropped.
 
-Sources: ui#UI6-F13; modules 06 §2.3–2.5, 07 §2.7.
+Sources: F295; modules 06 §2.3–2.5, 07 §2.7.
 
 #### 2.9.3 Media and primary text
 
@@ -467,7 +467,7 @@ Sources: ui#UI6-F13; modules 06 §2.3–2.5, 07 §2.7.
 
 **Common mistakes.** Uploading one square image and wondering why it looks cropped in Stories; filling every text slot with near-identical wording, which tests nothing.
 
-Sources: ui#UI6-F15, F16; modules 06 §2.2–2.5.
+Sources: F296, F297; modules 06 §2.2–2.5.
 
 #### 2.9.4 Creative setup: site links, products, summaries and branding
 
@@ -487,7 +487,7 @@ Sources: ui#UI6-F15, F16; modules 06 §2.2–2.5.
 
 **Common mistakes.** Clicking "Apply now" on a suggestion because of the percentage on the card; turning on summaries and not reading what they say about the business.
 
-Sources: ui#UI6-F15; modules 06 §2.4, 07 §2.4.
+Sources: F296; modules 06 §2.4, 07 §2.4.
 
 #### 2.9.5 Advantage+ creative enhancements and AI generation
 
@@ -512,7 +512,7 @@ Sources: ui#UI6-F15; modules 06 §2.4, 07 §2.4.
 
 **Common mistakes.** Assuming an enhancement is off because the ad was approved with it off; skipping the preview of AI-made creative; mixing up the names in Ads Manager and in the API when auditing an account `[M]` ([06 §2.4](06-creative.md#24-advantage-creative-enhancements-generative-ai-defaults-switching-off-labels)).
 
-Sources: ui#UI6-F16, F17; module 06 §2.4–2.5.
+Sources: F297, F298; module 06 §2.4–2.5.
 
 #### 2.9.6 Destination and personalised destinations
 
@@ -529,7 +529,7 @@ Sources: ui#UI6-F16, F17; module 06 §2.4–2.5.
 
 **Common mistakes.** Linking to a page without the Pixel and then judging the ad by a missing event; changing the URL on a running ad (a new review) `[M]` ([00 §2.10](00-foundations.md#210-ad-review-and-delivery-statuses)).
 
-Sources: ui#UI6-F14; module 03 §2.2.
+Sources: F299; module 03 §2.2.
 
 #### 2.9.7 Call to action
 
@@ -545,7 +545,7 @@ Sources: ui#UI6-F14; module 03 §2.2.
 
 **Common mistakes.** Treating Meta's default as a measured result for your account; changing the button on a running ad without noting the date.
 
-Sources: ui#UI6-F17.
+Sources: F298.
 
 #### 2.9.8 Interactive experiences, creative testing, event details and languages
 
@@ -564,7 +564,7 @@ Sources: ui#UI6-F17.
 
 **Common mistakes.** Reading aggregate dynamic-creative results as a test; assuming the Creative testing card runs a test as soon as it is shown.
 
-Sources: ui#UI6-F12, F18; module 06 §2.5, §2.7.
+Sources: F293, F300; module 06 §2.5, §2.7.
 
 #### 2.9.9 Tracking and URL parameters
 
@@ -587,13 +587,13 @@ Sources: ui#UI6-F12, F18; module 06 §2.5, §2.7.
 
 **Common mistakes.** Using a different parameter scheme in each ad, which splits analytics; sending personal data in a URL parameter; connecting third-party reporting and assuming its totals will equal Meta's (they will not) `[M]` ([10 §2.10](10-measurement.md#210-why-ads-manager-differs-from-shopify-google-analytics-and-other-tools)).
 
-Sources: ui#UI6-F19, F20; modules 02 §2.14, 10 §2.10, 13 §2.4.
+Sources: F301, F302; modules 02 §2.14, 10 §2.10, 13 §2.4.
 
 #### 2.9.10 The preview
 
 The preview on the right-hand side of the editor (picture in 2.9.1) renders the ad for each placement and for each enhancement; "Review defaults" appears to open the list of Meta defaults applied to this ad `[I]`, and the Advanced preview (2.9.5) lets you switch individual enhancements on and off (UI, 1 December 2026). **What to choose:** check every placement version and every enabled enhancement before publishing `[I]` ([06 §2.4](06-creative.md#24-advantage-creative-enhancements-generative-ai-defaults-switching-off-labels)). The preview panel in the one ad opened showed only a notice that other supported placements were available, so its placement thumbnails are not described further.
 
-Sources: ui#UI6-F12; module 06 §2.4.
+Sources: F293; module 06 §2.4.
 
 ### 2.10 Reading results
 
@@ -615,7 +615,7 @@ Sources: modules 00 §2.10, 01 §2.7.
 
 **What each control does.** A *column* is one metric or setting shown for every row; a *preset* is a saved set of columns (UI, 1 December 2026) `[M]` ([00 §2.6](00-foundations.md#26-a-tour-of-ads-manager)). Setting columns, such as Attribution setting, Bid strategy and Last significant edit, sit in "Ad settings"; ad relevance diagnostics sit in "Supporting metrics" `[M]` ([00 §2.6](00-foundations.md#26-a-tour-of-ads-manager), [01 §2.9](01-system-model.md#29-ad-relevance-diagnostics)). "Conditional formatting" is listed (UI, 1 December 2026) and presumably colours cells by rule `[I]`. The right-hand list sets the order. **What to choose:** keep a working preset with Delivery, Attribution setting, Results, Cost per result, Budget, Amount spent, Reach, Frequency and CPM, plus the setting columns that explain them `[I]` ([00 §2.7](00-foundations.md#27-the-core-metrics), [12 §2.6](12-playbooks.md#26-the-weekly-review)). **Common mistakes:** reading a column without its exact name (many near-identical names exist); looking for a column that this account does not offer and concluding the metric does not exist `[M]` ([00 §2.6](00-foundations.md#26-a-tour-of-ads-manager)).
 
-Sources: ui#UI5-F6, F7, UI6-F22; module 00 §2.6.
+Sources: F303–F305; module 00 §2.6.
 
 #### 2.10.3 Breakdowns
 
@@ -629,7 +629,7 @@ Sources: ui#UI5-F6, F7, UI6-F22; module 00 §2.6.
 
 **What each control does.** A breakdown splits each row's numbers by a second dimension; choosing one makes a temporary view `[M]` ([00 §2.6](00-foundations.md#26-a-tour-of-ads-manager)). Placement breakdowns answer "where"; Time of day answers "when"; Creative and Dynamic creative element split results by asset `[M]` ([06 §2.5](06-creative.md#25-flexible-ads-dynamic-creative-and-placement-asset-customisation)). **What to choose:** use a breakdown to ask one question, not to cut spend: a row with a higher average cost may be where the next unit of money buys most (the breakdown effect), so a row is not a verdict `[M]` ([01 §2.11](01-system-model.md#211-audience-saturation-frequency-first-time-impression-ratio-and-the-breakdown-effect), [11 §2.10](11-diagnostics.md#210-the-breakdown-effect-as-a-diagnostic-trap)). **Caution seen once:** in this account the Region breakdown returned impressions, reach and spend by region but dashes in the Purchases and Results columns although the campaign had purchases (UI, 1 December 2026); the sources do not explain it, and it may depend on the account, so do not count conversions by region from this breakdown; split ad sets by location instead `[I]` (section 5). **Common mistakes:** treating an estimated value as exact; cutting a placement because of its average cost.
 
-Sources: ui#UI5-F1–F5, UI6-F23; modules 00 §2.6, 01 §2.11, 11 §2.10.
+Sources: F306–F311; modules 00 §2.6, 01 §2.11, 11 §2.10.
 
 #### 2.10.4 Compare attribution settings
 
@@ -639,7 +639,7 @@ Sources: ui#UI5-F1–F5, UI6-F23; modules 00 §2.6, 01 §2.11, 11 §2.10.
 
 **What each control does.** It shows the same ads under several counting rules at once, without changing delivery `[M]` ([10 §2.5](10-measurement.md#25-comparing-attribution-settings-in-ads-manager)). The default count is not the sum of the separate windows, because a purchase credited by more than one window is counted once `[M]` ([10 §2.2](10-measurement.md#22-attribution-settings)). The 28-day click window is available in reporting only, not as an ad set setting `[M]` ([10 §2.2](10-measurement.md#22-attribution-settings)). **What to choose:** compare before judging any trend that crosses the March 2026 redefinition, and note which share of credit comes from view windows `[I]` ([10 §2.5](10-measurement.md#25-comparing-attribution-settings-in-ads-manager)). **Common mistakes:** reading the reporting-only 28-day column as if it were what the system optimised for; adding the columns together.
 
-Sources: ui#UI5-F8, F9; module 10 §2.5.
+Sources: F312, F313; module 10 §2.5.
 
 #### 2.10.5 Account overview and the opportunity score
 
@@ -651,7 +651,7 @@ Sources: ui#UI5-F8, F9; module 10 §2.5.
 
 **What each control does.** The score runs from 0 to 100 and measures how many of Meta's recommendations you applied, ranked by estimated impact; it does not measure or predict performance, and a low score is no reason to switch off campaigns `[M]` ([01 §2.12](01-system-model.md#212-opportunity-score)). "Preview" shows a change before you apply it; "Apply now" makes it (UI, 1 December 2026). "Set up auto-apply" lets Meta apply recommendations for you (UI, 1 December 2026). **What to choose:** treat each recommendation as a hypothesis and check it against your own arithmetic (a budget rise changes the learning arithmetic of 2.6) `[I]` ([01 §2.12](01-system-model.md#212-opportunity-score), [04 §2.8](04-bidding-budget.md#28-budget-and-bid-changes-scaling-and-the-learning-phase)); do not switch on auto-apply before you know which recommendations it would apply `[I]`. **Common mistakes:** reading the score as a performance grade; applying a budget recommendation without checking cost per result and the 50-results rule.
 
-Sources: ui#UI5-F10, UI6-F25; module 01 §2.12.
+Sources: F314, F315; module 01 §2.12.
 
 ### 2.11 Events Manager
 
@@ -667,7 +667,7 @@ Events Manager is where you check that Meta receives the events the ad set optim
 
 **What each control does.** The dataset is the container that gathers Pixel, server and other events for an ad account `[M]` ([02 §2.5](02-signals.md#25-datasets)). The *Used by* and *Integration* columns appear to show which campaigns use an event and through which connection (browser Pixel or server) `[I]`; Event match quality shows how well the customer information sent with the event can be matched to people, and Meta's developer pages typically recommend 6.0 or higher `[M]` ([02 §2.11](02-signals.md#211-event-match-quality-advanced-matching-coverage-freshness-diagnostics-and-test-events)). "Manage status" under the connected catalog opens a dialog that lists catalogs with a "Connect website" switch and a link to the content-ID match rate in Commerce Manager (UI, 1 December 2026) `[M]` ([07 §2.4](07-catalog-commerce.md#24-matching-events-to-items-content-ids-and-the-catalog-match-rate)). **What to choose:** confirm that the event named in the ad set (2.4.1) shows recent activity under the right integration, and that purchases carry a value and currency `[M]` ([02 §2.3](02-signals.md#23-standard-events-and-their-parameters), [12 §2.1](12-playbooks.md#21-readiness-checklist-before-spending)). **Common mistakes:** reading the chart as proof that events are correct (it shows arrival, not completeness or deduplication) `[M]` ([02 §2.11](02-signals.md#211-event-match-quality-advanced-matching-coverage-freshness-diagnostics-and-test-events)).
 
-Sources: ui#UI5-F11–F13, F26; modules 02 §2.5, 2.11.
+Sources: F316–F319; modules 02 §2.5, 2.11.
 
 #### 2.11.2 Diagnostics and Test events
 
@@ -677,7 +677,7 @@ Sources: ui#UI5-F11–F13, F26; modules 02 §2.5, 2.11.
 
 **What each control does.** Diagnostics lists errors detected in the last three days with steps to fix them; "Ignored" holds the ones you dismissed `[M]` ([02 §2.11](02-signals.md#211-event-match-quality-advanced-matching-coverage-freshness-diagnostics-and-test-events)). The Test events tab (not opened in this pass) lets you send a test request and see whether Meta received, deduplicated or dropped it, and keeps the result for 24 hours `[M]` ([02 §2.11](02-signals.md#211-event-match-quality-advanced-matching-coverage-freshness-diagnostics-and-test-events)). **What to choose:** open Diagnostics after every change to the website, the tag set-up or the server integration `[I]` ([12 §2.1](12-playbooks.md#21-readiness-checklist-before-spending)). **Common mistakes:** leaving a test code in production traffic (test events are real events) `[M]` ([02 §2.11](02-signals.md#211-event-match-quality-advanced-matching-coverage-freshness-diagnostics-and-test-events)); reading an empty Diagnostics list as proof that every event is deduplicated.
 
-Sources: ui#UI5-F14; module 02 §2.11.
+Sources: F320; module 02 §2.11.
 
 #### 2.11.3 History
 
@@ -685,7 +685,7 @@ Sources: ui#UI5-F14; module 02 §2.11.
 
 **What you see.** A description of the tab, two filters ("Changed by" and "Activity type") and a table whose rows are blacked out (UI, 1 December 2026). **What it does:** lists past changes to the dataset, such as an access token being generated, the Conversions API being switched on, sharing with a business or ad account, and automatic advanced matching being turned on; entries can take up to 15 minutes to appear (UI, 1 December 2026) `[M]` ([02 §2.11](02-signals.md#211-event-match-quality-advanced-matching-coverage-freshness-diagnostics-and-test-events)). **What to choose:** use it to find who changed what and when whenever the event counts jump `[I]` ([11 §2.2](11-diagnostics.md#22-first-question-did-reality-change-or-did-the-measurement)). **Common mistakes:** treating a short or empty history as proof that nothing changed, since entries can take up to 15 minutes to appear.
 
-Sources: ui#UI5-F15; module 02 §2.11.
+Sources: F321; module 02 §2.11.
 
 #### 2.11.4 Settings
 
@@ -707,7 +707,7 @@ Sources: ui#UI5-F15; module 02 §2.11.
 
 **What to choose.** Leave the Pixel switches on unless a policy or legal reason says otherwise, record the ratio of reported to actual orders before you change anything, and check that "Active" shows a recent "last received" time `[M]` `[I]` ([12 §2.1](12-playbooks.md#21-readiness-checklist-before-spending), [02 §2.13](02-signals.md#213-on-device-measurement-measure-conversions-on-customer-devices)). **Common mistakes:** reading a rise in reported conversions after switching a setting on as a performance gain; sending the same event from browser and server with different event IDs, which counts one sale twice `[M]` ([02 §2.10](02-signals.md#210-deduplication-counting-one-purchase-once)).
 
-Sources: ui#UI5-F16–F22; modules 02 §2.5–2.13.
+Sources: F322–F328; modules 02 §2.5–2.13.
 
 #### 2.11.5 Integrations
 
@@ -717,7 +717,7 @@ Sources: ui#UI5-F16–F22; modules 02 §2.5–2.13.
 
 **What each control does.** Each tile is one way events get to Meta; the Conversions API gateway sends web events from your own cloud server and de-duplicates automatically `[M]` ([02 §2.6](02-signals.md#26-the-conversions-api-what-it-is-why-it-exists-and-the-four-setup-options)). The same Pixel event can arrive by several routes, so the *Integration* column in 2.11.1 and the deduplication rules matter `[M]` ([02 §2.10](02-signals.md#210-deduplication-counting-one-purchase-once)). **What to choose:** the route with the least maintenance that fits your platform, partner or Meta-managed first `[I]` ([02 §2.6](02-signals.md#26-the-conversions-api-what-it-is-why-it-exists-and-the-four-setup-options)). **Common mistakes:** adding a second server route without checking deduplication.
 
-Sources: ui#UI5-F25; module 02 §2.6.
+Sources: F329; module 02 §2.6.
 
 #### 2.11.6 Custom conversions
 
@@ -729,7 +729,7 @@ Sources: ui#UI5-F25; module 02 §2.6.
 
 **What each control does.** A custom conversion is a rule on events or URL traffic that measures a more specific action, such as a thank-you page, and can serve as a performance goal `[M]` ([02 §2.4](02-signals.md#24-custom-events-and-custom-conversions)). "Contains" and "doesn't contain" tolerate tracking parameters; "equals" needs the exact full address `[M]` ([02 §2.4](02-signals.md#24-custom-events-and-custom-conversions)). Meta blocks custom conversions that suggest health or financial status `[M]` ([02 §2.4](02-signals.md#24-custom-events-and-custom-conversions)). **What to choose:** use a standard event when the Pixel already sends one; a custom conversion when only a page distinguishes the action `[I]` ([02 §2.4](02-signals.md#24-custom-events-and-custom-conversions)). **Common mistakes:** "URL equals" with an address that carries parameters; deleting one that an active ad set uses.
 
-Sources: ui#UI5-F23, F24; module 02 §2.4.
+Sources: F330, F331; module 02 §2.4.
 
 ### 2.12 Audiences
 
@@ -753,7 +753,7 @@ Sources: ui#UI5-F23, F24; module 02 §2.4.
 
 **Common mistakes.** Leaving an Outdated list as an exclusion and then seeing buyers reached again; using a lookalike on a very small source; assuming a label, a segment definition or a custom audience in Audiences excludes anyone by itself.
 
-Sources: ui#UI5-F28–F31; modules 05 §2.4–2.7, 03 §2.7.
+Sources: F332–F335; modules 05 §2.4–2.7, 03 §2.7.
 
 ### 2.13 Experiments
 
@@ -763,7 +763,7 @@ Sources: ui#UI5-F28–F31; modules 05 §2.4–2.7, 03 §2.7.
 
 **What each control does.** An A/B test splits the audience into groups that never overlap and compares versions of one variable; the winner is the lowest cost per result `[M]` ([10 §2.7](10-measurement.md#27-experiments-conversion-lift-ab-tests-brand-lift-and-holdouts), [06 §2.7](06-creative.md#27-creative-testing-ab-tests-the-creative-testing-feature-and-how-to-design-a-valid-test)). A Lift test randomly holds some people out to measure how many conversions the ads caused, which attribution cannot do `[M]` ([10 §2.7](10-measurement.md#27-experiments-conversion-lift-ab-tests-brand-lift-and-holdouts)). Results appear under View results and in Ads Manager charts `[M]` ([06 §2.7](06-creative.md#27-creative-testing-ab-tests-the-creative-testing-feature-and-how-to-design-a-valid-test)). **What to choose:** A/B tests for creative or audience questions; Lift tests for big budget decisions and only when volume is high enough `[I]` ([10 §2.7](10-measurement.md#27-experiments-conversion-lift-ab-tests-brand-lift-and-holdouts), [12 §2.7](12-playbooks.md#27-testing-creative)). Meta's guide for a Conversion Lift study: the ad account should have a campaign that started in the past year with at least USD 5,000 of spend and at least 500 conversions, as a guide rather than a rule `[M]` ([10 §2.7](10-measurement.md)). **Common mistakes:** changing two variables; unequal budgets; reading a win on cost per result as proof of incremental sales.
 
-Sources: ui#UI5-F32; modules 10 §2.7, 06 §2.7.
+Sources: F336; modules 10 §2.7, 06 §2.7.
 
 ### 2.14 Advertising settings
 
@@ -784,7 +784,7 @@ Sources: ui#UI5-F32; modules 10 §2.7, 06 §2.7.
 
 **Common mistakes.** Setting a rule only on one ad set and then creating a campaign without it; expecting account controls to reach special-category ads; assuming "Existing customers: Defined" removes them from delivery.
 
-Sources: ui#UI6-F24; modules 03 §2.4, §2.7, 05 §2.3.
+Sources: F158; modules 03 §2.4, §2.7, 05 §2.3.
 
 ### 2.15 A ten-minute account check using these screens
 
@@ -841,7 +841,7 @@ We asked Meta's business assistant ten questions in the panel of 2.1.2. Its answ
 | Do ad sets with manual placements change on their own, and what does a duplicate get? (2.8.1) | They keep their placements until edited; a duplicate gets current defaults (Advantage+ placements) and can be switched back before publishing | Unconfirmed; Meta's notice says manual selection is being removed for Sales ad sets ([03 §2.8](03-campaign-structure.md#28-placements)) and the ad set seen showed only a summary (2.8.1); test in a draft | Open a draft ad set's Placements card and check whether a placement list appears. |
 | Does the "Existing customers" definition exclude anyone? (2.3.3, 2.14) | No: it is an account-level reporting definition; excluding a customer list in the ad set stops delivery to that list for that ad set | Agrees with [03 §2.7](03-campaign-structure.md#27-audience-segments-the-existing-customer-cap-and-customer-lifecycle), [05 §2.7](05-audiences.md#27-excluding-existing-customers-prospecting-and-retargeting) and with the "Audience segment reporting" card on screen | Open the ad set audience and check the exclusion list, not the reporting segment. |
 
-Sources: ui#MA-F1–F10; modules 01 §2.7, §2.12, 02 §2.10–2.13, §2.18, 03 §2.7–2.8, 04 §2.2.6, 05 §2.7, 10 §2.13.
+Sources: F337–F346; modules 01 §2.7, §2.12, 02 §2.10–2.13, §2.18, 03 §2.7–2.8, 04 §2.2.6, 05 §2.7, 10 §2.13.
 
 ## 5. What is not known
 

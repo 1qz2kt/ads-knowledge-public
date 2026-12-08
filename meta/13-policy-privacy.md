@@ -80,7 +80,7 @@ Meta also states where responsibility sits. Its systems may detect and restrict 
 
 **Common mistakes.** Treating a privacy rule as a legal-department matter that cannot change delivery; assuming Meta's automatic filters make your own review unnecessary; treating the restriction as proof that the Pixel is broken.
 
-Sources: T12 official#F33, F164, F177.
+Sources: F1–F3.
 
 ### 2.2 Special ad categories
 
@@ -117,7 +117,7 @@ Sources: T12 official#F33, F164, F177.
 
 **Common mistakes.** Using "Credit" (deprecated); reading creator claims as Meta rules (the claims about insurance and IP bans are listed in section 4.1). Meta's Help article names financial products and services and does not name insurance `[M]`.
 
-Sources: T12 changelog#F11, F14–F16, F20–F21, F24, F35, F40, F57, F71; official#F38–F41, F120; practitioner#F35–F37, F40, F76–F80, F146; meta-ai#F7–F8; youtube#F1, F4–F6; T03 official#F64.
+Sources: F4–F14; F15–F19; F20–F29; F30, F31; F32–F35; F36.
 
 ### 2.3 Data source categories and restricted events
 
@@ -159,7 +159,7 @@ Restrictions can be country- or region-specific or global `[M]`. The AI assistan
 
 **Common mistakes.** Treating the restriction as permanent (a review route is documented; the claim that it is permanent comes from a creator, section 4.1); assuming the restriction follows the ad account (one report says it follows the domain, see section 4.1); relying on a workaround that Meta's rule on custom events forbids.
 
-Sources: T12 official#F98–F107, F171–F177; meta-ai#F1–F3, F6; practitioner#F82–F89, F138–F144; social#F6–F8, F30–F34, F36–F38, F41; youtube#F23–F30, F32–F33, F45.
+Sources: F37–F52, F3; F53–F56; F57–F71; F72–F83; F84–F94.
 
 ### 2.4 What may not be sent to Meta
 
@@ -196,7 +196,7 @@ All `[M]`. Fixes: remove the non-permitted information, create a new audience or
 
 **Common mistakes.** Believing hashing makes anything sendable; putting condition names in URLs (a product URL is cut to the domain under core setup, but the data may already have been sent); naming audiences by a sensitive trait; assuming Meta's filters will catch it first.
 
-Sources: T12 official#F13–F18, F20–F37, F88–F90, F94–F97, F152, F162–F164; changelog#F43, F47, F60; practitioner#F38–F41, F81, F118.
+Sources: F95–F113, F1, F114–F127, F2; F128–F130; F131, F132, F23, F133–F135.
 
 ### 2.5 Apple's App Tracking Transparency and browser changes
 
@@ -218,7 +218,7 @@ Sources: T12 official#F13–F18, F20–F37, F88–F90, F94–F97, F152, F162–F
 
 **Common mistakes.** Quoting one vendor's opt-in rate as the rate; treating the Advertiser Tracking Enabled flag as still needed on current SDKs; assuming ATT affects only app installs.
 
-Sources: T12 official#F84–F87, F167–F169; changelog#F54; practitioner#F53, F102, F132–F134.
+Sources: F136–F142; F143; F144–F148.
 
 ### 2.6 EU and UK: consent, less-personalised ads, regulators
 
@@ -245,7 +245,7 @@ The European Commission's positions above are as reported by trade press `[P]`. 
 
 **Common mistakes.** Firing the Pixel before consent in the European Region; assuming "less-personalised" means fewer ads shown to the same person rather than ads chosen with less data; treating Meta's 70 and 61 percent as a prediction for your account.
 
-Sources: T12 official#F78–F83, F149–F151, F178–F182; changelog#F40; practitioner#F28–F30, F104–F105, F124–F128; social#F20–F23.
+Sources: F149–F162; F12; F163–F172; F173–F176.
 
 ### 2.7 US state privacy laws and Limited Data Use
 
@@ -285,7 +285,7 @@ Sources: T12 official#F78–F83, F149–F151, F178–F182; changelog#F40; practi
 
 **Common mistakes.** Believing LDU is "compliance in a box" (Meta's own pages warn of performance effects and say the advertiser decides when to use it); sending a country without a state; forgetting that customer-list flags must be set per audience.
 
-Sources: T12 official#F1–F12, F91–F93, F144–F148; practitioner#F56–F63, F135–F137.
+Sources: F177–F196; F197–F207.
 
 ### 2.8 Ad review and the rejection reasons that matter for conversion ads
 
@@ -327,7 +327,7 @@ Review turnaround figures describe different procedures, not a conflict: about 2
 
 **Common mistakes.** Deleting a rejected ad to "remove" it; resubmitting identical ads; ignoring the landing page; assuming a rule applies only to the ad text.
 
-Sources: T12 official#F43–F45, F62–F68, F71–F77, F80, F115, F117–F120, F160–F161; practitioner#F72, F74; youtube#F98–F106; social#F18–F19, F43–F47.
+Sources: F208–F224, F151, F225–F228, F19, F229, F230; F231, F232; F233–F241; F242–F248.
 
 ### 2.9 Account quality, restrictions, appeals and circumvention
 
@@ -343,7 +343,7 @@ Sources: T12 official#F43–F45, F62–F68, F71–F77, F80, F115, F117–F120, F
 
 **Market note: Vietnam billing and tax `[M]`.** When an ad account's Sold To country is Vietnam, Meta adds value added tax (VAT) of 10% from 1 July 2025, for advertisers buying for business or personal use. The tax is added on top of the ad charges, so it also counts towards billing thresholds: an account whose charges reach a payment threshold sooner because of the added 10% is billed sooner than the ad spend alone would suggest `[I]`. A Vietnamese tax code can be added in Payment settings; adding it is optional for running ads, and if the advertiser is VAT-registered and provides it, it appears on receipts, which may help recover VAT subject to the tax authority's rules (Meta says it cannot give tax advice). Vietnam's local manual payment method listed is VNPay; local manual methods put the account on available funds (prepaid) rather than automatic billing. A 5% rate applied from June 2022 and no longer applies `[P]`; later trade and tax-adviser summaries mention further withholding duties for buyers that the sources read could not confirm on a primary tax page, so check them with an adviser before using them in a cost model `[P]`. Worked example `[I]`: an advertiser who plans USD 1,000 of ad delivery should budget USD 1,100 of cash after VAT.
 
-Sources: T14 official#F24–F26; practitioner#F45.
+Sources: F249–F251; F252.
 
 **Circumvention.** Meta lists, among reasons it may restrict an advertiser: severe or repeated violations, trying to evade review or enforcement, using inauthentic accounts to set up business assets, and managing assets connected to other abusive assets `[M]`. In a statement on connecting AI tools Meta says bans typically follow advertising-standard violations (non-compliant ads, or creating new accounts to evade enforcement) `[M]`. Practitioners add that opening a replacement account to run the same ads, or moving an ad account or Page to another Business Manager to escape a restriction, counts as circumvention `[P]`. Creator advice on opening a new account after a personal block is listed in section 4.1.
 
@@ -358,7 +358,7 @@ Sources: T14 official#F24–F26; practitioner#F45.
 
 **Common mistakes.** Resubmitting the review repeatedly (the number is limited); appealing the wrong layer; assuming ads restart after reinstatement; treating a vendor's window (30 or 180 days) as Meta's.
 
-Sources: T12 official#F67–F70, F109–F114, F159, F165–F166; practitioner#F64–F75, F138–F140, F147–F150; youtube#F31, F72–F94.
+Sources: F216, F217, F253–F263; F264–F271, F231, F272, F232, F273, F65–F67, F274–F277; F278–F301.
 
 ### 2.10 Meta's ad terms in 2026: status and what is firm
 
@@ -400,7 +400,7 @@ Practical guidance `[I]`: review which automatic features and auto-applied recom
 
 **Common mistakes.** Treating press descriptions of the paused preview as the law in force; assuming that 30 October or 20 November took effect; assuming that an option you did not choose cannot be on.
 
-Sources: T12 official#F51–F56, F131–F143; practitioner#F5–F18, F22–F27, F92–F101; youtube#F107–F111; social#F15–F17.
+Sources: F302–F320; F321–F350; F351–F355; F356–F358.
 
 ### 2.11 The Meta AI business assistant and the AI connectors
 
@@ -432,7 +432,7 @@ Sources: T12 official#F51–F56, F131–F143; practitioner#F5–F18, F22–F27, 
 
 **Common mistakes.** Treating the assistant's description of its own limits as documentation; connecting an agent with a broader token than needed; assuming "paused on creation" means the agent cannot activate; forgetting that rules are limited availability.
 
-Sources: T12 official#F57–F60, F121–F130, F153, F157–F159; official-dev-ai-connectors#F1–F33; meta-ai#F9–F11.
+Sources: F359–F375, F261; F376–F408; F409–F411.
 
 ### 2.12 Litigation about the Pixel: one line per case
 
@@ -457,7 +457,7 @@ The 30 October certification and the 13 November dismissal are different cases b
 
 **Common mistakes.** Reading a class certification as a verdict; reading the dismissal as a rule that consent in a privacy policy is always enough; carrying a ruling about one site type to another.
 
-Sources: T12 practitioner#F31–F34, F90, F106–F123.
+Sources: F412–F428, F135, F429–F433.
 
 ## 3. Practitioner evidence
 
@@ -474,7 +474,7 @@ Practitioners restate Meta's limits with some extra specifics that no Meta page 
 | Loomer, 2024 to 2025 | From January 2025 US advertisers in these categories using customer lists must certify the list is not from a consumer reporting agency, not based on sensitive information and follows policies; non-compliant campaigns paused from March 2025 | As announced | Disagrees with the later Meta change log, which cancels the requirement (2.2) |
 | Gupta Media, 7 November 2025 | Meta opened Advantage+ audience, Advantage custom audience and Advantage detailed targeting to special categories; age and gender still barred; early Meta results cite lower cost per result | Trade newsletter, needs official check | Conflicts with Meta's Help article; unresolved |
 
-Sources: T12 practitioner#F35–F37, F40–F41, F76–F80, F146.
+Sources: F20–F23, F133, F24–F29.
 
 ### 3.2 Data source categories and restricted events
 
@@ -490,7 +490,7 @@ The evidence agrees that sensitive-topic sites lose events and that the effect i
 | CustomerLabs, updated 25 October 2026 | Scrub health terms from URLs and query strings, strip sensitive fields before server-side sends, rename health events to generic labels, remove the Pixel | Vendor; the source does not show these satisfy Meta policy | Consistent with Meta's rule on names and URLs; effect on categorisation unproven |
 | Observer of dozens of advertisers (via social post) | Performance drops come from being categorised, not from core setup; custom events helped in the first round but less later; the only fix described is a new Conversions API-only dataset with data filters, untested | Observational | Adds; untested |
 
-Sources: T12 practitioner#F1–F4, F81–F89, F138–F144; social#F30–F32.
+Sources: F434–F437, F134, F57–F71; F75–F77.
 
 ### 3.3 Business tools terms, customer lists and prohibited data
 
@@ -501,7 +501,7 @@ Sources: T12 practitioner#F1–F4, F81–F89, F138–F144; social#F30–F32.
 | Stape, 12 November 2026 | Meta can categorise sites by subject and prohibits sending health-based event data | Vendor, not read from Meta | Agrees |
 | Law360 and IBTimes relay (2026) | Meta's position in court: providers configure the Pixel and its filters keep sensitive data out of ranking and optimisation | Relayed; plaintiffs' count is separate | Agrees with Meta's terms on responsibility |
 
-Sources: T12 practitioner#F38–F41, F81, F118.
+Sources: F131, F132, F23, F133–F135.
 
 ### 3.4 App Tracking Transparency
 
@@ -516,7 +516,7 @@ The opt-in figures below cannot be reconciled: the denominators and periods diff
 | Wicked Reports, 7 October 2025 | iOS 26 strips click identifiers in Safari, Mail and Messages | Vendor testing | Disputed on iOS version by other vendors |
 | FunnelFox, 16 June 2026 | If Ads Manager and business records differ by more than 20 percent, check event setup, Conversions API and partner deduplication; use blended ROAS when platform reporting is unreliable | Vendor rule of thumb | Meta sets no gap tolerance |
 
-Sources: T12 practitioner#F42–F44, F47–F49, F51–F55, F102–F103, F129–F134.
+Sources: F438–F445, F144, F446, F447, F145, F448–F451, F146–F148.
 
 ### 3.5 EU and UK
 
@@ -526,7 +526,7 @@ Sources: T12 practitioner#F42–F44, F47–F49, F51–F55, F102–F103, F129–F
 | TechRadar, December 2025 | Expects weaker returns as targeting becomes less efficient for opt-out users | Writer's expectation | Consistent with Meta's own caution |
 | Seufert, 28 September 2025 | UK option launched in late September 2025: GBP 2.99 a month (about USD 3.99) against EUR 5.99 in the EU; the Commission's view is that a binary "pay or okay" model violates the DMA; the UK data regulator had approved the model earlier (author's account) | Single author; no UK regulator source read | Adds the UK; unconfirmed |
 
-Sources: T12 practitioner#F104–F105, F128; social#F21–F23.
+Sources: F166, F167, F172; F174–F176.
 
 ### 3.6 Limited Data Use and state law
 
@@ -535,7 +535,7 @@ Sources: T12 practitioner#F104–F105, F128; social#F21–F23.
 | AuditSocials, 18 June 2026 | LDU stops an event feeding personalisation but it still counts for measurement and modelling; the advertiser chooses geography-based or its own signal | Vendor; needs official check | Meta's pages say only that performance and measurement may be limited |
 | Law-firm summaries, 2026 | State-law dates and enforcement trends listed in 2.7; Alston & Bird, 12 October 2026: risk concentrated in advertising and data sharing, sensitive data and opt-out failures | Legal summaries, not advice for your case | Context for the LDU list |
 
-Sources: T12 practitioner#F56–F63, F135–F137.
+Sources: F197–F207.
 
 ### 3.7 Ad review, accounts and terms
 
@@ -549,7 +549,7 @@ Sources: T12 practitioner#F56–F63, F135–F137.
 | Exverus (agency), JumpFly and others via trade press | AI-added elements appeared in live ads; account defaults under Creative features stop new ones being switched on | Single accounts | Shows why 2.10's advice to review enabled features exists |
 | Meta announcement, 28 October 2026, as relayed by The Keyword and others | Product browsing added to existing ads unless the advertiser opts out; Meta cites a 3 percent average conversion lift from an experiment (6 to 21 August 2026, about 117,700 advertisers) | Not found on any Meta page read; no method | Unverified claim attributed to Meta |
 
-Sources: T12 practitioner#F5–F27, F64–F75, F92–F101, F147–F150.
+Sources: F321–F334, F452–F454, F335–F340, F264–F271, F231, F272, F232, F273, F341–F350, F274–F277.
 
 ## 4. Field hypotheses (untested)
 
@@ -577,7 +577,7 @@ Each row is something a social-media post, a creator video or an AI assistant sa
 | Creators, dates not given | Ads that assert debt or health are rejected instantly; framing results as third-party outcomes passes; accumulated rejections lower an account's reputation and bring stricter scanning; manual review often overturns automatic rejections | Log each rejection and each review outcome for a set of test ads | Meta says a rejected ad's violation is not removed by editing or deleting it, and does not describe an account reputation score (section 2.8) |
 | Creator, date not given | Advises opening a new account on an unused device after a personal-account block; the source adds that even the creator does not endorse it | None: the step is not recommended | Contrary to Meta's statement that creating new accounts to evade enforcement is a violation (section 2.9) |
 
-Sources: T12 youtube#F1–F13, F23–F46, F54–F60, F64, F72–F94, F113, F116–F117; social#F9–F11, F18–F19, F27–F29, F36–F41, F48.
+Sources: F32, F455, F456, F33–F35, F457–F463, F84–F91, F278, F92, F93, F464–F474, F94, F475–F483, F279–F301, F484–F486; F487–F489, F242, F243, F490–F492, F80–F82, F493, F494, F83, F495.
 
 ### 4.2 AI assistant answers `[A]`
 
@@ -591,7 +591,7 @@ These come from Meta's business AI assistant on 30 November 2026. The assistant'
 | Meta AI business assistant | It prepares budget, audience and placement edits as drafts and does not publish, change or spend budget without your confirmation; it emails account users within 24 hours of an auto-applied recommendation | Try a draft-only request on a test account and check email and the activity log | Not stated on any Meta page read; the "24-hour email" has no Meta source |
 | Meta AI business assistant | The advertiser "remains responsible" for ads even when using AI or automated recommendations | Ask Meta for a written clause | No Meta page read states it; the Self-Serve Ad Terms say you are solely responsible for content, targeting and placements |
 
-Sources: T12 meta-ai#F1–F11.
+Sources: F53–F55, F496, F497, F56, F30, F31, F409–F411.
 
 ## 5. What is not known
 

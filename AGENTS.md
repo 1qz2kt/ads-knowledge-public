@@ -13,9 +13,8 @@ The main copy of a free library on how Meta, Google and TikTok advertising work,
 3. Read the tag before relying on a claim: `[M]` platform's own page, `[E]` Meta engineering, `[P]` practitioner, `[S]` social or video, `[A]` platform AI assistant, `[K]` background knowledge, `[I]` our own explanation or arithmetic. `[P]`, `[S]` and `[A]` are leads, not rules.
 4. Give the date: every module states when it was checked, and platforms change often. For a decision that costs money, tell the person to confirm on the platform's current page.
 5. If the library does not answer it, say so. Never fill the gap with a guess presented as a fact. Each module's section 5 lists what is not known.
-6. To check a number, look up the fact behind its `Sources:` line:
-   - Modules with `Sources: F181`: `python3 research-kit/tools/kb_query.py --facts <platform>/research/facts.jsonl --cite <module> F181`.
-   - Meta modules 00–17 and 19, with `Sources: T01-A official#F5`: the fact ID starts with `v1-T01-official-F5-`; search for it with `grep '"fid": "v1-T01-official-F5-' meta/research/facts.jsonl`.
+6. To check a number, look up the fact behind its `Sources:` line. Every module cites with numbers such as `Sources: F181, F7–F9`, which belong to that module:
+   - One number: `python3 research-kit/tools/kb_query.py --facts <platform>/research/facts.jsonl --cite <module> F181` prints the fact (claim, tag, source address, date).
    - Free search: `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl "learning phase 50" --tier M`.
 
 ## Changing the library (contributors and their agents)

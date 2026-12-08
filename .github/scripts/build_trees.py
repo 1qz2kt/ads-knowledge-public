@@ -6,7 +6,7 @@
 The module stays the source: every node's text is copied word for word, so the files add no claim of their own.
 The script adds structure an agent can walk: node IDs and order, each node's tables as rows, its evidence tags,
 the modules it points to, the nodes it refers to, and the facts behind each tree's Sources line, resolved to
-fact IDs in meta/research/facts.jsonl (citations with no matching fact are listed, not hidden).
+fact IDs through meta/research/source-maps/17-project-runbook.json (numbers with no fact are listed, not hidden).
 """
 import json
 import os
@@ -25,49 +25,35 @@ REVISIT = re.compile(r"^\*\*Revisit this tree if:\*\*\s*(.*)$")
 TAG = re.compile(r"`\[([MEPSAKI])(?:[\],])")
 LINK = re.compile(r"\[([^\]]+)\]\((\d\d-[a-z0-9-]+)\.md(?:#[^)]*)?\)")
 NODE_REF = re.compile(r"\b[Nn]odes? (\d+\.\d+|[A-Z]\d+)\b")
-V1REF = re.compile(r"\b(T\d\d)(?:-[A-Z])?\s+([a-z][a-z0-9-]*)#((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+)")
+FRANGE = re.compile(r"\bF(\d+)(?:\s*[–-]\s*F?(\d+))?\b")
+SMAP = os.path.join(ROOT, "meta", "research", "source-maps", MODULE + ".json")
 
 
 def slug(heading):
     return re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", heading.strip().lower()))
 
 
-def expand(spec):
-    out = []
-    for part in re.split(r",\s*", spec.strip().rstrip(",")):
-        m = re.match(r"F(\d+)(?:[–-]F?(\d+))?$", part.strip())
-        if m:
-            a, b = int(m.group(1)), int(m.group(2) or m.group(1))
-            out.extend(range(a, b + 1))
-    return out
-
-
 def fact_ids():
-    ids = []
+    ids = set()
     for line in open(FACTS, encoding="utf-8"):
         line = line.strip()
         if line:
-            ids.append(json.loads(line)["fid"])
+            ids.add(json.loads(line)["fid"])
     return ids
 
 
 def resolve(sources, all_ids):
-    """Sources line -> (fact IDs in citation order, citations with no fact)."""
-    by_prefix = {}
-    for fid in all_ids:
-        m = re.match(r"(v1-T\d\d-[a-z0-9-]+?-F\d+-)", fid)
-        if m:
-            by_prefix.setdefault(m.group(1), []).append(fid)
+    """Sources line -> (fact IDs in citation order, F numbers with no fact), through the module's source map."""
+    smap = json.load(open(SMAP, encoding="utf-8")) if os.path.exists(SMAP) else {}
     found, missing = [], []
-    for m in V1REF.finditer(sources):
-        topic, lane, spec = m.groups()
-        for k in expand(spec):
-            pre = f"v1-{topic}-{lane}-F{k}-"
-            hits = by_prefix.get(pre, [])
-            if hits:
-                found.extend(h for h in hits if h not in found)
+    for m in FRANGE.finditer(sources):
+        for k in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1):
+            fid = (smap.get(f"F{k}") or {}).get("fid")
+            if fid in all_ids:
+                if fid not in found:
+                    found.append(fid)
             else:
-                missing.append(f"{topic} {lane}#F{k}")
+                missing.append(f"F{k}")
     return found, missing
 
 
@@ -244,7 +230,7 @@ Generated from [17-project-runbook](../{MODULE}.md) section 2 by `.github/script
 4. Read `tags` before relying on a node: `M` platform page, `E` Meta engineering, `P` practitioner, `S` social post (a hypothesis), `A` platform AI assistant, `K` background knowledge, `I` our own reasoning or arithmetic.
 5. Finish with `revisit_if`: the evidence that would change a branch. A tree records today's reasons, not a permanent rule.
 6. Module links inside `text` are relative to `meta/` (the module's own folder).
-7. To check a claim, look up its facts: `facts` lists the fact IDs behind the tree's `sources` line, for example `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl --fid <fact ID>`. `facts_not_found` lists citations with no matching fact.
+7. To check a claim, look up its facts: `facts` lists the fact IDs behind the tree's `sources` line, for example `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl --fid <fact ID>`, or resolve one number with `--cite 17-project-runbook F12`. `facts_not_found` lists numbers with no matching fact.
 
 Answer with the node ID and the module section, for example "tree S, node S6 (17-project-runbook §2.2) [M]", and give the date above.
 

@@ -137,7 +137,7 @@ How each row is computed:
 
 **Common mistakes.** Mixing "clicks (all)" and link clicks; computing the conversion rate on a different click type from the CTR; judging by cost per result when the business is driven by order value; reading one term's change in isolation when two moved (row E); treating a small sample as a trend (section 2.5).
 
-Sources: identity and examples are ours `[I]`; the attribution caveat uses the documented default (T00 official#F127) and the Compare attribution settings columns (T10 ui#UI3-F52, UI3-F53); inputs are the definitions of CPM, CTR, cost per result, result rate and ROAS in the T0 definitions and [00-foundations](00-foundations.md); T11 practitioner#F143 (Darkroom's version of the same identity, section 3.1).
+Sources: identity and examples are ours `[I]`; the attribution caveat uses the documented default (F1) and the Compare attribution settings columns (F2, F3); inputs are the definitions of CPM, CTR, cost per result, result rate and ROAS in the T0 definitions and [00-foundations](00-foundations.md); F4 (Darkroom's version of the same identity, section 3.1).
 
 ### 2.2 First question: did reality change or did the measurement?
 
@@ -179,7 +179,7 @@ Sources: identity and examples are ours `[I]`; the attribution caveat uses the d
 
 **Common mistakes.** Comparing a day of one tool with a day of another; changing the attribution setting to make numbers match; "fixing" the ads when store orders never moved; forgetting that reporting changes (above) can also arrive without notice in your account.
 
-Sources: T11 official#F78 (change restarts learning; cost of a wrong instruction not shown), practitioner#F131–F137, F140; changelog-official#F27, F50, F51, F53, F54, F78; T10 official (Meta announcement of 2026-03-03); T10 notes (dating, freshness, March 2026 redefinition, view windows, on-device measurement); T2 notes (deduplication).
+Sources: F5 (change restarts learning; cost of a wrong instruction not shown), F6–F13; F14–F19; T10 official (Meta announcement of 2026-03-03); T10 notes (dating, freshness, March 2026 redefinition, view windows, on-device measurement); T2 notes (deduplication).
 
 ### 2.3 Not delivering or not spending: what Meta documents
 
@@ -222,7 +222,7 @@ Sources: T11 official#F78 (change restarts learning; cost of a wrong instruction
 
 **Common mistakes.** Editing the audience when the cause is a payment failure; overlooking an "Update required" ad set because its campaign shows "On"; assuming "Not delivering" is a rejection; raising the budget when delivery is bid-limited.
 
-Sources: T11 official#F1–F6, F11, F24–F28, F36, F37, F40–F48; changelog-official#F21, F22, F45, F50, F51, F53, F70, F78; practitioner#F31; youtube#F101–F103; T03 official#F266.
+Sources: F20–F42; F43–F45, F15–F17, F46, F19; F47; F48–F50; F51.
 
 ### 2.4 Rising cost: what Meta documents, and what it does not
 
@@ -250,7 +250,7 @@ Sources: T11 official#F1–F6, F11, F24–F28, F36, F37, F40–F48; changelog-of
 
 **Common mistakes.** Treating CPM as the scoreboard; blaming "the algorithm" without checking conversion rate and measurement; reading a platform-wide earnings figure as your own CPM trend (see 01, section 2.13).
 
-Sources: T11 official#F21, F42, F44, F56, F76, F78; T01 official#F20, F161; meta-ai#F3 (AI answer, section 4.2 only).
+Sources: F52, F36, F38, F53, F54, F5; F55, F56; F57 (AI answer, section 4.2 only).
 
 ### 2.5 Volatility and how long to wait
 
@@ -279,7 +279,7 @@ Sources: T11 official#F21, F42, F44, F56, F76, F78; T01 official#F20, F161; meta
 
 **Common mistakes.** Judging on yesterday; editing a different setting every day (each edit can restart learning); comparing a day with a week; forgetting that the 50 counts only results inside the attribution setting; comparing a post-edit week with a pre-edit week as if both were learning-free.
 
-Sources: T11 official#F38, F39, F50, F56, F77, F78; practitioner#F77 (restates Meta); T00 official#F157 (5 × goal minimum); T4 and T10 notes (5 × goal, attribution, dating, freshness); arithmetic ours.
+Sources: F58–F60, F53, F61, F5; F62 (restates Meta); F63 (5 × goal minimum); T4 and T10 notes (5 × goal, attribution, dating, freshness); arithmetic ours.
 
 ### 2.6 Learning limited, fragmentation and ad volume: causes and fixes
 
@@ -305,7 +305,7 @@ Sources: T11 official#F38, F39, F50, F56, F77, F78; practitioner#F77 (restates M
 
 **Common mistakes.** Splitting a small budget into many "tests"; counting results outside the attribution setting; adding ads without removing any; treating "Learning limited" as an error that needs a budget raise on an unprofitable ad set; changing the optimisation event without checking quality downstream.
 
-Sources: T11 official#F38–F42, F49–F54, F61–F73; changelog-official#F68, F69; practitioner#F95, F96; T03 official#F268 (50 ads per ad set); meta-ai (section 4.2).
+Sources: F58, F59, F34–F36, F64, F60, F65–F81; F82, F83; F84, F85; F86 (50 ads per ad set); meta-ai (section 4.2).
 
 ### 2.7 Under-delivery with cost controls
 
@@ -318,7 +318,7 @@ This is the same problem as 2.3 gate 3 seen through the bid strategy, and Meta's
 
 **Common mistakes.** Changing the goal and the budget in the same week (two tests at once); raising the cap without checking the audience size and the optimisation event.
 
-Sources: T11 official#F44; practitioner#F58, F92, F93; meta-ai#F7 (AI answer).
+Sources: F38; F87–F89; F90 (AI answer).
 
 ### 2.8 Creative fatigue as a diagnosis
 
@@ -336,7 +336,7 @@ Sources: T11 official#F44; practitioner#F58, F92, F93; meta-ai#F7 (AI answer).
 
 **Common mistakes.** Calling every cost rise "fatigue"; applying a frequency cut-off from another window; pausing the whole ad set to remove one ad (Meta advises against pausing fatigued ads; pausing the whole ad set for seven days or longer counts as a significant edit `[M]`; a shorter pause is not listed, section 5).
 
-Sources: T11 official#F43, F45, F54, F63, F65, F66; changelog-official#F66; practitioner#F32–F37, F82; T01 official#F30.
+Sources: F37, F39, F68, F71, F73, F74; F91; F92–F98; F99.
 
 ### 2.9 Account-level causes: payment, limits and restrictions
 
@@ -354,7 +354,7 @@ Meta lists reasons a payment fails (method not supported, card or recurring meth
 
 **Common mistakes.** Opening a new ad account after a ban (practitioners say Meta can detect duplicates; one vendor treats it as circumvention); appealing before fixing the underlying issue; assuming ads that ran before a restriction restart by themselves (a vendor says they do not).
 
-Sources: T11 official#F7–F19, F35, F46–F48; practitioner#F101–F104, F114–F124, F169, F170; youtube#F99, F100, F110.
+Sources: F100–F103, F26, F104–F112, F40–F42; F113–F129; F130–F132.
 
 ### 2.10 The breakdown effect as a diagnostic trap
 
@@ -370,7 +370,7 @@ Sources: T11 official#F7–F19, F35, F46–F48; practitioner#F101–F104, F114�
 
 **Common mistakes.** Cutting the row with the highest cost per result; reading blended CPM as a market change.
 
-Sources: T11 practitioner#F5, F6; official#F42 (broad delivery); T01 official#F217; [01-system-model](01-system-model.md) sources for Meta's definition and rule; arithmetic ours.
+Sources: F133, F134; F36 (broad delivery); F135; [01-system-model](01-system-model.md) sources for Meta's definition and rule; arithmetic ours.
 
 ### 2.11 Peak season and seasonality
 
@@ -394,7 +394,7 @@ Sources: T11 practitioner#F5, F6; official#F42 (broad delivery); T01 official#F2
 
 **Common mistakes.** Launching new ads in the middle of the peak and calling the learning-phase cost "the season"; comparing 27 November with the weekly average; reading the platform-wide figures Meta reports (for example a rise in average price per ad) as a CPM forecast.
 
-Sources: T11 official#F20, F22, F58–F60, F74–F81; practitioner#F14 (Meta's guidance as reported by Social Media Today, 2 August 2026); arithmetic ours.
+Sources: F136–F142, F54, F61, F5, F143–F145; F146 (Meta's guidance as reported by Social Media Today, 2 August 2026); arithmetic ours.
 
 ### 2.12 Scaling: what Meta documents and what the identity predicts
 
@@ -412,7 +412,7 @@ Sources: T11 official#F20, F22, F58–F60, F74–F81; practitioner#F14 (Meta's g
 
 **Common mistakes.** Judging a scale-up on the blended average; changing several things in one step; scaling an unprofitable ad set to leave "Learning limited"; assuming a step-size rule from a vendor is Meta's.
 
-Sources: T11 official#F69–F70, F77, F78; changelog-official#F46; T01 official#F126; T03 official#F116; practitioner#F91, F159–F161; arithmetic ours.
+Sources: F77, F78, F61, F5; F147; F148; F149; F150; arithmetic ours.
 
 ### 2.13 Launch and review routines
 
@@ -424,7 +424,7 @@ Sources: T11 official#F69–F70, F77, F78; changelog-official#F46; T01 official#
 
 **Common mistakes.** No record of changes; a daily review that edits; a weekly review that ignores the log.
 
-Sources: T11 official#F55, F57, F77, F79; practitioner#F76, F78, F85–F87.
+Sources: F151, F152, F61, F143; F153–F157.
 
 ### 2.14 The method assembled
 
@@ -463,7 +463,7 @@ The evidence amounts to agreement on the arithmetic (every source below uses cos
 
 **Spread.** No source disputes the identity; they differ on which cause to test first (conversion rate, creative, signal, season). Loomer's order puts chance first; vendors put creative or signal first.
 
-Sources: T11 practitioner#F2, F4, F5, F8, F18, F23, F40, F43–F46, F69, F81, F143.
+Sources: F158, F159, F133, F160–F169, F4.
 
 ### 3.2 Reconciling Ads Manager with store orders
 
@@ -480,7 +480,7 @@ The evidence amounts to a method (compare the same closed period with four numbe
 
 **Spread.** Tolerances the sources give: 10 to 15% (Attribuly); "two or more times" as a duplication flag (TrackBee); "a steady gap is normal" with no number (Madgicx). Merchant tolerances (5 to 10%, 20 to 30%) are social-post figures in [10-measurement](10-measurement.md). Meta sets none.
 
-Sources: T11 practitioner#F111–F113, F125–F140, F131, F132, F168; social#F21.
+Sources: F170–F178, F6–F12, F179, F180, F13, F181; F182.
 
 ### 3.3 Not delivering, under-delivery and audience size
 
@@ -498,7 +498,7 @@ The evidence amounts to a list of reasons an approved ad does not spend; the thr
 
 **Spread.** Audience size: 200,000 to 300,000 flagged (LeadEnforce); 500,000 to 1,000,000 stable (LeadEnforce); 1,000,000 or more (Coinis; creator, section 4.1). Meta gives no diagnostic threshold; its tailored-campaigns page suggests at least 1 million.
 
-Sources: T11 practitioner#F6, F31, F58, F92–F94; youtube#F22, F24–F26, F101–F113.
+Sources: F134, F47, F87–F89, F183; F184–F187, F48–F50, F188–F193, F132, F194–F196.
 
 ### 3.4 CPM change thresholds
 
@@ -513,7 +513,7 @@ The evidence amounts to five authors' cut-offs for "CPM has risen too much", wit
 
 **Spread.** 15% (week over week), 18% (two weeks), 20% or more (with CPA up), 15 to 25% (with fatigue symptoms), 50 to 100% (called a penalty). The periods differ, so the numbers are not comparable.
 
-Sources: T11 practitioner#F38–F40, F44–F46.
+Sources: F197, F198, F163, F165–F167.
 
 ### 3.5 What drives CPM, seasonal CPM series and benchmarks
 
@@ -533,7 +533,7 @@ The evidence amounts to a consistent shape (CPM climbs through November, peaks i
 
 **Spread.** Black Friday week CPM change: +23% to +116% by category (Lebesgue); from -51% to +172% by brand; "+60%" (creator, section 4.1). November index 130 to 165 against a year (Stackmatix).
 
-Sources: T11 practitioner#F65–F68, F83, F109, F110, F150–F155; youtube#F31, F35, F91, F92, F96, F97.
+Sources: F199–F211; F212–F217.
 
 ### 3.6 CTR thresholds
 
@@ -545,7 +545,7 @@ Sources: T11 practitioner#F65–F68, F83, F109, F110, F150–F155; youtube#F31, 
 
 **Spread.** 1% (two authors), 2% (pass), 10 to 15% fall week over week. A creator figure of 0.5% is in section 4.1. Different click definitions (all or link) are not stated in most sources, so levels are not comparable without that detail `[I]`.
 
-Sources: T11 practitioner#F23, F45, F83.
+Sources: F162, F166, F203.
 
 ### 3.7 Frequency thresholds
 
@@ -562,7 +562,7 @@ The evidence amounts to a cluster of cut-offs between 2.5 and 4, attached to dif
 
 **Spread.** 2.0 (scale gate), 2.5 to 3.0, 3.0, 3 to 4. Panel median (daily) 1.50.
 
-Sources: T11 practitioner#F26, F28, F34, F47, F48, F82, F161, F164.
+Sources: F218, F219, F94, F220, F221, F98, F222, F223.
 
 ### 3.8 How long to wait
 
@@ -578,7 +578,7 @@ Sources: T11 practitioner#F26, F28, F34, F47, F48, F82, F161, F164.
 
 **Spread.** Three days (Radack), 3 to 5 days (Coinis rolling), 5 days (Coinis no-kill), 7 days (Loomer, MHI), 7 to 10 days (Triple Whale), 7 to 14 days (Coinis). Meta gives no number of days.
 
-Sources: T11 practitioner#F3, F19, F21, F27, F43, F77, F132; social#F4, F5; youtube#F12, F13, F19, F130.
+Sources: F224–F227, F164, F62, F7; F228, F229; F230–F233.
 
 ### 3.9 Learning volume, structure and ad sets
 
@@ -599,7 +599,7 @@ The evidence amounts to agreement with Meta on the roughly-50-a-week figure (sev
 
 **Spread.** Budget per ad set per day: 5 × CPA (Coinis, Radack at 3 to 4 ×), 7.1 × (Meta arithmetic), 7 to 10 × (creator in section 4.1). Ad sets in a test: 2 to 4 (LeadEnforce; Radack 2 to 4 ads each), 1 to 2 campaigns with 3 to 4 ad sets (Digital Applied), 30 ad sets (Radack). Meta gives no recommended number of ad sets; it gives the formula weekly budget ÷ (cost per result × 50) (2.5) and says to combine.
 
-Sources: T11 practitioner#F17, F22, F39, F41, F59–F62, F89, F95, F96; social#F1–F3, F22; youtube#F4, F20.
+Sources: F234, F235, F198, F236–F241, F84, F85; F242–F245; F246, F247.
 
 ### 3.10 Scaling steps, edit frequency, kill and scale rules
 
@@ -629,7 +629,7 @@ The evidence amounts to a wide spread of step sizes (10% to 30%) and spacings (2
 
 **Spread, kill rule.** 3 × target CPA with no purchase (Coinis); 5 × target CPA with no conversions after about 500 (Coinis, for edits); 50% above target after day 10.
 
-Sources: T11 practitioner#F20–F29, F53–F57, F79, F80, F87–F91, F97–F100, F159–F165; social#F1, F6–F8, F12, F13.
+Sources: F248, F226, F235, F162, F249, F250, F218, F227, F219, F251–F258, F157, F259, F241, F260–F267, F222, F268, F269, F223, F270; F242, F271–F275.
 
 ### 3.11 Creative fatigue
 
@@ -646,7 +646,7 @@ Sources: T11 practitioner#F20–F29, F53–F57, F79, F80, F87–F91, F97–F100,
 
 **Spread.** Frequency 2.5 to 3.0 for top-funnel, 3.0 with a CTR drop of more than 30%, 3 to 4 with falling CTR (AI answer, 4.2). Decline tiers 10 to 15%, 20 to 30%, 40% or more. Rotation every 7 to 14 days (Coinis), every 1 to 2 weeks (Atria direct response).
 
-Sources: T11 practitioner#F26, F32–F37, F47–F52, F157; youtube#F78–F80.
+Sources: F218, F92–F97, F220, F221, F276–F280; F281–F283.
 
 ### 3.12 Peak season: panels and timing playbooks
 
@@ -678,7 +678,7 @@ The evidence amounts to a consistent narrative (cost rises into Black Friday, sp
 
 **Spread, latest launch.** Late October (Lebesgue), first week of November (MHI, a staging post), week before Thanksgiving (Darkroom), 4 days before peak (one brand). **Spread, freeze.** About 10 days before (Darkroom, 17 November); 20 November (creator, 4.1); 3 to 7 days before (AI answer, 4.2).
 
-Sources: T11 practitioner#F14–F17, F65–F75, F83, F84, F141–F149; social#F14–F20; youtube#F145–F147.
+Sources: F146, F284, F285, F234, F199–F202, F168, F286–F291, F203, F292–F294, F4, F295–F300; F301–F307; F308–F310.
 
 ### 3.13 Account restrictions and payment failures
 
@@ -691,7 +691,7 @@ Sources: T11 practitioner#F14–F17, F65–F75, F83, F84, F141–F149; social#F1
 
 **Spread.** Document or appeal window: 30 days (Graphed) against 180 days (Leadsie). Meta gives no window.
 
-Sources: T11 practitioner#F101–F104, F114–F124, F169, F170.
+Sources: F113–F129.
 
 ### 3.14 Review routines
 
@@ -703,7 +703,7 @@ Sources: T11 practitioner#F101–F104, F114–F124, F169, F170.
 | Digital Applied, 2026 `[P]` | CPA recovery order: audit the Conversions API (signal loss above 20% degrades CPA), check deduplication, consolidate to 1 to 2 campaigns with 3 to 4 ad sets, use a campaign budget, wait 7 to 10 days | Vendor; low confidence | Follows 2.2 first, as 2.14 does |
 | Account data (creator), n/d `[P]` | Check billing for failed payments and suspensions; audit accounts for learning ad sets and keep a "don't touch" list | Account examples | |
 
-Sources: T11 practitioner#F39, F41, F76, F78, F85–F87, F163; youtube#F99, F131.
+Sources: F198, F236, F153–F157, F269; F130, F311.
 
 ### 3.15 Claims attributed to Meta that no Meta page read confirms
 
@@ -722,7 +722,7 @@ These are practitioner statements that cite Meta. Each is a claim about Meta, no
 | Common Thread, 2026-08-17 | Advantage+ shopping needs 6 to 8 weeks of learning before Black Friday | Meta's unit is about 50 results a week | Unverified; contradicts Meta's unit |
 | Darkroom, 2026-10-02 | Meta results: ad impressions +18% and price per ad +6% in Q4 2025; +14% and +12% in Q2 2026 | Global figures across all formats; not a holiday CPM; needs checking | Needs checking |
 
-Sources: T11 practitioner#F15, F16, F33, F37, F38, F42, F47, F59, F91, F130, F142; section B of the topic file; T00 official#F186.
+Sources: F284, F285, F93, F97, F197, F312, F220, F237, F261, F178, F294; section B of the topic file; F313.
 
 ## 4. Field hypotheses (untested)
 
@@ -786,7 +786,7 @@ Everything here is a hypothesis: a claim from a social post, a creator video wit
 
 **What the creator claims share.** The same numbers (20%, 50, 3 days, 1,000,000) recur across videos that do not cite data, which makes them familiar, not verified `[I]`.
 
-Sources: T11 youtube#F1–F20, F28–F31, F36–F43, F46–F76, F81–F96, F114–F144 (those tagged S); social#F2, F13, F16, F23, F25–F27; section B of the topic file (U17–U24, U27).
+Sources: F314–F316, F246, F317–F323, F230, F231, F324–F328, F232, F247, F329–F331, F212, F332–F380, F214, F215, F381–F383, F216, F384–F399, F233, F311, F400–F412 (those tagged S); F243, F275, F303, F413–F416; section B of the topic file (U17–U24, U27).
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -801,7 +801,7 @@ These are answers from Meta's AI business assistant, collected for this knowledg
 | Meta AI business assistant, n/d `[A]` | Peak season: prepare 3 to 4 weeks ahead and get ads approved early; check payment method, daily spend limit and account status; have 2 to 3 creative variations ready; avoid major edits 3 to 7 days before and during peak; raise budget in 20 to 30% steps; keep Advantage+ on; judge over 3 to 7 day windows; scale down gradually after peak; "the same principles used every year" | Compare with 3.12 | Shorter lead time than Meta's own reported mid-October start; the 20 to 30% step is unverified |
 | Meta AI business assistant, n/d `[A]` | A cost cap below what the auction currently needs limits spend; options: raise the cap 20 to 30%, switch to highest volume, broaden the audience; compare the cap with 7 to 14 day cost per result; wait 3 to 7 days after any change | Raise the cap by one step and compare spend and cost per result | Consistent with Meta's statement that the amount may need to rise; the percentages are unverified |
 
-Sources: T11 meta-ai#F1–F7; section B of the topic file (U1–U4).
+Sources: F417–F422, F90; section B of the topic file (U1–U4).
 
 ## 5. What is not known
 

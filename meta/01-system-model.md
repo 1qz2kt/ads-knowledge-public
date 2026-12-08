@@ -95,7 +95,7 @@ One sentence per stage:
 
 Two cautions about the picture. First, it is a simplification `[I]`: Meta describes pacing as the process that sets the bid for each impression, so stage 5 acts on the bid that enters stage 4, not only after it; Meta says its two aspects, budget pacing and bid pacing, work in tandem and are in practice one process `[M]`. Second, the sequence retrieval → ranking → auction is Meta's description of its ads pipeline; where a source places a different job on a model (for example, saying a model "makes the final ad selection"), section 2.8 and section 5 say which version Meta's own posts support.
 
-Sources: T01-A official#F1–F3, F9, F94, F103–F105, F183; T01-B engineering#F8, F49; official#F187; practitioner#F56, F111.
+Sources: F1–F9; F10, F11; F12; F13, F14.
 
 ### 2.2 The auction and total value
 
@@ -131,7 +131,7 @@ Ad B wins although its bid is 40% lower (12 versus 20), because the system predi
 
 **Common mistakes.** Treating the 2020 formula as a calculator with known units; believing that a higher bid guarantees delivery; believing that a big budget wins auctions; reading the three diagnostics as the quality score used in the auction.
 
-Sources: T01-A official#F1–F11, F89, F93, F94, F179–F185; changelog#F29 (value_semantic_type field, 2025-05-01, for campaigns that aim to maximise total value); practitioner#F1–F2.
+Sources: F1–F3, F15–F19, F4, F20–F23, F5, F24–F27, F9, F28, F29; F30 (value_semantic_type field, 2025-05-01, for campaigns that aim to maximise total value); F31, F32.
 
 ### 2.3 Estimated action rate
 
@@ -159,7 +159,7 @@ Longer lists exist (for example one given by Meta's AI business assistant, with 
 
 **Common mistakes.** Optimising for an easy event that is only a proxy for the outcome wanted; sending incomplete or late conversion data and then blaming delivery; believing that a very high budget can make up for a low predicted rate (a practitioner claim, section 4).
 
-Sources: T01-A official#F5, F66, F90, F92, F180–F185; T01-B official#F190; changelog (none).
+Sources: F16, F33–F35, F25–F27, F9, F28, F29; F36; changelog (none).
 
 ### 2.4 Ad quality
 
@@ -181,7 +181,7 @@ Meta does not name click-through rate as a quality input, and none of the Meta p
 
 **Common mistakes.** Equating quality with click-through rate; assuming a high quality ranking in the diagnostics means a high quality term in the auction; treating the post-click experience as outside the advertising system.
 
-Sources: T01-A official#F6, F7, F91, F180, F181, F185; practitioner#F4.
+Sources: F17, F18, F37, F25, F26, F29; F38.
 
 ### 2.5 What you pay
 
@@ -203,7 +203,7 @@ That is everything Meta's pages say. The rule that sets the price a winner pays 
 
 **Common mistakes.** Assuming you pay your bid; assuming a "second-price" rule as a documented fact; confusing the budget (an amount allocated, a cost control), the amount spent (approximate total spent) and the amount added (money added to available funds) `[M]`.
 
-Sources: T01-A official#F2, F10, F101, F200–F213; meta-ai#F7 (AI answer); social#F29 (S, unsourced); rulings (K); T00 official#F84; T04 official#F78.
+Sources: F2, F20, F39–F53; F54 (AI answer); F55 (S, unsourced); rulings (K); F56; F57.
 
 ### 2.6 Pacing and daily spend
 
@@ -250,7 +250,7 @@ No day exceeds USD 175 (100 + 75%), and the week totals USD 700 = 7 × USD 100. 
 
 **Common mistakes.** Treating a USD 175 day on a USD 100 budget as an error; judging spend by a single hour or day; using accelerated delivery to fix a low bid; changing the budget several times a day. The "25%" figure is the pre-October-2025 flexibility `[M]`.
 
-Sources: T01-A official#F43–F45, F103–F109, F112–F129, F183; changelog#F37, F45, F46.
+Sources: F58–F60, F6–F8, F61–F82, F9; F83–F85.
 
 ### 2.7 The learning phase
 
@@ -300,7 +300,7 @@ Pausing for less than seven days is not listed `[M]`. For the magnitude-dependen
 
 **Common mistakes.** Editing during learning; confusing "Learning limited" with an error or a penalty; expecting 50 results from a budget that cannot pay for them (cases A and B); applying the Shops thresholds (17 and 5) to all ad sets or the 50 threshold to Shops ads; counting results from before the last significant edit.
 
-Sources: T01-A official#F19–F41, F161–F166, F169–F173; changelog (none changes learning); practitioner#F25, F26.
+Sources: F86–F119; changelog (none changes learning); F120, F121.
 
 ### 2.8 The ranking stack: retrieval, ranking and the models behind them
 
@@ -365,7 +365,7 @@ The names below are Meta's own labels. Each is explained in plain words first, t
 
 **Common mistakes.** Assigning the wrong job to a model (for example "GEM picks the final ad" or "Lattice makes the delivery decision"); presenting the 10-billion-per-second kernel figure as production throughput; adding the gain percentages together; treating the 14% ad-quality figure attributed to Andromeda by trade press as a Meta figure (it is not on any Meta page read; section 3).
 
-Sources: T01-B engineering#F1–F14, F18, F23, F35, F46, F49–F51, F56, F59–F65, F85, F91, F101, F105, F113–F114, F125; official#F76–F85, F186–F198; practitioner#F56, F76, F111–F112; T01 earnings#F1–F54 (Meta earnings-call transcripts Q2 2025 to Q3 2026, read 2026-12-01).
+Sources: F122–F128, F10, F129–F138, F11, F139–F154; F155–F165, F12, F166, F167, F36, F168–F175; F13, F176, F14, F177; F178–F231 (Meta earnings-call transcripts Q2 2025 to Q3 2026, read 2026-12-01).
 
 ### 2.9 Ad relevance diagnostics
 
@@ -396,7 +396,7 @@ Moving a ranking from low to average matters more than moving it from average to
 
 **Common mistakes.** Believing a ranking moves the ad in the auction; optimising for the ranking rather than for the objective; judging an ad with fewer than 500 impressions; expecting a column at campaign level.
 
-Sources: T01-B official#F12–F18, F61–F65; ui#UI3-F43–F47; official#S45 (dated note, no fact row).
+Sources: F232–F243; F244–F248; official#S45 (dated note, no fact row).
 
 ### 2.10 Overlap, fragmentation and ad volume
 
@@ -422,7 +422,7 @@ Sources: T01-B official#F12–F18, F61–F65; ui#UI3-F43–F47; official#S45 (da
 
 **Common mistakes.** Believing your own ad sets bid against each other; keeping a "20% overlap" rule; splitting an audience into many ad sets merely to report by audience; running more ad sets than the budget can feed with 50 results a week each.
 
-Sources: T01-B official#F46–F51, F68, F71–F75, F135–F136, F146–F152, F168, F170, F176; youtube#F2, F83–F86; official (limit of 50 ads per ad set per rulings, T3); T01-A official#F24, F26, F68.
+Sources: F249–F270, F116, F271; F272–F276; official (limit of 50 ads per ad set per rulings, T3); F91, F93, F255.
 
 ### 2.11 Audience saturation, frequency, first-time impression ratio and the breakdown effect
 
@@ -454,7 +454,7 @@ Sources: T01-B official#F46–F51, F68, F71–F75, F135–F136, F146–F152, F16
 
 *Decision.* Judge at the level where the budget is decided and over a full week; turn any suspicion about a row into a test rather than a manual override. *Mistake.* Cutting the row with the highest average cost.
 
-Sources: T01-B official#F95–F99, F125, F127, F130–F133, F140–F144, F153, F214–F221; ui#UI3-F48, F50, F51; practitioner#F144, F166; T0 rulings (reach, frequency, impressions).
+Sources: F277–F281, F78, F80, F282–F299; F300–F302; F303, F304; T0 rulings (reach, frequency, impressions).
 
 ### 2.12 Opportunity score
 
@@ -470,7 +470,7 @@ Sources: T01-B official#F95–F99, F125, F127, F130–F133, F140–F144, F153, F
 
 **Decision it drives.** Treat recommendations as hypotheses; check them against your objective and measurement before accepting; do not optimise for the number. **Common mistakes.** Reading the score as a performance grade; switching off a campaign because the score is low; expecting 100 to be reachable when some recommendations are dismissed or inapplicable.
 
-Sources: T01-B official#F52–F60, F75, F145, F156–F160; ui#UI3-F49; changelog#F61.
+Sources: F305–F313, F260, F314–F319; F320; F321.
 
 ### 2.13 What moves CPM
 
@@ -493,7 +493,7 @@ CPM was defined in section 1 (cost of 1,000 impressions) and is an outcome of ma
 
 **Where you see it.** The CPM column; breakdowns by placement, time and delivery (2.11). **Decision it drives.** Optimise for cost per result or return, not for a low CPM; remove self-imposed restrictions before chasing a cheaper audience. **Common mistakes.** Judging a conversion ad set by its CPM; turning off the placement with the highest cost per result; reading earnings figures as your own CPM trend.
 
-Sources: T01-B official#F67, F69–F70, F128, F154–F155; engineering#F67, F110; practitioner#F152–F154.
+Sources: F322–F324, F81, F325, F326; F327, F328; F329–F331.
 
 ## 3. Practitioner evidence
 
@@ -508,7 +508,7 @@ Everything here is `[P]` unless marked: named practitioners, agencies, vendors a
 | Loomer | Bids are dynamic per auction; advertisers influence them only through optional minimum or maximum bids or cost-per-result goals; the manual element mattered more in the old days | Opinion | Consistent with 2.6 (bids are adjusted by pacing) |
 | PPC Land (trade press), 2026-10-28 | An ad not shortlisted by retrieval never reaches the auction | Reading of Meta's engineering post | Agrees with 2.8; Meta's post is the source |
 
-Sources: T01-A practitioner#F1–F2, F4; T01-B practitioner#F56, F111.
+Sources: F31, F32, F38; F13, F14.
 
 ### 3.2 Pacing and daily spend
 
@@ -517,7 +517,7 @@ Sources: T01-A practitioner#F1–F2, F4; T01-B practitioner#F56, F111.
 | Japanese practitioner posts, 2026-03-24 and 2026-03-26 | "Push Delivery": a new ad gets a temporary priority share of an existing campaign's daily budget for 1 to 7 days with no added budget; up to 20% of the existing daily budget suggested; works only on campaigns using the maximise-conversion-value setting; learning from the push period carries over without reset | Rollout reported at about 5% of advertisers, full rollout planned for July 2026; not on any Meta page read | Not covered by section 2; unverified. Do not rely on it |
 | Academic paper (arXiv 2106.09503, 2021) | A regulariser for pacing in auction markets that targets a distribution of impressions across a user population, not only total spend | Non-Meta paper; real internet-advertising data; Meta authorship unverified | Background to the idea of pacing only; says nothing about Meta's system |
 
-Sources: T01-A social#F53–F58 (Push Delivery); cluster 4 academic note (arXiv 2106.09503).
+Sources: F332–F337 (Push Delivery); cluster 4 academic note (arXiv 2106.09503).
 
 ### 3.3 Learning phase
 
@@ -540,7 +540,7 @@ Sources: T01-A social#F53–F58 (Push Delivery); cluster 4 academic note (arXiv 
 | Creator videos with screens shown (named in the video sources read for this knowledge base) | Account share of spend in learning is read in Account Overview; one account spent USD 50,000 over 7 days with 24% in learning; rebuilds or seasonal changes push the share to 50–70%; an ad set launched 18 February reached 50 purchases on 11 March; a new ad set at 13 of 50 purchases swung daily cost per purchase (USD 20, 40, 80) while ROAS stayed near 3.5 | Screens shown by the creators; single accounts | Not in section 2; illustrate that cost per result is volatile during learning, consistent with Meta |
 | Client partner via PPC Land, 2026-04 | Agents with write access can trigger repeated learning resets through frequent edits | Secondhand LinkedIn post | Follows from the significant-edit list; no data |
 
-Sources: T01-A practitioner#F7, F11–F14, F25–F27, F134, F140; social#F35–F37, F42, F44; youtube#F46–F57; official#F31.
+Sources: F338–F342, F120, F121, F343–F345; F346–F350; F351–F362; F98.
 
 ### 3.4 The ranking stack
 
@@ -557,7 +557,7 @@ Sources: T01-A practitioner#F7, F11–F14, F25–F27, F134, F140; social#F35–F
 | Precis (Minna Vainio), July 2026 | Ads sharing an "Entity ID" compete for the same audience pool | Meta has not documented such an identifier | Unsupported |
 | Common Thread (agency) | Adaptive Ranking Model paper dated 31 March 2026, live first on Instagram; its FAQ says Q4 2025 launch | Internal date conflict in the same article | Meta's post date (2026-03-31) is the authority |
 
-Sources: T01-B practitioner#F63–F65, F76, F78, F87, F89, F101–F102, F116, F121–F123, F127, F162–F165, F169–F170.
+Sources: F363–F365, F176, F366–F381.
 
 ### 3.5 Ad relevance diagnostics
 
@@ -576,7 +576,7 @@ Sources: T01-B cluster 6 (no practitioner source read).
 | Meta's festive-season guide (2025-11-16, as reported) | At least three asset types; discourage several ad sets aimed at similar audiences | Press report; official check needed | Consistent with 2.10 |
 | Ad-count recommendations | 2–3 (AI assistant), 3–10 (a creator), 6 at most (older advice), 20+ (agency creator, 1,200+ accounts); AdExchanger says 20+ is often counterproductive | Opinions, no data | Meta gives no number; the only hard limit is 50 |
 
-Sources: T01-B practitioner#F63–F65, F95–F98, F110, F119, F141, F155–F156; youtube#F41, F55, F81.
+Sources: F363–F365, F382–F390; F391, F360, F392.
 
 ### 3.7 Opportunity score
 
@@ -592,7 +592,7 @@ Sources: T01-B practitioner#F63–F65, F95–F98, F110, F119, F141, F155–F156;
 
 The three cost reductions (5%, 12%, 8%) come from different dates, are relayed by press and have no published method; do not average or compare them.
 
-Sources: T01-B practitioner#F33, F35–F41, F130–F133, F158, F160–F161; social#F46.
+Sources: F393–F407; F408.
 
 ### 3.8 Saturation, frequency, first-time ratio, the breakdown effect and the Inspect tool
 
@@ -605,7 +605,7 @@ Sources: T01-B practitioner#F33, F35–F41, F130–F133, F158, F160–F161; soci
 | Loomer | Breakdown effect: spend can shift to an asset whose average cost is higher, so the early best-looking asset ends with a lower average; his examples: USD 100 daily budget split 80/20 between ad sets with USD 4.00 and USD 2.00 CPA; ad 2 ending with 80% of spend and a higher average CPA; manual overrides usually reduce efficiency | Illustrative | Agrees with Meta's explanation and the worked example in 2.11 |
 | Loomer's segment tests | An Advantage+ Audience ad set with no suggestions (Sales objective, US, Canada, UK, Australia, about USD 270 per ad set) put 35.4% of spend and 23.7% of impressions on the engaged audience and existing customers, whose CPM was almost double; a 2024 test with segment audiences as suggestions put 26% of budget there | One advertiser, small tests | Not generalisable; segment definitions are in [03-campaign-structure](03-campaign-structure.md) |
 
-Sources: T01-B practitioner#F42–F51, F81–F85, F93, F144–F146, F166; youtube#F22, F25, F88, F92–F95.
+Sources: F409–F424, F303, F425, F426, F304; F427–F433.
 
 ### 3.9 CPM
 
@@ -618,7 +618,7 @@ Sources: T01-B practitioner#F42–F51, F81–F85, F93, F144–F146, F166; youtub
 | Tinuiti (agency, via a summary post; Q4 2025 data) | Instagram Reels impression share 29%, passing Feed at 27%; Meta ad spend up 17% year on year; CPM growth slowed to +8% from +15% a year earlier, attributed to more Reels inventory | The report was not read | Platform-level; not an advertiser CPM |
 | PPC Land on Meta's Q3 2025 results | Impressions up 14% and average price per ad up 10% year on year | Needs official check | Compare Meta's Q4 2025 figures in 2.13 |
 
-Sources: T01-B practitioner#F101, F108, F151–F154, F157; social#F66–F67; youtube#F40.
+Sources: F369, F434, F435, F329–F331, F436; F437, F438; F439.
 
 ## 4. Field hypotheses (untested)
 
@@ -699,7 +699,7 @@ Everything in 4.1 is `[S]`: social posts and creator videos, without disclosed d
 
 - 2024-09-15, Ben Heath post: Meta was rolling out an Opportunity Score in Account Overview `[S]`; not confirmed by a Meta page read (the 2025 rollouts are in 3.7).
 
-Sources: T01-A social#F4, F6, F8, F10, F24–F31, F33, F37–F38, F44, F46–F58; T01-B social#F1–F8, F11, F15, F18–F21, F24–F27, F31–F33, F46–F52, F59–F62, F65; youtube#F22, F25, F40, F43, F46–F57, F88, F91–F92, F95.
+Sources: F440–F448, F55, F449–F451, F348, F452, F350, F408, F453–F458, F332–F337; F459–F461, F440, F462, F441, F463, F442, F464–F469, F444–F447, F450, F470, F451, F408, F453–F458, F471–F475; F427, F428, F439, F476, F351–F362, F429, F477, F430, F433.
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -721,7 +721,7 @@ Answers from Meta's AI business assistant, asked on 2026-11-30, and from creator
 | Opportunity score | Near-real-time refresh; no score for a restricted account | Matches the 2026-11-03 developer documentation and the observed screen |
 | Breakdown effect | First answer: a split of results into segments; follow-up: Meta's definition (citing article 770303663944673); numbers for day 4 (Facebook 1.10, Instagram 1.02) and day 10 (5.30, 2.70) | The first answer is wrong; the day-4 and day-10 figures are not in the Meta article as read |
 
-Sources: T01-A meta-ai#F1, F3, F7, F10–F11, F15, F21, F26; T01-B meta-ai#F18–F38.
+Sources: F478, F479, F54, F480–F484; F485–F487, F483, F488–F491, F484, F492–F503.
 
 ## 5. What is not known
 
@@ -740,7 +740,7 @@ Sources: T01-A meta-ai#F1, F3, F7, F10–F11, F15, F21, F26; T01-B meta-ai#F18�
 | Overlap and volume | The overlap level at which harm occurs; whether consolidating ad sets improves results (anecdotes only); the effect of Andromeda on fragmentation; a number of ads per ad set (Meta gives only the limit of 50); the text of the "Reduce auction overlap" rule; Meta's own overlap example in the Help Centre lists percentages that could not be reconciled from the recorded figures, so it is not reproduced here |
 | Saturation | Numeric thresholds for first-time impression ratio or frequency on conversion goals; Meta's statement on frequency caps for conversion-optimised delivery; whether saturation charts exist in the current Ads Manager (Meta's article was inaccessible; none was observed); how large the breakdown effect is in practice (Meta's example is an illustration, and three sentences of the page were truncated in the record) |
 
-Sources: T01-A official#F2–F3, F20–F31, F89, F161–F166; T01-B official#F46–F51, F95–F99, F153, F214–F221; engineering#F8, F23, F64, F101; ui#UI3-F42–F50.
+Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F299; F10, F136, F146, F150; F504, F244–F248, F300, F320, F301.
 
 ### 5.2 Unresolved conflicts that matter to a learner
 
@@ -770,7 +770,7 @@ Sources: T01-A official#F2–F3, F20–F31, F89, F161–F166; T01-B official#F46
 
 **Settled in this module (not conflicts):** the daily budget flexibility is 75% (the "25%" is the pre-October-2025 figure); the Shops ads thresholds are a separate case from the general 50; GEM, Lattice and Andromeda roles follow Meta's engineering posts; the 10-billion-ads-per-second figure is a kernel benchmark; the "user value" term and the VCG claim are not Meta's published wording.
 
-Sources: T01-A conflicts C6, C7, C13–C20, C24–C25; T01-B conflicts C12, C15–C35; official#F30–F31; engineering#F125.
+Sources: T01-A conflicts C6, C7, C13–C20, C24–C25; T01-B conflicts C12, C15–C35; F97, F98; F154.
 
 ### 5.3 Items waiting for verification
 

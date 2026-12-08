@@ -14,7 +14,7 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PLATFORMS = (("meta", "Meta"), ("google", "Google Ads"), ("tiktok", "TikTok Ads"))
-FNUM = re.compile(r"\bF(\d+)\b")
+FNUM = re.compile(r"\bF(\d+)(?:\s*[–-]\s*F?(\d+))?\b")
 V1REF = re.compile(r"\b(T\d\d)(?:-[A-Z])?\s+([a-z][a-z0-9-]*)#((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+)")
 
 
@@ -57,10 +57,11 @@ def module_row(platform, path, facts, by_prefix):
         for r in V1REF.finditer(body):
             for k in expand(r.group(3)):
                 cited.update(by_prefix.get(f"v1-{r.group(1)}-{r.group(2)}-F{k}", []))
-        for k in FNUM.findall(V1REF.sub("", body)):
-            e = smap.get(f"F{k}")
-            if isinstance(e, dict) and e.get("fid") in facts:
-                cited.add(e["fid"])
+        for a, b in FNUM.findall(V1REF.sub("", body)):
+            for k in range(int(a), int(b or a) + 1):
+                e = smap.get(f"F{k}")
+                if isinstance(e, dict) and e.get("fid") in facts:
+                    cited.add(e["fid"])
     tiers = [facts[f] for f in cited]
     share = (lambda t: f"{100 * tiers.count(t) // len(tiers)}%") if tiers else (lambda t: "—")
     sec5 = re.search(r"^## (?:5\. What is not known|What is still not known).*?$(.*?)(?=^## |\Z)", text, re.M | re.S)

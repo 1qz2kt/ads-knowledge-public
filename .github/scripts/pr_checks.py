@@ -34,6 +34,7 @@ REQUIRED = ("fid", "topic", "lane", "tier", "claim", "verified_at")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 QUOTE = re.compile(r"[\"“]([^\"“”]{20,}?)[\"”]")
 FNUM = re.compile(r"\bF(\d+)\b")
+FRANGE = re.compile(r"\bF(\d+)(?:\s*[–-]\s*F?(\d+))?\b")
 V1REF = re.compile(r"\b(T\d\d)(?:-[A-Z])?\s+([a-z][a-z0-9-]*)#((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+)")
 NUMBER = re.compile(r"(?<![\w.])\d[\d,.]*%?")
 
@@ -120,6 +121,15 @@ def check_links(path):
             fails.append(f"links: {path}:{line}: '{m.group(1)}' does not exist")
 
 
+def fnums(text):
+    """'F1–F3, F9' -> ['1', '2', '3', '9'] (v2 Sources numbers, ranges expanded)."""
+    out = []
+    for m in FRANGE.finditer(text):
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        out.extend(str(k) for k in (range(a, b + 1) if 0 <= b - a < 2000 else (a, b)))
+    return out
+
+
 def expand(spec):
     """'F1–F3, F9' -> [1, 2, 3, 9]"""
     out = []
@@ -151,7 +161,7 @@ def check_citations(path, added):
                 warns.append(f"citations: {path}:{n}: {len(missing)} of {len(prefixes)} facts in {topic} {lane}#{spec} "
                              f"not found (first: {missing[0]})")
         rest = V1REF.sub("", body)
-        nums = FNUM.findall(rest)
+        nums = fnums(rest)
         if not nums:
             continue
         if smap is None:
@@ -261,7 +271,7 @@ def check_numbers(path, added):
             continue
         src = next((lines[i] for i in range(n, len(lines)) if lines[i].lstrip().startswith("Sources:")), "")
         claims = []
-        for k in FNUM.findall(V1REF.sub("", src)):
+        for k in fnums(V1REF.sub("", src)):
             e = smap.get(f"F{k}")
             if e and e.get("fid") in facts:
                 claims.append(facts[e["fid"]].get("claim", ""))
