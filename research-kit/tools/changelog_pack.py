@@ -12,7 +12,7 @@ Collects from one knowledge base:
   H. contradictions between official pages that the consolidation judge marked "conflict" or "superseded";
   I. each module's "What is not known" section, as written now.
 
-  python3 changelog_pack.py --kb "<P>/Google expert" --today 2026-12-06 --out pack.md
+  python3 changelog_pack.py --kb google --today 2026-12-06 --out pack.md
 
 Writes a Markdown pack for the writer agent and a JSON copy (same name, .json) for checks.
 """

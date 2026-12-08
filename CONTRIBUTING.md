@@ -30,7 +30,7 @@ Ideas and broader questions go to **Discussions**. Questions about one card go i
 - **Correction.** Something is wrong or outdated. Use the "Correction" issue form, with the module, section and the platform page that shows the right answer.
 - **Field report.** You saw something in an account that the library does not say. Use the "Field report" issue form, or add a file to [`field-reports/`](field-reports/). Field reports are tagged `[S]` (no data) or `[P]` (with data) and never go straight into a module.
 - **New depth.** A section that explains a mechanism, a rule or a setting more deeply, from the platform's own pages, engineering posts or papers. Claim a card first.
-- **Kit improvement.** A fix to a tool in `research-kit/`. The kit's main copy is kept elsewhere, so the maintainer ports your change there.
+- **Kit improvement.** A fix to a tool in `research-kit/`, which is the kit's main copy: open a pull request here and run its tests first.
 
 ## What gets refused
 

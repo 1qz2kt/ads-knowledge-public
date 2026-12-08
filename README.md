@@ -93,7 +93,7 @@ In short, a refresh works like this:
    python3 -I research-kit/tools/check_kb.py meta
    ```
 
-The `workflows/` and `agents/` folders hold the multi-agent scripts and agent definitions used with Claude Code. Some briefs refer to the owner's working folders by their original names: `Meta expert/` is `meta/` here, `Google expert/` is `google/`, and `TikTok expert/` is `tiktok/`. To check the toolkit itself, run `python3 -m unittest discover -s tests` inside `research-kit/`.
+The `workflows/` and `agents/` folders hold the multi-agent scripts and agent definitions used with Claude Code. To check the toolkit itself, run `python3 -m pytest tests` inside `research-kit/`.
 
 ## Working on it together
 

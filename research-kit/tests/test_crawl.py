@@ -5,6 +5,17 @@ import unittest
 
 from helpers import FixtureServer, load_tool, read_fixture, make_pdf_bytes
 
+try:  # PyMuPDF and lxml are optional extras of the research tools; the project venv may lack them
+    import fitz  # noqa: F401
+    HAVE_FITZ = True
+except ImportError:
+    HAVE_FITZ = False
+try:
+    import lxml.html  # noqa: F401
+    HAVE_LXML = True
+except ImportError:
+    HAVE_LXML = False
+
 crawl = load_tool("crawl")
 diff_update = load_tool("diff_update")
 K = __import__("sys").modules["kitlib"]
@@ -19,6 +30,7 @@ def setup_server(srv):
     srv.put("/private/secret.html", read_fixture("robots_private.html"))
 
 
+@unittest.skipUnless(HAVE_FITZ, "needs PyMuPDF (fitz)")
 class CrawlTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -200,6 +212,7 @@ class MarkupCleanTests(unittest.TestCase):
             self.assertIn("A & B", con.execute("select text from passages").fetchone()[0])
 
 
+@unittest.skipUnless(HAVE_LXML, "needs lxml")
 class RulesTests(unittest.TestCase):
     def run_rule(self, rule):
         import json

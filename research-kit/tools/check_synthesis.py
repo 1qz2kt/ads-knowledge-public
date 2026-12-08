@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Check a synthesis module (15 sources and changelog, 17 runbook) before it is published.
 
-  python3 check_synthesis.py --kb "<P>/Google expert" --file research/drafts/17-draft.md \
-      [--urls-from research/drafts/changelog-pack.md] [--ban WORD ...]  (or set KB_BAN_WORDS=word1,word2) [--show 40]
+  python3 check_synthesis.py --kb google --file research/drafts/17-draft.md \
+      [--urls-from research/drafts/changelog-pack.md] [--ban WORD ...] [--show 40]
+  (the ban words can also come from the KB_BAN_WORDS environment variable, comma-separated)
 
 Checks:
-  links      every (NN-name.md) link points to a module that exists; glossary anchors exist
+  links      every (NN-name.md) link points to a module that exists; glossary anchors exist;
+             every other link is a web address or an anchor (no file paths)
   sections   every "[NN-name, 2.x]" or "[NN, 2.x]" reference names a sub-section that exists in that module
   urls       every http(s) URL appears in --urls-from (module 15: the pack) or, by default, in the KB's modules
   dates      module 15 timeline rows: the row's date appears on a pack line with the same URL
@@ -13,7 +15,7 @@ Checks:
   words      no research vocabulary (pack, agent, lane, fact id, orchestrator, research/ paths)
   tables     every table row has as many cells as its header
   quotes     no quotation longer than 14 words
-  ban        none of the --ban words (client names)
+  ban        none of the --ban words (client names; the caller passes them, none is built in)
 Prints counts and the first --show problems; exit status 1 if any problem.
 """
 import argparse
@@ -35,7 +37,8 @@ def main():
     a.add_argument("--kb", required=True)
     a.add_argument("--file", required=True)
     a.add_argument("--urls-from")
-    a.add_argument("--ban", nargs="*", default=[w for w in os.environ.get("KB_BAN_WORDS", "").split(",") if w])
+    a.add_argument("--ban", nargs="*", default=[w for w in os.environ.get("KB_BAN_WORDS", "").split(",") if w],
+                   help="words that must not appear (client names); default from KB_BAN_WORDS, so no name is written here")
     a.add_argument("--show", type=int, default=40)
     o = a.parse_args()
     path = o.file if os.path.isabs(o.file) else os.path.join(o.kb, o.file)

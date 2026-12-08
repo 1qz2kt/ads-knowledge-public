@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract text from a PDF with PyMuPDF (falls back to pdfplumber for tables).
 
-Usage:  python3 -E research/tools/pdf_extract.py FILE.pdf [--kw REGEX] [--ctx 600] [--tables] [--max 40000]
+Usage:  python3 -E research-kit/tools/pdf_extract.py FILE.pdf [--kw REGEX] [--ctx 600] [--tables] [--max 40000]
   --kw     print only passages around matches of REGEX (case-insensitive), with --ctx characters of context
   --tables also print tables found by pdfplumber, page by page, as pipe-separated rows
 Run with -E (not -I: -I hides the user-installed PyMuPDF). Keep downloaded PDFs in their own folder

@@ -2,14 +2,24 @@
 """Flag numbers in a module that none of its cited facts contain.
 
   python3 audit_numbers.py MODULE.md --kb kb.sqlite [--out flagged.md] [--min-number 10] [--json]
+  python3 audit_numbers.py meta/04-bidding-budget.md --facts meta/research/facts.jsonl   # published module
 For each block of the module (text ending in a 'Sources:' line) it takes every sentence
-with a number, collects the facts that Sources line cites (e.g. 'T04 official#F1-F2, F11;
-official-dev#F3'), and flags the sentence if any of its numbers is in none of them.
+with a number, collects the facts that Sources line cites, and flags the sentence if any of
+its numbers is in none of them. Internal drafts cite 'T04 official#F1-F2, F11; official-dev#F3'
+(--kb). Published modules cite module-local numbers 'F1–F5, F10; F29' that
+source-maps/<module>.json maps to facts of facts.jsonl (--facts; --source-maps defaults to the
+source-maps folder beside it); a fact found elsewhere is then shown by its number in this
+module's map when it has one (add it to the Sources line), else by its fact ID.
 Each unmatched number gets a severity:
   FOUND-ELSEWHERE  the number is in a fact that is NOT cited (same topic as the Sources line first,
                    then the whole kb): a citation gap; the fact id is shown.
   NOT-FOUND        in no fact at all: a possible error. Reported as its own rate.
-A sentence is NOT-FOUND if any of its numbers is. Output is a table, NOT-FOUND rows first.
+  I-TEXT           a sentence in [I] text (outside worked examples) holds a number that is in a fact the Sources
+                   line does NOT cite: a citation gap hidden in interpretation, or our own number that happens to
+                   equal a real one. Reported for review, outside the flag rate. Numbers in [I] text that are in
+                   no fact (our own reasoning) and numbers in worked examples are not reported.
+A sentence is NOT-FOUND if any of its numbers is. Output is a table: NOT-FOUND rows first, then FOUND-ELSEWHERE,
+then I-TEXT.
 Skipped on purpose (counted in the summary):
   worked examples   a sentence tagged [I]; a paragraph that opens with an example marker
                     ('Worked example', 'Example', 'Illustration', or an [I] tag) and every paragraph or
@@ -19,8 +29,11 @@ Skipped on purpose (counted in the summary):
   cross-references  (2.5 of 01), section 2.6.5, §2.6, module 04, 01-system-model, R76, F12, list numbering,
                     and the module's own section numbers; bare years ('since 2025') but NOT real dates
                     (2026-05-01, 11 March 2024), which must match.
+  labels            lists of module numbers ('modules 06, 20 and 21', 'Modules these changes feed into: 06
+                    and 21'), a table column headed Module(s), and quarter or half-year labels (Q3, H2).
   calculations      sentences with = / x / ÷ (--keep-arithmetic checks them).
-Normalised: 1,000 = 1000 = 1k, 10% = 10 percent, ISO dates = 'March 11, 2024', spelled numbers in facts count.
+Normalised: 1,000 = 1000 = 1k, 10% = 10 percent, ISO dates = 'March 11, 2024', spelled numbers in facts count
+(two to twelve, the tens, hundred, and 'one' for 1).
 Text after a section's last Sources line is 'uncited' and only counted.
 """
 import os
@@ -51,6 +64,21 @@ _MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|ju
           r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
 _YEAR = re.compile(r"(?<![\d.,/-])((?:19|20)\d\d)(?![\d]|-\d|\.\d|,\d)")
 _MONTH_BEFORE = re.compile(_MONTH + r"\.?\s*(?:\d{1,2}(?:st|nd|rd|th)?,?\s*)?$", re.I)
+# module numbers are cross-references, not claims: 'modules 06, 20, and 21' (a list ending in and/or) and a label
+# ending in a colon before a list of two or more ('Modules these changes feed into: 06, 20 and 21')
+_MOD_LIST = re.compile(r"\bmodules?\s+\d{2}(?:\s*,\s*\d{2})*\s*,?\s*(?:and|or|&)\s+\d{2}\b"
+                       r"|\bmodules?\b[^.:\n]{0,60}:\s*\d{2}(?:\s*(?:,|and|or|&)\s*(?:(?:and|or)\s+)?\d{2})+\b", re.I)
+_MOD_COL = re.compile(r"\bmodules?\b", re.I)
+_PERIOD_LABEL = re.compile(r"\b[QH][1-4]\b")  # Q3 2026, H2 2024: a period label, not a count
+_EX_START = re.compile(r"\W*(?:worked\s+)?(?:numeric\s+)?(?:example|illustration)\b", re.I)
+
+
+def fact_numbers(text):
+    """Numbers a fact holds, spelled ones included; 'one' counts as 1 (kitlib's word list starts at two)."""
+    nums = K.numbers_in(text, words=True)
+    if re.search(r"\bone\b", text or "", re.I):
+        nums.add("1")
+    return nums
 
 
 def clean(line):
@@ -90,23 +118,26 @@ def paragraphs(block):
 
 
 def block_sentences(block):
-    """Return [(line, sentence, skipped_as_example)] for one block."""
+    """Return [(line, sentence, skip)] for one block. skip is False (checked), "example" (a worked example opened
+    by a word such as 'Example' or 'Illustration', or a 'for example' sentence) or "i" (other [I] text)."""
     out = []
     in_ex = bool(MARKER_HEAD.search(block.get("heading", "")))
+    word_ex = in_ex  # the running example was opened by a marker word, not only by an [I] tag
     for n, table, lines in paragraphs(block):
         raw = " ".join(l.strip() for l in lines)
         has_i = bool(TAG_I.search(raw))
         real = bool(TAG_REAL.search(raw)) or "Sources:" in raw
         head = clean(lines[0])[:70]
-        marker = not table and (bool(MARKER_HEAD.search(head)) or bool(TAG_I.search(raw[:100])))
+        by_word = not table and bool(MARKER_HEAD.search(head))
+        marker = by_word or (not table and bool(TAG_I.search(raw[:100])))
         if marker and real and not has_i:
-            in_ex = False  # Meta's own worked example: real numbers, check normally
+            in_ex = word_ex = False  # Meta's own worked example: real numbers, check normally
             skip_all = False
         elif marker:
-            in_ex = True
+            in_ex, word_ex = True, by_word
             skip_all = True
         elif in_ex and real and not has_i:
-            in_ex = False
+            in_ex = word_ex = False
             skip_all = False
         else:
             skip_all = in_ex
@@ -114,13 +145,23 @@ def block_sentences(block):
             rows_ = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
             # a column whose header marks it as an example ([I] or "example") holds our own arithmetic
             ex_cols = {i for i, c in enumerate(rows_[0]) if TAG_I.search(c) or re.search(r"\bexamples?\b", c, re.I)}
+            # a column headed Module(s) holds cross-references (which modules a change updates), not claims
+            ex_cols |= {i for i, c in enumerate(rows_[0]) if _MOD_COL.search(c)}
             units = [" ; ".join(c for i, c in enumerate(r) if c and i not in ex_cols) for r in rows_]
         else:
             units = _SPLIT.split(re.sub(r"^\s*(?:[-*+]\s+)?\d{1,2}[.)]\s+", "", raw))
+        sent_ex = False  # a sentence inside an [I] paragraph that opens a worked example ('Worked example: ...')
         for u in units:
             if not u.strip():
                 continue
-            skip = skip_all or bool(TAG_I.search(u)) or bool(EX_SENT.search(u))
+            if not table and skip_all and _EX_START.match(clean(u)):
+                sent_ex = True
+            if EX_SENT.search(u) or (skip_all and (word_ex or sent_ex)):
+                skip = "example"
+            elif skip_all or TAG_I.search(u):
+                skip = "i"
+            else:
+                skip = False
             c = clean(u)
             if c:
                 out.append((n, c, skip))
@@ -165,22 +206,21 @@ def build_num_index(fact_text):
     return idx
 
 
-def fid_str(key):
-    return "%s %s#%s" % key if key[0] else "%s#%s" % (key[1], key[2])
-
-
 def audit(path, index, fact_text, min_number=0, keep_arithmetic=False, num_index=None, block_level=6, ref_modules=(),
           module_nums=None):
     """fact_text: {(topic, lane, fid): number-set}. Returns (rows, stats)."""
     num_index = num_index if num_index is not None else build_num_index(fact_text)
     rows = []
     stats = {"numeric": 0, "flagged": 0, "not_found": 0, "found_elsewhere": 0, "uncited_numeric": 0, "blocks": 0,
-             "numbers": 0, "numbers_flagged": 0, "arithmetic_skipped": 0, "example_skipped": 0, "module_quoted": 0}
+             "numbers": 0, "numbers_flagged": 0, "arithmetic_skipped": 0, "example_skipped": 0, "module_quoted": 0,
+             "i_text_gaps": 0}
     strip = section_ref_stripper(path, ref_modules)
+    base = K.resolution_counts(index)
 
     def numbers(s):
         if strip:
             s = strip.sub(" ", s)
+        s = _PERIOD_LABEL.sub(" ", _MOD_LIST.sub(" ", s))
         # our own freshness stamp ('as of December 2026'), not a claim from a source
         s = re.sub(r"\b(?:as of|(?:as )?read(?: in| on)?|checked(?: in| on)?) " + _MONTH + r"\.?\s+\d{4}\b", " ", s, flags=re.I)
         s = re.sub(r"\b(?:read|checked)(?: on)? \d{4}-\d\d-\d\d\b", " ", s, flags=re.I)
@@ -197,9 +237,7 @@ def audit(path, index, fact_text, min_number=0, keep_arithmetic=False, num_index
                     stats["uncited_numeric"] += 1
             continue
         stats["blocks"] += 1
-        refs = K.parse_sources(b["sources"])
-        cited = index.resolve(refs)
-        topics = {r[0] for r in refs if r[0]}
+        cited, topics = index.cite(path, b["sources"])
         pool = set()
         for key in cited:
             pool |= fact_text.get(key, set())
@@ -209,6 +247,20 @@ def audit(path, index, fact_text, min_number=0, keep_arithmetic=False, num_index
                 continue
             if skip:
                 stats["example_skipped"] += 1
+                # [I] text is not a claim, but a number taken from an uncited fact is a hidden citation gap.
+                # Worked examples are left alone: their invented numbers often equal some fact's number by chance.
+                if skip == "example" or (not keep_arithmetic and ARITH.search(s)):
+                    continue
+                gaps = {}
+                for x in sorted(nums - pool, key=lambda x: (len(x), x)):
+                    keys = [k for k in num_index.get(x, ()) if k not in cited]
+                    same = [k for k in keys if k[0] in topics]
+                    if keys:
+                        gaps[x] = [index.label(path, k) + ("" if same else " (other topic)") for k in sorted(same or keys)[:2]]
+                if gaps:
+                    stats["i_text_gaps"] += 1
+                    rows.append({"line": n, "section": b["heading"], "sentence": s, "missing": list(gaps),
+                                 "severity": "I-TEXT", "found": gaps, "cited_facts": len(cited)})
                 continue
             if not keep_arithmetic and ARITH.search(s):
                 stats["arithmetic_skipped"] += 1
@@ -228,7 +280,7 @@ def audit(path, index, fact_text, min_number=0, keep_arithmetic=False, num_index
                 same = [k for k in keys if k[0] in topics]
                 pick = sorted(same or keys)
                 if pick:
-                    found[x] = [fid_str(k) + ("" if same else " (other topic)") for k in pick[:2]]
+                    found[x] = [index.label(path, k) + ("" if same else " (other topic)") for k in pick[:2]]
                 else:
                     found[x] = []
                     worst = "NOT-FOUND"
@@ -237,7 +289,11 @@ def audit(path, index, fact_text, min_number=0, keep_arithmetic=False, num_index
             stats["not_found" if worst == "NOT-FOUND" else "found_elsewhere"] += 1
             rows.append({"line": n, "section": b["heading"], "sentence": s, "missing": missing,
                          "severity": worst, "found": found, "cited_facts": len(cited)})
-    rows.sort(key=lambda r: (r["severity"] != "NOT-FOUND", r["line"]))
+    order = {"NOT-FOUND": 0, "FOUND-ELSEWHERE": 1, "I-TEXT": 2}
+    rows.sort(key=lambda r: (order[r["severity"]], r["line"]))
+    _l, stats["numbers_cited"], stats["numbers_resolved"] = (
+        now - was for now, was in zip(K.resolution_counts(index), base))
+    stats["resolution"] = K.resolution_note(index, base)
     return rows, stats
 
 
@@ -245,17 +301,23 @@ def summary(name, st):
     n = st["numeric"] or 1
     return ("audit_numbers %s: %d numeric sentences checked in %d cited blocks; flagged %d (%.1f%%): "
             "NOT-FOUND %d (%.1f%%), FOUND-ELSEWHERE %d (%.1f%%). Skipped: %d examples, %d calculations; "
-            "%d numeric sentences in uncited text%s" % (
+            "%d numeric sentences in uncited text%s%s" % (
                 name, st["numeric"], st["blocks"], st["flagged"], 100 * st["flagged"] / n,
                 st["not_found"], 100 * st["not_found"] / n, st["found_elsewhere"], 100 * st["found_elsewhere"] / n,
                 st["example_skipped"], st["arithmetic_skipped"], st["uncited_numeric"],
-                "; %d quote the published module" % st["module_quoted"] if st.get("module_quoted") else ""))
+                "; %d quote the published module" % st["module_quoted"] if st.get("module_quoted") else "",
+                "; I-TEXT %d ([I] sentences with a number from an uncited fact; not in the flag rate)"
+                % st["i_text_gaps"] if st.get("i_text_gaps") else "")
+            + (". " + st["resolution"] if st.get("resolution") else ""))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("module", help="module Markdown file")
-    ap.add_argument("--kb", required=True, help="kb.sqlite (read-only)")
+    data = ap.add_mutually_exclusive_group(required=True)
+    data.add_argument("--kb", help="kb.sqlite (read-only), for internal drafts citing 'T04 official#F12'")
+    data.add_argument("--facts", help="published <platform>/research/facts.jsonl, for modules citing 'F1–F5, F10'")
+    ap.add_argument("--source-maps", help="with --facts: folder of <module>.json maps (default: source-maps/ beside it)")
     ap.add_argument("--out", help="write the report here (default stdout)")
     ap.add_argument("--min-number", type=int, default=0,
                     help="ignore bare integers below N (e.g. 10 skips 'step 2', 'two ad sets'); default 0 = keep all")
@@ -271,10 +333,14 @@ def main(argv=None):
     ap.add_argument("--published", help="the published module an update supplement updates: numbers it holds count as "
                                         "found in sentences that mention 'module'")
     a = ap.parse_args(argv)
-    facts = K.load_facts(kb_path=a.kb)
-    index = K.LaneIndex(facts)
-    fact_text = {(f["topic"], f["lane"], f["fid"]): K.numbers_in(f["claim"] + " " + f["note"], words=True)
-                 for f in facts}
+    if a.source_maps and not a.facts:
+        return K.die("--source-maps needs --facts")
+    if a.kb:
+        facts = K.load_facts(kb_path=a.kb)
+        index = K.LaneIndex(facts)
+    else:
+        facts, index = K.published_index(a.facts, a.source_maps)
+    fact_text = {(f["topic"], f["lane"], f["fid"]): fact_numbers(f["claim"] + " " + f["note"]) for f in facts}
     mnums = K.numbers_in(open(a.published, encoding="utf-8").read(), words=True) if a.published else None
     rows, st = audit(a.module, index, fact_text, a.min_number, a.keep_arithmetic, block_level=a.block_level,
                      ref_modules=a.ref_modules, module_nums=mnums)

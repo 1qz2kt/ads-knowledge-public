@@ -133,8 +133,10 @@ class Fetcher:
                 self._robots[base] = rp
         return rp.can_fetch(self.ua, url)
 
-    def get(self, url, etag=None, last_modified=None, accept="*/*", max_redirects=5):
+    def get(self, url, etag=None, last_modified=None, accept="*/*", max_redirects=5, same_host=False):
         """Follow redirects manually (robots + delay apply to every hop).
+
+        same_host=True refuses a redirect that leaves the first URL's host (error "redirect to another host").
 
         Returns dict(status, headers, body, final_url, error). status 0 = error/blocked.
         """
@@ -155,7 +157,10 @@ class Fetcher:
                 return {"status": 0, "error": "%s: %s" % (type(exc).__name__, exc), "final_url": cur,
                         "headers": {}, "body": b""}
             if status in (301, 302, 303, 307, 308) and hdrs.get("Location"):
-                cur = urllib.parse.urljoin(cur, hdrs["Location"])
+                nxt = urllib.parse.urljoin(cur, hdrs["Location"])
+                if same_host and urllib.parse.urlsplit(nxt).netloc.lower() != urllib.parse.urlsplit(url).netloc.lower():
+                    return {"status": 0, "error": "redirect to another host", "final_url": nxt, "headers": hdrs, "body": b""}
+                cur = nxt
                 continue
             if len(body) > MAX_BYTES:
                 return {"status": 0, "error": "response too large", "final_url": cur, "headers": hdrs, "body": b""}
@@ -313,7 +318,9 @@ def load_rules(path):
     if not path:
         return {}
     with open(path, encoding="utf-8") as fh:
-        return {k.lower(): v for k, v in json.load(fh).items()}
+        data = json.load(fh)
+    # "schema_version" (and any other non-rule key) is metadata, not a host
+    return {k.lower(): v for k, v in data.items() if isinstance(v, dict)}
 
 
 def rule_for(rules, url):

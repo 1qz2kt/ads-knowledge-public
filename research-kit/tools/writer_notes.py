@@ -7,6 +7,9 @@ OUTPUT_JSON is the workflow task output file ({"result": [{module, parts:[...], 
 import json
 import sys
 
+if len(sys.argv) != 4 or sys.argv[1] in ("-h", "--help"):
+    print(__doc__)
+    sys.exit(0 if sys.argv[1:2] in (["-h"], ["--help"]) else 2)
 src, platform, out = sys.argv[1:4]
 data = json.load(open(src))["result"]
 lines = [f"# Writer notes: facts missing from the packs and points not reconciled ({platform} drafting)", "",

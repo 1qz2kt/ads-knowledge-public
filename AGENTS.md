@@ -35,7 +35,7 @@ The main copy of a free library on how Meta, Google and TikTok advertising work,
    python3 -I research-kit/tools/check_kb.py meta
    python3 .github/scripts/pr_checks.py --base origin/main
    ```
-9. **`research-kit/`** is maintained in the owner's HQ copy and exported here. Kit changes are welcome as pull requests; the maintainer ports them to HQ.
+9. **`research-kit/`** here is the kit's main copy (since 8 December 2026): change the kit by pull request, like the rest of the library.
 
 ## Rules for AI agents in particular
 
@@ -43,4 +43,4 @@ The main copy of a free library on how Meta, Google and TikTok advertising work,
 - Never change an ad account, sign in, or submit a form while researching. Read only.
 - Do not invent numbers, sources, quotes or links. No source, no fact.
 - The agent that writes a section does not review it.
-- Use scripts for mechanical work (fetching, batching, quote checks, de-duplication, number audits), and the cheapest model that passes a tested gate for extraction and drafting. The research kit's `METHOD-v2.md` describes the method; the Gemini and Claude routing will be added there after its pilot.
+- Use scripts for mechanical work (fetching, batching, quote checks, de-duplication, number audits), and the cheapest model that passes a tested gate for extraction and drafting. The research kit's `METHOD-v2.md` describes the method; who does what between Gemini, Claude and scripts is in `research-kit/gemini-routing.md`.
