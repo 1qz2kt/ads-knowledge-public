@@ -14,6 +14,8 @@ Blocking (exit 1):
               fact ID v1-T01-official-F5-...
   facts       changed facts.jsonl: valid JSON, required fields, known tier and lane, unique fact IDs
   quotes      added lines: no quotation longer than 15 words
+  reference   added table rows in <platform>/reference/*.md: every F number in the Source column is in the source map,
+              and every number in the Value column is in one of the facts the row cites
   private     changed files: words in KB_BAN_WORDS (a repository secret), home-folder paths, ad-account IDs
 Advisory (reported, never blocking):
   numbers     added sentences in a module whose numbers appear in none of the facts their block cites
@@ -37,6 +39,10 @@ FNUM = re.compile(r"\bF(\d+)\b")
 FRANGE = re.compile(r"\bF(\d+)(?:\s*[–-]\s*F?(\d+))?\b")
 V1REF = re.compile(r"\b(T\d\d)(?:-[A-Z])?\s+([a-z][a-z0-9-]*)#((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+)")
 NUMBER = re.compile(r"(?<![\w.])\d[\d,.]*%?")
+DIGITS = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                          "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+WORDS.update({"thirty": "30", "forty": "40", "fifty": "50", "sixty": "60", "ninety": "90", "hundred": "100"})
 
 fails, warns = [], []
 
@@ -179,6 +185,45 @@ def check_citations(path, added):
                              "facts.jsonl")
 
 
+def digits(text):
+    return {m.group(0).replace(",", "") for m in DIGITS.finditer(text)}
+
+
+def check_reference(path, added):
+    """Reference tables (| Limit | Value | ... | Source |): each added row's value must be in a fact it cites."""
+    platform, module = path.split("/")[0], os.path.splitext(os.path.basename(path))[0]
+    facts, smap = load_facts(platform), load_map(platform, module) or {}
+    lines = open(os.path.join(ROOT, path), encoding="utf-8").read().splitlines()
+    for n, line in added:
+        if not line.startswith("|"):
+            continue
+        top = n - 1
+        while top > 0 and lines[top - 1].startswith("|"):
+            top -= 1
+        names = [c.strip() for c in lines[top].strip().strip("|").split("|")]
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if "Value" not in names or "Source" not in names or len(cells) != len(names) or cells == names \
+                or set(line) <= set("|-: "):
+            continue
+        value, claims = cells[names.index("Value")], []
+        for k in fnums(cells[names.index("Source")]):
+            e = smap.get(f"F{k}")
+            if e is None or e.get("fid") not in facts:
+                fails.append(f"reference: {path}:{n}: F{k} is not in source-maps/{module}.json or facts.jsonl")
+            else:
+                claims.append(facts[e["fid"]].get("claim", ""))
+        if not claims:
+            fails.append(f"reference: {path}:{n}: the row cites no fact")
+            continue
+        spelled = lambda t: {WORDS[w] for w in re.findall(r"[a-z]+", t.lower()) if w in WORDS}
+        squash = lambda t: " ".join(t.lower().replace(",", " ").split())
+        want = digits(value) or spelled(value)
+        found = any(want <= digits(c) | spelled(c) for c in claims) if want else \
+            bool(value) and any(squash(value) in squash(c) for c in claims)
+        if not found:
+            fails.append(f"reference: {path}:{n}: value '{value}' is in none of the cited facts")
+
+
 def check_facts(path, added):
     """Added lines must be complete; a fact ID may not repeat anywhere in the file. Older facts (before
     verified_at existed) are left as they are."""
@@ -317,6 +362,9 @@ def main():
             if f.split("/")[0] in PLATFORMS and f.count("/") == 1 and re.match(r"\d\d-", os.path.basename(f)):
                 check_citations(f, added)
                 check_numbers(f, added)
+            elif f.split("/")[0] in PLATFORMS and f.split("/")[1] == "reference":
+                check_citations(f, added)
+                check_reference(f, added)
         elif f.endswith("research/facts.jsonl"):
             check_facts(f, added)
         elif "/research/source-maps/" in f and f.endswith(".json"):

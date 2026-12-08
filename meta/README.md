@@ -80,6 +80,8 @@ A shorter route, if you want a working picture before the detail: read section 1
 | [15-sources-changelog](15-sources-changelog.md) | How the knowledge base was sourced, a dated timeline of platform changes from 2024 to 2026, what could not be accessed, open questions, and what is likely to change next. |
 | [16-learning-resources](16-learning-resources.md) | Ranked videos, channels, practitioners and public posts by topic, with what each is good for and how far to trust it. |
 
+Reference page: [limits and rules](reference/limits.md) lists the numbers Meta sets (minimums, maximums, specs, time windows and policy limits), one row each with the date checked and the fact behind it.
+
 ## 2. How every module is laid out
 
 Each module from 00 to 13 has the same seven sections, so you always know where to look.
