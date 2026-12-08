@@ -105,7 +105,7 @@ Putting these together `[I]`: the ad's content enters the auction's total value 
 
 **Common mistakes.** Treating a practitioner's "similarity rule" (for example that two ads with the same first three seconds are one ad) as Meta's rule; reading the relevance diagnostics as the score used in the auction; assuming the "Creative diversity" column is a published, thresholded metric.
 
-Sources: T06 engineering#F4, F11; changelog#F74; T01-A official#F1–F11, F93, F94; T01-B engineering (retrieval, GenRecs) and official#F186–F198 as summarised in 01 sections 2.8–2.10; T06 official-dev#F5; ui (Ads Manager column picker, 2026-11-30).
+Sources: F1, F2; F3; F4–F16; T01-B engineering (retrieval, GenRecs) and F17–F29 as summarised in 01 sections 2.8–2.10; F30; ui (Ads Manager column picker, 2026-11-30).
 
 ### 2.2 How many ads, and how different
 
@@ -132,7 +132,7 @@ Sources: T06 engineering#F4, F11; changelog#F74; T01-A official#F1–F11, F93, F
 
 **Common mistakes.** Quoting a specific ad count as Meta's recommendation (the figures of 3 to 6, 6 and 10 to 20 are practitioner opinions or answers from Meta's AI assistant, section 3.2 and 4.2; 50 is Meta's documented hard limit, not a practitioner figure); counting copies of the same idea as diversity; launching more ads than the budget can feed with results.
 
-Sources: T06 official#F14, F39; official-dev#F19, F38, F47; T01-B official#F46–F51, F68, F71–F75, F135–F136, F146–F152, F168, F170, F176 (summarised in 01 section 2.10); youtube#F1–F6 (Meta official video on fragmentation, via 01).
+Sources: F31, F32; F33–F35; F36–F59 (summarised in 01 section 2.10); F60–F65 (Meta official video on fragmentation, via 01).
 
 ### 2.3 Formats and specifications
 
@@ -208,7 +208,7 @@ Threads ads accept images, videos and carousels; a caption over 1,000 characters
 
 **Common mistakes.** Putting the offer or logo in the bottom 35% of a vertical ad; supplying only one ratio and letting automatic cropping decide; treating a Help Centre recommended minimum as a limit; copying a specification from a three-year-old guide without checking the Ads Guide.
 
-Sources: T06 official#F29–F38, F46–F47, F49–F59, F66, F73–F80; official-dev#F6–F15, F66, F67, F69, F71, F74–F77, F151–F159; changelog#F36, F50, F63, F73; T08 ruling C20 (Messenger Stories removal).
+Sources: F66–F97; F98–F124; F125–F128; T08 ruling C20 (Messenger Stories removal).
 
 ### 2.4 Advantage+ creative: enhancements, generative AI, defaults, switching off, labels
 
@@ -252,7 +252,7 @@ An opt-in feature that is ineligible for the ad setup is removed from the featur
 
 **Common mistakes.** Assuming an enhancement is off because the ad was approved with it off, then duplicating the ad; skipping the preview of AI-made creative; treating the label as proof an ad was made by AI (the label appears on ads that used certain features, including significant edits); mixing up Ads Manager names and API names when auditing an account.
 
-Sources: T06 official#F1–F6, F16, F17, F62, F98–F108; official-dev#F51–F65; changelog#F9, F18, F66, F80; official-dev#F72, F73; engineering#F1.
+Sources: F129–F148; F149–F163; F164–F167; F168, F169; F170.
 
 ### 2.5 Flexible ads, dynamic creative and placement asset customisation
 
@@ -285,7 +285,7 @@ Sources: T06 official#F1–F6, F16, F17, F62, F98–F108; official-dev#F51–F65
 
 **Common mistakes.** Reading aggregate dynamic-creative results as a test; using flexible media and placement asset customisation together without knowing which asset wins each placement; hitting the 1,000-ad dynamic creative limit because switched-off ads still count (a practitioner's report; Meta says delete or archive some) `[P]`.
 
-Sources: T06 official#F8–F14, F39, F48, F60–F62; official-dev#F19–F26, F28, F34–F49, F51; changelog#F19, F36; practitioner#F73–F78, F80, F81; social#F37; meta-ai#F31–F35.
+Sources: F171–F176, F31, F32, F177–F179, F137; F33, F180–F191, F34, F192–F199, F35, F200, F201, F149; F202, F125; F203–F210; F211; F212–F216.
 
 ### 2.6 Partnership ads
 
@@ -337,7 +337,7 @@ Trade press reported in June 2026 that the Creator Marketplace and the Partnersh
 
 **Common mistakes.** Starting with account-level permission when only one post is needed; not linking the creator's Instagram and Facebook accounts and then wondering why the ad does not deliver on Facebook; assuming a boosted post can be edited.
 
-Sources: T06 official#F63–F65, F110–F124; official-dev#F86–F101, F124–F142; changelog#F59, F64, F82; meta-ai#F48–F54 (consistent with official pages, not used as confirmation).
+Sources: F217–F234; F235–F269; F270–F272; F273–F279 (consistent with official pages, not used as confirmation).
 
 ### 2.7 Creative testing: A/B tests, the creative testing feature and how to design a valid test
 
@@ -391,7 +391,7 @@ Meta reports, in a footnote on its page, that winning A/B tests drove a 30% lowe
 
 **Common mistakes.** Ending a test after two days; changing two variables at once; giving the versions different budgets; reading the chart while the test is still running; treating the creative testing feature's rules as Meta's documented rules; testing the same variable on every new creative instead of moving to the next one.
 
-Sources: T06 official#F18–F28, F90–F97; official (2–5 / 2–7 cells) per T06 rulings C2–C5 and T10 rulings C21–C24; practitioner#F25–F33, F79 (feature description only); meta-ai#F36–F47 (section 4.2); T10 official#F113, official-dev#F35.
+Sources: F280–F298; official (2–5 / 2–7 cells) per T06 rulings C2–C5 and T10 rulings C21–C24; F299–F308 (feature description only); F309–F320 (section 4.2); F321, F322.
 
 ### 2.8 Creative fatigue: Meta's statuses and what they mean
 
@@ -430,7 +430,7 @@ The recommendations also appear through the opportunity score, which is not a gu
 
 **Common mistakes.** Pausing the ad as soon as a label appears (Meta advises against it); duplicating the same creative into a new ad set as the "fresh" ad; treating a frequency figure from a blog as Meta's limit; reading "Creative fatigue" as proof that the creative is at fault when cost rose for another reason.
 
-Sources: T06 official#F68–F72; youtube#F1–F7 (Meta official video, tier E); practitioner#F47, F54.
+Sources: F323–F327; F328–F334 (Meta official video, tier E); F335, F336.
 
 ### 2.9 Video metrics: Meta's definitions and the practitioner ratios built on them
 
@@ -465,7 +465,7 @@ Meta's two ThruPlay thresholds (15 seconds for the metric, 6 seconds as one of t
 
 **Common mistakes.** Comparing a hold rate computed one way with a benchmark computed another; comparing hook rates across very different video lengths or formats; treating a high hook rate as success when the conversion rate is weak.
 
-Sources: T06 official#F81–F89; official-dev#F44, F45; practitioner#F55 (formulas).
+Sources: F337–F345; F197, F198; F346 (formulas).
 
 ### 2.10 What Meta says about making creative
 
@@ -484,7 +484,7 @@ Sources: T06 official#F81–F89; official-dev#F44, F45; practitioner#F55 (formul
 
 **Common mistakes.** Treating the 17% figure as a forecast (it has no stated method); copying a vendor's "hook" or "UGC" recipe as if Meta recommended it.
 
-Sources: T06 official#F41–F46.
+Sources: F347–F351, F76.
 
 ## 3. Practitioner evidence
 
@@ -506,7 +506,7 @@ What the evidence amounts to: practitioners agree on the direction (more genuine
 | Same author's earlier post, 2025-10-07 | A creative-similarity reporting test was rolling out to a random sample of accounts; a similarity score, a Creative Health panel and the diversity column are three features in about a year | Author's account; dates do not line up with a single rollout | Naming suggests stages of one feature; unresolved |
 | Kanish, 2026-01-27 | Give Meta "diverse creative signals" and let the models work out the rest | Low confidence; business not stated | Consistent in spirit with Meta's diversification advice |
 
-Sources: T06 practitioner#F2–F4, F22, F23, F69, F71; social#F1–F6, F8–F17, F35, F41, F46.
+Sources: F352–F358; F359–F377.
 
 ### 3.2 How many ads, how many concepts, how much to produce
 
@@ -536,7 +536,7 @@ What the evidence amounts to: ad-count advice ranges from 3 to 50 per ad set wit
 
 *Worked example of Web Tonic's formula `[I]`.* To obtain 2 winners at a 15% win rate you must test 2 ÷ 0.15 = about 13 ads; at 10%, 2 ÷ 0.10 = 20 ads. At 3 to 5 ads per concept that is between 13 ÷ 5 = about 2.7 and 20 ÷ 3 = about 6.7 concepts, so roughly 3 to 7. The output depends wholly on the unsourced win rate.
 
-Sources: T06 practitioner#F1, F5–F12, F14, F15–F18, F20, F21, F68, F86; social#F36; youtube#F40–F44 (study editions, section 4.1).
+Sources: F378–F395; F396; F397–F401 (study editions, section 4.1).
 
 ### 3.3 Formats and creative types
 
@@ -547,7 +547,7 @@ What the evidence amounts to: vendor ordering of creative types by "hit rate" an
 | Motion, January 2026 | Hit rate by asset type: text only 11.60%; product image with text 8.75%; lifestyle-product image 7.59%; user-generated content (UGC) 7.56%; high-production 6.87%; GIF 6.82%; illustration 6.80%; UGC mashup 6.28% | Vendor; definitions not given; differences under 5 percentage points, read as ordering only | Does not agree or disagree with Meta's 17% claim (which compares static-only with static plus video campaigns) |
 | Loomer, 2025 | In a test of five ads, a two-card carousel was the worst format | Single account, USD 50 a day; test ended early | Not generalisable |
 
-Sources: T06 practitioner#F13, F31.
+Sources: F402, F305.
 
 ### 3.4 Advantage+ creative and generative AI
 
@@ -580,7 +580,7 @@ What the evidence amounts to: Meta's own results claims are relayed by trade pre
 | A user's Ads Manager observation, 2025-03-25 | The enhancements counter showed 0/10 with "optimize text per person" enabled; turning off the text enhancements changed it to 0/11 | Single user | Shows the counter is not a simple count of what is on |
 | Observation of 100 top ads, 2026-10-15 | None of the 100 top ads from 10 large direct-to-consumer (DTC) accounts read as AI-made; four AI-made drama ads from different brands shared one hook template | Author's sample; vendor; the same post says the Ad Library has no AI label, so a zero means "none spotted" | Adds; internal tension noted |
 
-Sources: T06 practitioner#F34–F37, F44, F57–F64, F72, F82–F88; engineering#F2, F5–F8, F10; social#F31–F33, F40, F42.
+Sources: F403–F420, F395, F421, F422; F423–F428; F429–F433.
 
 ### 3.5 Flexible ads and dynamic creative
 
@@ -595,7 +595,7 @@ What the evidence amounts to: Meta's Help page for the flexible ad format was no
 | Report dated 2026-10-27 | Reporting expansion: Breakdown > Creative > Media shows per-image and per-video impressions, clicks and spend; Breakdown > Dynamic creative element shows text variations; excludes carousel and collection ads; availability varies by account | Needs check; some values labelled estimates in a 5 November 2026 examination, second-hand | Later state of the same feature |
 | Social post, 2026-03-04 | An account can hold up to 1,000 dynamic creative ads including switched-off ones, and up to 250 live ads per Page unless the Page spends over USD 100K a month | Author | The 1,000 figure matches Meta's account limit; the 250 matches Meta's "Ad limits per Page" page for Pages spending under USD 100K in their highest month `[M]` (see [03-campaign-structure](03-campaign-structure.md)) |
 
-Sources: T06 practitioner#F31, F64, F73–F81; social#F37; T03 official#F271.
+Sources: F305, F415, F203–F208, F308, F209, F210; F211; F434.
 
 ### 3.6 Partnership ads and creator content
 
@@ -609,7 +609,7 @@ What the evidence amounts to: the only quantified results are a vendor's A/B tes
 | Meta's framing in the paper | The creator return gap is a measurement problem; five moves: confront the shift, convert with creators, craft the creative, connect organic and paid, confirm payback | Meta position, relayed | Adds |
 | Trade press, June 2026 | Creator Marketplace (listing more than 5 million Instagram creators) and Partnership Ads Hub to merge later in 2026 | Not confirmed on a Meta page | Adds |
 
-Sources: T06 practitioner#F38–F40, F45, F93.
+Sources: F435–F439.
 
 ### 3.7 Creative testing
 
@@ -627,7 +627,7 @@ What the evidence amounts to: practitioners describe the creative testing featur
 | Camm, 2026-03-07 | Test campaign on ad-set budgets, one new concept per ad set from USD 100 a day; scale a winning ad set's budget when it hits its KPI; a separate cost-cap campaign scales winners with the cap starting at the average CPA of winning ads; a landing-page test as three ad sets differing only by URL | Author's practice | Adds |
 | Ryan Clogg, 2025-05-02 | Test in ad-set budgets with one ad per ad set to isolate the variable, then scale winning post IDs into a campaign budget | No data | Adds |
 
-Sources: T06 practitioner#F19, F24–F33, F79; social#F7, F21–F26, F29, F39.
+Sources: F440, F441, F299–F308; F442–F450.
 
 ### 3.8 Creative fatigue
 
@@ -647,7 +647,7 @@ What the evidence amounts to: practitioners quote frequency and impression thres
 | Kronrod and Huber, 2019 (relayed) | Heavily repeated ads rated annoying still produced higher brand choice six weeks later, because annoyance faded faster than memory | Second-hand; low confidence | Suggests a trade-off between cost per result and brand effect; not tested on Meta |
 | Client example in a 2024 social post | The top video's hook rate fell from 45 to 50% in the first 3 to 4 months to 36% as frequency rose | Single client | Illustrates the pattern in section 2.8 |
 
-Sources: T06 practitioner#F48–F54, F89–F92; social#F19–F20.
+Sources: F451–F456, F336, F457–F460; F461, F462.
 
 ### 3.9 Video metrics, hook rate and hold rate
 
@@ -663,7 +663,7 @@ What the evidence amounts to: the formulas come from one vendor; benchmarks come
 | Lachezar Voynov (agency), 2025-05-06 | Hook rate is irrelevant in most cases and hold rate matters more; ads with a 40% hook rate failed and some with 20% succeeded; a high hold rate usually gets lower CPMs | Anecdote; vendor; mechanism not from Meta | Disagrees with Web Tonic's emphasis on the hook |
 | Motion, January 2026 | Track hook rate, hold rate and conversion rate per concept; double down on concepts that convert about 2 times better (labelled hypothetical) | Vendor | Adds |
 
-Sources: T06 practitioner#F41–F43, F55, F56, F5; social#F18, F22, F27, F28.
+Sources: F463–F465, F346, F466, F379; F467, F444, F468, F469.
 
 ## 4. Field hypotheses (untested)
 
@@ -699,7 +699,7 @@ Dates are not given for the YouTube creators unless shown. Several creators sell
 | Social post, 2025-10-07 and 2026-01-27 | Meta says different motivators unlock new audiences 89% of the time; "preheating creatives" is Meta-confirmed best practice; Meta now recommends 16 ads per ad set | Look for the original Meta source; none was found | Unsourced; none of the three appears on a Meta page read |
 | A creator (vendor) | The Ads Creative Studio (under All tools, then Advertise) can scale top creatives by purchase ROAS and reports hook rate, hold rate and ThruPlay | Check whether the tool exists in your account and whether the formulas are stated | Not on any Meta page read; vendor |
 
-Sources: T06 youtube#F8–F13, F15–F20, F25–F30, F32–F34, F37, F40–F47, F49, F51–F53, F61–F68, F72–F80, F82–F85, F86–F119; social#F4, F30, F35, F38; practitioner#F1.
+Sources: F470–F491, F397–F401, F492–F553; F362, F554, F375, F555; F378.
 
 ### 4.2 Answers from Meta's AI business assistant `[A]`
 
@@ -719,7 +719,7 @@ The answers below were given by Meta's AI assistant on 30 November 2026. They ar
 | AI assistant | Copy advice: be specific about the offer; match the goal (a reason to message for message goals, a question or offer for engagement); use the words customers use | A/B test two copy approaches | Not on a Meta page read |
 | AI assistant | Creative limited and Creative fatigue thresholds, eligibility and recommendations as in section 2.8; partnership ad eligibility, permissions and procedures as in section 2.6 | None needed | Match Meta's pages; not confirmation |
 
-Sources: T06 meta-ai#F1–F54; youtube#F45 (creator citing the same 2 to 7 variants and 20% budget).
+Sources: F556–F585, F212–F216, F309–F320, F273–F279; F492 (creator citing the same 2 to 7 variants and 20% budget).
 
 ## 5. What is not known
 

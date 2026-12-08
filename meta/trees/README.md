@@ -6,7 +6,7 @@ Generated from [17-project-runbook](../17-project-runbook.md) section 2 by `.git
 |---|---|---|---|---|---|
 | [0](tree-0.yaml) | Tree 0: which objective, which optimisation event | 2.1 | 5 | 67 | 0.1 |
 | [S](tree-s.yaml) | Tree S: Sales | 2.2 | 10 | 183 | S1 |
-| [L](tree-l.yaml) | Tree L: Leads | 2.3 | 8 | 100 | L1 |
+| [L](tree-l.yaml) | Tree L: Leads | 2.3 | 8 | 106 | L1 |
 | [A](tree-a.yaml) | Tree A: App promotion | 2.4 | 8 | 100 | A1 |
 | [M](tree-m.yaml) | Messaging and calls as the conversion | 2.5 | 5 | 77 | M1 |
 
@@ -18,7 +18,7 @@ Generated from [17-project-runbook](../17-project-runbook.md) section 2 by `.git
 4. Read `tags` before relying on a node: `M` platform page, `E` Meta engineering, `P` practitioner, `S` social post (a hypothesis), `A` platform AI assistant, `K` background knowledge, `I` our own reasoning or arithmetic.
 5. Finish with `revisit_if`: the evidence that would change a branch. A tree records today's reasons, not a permanent rule.
 6. Module links inside `text` are relative to `meta/` (the module's own folder).
-7. To check a claim, look up its facts: `facts` lists the fact IDs behind the tree's `sources` line, for example `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl --fid <fact ID>`. `facts_not_found` lists citations with no matching fact.
+7. To check a claim, look up its facts: `facts` lists the fact IDs behind the tree's `sources` line, for example `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl --fid <fact ID>`, or resolve one number with `--cite 17-project-runbook F12`. `facts_not_found` lists numbers with no matching fact.
 
 Answer with the node ID and the module section, for example "tree S, node S6 (17-project-runbook §2.2) [M]", and give the date above.
 

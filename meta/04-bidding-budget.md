@@ -125,7 +125,7 @@ The Help Centre uses the first column as the user-facing names; the API values a
 
 **Common mistakes.** Treating the entered number as a limit on cost per result (only the bid cap limits anything, and it limits the bid); treating the cost per result goal as a guarantee; entering a goal tighter than the market allows and reading the resulting drop in spend as "efficiency".
 
-Sources: T04 official#F1–F2, F11, F15–F18, F28–F31, F57, F70–F82; official-dev#F3–F7, F28–F38; changelog#F4, F8, F41, F68.
+Sources: F1–F25; F26–F41; F42–F45.
 
 ### 2.2 The five bid strategies, one by one
 
@@ -141,7 +141,7 @@ Sources: T04 official#F1–F2, F11, F15–F18, F28–F31, F57, F70–F82; offici
 
 **Mistakes.** Expecting a stable cost per result; assuming it protects you when acquisition costs spike (it does not, because it has no cost control).
 
-Sources: T04 official#F2, F12, F15, F70, F75–F76, F116.
+Sources: F2, F46, F4, F13, F18, F19, F47.
 
 #### 2.2.2 Highest value
 
@@ -153,7 +153,7 @@ Sources: T04 official#F2, F12, F15, F70, F75–F76, F116.
 
 **Mistakes.** Using it without a good spread of values sent by the Pixel or SDK; expecting a particular return (use a ROAS goal for that).
 
-Sources: T04 official#F3–F7, F59, F75; official-dev#F37.
+Sources: F48–F53, F18; F40.
 
 #### 2.2.3 Cost per result goal
 
@@ -175,7 +175,7 @@ Sources: T04 official#F3–F7, F59, F75; official-dev#F37.
 
 **Mistakes.** Setting the goal to the business target rather than to what the account currently achieves (Meta's rule is relative to the last 30 days); changing it daily; reading unspent budget as an error rather than as the strategy protecting the goal; leaving a goal on an ad set that cannot reach 50 results a week.
 
-Sources: T04 official#F8–F14, F19, F60, F67, F113–F118, F123, F162; official-dev#F39.
+Sources: F54–F56, F3, F46, F57–F64, F47, F65–F68; F69.
 
 #### 2.2.4 ROAS goal
 
@@ -193,7 +193,7 @@ Sources: T04 official#F8–F14, F19, F60, F67, F113–F118, F123, F162; official
 
 **Mistakes.** Setting a goal above the account's recent average and reading the resulting delivery stall as the market's fault; changing the attribution setting after calibrating (results and purchase value are counted under that setting, so the same goal then means something else `[I]`; 2.5); leaving the goal unchanged after the account's average order value (AOV) or margin changes.
 
-Sources: T04 official#F17–F18, F20, F57–F62, F81–F82; official-dev#F38, F44; practitioner#F167.
+Sources: F6, F7, F70, F12, F71, F53, F60, F72, F73, F24, F25; F41, F74; F75.
 
 #### 2.2.5 Bid cap
 
@@ -209,7 +209,7 @@ Sources: T04 official#F17–F18, F20, F57–F62, F81–F82; official-dev#F38, F4
 
 **Mistakes.** Reading the cap as a ceiling on cost per result; setting it with no headroom above the most you could pay per result (Meta's own example uses a cap of USD 50 against a loss threshold of USD 40); comparing it to a cost per result goal without noting that one limits the bid and the other steers an average.
 
-Sources: T04 official#F29–F32, F71–F74, F76, F117, F162; official-dev#F31, F35.
+Sources: F9–F11, F76, F14–F17, F19, F65, F68; F34, F38.
 
 #### 2.2.6 Choosing and sequencing
 
@@ -225,7 +225,7 @@ Sources: T04 official#F29–F32, F71–F74, F76, F117, F162; official-dev#F31, F
 
 **Sequence `[M]`.** Start with highest volume (or highest value) for at least two weeks to build cost history, then add a cost per result or ROAS goal starting from the results. Change bids no more often than weekly; judge goal-based campaigns on weekly averages; run at least three weeks before scaling a goal-based campaign `[M]`.
 
-Sources: T04 official#F7, F10, F31, F59, F62–F63, F70, F74, F116, F118–F119.
+Sources: F52, F56, F11, F53, F73, F77, F13, F17, F47, F66, F78.
 
 #### 2.2.7 Delivery problems and Meta's suggested fixes
 
@@ -245,7 +245,7 @@ All the steps come from Meta's Help Centre `[M]`. Practitioners and creators rep
 
 **Common mistakes.** Tightening and loosening in the same week; making a goal change and a budget change together (each is a separate test); ignoring that "spent less than the budget" is the designed behaviour of the goal-based strategies.
 
-Sources: T04 official#F28, F32, F64–F66, F120–F123, F155–F163.
+Sources: F8, F76, F79–F84, F67, F85–F91, F68, F92.
 
 ### 2.3 Value optimisation
 
@@ -278,7 +278,7 @@ After the requirements are met it may take a few weeks before the option can be 
 
 **Value rule limits and predicted lifetime value requirements (developer pages, read 1 December 2026).** Two limits and one gap matter when you plan value-based bidding. *Value rules.* A rule set is created through the `value_rule_set` endpoint and holds up to 10 rules; an ad account can hold up to 6 rule sets. Each rule raises the bid by 1 to 1,000% or lowers it by 1 to 90%. The documented criteria are age, gender, operating system type, device platform, location, placement and audience label; rules are applied in order and the first matching rule wins; people who match no rule get an unadjusted bid `[M]`. The page's introduction also speaks of conversion locations, but its criteria list does not include one, so check the live page `[M]`. There is no criterion for a new or a repeat customer, and no Meta page read documents a way to pay more for a first purchase through a value rule; the nearest levers are an audience label, an audience, or the existing-customer budget cap in Advantage+ shopping campaigns `[M]`; to bid higher for new customers by rule you would need a segment that stands in for them, and whether that works is untested `[I]`. *Predicted lifetime value (pLTV).* [**Predicted lifetime value**](14-glossary.md#predicted-lifetime-value) (pLTV) is a forecast of how much a customer will be worth over time, which you compute yourself and send with the event. Meta's pLTV optimisation needs a web Conversions API integration (app events are not supported), one conversion event per dataset, a validated model, at least 5 distinct positive values whose maximum is at least 3 times the minimum, and at least 100 attributed conversion events a week for the last 4 weeks `[M]`. The value can be sent in real time in `custom_data.predicted_ltv`, or later as a delayed value event that must arrive within 7 days of the conversion event; Meta says that sending pLTV faster does not currently improve performance and that the conversion event itself should not be held back to wait for the forecast `[M]`. Worked example `[I]`: a forecast that ranges from USD 12 to USD 30 has a maximum of 2.5 times the minimum and fails the 3-times rule; one that ranges from USD 12 to USD 40 (3.3 times) passes it. Quoted volume thresholds for value optimisation differ across vendor blogs (30 to 50 or 100 or more purchases a week); Meta's own figures are those in the table above and in this paragraph `[M]`; the vendor figures quoted are `[P]`.
 
-Sources: T14 official#F9–F14, F8; practitioner#F63–F64.
+Sources: F93–F99; F100, F101.
 
 **Where you see it.** Ad set → Performance goal → Maximise value of conversions; a greyed-out option means the requirements are not yet met `[A]`. Purchase conversion value and Purchase ROAS appear as columns; how to send `value` is in [02-signals](02-signals.md).
 
@@ -286,7 +286,7 @@ Sources: T14 official#F9–F14, F8; practitioner#F63–F64.
 
 **Common mistakes.** Sending a fixed or missing value on events; sending value in more than one currency; choosing value optimisation when almost every order has the same price (the system gets no useful extra signal); expecting the option to appear the day the threshold is crossed.
 
-Sources: T04 official#F3–F5, F21–F27, F137–F142; changelog#F29; meta-ai#F23 (AI answer).
+Sources: F48–F50, F102–F114; F115; F116 (AI answer).
 
 ### 2.4 Value rules
 
@@ -322,7 +322,7 @@ The limits mean the most a rule can do to USD 40 is raise it to USD 440 (+1,000%
 
 **Common mistakes.** Stacking rules and expecting the adjustments to multiply (only the first applicable rule applies); using a premium on a segment that is a large share of the audience, which can exhaust the budget earlier in the day `[P]`; applying rules without evidence that the segments differ in value `[P]`.
 
-Sources: T04 official#F45–F55, F83–F91, F46–F47; practitioner#F146–F149.
+Sources: F117–F136; F137–F140.
 
 ### 2.5 Incremental attribution, and the attribution setting as the optimisation window
 
@@ -349,7 +349,7 @@ The same ads and the same spend yield a USD 70.00 or a USD 43.75 cost per result
 
 **Common mistakes.** Changing the attribution setting while evaluating a bid strategy; comparing results across ad sets with different settings; reading "incremental results" as a setting you can optimise for.
 
-Sources: T04 official#F34–F39, F106–F110, F159; changelog#F27, F54; practitioner#F39, F123–F126, F133, F139, F157.
+Sources: F141–F151, F89; F152, F153; F154–F161.
 
 ### 2.6 Budgets
 
@@ -384,7 +384,7 @@ The auction, the pacing logic and the daily flexibility rule (up to 75% above th
 
 **Common mistakes.** Treating a day at 1.75 times the daily budget as an error; making several budget edits in one day; changing a budget late in the day and judging that day.
 
-Sources: T04 official#F44, F68, F100–F104, F128–F134, F154; official-dev#F20–F23; changelog#F46.
+Sources: F162–F176; F177–F180; F181.
 
 #### 2.6.2 Campaign budget versus ad set budget
 
@@ -398,7 +398,7 @@ Sources: T04 official#F44, F68, F100–F104, F128–F134, F154; official-dev#F20
 
 **Mistakes.** Treating a minimum spend target as a guarantee; adding minimums everywhere (a practitioner advises avoiding them except in extreme cases, section 3); not noting that a campaign with more than 70 ad sets cannot change its bid strategy or turn the campaign budget off `[M]`.
 
-Sources: T04 official-dev#F25–F34; practitioner#F86, F122.
+Sources: F182–F184, F31–F37; F185, F186.
 
 #### 2.6.3 Ad set budget sharing
 
@@ -414,7 +414,7 @@ Sources: T04 official-dev#F25–F34; practitioner#F86, F122.
 
 **Mistakes.** Confusing the 20% (how much an ad set shares) with the 75% (daily flexibility); expecting it in a campaign with Advantage+ campaign budget (they cannot be combined).
 
-Sources: T04 official-dev#F45–F50; changelog#F37, F45.
+Sources: F187–F192; F193, F194.
 
 #### 2.6.4 Spend limits
 
@@ -426,7 +426,7 @@ Three different limits are called "limits" and each does something different `[M
 
 A cost per result goal or a bid cap is not an aggregate spend limit: it limits price, not money, and an affordable budget must be set separately `[P]`; the mechanism is that price limits act per auction `[I]`.
 
-Sources: T04 official#F104; practitioner#F107; meta-ai#F14 (AI answer).
+Sources: F168; F195; F196 (AI answer).
 
 #### 2.6.5 Minimum budgets and the learning arithmetic
 
@@ -450,7 +450,7 @@ With a campaign budget of USD 600 a day (USD 4,200 a week), the formula gives 4,
 
 **Common mistakes.** Splitting a budget across more ad sets than the arithmetic supports, so none reaches the threshold; using the 5 times rule as the learning requirement; forgetting that cost per result changes with the attribution setting (2.5).
 
-Sources: T04 official#F13, F60, F114, F158; practitioner#F60, F81, F85; meta-ai#F37 (AI answer); T11 budget arithmetic; T00 minimum-budget section (not read for this topic); T00 official#F153.
+Sources: F57, F60, F63, F88; F197–F199; F200 (AI answer); T11 budget arithmetic; T00 minimum-budget section (not read for this topic); F201.
 
 ### 2.7 Budget scheduling and ad scheduling
 
@@ -468,7 +468,7 @@ Sources: T04 official#F13, F60, F114, F158; practitioner#F60, F81, F85; meta-ai#
 
 **Mistakes.** Using ad scheduling with a daily budget; expecting scheduled periods to overlap; assuming ad scheduling credits conversions outside the scheduled hours (unverified).
 
-Sources: T04 official#F40–F44, F98–F99, F124–F127; official-dev#F27; changelog#F6; meta-ai#F42–F45; practitioner#F181.
+Sources: F202–F205, F162, F206–F211; F184; F212; F213–F216; F217.
 
 ### 2.8 Budget and bid changes, scaling and the learning phase
 
@@ -501,7 +501,7 @@ Sources: T04 official#F40–F44, F98–F99, F124–F127; official-dev#F27; chang
 
 **Common mistakes.** Making a change and reading the first day's cost as the effect; changing budget and bid together (each is a separate test); scaling an ad set that has not left learning; assuming an ad set with a 20% budget rise is safe because a blog said so.
 
-Sources: T04 official#F42, F63, F67, F118–F119, F158, F164–F166; meta-ai#F15–F18 (AI answer); practitioner#F27–F28, F32, F158, F161.
+Sources: F204, F77, F61, F66, F78, F88, F218–F220; F221–F224 (AI answer); F225–F229.
 
 ### 2.9 Pacing and bidding theory from Meta's research, in plain words
 
@@ -517,7 +517,7 @@ The settings in this module sit on top of mathematics that Meta has partly publi
 
 **Limits of this evidence.** None of these publications states that the algorithm is used in Meta's production ads system, and none gives a setting or threshold. For that reason section 3 carries academic pacing results as outside evidence, not as Meta's method.
 
-Sources: T04 engineering#F6–F17, F10–F12; official#F167–F168; official-dev#F3.
+Sources: F230–F241; F242, F243; F26.
 
 ### 2.10 Automated rules
 
@@ -544,7 +544,7 @@ Sources: T04 engineering#F6–F17, F10–F12; official#F167–F168; official-dev
 
 **Common mistakes.** Building a stop-loss rule on cost with a campaign budget; relying on a ROAS pause rule fed by Meta-only conversion data (section 3); stacking rules that act on the same ad set; reading "more rules" as "more control" when one rule's trigger interacts with the learning phase `[I]`.
 
-Sources: T04 official#F69, F93–F97, F143–F153; official-dev#F60–F103.
+Sources: F244–F260; F261–F304.
 
 ### 2.11 Dated changes that affect bidding and budget
 
@@ -563,7 +563,7 @@ Sources: T04 official#F69, F93–F97, F143–F153; official-dev#F60–F103.
 
 The retirement stages of the legacy campaign types and the existing-customer budget cap are in [03-campaign-structure](03-campaign-structure.md).
 
-Sources: T04 changelog#F4, F6, F27, F29, F37, F41, F45–F46, F49, F54, F68; official#F54, F83.
+Sources: F42, F212, F152, F115, F193, F44, F194, F181, F305, F153, F45; F126, F128.
 
 ## 3. Practitioner evidence
 
@@ -596,7 +596,7 @@ Until the method is shown, the three write-ups are unreliable: they cover differ
 | A vendor (unnamed in the sources) | Cost controls cut cost 15% to 25% | Unsourced | Not supported; conflicts with the CTC audit |
 | CTC | Turning off ads over a cost threshold (stop-loss) had no discernible effect on account results | No sample for this finding | See 3.8 |
 
-Sources: T04 practitioner#F1–F5, F10–F12, F17, F22, F95, F101, F104, F106, F110, F113–F114, F185; social#F1–F6, F12.
+Sources: F306–F323; F324–F330.
 
 ### 3.2 Starting values, minimum volume and under-delivery
 
@@ -612,7 +612,7 @@ What the evidence amounts to: practitioners mostly repeat Meta's own rules (a go
 | TheOptimizer (vendor) | Set a bid cap with a 10% to 20% buffer above the maximum acceptable CPA | No data | Meta gives no formula; Meta's own example sets the cap 25% above its USD 40 loss threshold (USD 50) |
 | LeadEnforce and Vizup (vendors) | The daily budget should be at least 5 times the target cost per acquisition (example: USD 10 goal, USD 50 a day), which they attribute to Meta | Both vendors | Agrees with Meta's Help Centre rule for the cost per result goal (2.6.5) |
 
-Sources: T04 practitioner#F58, F62, F84–F85, F90, F94, F100, F103, F108, F120–F122.
+Sources: F331–F333, F199, F334–F340, F186.
 
 ### 3.3 Value optimisation and value rules
 
@@ -629,7 +629,7 @@ What the evidence amounts to: no source read reports a measured result for value
 | A practitioner (cited by PPC Land) | The value-rules breakdown appears only for campaigns with rule sets applied; Meta has not published the full metric list | Not verified | Agrees with Meta's page that a breakdown by rule exists |
 | Flighted (vendor) | Highest value and ROAS goal need conversion value tracking | | Agrees |
 
-Sources: T04 practitioner#F21, F93, F125, F127, F136–F151.
+Sources: F341, F342, F157, F343–F346, F160, F347–F352, F137–F140, F353, F354.
 
 ### 3.4 Attribution setting and incremental attribution
 
@@ -645,7 +645,7 @@ What the evidence amounts to: three vendor datasets, none independent, point dif
 | One incrementality vendor (see [10-measurement](10-measurement.md)) | Its own tests of optimising for incremental attribution reversed between periods: 0.80 times for July 2024 to June 2025, then 1.26 times for July 2025 to June 2026 | Vendor; method in 10 | Unsettled |
 | CTC geo holdouts | Median incrementality factor on Meta 7-day-click revenue of 1.14 across 45 tests (one write-up says 1.15); incremental ROAS 1.14 for acquisition (63% incrementality) and 0.60 for retention (6%); benchmarks shift with seasonality, spend, customer mix, window and bidding type, so tests are re-run quarterly; CTC cites a database of 640 or more experiments from Haus as similar (not checked) | Vendor | Not a Meta statement; do not carry the factors into your own account |
 
-Sources: T04 practitioner#F37–F43, F123–F135, F139, F157; social#F5, F11.
+Sources: F355, F356, F154, F357–F360, F155–F158, F343, F361–F365, F159, F366, F367, F160, F161; F328, F368.
 
 ### 3.5 Budgets, structure and scheduling
 
@@ -663,7 +663,7 @@ What the evidence amounts to: opinion on when to give a campaign one pooled budg
 | LeadEnforce (vendor) | A dayparting test framework: five time blocks (5 to 9am, 9am to 12pm, 12 to 5pm, 5 to 9pm, 9pm to 2am), duplicate campaigns limited to a block or time rules, fixed budget, creative and targeting, 7 to 14 days per variation; test weekdays against weekends, then single days | No measured result | A test design, not evidence |
 | Vizup and Loomer | Ad scheduling needs a lifetime budget | | Agrees with 2.7 |
 
-Sources: T04 practitioner#F29, F60, F64–F65, F81, F83, F85–F86, F98, F122, F130, F178, F181.
+Sources: F369, F197, F370, F371, F198, F372, F199, F185, F373, F186, F363, F374, F217.
 
 ### 3.6 Scaling and learning
 
@@ -683,7 +683,7 @@ What the evidence amounts to: step sizes range from "a few percent" to "double",
 | Loomer, on the opportunity score | A recommendation to "consider increasing the budget" with a projection of 29% more conversions for advertisers who followed it over 28 days; no amount given | One account, undated | Meta says the score does not reflect performance |
 | Practitioner explanation | Doubling a daily budget overnight means bidding into more expensive auctions and reaching people further from the best converters, so cost per result often rises even without a learning reset | Untested | Consistent with 2.8 |
 
-Sources: T04 practitioner#F25–F35, F71–F73, F99, F102–F103, F153, F159–F167, F175–F176, F179–F180.
+Sources: F375, F376, F225, F226, F369, F377, F378, F227, F379–F386, F337, F387–F389, F229, F390–F394, F75, F395–F398.
 
 ### 3.7 Pacing and bidding theory outside Meta
 
@@ -694,7 +694,7 @@ What the evidence amounts to: academic papers show that budget pacing is a well-
 | Academic papers on multiplicative pacing (2017 and 2018; authors not named in the sources read) | Each buyer scales its bids by one pacing multiplier between 0 and 1, applied to every auction; an equilibrium exists; one equilibrium can be inefficient; finding the best one is hard (NP-hard); multiple equilibria are rare in random test cases | Not Meta's production system | A multiplier of 0.6 on a value of USD 40 per action would mean a bid of USD 24 in every auction `[I]`; Meta describes raising or lowering the bid auction by auction, which is compatible with this idea but not stated to be it |
 | Same literature | Bidders on real platforms use a proxy bidder, so per-auction incentive analysis does not apply directly | | Consistent with the system placing bids for you (2.1) |
 
-Sources: T04 engineering#F1–F5.
+Sources: F399–F403.
 
 ### 3.8 Automated rules
 
@@ -705,7 +705,7 @@ Sources: T04 engineering#F1–F5.
 | TheOptimizer (vendor) | Its tool runs rules every 10 minutes; examples: pause at CPA above USD 50 for 3 days; raise the budget 20% after 7 stable days | Vendor product | Its interval is its own product, not Meta's |
 | CTC | Stop-loss rules that turn off ads over a cost threshold had no discernible effect on account results | No sample for this finding | Unreconciled with the vendors' recommendations; no test on either side |
 
-Sources: T04 practitioner#F4, F24, F152–F155, F185.
+Sources: F309, F404, F405, F387, F406, F407, F323.
 
 ### 3.9 Benchmarks
 
@@ -721,7 +721,7 @@ What the evidence amounts to: benchmark figures come from vendors' own customers
 
 An aggregator's page (Foundry Co, 2026-04-30) is not used: its "CPA up 38%" matches the median level of another vendor's page and is most likely mislabelled, and its ROAS range does not match any labelled source. In summary, the two largest vendor panels show CPM rising 13% to 20% year on year and a median ROAS of about 1.9 in different windows.
 
-Sources: T04 practitioner#F47–F57, F76–F80, F168.
+Sources: F408–F424.
 
 ## 4. Field hypotheses (untested)
 
@@ -786,7 +786,7 @@ For a target CPA of USD 50, arithmetic on those proposals `[I]`: 61% gives USD 3
 | Creator videos, 2026 | Value rules bid higher for high-value segments without excluding lower-value audiences; may raise cost per result while raising total ROAS; stop the system chasing cheap low-quality conversions; favour locations with lower shipping cost or higher order value, and desktop users; the default increase is 50%; keep ad sets broad; they work better in direct-to-consumer than in lead generation; like Google Ads bid adjustments | A split test of a rule against none, with the same budget | Meta says more conversions may come from preferred audiences but cost per result may rise; the default adjustment on Meta's page is 1.0 (no change), not +50% |
 | Creator video | Value rule settings are at ad set level only, while account settings apply globally | Check the Ads Manager settings page | Meta's page says rule sets are saved on the ad account and attached to ad sets |
 
-Sources: T04 social#F5–F9, F13–F16, F21–F22, F25–F29, F31–F44, F47–F68; youtube#F3–F5, F8–F9, F11, F14–F21, F28–F32, F34–F54, F58–F59, F65, F69–F71, F77–F78, F80–F96, F101–F106; practitioner#F74.
+Sources: F328, F329, F425–F474; F475–F545; F546.
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -809,7 +809,7 @@ Meta's AI business assistant was asked a set of T4 questions on 2026-11-30 and d
 | Same | Budget scheduling raises a daily budget without putting delivery back into learning (citing a FAQ); budget scheduling works at campaign level with a campaign budget and ad set level otherwise; ad scheduling uses the viewer's or account's time zone | Raise a budget through scheduling and watch the status | No Meta FAQ text was read; see section 5 |
 | Same | Bid per impression = bid per estimated action × estimated action rate; total value uses the same three components | | Agrees with 2.1 |
 
-Sources: T04 meta-ai#F1–F50 (all AI answers).
+Sources: F547–F559, F196, F221–F224, F560–F563, F116, F564–F576, F200, F577–F580, F213–F216, F581–F585 (all AI answers).
 
 ## 5. What is not known
 
@@ -829,7 +829,7 @@ Sources: T04 meta-ai#F1–F50 (all AI answers).
 - **When each rename happened** (lowest cost to highest volume; cost cap to cost per result goal; minimum ROAS to ROAS goal).
 - **How the algorithms in Meta Research publications relate to production.** The posts state none.
 
-Sources: T04 consolidated conflicts C1, C3, C5, C17, C18, C25; gaps G2, G3, G4, G5, G6, G7, G9, G10, G12; engineering#F6–F17; practitioner#F25, F162 (learning threshold); official#F167.
+Sources: T04 consolidated conflicts C1, C3, C5, C17, C18, C25; gaps G2, G3, G4, G5, G6, G7, G9, G10, G12; F230–F241; F375, F390 (learning threshold); F242.
 
 ### 5.2 Unresolved conflicts that matter to a learner
 
@@ -853,7 +853,7 @@ Sources: T04 consolidated conflicts C1, C3, C5, C17, C18, C25; gaps G2, G3, G4, 
 | Stop-loss rules | CTC: no discernible effect | Vendors: recommended rules | No test on either side |
 | The audit | Cost goal 140% (2026-08-06), 164.1% (2026-08-14) and "less than half the time" (2026-08-25) of target | Samples of 253 and 320 accounts and USD 181.9M, about USD 200M and just under USD 1.5B | Same firm, three samples, method partly published; unreliable until the method is shown |
 
-Sources: T04 consolidated conflicts C1, C3, C5, C6, C7, C11, C12, C14, C15, C20, C24, C32–C35, C37, C41, C43, C44, C51; practitioner#F25, F162 (learning threshold).
+Sources: T04 consolidated conflicts C1, C3, C5, C6, C7, C11, C12, C14, C15, C20, C24, C32–C35, C37, C41, C43, C44, C51; F375, F390 (learning threshold).
 
 ### 5.3 Items waiting for verification
 
@@ -869,7 +869,7 @@ Sources: T04 consolidated conflicts C1, C3, C5, C6, C7, C11, C12, C14, C15, C20,
 - The Help Centre articles not read: incremental attribution; value rules (eligibility list); the high-demand period node; value optimisation for profit; best practices for campaign budgets; automated rule sub-guides; the Meta bid strategy guide and "about minimum ROAS" (both returned an error).
 - Lead value optimisation: "Maximise value of conversions" is listed for leads in Ads Manager, but Meta's general requirements page does not mention leads; a separate rule on Meta's lead-goals page (50 or more a week for three weeks, 100 or more in 14 days `[M]`) is recorded in the campaign structure module (see [08-leads-messaging](08-leads-messaging.md)).
 
-Sources: T04 consolidated unverified claims U2, U6, U7, U8, U9, U13, U14, U16, U17, U18, U19, U20, U23; gaps G12; practitioner#F171–F174.
+Sources: T04 consolidated unverified claims U2, U6, U7, U8, U9, U13, U14, U16, U17, U18, U19, U20, U23; gaps G12; F586–F589.
 
 ## 6. Check yourself
 

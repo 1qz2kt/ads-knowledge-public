@@ -41,13 +41,13 @@ Every claim carries a tag in square brackets saying where it comes from. **Read 
 
 Each part of a module ends with a `Sources:` line. You never need it to follow the text; it is there so that any sentence can be checked.
 
-- **Google, TikTok, and Meta modules 20–27 and the `-update` supplements** use numbers such as `Sources: F181, F7`. Look the number up in that platform's `research/source-maps/<module name>.json` to get the fact ID and the source address, then find the fact (with its exact short quote and date) in `research/facts.jsonl`. A tool does both steps for you:
+Every module uses numbers such as `Sources: F181, F7–F9`. The numbers belong to that module: look one up in the platform's `research/source-maps/<module name>.json` to get the fact ID and the source address, then find the fact (its claim, tag and date) in `research/facts.jsonl`. A tool does both steps for you:
 
-  ```bash
-  python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --cite 02-signals F181
-  ```
+```bash
+python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --cite 02-signals F181
+```
 
-- **Meta modules 00–17 and 19** use lines such as `Sources: T01-A official#F1–F11`. Each reference is a fact in `meta/research/facts.jsonl` whose ID starts with the topic, the kind of source and the fact number: `T01-A official#F5` is the fact `v1-T01-official-F5-…`. Find it with `grep '"fid": "v1-T01-official-F5-' meta/research/facts.jsonl`; the record gives the claim, the tag, the source address and the date. (Converting these lines to the `F` numbers above is card M-11 of the [roadmap](ROADMAP.md).)
+Meta modules 00–17 and 19 were first written with references into the research notes, such as `T01-A official#F5`; on 8 December 2026 they were converted to these numbers (roadmap card M-11). The original reference survives in the fact ID: `T01-A official#F5` is the fact whose ID starts `v1-T01-official-F5-`.
 
 ## How to use it with AI agents
 
@@ -61,7 +61,7 @@ Tips: keep it to one platform folder per question; ask it to cite module, sectio
 
 **2. Load modules into a Claude Project or NotebookLM.** Upload the platform's `README.md`, `14-glossary.md` and the modules for your question (for example `02-signals.md` and `10-measurement.md` for tracking and attribution). Both tools limit how much you can add, so choose the modules you need rather than everything. Ask the assistant to keep the evidence tags in its answers.
 
-**3. Search the facts directly.** Each platform has `research/facts.jsonl`: every recorded fact (about 60,000 across the three platforms), one per line, with a short exact quote, the source address, its tag and the date it was checked. Search it with the included tool (Python 3.9 or later, nothing to install), from the top folder of this repository:
+**3. Search the facts directly.** Each platform has `research/facts.jsonl`: every recorded fact (about 60,000 across the three platforms), one per line, with its claim, the source address, its tag and the date it was checked. Search it with the included tool (Python 3.9 or later, nothing to install), from the top folder of this repository:
 
 ```bash
 python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl "learning phase 50"

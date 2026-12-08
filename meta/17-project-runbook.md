@@ -141,7 +141,7 @@ Two readings. First, the number of ad sets is a ceiling, not a target: the formu
 - Meta changes the list of objectives, conversion locations or performance goals (the current lists are in [03, 2.1 to 2.3](03-campaign-structure.md)).
 - The business changes its margin, price or funnel rates: the break-even costs in the table above move, and so does the deepest event worth chasing.
 
-Sources: T03 official#F80–F86, F187, F192–F195, F219–F223; T04 official#F3–F5, F21–F27, F28, F32, F64–F66, F120–F123; T08 official#F4, F7, F36–F41; T09 official#F19–F32, F58–F62; T01 official (learning threshold); T11 (budget arithmetic); T14 official#F7, F41, F17, F35 (platform-you-do-not-own and cash-on-delivery rows).
+Sources: F1–F17; F18–F36; F37–F44; F45–F63; T01 official (learning threshold); T11 (budget arithmetic); F64–F67 (platform-you-do-not-own and cash-on-delivery rows).
 
 ### 2.2 Tree S: Sales
 
@@ -320,7 +320,7 @@ Decision `[I]`: stay on highest volume until the 30-day average has fallen to ab
 - The break-even cost moves (price, margin, discounts), which changes the goal ceiling in node S7.
 - Meta documents a replacement for the retired existing-customer budget cap, or changes its two-ad-set recipe.
 
-Sources: T03 official#F4–F12, F53–F58, F61–F69, F80–F90, F113–F119, F143–F155, F187–F195, F209–F211, F224–F233, F238–F245, F273–F285; T04 official#F3–F5, F8–F14, F17–F20, F28, F32, F57–F66, F113–F123; T05 official#F5, F11, F120–F124; T07-B official#F2–F7, F13–F18, F141–F151; T10 official (attribution settings, Conversion Lift); T06 official#F1–F6, F62, F98–F108; T02 official (deduplication, coverage, match quality); T11 (budget arithmetic); practitioner (Advantage+ versus manual).
+Sources: F68–F91, F1–F7, F92–F115, F8, F116–F119, F9–F12, F120–F153; F18–F20, F154–F164, F28, F29, F165–F171, F30–F32, F172–F178, F33–F36; F179–F185; F186–F208; T10 official (attribution settings, Conversion Lift); F209–F226; T02 official (deduplication, coverage, match quality); T11 (budget arithmetic); practitioner (Advantage+ versus manual).
 
 ### 2.3 Tree L: Leads
 
@@ -457,7 +457,7 @@ Check at USD 30: core 2,450 / 30 = 81.7 leads a week (above 50; capacity 2,450 /
 - The qualify rate or the sign rate moves by more than a third of its value, which moves the break-even cost per lead.
 - Special ad category definitions change, or the offer changes.
 
-Sources: T08 official#F1–F9, F14, F16, F20, F26, F28, F30, F36–F41, F73, F102, F133, F143, F162; T08 official-dev#F35–F37, F58–F99; T03 official#F186–F195; T12 official#F38–F41, F120; T04 official#F8–F14, F40–F44, F98–F99; practitioner#F1–F3, F80, F111, F119.
+Sources: F227–F229, F37, F230, F231, F38, F232–F239, F39–F44, F240–F244; F245–F289; F290, F8, F116–F119, F9–F12; F291–F295; F154–F160, F296–F302; F303–F308.
 
 ### 2.4 Tree A: App promotion
 
@@ -560,7 +560,7 @@ Rules to read an iOS campaign `[I]` (each follows from the delays above and from
 - A holdout shows the app's paid conversions are mostly people who would have subscribed anyway.
 - The trial-to-paid rate or first-year value moves enough to change the break-even cost per trial.
 
-Sources: T09 official#F1–F32, F58–F67, F83–F87, F111–F129, F135–F151; T09 practitioner#F17–F18, F45–F51, F78–F81; T03 official#F290–F293; T04 official (goal values, 2.2).
+Sources: F309–F326, F45–F63, F327–F372; F373–F385; F386–F389; T04 official (goal values, 2.2).
 
 ### 2.5 Messaging and calls as the conversion
 
@@ -595,7 +595,7 @@ Sources: T09 official#F1–F32, F58–F67, F83–F87, F111–F129, F135–F151; 
 
 **Revisit this tree if:** Meta settles the purchases-through-messaging conflict between Messenger and WhatsApp; the 60-second rule for calls changes; messaging eligibility minimums change; or call-tracking data show that calls from ads convert at a rate far from the form leads.
 
-Sources: T08 official#F42–F67, F69, F85–F95, F107–F113, F116–F134; T04 official#F40–F44; T03 official#F196–F203.
+Sources: F390–F451, F242, F452; F296–F300; F453–F460.
 
 ### 2.6 One account, several objectives
 
@@ -621,7 +621,7 @@ Sources: T08 official#F42–F67, F69, F85–F95, F107–F113, F116–F134; T04 o
 
 **Revisit this tree if:** Meta publishes an overlap threshold or a recommended number of campaigns per account; account limits change; a lift test shows that one objective's results are mostly the same people another objective already reached; or the businesses stop being separate (one pool of budget, one funnel).
 
-Sources: T03 official#F4–F12, F87–F90, F113, F128, F209–F211, F224–F233, F268–F275; T01 official (overlap); T05 official#F5, F11, F14, F120, F124; T09 official#F93, F120; T12 practitioner#F38–F39; T11 (marginal cost, review routines).
+Sources: F68–F76, F92–F96, F461, F120–F132, F462–F466, F141–F143; T01 official (overlap); F179, F180, F467, F181, F185; F468, F346; F469, F470; T11 (marginal cost, review routines).
 
 ### 2.7 The project in phases
 

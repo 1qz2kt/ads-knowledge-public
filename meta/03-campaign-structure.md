@@ -94,7 +94,7 @@ What the module does not claim: Meta publishes no numeric recommendation for the
 
 **Common mistakes.** Choosing an objective by its name instead of by the goal it will allow; reading old guides without translating the old objective names; assuming the objective alone guarantees purchase-oriented delivery.
 
-Sources: T03 official#F80–F86, F205–F206, F219, F255, F286, F222; official-dev#F2, F6, F9; changelog#F2, F8; practitioner#F99.
+Sources: F1–F13; F14–F16; F17, F18; F19.
 
 ### 2.2 Conversion locations and destinations
 
@@ -120,7 +120,7 @@ Sources: T03 official#F80–F86, F205–F206, F219, F255, F286, F222; official-d
 
 **Common mistakes.** Picking a location whose events you are not sending; expecting a separate cost per result for each part of a combined location; treating "destination" and "conversion location" as the same setting.
 
-Sources: T03 official#F80, F83, F137, F186–F191, F196–F203, F205; changelog#F42, F52, F81; practitioner#F94.
+Sources: F1, F4, F20–F34, F8; F35–F37; F38.
 
 ### 2.3 Performance goals and what delivery optimises for
 
@@ -181,7 +181,7 @@ For Advantage+ app campaigns Meta lists four goals with a primary measure each: 
 
 **Common mistakes.** Optimising for a cheap proxy (clicks, landing page views) and judging it on sales; moving down the funnel to hit volume without checking what share of the proxy converts; comparing cost per result across ad sets with different goals.
 
-Sources: T03 official#F187, F192–F195, F219–F223, F246–F255; practitioner#F99–F100; T11 (too few conversions).
+Sources: F22, F39–F42, F10, F43, F44, F13, F45–F54, F11; F19, F55; T11 (too few conversions).
 
 ### 2.4 What makes a campaign Advantage+, and the retirement of the legacy types
 
@@ -233,7 +233,7 @@ What is not stated: a developer blog of 18 February 2026 said that all remaining
 
 **Common mistakes.** Turning a lever off for a small reason and not noticing the label has changed; applying old ASC rules (one ad set, up to 150 ads, an existing-customer cap) to the current format; assuming a legacy campaign was migrated automatically.
 
-Sources: T03 official#F4–F12, F18–F21, F37–F47, F120–F125, F129–F132, F136–F139, F142, F156–F161, F164–F170, F241–F244, F256–F259, F265–F266; changelog#F26, F30–F32, F41, F68, F69, F75; official-dev#F13; ui#UI4-F2, F3; practitioner#F73.
+Sources: F56–F90, F20, F91–F116; F117–F124; F125; F126, F127; F128.
 
 ### 2.5 Budget structure: campaign budget, ad set budgets and spend limits
 
@@ -278,7 +278,7 @@ Both limits on one ad set are not recommended; if both are used they must differ
 
 **Common mistakes.** Judging an ad set by its share of campaign spend; putting limits on every ad set until the campaign budget cannot move; raising the campaign budget without raising maximum limits; setting a minimum above what a cost control allows; reading "minimum" as a promise.
 
-Sources: T03 official#F54–F58, F114–F119, F143–F155, F220, F233–F234, F273–F280, F285; changelog#F37, F45, F46; practitioner#F65–F67, F76–F79, F105, F108.
+Sources: F129–F152, F43, F153–F163; F164–F166; F167–F175.
 
 ### 2.6 Account structure, limits and consolidation
 
@@ -335,7 +335,7 @@ The same logic applies to ads: too many active ads means each ad delivers less o
 
 **Common mistakes.** Splitting by audience only to read the report; one ad set per creative; running more ad sets than the formula allows; assuming inactive ad sets do not count against limits; applying the 150-ad ASC figure to a regular ad set.
 
-Sources: T03 official#F87–F90, F113, F128, F209–F211, F224–F233, F268–F275, F287; official-dev#F30–F33; T01 (overlap, learning); T11 (budget arithmetic).
+Sources: F176–F193, F153, F194–F198, F155–F157, F199; F200–F203; T01 (overlap, learning); T11 (budget arithmetic).
 
 ### 2.7 Audience segments, the existing-customer cap and customer lifecycle
 
@@ -371,7 +371,7 @@ Worked example `[I]`: campaign budget USD 500 a day; you want about 10% of the m
 
 **Common mistakes.** Leaving the segments "Not defined" and then trusting a breakdown that cannot separate people; defining "existing customers" with a window shorter than your repurchase cycle, so earlier buyers appear as new; following an article that still describes the cap as a campaign setting.
 
-Sources: T03 official#F53, F61–F69, F74, F127, F135, F163, F238–F240, F242, F245, F281–F284; changelog#F60, F68; official-dev#F25; ui#UI4-F2, F4–F7.
+Sources: F204–F220, F108, F221–F225; F226, F122; F227; F126, F228–F231.
 
 ### 2.8 Placements
 
@@ -434,7 +434,7 @@ One page (undated) still says Advantage+ catalog ads run on Instagram Feed, Stor
 
 **Common mistakes.** Following a guide that tells you to exclude Audience Network at ad set level without checking Show more settings (for Sales, Leads and App promotion the selection option is removed, exclusions stay, and any exclusion turns the Advantage+ label off); treating an exclusion as absolute despite the 5% allowance; uploading a single-format creative and wondering why it does not deliver in some placements (an ad is not delivered where its media is unsupported); cutting a placement because its average cost per result looks high.
 
-Sources: T03 official#F70–F72, F125–F126, F204, F212, F260–F263, F289–F300; official-dev-instagram#F1–F41; changelog#F28, F36, F49, F50, F53, F55, F58, F70, F73, F78; T0 and T3 notes on manual placements and Instagram identity.
+Sources: F232–F234, F85, F235–F253; F254–F294; F295–F304; T0 and T3 notes on manual placements and Instagram identity.
 
 ### 2.9 Website and shop, website and app, and omnichannel
 
@@ -460,7 +460,7 @@ Sources: T03 official#F70–F72, F125–F126, F204, F212, F260–F263, F289–F3
 
 **Common mistakes.** Choosing omnichannel without daily offline uploads and an adequate ODQ; attaching several offline sources for optimisation; reading developer pages about Meta-processed Shops checkout as current.
 
-Sources: T03 official#F91–F106, F215–F218, F288; official-dev#F21–F24, F34–F41; changelog#F12; official#F249, F73; T07 (checkout change, Website and shop).
+Sources: F305–F325; F326–F337; F338; F49, F339; T07 (checkout change, Website and shop).
 
 ### 2.10 Meta's own performance claims for the automated campaign types
 
@@ -485,7 +485,7 @@ Every figure below is Meta's, published without a method in the sources read; th
 
 Meta also says that if you keep the settings of an old shopping, app or manual campaign in the Advantage+ format, nothing changes in performance, and that the format supports features otherwise limited to manual campaigns, with similar performance `[M]`. Meta calls Advantage+ sales its most efficient way for sales-objective advertisers to drive online sales, with the most advanced optimisations enabled when audience, placements and budget are all on `[M]`. Meta's earlier developer comparison table said a legacy shopping campaign tested up to 150 creative combinations against 50 for manual campaigns; no test conditions are given `[M]`. An independent comparison of Advantage+ with manual setups does not exist in the sources read; the two vendor data sets are in section 3.
 
-Sources: T03 official#F20–F21, F48, F49, F71, F75, F133–F134, F136, F140–F141, F193, F208, F218, F264, F267, F299; official-dev#F26; practitioner#F5, F47.
+Sources: F67, F68, F340, F341, F233, F342–F344, F90, F345, F346, F40, F347, F324, F348, F349, F252; F350; F351, F352.
 
 ## 3. Practitioner evidence
 
@@ -502,7 +502,7 @@ Practitioners restate Meta's principle that the goal steers delivery, add opinio
 | Trade press relaying Meta's leads update, October 2025 | One option optimises for a single conversion event inside campaign creation; Conversions API onboarding was extended (Salesforce and Zapier mentioned); a lead-generation agent was being tested | Press summary; not checked against a Meta page | Adds; the website-and-instant-forms combination itself is documented by Meta (2.2), the date is the press's |
 | Trade press, 2025-10-30 | The combined option pairs instant forms for quick submission with website forms for context | Press paraphrase | Agrees with 2.2 |
 
-Sources: T03 practitioner#F94–F95, F99–F100.
+Sources: F38, F353, F19, F55.
 
 ### 3.2 What makes a campaign Advantage+
 
@@ -522,7 +522,7 @@ Practitioner guides mostly agree with Meta's three-lever rule and add interface 
 | Segwise (vendor), 2026-11-02 | Legacy app campaigns cannot be created on any API version from v25.0; new app campaigns are standard campaigns with Advantage+ audience, budget and placements on | Vendor guide | Agrees with the changelog (2.4) |
 | Adweek press call as relayed by a practitioner, 2025-02-06 | Meta began testing a streamlined setup merging manual and Advantage+ sales flows; a Meta vice president said use is not mandatory | Press call; not on a Meta page read | Agrees with the later Meta-dated 29 May 2025 extension |
 
-Sources: T03 practitioner#F3, F7, F18–F19, F35, F45–F46, F53–F55, F58, F63–F64, F68–F73, F80, F101.
+Sources: F354–F371, F128, F372, F373.
 
 ### 3.3 Advantage+ versus manual setups
 
@@ -539,7 +539,7 @@ Two vendor data sets, one agency report and one unexplained press figure exist. 
 
 Conclusion on this evidence: no independent controlled test of Advantage+ against manual setups was found, the two vendor data sets disagree, and Meta's own claims have no published method. Test in your own account (a split test or a Conversion Lift test, see [10-measurement](10-measurement.md)) `[I]`.
 
-Sources: T03 practitioner#F20–F27, F90–F91.
+Sources: F374–F383.
 
 ### 3.4 Budget structure
 
@@ -550,7 +550,7 @@ Sources: T03 practitioner#F20–F27, F90–F91.
 | Same guide | The ad set budget sharing checkbox appears only when a new Advantage+ campaign is switched to ad set budget and has at least two ad sets, whatever the objective; example: two ad sets at USD 100 a day, up to USD 20 can move to the stronger one | One author | Adds the location of the setting; the 20% is Meta's |
 | Same author | Sharing sits between campaign budget (where Meta may put about 99% into one ad set) and fixed ad set budgets; the difference from campaign budget with minimums and maximums is unclear | Opinion | Both undocumented by Meta |
 
-Sources: T03 practitioner#F65–F67, F76–F79, F105, F107–F108.
+Sources: F167–F174, F384, F175.
 
 ### 3.5 Account structure and consolidation
 
@@ -566,7 +566,7 @@ Practitioner evidence agrees with Meta's direction and is mostly one account at 
 | Practitioner ad-limit notes | Advantage+ shopping allowed up to 150 ads in its single ad set; Advantage+ sales can hold 150 or more ads by spreading them over ad sets; the regular limit is 50 | Author's reads | Matches Meta (2.6): 150 is historical |
 | PPC Land, 2026-10-21 (reporting Meta's peak-season post) | Ad sets under about 50 conversions a week cost about 28% more per purchase; Meta published no method, period or sample for this figure; Meta advises fewer ad sets and fewer edits | Trade press report of Meta's post; also in [01-system-model](01-system-model.md) | Agrees |
 
-Sources: T03 practitioner#F48–F50, F57, F82, F84–F89, F98.
+Sources: F385–F396.
 
 ### 3.6 Audience segments and the existing-customer cap
 
@@ -578,7 +578,7 @@ Sources: T03 practitioner#F48–F50, F57, F82, F84–F89, F98.
 | PPC Land on a Meta developer blog, 2026-02-13 or 18 | The cap has no equivalent in the new structure | Date reported two ways | Differs from the Help article's two replacement options |
 | Loomer | A 0% cap would exclude all customers, including people who bought another product and may convert; editing the account-level Existing Customers segment to match campaigns is a poor workaround | Untested opinion | Not covered by Meta |
 
-Sources: T03 practitioner#F14, F56, F59–F62, F80–F81.
+Sources: F397–F402, F372, F403.
 
 ### 3.7 Placements
 
@@ -594,7 +594,7 @@ Reports of the removal of manual placement control began before Meta's page desc
 | Loomer, 2025-06-23 | For Sales or Leads with link-click or landing-page-view goals, remove Audience Network placements | Recommendation | Applied before the removal; for Sales, Leads and App promotion the exclusion stays under Show more settings and turns the Advantage+ label off (2.8) |
 | Practitioner, 2025-10-16 | A default appeared that allows up to 5% of budget to reach each excluded placement | Date unconfirmed | Meta's API change is dated 8 October 2025 (2.8) |
 
-Sources: T03 practitioner#F12, F17, F28–F36, F75.
+Sources: F404–F412, F358, F413, F414.
 
 ### 3.8 Conversion locations; Website and shop and omnichannel
 

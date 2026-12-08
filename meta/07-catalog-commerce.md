@@ -66,7 +66,7 @@ Each term is given in plain words first, then precisely.
 
 **Common mistakes.** Creating a second catalog for convenience (it splits events and review); creating the wrong type; assuming the catalog fills itself from the website (the Pixel source works only for product catalogs and needs microdata tags on product pages, see 2.2).
 
-Sources: T07-A official#F1–F2, F6–F7, F184–F185, F188–F189, F159, F186; official-dev-ads#F1; official-dev-catalog#F9, F90–F91; T07-B official#S1, F7, F122.
+Sources: F1–F10; F11; F12–F14; T07-B official#S1, F4, F15.
 
 ### 2.2 Creating a catalog and a product feed
 
@@ -156,7 +156,7 @@ Worked example `[I]`: a shop's feed is rebuilt at 02:00. It sets an hourly updat
 
 **Common mistakes.** Uploading an XML or CSV file that has the wrong number of columns (a feed-level error); using the same image URL after changing the picture; leaving example rows in a template; a replace upload with a partial file (it deletes everything not in the file); updating prices by hand in Commerce Manager when a partner sync owns the field (the next sync overwrites it).
 
-Sources: T07-A official#F40–F72, F167–F168, F190–F195, F210–F211, F215–F228, F233–F238; official-dev-catalog#F1–F5, F10–F12, F24–F28, F31–F34, F36–F39, F42–F45, F47–F61, F66, F79, F89, F100, F111–F112; changelog#F10, F48, F76; T07-B official-dev-catalog#F23.
+Sources: F16–F78; F79–F124; F125–F127; F128.
 
 ### 2.3 Catalog quality, diagnostics and review
 
@@ -189,7 +189,7 @@ Meta lists these as blocking issues: policy violations; out of stock; archived; 
 
 **Common mistakes.** Treating a warning as harmless; editing a pending-review item; archiving instead of marking out of stock (a merchant who archived out-of-stock products saw their ads keep running with 404 product links in one 2025 thread, `[S]`).
 
-Sources: T07-A official#F84–F87, F152–F158, F162, F196; official-dev-catalog#F6–F7, F16, F29–F30, F46–F48, F53, F105; official-dev-ads#F49; social#F16, F18.
+Sources: F129–F141; F142–F147, F104, F105, F110, F148; F149; F150, F151.
 
 ### 2.4 Matching events to items: content IDs and the catalog match rate
 
@@ -233,7 +233,7 @@ The example above (87%) falls in "could be improved". Meta's help pages phrase i
 
 **Common mistakes.** Fixing the feed IDs without changing the Pixel (or the reverse); sending parent IDs with `content_type` `product`; viewing the rate on a catalog that has no connected Pixel; confusing catalog match rate with Event Match Quality, which scores customer data and is a different thing.
 
-Sources: T07-A official#F6, F20–F32, F41, F80, F111–F117, F151, F161, F217; official-dev-catalog#F13–F16, F79; official-dev-ads#F66, F68; meta-ai#F9 (AI answer).
+Sources: F3, F152–F164, F17, F165–F174, F61; F175–F177, F144, F120; F178, F179; F180 (AI answer).
 
 ### 2.5 Product sets
 
@@ -264,7 +264,7 @@ Sources: T07-A official#F6, F20–F32, F41, F80, F111–F117, F151, F161, F217; 
 
 **Common mistakes.** Building a set so narrow it falls under the minimum; a "Contains" filter that fails on plurals; forgetting that filter sets change when feed data changes; editing a live set.
 
-Sources: T07-B official#F19, F33–F39, F68, F93–F110, F239–F241; official-dev-ads#F3, F67–F75; official-dev-catalog#F94–F98.
+Sources: F181–F188, F44, F189–F209; F210, F211, F179, F212–F218; F219–F223.
 
 ### 2.6 Advantage+ catalog ads: choosing products, prospecting versus retargeting
 
@@ -292,7 +292,7 @@ Sources: T07-B official#F19, F33–F39, F68, F93–F110, F239–F241; official-d
 
 **Common mistakes.** Excluding all website visitors from prospecting; running retargeting with a 90-day window and no purchase exclusion; reading a high retargeting ROAS as proof of lift (see 3.5); choosing a set so narrow that a person has nothing to be shown.
 
-Sources: T07-B official#F2–F7, F13–F18, F31, F122, F141–F151, F207, F209, F250, F271–F273; official-dev-ads#F1–F9, F25, F66; changelog#F26, F41, F49, F55, F70; meta-ai#F1–F4, F17, F19 (AI answer); T01 official#F22.
+Sources: F2, F224–F226, F3, F4, F227–F232, F163, F15, F233–F242, F173, F243–F248; F11, F249, F210, F250–F256, F178; F257–F261; F262–F267 (AI answer); F268.
 
 ### 2.7 Catalog creative tools
 
@@ -316,7 +316,7 @@ Creative principles (formats, testing, fatigue) are in [06-creative](06-creative
 
 **Common mistakes.** Turning on overlays together with an image template; changing an image without changing its URL; putting a player-page link in the video field; building templates only at 1:1 and losing full-screen placements.
 
-Sources: T07-B official#F12, F50–F51, F61, F66, F123–F144, F148; official-dev-ads#F10–F23, F30–F49, F82–F90; changelog#F9, F18–F19, F66, F80.
+Sources: F269, F26, F27, F37, F42, F270–F287, F233–F236, F240; F288–F320, F149, F321–F329; F330–F334.
 
 ### 2.8 Shops and the move to website checkout
 
@@ -338,7 +338,7 @@ Developer pages still list five Shops conversion events (`ADD_TO_WISHLIST`, `ADD
 
 **Common mistakes.** Treating developer pages describing Meta-processed payment as current; omitting `quantity_to_sell_on_facebook`; a checkout page that needs login or that ignores the `products` parameter; assuming Ads Manager still reports Meta purchases for shop checkouts.
 
-Sources: T07-B official#F81–F83, F88–F92, F154, F179; official-dev-catalog#F68–F84, F106–F108, F113; official-dev-ads#F50–F56.
+Sources: F335–F342, F135, F343; F344–F354, F120, F355–F363; F364–F370.
 
 ### 2.9 Collaborative ads
 
@@ -360,7 +360,7 @@ Sources: T07-B official#F81–F83, F88–F92, F154, F179; official-dev-catalog#F
 
 **Common mistakes.** Treating the compliance error as the brand's to fix; sending group IDs from the partner's tracking; expecting event-level data from the retailer's Pixel.
 
-Sources: T07-B official#F73–F80, F172–F178; official-dev-ads#F57–F64, F91–F94; meta-ai#F47–F51 (AI answer).
+Sources: F371–F377, F165, F378–F384; F385–F396; F397–F401 (AI answer).
 
 ### 2.10 Promotions and offers
 
@@ -379,7 +379,7 @@ Meta's own claim that promo codes lift conversion rate (4.6% for small and mediu
 
 **Common mistakes.** Expecting to switch a promotion off for one ad; leaving Browser add-ons on; a crawled promotion on the website appearing on ads you did not intend `[I]`.
 
-Sources: T07-B official#F242–F254; official-dev-catalog#F85–F88, F101–F102; changelog#F13, F39.
+Sources: F402–F409, F245, F410–F413; F414–F419; F420, F421.
 
 ### 2.11 Travel, automotive and real estate catalog ads: overview
 
@@ -397,7 +397,7 @@ The Pixel can fill a product catalog but not a travel or automotive catalog; for
 
 **Legacy Advantage+ shopping campaigns.** The staged retirement of the legacy types is described in [03-campaign-structure](03-campaign-structure.md); the catalog-specific points are these. At API v26.0 (29 July 2026) all edits and migration of the remaining legacy campaigns are blocked, and those still using the existing-customer budget cap are paused `[M]`. Legacy campaigns with more than 50 ads per ad set cannot be migrated at all `[M]`.
 
-Sources: T07-B official#F184, F188, F191, F197–F204, F255–F263, F267–F282; official-dev-ads#F27–F29, F76–F81; official-dev-catalog#F9, F115–F119; changelog#F68–F69, F75.
+Sources: F5, F7, F52, F422–F441, F246–F248, F442–F450; F451–F459; F12, F460–F464; F465–F467.
 
 ## 3. Practitioner evidence
 
@@ -415,7 +415,7 @@ The evidence amounts to a pattern: the most reported problem is a content ID tha
 | Agency catalog health targets (a 2026 practitioner list) `[P]` | Check weekly: product approval 98%+, image quality 85%+ rated high, attribute completeness 90%+, inventory sync within 30 minutes | Agency targets; no method | Not Meta thresholds; Meta publishes none |
 | Merchant reports, 2024 `[S]` | Match-rate page showed 100% while "Product adds to cart" and "Product purchases" were marked MISSING, with no Pixel Helper errors | One thread; a reply recommended reinstalling the app and setting up the Conversions API through Google Tag Manager | Adds: the card and the per-event status can disagree |
 
-Sources: T07-A practitioner#F57, F9, F25, F87; social#F1–F15.
+Sources: F468–F471; F472–F486.
 
 ### 3.2 Product sets, structure and audiences
 
@@ -430,7 +430,7 @@ The vendors disagree on how to split budget between prospecting and retargeting 
 | ATTN, agency, 23 March 2026 | Prospecting about 60% of budget, retargeting about 40%; another post splits 40–50% high-intent retargeting, 30–40% mid, 10–20% interest prospecting | Agency rules of thumb; no evidence | Not in Meta's guidance; the two splits differ |
 | Creators (YouTube summaries) `[S]` | Keep at least 12–15 products per set; 100+ products for best results | Opinion | Meta says only to use large sets; minimum 2 for carousel and 4 for collection |
 
-Sources: T07-B practitioner#F18–F19, F22, F28–F29, F32, F85; youtube#F85, F110.
+Sources: F487–F493; F494, F495.
 
 ### 3.3 Catalog creative
 
@@ -444,7 +444,7 @@ Sources: T07-B practitioner#F18–F19, F22, F28–F29, F32, F85; youtube#F85, F1
 | TGM, agency | Template test: duplicate the ad, change only the template, same set and audience, at least 2 weeks or about 50 purchases per version; judge on cost per purchase and new-customer share | Vendor method | Consistent with the A/B approach in [10-measurement](10-measurement.md) |
 | Marpipe, vendor, 29 May 2026 | Custom catalog video: 1:1 for feed and carousel, 9:16 for Reels and Stories; 1080 px minimum (1440 ideal); 15–30 seconds | Vendor; needs official check | Meta's video guidance in 2.7 gives 4:5, 1:1 and 9:16 and no length |
 
-Sources: T07-B practitioner#F68–F69, F52, F94–F95, F71, F24, F88.
+Sources: F496–F503.
 
 ### 3.4 Shops and checkout
 
@@ -460,7 +460,7 @@ The evidence amounts to vendors confirming a mid-2025 move off in-platform check
 | Trade press, 29 July 2026 (API v26.0) | 47 Commerce Order Management endpoints blocked; no replacement documented | Trade press; no matching changelog entry found | Consistent with the loss of post-purchase management in 2.8 |
 | Adweek, August 2025 | A former employee alleged Shops ads ROAS was inflated by counting shipping fees as revenue, subsidising bids and undisclosed discounts | One person's allegation; not a finding | No Meta response in the sources read |
 
-Sources: T07-B practitioner#F1–F3, F11–F12, F34, F39, F72; social#F36, F38.
+Sources: F504–F511; F512, F513.
 
 ### 3.5 Does it work? Incrementality and comparisons
 
@@ -483,7 +483,7 @@ The evidence amounts to a set of vendor data sets that point in different direct
 
 Haus worked example (hypothetical, from the vendor): spend USD 10,000; the platform reports 100 conversions and USD 15,000 (1.5x); a control with no ads produces 40 conversions; incremental result 60 conversions and USD 9,000 (0.9x) `[P]`.
 
-Sources: T07-B practitioner#F14–F16, F20, F30–F31, F42–F51, F55, F63–F67, F70, F78, F80–F83, F96–F100.
+Sources: F514–F546.
 
 ### 3.6 Meta's own figures about catalog ads
 
@@ -498,7 +498,7 @@ These figures come from Meta pages or from press reports of Meta statements. Met
 | Meta's figure as reported by press, 9 December 2025 | Advertisers in Asia-Pacific get "over three times" return per dollar | No period, sample or method | `[P]` |
 | Brand-reported (Unilever, Thailand, trade press) | Omnichannel collaborative ads raised ROAS 2–3x with higher in-store purchases and basket value | No baseline, retailers or period | `[P]` |
 
-Sources: T07-B official#F10–F11, F243; youtube#F3; practitioner#F38, F101, F103, F76.
+Sources: F547, F548, F403; F549; F550–F553.
 
 ### 3.7 Reported Meta announcements not confirmed on a Meta page
 
@@ -510,7 +510,7 @@ Sources: T07-B official#F10–F11, F243; youtube#F3; practitioner#F38, F101, F10
 | Agency (Digital Applied) | Meta's AI creative features default to opt-out enrolment, which needs an audit | Agency reading; Meta's terms not quoted | Policy status is in [13-policy-privacy](13-policy-privacy.md) |
 | Trade press, March 2026 | Meta testing product set optimisation for retail media (SKUs grouped into sets); a tester reported up to 40% ROAS improvement | Vendor-biased | Meta's developer page lists PSO as generally available for RMN accounts, undated |
 
-Sources: T07-B practitioner#F26, F33, F36, F37, F58–F59, F74, F104.
+Sources: F554–F561.
 
 ## 4. Field hypotheses (untested)
 
@@ -537,7 +537,7 @@ The creator material in the sources was summarised by an AI notebook tool from v
 | Creators | A VPN resolves regional shop unavailability during onboarding | Do not test; may break terms | Not Meta guidance |
 | Meta video, as summarised by an AI notebook tool | Shops ads cut incremental conversion cost by 13% in a US ecommerce and packaged goods test | Find the video or test report and check the figure on a Meta page | Stated in the summary only; not checked on a page |
 
-Sources: T07-A youtube#F43–F56, F13; social#F13–F26; T07-B youtube#F18, F24, F85, F88, F101, F122; social#F29–F42.
+Sources: F562–F576; F484–F486, F150, F577, F151, F578–F585; F586, F587, F494, F588–F590; F591–F597, F512, F598, F513, F599–F602.
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -554,7 +554,7 @@ These are answers from Meta's AI business assistant, not confirmed by a Meta pag
 | Meta AI assistant (internal page cited) | Checkout ads ("Proceed to checkout") in Instagram Feed and Explore, US only | Not testable until public documentation exists | Conflicts in spirit with the September 2025 change |
 | Meta AI assistant | A prospecting-plus-retargeting campaign holds separate ad sets with their own sets and datasets; changes to a merchant's main catalog update shared segments automatically | Inspect a campaign; edit a shared catalog | Consistent with the developer pages |
 
-Sources: T07-A meta-ai#F7–F13, F27, F31; T07-B meta-ai#F1–F5, F14–F19, F33–F51.
+Sources: F603, F604, F180, F605–F610; F262–F265, F611–F614, F266, F615, F267, F616–F629, F397–F401.
 
 ## 5. What is not known
 

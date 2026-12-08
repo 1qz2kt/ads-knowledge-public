@@ -69,7 +69,7 @@ Campaign Y looks 37.5% cheaper on cost per lead (12.50 against 20.00) and is 25%
 
 **Common mistakes.** Comparing campaigns on cost per lead when their forms differ in effort; treating "quality" as a property of the platform rather than of your own definition (2.6); judging lead quality before the leads have had time to move through the sales process (the controlled test in section 3 waited at least two weeks after each lead).
 
-Sources: T08 official#F73, F162, F26; practitioner#F3, F68.
+Sources: F1–F3; F4, F5.
 
 ### 2.2 The Leads objective: conversion location, then performance goal
 
@@ -112,7 +112,7 @@ The same goal is named differently in different places. "Maximise number of qual
 
 **Common mistakes.** Choosing the Website location without the Pixel installed; assuming every goal is offered at every location (the page describes only the instant-form goals in full); picking "qualified leads" before the CRM connection exists (2.5 says what is now required).
 
-Sources: T08 official#F1–F9, F73; practitioner#F80, F111, F119; meta-ai#F27 (not used as fact).
+Sources: F6–F14, F1; F15–F17; F18 (not used as fact).
 
 ### 2.3 Instant forms
 
@@ -179,7 +179,7 @@ Further rules `[M]`: by default every Page admin and person with messaging permi
 
 **Common mistakes.** Expecting to edit a published form; asking a prohibited question; leaving leads in Ads Manager past 90 days; running the app in Development mode and finding no leads arrive; assuming Higher intent verifies phone numbers.
 
-Sources: T08 official#F11–F34, F72, F74–F84, F133, F137–F139, F141, F144–F147, F151–F155, F160–F163; official-dev#F32–F34, F46–F56; changelog#F81; youtube#F23, F25 (hypothesis rows only).
+Sources: F19–F33, F3, F34–F69, F2, F70; F71–F84; F85; F86, F87 (hypothesis rows only).
 
 ### 2.4 Website lead campaigns and optimising for a deeper event
 
@@ -197,7 +197,7 @@ Sources: T08 official#F11–F34, F72, F74–F84, F133, F137–F139, F141, F144�
 
 **Common mistakes.** Choosing Website without the Pixel; sending no event, or a duplicate one without matching (see deduplication in [02-signals](02-signals.md)); expecting the website route to give better quality without testing it (section 3 shows one controlled test finding equal quality).
 
-Sources: T08 official#F1, F100, F102, F133; official-dev#F78, F10; practitioner#F111, F119, F89, F127, F2; meta-ai#F27 (as [A]).
+Sources: F6, F88, F89, F54; F90, F91; F16, F17, F92–F94; F18 (as [A]).
 
 ### 2.5 Conversion leads optimisation with a CRM
 
@@ -259,7 +259,7 @@ CRM events go through the standard Conversions API: the Offline Conversions API 
 
 **Common mistakes.** Sending only the sale; picking a stage outside the band or beyond 28 days; changing the dataset during learning; failing to store the lead ID; sending events before the lead's creation time; uploading unqualified leads as if they were qualified (a creator's warning, section 4).
 
-Sources: T08 official#F4, F7, F36–F41, F102, F143; official-dev#F35–F37, F58–F99; practitioner#F127–F130, F45, F46, F51, F69–F79, F76, F77; changelog#F5; meta-ai-extra#F4, F5 (as [A]); T03 official#F193.
+Sources: F9, F12, F95–F100, F89, F101; F102–F124, F90, F125–F145; F93, F146–F162; F163; F164, F165 (as [A]); F166.
 
 ### 2.6 Lead quality: what Meta gives you and what it does not
 
@@ -292,7 +292,7 @@ Sources: T08 official#F4, F7, F36–F41, F102, F143; official-dev#F35–F37, F58
 
 **Common mistakes.** Adding every tool at once and being unable to say which one changed volume; judging quality on a week of data; reading Meta's "quality lead" results as if Meta had defined quality for you.
 
-Sources: T08 official#F14, F16, F20, F26, F28, F133, F162; official-dev#F41, F40, F57; changelog#F60; practitioner#F3, F81, F86; meta-ai#F41, F42 (as [A]).
+Sources: F22, F24, F28, F3, F35, F54, F2; F167–F169; F170; F4, F171, F172; F173, F174 (as [A]).
 
 ### 2.7 Advantage+ leads
 
@@ -310,7 +310,7 @@ Sources: T08 official#F14, F16, F20, F26, F28, F133, F162; official-dev#F41, F40
 
 **Common mistakes.** Expecting an age cap or an excluded placement to be absolute; leaving automation on while optimising for the raw form submission and then judging quality only by cost per lead.
 
-Sources: T08 official#F8, F9, F29, F128, F135, F136, F149, F156; practitioner#F12, F42; changelog#F49; official-dev#F30, F31; youtube#F46, F47.
+Sources: F13, F14, F36, F175–F179; F180, F181; F182; F183, F184; F185, F186.
 
 ### 2.8 Value optimisation for leads
 
@@ -326,7 +326,7 @@ Sources: T08 official#F8, F9, F29, F128, F135, F136, F149, F156; practitioner#F1
 
 **Common mistake.** Switching it on because the option is listed.
 
-Sources: T08 official#F5, F114, F115; changelog#F29; meta-ai#F24 (as [A]); meta-ai-extra#F1 (as [A]); T03 official#F193, F194; T03 official#F194.
+Sources: F10, F187, F188; F189; F190 (as [A]); F191 (as [A]); F166, F192; F192.
 
 ### 2.9 Click-to-message ads: Messenger, Instagram Direct and WhatsApp
 
@@ -392,7 +392,7 @@ The rates themselves differ by country and category and were not captured in the
 
 **Common mistakes.** Optimising for conversations when the business needs leads or sales; not labelling chats so Meta sees no lead event; expecting WhatsApp pricing to follow the old 24-hour conversation model; running messaging ads for audiences in Europe or Japan.
 
-Sources: T08 official#F42–F67, F107–F113, F116–F134, F140, F157–F159; official-dev#F1–F23; practitioner#F96–F106, F135, F136, F12; changelog#F42, F53, F70, F72; meta-ai#F29–F37 (as [A]); youtube#F76 (as [S]).
+Sources: F193–F237, F175, F238–F241, F54, F242–F246; F247–F255, F91, F256–F268; F269–F281, F180; F282–F285; F286–F294 (as [A]); F295 (as [S]).
 
 ### 2.10 Call ads
 
@@ -413,7 +413,7 @@ Sources: T08 official#F42–F67, F107–F113, F116–F134, F140, F157–F159; of
 
 **Common mistakes.** Running a call ad outside staffed hours; reading placed calls as qualified calls; expecting call metrics for older campaigns.
 
-Sources: T08 official#F69, F85–F95; official-dev#F25–F29; practitioner#F57–F59, F149, F150.
+Sources: F296–F307; F308–F312; F313–F317.
 
 ### 2.11 Follow-up speed and lead handling
 
@@ -431,7 +431,7 @@ Sources: T08 official#F69, F85–F95; official-dev#F25–F29; practitioner#F57�
 
 **Common mistakes.** Manual CSV downloads; running ads at night with nobody to answer; messaging leads about something other than the purpose they gave their details for.
 
-Sources: T08 official#F30, F37, F42, F75, F124, F138, F143; official-dev#F51, F62, F97.
+Sources: F37, F96, F193, F44, F234, F56, F101; F79, F109, F143.
 
 ### 2.12 What Meta says its lead and messaging products achieve
 
@@ -457,7 +457,7 @@ All figures in this table are Meta-reported. Meta published no method for most o
 | Call ads | Median 21% lower cost per 60-second call and 25% higher conversion rate per 60-second call; calling during business hours gave 25.4% more call conversions | "Recent product updates"; footnotes not read |
 | Advantage+ leads | 14% lower cost per lead and 10% lower cost per qualified lead (October 2025); 10% lower cost per qualified lead in early testing (February 2025) | [P] Meta's figures as reported by trade press and practitioners; no Meta page read confirms them |
 
-Sources: T08 official#F45, F52, F61, F87, F96–F99, F101, F121, F129; practitioner#F108, F114, F131–F135.
+Sources: F196, F203, F212, F299, F318–F322, F231, F238; F323–F328, F280.
 
 ### 2.13 Dated changes, newest last
 
@@ -484,7 +484,7 @@ Sources: T08 official#F45, F52, F61, F87, F96–F99, F101, F121, F129; practitio
 | 1 October 2026 | WhatsApp pricing changes (2.9) | `[M]` |
 | 4 November 2026 (v27.0) | `phone_otp_verification_type` on lead forms (2.3) | `[M]` |
 
-Sources: changelog#F42, F53, F70, F72, F81, F60, F29, F49, F50; official#F7, F8, F91, F98, F116; practitioner#F92, F96, F99–F106, F108–F110, F125.
+Sources: F282–F285, F85, F170, F189, F182, F329; F330–F337, F12, F338–F350, F13, F351–F363, F303, F364–F374, F320, F375–F385, F226, F386–F388; F389–F406, F269, F407–F416, F272, F417–F426, F273, F427–F436, F274, F437–F445, F275, F446–F454, F276, F455–F463, F277, F464–F471, F278, F472–F479, F279, F480–F487, F323, F488–F511.
 
 ## 3. Practitioner evidence
 
@@ -506,7 +506,7 @@ The only controlled public test found shows equal quality and a large difference
 | Groas, 1 November 2026 | Instant forms usually win cost per lead; landing pages often win cost per qualified lead and cost per sale | Illustrative, second-hand | Consistent with the arithmetic in 2.1, not evidence for it |
 | Polygraph (fraud vendor) | Advantage+ lead ads can be filled by bots because Meta places ads on Audience Network, and Meta counts bot-filled forms as valid leads | No measured fake-lead rate; vendor bias; low confidence | Not confirmed by any Meta page |
 
-Sources: T08 practitioner#F1–F3, F40, F60–F63, F62, F80, F85, F86, F144; official#F96.
+Sources: F512, F94, F4, F513–F517, F15, F518, F172, F519; F318.
 
 ### 3.2 Conversion leads with a CRM
 
@@ -532,7 +532,7 @@ The evidence is one vendor's hotel test, one practitioner's quality-blind observ
 | Jon Loomer | Advantage+ leads often produce low-quality leads because the algorithm seeks the most leads within budget; budget concentrated on cheap leads from people 65 and over; unconvinced by Meta's claimed 10% lower cost per qualified lead | Own campaigns, no numbers | Matches the mechanism in 2.7; disagrees with Meta's average |
 | Trade press, October 2025 | Meta's figures: 14% lower cost per lead, 10% lower cost per qualified lead; Advantage+ leads available globally | Meta figures as reported | See 2.12 |
 
-Sources: T08 practitioner#F39, F41, F42, F108, F114.
+Sources: F520, F521, F181, F323, F324.
 
 ### 3.4 Click-to-message
 
@@ -544,7 +544,7 @@ No independent benchmark for click-to-WhatsApp or click-to-Messenger costs was f
 | Message Central (vendor, Brazil), 20 May 2026 | Click-to-WhatsApp converts 3 to 5 times better than landing-page ads and costs 40% to 60% less per qualified lead; vendor-estimated 2026 cost per conversation by sector (BRL 3–8 fashion and beauty to 15–40 real estate); says Meta bills per conversation with a 24-hour window | No sources; low confidence | The billing statement is out of date (2.9) |
 | A vendor guide | EUR 1.50 to 8.00 per conversation by industry | No sample | Not usable as a benchmark |
 
-Sources: T08 practitioner#F9, F11, F14, F15, F137, F138.
+Sources: F522–F527.
 
 ### 3.5 Call ads
 
@@ -555,7 +555,7 @@ One 2021 agency test with one client is the only practitioner call-ad evidence h
 | Search Engine Journal (Sean Johnston), 26 January 2022 | A 2021 agency test with one client: an average form lead about USD 100 against about USD 4 for an inbound call; about 50% of calls did not reach the phone menu and about 15% reached a sales representative; reps qualified those calls at twice the rate of form leads; cost per net qualified lead about equal to form leads; kept on a limited basis | One client, small budget, no control, 2021 interface | Shows that a cheap call is not a qualified call; predates the 60-second optimisation |
 | Same author | Advice: a dedicated monitored line with a script; call tracking (Invoca, CallRail); phone as retargeting-only for leads not yet contacted; lifetime budgets with "Run ads on a schedule" | 2022 | Agrees with 2.10 |
 
-Sources: T08 practitioner#F57–F59, F149, F150.
+Sources: F313–F317.
 
 ### 3.6 Follow-up speed
 
@@ -569,7 +569,7 @@ These studies measure how fast firms respond, not how lead conversion changes wi
 | Groas citing lead365 (India), 1 November 2026 | Contact rates near 80% within five minutes, about 15% after four hours | Second-hand, source unread | Different metric from Workato; not comparable |
 | Adamigo (vendor) | Fast follow-up within five minutes significantly improves conversion | No data | |
 
-Sources: T08 practitioner#F87, F88, F143, F146.
+Sources: F528–F531.
 
 ### 3.7 Cost per lead benchmarks
 
@@ -583,7 +583,7 @@ Benchmarks are vendor panels with different samples and periods. Several figures
 | leadgen-economy, 20 November 2025 | Average lead-ad cost per lead USD 27.66 in early 2025, up 21% year on year; landing-page cost per lead USD 35–55 | No source named; low confidence |
 | Clay (vendor), 26 February 2026 | Cost per lead from USD 250 to 25 on LinkedIn and about USD 10 on Meta after CRM-synced exclusions and enriched lookalikes | No test design |
 
-Sources: T08 practitioner#F1–F4, F39–F51, F57–F73, F75–F88, F108, F114, F131–F150, F10, F11, F14, F15, F85, F86; social#F15.
+Sources: F512, F94, F4, F532, F520, F513, F521, F181, F533, F534, F149, F150, F535–F538, F151, F313–F315, F514–F517, F539–F542, F5, F152–F156, F158–F162, F15, F171, F543–F545, F518, F172, F528, F529, F323–F328, F280, F281, F526, F527, F546–F549, F530, F519, F550, F531, F551, F552, F316, F317, F553, F523–F525; F554.
 
 ## 4. Field hypotheses (untested)
 
@@ -617,7 +617,7 @@ Each row is a hypothesis to test in your own account, not advice.
 | A single advertiser, 18 March 2025 | A broad-targeting test cut cost per lead from USD 50 to 32 and cost per sales call from USD 325 to 145 | Repeat with a holdout | One account, no spend or design |
 | A small-business advertiser | About 200 instant-form fills in a month, none real; two-factor verification did not fix quality | Review the placement report for Audience Network; test verification tools | Commenters advised removing Audience Network and using a landing page; untested |
 
-Sources: T08 social#F1, F3, F9, F12–F15, F17, F22, F24, F26, F27, F29–F34; youtube#F22–F23, F27–F28, F31–F32, F46–F47, F58–F65, F73, F82, F84, F88–F91, F93, F106–F107, F113, F116–F118, F122–F124, F127–F128, F131–F132, F135–F137; practitioner#F40, F109, F110.
+Sources: F555–F560, F554, F561–F571; F572, F86, F573–F576, F185, F186, F577–F608; F513, F495, F502.
 
 ### 4.2 Answers from AI (artificial intelligence) assistants `[A]`
 
@@ -638,7 +638,7 @@ These are answers from Meta's business assistant or an AI summary, not confirmed
 | A Threads reply from the assistant, October 2026 | A WhatsApp Business app number moved to coexistence connects directly to Meta's Cloud API; the partner dashboard shows no Meta cost data for coexistence numbers | Check your provider's dashboard | Pricing page (2.9) is silent on coexistence |
 | A Threads reply from the assistant, 2026 | A "Message Me" button lets people message a business from a post or profile; gradual 2026 rollout | Look for it in your account | Not on a Meta page read |
 
-Sources: T08 meta-ai#F2, F10, F17, F24, F25, F27, F28, F30, F32–F34, F38, F41, F42, F44; meta-ai-extra#F4–F6.
+Sources: F609–F611, F190, F612, F18, F613, F287, F289–F291, F614, F173, F174, F615; F164, F165, F616.
 
 ## 5. What is not known
 

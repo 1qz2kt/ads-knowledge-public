@@ -55,7 +55,7 @@ Each term is given in plain words first, then precisely.
 
 **Common mistakes.** Treating an interest selection as a fence the system will respect; reading the estimated audience size as the number of people who can see the ad; spending effort on narrow targeting for an objective where the system already expands beyond it (2.6).
 
-Sources: T05 official-dev#F25, F67/S28; official#F3, F24; ui#UI4-F1–F4; T01 chain in [01-system-model](01-system-model.md).
+Sources: F1, F2; F3, F4; F5–F8; T01 chain in [01-system-model](01-system-model.md).
 
 ### 2.2 Advantage+ audience: controls and suggestions
 
@@ -104,7 +104,7 @@ What the example shows: a control removes people absolutely; a suggestion only c
 
 **Common mistakes.** Setting "Women" as a suggestion and expecting no men; using Advantage+ audience for a retargeting campaign Meta says it is not meant for; assuming a custom audience you added as a suggestion will receive all the spend; copying an ad set in the API without an explicit `advantage_audience` flag after the default changed.
 
-Sources: T05 official#F1–F14, F19–F27, F82, F83, F108–F109, F127–F130, F136, F153; official-dev#F34–F38/S10–S13; changelog#F3, F31, F32, F22, F71.
+Sources: F9, F10, F3, F11–F26, F4, F27–F39; F40–F44; F45–F49.
 
 ### 2.3 Audience controls: ad set and account level, age, location, language, device
 
@@ -130,7 +130,7 @@ Sources: T05 official#F1–F14, F19–F27, F82, F83, F108–F109, F127–F130, F
 
 **Common mistakes.** Setting a minimum age only on the ad set and then creating a new campaign that does not have it; expecting account controls to apply to special-category ads (they do not); reading a third-party location report as proof that location targeting failed.
 
-Sources: T05 official#F7, F11, F13, F14, F16, F21, F33, F35, F39, F40, F76–F80, F108–F113, F126, F132–F135, F168–F171; official-dev#F43–F45, F48–F49/S18–S19; changelog#F20, F22, F31, F65, F74, F78.
+Sources: F14, F18, F20, F21, F50, F24, F51–F59, F32, F33, F60–F72; F73–F77; F78, F48, F46, F79–F81.
 
 ### 2.4 Custom audiences: every type, retention windows, rules, customer lists
 
@@ -189,7 +189,7 @@ Sources: T05 official#F7, F11, F13, F14, F16, F21, F33, F35, F39, F40, F76–F80
 
 **Not confirmed on any Meta page read.** Reports that purchase-based audiences can now run to 730 days from 18 May 2026, and what "Acquire new customers" excludes in Ads Manager, are in section 3 and 4 with their tiers. Meta's developer guide does list 730 days among the look-back options for the existing-customer auto-exclusion (see [03-campaign-structure](03-campaign-structure.md); T03 official S50).
 
-Sources: T05 official#F42–F66, F90–F105, F138–F161, F175; official-dev#F1–F11, F14–F22, F27–F32/S1–S7; changelog#F14, F15, F43, F47, F60; ui#UI4-F1–F5; T03 official#S50.
+Sources: F82–F137, F39, F138–F146; F147–F172; F173–F177; F5–F8, F178; T03 official#S50.
 
 ### 2.5 Lookalike audiences
 
@@ -228,7 +228,7 @@ Sources: T05 official#F42–F66, F90–F105, F138–F161, F175; official-dev#F1�
 
 **Common mistakes.** Seeding with all site visitors; seeding with fewer than 100 people (the lookalike is not created); assuming a 1% lookalike restricts delivery to 1% when Advantage+ lookalike is on; building the lookalike on a flagged audience.
 
-Sources: T05 official#F62, F66–F75, F86, F87, F89, F90, F121, F148, F162–F167; official-dev#F12–F13/S3; changelog#F43, F44, F79.
+Sources: F102, F106, F179–F190, F107, F191, F133, F192–F197; F198, F199; F175, F200, F201.
 
 ### 2.6 Detailed targeting: expansion, removals and consolidation
 
@@ -259,7 +259,7 @@ Meta's stated reason for removing exclusions is an advertiser test where median 
 
 **Common mistakes.** Rebuilding an old interest-exclusion stack through a long list of narrow interests; leaving an ad set created before 8 October 2025 with consolidated options and finding it stopped delivering on 15 January 2026; assuming Advantage+ detailed targeting broadens age or location.
 
-Sources: T05 official#F25, F26, F39, F122–F126; official-dev#F33–F41, F46–F48/S9–S19; changelog#F3, F20, F21, F31, F32, F51.
+Sources: F27, F28, F53, F202–F205, F64; F206, F40–F44, F207–F211, F76; F45, F78, F212, F46, F47, F213.
 
 ### 2.7 Excluding existing customers, prospecting and retargeting
 
@@ -285,7 +285,7 @@ Which people an automatic option excludes under "Acquire new customers" (a Sales
 
 **Common mistakes.** Placing the purchaser list in suggestions rather than controls (a suggestion does not stop delivery); letting the file go stale; forgetting that duplicating an ad set removes detailed-targeting exclusions (Meta, 2.6) and checking, after a copy, that custom audience exclusions are intact (the vendor advice in section 3); excluding all website visitors from a catalogue prospecting ad set.
 
-Sources: T05 official#F5, F11, F14, F120, F124, F141, F174, F176, F177; official-dev#F74/S31; T03 structure (audience segments, retired budget cap); T07 catalog (exclusion windows).
+Sources: F12, F18, F21, F214, F204, F126, F215–F217; F218, F219; T03 structure (audience segments, retired budget cap); T07 catalog (exclusion windows).
 
 ### 2.8 Audience size, saturation, frequency and overlap
 
@@ -303,7 +303,7 @@ Sources: T05 official#F5, F11, F14, F120, F124, F141, F174, F176, F177; official
 
 **Common mistakes.** Judging whether an Advantage+ ad set is "too broad" from the audience gauge; reading overlap percentages without noting which audience was selected first.
 
-Sources: T05 official#F24, F63–F65, F97, F112, F114–F117, F163, F164; official-dev#F23–F24/S5–S8, F37/S12; see [01-system-model](01-system-model.md) 2.10–2.11.
+Sources: F4, F103–F105, F114, F62, F220–F223, F193, F194; F224, F225, F43; see [01-system-model](01-system-model.md) 2.10–2.11.
 
 ### 2.9 Special ad category limits
 
@@ -317,7 +317,7 @@ Sources: T05 official#F24, F63–F65, F97, F112, F114–F117, F163, F164; offici
 
 **Common mistakes.** Using an old campaign with `CREDIT`; copying an Advantage+ ad set into a special-category campaign; assuming lookalikes remain available.
 
-Sources: T05 official#F18, F26, F29–F38, F77, F83, F89, F134, F167, F172, F173; official-dev#F30/S6; changelog#F11, F14–F16, F24, F35; T12 policy (special categories).
+Sources: F226, F28, F227–F230, F51, F231, F52, F232, F233, F56, F31, F190, F67, F197, F234, F235; F170; F236, F173, F174, F237–F239; T12 policy (special categories).
 
 ### 2.10 Placement and brand-safety controls
 
@@ -335,7 +335,7 @@ Sources: T05 official#F18, F26, F29–F38, F77, F83, F89, F134, F167, F172, F173
 
 **Common mistakes.** Expecting a placement exclusion in Sales or Leads to be absolute; selecting Audience Network alone.
 
-Sources: T05 official-dev#F52–F74b/S21–S31; official#F17, F81, F130; changelog#F49; T03 structure (manual placements).
+Sources: F240–F254, F2, F255–F264, F218, F219; F265, F266, F37; F267; T03 structure (manual placements).
 
 ### 2.11 Timeline of audience changes, 2024–2026 (all `[M]` unless marked)
 
@@ -358,7 +358,7 @@ Sources: T05 official-dev#F52–F74b/S21–S31; official#F17, F81, F130; changel
 | 19 Oct 2026 | Creative audience pairing | 2.3 |
 | 4 Nov 2026 (v27.0) | Lookalikes lose their own country; device-reach default on for eligible Sales ad sets | 2.3, 2.5 |
 
-Sources: changelog#F3, F11, F14–F16, F20–F22, F31, F32, F35, F38, F43, F44, F49, F51, F60, F65, F71, F74, F78, F79; official#F37, F52, F94.
+Sources: F45, F236, F173, F174, F237, F78, F212, F48, F46, F47, F239, F268, F175, F200, F267, F213, F177, F79, F49, F80, F81, F201; F269–F273, F232, F274–F286, F92, F287–F298, F111, F299–F304.
 
 ## 3. Practitioner evidence
 
@@ -378,7 +378,7 @@ The evidence amounts to: in the one detailed public test, Advantage+ audience wi
 | Seer, 30 July 2025 | Broad targeting and hyper-narrow segments such as retargeting had the lowest incremental performance; refined mid-funnel audiences the clearest lift; no figures; in six accounts Meta reported 87% incremental against Google Analytics 67% | Agency; six accounts, USD 1.05M | Adds; small sample; not an audience-setting test |
 | Alex Neiman, undated | One creative in three ad sets (no audience, Advantage+ with no seed, Advantage+ with a detailed-interest seed) converged on near-identical CPA within 72 hours | One operator; no figures | Agrees that inputs change little |
 
-Sources: T05 practitioner#F1–F5, F7, F16–F19, F25–F26, F50, F61, F68, F83–F85, F100.
+Sources: F305–F323.
 
 ### 3.2 Do suggestions change delivery, and how much goes to people already close to the business?
 
@@ -398,7 +398,7 @@ Across setups, a substantial share of spend goes to remarketing-type people (eng
 
 The scopes and definitions of "remarketing share" differ across these rows, so the percentages cannot be compared.
 
-Sources: T05 practitioner#F6, F18, F39, F47–F49, F65, F66, F69, F70, F74, F78, F80, F81.
+Sources: F324, F313, F325–F336.
 
 ### 3.3 Lookalikes against broad targeting
 
@@ -411,7 +411,7 @@ No 2025–2026 controlled lookalike-versus-broad test was found; all lookalike a
 | AuditSocials, 12 May 2026 (AI-drafted compliance vendor) | Meta is phasing out static lookalikes through 2026; Advantage+ shopping and app accept lookalikes only as suggestions; lookalike sits under "Advanced"; author says it is not a Meta statement; suggests a 4–6 week parallel test | Vendor thresholds, no data | Unconfirmed |
 | Post, undated | A vendor-linked advertiser reports USD 230,000+ in one month on seeded lookalikes and proposes a test against broad; lookalikes scaled and competed with broad | Vendor bias | Disagrees with the preceding rows |
 
-Sources: T05 practitioner#F55–F59, F96, F97; social#F9–F11.
+Sources: F337–F343; F344–F346.
 
 ### 3.4 Detailed targeting changes: what practitioners observed
 
@@ -424,7 +424,7 @@ Sources: T05 practitioner#F55–F59, F96, F97; social#F9–F11.
 | Wicked Reports (vendor) | After the removal, use custom audience exclusions (website visitors, full CRM list) in audience controls and track the share of new visits from prospecting alongside new-customer acquisition cost | Recommendation, no test | Agrees with Meta's replacement route (2.6) |
 | Loomer, 2024 | In one test, under conversion optimisation the audience expands whatever detailed targeting is chosen, so he doubts the impact of interest selections | One test | Agrees with 2.6 |
 
-Sources: T05 practitioner#F7, F27–F32, F34–F36, F65, F75–F77.
+Sources: F310, F347–F355, F329, F356–F358.
 
 ### 3.5 Retargeting, existing customers and incrementality
 
@@ -445,7 +445,7 @@ The evidence amounts to: practitioners agree platform-reported return on retarge
 
 *Worked example, the break-even incremental share `[I]` on the vendor's formula.* If reported ROAS is 4.0 and gross margin is 40%, break-even share = 1 ÷ (4.0 × 0.40) = 62.5%. Each USD 1 of ad spend then produces USD 4 of attributed revenue and USD 1.60 of attributed gross profit; the spend only pays for itself if at least 62.5% of those attributed purchases would not have happened without the ads (0.625 × 1.60 = 1.00). A retargeting campaign whose true incremental share is lower than the break-even loses money while reporting a high ROAS.
 
-Sources: T05 practitioner#F10–F12, F18, F22, F23, F26, F37, F38, F51, F52, F62, F71–F73, F79, F86, F87, F91, F92, F94, F98, F101.
+Sources: F359–F361, F313, F362, F363, F316, F364–F379.
 
 ### 3.6 Customer lists, matching and saturation
 
@@ -456,7 +456,7 @@ Sources: T05 practitioner#F10–F12, F18, F22, F23, F26, F37, F38, F51, F52, F62
 | TrackBee, 6 July 2026 (vendor) | Saturation shows as three signals moving the wrong way together over one to two weeks: 7-day frequency up, CPM up, click-through rate down. If only one ad drops it is creative fatigue; if all ads to one audience soften while the same ads hold elsewhere it is saturation. For prospecting most advertisers keep 7-day frequency under about 2–3; browser pixels commonly miss an estimated 30–60% of sales | Rules of thumb, no test; the check path cites the retired Inspect tool | Meta gives no threshold (01); the Inspect tool is retired |
 | Loomer, Pubcast, July 2026 | Fatigue is likely only with a limited audience or few creative assets; with broad delivery, detailed and lookalike inputs are almost always suggestions | Opinion | Agrees with 2.2 |
 
-Sources: T05 practitioner#F37, F38, F40–F46, F88–F90.
+Sources: F364, F365, F380–F389.
 
 ### 3.7 Settings reported by practitioners that no Meta page read confirms
 
@@ -466,7 +466,7 @@ Sources: T05 practitioner#F37, F38, F40–F46, F88–F90.
 | A vendor, Q1 2026 | Advantage+ audience became the default for new Ads Manager ad sets | Not confirmed; the dated Meta default is the API's, 29 May 2025 |
 | A shared screenshot, April 2026 | Screens "Reach new and existing customers" (default) and "Acquire new customers"; and "Reach engaged or non-engaged audiences" | From a shared screenshot, not seen in an account |
 
-Sources: T05 practitioner#F8, F9, F51, F52, F71, F72, F99.
+Sources: F390, F391, F366, F367, F369, F370, F392.
 
 ## 4. Field hypotheses (untested)
 
@@ -495,7 +495,7 @@ Everything here is a hypothesis to test in your own account, not advice. Where a
 | Posts relaying Loomer | Detection of health or financial terms in audiences may rely on file names or headers, and bypass attempts risk permanent bans | Not testable without risk | Meta confirms the restriction, not the detection method; circumvention is a violation (2.9) |
 | Shopify Community post, 2023 | Product-specific retargeting uses "People who visited specific web pages" filtered by product URL, or a custom conversion, with purchasers of that product excluded; a new custom conversion shows "inactive" until it has data | Build the audience and check size after 24 hours | Consistent with 2.4 |
 
-Sources: T05 social#F1–F49 (selected: F3–F6, F9–F15, F19, F24–F26, F28–F37, F40–F49).
+Sources: F393–F396, F344–F346, F397–F424.
 
 ### 4.2 Creator videos `[S]`
 
@@ -520,7 +520,7 @@ These are YouTube creators in 2025–2026 (ages given by YouTube as relative tim
 | Creator | A client's supplement brand got 70% of purchases from women despite a male gender setting | Check the gender breakdown of purchases | Consistent with gender being a suggestion by default |
 | Creators | Account results: USD 3.69M for 214,000 leads in a year; USD 1M in five months at 3.1x ROAS; USD 5–10M a month across 30 accounts "validating" broad | None; unverifiable | Not evidence |
 
-Sources: T05 youtube#F1–F108 (selected).
+Sources: F425–F532 (selected).
 
 ### 4.3 Meta's business assistant `[A]`
 
@@ -539,7 +539,7 @@ Answers from Meta's AI business assistant, asked on 30 November 2026 (no Help Ce
 | Same | Under broad targeting, location, age and gender limits still apply and only the interest part expands | Compare with an ad set where age is a suggestion | True of Advantage+ detailed targeting; not true of Advantage+ audience where age and gender are suggestions (2.2, 2.6) |
 | Same | European privacy rule alignment may affect EU campaigns that use lookalikes | None found | No Meta page read |
 
-Sources: T05 meta-ai#F3–F37 (selected).
+Sources: F533–F567 (selected).
 
 ## 5. What is not known
 

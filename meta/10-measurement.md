@@ -84,7 +84,7 @@ A third reason adds to this: a person can have contact with several channels (an
 
 **Common mistakes.** Treating "attributed" as "caused"; judging a channel by the highest number any tool shows; assuming the gap between reported and incremental is always in the same direction (2.7 and section 3 show that it is not).
 
-Sources: T10 official#F45, F50; engineering#F1, F22–F24, F45; youtube#F85, F95.
+Sources: F1, F2; F3–F7; F8, F9.
 
 ### 2.2 Attribution settings
 
@@ -114,7 +114,7 @@ What changes in your numbers `[I]`: before the change, "7-day click" counted a p
 
 **Common mistakes.** Comparing ad sets that have different attribution settings as if the numbers meant the same thing (Meta states results cannot be compared across different attribution models, and the campaign overview table cannot compare across them `[M]`); judging a performance change that began in March 2026 without allowing for the redefinition; concluding that a shorter window "lost" conversions when it only stopped counting them; changing the setting to make a report look better.
 
-Sources: T10 official#F33–F36, F39, F88–F93; ui#UI3-F52–F58; practitioner#F34, F36–F39, F42, F44, F47, F48, F77; official#F35 (46% reasoning).
+Sources: F10–F20; F21–F27; F28–F37; F12 (46% reasoning).
 
 ### 2.3 Worked example: one shop, six customers, four settings
 
@@ -139,7 +139,7 @@ Reading the table `[I]`:
 
 **Decision it drives.** When you compare accounts, reports, agencies or time periods, ask first "under which setting?" A difference in setting can produce a difference of 2x or more in reported purchases `[I]` (an agency account reported 2023 revenue of USD 357M on 1-day click, USD 485M on 7-day click and USD 621M on 7-day click plus 1-day view, which is 1.4x and 1.7x the 1-day click figure; the sample is one unnamed set of accounts `[S]`).
 
-Sources: T10 official#F88–F90; social#F33, F34; youtube#F39, F40.
+Sources: F15–F17; F38, F39; F40, F41.
 
 ### 2.4 How and when conversions are counted and reported
 
@@ -171,7 +171,7 @@ The start date, 12 November 2026, comes from trade press quoting a notice in Eve
 
 **Common mistakes.** Judging a day's cost per purchase on the same day; adding up numbers from different attribution settings; reading Events Manager totals as "the ads' purchases"; treating a jump in reported conversions on or after 12 November 2026 as a performance gain without checking order data.
 
-Sources: T10 official#F20–F32, F52, F53, F56, F72, F94, F95; official-dev#F2–F4, F14, F15, F18; changelog#F7, F27, F54; meta-ai#F13, F15, F16, F22, F23; practitioner#F9, F10, F29; social#F9, F61, F62.
+Sources: F42–F60; F61–F66; F67–F69; F70–F74; F75–F77; F78–F80.
 
 ### 2.5 Comparing attribution settings in Ads Manager
 
@@ -187,7 +187,7 @@ Sources: T10 official#F20–F32, F52, F53, F56, F72, F94, F95; official-dev#F2�
 
 **Common mistakes.** Comparing an ad set on one setting with a report on another; reading the reporting-only 28-day column as if it were what the system optimised for; summing the columns.
 
-Sources: T10 ui#UI3-F52–F60; official#F78, F91–F93; practitioner#F31, F47.
+Sources: F21–F27, F81, F82; F83, F18–F20; F84, F35.
 
 ### 2.6 Incremental attribution
 
@@ -207,7 +207,7 @@ Sources: T10 ui#UI3-F52–F60; official#F78, F91–F93; practitioner#F31, F47.
 
 **Common mistakes.** Reading the incremental column as proof of causation: it is a model's prediction, not a measurement (a reply on a practitioner's post puts it this way: proving incremental impact needs a holdout study, not the label `[S]`); changing model mid-flight and treating the trend line as continuous.
 
-Sources: T10 official#F15, F16, F37, F92, F93; ui#UI3-F57; meta-ai#F9–F12; youtube#F21, F22; social#F19, F21; practitioner#F61, F30, F83.
+Sources: F85–F87, F19, F20; F26; F88–F91; F92, F93; F94, F95; F96–F98.
 
 ### 2.7 Experiments: Conversion Lift, A/B tests, Brand Lift and holdouts
 
@@ -283,7 +283,7 @@ A holdout is any design that withholds ads from part of the population: a user-l
 
 **Meta's claims about other methods.** Meta published a 2022 Facebook IQ case in which last-click attribution undervalued Facebook ads by 47% against incrementality-based lift studies `[M, 2022-03-02]`. A Meta white paper, as summarised by a trade site, says advertisers undervalue Meta by a median of 31% under rules-based attribution and a 1.45x multiplier is needed, from 307 studies by 54 advertisers between March 2022 and November 2024 `[P]`. (As arithmetic, 1 ÷ (1 − 0.31) = 1.45 `[I]`; the sources do not say how the multiplier was derived.) These are Meta-authored positions with different baselines (last-click versus rules-based) and dates; their method has not been independently checked in these sources. Section 3 shows other evidence that points both ways.
 
-Sources: T10 official#F4–F14, F44–F51, F63–F71, F80–F87, F96–F125; official-dev#F28–F37; engineering#F13, F44–F47, F69–F78; ui#UI4-F1–F3; changelog#F61; practitioner#F14, F19–F23, F54, F109, F111; youtube#F5–F7; meta-ai#F18, meta-ai-extra#F1–F4; official#F74.
+Sources: F99–F110, F1, F111–F114, F2, F115–F162; F163–F172; F173, F174, F7, F175–F186; F187–F189; F190; F191–F199; F200–F202; F203–F207; F208.
 
 ### 2.8 Geo tests
 
@@ -301,7 +301,7 @@ Sources: T10 official#F4–F14, F44–F51, F63–F71, F80–F87, F96–F125; off
 
 **Common mistakes.** Too few regions; control regions that did not track the test region before the test; leaving retargeting on in holdout regions; reading a one-region result as general.
 
-Sources: T10 official#F76; engineering#F40, F48; practitioner#F62, F72–F74, F107–F110; changelog#F38.
+Sources: F209; F210, F211; F212–F217, F198, F218; F219.
 
 ### 2.9 Marketing mix modelling (MMM)
 
@@ -324,7 +324,7 @@ Sources: T10 official#F76; engineering#F40, F48; practitioner#F62, F72–F74, F1
 
 **Common mistakes.** Fitting a model once and acting on it for a year; ignoring changes in measurement (a practitioner advice for re-baselining after a platform change: identify which instrument changed, freeze comparisons across the break, run a fresh test, keep pre and post as separate regimes `[P]`); trusting a model that Meta itself builds as the sole check on Meta's results (a critic raises the question of independence; opinion only `[P]`).
 
-Sources: T10 official#F42, F43, F61; engineering#F8–F11, F38–F43, F62–F68; official-dev#F20, F21; changelog#F54; practitioner#F63, F64, F66–F68, F70; youtube#F122.
+Sources: F220–F222; F223–F228, F210, F229–F238; F239, F240; F69; F241–F246; F247.
 
 ### 2.10 Why Ads Manager differs from Shopify, Google Analytics and other tools
 
@@ -360,7 +360,7 @@ Sources: T10 official#F42, F43, F61; engineering#F8–F11, F38–F43, F62–F68;
 
 **Common mistakes.** Expecting equality; summing platform claims; changing the attribution setting to make numbers match.
 
-Sources: T10 official#F26–F31, F37, F40, F41, F62; official-dev#F18; social#F54–F82, F66–F68, F70, F73–F78; practitioner#F21, F45, F46, F56, F57; youtube#F132–F145.
+Sources: F48–F53, F87, F248–F250; F66; F251–F257, F79, F80, F258–F277; F194, F278–F281; F282–F295.
 
 ### 2.11 Blended metrics: MER, new-customer acquisition cost and contribution margin
 
@@ -393,7 +393,7 @@ The platforms claim more than the shop earned; MER 4.0 against a break-even of 2
 
 **Common mistakes.** Judging a campaign on blended numbers when the question is which campaign to cut; using a benchmark without checking its definition of margin; confusing a rising MER with proof that the last increase in spend worked.
 
-Sources: T10 official-dev#F38; practitioner#F99–F101, F104; social#F64, F65, F72.
+Sources: F296; F297–F300; F259, F260, F267.
 
 ### 2.12 What the research literature says about observational and experimental measurement
 
@@ -430,7 +430,7 @@ Decision rule used in the paper `[E]`: a campaign succeeds if its incremental co
 
 **Decision it drives.** Treat experiments as the reference, calibrate shortcuts against them and re-calibrate regularly, because the gap between a shortcut and an experiment varies by platform, vertical and funnel stage.
 
-Sources: T10 engineering#F1–F7, F12–F17, F18–F37, F49–F61, F79–F91; practitioner#F14–F18; official#F74.
+Sources: F3, F301–F307, F173, F308–F315, F4–F6, F316–F354; F191, F355–F358; F208.
 
 ### 2.13 Cash on delivery, cancellations and orders Meta cannot see
 
@@ -460,7 +460,7 @@ Sources: T10 engineering#F1–F7, F12–F17, F18–F37, F49–F61, F79–F91; pr
 
 **Common mistakes.** Treating a cancelled or refused order as removed from Meta's count; setting a cost target on placed orders; reading a high paid-attributed share of orders as proof that ads caused them; using a lift test that covers all spend to conclude about retargeting alone.
 
-Sources: T14 official#F15–F17, F19, F21, F30–F31, F34–F37; practitioner#F8–F13, F18–F19, F21–F22, F43–F44, F50.
+Sources: F359–F369; F370–F382.
 
 ## 3. Practitioner evidence
 
@@ -482,7 +482,7 @@ What the evidence amounts to: practitioners agree that the March 2026 change mov
 | Same creator, November | 1-day click campaigns took about 4 days to start spending; waiting 4 days before concluding they fail | One account | Consistent with the learning-phase logic in 01 |
 | Creator (speaker's own data) | Triple Whale and Northbeam showed click-based attribution unchanged after the March update | Speaker's account data | Third-party tools use their own rules (2.10) |
 
-Sources: T10 practitioner#F34, F36–F42, F44, F47, F48, F31, F41; youtube#F28, F32, F35–F46, F73.
+Sources: F28–F32, F383, F384, F33–F36, F84; F385–F390, F40, F41, F391–F397.
 
 ### 3.2 Incremental attribution
 
@@ -498,7 +498,7 @@ What the evidence amounts to: single accounts and vendor tests disagree about wh
 | Haus (vendor) | Head-to-head, incremental versus standard, ratio of incremental return: 0.80 for July 2024 to June 2025 (standard better) and 1.26 for July 2025 to June 2026 (80% range 1.11 to 1.43); pooled across all tests 1.11. Direct-to-consumer brands 1.38 (from 0.94); omnichannel 1.02 (from 0.76). A "43% success rate" in head-to-head tests as the model reached general availability, success undefined | Vendor's own experiments, "geo-mean" pooling, limited sample, sample sizes not given | Reverses between periods: the sources leave the question unsettled; test in your own account |
 | WorkMagic and an author, April 2025 (same figure) | 37.7% of purchases credited under 7-day click plus 1-day view were not incremental, 12% under 7-day click alone, and 9.4% of extra purchases were incremental but not credited under 1-day click | Unnamed sample "of millions in spend"; the analysis could not be located | Not verified |
 
-Sources: T10 practitioner#F6, F7, F30, F61, F81–F85; youtube#F14–F20, F87; T01 official#F86.
+Sources: F398, F399, F97, F96, F400, F401, F98, F402, F403; F404–F411; F412.
 
 ### 3.3 Experiments and holdouts
 
@@ -514,7 +514,7 @@ What the evidence amounts to: vendors treat platform lift tests as credible with
 | Haus, March 2026 | Working ranges: minimum about 14 days per test; 7 to 10 days for fast-converting apps and offers; Meta conversion campaigns 3 to 4 weeks plus a post-treatment window; reach campaigns 6 to 8 weeks. A post-treatment window raised incremental ROAS by 79% on average for YouTube experiments | Vendor working ranges, not Meta guidance | Meta gives no lift duration; A/B only (7 to 30 days) |
 | WorkMagic (vendor) versus Haus | Opposite-direction claims on click windows: WorkMagic says 12% of 7-day click purchases were not incremental; Haus says 7-day click under-reports incrementality by 15%. Different measures (share versus ratio) | Neither can be verified | The same-direction conclusion cannot be drawn |
 
-Sources: T10 practitioner#F19–F23, F50–F55, F78–F80, F86–F96; youtube#F97.
+Sources: F192–F196, F413–F416, F197, F417–F431; F432.
 
 ### 3.4 Geo tests and third-party incrementality
 
@@ -530,7 +530,7 @@ What the evidence amounts to: vendor and agency tests report platform ROAS both 
 | Darkroom (agency) | Retargeting often shows the lowest incrementality in geo tests; platform ROAS "inflated by 20 to 60%" | No data shown; figures unsourced | Not used as fact |
 | Geo-design opinions | At least 12 to 15 units per side; treatment 4 to 6 weeks (5 weeks with 2 weeks pre-test and 2 post); target 80% power at 5% minimum detectable effect; holdout of 30 to 50% of regions (Sellforte); Recast: 3 to 5 weeks after a clean 4 to 8 week pre-test (2022); 90 days to 1 year of daily geo revenue for set-up | Vendors; opinions that differ | Section 2.8 design points |
 
-Sources: T10 practitioner#F1–F5, F24–F26, F58, F59, F71–F75, F99–F110; youtube#F106–F111.
+Sources: F433–F443, F213–F215, F444, F297–F299, F445, F446, F300, F447, F448, F216, F217, F198, F218; F449–F454.
 
 ### 3.5 Marketing mix modelling
 
@@ -541,7 +541,7 @@ Sources: T10 practitioner#F1–F5, F24–F26, F58, F59, F71–F75, F99–F110; y
 | Resident (Meta case study, 29 September 2021, relayed) | Replaced first-click for prospecting and last-click for retargeting with Robyn plus an in-house model; advantages: automatic tuning, embedded lift results | Relayed, not read | A 2021 case |
 | PPC Land | Critics ask whether a platform building an MMM while receiving large budgets is independent | Opinion | Not tested |
 
-Sources: T10 practitioner#F63–F70, F106.
+Sources: F241, F242, F455, F243–F245, F456, F246, F448.
 
 ### 3.6 Why tools disagree
 
@@ -551,7 +551,7 @@ Sources: T10 practitioner#F63–F70, F106.
 | Triple Whale; Angler AI (a competing vendor) | Same pattern; "no simple answer on which report is correct"; Meta cannot see touchpoints outside its ecosystem; the vendor tool may under-report Meta | Vendor | Agrees |
 | Creator (GA4 guide, 2026) | GA4 credits direct traffic, not Meta, when a purchase happens 8 days after the Meta click | Example, not measured | Agrees with cause 2 |
 
-Sources: T10 practitioner#F45, F46, F56, F57; youtube#F141, F142.
+Sources: F278–F281; F291, F292.
 
 ### 3.7 Blended metrics and signal changes
 
@@ -563,7 +563,7 @@ Sources: T10 practitioner#F45, F46, F56, F57; youtube#F141, F142.
 | WeltPixel (vendor), 2026 | Pixel option "Measure conversions on customer devices" on by default from 12 November 2026; note the date in reports and check against order data | Trade source; Meta's page carries no date | Agrees with 2.4 |
 | WeltPixel, 15 April 2026 | Meta announced Pixel AI enrichment and a no-code Conversions API option; Meta's figure 17.8% lower cost per result for Pixel plus Conversions API | Meta's figure as reported by WeltPixel; Meta post not read; method not published | See [02-signals](02-signals.md) |
 
-Sources: T10 practitioner#F28, F29, F99; youtube#F46, F146; T03 practitioner#F20 (Wicked Reports figures).
+Sources: F457, F77, F297; F396, F458; F459 (Wicked Reports figures).
 
 ## 4. Field hypotheses (untested)
 
@@ -593,7 +593,7 @@ Each row is a hypothesis to test, not advice.
 | Digiday-relayed buyers (reserve), March 2026 | The attribution changes are mostly cosmetic | Compare spend-to-sales over the change | Meta says billing is unchanged but the credited counts change |
 | Creator quoting Meta | Incremental attribution brings a 24% rise in incremental conversions, trained on thousands of lift tests | Run an incremental ad set against a standard one | Meta's own newsroom post of 28 January 2026 states the 24% (no method published) `[M]`; the older Help text says only "potentially" more |
 
-Sources: T10 social#F1–F84; youtube#F10–F12, F21, F22, F61–F76, F116–F126; social#F57, F79–F81.
+Sources: F460–F467, F78, F468–F476, F94, F477, F95, F478–F488, F38, F39, F489–F507, F251–F257, F79, F80, F258–F277, F508, F509; F510–F512, F92, F93, F513–F524, F397, F525–F533, F247, F534–F537; F254, F274–F276.
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -610,7 +610,7 @@ These are answers from Meta's business assistant or another AI tool. None is con
 | Meta AI assistant | First conversion counts only the first time each account converts; all conversions counts each | Compare the two in a report | No Meta page read defines them |
 | Meta AI assistant | Ads Manager and Google Analytics differ because of view-through, sampling, windows, time zone, click definition and deleted ad sets | Use the table in 2.10 | Consistent with Meta's own explanation |
 
-Sources: T10 practitioner#F37, F38; meta-ai#F1–F23; meta-ai-extra#F1–F4.
+Sources: F30, F31; F538–F545, F88–F91, F70, F546, F71, F72, F547, F203, F548–F550, F73, F74; F204–F207.
 
 ## 5. What is not known
 

@@ -77,7 +77,7 @@ The set of placements changes often. The dated changes below are all Meta's own,
 
 **Common mistakes.** Treating a placement list from an old tutorial as current; assuming a removed placement (for example Facebook video feed or Messenger Stories) can still be selected; assuming Advantage+ placements means every possible surface, when it means the default placements `[M]`.
 
-Sources: T00 official#F143, F180, F182, F220; changelog#F36, F50, F53, F58, F70, F73; rulings (General: manual placements).
+Sources: F1–F4; F5–F10; rulings (General: manual placements).
 
 ### 2.2 The funnel, and what "lower funnel" means here
 
@@ -91,7 +91,7 @@ Sources: T00 official#F143, F180, F182, F220; changelog#F36, F50, F53, F58, F70,
 
 **Common mistakes.** Looking for Meta's definition of "lower funnel" and finding none; assuming Traffic or Engagement are conversion objectives because their results include clicks and reactions; mixing the funnel idea with Meta's setting names.
 
-Sources: T00 official#F37, F47, F172; rulings (T0: "Lower funnel" is not Meta's term).
+Sources: F11–F13; rulings (T0: "Lower funnel" is not Meta's term).
 
 ### 2.3 The assets and how they relate
 
@@ -134,7 +134,7 @@ Sources: T00 official#F37, F47, F172; rulings (T0: "Lower funnel" is not Meta's 
 
 **Common mistakes.** Creating the ad account personally and later wanting it in a portfolio, then finding that partner-shared assets limit what you can do; giving everyone Admin; sharing a login; deleting a portfolio without realising it removes access to partner assets and cannot be undone.
 
-Sources: T00 official#F1–F2, F7–F14, F17–F20, F147–F151, F184, F189–F198; rulings (T2: dataset and Pixel ID); rulings (T0: Instagram identity).
+Sources: F14–F43; rulings (T2: dataset and Pixel ID); rulings (T0: Instagram identity).
 
 ### 2.4 The campaign → ad set → ad hierarchy
 
@@ -164,7 +164,7 @@ Sources: T00 official#F1–F2, F7–F14, F17–F20, F147–F151, F184, F189–F1
 
 **What is not stated.** Which of these settings can be changed after creation (the objective, the buying type, the budget type, the conversion location) is not answered by any page read for this knowledge base; section 5 lists it.
 
-Sources: T00 official#F21–F29, F39–F40, F54, F180, F183–F184, F200–F201, F205; rulings (T0).
+Sources: F44–F55, F2, F56, F33, F57–F59; rulings (T0).
 
 ### 2.5 The six objectives
 
@@ -198,7 +198,7 @@ Details a beginner should know about the mapping:
 
 **Common mistakes.** Using Traffic when the business wants sales (it optimises for clicks and will find clickers); expecting an old objective name to match the new menu; assuming an older campaign still on a legacy objective will keep running indefinitely (Meta says only "for now").
 
-Sources: T00 official#F30–F47, F172–F179, F185; changelog#F2, F8, F42, F58, F67; rulings (T7: objective name; T0: lower funnel).
+Sources: F60–F66, F11, F67, F53, F54, F68–F73, F12, F13, F74–F81; F82–F84, F8, F85; rulings (T7: objective name; T0: lower funnel).
 
 ### 2.6 A tour of Ads Manager
 
@@ -232,7 +232,7 @@ Everything in this section was observed in one account in Ads Manager on 30 Nove
 
 **Common mistakes.** Reading a column without checking its exact name (section 2.7 shows how many near-identical names exist); comparing two date ranges of different lengths; treating a breakdown value as exact when Meta labels it estimated; looking for a column that is not offered in the account and concluding the metric does not exist.
 
-Sources: T00 ui#UI3-F1–F10, F18–F21, F36–F41; official#F140–F146, F237; changelog#F27, F54.
+Sources: F86–F105; F106–F108, F1, F109–F112; F113, F114.
 
 ### 2.7 The core metrics
 
@@ -289,7 +289,7 @@ Meta says outbound clicks estimate traffic actually sent off the platform more c
 
 *Unique and inline variants.* "Unique" metrics count each account once (reach-based) `[I]`; most "unique" action metrics were removed from the reporting interface on 30 October 2024, leaving only four action types (link click, first messaging reply, total messaging connection, outbound click) `[M]`. "Inline link clicks" are link clicks with a fixed one-day click attribution window `[M]`.
 
-Sources: T00 official#F66–F67, F69–F74, F86, F92, F114–F123, F130–F136, F188, F238–F246; ui#UI3-F19, F22–F31, F33; changelog#F7; T00 official#F84.
+Sources: F115–F151; F97, F152–F162; F163; F164.
 
 #### 2.7.3 Results and conversions
 
@@ -325,7 +325,7 @@ Video metrics describe how an ad is watched. Meta's definitions, from Ads Manage
 
 `[M]` `[I]`
 
-Sources: T00 official#F75–F81, F125–F129, F137–F139, F241–F242, F247–F252; ui#UI3-F8–F9, F11, F16, F32, F34–F35; changelog#F7, F54; rulings (T0: metric definitions; clicks, results, ROAS).
+Sources: F165–F179, F146, F147, F180–F185; F93, F94, F186–F190; F163, F114; rulings (T0: metric definitions; clicks, results, ROAS).
 
 ### 2.8 Unit economics: judging Meta's numbers against the business's own
 
@@ -366,7 +366,7 @@ Everything in this section is arithmetic of our own, marked `[I]`. Meta publishe
 
 **Common mistakes.** Calling ROAS profit; using revenue margin where costs are not fully counted; comparing Meta's attributed ROAS with the store's total revenue ÷ total ad spend without knowing the two measure different things.
 
-Sources: arithmetic and definitions are ours `[I]`; the inputs from Meta are the definitions of conversion value and ROAS in T00 official#F78, F80, F250–F252, and rulings (T0: purchase value and ROAS).
+Sources: arithmetic and definitions are ours `[I]`; the inputs from Meta are the definitions of conversion value and ROAS in F168, F170, F183–F185, and rulings (T0: purchase value and ROAS).
 
 ### 2.9 Budgets and billing basics
 
@@ -420,7 +420,7 @@ Meta also notes that some events are harder and cost more, so a purchase goal ne
 
 **Common mistakes.** Reading one day's spend as a breach of the daily budget; assuming the 25% figure still applies; setting a budget far under the minimum for the chosen goal and wondering why delivery is poor; confusing the payment threshold with a spending limit; assuming an ad credit stops spend at the credit's value.
 
-Sources: T00 official#F84–F101, F152–F162, F186–F187, F199–F225; changelog#F37, F45, F46; rulings (T0: budgets; T1 C18).
+Sources: F164, F191, F123, F192–F196, F124, F197–F219, F57, F58, F220–F222, F59, F223–F236, F4, F237–F241; F242–F244; rulings (T0: budgets; T1 C18).
 
 ### 2.10 Ad review and delivery statuses
 
@@ -464,7 +464,7 @@ Two cautions: deleting a rejected ad may lose your ability to request another re
 
 **Common mistakes.** Deleting a rejected ad before requesting review; treating "Learning limited" as an error; ignoring a campaign that is "on" but whose ad set is off; assuming a changed budget triggers a new review (it does not, although it can matter for other reasons covered in [01-system-model](01-system-model.md)).
 
-Sources: T00 official#F48–F64, F104–F112, F163–F171, F226–F236, F254–F257; rulings (T0: ad review and appeals).
+Sources: F245–F250, F55, F251–F293; rulings (T0: ad review and appeals).
 
 ## 3. Practitioner evidence
 
