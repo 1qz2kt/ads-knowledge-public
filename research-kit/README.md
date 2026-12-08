@@ -1,9 +1,11 @@
 # research-kit
 
+**From 8 December 2026 this folder is the research kit's main copy.** Changes to the kit come here by pull request, like any other change to the library (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
+
 Small, tested Python toolkit that moves the mechanical parts of a knowledge-base research pipeline out of the LLM:
 fetching, indexing, picking passages, checking quotes, de-duplicating facts, detecting source changes, and
 spotting numbers that no cited fact contains. Python 3.9, standard library plus lxml-free extras already installed
-(PyMuPDF `fitz` for PDFs). Nothing to install.
+(PyMuPDF `fitz` for PDFs). The tools need nothing to install; the full test run needs `pytest`.
 
 ```
 tools/crawl.py          URLs / llms.txt / sitemap  ->  corpus.sqlite (pages, text, passages, FTS5, runs)
@@ -13,10 +15,16 @@ tools/facts_tools.py    dedup | conflicts | coverage over facts JSONL or kb.sqli
 tools/diff_update.py    latest crawl vs previous   ->  new/changed/unchanged/failed/gone + affected module sections
 tools/audit_numbers.py  module.md + kb.sqlite      ->  table of sentences whose numbers are in no cited fact
 tools/kitlib.py         shared helpers (HTML extractor, passage splitter, number normaliser, Sources parser)
-tests/                  unittest, local fixtures, no network
+tools/gem.sh            one prompt file               ->  one Gemini reply, read-only (Antigravity `agy`)
+tools/gem_batches.py    page batches + brief          ->  fact JSONL per batch, through gem.sh
+tools/compare_facts.py  fact sets of two extractors   ->  recall, quotes verified, numbers covered
+tools/gemini-chrome.md  steps for the Gemini app in Chrome (source discovery, uploaded-file jobs)
+gemini-routing.md       who does which research task, and the Gemini quota budget
+pilots/                 fixed page and reference lists for testing a new extractor
+tests/                  local fixtures, no network, no model calls
 ```
 
-Run any tool with `--help`. Run the tests: `python3 -m unittest discover -s tests`.
+Run any tool with `--help`. Run the tests from this folder: `python3 -m pytest tests` (without pytest, `python3 -m unittest discover -s tests` runs all but the Gemini tests). The commands below are run from this folder too.
 
 ## Commands
 
@@ -46,6 +54,13 @@ python3 tools/diff_update.py --db corpus.sqlite --kb kb.sqlite --modules path/to
 
 # 6. Numbers in a module that none of its cited facts contain
 python3 tools/audit_numbers.py 04-bidding-budget.md --kb kb.sqlite --out flagged.md
+
+# 7. The same two checks on the published modules of this repository (no kb.sqlite needed)
+python3 tools/diff_update.py --db corpus.sqlite --facts ../meta/research/facts.jsonl --modules ../meta --out affected.md
+python3 tools/audit_numbers.py ../meta/04-bidding-budget.md --facts ../meta/research/facts.jsonl --out flagged.md
+
+# 8. Extraction on your own Gemini quota (public web text only; see gemini-routing.md)
+python3 tools/gem_batches.py --brief briefs/extract-brief-v2.md batches/ raw/ gemini-4-neon-medium
 ```
 
 ## What each tool does
@@ -77,7 +92,7 @@ zero facts (`--all` shows counts).
 
 **diff_update.py** compares the latest finished run with the previous one (or `--runs A B`). With `--kb` and
 `--modules` it maps changed/gone URLs to `sources.url`, then to facts through `facts.src` (sid values like `S12`,
-matched on topic + lane), then to the module sections whose `Sources:` line cites them. The parser handles
+matched on topic, file and source number), then to the module sections whose `Sources:` line cites them. With `--facts` it reads the published form instead (`Sources: F1–F5`, resolved through `research/source-maps/<module>.json`), and prints how many numbers resolved. The parser handles
 `Sources: T04 official#F1-F2, F11; official-dev#F3-F7; changelog#F4`, topic and lane carry over until replaced, `T02-A`
 style topics, `UI3-F1` ids, and lane abbreviations (`changelog` finds `changelog-official`, topic-less global lanes
 included). Output is a Markdown report with the affected sections, orphan facts (cited nowhere) and URLs with no kb row.
@@ -85,7 +100,10 @@ included). Output is a Markdown report with the affected sections, orphan facts 
 **audit_numbers.py** takes each block of a module that ends in a `Sources:` line, finds sentences with numbers, and
 flags a sentence if one of its numbers is in none of the cited facts. Each unmatched number gets a severity:
 `FOUND-ELSEWHERE` (in an uncited fact, same topic first then the whole kb; the fact id is shown: a citation gap) or
-`NOT-FOUND` (in no fact: a possible error; its rate is reported separately, rows listed first). Skipped and counted:
+`NOT-FOUND` (in no fact: a possible error; its rate is reported separately, rows listed first). With `--facts` it
+audits a published module. An `I-TEXT` row lists a sentence in `[I]` text that uses a number from a fact the block
+does not cite; these rows are reviewed, not counted in the flag rate. Skipped and counted: module-number lists and
+quarter labels (`Q3`),
 worked examples (`[I]` sentences, paragraphs/tables after an "example" marker until a heading or a `[M]`/`[P]` paragraph),
 cross-references (`(2.5 of 01)`, `section 2.6.5`, `module 04`, `R76`, own section numbers, list numbering, bare years;
 real dates like 2026-05-01 must match) and calculations (`--keep-arithmetic` checks them). Numbers are normalised
@@ -109,6 +127,7 @@ Text after a section's last `Sources:` line is reported as "uncited", not flagge
   robots.txt = disallow all), 30 s timeout, 12 MB cap, no cookies, no logins, redirects followed manually so robots
   and delay apply on every hop, only http(s).
 - Fetched content is untrusted data: stored and indexed, never executed or obeyed.
+- The Gemini tools send the text you give them to Google. Give them public web text only: never client data, account exports or anything private.
 - Writes only to `--db`, `--out` files and paths you name. `kb.sqlite` and corpus files are opened read-only
   (`mode=ro`) by select, verify, facts, diff and audit tools. Only `crawl.py` writes the corpus.
 - `tools/select.py` would shadow the stdlib `select` module if `tools/` were first on `sys.path`; each tool moves its

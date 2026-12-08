@@ -1,0 +1,44 @@
+# Pilot 1 reference: 42 high-value facts on the 10 pilot pages, picked by Claude (Opus) on 2026-12-08 from the Haiku v2 facts BEFORE the Gemini run.
+# page key<TAB>regex over claim and quote<TAB>what the fact is
+error-reference.md	15 minutes	budget change blocked below a minimum covering spend during the update (up to 15 minutes)
+error-reference.md	1885621	only one budget level: ad set or campaign budget (error 1885621)
+error-reference.md	Thailand.*Indonesia|Indonesia.*Thailand	no targeting under 18 globally, 20 in Thailand, 21 in Indonesia
+error-reference.md	store visits	store visits optimisation no longer available for ad sets
+error-reference.md	191x100	191x100 crop key removed in the newest API version
+app-event-api.md	1,?000	at most 1,000 distinct App Events names per app
+app-event-api.md	30 days	attribution endpoint counts clicks within 30 days
+app-event-api.md	SHA-?256	user data must be SHA256-hashed or it is ignored
+app-event-api.md	X-Forwarded-For	server-to-server calls send the device IP in X-Forwarded-For
+auto-ads/guides/ads-mgmt.md	PRODUCT_CATALOG_SALES	automotive catalog ads use objective PRODUCT_CATALOG_SALES
+auto-ads/guides/ads-mgmt.md	inline	no inline dynamic audience targeting; create the audience first
+auto-ads/guides/ads-mgmt.md	destination_type.{0,5}FACEBOOK|FACEBOOK.{0,60}destination	destination_type=FACEBOOK for on-Facebook destination
+conversions-api-crm-for-platforms.md	(?<![\d,.])500(?![\d,])	Full Access threshold dropped from 1,500 to 500 API calls
+conversions-api-crm-for-platforms.md	1,?000 events	up to 1,000 events per CRM batch; a batch with an error is discarded
+conversions-api-crm-for-platforms.md	7 days	CRM events can be backfilled up to 7 days
+conversions-api-crm-for-platforms.md	200 leads	advertisers with at least 200 leads per month
+conversions-api-crm-for-platforms.md	40 ?%	optimisation stage conversion rate between 1% and 40%
+media-requirements.md	2,?200	Instagram caption limit 2,200 characters
+media-requirements.md	600 ?px wide|600 pixels wide|width.{0,30}600|600.{0,30}width	all images and videos at least 600 px wide
+media-requirements.md	3\D{1,15}60 ?s	videos between 3 and 60 seconds
+media-requirements.md	2\.3 ?GB	video file at most 2.3 GB before upload
+split-testing.md	concurrent	at most 100 concurrent split-test studies
+split-testing.md	150	at most 150 cells per study
+split-testing.md	add up to 100|sum.{0,30}100|total.{0,30}100|100.{0,10}(in total|total)	Creative Test cell percentages add up to 100
+split-testing.md	SPLIT_TEST_V2	Creative Test type SPLIT_TEST_V2
+lead-ads/create.md	national id	only one National ID per form, audience limited to its country
+lead-ads/create.md	fb\.me	lead ad link_data link can only be https://fb.me/
+lead-ads/create.md	delet.{0,60}archiv|archiv.{0,60}delet	lead form cannot be deleted, only archived
+lead-ads/create.md	GET_QUOTE	allowed call_to_action types for lead ads
+data-processing-options.md	geolocat	country 0 or state 0 asks Meta to geolocate
+data-processing-options.md	fbq\(.?init|before.{0,40}init	set dataProcessingOptions before fbq('init')
+data-processing-options.md	July 1,? 2023|2023-07-01|1 July 2023	from July 1, 2023 older SDKs cannot enable default LDU
+data-processing-options.md	7\.1\.1	iOS SDK v7.1.1 or higher
+data-processing-options.md	June 1,? 2023|2023-06-01|1 June 2023	California customer lists from June 1, 2023 need the LDU flag
+ads-webhooks/subscriptions.md	\b20\b	filters hold up to 20 conditions
+ads-webhooks/subscriptions.md	ads_management	create/update/delete needs ads_management and write access
+ads-webhooks/subscriptions.md	cents|minor unit	budget and cost values in the currency's minor unit
+ads-webhooks/subscriptions.md	MILESTONE.{0,200}EQUAL|EQUAL.{0,200}milestone	milestone subscriptions allow only EQUAL
+instant-experiences.md	Facebook Stories	Instant Experience ads cannot run on Facebook Stories
+instant-experiences.md	unpublished	an Instant Experience can be updated only while unpublished
+instant-experiences.md	AR Experience	AR Experience template only in Ads Manager, not the API
+instant-experiences.md	pages_manage_ads	pages_manage_ads permission required

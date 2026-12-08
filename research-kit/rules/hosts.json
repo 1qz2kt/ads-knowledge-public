@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "support.google.com": {
     "main": "//div[contains(@class,'article-content-container')]",
     "updated": null

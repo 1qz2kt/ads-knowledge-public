@@ -2,7 +2,7 @@
 """Black out rectangles in a screenshot and save a clean copy for the guide.
 
 Usage:
-  python3 -E research/tools/redact.py IN.jpg OUT.png --box x0,y0,x1,y1 [--box ...] [--frac] [--width 1400] [--info]
+  python3 -E research-kit/tools/redact.py IN.jpg OUT.png --box x0,y0,x1,y1 [--box ...] [--frac] [--width 1400] [--info]
   --box   a rectangle to fill solid grey; pixels by default, or fractions of width/height with --frac
   --width resize the output to this width (keeps aspect ratio; default 1400, 0 = keep size)
   --info  only print the image size and exit

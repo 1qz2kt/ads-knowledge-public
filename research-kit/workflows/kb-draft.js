@@ -13,13 +13,13 @@ const results = await pipeline(jobs,
 PLATFORM: ${j.platform}
 PACK: ${j.packs}/${j.module}/part${k + 1}.md
 OUTPUT: ${j.out}/${j.module}/part${k + 1}.md`,
-      { model: 'sonnet', label: `${j.platform} ${j.module} part ${k + 1}/${j.parts}`, phase: 'Draft' }))),
+      { agentType: 'kb-worker', model: 'sonnet', label: `${j.platform} ${j.module} part ${k + 1}/${j.parts}`, phase: 'Draft' }))),
   (replies, j) => agent(`Follow the brief in ${args.frameBrief} (read it first).
 PLATFORM: ${j.platform}
 DATE: ${args.date}
 PACK: ${j.packs}/${j.module}/part1.md
 PART files: ${Array.from({ length: j.parts }, (_, k) => `${j.out}/${j.module}/part${k + 1}.md`).join(', ')}
 OUTPUT: ${j.out}/${j.module}/frame.md`,
-    { model: 'sonnet', label: `${j.platform} ${j.module} frame`, phase: 'Frame' })
+    { agentType: 'kb-worker', model: 'sonnet', label: `${j.platform} ${j.module} frame`, phase: 'Frame' })
     .then(r => ({ module: j.module, platform: j.platform, parts: replies, frame: r })))
 return results.filter(Boolean)

@@ -1,6 +1,6 @@
 # Brief: practitioner YouTube videos through NotebookLM (browser agent, read and ask only)
 
-Read first: `Meta expert/research/tools/youtube-recipe.md` (route A, NotebookLM). Follow it, with the changes below.
+Read first: `research-kit/tools/youtube-recipe.md` (route A, NotebookLM). Follow it, with the changes below.
 
 ## Input
 `research-kit/social/notebooklm-plan.json`: a list of groups. Each has `platform`, `group`, `topics`, `topic_names` and `videos` (url, topic, title). Handle only the groups for the platform you are given, in file order.

@@ -19,6 +19,6 @@ const out = await parallel(items.map(it => () =>
 PLATFORM: ${it.platform}
 INPUT: ${it.dir}/${it.pack}.md
 OUTPUT: ${it.dir}/out/${it.pack.replace('/', '-')}.jsonl`,
-    { model: 'haiku', label: `${it.platform} ${it.pack}`, phase: 'Judge' })
+    { agentType: 'kb-worker', model: 'haiku', label: `${it.platform} ${it.pack}`, phase: 'Judge' })
     .then(r => ({ platform: it.platform, pack: it.pack, reply: r }))))
 return out.filter(Boolean)

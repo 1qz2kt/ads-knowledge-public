@@ -1,6 +1,6 @@
 export const meta = {
   name: 'kb-helpcentre-reader',
-  description: 'Save Meta Help Centre article text from the user\'s Chrome, one read-only browser agent at a time, in chunks',
+  description: 'Read Meta Help Centre articles in the user\'s Chrome and write facts only (brief: helpcentre-facts-brief.md; the older page-copy brief is retired), one read-only browser agent at a time, in chunks',
   phases: [{ title: 'Read', detail: 'one Haiku browser agent per chunk, run one after another', model: 'haiku' }],
 }
 const results = []

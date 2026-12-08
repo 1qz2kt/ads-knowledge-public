@@ -13,6 +13,6 @@ PLATFORM: ${it.platform}
 INPUT: ${it.dir}/rule/${it.pack}.md
 OUTPUT: ${it.dir}/rule/out/${it.pack}.jsonl
 CORPUS: ${it.corpus}`,
-    { model: args.model || 'opus', label: `${it.platform} ${it.pack}`, phase: 'Rule' })
+    { agentType: 'kb-worker', model: args.model || 'opus', label: `${it.platform} ${it.pack}`, phase: 'Rule' })
     .then(r => ({ platform: it.platform, pack: it.pack, reply: r }))))
 return out.filter(Boolean)

@@ -30,7 +30,7 @@ const out = await parallel(groups.map(g => () =>
 For each topic run exactly 2 WebSearch calls, mode "standard":
 1. allowed_domains ["youtube.com"]: a query for videos from people who run ${g.platform} ads (tests, account walkthroughs, results with numbers, step-by-step setups) on that topic, 2025 or 2026.
 2. allowed_domains ["linkedin.com"]: a query for LinkedIn posts or articles by practitioners on that topic, 2025 or 2026.
-Keep only results whose URL is a YouTube watch or shorts page (youtube.com/watch?v=..., youtube.com/shorts/...), a LinkedIn post (linkedin.com/posts/...) or a LinkedIn article (linkedin.com/pulse/...). Drop profile pages (linkedin.com/in/...), company pages, job pages, the platform's own official channel or page, course or webinar sign-up pages, and anything dated before 2025 unless it is a well-known test.
+Keep only results whose URL is a YouTube watch or shorts page (youtube.com/watch?v=..., youtube.com/shorts/...), a LinkedIn post (a linkedin.com post address) or a LinkedIn article (a linkedin.com article address). Drop profile pages (a linkedin.com personal-profile address), company pages, job pages, the platform's own official channel or page, course or webinar sign-up pages, and anything dated before 2025 unless it is a well-known test.
 Vietnamese-language results are welcome when they are about running these ads in Vietnam.
 
 Return up to 6 of the best candidates per topic, judged from the search results only (do not open pages). Mark signal "test-or-data" only when the title or snippet shows the source reports its own test, account data or numbers. Put the channel or author name in author_or_outlet.`,

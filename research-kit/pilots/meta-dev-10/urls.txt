@@ -1,0 +1,10 @@
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/error-reference.md
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/app-event-api.md
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/guides/ads-mgmt.md
+https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/conversions-api-crm-for-platforms.md
+https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/reference/media-requirements.md
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/split-testing.md
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/create.md
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/data-processing-options.md
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/ads-webhooks/subscriptions.md
+https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/instant-experiences.md

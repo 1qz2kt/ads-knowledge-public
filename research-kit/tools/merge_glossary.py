@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add new terms from drafted modules to an existing hand-written 14-glossary.md (no model tokens).
 
-  python3 merge_glossary.py --glossary "Meta expert/14-glossary.md" --modules drafts/modules/*.md
+  python3 merge_glossary.py --glossary "meta/14-glossary.md" --modules drafts/modules/*.md
       --date 2026-12-05 [--out 14-glossary.md] [--dry-run]
 
 Reads key-term lines from the modules (same format as build_glossary.py):

@@ -1,6 +1,6 @@
 """Convert a simple Markdown brief to a styled A4 .docx with python-docx.
 
-Usage: python3 -E research/tools/md2docx.py input.md output.docx
+Usage: python3 -E research-kit/tools/md2docx.py input.md output.docx
 Supports: # / ## / ### headings, paragraphs, - and nested - bullets, 1. numbered items,
 pipe tables (header shaded and repeated, rows never split), ``` code blocks, --- rules,
 **bold**, *italic*, `code`, [text](url) links. Footer: confidentiality line + page number.

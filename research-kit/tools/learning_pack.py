@@ -7,9 +7,10 @@ Collects, per topic, the sources this knowledge base actually used:
     checked through YouTube's public oEmbed endpoint (also confirms each video still exists),
     ranked by how many facts each video gave;
   - practitioner reading: URLs of tier-P facts, with titles and dates from the corpus.
-Optionally checks a list of official training hubs (HTTP status, robots.txt respected).
+Optionally checks a list of official training hubs (HTTP status). Every request goes through crawl.py's client:
+http and https only, robots.txt obeyed, redirects followed only within the same host.
 
-  python3 learning_pack.py --kb "<P> expert" --platform Google --social research-kit/social \
+  python3 learning_pack.py --kb google --platform Google --social research-kit/social \
       --hubs hubs.json --out pack.md [--no-net]
 
 Writes a Markdown pack for the writer agent and a JSON copy (same name, .json) for checks.
@@ -21,33 +22,39 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import time
 import urllib.parse
-import urllib.request
-import urllib.robotparser
 
-UA = "research-kit/2 (knowledge-base build; polite)"
-_robots = {}
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# stdlib select first (tools/select.py must not shadow it), then make crawl.py importable.
+sys.path[:] = [p for p in sys.path if os.path.abspath(p or os.getcwd()) != _HERE]
+import selectors  # noqa: E402,F401
+sys.path.append(_HERE)
+import crawl  # noqa: E402
+
+_fetcher = None
 
 
 def allowed(url):
-    p = urllib.parse.urlparse(url)
-    base = f"{p.scheme}://{p.netloc}"
-    if base not in _robots:
-        rp = urllib.robotparser.RobotFileParser(base + "/robots.txt")
-        try:
-            rp.read()
-        except Exception:
-            rp = None
-        _robots[base] = rp
-    rp = _robots[base]
-    return True if rp is None else rp.can_fetch(UA, url)
+    """True if the URL is http(s) and robots.txt lets the crawler client fetch it."""
+    return urllib.parse.urlsplit(url).scheme in ("http", "https") and _client().allowed(url)
+
+
+def _client():
+    global _fetcher
+    if _fetcher is None:
+        _fetcher = crawl.Fetcher(delay=0.5)
+    return _fetcher
 
 
 def get(url, timeout=15):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.status, r.read(200000).decode("utf-8", "replace")
+    """GET through crawl.py's client (http/https only, robots.txt, no redirect to another host)."""
+    res = _client().get(url, same_host=True)
+    if res["error"]:
+        raise ValueError(res["error"])
+    charset = res["headers"].get_content_charset() if hasattr(res["headers"], "get_content_charset") else None
+    return res["status"], res["body"][:200000].decode(charset or "utf-8", "replace")
 
 
 def topics_of(kb):

@@ -3,8 +3,8 @@
 You plan the modules of a beginner-friendly advertising knowledge base for PLATFORM. Writers will draft each module from verified facts; a script will route facts to your sections with the search query you give each section. You write the plan, not the modules.
 
 Read, in this order:
-1. `Meta expert/research/writing-brief.md`: the module template every module follows (sections 1–7; "2. Mechanics" holds the numbered sub-sections you plan).
-2. `Meta expert/research/module-specs.md`: the Meta plan. Match its depth and style; mirror its module numbers and order where the platform has the same concept, so the knowledge bases can be compared.
+1. `research-kit/briefs/writing-brief-v2.md` and one finished module, for example `meta/04-bidding-budget.md`: the module template every module follows (sections 1–7; "2. Mechanics" holds the numbered sub-sections you plan).
+2. `meta/README.md` (what each Meta module is for) and the headings of the Meta modules: the Meta plan. Match its depth and style; mirror its module numbers and order where the platform has the same concept, so the knowledge bases can be compared.
 3. TOPICS: the platform's topic table (topic ID → module file name).
 4. DIGEST: for every topic, the pages the facts came from, with fact counts. This is what the facts cover. Plan sections only for what the facts can support, and make sure every page with many facts belongs to some section.
 

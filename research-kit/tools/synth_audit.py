@@ -9,7 +9,7 @@ A synthesis module adds no facts: each platform claim ([M]) carries a link such 
   2. writes review packs for a reviewer agent: every flagged unit plus a deterministic sample of the
      other [M] units, each with the lines of the cited sub-sections that share most words with it.
 
-  python3 synth_audit.py --kb "<P>/Google expert" --file research/drafts/17-draft.md \
+  python3 synth_audit.py --kb google --file research/drafts/17-draft.md \
       --out-dir research/drafts/audit17 [--sample 48] [--per-pack 12]
 """
 import argparse

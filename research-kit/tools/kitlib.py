@@ -437,6 +437,34 @@ def numbers_in(text, words=False):
 # --------------------------------------------------------------------------
 # facts input
 # --------------------------------------------------------------------------
+class SourceKeyCollision(ValueError):
+    """Two different URLs were given the same source key."""
+
+
+def source_key(topic, file, number):
+    """The key of one source: (topic, file, source number), for example ('T04', 'T04/official.md', 'S12').
+
+    Source numbers are per FILE: every lane file starts again at S1. Keying them per topic (or per
+    topic and lane) lets two files' S12 overwrite each other (this broke 6,256 Meta URLs in the first build).
+    """
+    return (topic or "", file or "", str(number).strip().upper())
+
+
+def index_sources(rows):
+    """rows: iterables of (topic, file, number, url). Returns {source_key: url}.
+
+    Raises SourceKeyCollision if one key is given two different URLs; the same number in two
+    different files is fine, because the file is part of the key.
+    """
+    out = {}
+    for topic, file, number, url in rows:
+        key = source_key(topic, file, number)
+        if key in out and out[key] != url:
+            raise SourceKeyCollision("source key %r maps to two URLs: %s and %s" % (key, out[key], url))
+        out[key] = url
+    return out
+
+
 def open_ro(path):
     uri = Path(path).resolve().as_uri() + "?mode=ro"
     return sqlite3.connect(uri, uri=True)
@@ -497,6 +525,10 @@ def parse_sources(text, default_topic=""):
     (capped at 400 ids per range). Topic and lane persist across tokens until
     replaced, so 'T04 official#F1, F2; official-dev#F3' works; a range keeps
     the prefix of its first id.
+
+    This is the internal database format (facts keyed by topic, lane and F number). Any topic
+    mention switches the topic, even a passing one ('per T10 rulings'); see METHOD-v2.md section 9.
+    Published modules use parse_local_sources and SourceMapIndex instead.
     """
     refs, topic, lane = [], default_topic, ""
     for m in _REF_TOKEN.finditer(text or ""):
@@ -526,6 +558,28 @@ class LaneIndex:
         self.lanes_of_topic = {}
         for (t, l) in self.fids:
             self.lanes_of_topic.setdefault(t, set()).add(l)
+        self.lines = self.numbers = self.resolved = 0  # counted by cite()
+        self.missing_maps = set()  # always empty here; SourceMapIndex fills it
+
+    def cite(self, module, sources):
+        """(keys, topics) for one 'Sources:' line; module is not needed (topic and lane are on the line).
+
+        Same interface as SourceMapIndex.cite, so tools treat both formats alike.
+        """
+        refs = parse_sources(sources)
+        self.lines += 1
+        keys = set()
+        for ref in refs:
+            got = self.resolve([ref])
+            self.numbers += 1
+            if got:
+                self.resolved += 1
+                keys |= got
+        return keys, {r[0] for r in refs if r[0]}
+
+    @staticmethod
+    def label(module, key):
+        return "%s %s#%s" % key if key[0] else "%s#%s" % (key[1], key[2])
 
     @staticmethod
     def _match(token, pool):
@@ -551,6 +605,118 @@ class LaneIndex:
                     if topic:
                         break
         return out
+
+
+# Published modules (meta/, google/, tiktok/ of the public repository) cite module-local numbers:
+# 'Sources: F1–F5, F10; F29'. <platform>/research/source-maps/<module>.json maps each number to
+# {"fid", "url", "tier", "src"}, and the fid is a fact of <platform>/research/facts.jsonl.
+_LOCAL_F = re.compile(r"(?<![\w#\-–—])F(\d+)(?:\s*[–—-]\s*F?(\d+))?(?!\d)")
+
+
+def parse_local_sources(text):
+    """'F1–F3, F10; F29 (AI answer); rulings (T03: ...)' -> ['F1', 'F2', 'F3', 'F10', 'F29'].
+
+    Only module-local numbers count: text around them (rulings, notes, dates) is ignored, and old-style
+    ids (official#F12, UI3-F2) are skipped. Ranges are expanded (at most 400 ids each); a range whose end
+    is lower than its start counts as its first number only. Repeats are dropped, order is kept.
+    """
+    out = []
+    for m in _LOCAL_F.finditer(text or ""):
+        lo = int(m.group(1))
+        hi = int(m.group(2)) if m.group(2) else lo
+        if hi < lo:
+            hi = lo
+        out.extend("F%d" % n for n in range(lo, min(hi, lo + 400) + 1))
+    return list(dict.fromkeys(out))
+
+
+def load_source_map(path):
+    """{'F12': {"fid", "url", "tier", "src", ...}} from one source-maps/<module>.json."""
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    return {str(k).strip().upper(): v for k, v in data.items() if isinstance(v, dict)}
+
+
+def module_name(module):
+    """'meta/04-bidding-budget.md' -> '04-bidding-budget'."""
+    name = Path(str(module)).name
+    return name[:-3] if name.endswith(".md") else name
+
+
+class SourceMapIndex:
+    """Resolves the 'Sources:' lines of PUBLISHED modules through each module's source map.
+
+    Keys are (topic, lane, fid) as with LaneIndex, taken from facts.jsonl, so a tool can use either index.
+    A number resolves when the module's map holds it and its fid is in the facts.
+    """
+
+    def __init__(self, fact_rows, maps_dir):
+        self.keys = {r["fid"]: (r["topic"], r["lane"], r["fid"]) for r in fact_rows}
+        self.maps_dir = Path(maps_dir)
+        self.maps, self.reverse = {}, {}
+        self.lines = self.numbers = self.resolved = 0  # counted by cite()
+        self.missing_maps = set()  # modules that cite numbers but have no source map
+
+    def source_map(self, module):
+        name = module_name(module)
+        if name not in self.maps:
+            path = self.maps_dir / (name + ".json")
+            self.maps[name] = load_source_map(path) if path.is_file() else {}
+        return self.maps[name]
+
+    def cite(self, module, sources):
+        """(keys, topics) for one 'Sources:' line of this module; topics are those of the cited facts."""
+        smap = self.source_map(module)
+        nums = parse_local_sources(sources)
+        self.lines += 1
+        if nums and not smap:
+            self.missing_maps.add(module_name(module))
+        keys = set()
+        for num in nums:
+            self.numbers += 1
+            key = self.keys.get((smap.get(num) or {}).get("fid"))
+            if key:
+                self.resolved += 1
+                keys.add(key)
+        return keys, {k[0] for k in keys if k[0]}
+
+    def label(self, module, key):
+        """'F23' when this module's map numbers the fact (lowest number if several), else the fact ID."""
+        name = module_name(module)
+        if name not in self.reverse:
+            rev = {}
+            for num, e in sorted(self.source_map(module).items(), key=lambda kv: (len(kv[0]), kv[0])):
+                rev.setdefault(e.get("fid"), num)
+            self.reverse[name] = rev
+        return self.reverse[name].get(key[2]) or key[2]
+
+
+def published_index(facts_path, maps_dir=None):
+    """(fact rows, SourceMapIndex) for a published facts.jsonl; maps default to source-maps/ beside it."""
+    maps_dir = Path(maps_dir) if maps_dir else Path(facts_path).resolve().parent / "source-maps"
+    if not maps_dir.is_dir():
+        raise SystemExit("no source-maps folder at %s (give --source-maps)" % maps_dir)
+    facts = load_facts(facts_path=facts_path)
+    return facts, SourceMapIndex(facts, maps_dir)
+
+
+def resolution_counts(index):
+    return index.lines, index.numbers, index.resolved
+
+
+def resolution_note(index, base=(0, 0, 0)):
+    """One line on how many cited numbers resolved, plus a warning when none did (wrong format or data).
+
+    base: resolution_counts(index) taken earlier, to report only the lines cited since then.
+    """
+    lines, numbers, resolved = (now - was for now, was in zip(resolution_counts(index), base))
+    note = "Sources numbers resolved: %d of %d (%d Sources lines)" % (resolved, numbers, lines)
+    if index.missing_maps:
+        note += "; modules with no source map: " + ", ".join(sorted(index.missing_maps))
+    if lines and not resolved:
+        note += (". WARNING: none resolved. Published modules (Sources: F1–F5) need --facts facts.jsonl with "
+                 "source-maps/; internal drafts (T04 official#F12) need --kb")
+    return note
 
 
 def module_blocks(path, block_level=6):

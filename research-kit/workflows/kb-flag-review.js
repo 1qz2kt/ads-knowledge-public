@@ -6,5 +6,5 @@ export const meta = {
 const { brief, jobs } = args
 const res = await parallel(jobs.map(j => () => agent(
   `Read the brief ${brief} and follow it. Pack: ${j.pack}. Write your verdicts to: ${j.out}`,
-  { label: `${j.platform} ${j.pack.split('/').pop()}`, phase: 'Review', model: 'sonnet' })))
+  { agentType: 'kb-worker', label: `${j.platform} ${j.pack.split('/').pop()}`, phase: 'Review', model: 'sonnet' })))
 return jobs.map((j, i) => ({ platform: j.platform, pack: j.pack, reply: res[i] }))
