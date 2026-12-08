@@ -3,6 +3,7 @@
   python3 -I .github/scripts/build_llms_txt.py           # rewrite llms.txt from the READMEs and module files
   python3 -I .github/scripts/build_llms_txt.py --check   # exit 1 if llms.txt is out of date (the checks workflow)
 
+A reference page (<platform>/reference/*.md) is listed after the modules with its first sentence.
 Each module's line comes from the "What each module is for" table in its platform README; a module missing
 from that table (such as a dated update supplement) gets its own title. Links point at the raw Markdown on main,
 so an agent can fetch any module directly.
@@ -56,6 +57,15 @@ def title(path):
     return ""
 
 
+def summary(path):
+    """The first plain sentence of a reference page: the line after its title and "Verified on" line."""
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if line and not line.startswith(("#", "Verified on", "|", "-")):
+            return clean(re.split(r"(?<=\.) ", line)[0])
+    return ""
+
+
 def overview():
     """{platform: (what it covers, checked)} from the top README's table."""
     out = {}
@@ -86,6 +96,9 @@ def build():
                 base = f.replace("-update.md", ".md")
                 text = (f"Dated supplement to {base[:-3]}: {t}" if f.endswith("-update.md") and base in files else t)
             lines.append(f"- [{f[:-3]}]({RAW}{p}/{f}): {text}")
+        refs = os.path.join(ROOT, p, "reference")
+        for f in sorted(x for x in os.listdir(refs) if x.endswith(".md")) if os.path.isdir(refs) else []:
+            lines.append(f"- [reference/{f[:-3]}]({RAW}{p}/reference/{f}): {summary(os.path.join(refs, f))}")
     trees = os.path.join(ROOT, "meta", "trees")
     if os.path.isdir(trees):
         lines += ["", "## Meta decision trees (data)", "",
