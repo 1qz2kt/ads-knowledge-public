@@ -1,6 +1,6 @@
 # Ads knowledge: Meta, Google and TikTok advertising
 
-> **Public copy.** Free to read, share and adapt with credit: the text under CC BY 4.0, the research-kit code under MIT (see [LICENSE.md](LICENSE.md)). Independent research, not affiliated with or endorsed by Meta, Google or TikTok. See [Using this material](#using-this-material) at the end.
+> **Free and open.** Free to read, share and adapt with credit: the text under CC BY 4.0, the research-kit code under MIT (see [LICENSE.md](LICENSE.md)). Independent research, not affiliated with or endorsed by Meta, Google or TikTok. This repository is the main copy, and it is built together: see [Working on it together](#working-on-it-together) and [Using this material](#using-this-material) at the end.
 
 This repository holds three knowledge bases about paid advertising, written to take a reader from zero to expert, plus the toolkit that built them and keeps them up to date.
 
@@ -47,7 +47,7 @@ Each part of a module ends with a `Sources:` line. You never need it to follow t
   python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --cite 02-signals F181
   ```
 
-- **Meta modules 00–17 and 19** use lines such as `Sources: T01 official#F1–F11`. Open the topic folder `meta/research/T01-auction-delivery/`, the file `official.md`, and find fact `F1`. Its row names a source number (such as `S7`), and the list of sources at the top of the same file gives that source's title and address. Each platform README explains this in more detail.
+- **Meta modules 00–17 and 19** use lines such as `Sources: T01-A official#F1–F11`. Each reference is a fact in `meta/research/facts.jsonl` whose ID starts with the topic, the kind of source and the fact number: `T01-A official#F5` is the fact `v1-T01-official-F5-…`. Find it with `grep '"fid": "v1-T01-official-F5-' meta/research/facts.jsonl`; the record gives the claim, the tag, the source address and the date. (Converting these lines to the `F` numbers above is card M-11 of the [roadmap](ROADMAP.md).)
 
 ## How to use it with AI agents
 
@@ -94,6 +94,18 @@ In short, a refresh works like this:
    ```
 
 The `workflows/` and `agents/` folders hold the multi-agent scripts and agent definitions used with Claude Code. Some briefs refer to the owner's working folders by their original names: `Meta expert/` is `meta/` here, `Google expert/` is `google/`, and `TikTok expert/` is `tiktok/`. To check the toolkit itself, run `python3 -m unittest discover -s tests` inside `research-kit/`.
+
+## Working on it together
+
+The aim is the deepest free explanation of how these platforms really work: their screens and settings, their rules and limits, and the maths and machine learning behind delivery, from the platforms' own pages first. It grows through reviewed contributions.
+
+- **The target:** [ROADMAP.md](ROADMAP.md) and the project board "Ads Knowledge roadmap" (Projects tab), one card per piece of work. Claim a card before you start, so nobody works on the same thing twice.
+- **The rules:** [AGENTS.md](AGENTS.md), for people and AI agents alike (evidence tags, sources, no invented numbers), and [CONTRIBUTING.md](CONTRIBUTING.md), for how to claim, propose and get a change reviewed.
+- **What exists today:** [the coverage map](https://github.com/1qz2kt/ads-knowledge-public/blob/coverage/COVERAGE.md), rebuilt after every merge: each module's size, facts cited, share of official sources, date verified and open questions.
+- **What you saw in your own account:** [field-reports/](field-reports/README.md). Field reports are evidence to test, kept apart from the modules until confirmed.
+- **Checks:** every pull request is checked automatically (structure, links, citations, quote length, private names) before a reviewer reads it.
+
+Contributions are invite-only for now; anyone can read, download and use the library.
 
 ## What is in this repository, and what is not
 

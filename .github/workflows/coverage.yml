@@ -1,0 +1,39 @@
+name: Coverage map
+
+# After every merge to main, rebuild COVERAGE.md on the "coverage" branch (main itself is protected and
+# only changes through reviewed pull requests). Python only, no AI.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coverage
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the map
+        run: python3 .github/scripts/coverage_map.py > /tmp/COVERAGE.md
+      - name: Publish it on the coverage branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan coverage-new
+          git rm -rq --cached .
+          cp /tmp/COVERAGE.md COVERAGE.md
+          # links in the map point into main
+          sed -i 's#](\(meta\|google\|tiktok\)/#](https://github.com/${{ github.repository }}/blob/main/\1/#g' COVERAGE.md
+          git add COVERAGE.md
+          git commit -qm "Coverage map for ${GITHUB_SHA::7}"
+          git push -f origin HEAD:coverage

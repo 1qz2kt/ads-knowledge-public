@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ideas and questions
+    url: https://github.com/1qz2kt/ads-knowledge-public/discussions
+    about: Broader ideas, questions about the library, and how to use it with your own AI agent.

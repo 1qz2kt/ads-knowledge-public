@@ -1,0 +1,45 @@
+name: Proposal for new work
+description: Suggest a new card for the roadmap (a reference, a deeper explanation, a guide).
+title: "[Proposal] <platform>: <short summary>"
+labels: ["proposal"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [meta, google, tiktok, all]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [interface, rules, maths, machine learning, measurement, query, kit, other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is missing or too shallow today
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What done looks like
+      description: The file or section that would exist, and what it would let a reader do.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Main sources you would use
+      description: Platform pages, engineering posts, papers, official documentation first.
+    validations:
+      required: true
+  - type: checkboxes
+    id: claim
+    attributes:
+      label: Would you work on it?
+      options:
+        - label: I would like to claim this card if it is agreed
