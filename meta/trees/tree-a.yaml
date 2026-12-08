@@ -1,0 +1,191 @@
+# Generated from meta/17-project-runbook.md section 2.4 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "A"
+title: "Tree A: App promotion"
+module: "17-project-runbook"
+section: "2.4"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#24-tree-a-app-promotion"
+verified_on: "2026-12-01"
+updated_on: "2026-12-05"
+use_when: "the goal is installs, in-app events or in-app value. The running example is the fitness app: USD 500 a day, a 7-day free trial, trial-to-paid 35%, break-even USD 21 per trial (0.35 × 60), target USD 12, about 60% of installs on iOS. The extra work comes before the campaign: the app must report to Meta, and on iPhone the measurement method shapes what you can see."
+start: "A1"
+nodes:
+  - id: "A1"
+    title: "Readiness"
+    next: "A2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.1"
+      - module: "09-app"
+        section: "2.4"
+      - module: "09-app"
+        section: "2.5 to 2.7"
+      - module: "09-app"
+        section: "2.4 and 2.7"
+      - module: "09-app"
+        section: "2.9"
+      - module: "09-app"
+        section: "2.8"
+      - module: "09-app"
+        section: "2.3, 2.5 and 2.6"
+    text: |-
+      [table 1]
+
+      What is unavailable or different on iPhone, as Meta documents it `[M]`: for iOS 14.5+ the manual set-up is not offered and only the Advantage+ set-up is; the target-cost (cost per result goal) strategy is not available for SKAdNetwork campaigns with a campaign budget; cost-per-action billing is not available for SKAdNetwork; non-inline conversion metrics (installs, purchases) cannot be aggregated across iOS 14 and other campaigns; and no Meta page read mentions Apple's AdAttributionKit, so whether and how Meta supports it is not known (why: [09-app, 2.3, 2.5 and 2.6](09-app.md)). The Aggregated Event Measurement protocol now also covers app promotion campaigns, in a gradual rollout `[M]`.
+    tables:
+      - columns: ["Check", "Pass condition", "Why (tag, link)"]
+        rows:
+          - ["App registered, SDK or measurement partner in the app, app events set up", "App Ads Helper shows a full green circle for each platform; Test App Events shows the events in real time", "Installs and in-app actions happen outside Meta's sight and reach it only through code in the app `[M]` `[I]` (why: [09-app, 2.1](09-app.md))"]
+          - ["SDK version", "Facebook SDK v8.0 or above for app event optimisation", "`[M]` (why: [09-app, 2.4](09-app.md))"]
+          - ["Measurement method per iOS 14+ campaign", "You know whether each campaign uses SKAdNetwork or Aggregated Event Measurement (the API field `campaign_attribution` takes `SKADNETWORK` for SKAdNetwork or `AEM` for Aggregated Event Measurement); a campaign uses one", "`[M]` (why: [09-app, 2.5 to 2.7](09-app.md))"]
+          - ["Event configuration", "Events are added in Events Manager before they can be selected for SKAdNetwork campaigns; 63 events per app (Meta's SKAdNetwork limit); a purchase event with five value ranges counts as five", "`[M]` (why: [09-app, 2.4 and 2.7](09-app.md))"]
+          - ["Deep links and deferred deep links", "Tested before sending people into the app; Meta's pages disagree on deferred deep links with SKAdNetwork", "`[M]` (why: [09-app, 2.9](09-app.md))"]
+          - ["Judging source", "One source named in advance (the measurement partner or the store), because Meta's, the partner's and the store's numbers will differ", "`[I]` (why: [09-app, 2.8](09-app.md))"]
+  - id: "A2"
+    title: "Goal path: install, then app event, then value"
+    next: "A3"
+    tags: ["I", "M", "P"]
+    refers_to: ["0.3"]
+    see:
+      - module: "09-app"
+        section: "2.4"
+      - module: "09-app"
+        section: "2.6"
+      - module: "09-app"
+        section: "3.3"
+    text: |-
+      Each rung asks for a rarer outcome and needs more data `[I]` (why: [09-app, 2.4](09-app.md)).
+
+      [table 1]
+
+      *Value optimisation, as Meta's Help Centre records it `[M]`:* a purchase event that sends a value and currency, and at least 15 in-app purchases with values in the last 7 days (or, for ad-monetised apps, 15 ad impressions with at least 2 distinct values in the last 28 days). The fitness app has 102 paying users a week, far above 15. Three points to check in the live account, because Meta's pages disagree or are silent: the attribution windows (the API page says 1-day or 7-day click; the Help Centre says 1-day, 7-day and 28-day click, with 28-day for in-app purchases only and used for return on ad spend from day 14); whether the app SDK or the Conversions API must send the value signal; and whether a subscription event counts as a purchase event (the page names the purchase event; a "Subscribe" standard event exists but Meta does not say it qualifies). Through the API, value optimisation for apps is limited to partners and allow-listed advertisers `[M]` (why: [09-app, 2.4](09-app.md)). Also, if every paying user sends the same USD 60, the value goal has nothing to separate people by; plans with different prices give the distinct values it needs `[I]`.
+
+      *Why the trial, not the paid event, is the first deep event on iPhone `[I]`.* The trial begins in the first days after the install, so the event can be reported in Apple's first conversion window; the first payment comes after the 7-day trial and falls into later windows, which, as third-party descriptions of Apple's design state, carry only a coarse value `[P]` (why: [09-app, 2.6](09-app.md)). Meta's pages give no delay figure for Ads Manager; treat this as the reason to measure trial starts, not as a documented limit.
+
+      *Decision `[I]`.* Weeks 1 to 2: installs, only until the trial event is verified end to end (a test install on each platform, the event visible in Events Manager and in the partner), because Meta states no minimum history for app event optimisation in the pages read and practitioners' usual progression is installs, then purchase, then value `[P]` (why: [09-app, 3.3](09-app.md)). Then switch to the trial event; a goal change is a significant edit that restarts learning, so make it once, in one grouped edit. Move to value only after the paying-user event arrives with value, the eligibility holds for four weeks, and the plan prices differ.
+
+      *Illustration of the install rung (a round number, not the app's data).* If one install in four starts a trial (25%), a target cost per trial of USD 12 corresponds to a cost per install of 12 × 0.25 = USD 3, and the weekly installs the budget buys are 3,500 ÷ 3 = 1,167 `[I]`. Replace 25% with the app's own rate.
+    tables:
+      - columns: ["Rung", "What Meta says it does", "Volume arithmetic for the fitness app `[I]`", "Condition to move up"]
+        rows:
+          - ["App installs", "Finds people likely to install; Meta recommends it for most people at the lowest cost per install", "Needs only the SDK; cost per install = cost per trial × install-to-trial rate", "The deeper event is verified in the SDK or partner and passes the volume test"]
+          - ["App events (here Start Trial)", "Shows install ads to people likely to take the chosen in-app action", "3,500 ÷ 12 = 291.7 trials a week (node 0.3)", "At least 50 a week at the planned cost; the event arrives within the attribution window"]
+          - ["Value (Maximise value of conversions)", "Finds people likely to bring the most purchase value", "102 paying users a week (3,500 ÷ 34.29)", "Eligibility below"]
+  - id: "A3"
+    title: "Advantage+ app campaign or manual?"
+    next: "A4"
+    tags: ["M", "P", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "3.2"
+    text: "For iOS 14.5+ Meta's Help Centre says only the Advantage+ set-up is available, so there is no choice there `[M]`. For Android the choice is yours, and the public evidence is thin: a 2023 test on one client found no cost-per-install gain, a 640-test geo study and an attribution-vendor panel are about shopping, not apps, and one measurement-partner vendor advises manual at small spend and a hybrid at larger spend with no test shown `[P]` (why: [09-app, 3.2](09-app.md)). Decision `[I]`: Advantage+ for both platforms; a manual Android campaign only as a deliberate creative-discovery test on its own budget, on the practitioner pattern of testing on Android and carrying the winners to iOS `[P]`. Meta's developer page describes one ad set per Advantage+ app campaign; Meta's pages do not say whether that still holds for the unified Advantage+ campaign, so the structure below uses one ad set per campaign and puts the variety in the ads `[M]`."
+  - id: "A4"
+    title: "iOS and Android together or apart?"
+    next: "A5"
+    tags: ["M", "P", "I"]
+    refers_to: []
+    see: []
+    text: |-
+      [table 1]
+
+      Decision `[I]`: **apart, one campaign per platform**. The reasons: the two have different measurement methods and delays, so a combined campaign would blend a fast and a slow signal into one number; Meta says iOS 14 conversion metrics cannot be mixed with other campaigns'; and each platform must be able to pass the volume test alone. Split the budget in proportion to the install share to start (60% iOS) and move it later by marginal return (2.6). The test: each campaign needs at least 7.14 × cost per trial a day, which is USD 85.71, so the split needs at least USD 214.29 a day in total (Android's 40% share must reach 85.71: 85.71 ÷ 0.4 = 214.29). At USD 500 a day: iOS 300 a day = 2,100 a week = 175 trials, Android 200 a day = 1,400 a week = 116.7 trials, both above 50 `[I]`. At USD 200 a day the split would fail on Android (80 × 7 ÷ 12 = 46.7 trials), so below about USD 215 a day a combined campaign is the rule `[I]`.
+    tables:
+      - columns: ["Source", "What it says"]
+        rows:
+          - ["Meta `[M]`", "iOS 14+ campaigns use SKAdNetwork or Aggregated Event Measurement; their conversion metrics cannot be aggregated with other campaigns'; campaign limits per app are given as 9 (developer SKAdNetwork page) or 24 (Help Centre), neither dated. Whether the operating system can be chosen in the Advantage+ setup is not settled (the API says no; the Help setup steps show a devices and operating systems step)"]
+          - ["Practitioners `[P]`", "Test creatives on Android, where measurement is faster, then carry about ten winners to iOS (one vendor's playbook); no test data is shown"]
+  - id: "A5"
+    title: "Structure by budget"
+    next: "A6"
+    tags: ["M", "I"]
+    refers_to: []
+    see: []
+    text: |-
+      At USD 12 per trial:
+
+      [table 1]
+
+      The fitness app at USD 500 a day is Tier C: the ceiling is 3,500 ÷ (12 × 50) = 5.83 campaigns, but the structure uses two, because the capacity formula is a ceiling and Meta's guidance is to consolidate `[M]` `[I]`.
+
+      **Structure: the fitness app at USD 500 a day.**
+
+      ```
+      Ad account: Fitness app
+      ├─ Campaign  A | IOS | TRIAL | CORE | CBO | 2612            USD 300/day (2,100/week)
+      │  └─ Ad set  ADV+APP | iOS 14.5+                            one ad set; measurement method noted (SKAdNetwork or AEM)
+      │        goal: app event Start Trial · highest volume (a cost goal only with a 3-day schedule)
+      │        6 to 10 ads, vertical video first
+      ├─ Campaign  A | AND | TRIAL | CORE | CBO | 2612            USD 200/day (1,400/week)
+      │  └─ Ad set  ADV+APP | Android                              same goal and creative as iOS
+      │        also the first read on which creative wins (faster measurement)
+      └─ (later) Campaign  A | REENG | PAID | TEST | 2612         carved out of both, from month 3
+             Sales or Engagement objective, conversion location App, lapsed trial users; deep links tested first
+      Check at USD 12: iOS 2,100 / 12 = 175 trials; Android 1,400 / 12 = 116.7 trials
+      ```
+
+      **Decision table.**
+
+      [table 2]
+    tables:
+      - columns: ["Tier", "Daily budget", "Ad sets or campaigns it can feed", "Structure"]
+        rows:
+          - ["A", "Below 85.71", "None", "One campaign (one platform first, Android, where the read is faster); goal installs, or trials and accept \"Learning limited\""]
+          - ["B", "85.71 to 257.13", "1 or 2", "One campaign per platform only if each has at least 85.71; below about 215 a day, one combined campaign"]
+          - ["C", "257.14 or more", "3 or more (ceiling)", "One campaign per platform; add re-engagement and a value test as separate campaigns once the core campaigns are stable"]
+      - columns: ["If", "Then", "Reason"]
+        rows:
+          - ["Daily budget below 7.14 × cost per trial", "One campaign; installs, or trials with \"Learning limited\" accepted", "50 a week out of reach `[M]` `[I]`"]
+          - ["Daily budget at least USD 215 and installs are verified", "One campaign per platform; trial event", "Each side passes the volume test `[I]`"]
+          - ["The trial event is not verified on iOS yet", "Run installs on both for up to two weeks", "A goal needs events to learn from `[I]`"]
+          - ["15 or more purchases with values in 7 days and plans with different prices", "Test value optimisation as a separate campaign", "Meta's eligibility `[M]`"]
+          - ["People who installed or opened the app in the last 90 days are not eligible for Advantage+ app prospecting", "Re-engagement runs as its own campaign", "Meta's app-campaign rule `[M]`"]
+  - id: "A6"
+    title: "Bid strategy"
+    next: "A7"
+    tags: ["M", "I"]
+    refers_to: ["S7"]
+    see:
+      - module: "09-app"
+        section: "2.4"
+      - module: "04-bidding-budget"
+        section: "2.2"
+    text: "Highest volume first; on an iOS 14+ campaign, if you use a cost per result goal, schedule the ad set for at least three days; the target-cost strategy is unavailable for SKAdNetwork campaigns using a campaign budget and for SKAdNetwork ad sets `[M]` (why: [09-app, 2.4](09-app.md), [04-bidding-budget, 2.2](04-bidding-budget.md)). Meta's start values apply (10% to 20% above the 30-day average cost per result; 10% to 20% below the average ROAS for a ROAS goal; daily budget at least 5 × the goal). The fitness app, if its 30-day average were USD 12: 12 × 1.10 = 13.20 to 12 × 1.20 = 14.40, both well under the USD 21 break-even; the budget floor is 5 × 13.20 = 66 to 5 × 14.40 = 72 a day, met by both campaigns `[I]`. The ceiling rule from node S7 applies: never set a goal above break-even."
+  - id: "A7"
+    title: "iOS measurement delays, and how to read them"
+    next: "A8"
+    tags: ["P", "M", "I", "A"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.6"
+      - module: "11-diagnostics"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.8"
+    text: |-
+      As third-party descriptions of Apple's SKAdNetwork state, results arrive late and coarse: a postback comes 24 to 48 hours after the first window and 24 to 144 hours after later ones, and the data in it depends on how many people share an identifier (crowd anonymity); small campaigns fall into the lower tiers more often `[P]` (why: [09-app, 2.6](09-app.md)). Meta's pages give no delay figure for Ads Manager `[M]`. Aggregated Event Measurement is Meta's own protocol; no page states how quickly its data appears `[M]`.
+
+      Rules to read an iOS campaign `[I]` (each follows from the delays above and from [11, 2.5](11-diagnostics.md)):
+      1. Do not judge iOS in its first week; take no cost verdict before day 7 and then on weekly totals at campaign level.
+      2. Use one judging source for money decisions (the partner or the store) and Meta's figures for comparisons inside a campaign, because the three sources apply different windows and rules `[M]` (why: [09-app, 2.8](09-app.md)).
+      3. Read Android first for which creative is winning, and confirm on iOS a week later.
+      4. Do not change the conversion-value map or the promoted object while a campaign runs; a live SKAdNetwork campaign cannot be edited that way `[M]`.
+      5. Define the events the same way in the SDK, the partner and Meta, or the counts differ `[A]`.
+  - id: "A8"
+    title: "Re-engagement"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.2 and 2.10"
+      - module: "03-campaign-structure"
+        section: "2.4"
+    text: "To reach people who already have the app, use Traffic, Engagement, Leads or Sales with the app as conversion location, aimed at installers or an audience built from app activity (up to 180 days of retention on the developer page); Advantage+ app prospecting does not reach people who installed or opened the app in the last 90 days `[M]` (why: [09-app, 2.2 and 2.10](09-app.md), [03-campaign-structure, 2.4](03-campaign-structure.md)). For the fitness app: lapsed trial users who never paid; a deferred deep link to the paywall; a separate budget and a separate judging metric (paying users re-won) `[I]`."
+revisit_if: ["Meta documents support for Apple's AdAttributionKit, or states a delay figure for iOS results.", "Meta publishes an app-specific learning threshold (today it gives the general 50 in 7 days).", "Meta settles whether the operating system can be chosen in Advantage+ app campaigns, or whether one ad set per campaign still holds.", "Value optimisation for apps is opened beyond partners and allow-listed advertisers, or Meta says a subscription event qualifies.", "A holdout shows the app's paid conversions are mostly people who would have subscribed anyway.", "The trial-to-paid rate or first-year value moves enough to change the break-even cost per trial."]
+sources: "T09 official#F1–F32, F58–F67, F83–F87, F111–F129, F135–F151; T09 practitioner#F17–F18, F45–F51, F78–F81; T03 official#F290–F293; T04 official (goal values, 2.2)."
+facts: ["v1-T09-official-F1-S1", "v1-T09-official-F2-S1", "v1-T09-official-F3-S1", "v1-T09-official-F4-S1", "v1-T09-official-F5-S1", "v1-T09-official-F6-S1", "v1-T09-official-F7-S1", "v1-T09-official-F8-S1", "v1-T09-official-F9-S1", "v1-T09-official-F10-S1", "v1-T09-official-F11-S1", "v1-T09-official-F12-S1", "v1-T09-official-F13-S1", "v1-T09-official-F14-S1", "v1-T09-official-F15-S1", "v1-T09-official-F16-S1", "v1-T09-official-F17-S1", "v1-T09-official-F18-S1", "v1-T09-official-F19-S2", "v1-T09-official-F20-S2", "v1-T09-official-F21-S2", "v1-T09-official-F22-S2", "v1-T09-official-F23-S2", "v1-T09-official-F24-S2", "v1-T09-official-F25-S2", "v1-T09-official-F26-S2", "v1-T09-official-F27-S2", "v1-T09-official-F28-S2", "v1-T09-official-F29-S2", "v1-T09-official-F30-S2", "v1-T09-official-F31-S2", "v1-T09-official-F32-S3", "v1-T09-official-F58-S11", "v1-T09-official-F59-S11", "v1-T09-official-F60-S11", "v1-T09-official-F61-S11", "v1-T09-official-F62-S11", "v1-T09-official-F63-S11", "v1-T09-official-F64-S11", "v1-T09-official-F65-S11", "v1-T09-official-F66-S11", "v1-T09-official-F67-S11", "v1-T09-official-F83-S15", "v1-T09-official-F84-S15", "v1-T09-official-F85-S15", "v1-T09-official-F86-S15", "v1-T09-official-F87-S15", "v1-T09-official-F111-S22", "v1-T09-official-F112-S23", "v1-T09-official-F113-S23", "v1-T09-official-F114-S23", "v1-T09-official-F115-S23", "v1-T09-official-F116-S23", "v1-T09-official-F117-S23", "v1-T09-official-F118-S23", "v1-T09-official-F119-S23", "v1-T09-official-F120-S23", "v1-T09-official-F121-S24", "v1-T09-official-F122-S25", "v1-T09-official-F123-S26", "v1-T09-official-F124-S26", "v1-T09-official-F125-S40", "v1-T09-official-F126-S34", "v1-T09-official-F127-S34", "v1-T09-official-F128-S33", "v1-T09-official-F129-S33", "v1-T09-official-F135-S38", "v1-T09-official-F136-S38", "v1-T09-official-F137-S39", "v1-T09-official-F138-S30", "v1-T09-official-F139-S31", "v1-T09-official-F140-S2", "v1-T09-official-F141-S32", "v1-T09-official-F142-S27", "v1-T09-official-F143-S27", "v1-T09-official-F144-S27", "v1-T09-official-F145-S27", "v1-T09-official-F146-S28", "v1-T09-official-F147-S28", "v1-T09-official-F148-S28", "v1-T09-official-F149-S29", "v1-T09-official-F150-S29", "v1-T09-official-F151-S-T4 571188993373447", "v1-T09-practitioner-F17-S5", "v1-T09-practitioner-F18-S5", "v1-T09-practitioner-F45-S9", "v1-T09-practitioner-F46-S9", "v1-T09-practitioner-F47-S9", "v1-T09-practitioner-F48-S9", "v1-T09-practitioner-F49-S10", "v1-T09-practitioner-F50-S10", "v1-T09-practitioner-F51-S10", "v1-T09-practitioner-F78-S17", "v1-T09-practitioner-F79-S17", "v1-T09-practitioner-F80-S17", "v1-T09-practitioner-F81-S17", "v1-T03-official-F290-S62, S64", "v1-T03-official-F291-S62", "v1-T03-official-F292-S62", "v1-T03-official-F293-S62"]
+facts_not_found: []

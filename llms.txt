@@ -111,6 +111,15 @@ How to answer from this library:
 - [24-reporting-brand-measurement](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/24-reporting-brand-measurement.md): Build and schedule custom reports, read breakdowns and insights, and use Audience Insights, Creative Insights and media mix data
 - [25-admin-billing](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/25-admin-billing.md): Set up payment and billing, use credits and incentives, transfer accounts, handle account approval and appeals, and verify the business
 
+## Meta decision trees (data)
+
+- [How to walk them](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/README.md): format, walking order, and the example businesses
+- [tree-0](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/tree-0.yaml): Tree 0: which objective, which optimisation event; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-s](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/tree-s.yaml): Tree S: Sales; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-l](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/tree-l.yaml): Tree L: Leads; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-a](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/tree-a.yaml): Tree A: App promotion; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-m](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/tree-m.yaml): Messaging and calls as the conversion; nodes, branches, tags and fact IDs from 17-project-runbook
+
 ## Facts and tools
 
 - [Meta facts](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/research/facts.jsonl): every recorded fact, one JSON object per line (fid, topic, lane, tier, claim, url, verified_at); `Sources: F…` numbers resolve through meta/research/source-maps/<module>.json

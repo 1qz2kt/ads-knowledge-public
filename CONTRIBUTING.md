@@ -48,9 +48,10 @@ You need Python 3.9 or later; nothing to install.
 python3 -I research-kit/tools/check_kb.py meta      # or google, tiktok
 python3 .github/scripts/pr_checks.py --base origin/main
 python3 -I .github/scripts/build_llms_txt.py --check
+python3 -I .github/scripts/build_trees.py --check
 ```
 
-`llms.txt` (the index AI tools read) is built from the platform READMEs' "What each module is for" tables. If you add a module or change its line in that table, run `python3 -I .github/scripts/build_llms_txt.py` and commit the new `llms.txt`.
+`llms.txt` (the index AI tools read) is built from the platform READMEs' "What each module is for" tables. If you add a module or change its line in that table, run `python3 -I .github/scripts/build_llms_txt.py` and commit the new `llms.txt`. The files in `meta/trees/` are built the same way from section 2 of `meta/17-project-runbook.md`: if you change that section, run `python3 -I .github/scripts/build_trees.py` and commit the result.
 
 ## Licence
 

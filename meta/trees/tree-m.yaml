@@ -1,0 +1,84 @@
+# Generated from meta/17-project-runbook.md section 2.5 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "M"
+title: "Messaging and calls as the conversion"
+module: "17-project-runbook"
+section: "2.5"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#25-messaging-and-calls-as-the-conversion"
+verified_on: "2026-12-01"
+updated_on: "2026-12-05"
+use_when: "the sale, or the first step of it, happens in a chat or on the phone. Messaging and calls are conversion locations inside the Sales and Leads objectives, not objectives of their own `[M]` (why: [03-campaign-structure, 2.2](03-campaign-structure.md)). The question is whether the conversation is the product of the campaign or a detour from it."
+start: "M1"
+nodes:
+  - id: "M1"
+    title: "Is the chat or the call where the business actually closes or qualifies?"
+    next: "M2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads-messaging"
+        section: "2.9"
+      - module: "08-leads-messaging"
+        section: "2.10"
+    text: "[table 1]"
+    tables:
+      - columns: ["Business", "Fit", "Reason (tag, link)"]
+        rows:
+          - ["Shop, checkout on its website, average order USD 80", "Weak. A chat adds a step to a purchase that the website completes on its own; click-to-message for sales suits purchases that need advice", "Meta's purchases-through-messaging goal is documented for Messenger and needs more than 5 purchase events in 30 days `[M]`; the fit judgement is ours `[I]` (why: [08-leads-messaging, 2.9](08-leads-messaging.md))"]
+          - ["Cleaning company, sale made by phone after the form", "Good for calls: a call ad puts the phone number first and skips the form. Good for chat if customers write rather than ring", "The sale already happens on the phone; call ads are optimised for calls of at least 60 seconds `[M]` `[I]` (why: [08-leads-messaging, 2.10](08-leads-messaging.md))"]
+          - ["Fitness app", "No", "The conversion is an app event, not a conversation `[I]`"]
+  - id: "M2"
+    title: "Can someone answer when the ads run?"
+    next: "M3"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.7"
+      - module: "08-leads-messaging"
+        section: "2.10"
+    text: "A call ad is delivered on mobile only; a chat needs a reply. Call ads and chat ads outside staffed hours waste spend. Ad scheduling works only with lifetime budgets `[M]` (why: [04-bidding-budget, 2.7](04-bidding-budget.md)). Callback requests (the person picks a time) are an Ads Manager option for calls `[M]`. If calls are answered only in set hours, Meta suggests an instant-form or click-to-message campaign for the other hours `[M]` (why: [08-leads-messaging, 2.10](08-leads-messaging.md))."
+  - id: "M3"
+    title: "Which goal, and what must already exist?"
+    next: "M4"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "08-leads-messaging"
+        section: "2.9 and 2.10"
+    text: |-
+      [table 1]
+
+      (why: [08-leads-messaging, 2.9 and 2.10](08-leads-messaging.md).) Multiple destinations (Messenger plus Instagram Direct, with at least 5 lead signals in the last 30 days) are not available for combinations that include WhatsApp `[M]`.
+    tables:
+      - columns: ["Goal", "What it optimises", "Eligibility as documented `[M]`"]
+        rows:
+          - ["Conversations", "People most likely to start a chat", "A connected account"]
+          - ["Maximise number of leads through messaging (Leads objective)", "People likely to share contact details in the chat", "Messenger: inbox data sharing on, and leads reported through the Leads Centre or automations; Instagram Direct: at least 5 lead events in 30 days from labels or lead detection; WhatsApp: at least 1 lead or purchase event from the ad's chats within 7 days of the click. Gradual rollout"]
+          - ["Maximise number of purchases through messaging (Sales)", "People likely to buy after a chat", "Help Centre: Messenger only, more than 5 purchase events in 30 days; later WhatsApp pages describe purchase optimisation too, so Meta's pages disagree"]
+          - ["Maximise number of calls (Calls)", "People likely to place a call; Meta optimises for calls of at least 60 seconds", "Mobile; the audience must be 18 or older and the number in the same country as the audience"]
+  - id: "M4"
+    title: "What can and cannot be optimised"
+    next: "M5"
+    tags: ["I"]
+    refers_to: []
+    see:
+      - module: "08-leads-messaging"
+        section: "2.9"
+    text: "Meta sees the chat start; what happens inside it (a phone number given, an order, a payment) is invisible unless the business reports it through inbox labels, automations or the Conversions API `[I]` (why: [08-leads-messaging, 2.9](08-leads-messaging.md)). So the goal you can use is limited by the signals you can send, and each eligibility rule above is a minimum number of such signals. The measurement is the funnel arithmetic of 08: spend USD 1,500, 1,200 conversations started, so USD 1.25 each; if 25% leave a phone number, 300 leads at USD 5.00; if 20% of those qualify, 60 qualified leads at USD 25.00 `[I]`. For the cleaning company, one qualified lead is worth 0.2 × 720 = USD 144 of gross profit, so a USD 25 cost per qualified lead leaves USD 119 `[I]`. Judge a messaging campaign on that last figure, not on cost per conversation."
+  - id: "M5"
+    title: "Costs to know"
+    next: null
+    tags: ["M", "I", "P"]
+    refers_to: []
+    see:
+      - module: "08-leads-messaging"
+        section: "2.9"
+    text: |-
+      WhatsApp charges per delivered message since 1 July 2025, by category and country; messages from a click-to-WhatsApp entry point opened in the mobile app are free for up to 7 days for four categories, and from 1 October 2026 some service and utility messages become chargeable `[M]` (why: [08-leads-messaging, 2.9](08-leads-messaging.md)). Read the live rate table before budgeting messages.
+
+      **Decision for the cleaning company `[I]`:** a small call campaign on its own lifetime budget with ad scheduling in staffed hours (structure B in 2.3), judged on cost per call of 60 seconds or more and then on cost per signed contract through call tracking, which Meta does not provide and practitioners suggest tools for `[P]`; chat only if customers already write to the business.
+revisit_if: ["Meta settles the purchases-through-messaging conflict between Messenger and WhatsApp; the 60-second rule for calls changes; messaging eligibility minimums change; or call-tracking data show that calls from ads convert at a rate far from the form leads."]
+sources: "T08 official#F42–F67, F69, F85–F95, F107–F113, F116–F134; T04 official#F40–F44; T03 official#F196–F203."
+facts: ["v1-T08-official-F42-S19", "v1-T08-official-F43-S19", "v1-T08-official-F44-S3, S25", "v1-T08-official-F45-S3", "v1-T08-official-F46-S25", "v1-T08-official-F47-S25", "v1-T08-official-F48-S3", "v1-T08-official-F49-S4", "v1-T08-official-F50-S4, S5", "v1-T08-official-F51-S4", "v1-T08-official-F52-S4", "v1-T08-official-F53-S5", "v1-T08-official-F54-S5", "v1-T08-official-F55-S3", "v1-T08-official-F56-S5, S24, S26", "v1-T08-official-F57-S27", "v1-T08-official-F58-S20, S24", "v1-T08-official-F59-S20, S24", "v1-T08-official-F60-S24", "v1-T08-official-F61-S28", "v1-T08-official-F62-S28", "v1-T08-official-F63-S28", "v1-T08-official-F64-S28", "v1-T08-official-F65-S28", "v1-T08-official-F66-S28", "v1-T08-official-F67-S26", "v1-T08-official-F69-S23", "v1-T08-official-F85-S34", "v1-T08-official-F86-S34", "v1-T08-official-F87-S34", "v1-T08-official-F88-S34", "v1-T08-official-F89-S34, S35", "v1-T08-official-F90-S35", "v1-T08-official-F91-S35, S36", "v1-T08-official-F92-S37", "v1-T08-official-F93-S37", "v1-T08-official-F94-S36", "v1-T08-official-F95-S36", "v1-T08-official-F107-S42", "v1-T08-official-F108-S42", "v1-T08-official-F109-S42", "v1-T08-official-F110-S43", "v1-T08-official-F111-S44", "v1-T08-official-F112-S44", "v1-T08-official-F113-S45", "v1-T08-official-F116-S47", "v1-T08-official-F117-S48", "v1-T08-official-F118-S48", "v1-T08-official-F119-S48", "v1-T08-official-F120-S49", "v1-T08-official-F121-S49", "v1-T08-official-F122-S49", "v1-T08-official-F123-S49", "v1-T08-official-F124-S49", "v1-T08-official-F125-S49", "v1-T08-official-F126-S49", "v1-T08-official-F127-S49", "v1-T08-official-F128-S49", "v1-T08-official-F129-S49", "v1-T08-official-F130-S50", "v1-T08-official-F131-S50", "v1-T08-official-F132-S50", "v1-T08-official-F133-S51", "v1-T08-official-F134-S52", "v1-T04-official-F40-S9", "v1-T04-official-F41-S9", "v1-T04-official-F42-S9", "v1-T04-official-F43-S10", "v1-T04-official-F44-S10", "v1-T03-official-F196-S30", "v1-T03-official-F197-S30", "v1-T03-official-F198-S30", "v1-T03-official-F199-S30", "v1-T03-official-F200-S30", "v1-T03-official-F201-S33", "v1-T03-official-F202-S33", "v1-T03-official-F203-S33"]
+facts_not_found: []

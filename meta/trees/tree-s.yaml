@@ -1,0 +1,354 @@
+# Generated from meta/17-project-runbook.md section 2.2 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "S"
+title: "Tree S: Sales"
+module: "17-project-runbook"
+section: "2.2"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#22-tree-s-sales"
+verified_on: "2026-12-01"
+updated_on: "2026-12-05"
+use_when: "the outcome that pays is a purchase (or another sales-type event) on a website, in an app, in a shop or through a catalog. The running example is the shop: USD 9,000 a month, USD 300 a day, target USD 30 per purchase, break-even USD 36. Take the nodes in order; each one uses the answer to the one before."
+start: "S1"
+nodes:
+  - id: "S1"
+    title: "Is the signal ready?"
+    next: "S2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.1"
+      - module: "02-signals"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "02-signals"
+        section: "2.10"
+      - module: "02-signals"
+        section: "2.11"
+      - module: "02-signals"
+        section: "2.6"
+      - module: "02-signals"
+        section: "2.13"
+    text: |-
+      Follow [12, 2.1](12-playbooks.md) in full before building. The four facts the tree depends on:
+
+      [table 1]
+
+      The shop's platform sends the Pixel and the Conversions API through a partner integration, one of Meta's four documented ways to set it up (one-click set-up, partner integration, Gateway, direct integration) `[M]` (why: [02-signals, 2.6](02-signals.md)). Two more checks belong here: no `test_event_code` left in production traffic (test events are real events), and a baseline of Meta purchases against store orders before anything changes `[M]` `[I]` (why: [12-playbooks, 2.1](12-playbooks.md)). The setting "Measure conversions on customer devices" is on by default and not active in the EU and UK; it does not change attribution windows or models `[M]` (why: [02-signals, 2.13](02-signals.md)).
+    tables:
+      - columns: ["Check", "Pass condition", "Why (tag, link)"]
+        rows:
+          - ["The purchase event arrives with `value` and `currency`", "Seen in Events Manager with a test order", "The system learns only from events it receives; value optimisation needs value `[M]` (why: [02-signals, 2.3](02-signals.md), [04-bidding-budget, 2.3](04-bidding-budget.md))"]
+          - ["Browser and server copies carry the same event name and the same event ID", "One sale counts once if both arrive within 48 hours", "Deduplication rule `[M]` (why: [02-signals, 2.10](02-signals.md))"]
+          - ["Event coverage", "At least 75%, Meta's target (Conversions API events as a share of Pixel browser events for the same event; the Pixel is Meta's website tracking code)", "Meta's health measure `[M]` (why: [02-signals, 2.11](02-signals.md))"]
+          - ["Event Match Quality", "6.0 or higher, as recommended on Meta's developer pages; the Help Centre page gives no target", "Meta's pages differ on the target `[M]` (why: [02-signals, 2.11](02-signals.md))"]
+  - id: "S2"
+    title: "Which conversion location?"
+    next: "S3"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "09-app"
+        section: "2.1"
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.8"
+    text: |-
+      [table 1]
+
+      Shop: **Website.**
+    tables:
+      - columns: ["If the purchase happens…", "Choose", "Why (tag, link)"]
+        rows:
+          - ["On your website", "Website", "The system can only learn from outcomes it can observe; a website purchase reaches Meta through the Pixel and the Conversions API `[I]` (why: [03-campaign-structure, 2.2](03-campaign-structure.md))"]
+          - ["In your app", "App", "Reported by the app SDK or a measurement partner `[M]` (why: [09-app, 2.1](09-app.md))"]
+          - ["In either, depending on the person", "Website and app", "One goal, number of conversions; Meta lists it `[M]` (why: [03-campaign-structure, 2.3](03-campaign-structure.md))"]
+          - ["After a chat on Messenger or WhatsApp", "Messaging apps", "See 2.5; purchases through messaging need Messenger and more than 5 purchase events in 30 days per one Help Centre page `[M]`"]
+          - ["After a phone call", "Calls", "See 2.5"]
+          - ["In a Meta shop", "Not a separate choice any more", "Since September 2025 purchases from Shops complete on the seller's own website; the \"Website and shop\" location is listed in some pages and reported removed by others, and was not observed in the product, so do not plan around it `[M]` (why: [07-catalog-commerce, 2.8](07-catalog-commerce.md))"]
+  - id: "S3"
+    title: "Catalog or not?"
+    next: "S4"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "07-catalog-commerce"
+        section: "2.1 and 2.6"
+      - module: "03-campaign-structure"
+        section: "2.6"
+      - module: "07-catalog-commerce"
+        section: "2.4"
+      - module: "07-catalog-commerce"
+        section: "2.2"
+    text: |-
+      A catalog is the list of products Meta draws ads from; Meta picks the products shown to each person from that person's activity, using events from the Pixel or SDK `[M]` (why: [07-catalog-commerce, 2.1 and 2.6](07-catalog-commerce.md)).
+
+      [table 1]
+
+      Where the feed or the product set is the weak point, the catalog is not "on or off": a campaign can use product media for some ads and the shop's own media for others (checked in the live account, as the combinations were not observed) `[I]`.
+    tables:
+      - columns: ["Question", "Answer", "Branch"]
+        rows:
+          - ["Many products, and people show product-level intent (view, add to cart)?", "Yes (400 products; Pixel and Conversions API send content IDs)", "Use a catalog with the sales campaign (ads showing product media, called Advantage+ catalog ads in the developer pages and dynamic ads in older articles) `[M]`. Why: it reduces the number of ads needed to advertise many products to one audience `[M]` (why: [03-campaign-structure, 2.6](03-campaign-structure.md))"]
+          - ["Few products, or no way to send content IDs?", "Yes", "Skip the catalog; use flexible ads with your own media. Meta publishes no minimum catalog size, so the cut-off is ours `[I]`"]
+          - ["Is the feed ready? Match rate (the share of events whose product ID matches a catalog item over the last 28 days)", "90% or higher: \"optimised\"; 75% to under 90%: \"could be improved\"; under 75%: \"very low\" `[M]`", "Fix the feed before launching a catalog campaign if under 75%; Meta states no level at which delivery stops, so this is a quality rule, not a gate (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md)). The Help Centre treats `content_type` as optional on one page; treat it as required in practice (`product` or `product_group`), because a mismatch breaks matching `[M]`"]
+          - ["Is a Pixel (or SDK) connected to the catalog?", "Required for catalog ads and for match-rate reporting", "Connect it first `[M]` (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md))"]
+          - ["Is it one catalog?", "Meta prefers a single catalog holding all products `[M]`", "One catalog; separate catalogs only for different catalog types (why: [07-catalog-commerce, 2.2](07-catalog-commerce.md))"]
+  - id: "S4"
+    title: "Performance goal: number of conversions or value?"
+    next: "S5"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "12-playbooks"
+        section: "2.11"
+      - module: "01-system-model"
+        section: "2.7"
+    text: |-
+      [table 1]
+
+      Shop: prices differ across 400 products, and at 70 purchases a week the 14-day count would be 140, above 100 once the shop reaches that volume. Decision `[I]`: start on **number of conversions** (the plan in [12, 2.11](12-playbooks.md) uses highest volume), and test value against volume with an A/B test no earlier than week 8, when the weekly volume and the variety of values are proven. The reasoning: a value goal on an account that has not yet sent 100 events in 14 days may not be selectable at all, and adding it is a significant edit (changing the optimisation event) that restarts learning `[M]` `[I]` (why: [01-system-model, 2.7](01-system-model.md)).
+    tables:
+      - columns: ["Condition", "Choose", "Why (tag, link)"]
+        rows:
+          - ["Purchase values are about the same, or `value` is missing or inconsistent", "Maximise number of conversions", "Value optimisation adds nothing when every order is worth about the same, and wrong values steer it wrongly `[I]` (why: [04-bidding-budget, 2.3](04-bidding-budget.md))"]
+          - ["Values differ a lot, `value` and `currency` are sent, one currency, and the volume requirement is met: at least 100 conversion events with at least 5 distinct values in the past 14 days (Meta's recommended figure for website events)", "Maximise value of conversions, which makes highest value and the ROAS goal available", "Meta says highest value works best when product values differ `[M]`; after the requirement is met it may take a few weeks before the option can be selected `[M]` (why: [04-bidding-budget, 2.3](04-bidding-budget.md))"]
+  - id: "S5"
+    title: "Advantage+ sales campaign, or manual?"
+    next: "S6"
+    tags: ["M", "P", "I"]
+    refers_to: ["L4", "S10", "S6"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.4"
+      - module: "13-policy-privacy"
+        section: "2.2"
+      - module: "05-audiences"
+        section: "2.2 and 2.3"
+      - module: "03-campaign-structure"
+        section: "2.4 and 2.8"
+      - module: "03-campaign-structure"
+        section: "3.3"
+    text: |-
+      A Sales campaign carries the Advantage+ label only when three automations are on together: Advantage+ campaign budget, Advantage+ audience and Advantage+ placements. Turning any one off makes it a manual campaign `[M]` (why: [03-campaign-structure, 2.4](03-campaign-structure.md)). The default is Advantage+; a branch to manual needs a stated reason:
+
+      [table 1]
+
+      Shop: **Advantage+ sales.** An existing-customer carve-out (node S6) keeps the label as long as Advantage+ audience is on in at least one ad set `[M]`.
+    tables:
+      - columns: ["Reason", "What manual (or a partial opt-out) gives", "Notes"]
+        rows:
+          - ["The ads fall in a special ad category (financial products and services, employment, housing; social issues, elections or politics)", "The category's own targeting rules apply", "Not the case for the shop (see node L4 for the check) `[M]` (why: [13-policy-privacy, 2.2](13-policy-privacy.md))"]
+          - ["A strict limit on audience that Advantage+ audience only treats as a suggestion (for example a minimum age above 25; with Advantage+ audience the minimum-age control can be set only between 18 and 25)", "Original audience options, where the inputs act as limits", "`[M]` (why: [05-audiences, 2.2 and 2.3](05-audiences.md))"]
+          - ["A strict limit on placements", "Placement exclusions turn the Advantage+ label off; if \"Allow limited spending to excluded placements\" is on, up to 5% of budget may still go there", "Exclusions set once at account level (Advertising settings) do not turn the label off `[M]` (why: [03-campaign-structure, 2.4 and 2.8](03-campaign-structure.md))"]
+          - ["A structured test that needs separate cells (an A/B test of one variable)", "Use Meta's A/B test tool; it does not need a manual campaign by itself", "See node S10"]
+          - ["You want to compare Advantage+ with manual in your own account", "A manual twin of the campaign, run as an A/B test or lift test", "The two public data sets point in opposite directions (an incrementality vendor's 640 geo tests: Advantage+ better in 42%, manual in 58%; an attribution vendor's data: rising cost per new customer on Advantage+), and no independent controlled test was found `[P]`; so test it, as a decision of ours `[I]` (why: [03-campaign-structure, 3.3](03-campaign-structure.md))"]
+  - id: "S6"
+    title: "Structure by budget tier"
+    next: "S7"
+    tags: ["M", "I"]
+    refers_to: ["0.4", "S7"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.6"
+      - module: "04-bidding-budget"
+        section: "2.6.5"
+      - module: "01-system-model"
+        section: "2.10"
+      - module: "03-campaign-structure"
+        section: "2.4 and 2.7"
+      - module: "05-audiences"
+        section: "2.7"
+      - module: "07-catalog-commerce"
+        section: "2.6"
+      - module: "03-campaign-structure"
+        section: "2.5 and 2.7"
+      - module: "03-campaign-structure"
+        section: "2.7"
+      - module: "01-system-model"
+        section: "2.7"
+      - module: "12-playbooks"
+        section: "2.7"
+    text: |-
+      The budget decides how many ad sets can reach 50 results a week; Meta's formula is weekly budget ÷ (cost per result × 50), and Meta's guidance is to consolidate `[M]` (why: [03-campaign-structure, 2.6](03-campaign-structure.md), [04-bidding-budget, 2.6.5](04-bidding-budget.md)). At the shop's target cost of USD 30 per purchase, one ad set needs 50 × 30 ÷ 7 = USD 214.29 a day, two need 428.57 and three need 642.86 `[I]`. The three tiers:
+
+      [table 1]
+
+      These tiers use the target cost; with a planning cost of USD 36 (break-even) the thresholds become 257.14, 514.29 and 771.43 `[I]`. The ad-set count is a ceiling because Meta's own guidance is to combine ad sets that share an objective and creative, and because ad sets from the same advertiser that are eligible for the same person do not bid against each other; the loser delivers less and learns more slowly `[M]` (why: [01-system-model, 2.10](01-system-model.md)).
+
+      *How new and existing customers are handled now that the existing-customer budget cap is retired.* The legacy cap (a setting inside the old Advantage+ shopping campaign) was deprecated together with that campaign type's API, whose creation was blocked from API v24.0 (8 October 2025), and campaigns still using it were paused at v26.0 on 29 July 2026 `[M]` (why: [03-campaign-structure, 2.4 and 2.7](03-campaign-structure.md)). What exists now:
+
+      [table 2]
+
+      The size of the carve-out comes from the same arithmetic: a 10% share of a USD 428 budget is USD 43 a day, or 300 a week, which at USD 30 buys 10 purchases and can never leave learning. At USD 1,100 a day, 150 a day (about 14%) buys 35 purchases a week at USD 30, below 50 but acceptable because this ad set is judged by the segment report, not by leaving learning `[I]`.
+
+      **Structure A: the shop at USD 300 a day (Tier B, one ad set).** In the names inside the diagrams, CBO means the budget is set on the campaign and ABS means it is set on each ad set; the full naming code is in 2.6, point 7.
+
+      ```
+      Ad account: Shop
+      └─ Campaign  S | WEB | PURCH | CORE | CBO | 2612          USD 300/day
+         │   Objective Sales · location Website · goal number of conversions (Purchase)
+         │   highest volume · Advantage+ budget, audience, placements all on
+         │   catalog connected (match rate checked) · attribution setting recorded on day 1
+         └─ Ad set  ALLPROD | ADV+AUD | US | 18+                 gets all 300/day (7 x 300 = 2,100/week)
+            │   hard limits: location, minimum age, exclusion list = purchasers (customer list)
+            │   everything else is a suggestion
+            ├─ Ad 1  flexible ad, concept A
+            ├─ Ad 2  flexible ad, concept B
+            ├─ Ad 3  flexible ad, concept C
+            └─ Ad 4  product media from the catalog (all products)
+      Expect at USD 30: 2,100 / 30 = 70 purchases a week (one ad set can reach 50)
+      ```
+
+      **Structure B: the same shop at USD 1,500 a day (Tier C).**
+
+      ```
+      Ad account: Shop
+      ├─ Campaign  S | WEB | PURCH | CORE | CBO | 2612          USD 1,100/day (campaign budget)
+      │  │   highest volume (cost goal only if node S7 allows it) · Advantage+ on
+      │  ├─ Ad set  EXISTING | CUSTLIST                           min = max = USD 150/day (about 14%)
+      │  │     hard limit: purchasers list; the same creative as below
+      │  └─ Ad set  NEW+ENGAGED | ADV+AUD | excl. purchasers      the rest, about USD 950/day
+      │        all products + catalog; 4 to 6 proven ads (flexible ads, product media)
+      └─ Campaign  S | WEB | PURCH | TEST | ABS | 2612          USD 400/day (ad set budget)
+         └─ Ad set  NEWCONCEPTS | ADV+AUD | excl. purchasers      one concept batch at a time
+               winners move to the core campaign; losers are turned off
+      Check at USD 30: new and engaged ad set 950 x 7 / 30 = 221.7 purchases; test 400 x 7 / 30 = 93.3; carve-out 150 x 7 / 30 = 35
+      ```
+
+      *Why this shape (all `[I]`, built from the sources in the links).* Adding a new ad is a significant edit that puts an ad set back into learning `[M]` (why: [01-system-model, 2.7](01-system-model.md)). The ad set carrying most of the money should therefore not receive new ads weekly; the test campaign takes the new concepts, and a concept moves up only after it has won. The cost of the design is overlap: the test ad set and the core ad set reach the same people, and when two ad sets are eligible for the same person only one enters the auction, so the test delivers less than its budget suggests `[M]` (why: [01-system-model, 2.10](01-system-model.md)). When a clean comparison matters, run the test through Meta's A/B test tool, which splits the audience, rather than as a standing campaign. The alternative, adding new ads to the core ad set in one weekly batch ([12, 2.7](12-playbooks.md) step 7), is simpler and appropriate at Tier B.
+
+      **Decision table: "if your situation is X, use structure Y".**
+
+      [table 3]
+
+      (The multiples 14.3 and 21.4 are 2 × 7.14 and 3 × 7.14; the table in node S6 gives the same thresholds in dollars at USD 30.)
+    tables:
+      - columns: ["Tier", "Daily budget (at USD 30 a purchase)", "Ad sets the budget can feed", "What to do"]
+        rows:
+          - ["A", "Below 214.29", "None (one ad set cannot reach 50)", "One campaign, one ad set. Options in order, from node 0.4: raise the budget to 214.29; accept \"Learning limited\" and keep highest volume; or move to a more frequent event, which Meta suggests and practitioners warn about. The cost goal strategy needs a daily budget of at least 5 × the goal `[M]`, so at USD 150 a day the goal could be at most 150 ÷ 5 = USD 30, which is the target itself and tighter than the market may allow; a cost goal is rarely wise at this tier `[I]`. Do not split by audience, placement or creative"]
+          - ["B", "214.29 to 642.85", "1 or 2", "One campaign, one ad set up to about 428; a second ad set only above 428.57 and only if there is a reason (a separate product set, a distinct geography, a structured test). New versus existing customers: use exclusions and segment reporting, not a separate ad set (below)"]
+          - ["C", "642.86 or more", "3 or more (a ceiling, not a target)", "Two campaigns: a core campaign with an existing-customer carve-out and a separate test campaign; ad sets by purpose, not by audience or placement"]
+      - columns: ["Method", "How it works", "Use when", "Cost"]
+        rows:
+          - ["Hard exclusion", "A purchaser list (customer-list custom audience) goes into the ad set's exclusions, which are limits, not suggestions; a list match score below 100% means some buyers are not excluded", "Tier A and B; the goal is new customers", "Needs an up-to-date list; Meta's catalog example excludes people who bought in the last 10 days `[M]` (why: [05-audiences, 2.7](05-audiences.md), [07-catalog-commerce, 2.6](07-catalog-commerce.md))"]
+          - ["Meta's two-ad-set recipe", "Ad set 1 targets the existing-customer audience as a hard limit with its minimum and maximum daily spend both set to the same amount X; ad set 2 duplicates it and excludes that audience", "Tier C; wants roughly a fixed share on existing customers", "The minimum is a target, not a guarantee; Meta advises few spend limits; whether setting both limits equal is consistent with Meta's gap rule is unresolved `[M]` (why: [03-campaign-structure, 2.5 and 2.7](03-campaign-structure.md))"]
+          - ["Audience segments plus reporting", "Define \"engaged audience\" and \"existing customers\" from custom audiences in Advertising settings; read results with the Audience segments breakdown", "All tiers, as the instrument", "Changes nothing in delivery; the breakdown follows the audiences you defined `[M]` (why: [03-campaign-structure, 2.7](03-campaign-structure.md))"]
+          - ["Customer lifecycle goal (API)", "The ad set goal can be broad, exclude existing customers, or exclude existing and engaged; automatic exclusion of recent purchasers takes 30, 60, 90, 180 or 730 days", "A tool or a developer is in the loop", "Described for the API; the Ads Manager path was not observed `[M]`"]
+      - columns: ["If", "Then", "Reason"]
+        rows:
+          - ["Daily budget below 7.1 × cost per purchase", "One campaign, one ad set, highest volume; raise budget, or accept \"Learning limited\" knowingly", "50 results a week are out of reach `[M]` `[I]` (why: [04-bidding-budget, 2.6.5](04-bidding-budget.md))"]
+          - ["Budget 7.1 to 14.3 × cost per purchase a day", "One ad set; purchasers excluded; one weekly creative batch", "One ad set is all the budget can feed"]
+          - ["Budget at least 14.3 × cost, and a reason for a second ad set (distinct product set, geography, structured test)", "Two ad sets in one campaign, each at least 7.1 × cost a day", "Each must be able to reach 50 `[I]`"]
+          - ["Budget at least 21.4 × cost per purchase and repeat purchase is common", "Structure B", "Carve-out and test each stay above their own thresholds"]
+          - ["You want a share spent on existing customers but the budget is Tier B", "Do not carve out; read the segments report", "A small carve-out cannot leave learning `[I]`"]
+          - ["Catalog match rate under 75%", "Fix the feed first; run the campaign with the shop's own media meanwhile", "Events that cannot be matched cannot show relevant products `[M]`"]
+          - ["Strict audience or placement limits are a business must", "Manual set-up or account-level controls", "Limits turn automation off `[M]`"]
+          - ["The price spread is wide and 100 events in 14 days with 5 distinct values are reached", "Test value optimisation against volume", "Meta's eligibility and stated fit `[M]`"]
+  - id: "S7"
+    title: "Bid strategy path"
+    next: "S8"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.2.6 and 2.8"
+      - module: "04-bidding-budget"
+        section: "2.2.3 and 2.2.4"
+      - module: "12-playbooks"
+        section: "2.11"
+      - module: "04-bidding-budget"
+        section: "2.2.7"
+      - module: "04-bidding-budget"
+        section: "2.2.5"
+    text: |-
+      Meta's sequence: start with highest volume for at least two weeks to build cost history, then add a cost per result goal or ROAS goal from that history; change bids no more often than weekly; run a goal-based campaign at least three weeks before scaling; judge on weekly averages `[M]` (why: [04-bidding-budget, 2.2.6 and 2.8](04-bidding-budget.md)). Starting values: a cost goal 10% to 20% above the average cost per result of the last 30 days; a ROAS goal 10% to 20% below the average ROAS; a daily budget of at least 5 × the cost goal `[M]` (why: [04-bidding-budget, 2.2.3 and 2.2.4](04-bidding-budget.md)).
+
+      *The check the start value needs, worked for the shop `[I]`.* Meta's rule is relative to history, not to the business's profit. So test the result against break-even before using it:
+
+      - Cost goal at +10%: break-even 36 ÷ 1.10 = 32.73, so the 30-day average must be at most 32.73 for the goal to stay at or below break-even; at +20% it must be at most 36 ÷ 1.20 = 30.00.
+      - The plan in [12, 2.11](12-playbooks.md) ends its 28 days with 8,610 ÷ 246 = USD 35.00 per purchase. Meta's start values would be 38.50 to 42.00, above the USD 36 break-even, so a goal set that way gives no protection.
+      - ROAS: the same 28 days give 19,680 ÷ 8,610 = 2.29. Ten to twenty per cent below gives 2.06 to 1.83, below the break-even ROAS of 1 ÷ 0.45 = 2.22. Again no protection.
+
+      Decision `[I]`: stay on highest volume until the 30-day average has fallen to about USD 32.73 or less; or set the goal at the break-even itself (36, which is 2.9% above the average of 35.00, narrower than Meta's advice) and watch for under-spending, which Meta says is the designed behaviour of a goal that is too tight `[M]` (why: [04-bidding-budget, 2.2.7](04-bidding-budget.md)). This rule, "never set a goal above break-even", is ours, and it conflicts with Meta's start value only when history is close to break-even.
+
+      *Bid cap.* Meta recommends the cost per result goal for controlling cost, and offers the bid cap only to someone who can calculate a bid that does not constrain delivery; a bid cap limits the bid in each auction, not the cost per purchase `[M]` (why: [04-bidding-budget, 2.2.5](04-bidding-budget.md)). Use it only in the case Meta's own example describes: the business can name a hard maximum it will pay per predicted purchase and accepts losing auctions above it `[I]`. None of the three example businesses needs one.
+  - id: "S8"
+    title: "Attribution setting"
+    next: "S9"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "10-measurement"
+        section: "2.2"
+      - module: "04-bidding-budget"
+        section: "2.2.4 and 2.5"
+      - module: "12-playbooks"
+        section: "2.2"
+    text: |-
+      The attribution setting tells Meta which conversions to count and optimise for, by how long after which kind of interaction `[M]` (why: [10-measurement, 2.2](10-measurement.md)).
+
+      - *Options at ad set level (as of November 2026):* click-through 1-day or 7-day; view-through 1-day; engage-through 1-day. A 28-day click window can be shown only in reporting through "Compare attribution settings". The 7-day and 28-day view windows return no data from 12 January 2026 `[M]`.
+      - *Default:* Meta's Help Centre definition of the Results metric names 7-day click, 1-day view and 1-day engagement; the pre-filled value in the creation flow was not observed `[M]`.
+      - *The March 2026 redefinition:* click-through attribution now counts only link clicks; likes, shares, saves, comments and other non-link interactions, and video "engaged views", fall under engage-through (announced 3 March 2026) `[M]`. Numbers compared across that date are not like for like.
+      - *Decision:* record what the ad set shows on day 1 and keep it for the life of the ad set. If you want to choose rather than accept the default, read the delay between click and purchase in the store's own data first: if almost all buyers purchase within a day, 1-day click counts nearly everything; if many buy later, 7-day click is the setting that fits `[I]`. The reasons not to change it mid-flight: results and purchase value are counted under that setting, so any goal calibrated on the old setting means something else after the change `[M]` (why: [04-bidding-budget, 2.2.4 and 2.5](04-bidding-budget.md), [12-playbooks, 2.2](12-playbooks.md) step 10).
+  - id: "S9"
+    title: "Creative set-up"
+    next: "S10"
+    tags: ["M", "P", "I"]
+    refers_to: []
+    see:
+      - module: "06-creative"
+        section: "2.2"
+      - module: "12-playbooks"
+        section: "3.1"
+      - module: "06-creative"
+        section: "2.1 and 2.5"
+      - module: "06-creative"
+        section: "2.3"
+      - module: "06-creative"
+        section: "2.4"
+      - module: "12-playbooks"
+        section: "2.7"
+    text: "[table 1]"
+    tables:
+      - columns: ["Item", "Rule", "Why (tag, link)"]
+        rows:
+          - ["Number of ads", "Meta gives no recommended number; the hard limit is 50 per ad set. Our starting range is 3 to 6 concepts per ad set (practitioner views run from 2 to 50)", "Fewer ads with diverse assets so each exits learning `[M]` for the direction, `[P]` for the number (why: [06-creative, 2.2](06-creative.md), [12-playbooks, 3.1](12-playbooks.md))"]
+          - ["What counts as different", "A different concept, not a copy with a new caption; use the format that lets one ad hold several assets (up to ten)", "Diversity widens the set of people the system can match `[M]` `[I]` (why: [06-creative, 2.1 and 2.5](06-creative.md))"]
+          - ["Formats by placement", "Vertical 9:16 for Stories and Reels; 4:5 or 1:1 for feed; roughly 125 characters of primary text, 40 headline, 25 description. Check the live Ads Guide, because Meta's pages give different values", "`[M]` (why: [06-creative, 2.3](06-creative.md))"]
+          - ["Advantage+ creative", "Each enhancement is an opt-in decision, made one by one since API v22.0 (21 January 2025). Preview AI-made creative before publishing; ads that use some generative features can carry an \"AI info\" label. Check in the live account whether product showcase is on by default for ads with a catalog (API v27.0, 4 November 2026)", "Meta lists 30 enhancements, 16 marked as generative AI `[M]` (why: [06-creative, 2.4](06-creative.md))"]
+          - ["New ads after launch", "A weekly batch, in one edit, outside the first 14 days", "Adding an ad is a significant edit `[M]`; the weekly cadence is our choice `[I]` (why: [12-playbooks, 2.7](12-playbooks.md))"]
+  - id: "S10"
+    title: "Measurement plan"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "10-measurement"
+        section: "2.10"
+      - module: "12-playbooks"
+        section: "2.6"
+      - module: "10-measurement"
+        section: "2.7"
+      - module: "06-creative"
+        section: "2.7"
+      - module: "10-measurement"
+        section: "2.11"
+    text: |-
+      Decide at the start how the project will know it works.
+
+      1. *Reconciliation.* Every week, compare Meta's purchases and the store's orders for the same dates, and keep the gap in a running table; Meta sets no acceptable gap, so the aim is a stable gap `[M]` `[I]` (why: [10-measurement, 2.10](10-measurement.md), [12-playbooks, 2.6](12-playbooks.md)).
+      2. *A/B test* for one variable at a time: at least 7 days (1 to 30 allowed), early results after about 100 events, winner confidence 65% `[M]` (why: [10-measurement, 2.7](10-measurement.md), [06-creative, 2.7](06-creative.md)).
+      3. *Conversion Lift* (a randomised experiment that withholds ads from a control group). Meta's guide, not a hard rule: at least USD 5,000 of spend and 500 conversions in the period, and Event Match Quality above 5; the confidence level for a lift study is 90% `[M]` (why: [10-measurement, 2.7](10-measurement.md)). *When the shop qualifies `[I]`:* at 70 purchases a week it reaches 500 in 500 ÷ 70 = 7.1 weeks, having spent 500 × 30 = USD 15,000, so from about week 8 of the project.
+      4. *Blended view.* Read store revenue against total ad spend monthly, and keep the cost per new customer next to Meta's cost per purchase (see [10, 2.11](10-measurement.md)).
+revisit_if: ["Meta changes what makes a campaign Advantage+ (today: three automations on together) or restores manual placement selection for Sales.", "Meta publishes a threshold or number of ad sets per campaign, or a recommended number of ads per ad set.", "A lift test shows the existing-customer carve-out or the catalog retargeting is mostly capturing buyers who would have bought anyway.", "The catalog match rate stays under 75% for a month.", "The break-even cost moves (price, margin, discounts), which changes the goal ceiling in node S7.", "Meta documents a replacement for the retired existing-customer budget cap, or changes its two-ad-set recipe."]
+sources: "T03 official#F4–F12, F53–F58, F61–F69, F80–F90, F113–F119, F143–F155, F187–F195, F209–F211, F224–F233, F238–F245, F273–F285; T04 official#F3–F5, F8–F14, F17–F20, F28, F32, F57–F66, F113–F123; T05 official#F5, F11, F120–F124; T07-B official#F2–F7, F13–F18, F141–F151; T10 official (attribution settings, Conversion Lift); T06 official#F1–F6, F62, F98–F108; T02 official (deduplication, coverage, match quality); T11 (budget arithmetic); practitioner (Advantage+ versus manual)."
+facts: ["v1-T03-official-F4-S1", "v1-T03-official-F5-S1", "v1-T03-official-F6-S1", "v1-T03-official-F7-S1", "v1-T03-official-F8-S1", "v1-T03-official-F9-S1", "v1-T03-official-F10-S1, S2", "v1-T03-official-F11-S1", "v1-T03-official-F12-S1", "v1-T03-official-F53-S5", "v1-T03-official-F54-S6", "v1-T03-official-F55-S6", "v1-T03-official-F56-S6", "v1-T03-official-F57-S6", "v1-T03-official-F58-S6", "v1-T03-official-F61-S7", "v1-T03-official-F62-S7", "v1-T03-official-F63-S7", "v1-T03-official-F64-S7", "v1-T03-official-F65-S7", "v1-T03-official-F66-S7", "v1-T03-official-F67-S7", "v1-T03-official-F68-S7", "v1-T03-official-F69-S7", "v1-T03-official-F80-S10", "v1-T03-official-F81-S10", "v1-T03-official-F82-S10", "v1-T03-official-F83-S10", "v1-T03-official-F84-S10", "v1-T03-official-F85-S10", "v1-T03-official-F86-S10", "v1-T03-official-F87-S11", "v1-T03-official-F88-S11", "v1-T03-official-F89-S11", "v1-T03-official-F90-S11", "v1-T03-official-F113-S14", "v1-T03-official-F114-S15", "v1-T03-official-F115-S15", "v1-T03-official-F116-S15", "v1-T03-official-F117-S15", "v1-T03-official-F118-S15", "v1-T03-official-F119-S15", "v1-T03-official-F143-S22", "v1-T03-official-F144-S22", "v1-T03-official-F145-S22", "v1-T03-official-F146-S23", "v1-T03-official-F147-S23", "v1-T03-official-F148-S23", "v1-T03-official-F149-S23", "v1-T03-official-F150-S23", "v1-T03-official-F151-S23", "v1-T03-official-F152-S23", "v1-T03-official-F153-S23", "v1-T03-official-F154-S23", "v1-T03-official-F155-S23", "v1-T03-official-F187-S27", "v1-T03-official-F188-S27", "v1-T03-official-F189-S27", "v1-T03-official-F190-S28", "v1-T03-official-F191-S28", "v1-T03-official-F192-S29", "v1-T03-official-F193-S29", "v1-T03-official-F194-S29", "v1-T03-official-F195-S29", "v1-T03-official-F209-S36", "v1-T03-official-F210-S36", "v1-T03-official-F211-S36", "v1-T03-official-F224-S40", "v1-T03-official-F225-S40", "v1-T03-official-F226-S40", "v1-T03-official-F227-S40", "v1-T03-official-F228-S41", "v1-T03-official-F229-S41", "v1-T03-official-F230-S41", "v1-T03-official-F231-S41", "v1-T03-official-F232-S32", "v1-T03-official-F233-S32", "v1-T03-official-F238-S43, S22", "v1-T03-official-F239-S43", "v1-T03-official-F240-S43", "v1-T03-official-F241-S49", "v1-T03-official-F242-S49", "v1-T03-official-F243-S48", "v1-T03-official-F244-S52", "v1-T03-official-F245-S52", "v1-T03-official-F273-S42", "v1-T03-official-F274-S42", "v1-T03-official-F275-S42", "v1-T03-official-F276-S51", "v1-T03-official-F277-S51", "v1-T03-official-F278-S51", "v1-T03-official-F279-S51", "v1-T03-official-F280-S51", "v1-T03-official-F281-S50", "v1-T03-official-F282-S50", "v1-T03-official-F283-S50", "v1-T03-official-F284-S50", "v1-T03-official-F285-S58", "v1-T04-official-F3-S2", "v1-T04-official-F4-S2", "v1-T04-official-F5-S2", "v1-T04-official-F8-S5", "v1-T04-official-F9-S5", "v1-T04-official-F10-S5", "v1-T04-official-F11-S5", "v1-T04-official-F12-S5", "v1-T04-official-F13-S5, S3, S1", "v1-T04-official-F14-S1, S4, S5", "v1-T04-official-F17-S3, S4", "v1-T04-official-F18-S3, S4", "v1-T04-official-F19-S3", "v1-T04-official-F20-S3", "v1-T04-official-F28-S4", "v1-T04-official-F32-S6", "v1-T04-official-F57-S12", "v1-T04-official-F58-S12", "v1-T04-official-F59-S12", "v1-T04-official-F60-S12", "v1-T04-official-F61-S12", "v1-T04-official-F62-S12", "v1-T04-official-F63-S12", "v1-T04-official-F64-S12", "v1-T04-official-F65-S12", "v1-T04-official-F66-S12", "v1-T04-official-F113-S37", "v1-T04-official-F114-S37", "v1-T04-official-F115-S37", "v1-T04-official-F116-S37", "v1-T04-official-F117-S37", "v1-T04-official-F118-S37", "v1-T04-official-F119-S37", "v1-T04-official-F120-S37", "v1-T04-official-F121-S37", "v1-T04-official-F122-S37", "v1-T04-official-F123-S37", "v1-T05-official-F5-S1", "v1-T05-official-F11-S3", "v1-T05-official-F120-S25", "v1-T05-official-F121-S25", "v1-T05-official-F122-S26", "v1-T05-official-F123-S26", "v1-T05-official-F124-S26", "v1-T07-official-F2-S2", "v1-T07-official-F3-S2", "v1-T07-official-F4-S2", "v1-T07-official-F5-S2", "v1-T07-official-F6-S6", "v1-T07-official-F7-S1", "v1-T07-official-F13-S4", "v1-T07-official-F14-S4", "v1-T07-official-F15-S4", "v1-T07-official-F16-S5", "v1-T07-official-F17-S5", "v1-T07-official-F18-S5", "v1-T07-official-F141-S31", "v1-T07-official-F142-S31", "v1-T07-official-F143-S32", "v1-T07-official-F144-S32", "v1-T07-official-F145-S33", "v1-T07-official-F146-S33", "v1-T07-official-F147-S33", "v1-T07-official-F148-S33", "v1-T07-official-F149-S33", "v1-T07-official-F150-S33", "v1-T07-official-F151-S33", "v1-T06-official-F1-S1", "v1-T06-official-F2-S1", "v1-T06-official-F3-S1", "v1-T06-official-F4-S1", "v1-T06-official-F5-S1", "v1-T06-official-F6-S1", "v1-T06-official-F62-S17", "v1-T06-official-F98-S39", "v1-T06-official-F99-S39", "v1-T06-official-F100-S40", "v1-T06-official-F101-S40", "v1-T06-official-F102-S40", "v1-T06-official-F103-S41", "v1-T06-official-F104-S41", "v1-T06-official-F105-S41", "v1-T06-official-F106-S41", "v1-T06-official-F107-S41", "v1-T06-official-F108-S41"]
+facts_not_found: []
