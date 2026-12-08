@@ -1,0 +1,31 @@
+name: Checks
+
+# Runs on every pull request. Python only, no AI, no cost.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Knowledge-base structure (all platforms)
+        run: |
+          for p in meta google tiktok; do
+            python3 -I research-kit/tools/check_kb.py "$p" | tail -1 | tee /tmp/kb-$p.txt
+            grep -qx "problems: 0" /tmp/kb-$p.txt
+          done
+      - name: Checks on what this pull request changes
+        env:
+          KB_BAN_WORDS: ${{ secrets.KB_BAN_WORDS }}
+        run: python3 .github/scripts/pr_checks.py --base "origin/${{ github.base_ref || 'main' }}"

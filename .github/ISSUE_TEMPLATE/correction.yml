@@ -1,0 +1,54 @@
+name: Correction or outdated fact
+description: Something in a module is wrong, or the platform has changed it.
+title: "[Correction] <module> §<section>: <short summary>"
+labels: ["correction"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [meta, google, tiktok]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Module and section
+      placeholder: "04-bidding-budget §2.2.3"
+    validations:
+      required: true
+  - type: textarea
+    id: says
+    attributes:
+      label: What the library says
+      description: Up to 15 words quoted, or a summary in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source that shows it
+      description: Link to the platform's own page if possible. A practitioner or social source is a field report, not a correction.
+      placeholder: "https://www.facebook.com/business/help/..."
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date you read the source
+      placeholder: "2026-12-08"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: No client, brand or account names, account IDs or personal data in this issue
+          required: true

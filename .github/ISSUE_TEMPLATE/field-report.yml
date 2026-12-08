@@ -1,0 +1,56 @@
+name: Field report
+description: Something you saw in an ad account that the library does not say, or says differently.
+title: "[Field report] <platform>: <short summary>"
+labels: ["field-report"]
+body:
+  - type: markdown
+    attributes:
+      value: A field report is evidence to test, not a fact about the platform. It moves into a module only when a platform page confirms it, or when two independent reports with data agree.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [meta, google, tiktok]
+    validations:
+      required: true
+  - type: dropdown
+    id: tag
+    attributes:
+      label: Evidence
+      options:
+        - "S: no numbers shown"
+        - "P: numbers shown (counts, dates, before and after)"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Module and section it concerns (if any)
+      placeholder: "01-system-model §2.7"
+  - type: textarea
+    id: saw
+    attributes:
+      label: What you saw
+      description: The setting, the date, what changed, what happened after. Round or index confidential numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: sure
+    attributes:
+      label: How sure you are
+      description: Sample size, how long you watched, what else changed at the same time.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How someone else could check it
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: No client, brand or account names, account IDs, personal data or unredacted screenshots
+          required: true

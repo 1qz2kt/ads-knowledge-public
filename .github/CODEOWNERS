@@ -1,0 +1,11 @@
+# Who reviews what. Pull requests that touch these paths need an approval from a listed owner.
+# Add trusted reviewers per platform as the project grows, for example:  /meta/  @1qz2kt @reviewer-name
+
+*                 @1qz2kt
+/meta/            @1qz2kt
+/google/          @1qz2kt
+/tiktok/          @1qz2kt
+/research-kit/    @1qz2kt
+/AGENTS.md        @1qz2kt
+/CONTRIBUTING.md  @1qz2kt
+/.github/         @1qz2kt

@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""Checks for a proposed change, run on every pull request and by contributors before they open one.
+
+  python3 .github/scripts/pr_checks.py [--base origin/main] [--all]
+
+Looks only at what changed against --base (committed, uncommitted and new files), so old text never blocks a
+new contribution. Python 3.9+, standard library only, no AI.
+
+Blocking (exit 1):
+  structure   research-kit/tools/check_kb.py on each platform folder touched must report problems: 0
+  links       relative links in changed Markdown files must point to files that exist
+  citations   on added "Sources:" lines, every F number must be in the module's source map, every source-map
+              entry's fact must be in research/facts.jsonl, and every "T01-A official#F5" reference must match a
+              fact ID v1-T01-official-F5-...
+  facts       changed facts.jsonl: valid JSON, required fields, known tier and lane, unique fact IDs
+  quotes      added lines: no quotation longer than 15 words
+  private     changed files: words in KB_BAN_WORDS (a repository secret), home-folder paths, ad-account IDs
+Advisory (reported, never blocking):
+  numbers     added sentences in a module whose numbers appear in none of the facts their block cites
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PLATFORMS = ("meta", "google", "tiktok")
+TIERS = {"M", "E", "P", "S", "A", "K", "I"}
+LANES = {"official", "engineering", "practitioner", "social", "youtube", "ai-advisor", "meta-ai", "ui", "earnings",
+         "changelog"}
+REQUIRED = ("fid", "topic", "lane", "tier", "claim", "verified_at")
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+QUOTE = re.compile(r"[\"“]([^\"“”]{20,}?)[\"”]")
+FNUM = re.compile(r"\bF(\d+)\b")
+V1REF = re.compile(r"\b(T\d\d)(?:-[A-Z])?\s+([a-z][a-z0-9-]*)#((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+)")
+NUMBER = re.compile(r"(?<![\w.])\d[\d,.]*%?")
+
+fails, warns = [], []
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=True).stdout
+
+
+def changed_files(base, everything):
+    if everything:
+        return [f for f in git("ls-files").splitlines()]
+    mb = git("merge-base", base, "HEAD").strip()
+    files = set(git("diff", "--name-only", "--diff-filter=ACMR", mb).splitlines())
+    files |= set(git("ls-files", "--others", "--exclude-standard").splitlines())
+    return sorted(files), mb
+
+
+def base_files(mb, cache={}):
+    if mb not in cache:
+        cache[mb] = set(git("ls-tree", "-r", "--name-only", mb).splitlines())
+    return cache[mb]
+
+
+def added_lines(path, mb):
+    """Line numbers and text added in path since the merge base (all lines for a new file)."""
+    try:
+        lines = open(os.path.join(ROOT, path), encoding="utf-8").read().splitlines()
+    except (UnicodeDecodeError, OSError):
+        return []
+    if path not in base_files(mb):
+        return list(enumerate(lines, 1))
+    out = []
+    for hunk in re.finditer(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", git("diff", "-U0", mb, "--", path), re.M):
+        start, count = int(hunk.group(1)), int(hunk.group(2) or 1)
+        for n in range(start, start + count):
+            if 0 < n <= len(lines):
+                out.append((n, lines[n - 1]))
+    return out
+
+
+def load_facts(platform, cache={}):
+    if platform not in cache:
+        facts = {}
+        p = os.path.join(ROOT, platform, "research", "facts.jsonl")
+        if os.path.exists(p):
+            for line in open(p, encoding="utf-8"):
+                if line.strip():
+                    try:
+                        d = json.loads(line)
+                        facts[d.get("fid")] = d
+                    except json.JSONDecodeError:
+                        pass
+        cache[platform] = facts
+    return cache[platform]
+
+
+def load_map(platform, module):
+    p = os.path.join(ROOT, platform, "research", "source-maps", module + ".json")
+    if not os.path.exists(p):
+        return None
+    return json.load(open(p, encoding="utf-8"))
+
+
+def check_structure(platforms):
+    tool = os.path.join(ROOT, "research-kit", "tools", "check_kb.py")
+    for p in sorted(platforms):
+        r = subprocess.run([sys.executable, "-I", tool, os.path.join(ROOT, p)], capture_output=True, text=True)
+        last = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
+        if last.strip() != "problems: 0":
+            fails.append(f"structure: {p}: check_kb.py says '{last.strip()}' (run it to see the list)")
+
+
+def check_links(path):
+    text = open(os.path.join(ROOT, path), encoding="utf-8").read()
+    base = os.path.dirname(os.path.join(ROOT, path))
+    for m in LINK.finditer(text):
+        target = m.group(1).split("#")[0]
+        if not target or re.match(r"[a-z]+:", target) or target.startswith("/"):
+            continue
+        if not os.path.exists(os.path.normpath(os.path.join(base, target))):
+            line = text.count("\n", 0, m.start()) + 1
+            fails.append(f"links: {path}:{line}: '{m.group(1)}' does not exist")
+
+
+def expand(spec):
+    """'F1–F3, F9' -> [1, 2, 3, 9]"""
+    out = []
+    for part in re.split(r",\s*", spec.strip().rstrip(",")):
+        m = re.match(r"F(\d+)(?:[–-]F?(\d+))?$", part.strip())
+        if m:
+            a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+            out.extend(range(a, b + 1) if b - a < 400 else [a, b])
+    return out
+
+
+def check_citations(path, added):
+    platform, module = path.split("/")[0], os.path.splitext(os.path.basename(path))[0]
+    facts = load_facts(platform)
+    smap = None
+    for n, line in added:
+        if not line.lstrip().startswith("Sources:"):
+            continue
+        body = line.split("Sources:", 1)[1]
+        v1 = list(V1REF.finditer(body))
+        for m in v1:
+            topic, lane, spec = m.group(1), m.group(2), m.group(3)
+            prefixes = {f"v1-{topic}-{lane}-F{k}-" for k in expand(spec)}
+            have = {pre for pre in prefixes if any(fid.startswith(pre) for fid in facts)}
+            missing = sorted(prefixes - have)
+            if missing and len(missing) == len(prefixes):
+                fails.append(f"citations: {path}:{n}: no fact for {topic} {lane}#{spec}")
+            elif missing:
+                warns.append(f"citations: {path}:{n}: {len(missing)} of {len(prefixes)} facts in {topic} {lane}#{spec} "
+                             f"not found (first: {missing[0]})")
+        rest = V1REF.sub("", body)
+        nums = FNUM.findall(rest)
+        if not nums:
+            continue
+        if smap is None:
+            smap = load_map(platform, module)
+        if smap is None:
+            fails.append(f"citations: {path}:{n}: cites F numbers but {platform}/research/source-maps/{module}.json "
+                         "does not exist")
+            continue
+        for k in nums:
+            entry = smap.get(f"F{k}")
+            if entry is None:
+                fails.append(f"citations: {path}:{n}: F{k} is not in source-maps/{module}.json")
+            elif entry.get("fid") not in facts:
+                fails.append(f"citations: {path}:{n}: F{k} points to fact {entry.get('fid')}, which is not in "
+                             "facts.jsonl")
+
+
+def check_facts(path, added):
+    """Added lines must be complete; a fact ID may not repeat anywhere in the file. Older facts (before
+    verified_at existed) are left as they are."""
+    first = {}
+    for n, line in enumerate(open(os.path.join(ROOT, path), encoding="utf-8"), 1):
+        try:
+            first.setdefault(json.loads(line).get("fid"), n)
+        except json.JSONDecodeError:
+            pass
+    seen = {}
+    for n, line in added:
+        if not line.strip():
+            continue
+        try:
+            d = json.loads(line)
+        except json.JSONDecodeError as e:
+            fails.append(f"facts: {path}:{n}: not valid JSON ({e.msg})")
+            continue
+        if first.get(d.get("fid"), n) != n:
+            fails.append(f"facts: {path}:{n}: fact ID {d.get('fid')} is already used on line {first[d.get('fid')]}")
+        miss = [k for k in REQUIRED if not d.get(k)]
+        if miss:
+            fails.append(f"facts: {path}:{n}: missing {', '.join(miss)}")
+        if "url" not in d and "source" not in d:
+            fails.append(f"facts: {path}:{n}: needs a url (or a source label when there is no public page)")
+        if d.get("tier") and d["tier"] not in TIERS:
+            fails.append(f"facts: {path}:{n}: tier '{d['tier']}' is not one of {sorted(TIERS)}")
+        if d.get("verified_at") and not re.match(r"\d{4}-\d\d-\d\d", str(d["verified_at"])):
+            fails.append(f"facts: {path}:{n}: verified_at '{d['verified_at']}' is not a date (yyyy-mm-dd)")
+        fid = d.get("fid")
+        if fid in seen:
+            fails.append(f"facts: {path}:{n}: fact ID {fid} repeats line {seen[fid]}")
+        seen[fid] = n
+
+
+def check_source_map(path):
+    platform = path.split("/")[0]
+    facts = load_facts(platform)
+    try:
+        m = json.load(open(os.path.join(ROOT, path), encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        fails.append(f"facts: {path}: not valid JSON ({e.msg})")
+        return
+    for key, entry in m.items():
+        if isinstance(entry, dict) and entry.get("fid") not in facts:
+            fails.append(f"citations: {path}: {key} points to fact {entry.get('fid')}, not in facts.jsonl")
+
+
+def check_quotes(path, added):
+    for n, line in added:
+        text = re.sub(r"`[^`]*`", "", line)
+        for m in QUOTE.finditer(text):
+            words = len(m.group(1).split())
+            if words > 15:
+                fails.append(f"quotes: {path}:{n}: a quotation of {words} words (at most 15): "
+                             f"'{m.group(1)[:60]}...'")
+
+
+def check_private(path, added_or_all):
+    ban = [w for w in os.environ.get("KB_BAN_WORDS", "").split(",") if w.strip()]
+    pats = [(f"banned word #{i + 1}", re.compile(rf"(?<![A-Za-z0-9]){re.escape(w.strip())}(?![A-Za-z0-9])", re.I))
+            for i, w in enumerate(ban)]
+    pats += [("home-folder path", re.compile(r"/User[s]/[A-Za-z]|/home/[a-z]")),
+             ("ad-account ID", re.compile(r"\bact[_=]\d{6,}"))]
+    if path.startswith(".github/scripts/"):
+        pats = pats[:len(ban)]  # this script names the patterns themselves
+    for label, rx in pats:
+        if rx.search(path):
+            fails.append(f"private: {path}: file name matches a {label}")
+        for n, line in added_or_all:
+            if rx.search(line):
+                fails.append(f"private: {path}:{n}: matches a {label}")  # never print the word itself
+                break
+
+
+def norm_num(s):
+    s = s.rstrip(".,").replace(",", "")
+    return s
+
+
+def check_numbers(path, added):
+    """Advisory: numbers in added module sentences that none of the block's cited facts contain."""
+    platform, module = path.split("/")[0], os.path.splitext(os.path.basename(path))[0]
+    lines = open(os.path.join(ROOT, path), encoding="utf-8").read().splitlines()
+    facts, smap = load_facts(platform), load_map(platform, module) or {}
+    for n, line in added:
+        s = line.strip()
+        if (not s or s.startswith(("#", "Sources:", "|", "```", "Verified on")) or "[I]" in s
+                or not NUMBER.search(s)):
+            continue
+        src = next((lines[i] for i in range(n, len(lines)) if lines[i].lstrip().startswith("Sources:")), "")
+        claims = []
+        for k in FNUM.findall(V1REF.sub("", src)):
+            e = smap.get(f"F{k}")
+            if e and e.get("fid") in facts:
+                claims.append(facts[e["fid"]].get("claim", ""))
+        for m in V1REF.finditer(src):
+            for k in expand(m.group(3)):
+                pre = f"v1-{m.group(1)}-{m.group(2)}-F{k}-"
+                claims += [d.get("claim", "") for fid, d in facts.items() if fid.startswith(pre)]
+        if not claims:
+            continue
+        pool = " ".join(claims).replace(",", "")
+        text = re.sub(r"\]\([^)]*\)|§[\d.]+|\b\d\d-[a-z-]+\b|\bF\d+\b|\bT\d\d\b", "", s)
+        missing = [x for x in (norm_num(t) for t in NUMBER.findall(text)) if len(x.rstrip("%")) > 1 and x not in pool]
+        if missing:
+            warns.append(f"numbers: {path}:{n}: {', '.join(sorted(set(missing))[:5])} not in the cited facts")
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--base", default="origin/main")
+    a.add_argument("--all", action="store_true", help="check every file, not only the changes")
+    o = a.parse_args()
+    if o.all:
+        files, mb = changed_files(o.base, True), None
+    else:
+        files, mb = changed_files(o.base, False)
+    files = [f for f in files if os.path.exists(os.path.join(ROOT, f))]
+    touched = {f.split("/")[0] for f in files if f.split("/")[0] in PLATFORMS}
+    if not os.environ.get("KB_BAN_WORDS"):
+        warns.append("private: KB_BAN_WORDS is not set, so only the generic patterns were checked")
+    check_structure(touched)
+    for f in files:
+        full = os.path.join(ROOT, f)
+        try:
+            all_lines = list(enumerate(open(full, encoding="utf-8").read().splitlines(), 1))
+        except (UnicodeDecodeError, OSError):
+            check_private(f, [])
+            continue
+        added = all_lines if mb is None else added_lines(f, mb)
+        check_private(f, added)
+        if f.endswith(".md"):
+            check_links(f)
+            check_quotes(f, added)
+            if f.split("/")[0] in PLATFORMS and f.count("/") == 1 and re.match(r"\d\d-", os.path.basename(f)):
+                check_citations(f, added)
+                check_numbers(f, added)
+        elif f.endswith("research/facts.jsonl"):
+            check_facts(f, added)
+        elif "/research/source-maps/" in f and f.endswith(".json"):
+            check_source_map(f)
+    report = [f"Checked {len(files)} file(s) against {'everything' if mb is None else o.base}."]
+    report += [f"FAIL {x}" for x in fails] + [f"note {x}" for x in warns[:80]]
+    if len(warns) > 80:
+        report.append(f"note ... and {len(warns) - 80} more notes")
+    report.append(f"{len(fails)} blocking problem(s), {len(warns)} note(s).")
+    print("\n".join(report))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as fh:
+            fh.write("### Pull request checks\n\n```\n" + "\n".join(report) + "\n```\n")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()
