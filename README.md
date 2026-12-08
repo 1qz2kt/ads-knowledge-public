@@ -51,7 +51,7 @@ Each part of a module ends with a `Sources:` line. You never need it to follow t
 
 ## How to use it with AI agents
 
-The modules are plain Markdown text, so any AI assistant can read them. Three ways that work well:
+The modules are plain Markdown text, so any AI assistant can read them. The file [`llms.txt`](llms.txt) at the top is an index in the standard format AI tools look for: every module of every platform, one line on what it covers and a direct link. Give an agent its address first, `https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/llms.txt`, so it can pick the modules a question needs. Three ways that work well:
 
 **1. Point an agent such as Claude Code at a platform folder.** Download (clone) this repository, open a terminal in it, start Claude Code, and give it a scoped task, for example:
 
