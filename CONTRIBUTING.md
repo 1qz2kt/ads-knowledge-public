@@ -47,7 +47,10 @@ You need Python 3.9 or later; nothing to install.
 ```bash
 python3 -I research-kit/tools/check_kb.py meta      # or google, tiktok
 python3 .github/scripts/pr_checks.py --base origin/main
+python3 -I .github/scripts/build_llms_txt.py --check
 ```
+
+`llms.txt` (the index AI tools read) is built from the platform READMEs' "What each module is for" tables. If you add a module or change its line in that table, run `python3 -I .github/scripts/build_llms_txt.py` and commit the new `llms.txt`.
 
 ## Licence
 
