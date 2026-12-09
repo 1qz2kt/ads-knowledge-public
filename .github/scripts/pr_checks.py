@@ -15,7 +15,9 @@ Blocking (exit 1):
   facts       changed facts.jsonl: valid JSON, required fields, known tier and lane, unique fact IDs
   quotes      added lines: no quotation longer than 15 words
   reference   added table rows in <platform>/reference/*.md: every F number in the Source column is in the source map,
-              and every number in the Value column is in one of the facts the row cites
+              and every number in the Value column is in one of the facts the row cites; on settings tables, every
+              option is in a cited fact, every default is in a cited fact that speaks of a default, and every number
+              in the row's text is in the cited facts
   private     changed files: words in KB_BAN_WORDS (a repository secret), home-folder paths, ad-account IDs
 Advisory (reported, never blocking):
   numbers     added sentences in a module whose numbers appear in none of the facts their block cites
@@ -189,6 +191,41 @@ def digits(text):
     return {m.group(0).replace(",", "") for m in DIGITS.finditer(text)}
 
 
+DEFAULT_WORDS = re.compile(r"default|pre-?(selected|set|ticked|checked|filled)|already (selected|on|ticked|checked)|"
+                           r"automatically (selected|turned on|switched on|enabled|applied|set|included|on\b)|unless you|on unless|"
+                           r"starts? (on|off)|(is|are) (turned|switched) on automatically", re.I)
+
+
+def loose(text):
+    """Lower case, no punctuation, plural endings dropped: 'Ad sets, in-content' -> 'ad set in content'."""
+    words = re.sub(r"[^a-z0-9+%]+", " ", text.lower().replace("&", " and ").replace("\u2019", "'")).split()
+    return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words)
+
+
+def check_settings_row(path, n, row, claims):
+    """A row of a settings table: options are named by a cited fact, the default by one that calls it a default,
+    and numbers are in the cited facts."""
+    has = lambda t: bool(loose(t)) and any(f" {loose(t)} " in f" {loose(c)} " for c in claims)
+    spelled = lambda t: {WORDS[w] for w in re.findall(r"[a-z]+", t.lower()) if w in WORDS}
+    pool = set().union(*(digits(c) | spelled(c) | ({"1"} if re.search(r"\b(once|single)\b", c, re.I) else set())
+                         | ({"2"} if re.search(r"\btwice\b", c, re.I) else set()) for c in claims))
+    options = [o for o in row["Options"].split("; ") if o and o != "\u2014"]
+    for o in options:
+        if not has(o.replace("\\|", "|")):
+            fails.append(f"reference: {path}:{n}: option '{o}' is in none of the cited facts")
+    default = row["Default"]
+    if default != "Not stated":
+        stated = [c for c in claims if DEFAULT_WORDS.search(c)]
+        for part in default.split("; "):
+            value = re.sub(r"\s*\([^()]*\)\s*$", "", part).strip()
+            if not any(f" {loose(value)} " in f" {loose(c)} " for c in stated):
+                fails.append(f"reference: {path}:{n}: no cited fact gives '{value}' as a default")
+    text = " ".join(row.get(k, "") for k in ("Setting", "Options", "Default", "What it changes"))
+    missing = sorted(digits(text) - pool)
+    if missing:
+        fails.append(f"reference: {path}:{n}: {', '.join(missing)} not in the cited facts")
+
+
 def check_reference(path, added):
     """Reference tables (| Limit | Value | ... | Source |): each added row's value must be in a fact it cites."""
     platform, module = path.split("/")[0], os.path.splitext(os.path.basename(path))[0]
@@ -202,10 +239,11 @@ def check_reference(path, added):
             top -= 1
         names = [c.strip() for c in lines[top].strip().strip("|").split("|")]
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-        if "Value" not in names or "Source" not in names or len(cells) != len(names) or cells == names \
+        settings = "Options" in names and "Default" in names
+        if ("Value" not in names and not settings) or "Source" not in names or len(cells) != len(names) or cells == names \
                 or set(line) <= set("|-: "):
             continue
-        value, claims = cells[names.index("Value")], []
+        claims = []
         for k in fnums(cells[names.index("Source")]):
             e = smap.get(f"F{k}")
             if e is None or e.get("fid") not in facts:
@@ -215,6 +253,10 @@ def check_reference(path, added):
         if not claims:
             fails.append(f"reference: {path}:{n}: the row cites no fact")
             continue
+        if settings:
+            check_settings_row(path, n, dict(zip(names, cells)), claims)
+            continue
+        value = cells[names.index("Value")]
         spelled = lambda t: {WORDS[w] for w in re.findall(r"[a-z]+", t.lower()) if w in WORDS}
         squash = lambda t: " ".join(t.lower().replace(",", " ").split())
         want = digits(value) or spelled(value)

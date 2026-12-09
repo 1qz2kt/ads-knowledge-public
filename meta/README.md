@@ -82,6 +82,8 @@ A shorter route, if you want a working picture before the detail: read section 1
 
 Reference page: [limits and rules](reference/limits.md) lists the numbers Meta sets (minimums, maximums, specs, time windows and policy limits), one row each with the date checked and the fact behind it.
 
+Reference page: [settings](reference/settings.md) lists the settings in Ads Manager and its tools by level (account, campaign, ad set, ad), with the options, the default where a source states one, and a picture of the screen where there is one.
+
 ## 2. How every module is laid out
 
 Each module from 00 to 13 has the same seven sections, so you always know where to look.
