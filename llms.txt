@@ -59,6 +59,7 @@ How to answer from this library:
 - [26-ai-tools-automation](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/26-ai-tools-automation.md): Connecting an AI client or the Ads command-line tool to an ad account safely, and what the Meta Business Agent can do and how it is configured.
 - [27-recent-changes](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/27-recent-changes.md): What trade press reported as changed between 5 November and 4 December 2026 (formats, measurement, app ads, Meta's AI assistant for shopping, terms, EU and other regulation), with the module each change affects.
 - [reference/limits](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/reference/limits.md): The numbers Meta sets, in one place: minimums, maximums, thresholds, file and text specs, time windows and policy limits, one row each.
+- [reference/settings](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/reference/settings.md): The settings in Meta Ads Manager and the tools you open from it, one row each: where it is, the choices, the default, what it changes and, when the library has one, a picture of the screen.
 
 ## Google Ads
 
