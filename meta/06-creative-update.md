@@ -361,6 +361,6 @@ Checked on 2026-12-05: open questions listed in [06-creative](06-creative.md) th
 ## Connects to
 
 - [06 — Creative](06-creative.md): the module this supplement updates
-- [01 — System model](01-system-model.md): creative shapes who sees the ad (supplement: [01 — System model update](01-system-model-update.md))
+- [01 — System model](01-system-model.md): creative shapes who sees the ad
 - [07 — Catalog and commerce](07-catalog-commerce.md): catalogue ads and their image cropping (supplement: [07 — Catalog and commerce update](07-catalog-commerce-update.md))
 - [10 — Measurement](10-measurement.md): the March 2026 attribution change

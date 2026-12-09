@@ -245,7 +245,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Ad volume
 **In plain words:** The number of ads running at the same time.
 **Precisely:** `[M]`
-**Home:** [01-system-model-update](01-system-model-update.md)
+**Home:** [01-system-model](01-system-model.md)
 
 <a id="aem-view-through"></a>
 ### AEM view-through
@@ -2294,7 +2294,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Rule template
 **In plain words:** A ready-made automated rule with recommended conditions and actions already filled in.
 **Precisely:** `[M]`
-**Home:** [01-system-model-update](01-system-model-update.md)
+**Home:** [01-system-model](01-system-model.md)
 
 ## S
 

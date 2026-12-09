@@ -520,4 +520,4 @@ Checked on 2026-12-05: open questions listed in [05-audiences](05-audiences.md) 
 - [14 — Glossary](14-glossary.md): definitions of special ad audience, topic exclusion and local ads
 - [03 — Campaign structure: December 2026 update](03-campaign-structure-update.md): related update
 - [13 — Policy and privacy: December 2026 update](13-policy-privacy-update.md): related update
-- [01 — System model: December 2026 update](01-system-model-update.md): related update
+- [01 — System model](01-system-model.md): related
