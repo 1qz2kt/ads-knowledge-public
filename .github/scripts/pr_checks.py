@@ -36,7 +36,9 @@ LANES = {"official", "engineering", "practitioner", "social", "youtube", "ai-adv
          "changelog"}
 REQUIRED = ("fid", "topic", "lane", "tier", "claim", "verified_at")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-QUOTE = re.compile(r"[\"“]([^\"“”]{20,}?)[\"”]")
+# Any quoted span, paired left to right. (The old pattern asked for 20 characters inside the quotes, so a short quoted
+# phrase was skipped and its closing quote then opened a "quotation" that ran to the next quote mark.)
+QUOTE = re.compile(r"[\"“]([^\"“”]*)[\"”]")
 FNUM = re.compile(r"\bF(\d+)\b")
 FRANGE = re.compile(r"\bF(\d+)(?:\s*[–-]\s*F?(\d+))?\b")
 V1REF = re.compile(r"\b(T\d\d)(?:-[A-Z])?\s+([a-z][a-z0-9-]*)#((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+)")

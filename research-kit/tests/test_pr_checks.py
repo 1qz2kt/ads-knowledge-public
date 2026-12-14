@@ -1,0 +1,46 @@
+"""pr_checks.py quotation check: a short quoted phrase followed later by another quote must not be read as one long quote."""
+import importlib.util
+import os
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PATH = os.path.join(HERE, "..", "..", ".github", "scripts", "pr_checks.py")
+spec = importlib.util.spec_from_file_location("pr_checks_under_test", PATH)
+pc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pc)
+
+# The text between the two quoted phrases (more than 15 words) is not a quotation; the old pattern read it as one.
+SHORT_THEN_QUOTE = ('Meta says "Learning limited" appears when the budget is too small to reach the number of results that '
+                    'the system needs in a week, and that "enough opportunity to learn about each ad" matters.')
+LONG = 'Meta says "' + " ".join(f"w{i}" for i in range(16)) + '" in full.'
+OLD_QUOTE = __import__("re").compile(r"[\"“]([^\"“”]{20,}?)[\"”]")
+
+
+def spans(rx, line):
+    return [m.group(1) for m in rx.finditer(line)]
+
+
+class QuoteTest(unittest.TestCase):
+    def test_old_pattern_misreads_text_between_two_quotes(self):
+        long_ones = [s for s in spans(OLD_QUOTE, SHORT_THEN_QUOTE) if len(s.split()) > 15]
+        self.assertEqual(len(long_ones), 1)  # the false positive: the text between the quotes
+
+    def test_new_pattern_reads_only_real_quotes(self):
+        got = spans(pc.QUOTE, SHORT_THEN_QUOTE)
+        self.assertEqual(got, ["Learning limited", "enough opportunity to learn about each ad"])
+        self.assertFalse([s for s in got if len(s.split()) > 15])
+
+    def test_a_real_long_quote_is_still_found(self):
+        got = [s for s in spans(pc.QUOTE, LONG) if len(s.split()) > 15]
+        self.assertEqual(len(got), 1)
+
+    def test_check_quotes_reports_only_the_long_one(self):
+        pc.fails.clear()
+        pc.check_quotes("meta/x.md", [(1, SHORT_THEN_QUOTE), (2, LONG)])
+        self.assertEqual(len(pc.fails), 1)
+        self.assertIn("meta/x.md:2", pc.fails[0])
+        pc.fails.clear()
+
+
+if __name__ == "__main__":
+    unittest.main()
