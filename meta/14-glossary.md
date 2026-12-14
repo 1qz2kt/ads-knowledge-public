@@ -1791,7 +1791,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Min ROAS
 **In plain words:** The older name of the ROAS goal, a floor for return on ad spend (purchase value divided by spend) that the system tries to keep on average.
 **Precisely:** `[M]`
-**Home:** [04-bidding-budget-update](04-bidding-budget-update.md)
+**Home:** [04-bidding-budget](04-bidding-budget.md)
 
 <a id="mix-shift"></a>
 ### Mix shift
@@ -1815,7 +1815,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Multidestination ad
 **In plain words:** One ad that can send the person who clicks to more than one place; Meta uses the word for profile visit ads (Instagram profile or Facebook Page) and for messaging ads (Messenger, WhatsApp or Instagram Direct).
 **Precisely:** `[M]`
-**Home:** [04-bidding-budget-update](04-bidding-budget-update.md)
+**Home:** [04-bidding-budget](04-bidding-budget.md)
 
 <a id="muse"></a>
 ### Muse
@@ -2086,7 +2086,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Profile visit ad
 **In plain words:** An ad whose goal is to bring people to an Instagram profile or a Facebook Page rather than to a website.
 **Precisely:** `[M]`
-**Home:** [04-bidding-budget-update](04-bidding-budget-update.md)
+**Home:** [04-bidding-budget](04-bidding-budget.md)
 
 <a id="promotion"></a>
 ### Promotion** and **offer

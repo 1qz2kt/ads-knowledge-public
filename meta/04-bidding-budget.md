@@ -1,6 +1,6 @@
 # 04 — Bidding and budget: how you tell the system what to pay and how much to spend
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.11 to 2.14, 3, 4, 5 and 6; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module follows [01-system-model](01-system-model.md). That module explains how one ad is chosen in one auction; this one covers the two inputs the advertiser controls most directly, the price attached to a result (the bid and its strategy) and the money available (the budget), and how they behave over days and weeks.
 **Read first:** [00-foundations](00-foundations.md) (objectives, hierarchy, cost per result), [01-system-model](01-system-model.md) (auction, total value, pacing, daily flexibility, the learning phase), [02-signals](02-signals.md) (how conversion events and their values are sent), [10-measurement](10-measurement.md) (attribution settings and windows), [03-campaign-structure](03-campaign-structure.md) (campaign, ad set, Advantage+ campaign budget).
@@ -42,6 +42,10 @@ Each term is given in plain words first, then precisely. Terms already defined i
 **ROAS.** In plain words, how much purchase value you get back for each unit of money spent. Precisely, [**ROAS**](14-glossary.md#roas) (return on ad spend) is purchase conversion value ÷ amount spent; a ROAS of 1.100 means USD 110 back per USD 100 spent `[M]`.
 
 **ROAS goal** (older name: minimum ROAS; API value `LOWEST_COST_WITH_MIN_ROAS`). In plain words, "keep my return around this number". Precisely, a [**ROAS goal**](14-glossary.md#roas-goal) tells the system to keep the average return on ad spend around the entered floor `[M]`.
+
+**Min ROAS.** In plain words, the older name of the ROAS goal. Precisely, [**Min ROAS**](14-glossary.md#min-roas) is a floor for return on ad spend (purchase value divided by spend) that the system tries to keep on average `[M]`.
+
+**Profile visit ad and multidestination ad.** In plain words, an ad that brings people to an Instagram profile or a Facebook Page, and an ad that can send the person who clicks to more than one place. Precisely, a [**profile visit ad**](14-glossary.md#profile-visit-ad) is an ad whose goal is to bring people to an Instagram profile or a Facebook Page rather than to a website; a [**multidestination ad**](14-glossary.md#multidestination-ad) is one ad that can send the person who clicks to more than one place, and Meta uses the word for profile visit ads (Instagram profile or Facebook Page) and for messaging ads (Messenger, WhatsApp or Instagram Direct) `[M]` (2.13).
 
 **Bid cap** (API value `LOWEST_COST_WITH_BID_CAP`). In plain words, a ceiling on what the system may bid. Precisely, a [**bid cap**](14-glossary.md#bid-cap) is the highest bid the system may place in any auction; it limits the bid per estimated action, not the cost per result you end up paying `[M]`.
 
@@ -175,7 +179,15 @@ Sources: F48–F53, F18; F40.
 
 **Mistakes.** Setting the goal to the business target rather than to what the account currently achieves (Meta's rule is relative to the last 30 days); changing it daily; reading unspent budget as an error rather than as the strategy protecting the goal; leaving a goal on an ad set that cannot reach 50 results a week.
 
-Sources: F54–F56, F3, F46, F57–F64, F47, F65–F68; F69.
+**A data condition before you set a cost cap.**
+
+**What Meta's page on editing and learning adds.** Before you use the cost per optimisation event as the basis of a cost cap, wait until the ad set has about 50 optimisation events since its last significant edit `[M]`.
+
+**Why this makes sense `[I]`.** A cost per event is spend divided by events. With few events, one extra event moves the average a lot. Take USD 200 spent. With 5 events the average is 200 ÷ 5 = USD 40; one more event gives 200 ÷ 6 = USD 33.33, a change of 17%. With USD 1,000 spent and 50 events the average is USD 20; one more event gives 1,000 ÷ 51 = USD 19.61, a change of 2%. A cap copied from a 5-event average can therefore sit far from the cost the ad set will really have.
+
+**What to do differently.** Check the event count in the ad set since the last significant edit (2.8) before you copy its cost per result into a cap. If the count is below about 50, either wait or use the 30-day account average (2.2.3).
+
+Sources: F54–F56, F3, F46, F57–F64, F47, F65–F68; F69; F617–F620, F631–F633, F670–F674.
 
 #### 2.2.4 ROAS goal
 
@@ -224,6 +236,12 @@ Sources: F9–F11, F76, F14–F17, F19, F65, F68; F34, F38.
 | You understand predicted conversion rates and can calculate a non-constraining bid | Bid cap | Strict ceiling; may win few auctions |
 
 **Sequence `[M]`.** Start with highest volume (or highest value) for at least two weeks to build cost history, then add a cost per result or ROAS goal starting from the results. Change bids no more often than weekly; judge goal-based campaigns on weekly averages; run at least three weeks before scaling a goal-based campaign `[M]`.
+
+**Which strategies cross-channel conversion optimisation accepts.** Cross-channel conversion optimisation (module 03, section 2.9) lets one campaign optimise conversions that happen on a website and in an app. The developer page says that with or without Advantage+ campaign budget it supports only two bid strategies, `LOWEST_COST_WITHOUT_CAP` (highest volume) and `LOWEST_COST_WITH_BID_CAP` (bid cap) `[M]`. The cost cap and the ROAS goal are therefore not listed for it. The page adds that it works only with the sales (conversions) objective, with the optimisation goal `OFFSITE_CONVERSIONS`, and billing on impressions; it is not available on Audience Network, Messenger, Facebook Instant Articles or Placement Asset Customization `[M]`. Practical effect: if you plan a ROAS floor, you cannot combine it with this setup, as far as the page shows `[I]`.
+
+**Bid strategy values on destination-specific ad types.** The developer pages for click to Instagram, multidestination messaging and profile visit ads each list the same three allowed values: `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP` and `COST_CAP`, and say `bid_amount` is required for the bid cap and the cost cap `[M]`. The ROAS goal value is not on those lists. Details are in 2.13.
+
+**Creative testing and bid strategy.** One AI-assistant answer says creative testing works only with highest volume and does not support cost cap or bid cap. It is tabled in 4.2 as a claim to test, because no Meta page found says it `[A]`.
 
 Sources: F52, F56, F11, F53, F73, F77, F13, F17, F47, F66, F78.
 
@@ -286,7 +304,9 @@ Sources: F93–F99; F100, F101.
 
 **Common mistakes.** Sending a fixed or missing value on events; sending value in more than one currency; choosing value optimisation when almost every order has the same price (the system gets no useful extra signal); expecting the option to appear the day the threshold is crossed.
 
-Sources: F48–F50, F102–F114; F115; F116 (AI answer).
+**Cross-channel conversion optimisation.** The developer page for cross-channel conversion optimisation says it supports only highest volume and bid cap, so a ROAS goal and a cost per result goal are not available with it (see 2.2 for the full conditions and the event list) `[M]`. The page lists 11 supported events: purchase, complete registration, add payment info, add to cart, initiated checkout, search, content view, lead, add to wishlist, subscribe and start trial `[M]`. For app-promoted objects the custom event type must be one of these `[M]`. Value optimisation in the SKAdNetwork case still needs the value set turned on in Events Manager (see above and 09-app) `[M]`.
+
+Sources: F48–F50, F102–F114; F115; F116 (AI answer); F670–F672, F677, F679, F681
 
 ### 2.4 Value rules
 
@@ -347,6 +367,8 @@ The same ads and the same spend yield a USD 70.00 or a USD 43.75 cost per result
 
 **Decision it drives.** Which window to optimise for (a short window biases toward people who act quickly; a longer one includes slower deciders, per Meta's AI assistant `[A]`, section 4), whether to test incremental attribution at all, and which setting must stay fixed while you calibrate a goal.
 
+**What the attribution dialog says.** In the attribution dialog in Ads Manager, incremental attribution (under Advanced option) enables optimisation and reporting based on incremental conversions that models predict, and this prediction sets how much value conversions get `[M]` (seen on the screen; no public page found). Whether this is separate from the incremental results reporting metric is still not stated (5.1).
+
 **Common mistakes.** Changing the attribution setting while evaluating a bid strategy; comparing results across ad sets with different settings; reading "incremental results" as a setting you can optimise for.
 
 Sources: F141–F151, F89; F152, F153; F154–F161.
@@ -374,17 +396,54 @@ The auction, the pacing logic and the daily flexibility rule (up to 75% above th
 
 **Changing a budget mid-week and mid-day `[M]`.**
 
-- *Mid-week.* Meta prorates the rest of the week. Its undated Help Centre example for a mid-week budget change still shows 25% extra flexibility: USD 100 changed to USD 50 at 00:00 on Wednesday caps Wednesday to Saturday at USD 212.50 plus what was spent from Sunday to Tuesday. Arithmetic: four remaining days × USD 50 = USD 200, plus 25% of USD 50 = USD 12.50 `[I]`. General daily flexibility has been 75% since 8 October 2025 (see section 2.11), so the example probably predates that change; the current mid-week figure is not confirmed (section 5).
+- *Mid-week.* Meta prorates the rest of the week. Its undated Help Centre example for a mid-week budget change still shows 25% extra flexibility: USD 100 changed to USD 50 at 00:00 on Wednesday caps Wednesday to Saturday at USD 212.50 plus what was spent from Sunday to Tuesday. Arithmetic: four remaining days × USD 50 = USD 200, plus 25% of USD 50 = USD 12.50 `[I]`. General daily flexibility has been 75% since 8 October 2025 (see section 2.11), but the same undated page now also states 175% for a day, so it does not settle whether 25% is still current for mid-week changes (caps table below and section 5).
 - *Mid-day.* Meta sets a new spending target for the rest of the day; the limit for the rest of that day is 75% above the highest daily budget in place that day. Spend made before the change does not alter the target for the rest of the week. Reading `[I]`: raising a USD 100 budget to USD 200 at 14:00 puts the day's ceiling at 1.75 × USD 200 = USD 350; Meta gives no worked example for this rule, so verify before relying on it.
 - *Timing.* An updated budget takes about 15 minutes to apply. If you paused the ad set to change its budget, unpausing can run it on the old budget for 15 minutes. Wait 15 minutes after a budget change before changing the bid, because a bid change is recognised 15 to 20 minutes after a budget change. A budget changed late in the day gives the system little time, so spend may fall short that day and catch up the next `[M]`.
 
+**Daily spend can also be lower than the daily budget.**
+
+The Help Centre page on troubleshooting delivery says that on a given day spend may vary up to 75% above or below the daily budget `[M]`. Worked example `[I]`: on a USD 100 budget a day can land between USD 25 and USD 175. Meta also says uneven delivery across ad sets or ads under Advantage+ campaign budget is normal `[M]`, and that spend may concentrate on one ad set rather than split equally `[M]`.
+
+**What to do differently.** Do not diagnose a day at 30% of budget as a fault by itself. Judge the week against the weekly cap (7 times the daily budget). Before this Help Centre page, the lower side rested on a practitioner's observation only (4.1).
+
+**The caps in one place, and the mid-week figure.** The "daily budget" Help Centre page states the following `[M]`.
+
+| Cap | Without budget sharing | With budget sharing (20% shared) |
+|---|---|---|
+| Spend on one day, ending at midnight | up to 175% of the daily budget (USD 175 on USD 100) | up to 210% of the daily budget (USD 210 on USD 100) |
+| Spend in a Sunday-to-Saturday week | up to 7 times the daily budget (USD 700) | up to USD 840 on a USD 100 budget |
+| Mid-week start or change | Meta prorates the rest of the week; spend may rise by up to 25% of the daily budget for the rest of that week | Not stated |
+
+Arithmetic behind the sharing column `[I]`: 20% of USD 100 is USD 20 shared, so (100 + 20) × 1.75 = USD 210 a day and (100 + 20) × 7 = USD 840 a week. This matches the USD 10 example in 2.6.3 scaled up by ten. The page's example assumes the daily budget stays the same all week `[M]`.
+
+**Conflict still open.** The same page now states 175% for a day and 25% for mid-week proration together. The page is undated, so it cannot settle whether 25% is still current for mid-week changes. Treat 25% as the stated mid-week figure, and 75% as the figure for ordinary days, until Meta separates them.
+
+**Daily and lifetime budgets in the Marketing API.** These rules appear on the click to Instagram, multidestination and profile visit developer pages `[M]`.
+
+- Either `daily_budget` or `lifetime_budget` must be greater than 0, in the account currency.
+- A `daily_budget` is allowed only if the ad set lasts longer than 24 hours, measured as `end_time` minus `start_time`. If you set `end_time` to 0 or leave it empty, a daily-budget ad set runs with no end date.
+- If you set a `lifetime_budget` you must also set an `end_time`.
+
+Worked example `[I]`: an ad set from 09:00 to 20:00 the same day (11 hours) cannot take a daily budget of USD 50; give it a lifetime budget of USD 50 and an end time instead, or extend it past 24 hours. The minimum budget applies whether the ad set uses a daily or lifetime budget `[M]`. In Ads Manager, spend limits on budgets can be set or updated after publishing `[M]`.
+
+**VAT.** Daily budgets exclude value-added tax charged on ad purchases, so the amount charged can be higher than the daily budget `[M]`. Example `[I]`: with 20% VAT, a USD 100 daily budget leads to a charge near USD 120 for the budgeted spend. The rate is the reader's own; the page gives none.
+
+**Lowering a lifetime budget.** A Meta Help Centre page states that when lowering a lifetime budget, the new amount must be at least the amount spent so far plus 10% of the amount spent in the past two days; for example USD 300 spent, of which USD 100 in the past two days, gives a minimum of USD 310 `[M]` ([source](https://en-gb.facebook.com/business/help/203183363050448)).
+
 **Where.** In Ads Manager, hover over the ad set or campaign, choose Edit, change the budget and Publish; you must be an ad account admin; a campaign-level budget is changed through Advantage+ campaign budget. In the mobile app: Edit, then Budget (or Budget and schedule), then Publish `[M]`.
+
+**Where to change the budget, and which level to choose.**
+
+- If the budget is not set at campaign level, it is changed at the ad set level `[M]`.
+- Meta says ad set budgets suit you when you want to control how much each ad set spends, and when audience sizes differ a lot between ad sets `[M]`. These are Meta's own reasons, beside the practitioner view in 2.6.2 and 3.5.
+- On the campaign setup screen, the three-dot icon in the top right corner creates an ad set; after choosing the budget strategy you still finish creating the ad sets and ads `[M]`.
+- After publishing, a campaign's name can be changed and its spending limit can be set or updated; the currency amount of a budget can be changed only while campaign budget optimisation is turned off `[M]`. Meta does not say on that page whether "turned off" refers to bulk editing or to every edit path, so the rule above (campaign-level budgets are changed through Advantage+ campaign budget) stands until a page says otherwise `[I]`.
 
 **Decision it drives.** Daily versus lifetime follows from whether you need hour-based ad scheduling (lifetime) or scheduled budget increases and budget sharing (daily), and from whether the total or the daily rate is your real constraint.
 
 **Common mistakes.** Treating a day at 1.75 times the daily budget as an error; making several budget edits in one day; changing a budget late in the day and judging that day.
 
-Sources: F162–F176; F177–F180; F181.
+Sources: F162–F176; F177–F180; F181; F604–F606, F697–F728, F730–F738, F742–F755, F757–F769, F774, F775, F777–F787, F930.
 
 #### 2.6.2 Campaign budget versus ad set budget
 
@@ -394,7 +453,41 @@ Sources: F162–F176; F177–F180; F181.
 
 **Controls on ad sets inside a campaign budget `[M]`.** A minimum spend target (daily or lifetime) is a best-effort floor, not a guarantee; a spend cap is a ceiling; both need a campaign-level budget. Worked example `[I]`: a campaign budget of USD 300 a day over three ad sets, with ad set A given a minimum target of USD 60 and a cap of USD 150: the system tries to give A at least USD 60 a day, never more than USD 150, and distributes the rest by opportunity.
 
-**Where Meta stops.** Meta's pages in the sources describe the mechanics and give no recommendation on which budget type to use for scaling; practitioners disagree (section 3, section 5).
+**Advantage+ campaign budget: further rules.** These conditions apply as well `[M]`.
+
+1. Turning it on requires the campaign and all its ad sets to be published first.
+2. After it is switched on or off there is a minimum wait of 2 hours before it can be switched again. If it was turned on less than 2 hours ago and must come off, pause the campaign and create a new one with ad set budgets.
+3. All ad sets must use the same budget type (daily or lifetime), the same bid strategy (highest volume, bid cap or cost per result goal) and standard delivery. With highest volume they must also share the same delivery optimisation event. If selected ad sets mix daily and lifetime budgets, their budgets cannot be adjusted together.
+4. More than 70 ad sets are allowed in one campaign, up to a maximum of 200. (Above 70 the bid strategy and the budget switch cannot be changed.)
+5. Sales, leads and app promotion campaigns have it switched on by default.
+6. It can be a daily budget (per day the campaign runs) or a lifetime budget; with a lifetime budget you can run ads on a schedule and budget optimisation still applies across ad set times.
+7. At creation, switch on its toggle and choose daily or lifetime.
+
+**How to judge it.** Do not judge the distribution by the average cost per optimisation event of each ad set; judge by the total results and the average cost per event for the whole campaign, and review results at campaign level `[M]`. Meta's example: a USD 30 campaign budget, 15 opportunities to show the ad across three ad sets, and 12 optimisation events for the USD 30 at campaign level; that is USD 2.50 per event on average `[I]`. Eligible advertisers may see experimentally proven Advantage+ campaign budget recommendations in opportunity score `[M]`.
+
+**Why this matters.** What does and does not send ad sets back into learning under this setting is in 2.8.
+
+**Which budget type suits which case.** Meta's comparison page says who each option suits, without naming scaling `[M]`.
+
+| Option | Suits you if |
+|---|---|
+| Ad set budgets | The value of your ad sets differs greatly and manual bidding cannot express it; your ad sets have mixed optimisation goals or bid strategies; you need much tighter control over spend by ad set |
+| Advantage+ campaign budget | You accept flexible spending across ad sets; you measure at campaign level; you want simpler setup; you value all ad sets equally. It lets you set minimum and maximum spend per ad set |
+| Ad set budget sharing | You have budget constraints but want to optimise for the best opportunities; you want delivery to favour higher-performing ads without separate budgets. The shared 20% moves up or down in real time |
+
+Meta recommends Advantage+ campaign budget for campaigns with at least two ad sets `[M]`.
+
+**How a campaign budget spreads money across ad sets.** Meta adds four statements to the description of Advantage+ campaign budget above `[M]`:
+- Spend can shift toward better ad sets and away from underperforming ones.
+- Optimisation still happens when the active ad sets have different start and end times.
+- Spend across ad sets may not be equal.
+- Most of the budget may go to one ad set if that gives the best overall results.
+
+The mistake this prevents: reading an uneven split as a fault and adding minimum spend targets to force equality. As noted above, minimums are only a best-effort floor `[I]`.
+
+**Opportunity score and budget recommendations.** Meta says that when an account is eligible, the opportunity score can give budget recommendations that are "experimentally proven" `[M]`. Meta also says a high score does not by itself predict actual or future performance `[M]`. The two statements fit together only as follows `[I]`: the recommendation was tested as a type of change, but the score for your account is not a forecast of your results. The rule in 2.8 (do not treat the score as a guarantee) is unchanged.
+
+**Where Meta stops.** Meta's pages describe the mechanics, and one comparison page says who each budget type suits (table above), but they name no budget type for scaling; practitioners disagree (section 3, section 5).
 
 **Mistakes.** Treating a minimum spend target as a guarantee; adding minimums everywhere (a practitioner advises avoiding them except in extreme cases, section 3); not noting that a campaign with more than 70 ad sets cannot change its bid strategy or turn the campaign budget off `[M]`.
 
@@ -408,7 +501,9 @@ Sources: F182–F184, F31–F37; F185, F186.
 
 **Meta's worked example `[M]`.** An ad set with a daily budget of USD 10 and the 75% daily flexibility shares USD 2 a day (USD 14 over a week); its maximum daily spend is (10 + 2) × 1.75 = USD 21 and its maximum weekly spend (10 + 2) × 7 = USD 84. A USD 20 ad set shares USD 4 a day, with a maximum of USD 42 a day and USD 168 a week.
 
-**Limits `[M]`.** Daily-budget campaigns only; all objectives; all ad sets must use the same bid strategy; it affects only new and duplicated campaigns; with only one active ad set no sharing is applied. The field `is_adset_budget_sharing_enabled` is required when ad set budgets are used from API v24.0 (2025-10-08); it was added to campaign creation on 2025-08-18. Turning it off mid-flight is supported; Meta's page says both that turning it on mid-flight is a feature and, in a later section, that it is not supported, so it is unsupported until Meta confirms it.
+**Limits `[M]`.** Daily-budget campaigns only; all objectives; all ad sets must use the same bid strategy; it affects only new and duplicated campaigns; with only one active ad set no sharing is applied. The field `is_adset_budget_sharing_enabled` is required when ad set budgets are used from API v24.0 (2025-10-08); it was added to campaign creation on 2025-08-18. Meta's page states that it is enabled at campaign creation, that turning it off mid-flight is supported, and that turning it on mid-flight is listed as not supported `[M]` ([source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing.md)).
+
+**Set-up and limits.** Sharing is set up by choosing Budget strategy "Ad set budget" in campaign setup; it needs at least two ad sets in the same campaign; it does not apply when only one ad set is still running after the others end; turning it on or off does not change total campaign-level spend; and it may not be available to every advertiser yet `[M]`.
 
 **Where.** Campaign creation (ad set budgets); there is no separate path in the sources beyond the API field.
 
@@ -424,9 +519,15 @@ Three different limits are called "limits" and each does something different `[M
 2. The *account spending limit* the advertiser sets; ads pause for the day when the lowest applicable limit is reached.
 3. *Meta's own daily spending limit*, set from account history; if ads are paused and the budget is unspent, you may have reached it.
 
+**Spending limits: the daily and weekly limits Meta applies.** Meta's help pages say more about Meta's own daily spending limit (limit 3 above). The **daily spending limit** is the most Meta may spend in one day when better opportunities exist, and the **weekly spending limit** is the most Meta may spend in a Sunday-to-Saturday week `[M]`. The week is the same Sunday-to-Saturday week that the flexibility rule uses `[I]`. For ad set budget sharing, Meta states that the maximum weekly ad set spend includes the shared budget per week as well as the shared budget per day, which is the arithmetic already shown in 2.6.3 (USD 84 in its example) `[M]`.
+
+What to do differently: when spend stops with budget left, check the weekly limit as well as the daily one; a day-by-day check misses a week that has already used its allowance `[I]`.
+
+**Pausing an ad and the bill that still arrives.** Pausing an ad stops new charges, but a bill for charges already accrued may still arrive `[M]`. Such a bill covers only what was accrued before the ad stopped and does not mean the ad is running again `[M]`. Reading `[I]`: a bill dated after a pause is not by itself evidence that the pause failed; compare the date of the charges with the date of the pause in the billing view.
+
 A cost per result goal or a bid cap is not an aggregate spend limit: it limits price, not money, and an affordable budget must be set separately `[P]`; the mechanism is that price limits act per auction `[I]`.
 
-Sources: F168; F195; F196 (AI answer).
+Sources: F168; F195; F196 (AI answer); F1006, F1007, F1010–F1016, F1030, F1031, F1033, F1052–F1054, F1063–F1066.
 
 #### 2.6.5 Minimum budgets and the learning arithmetic
 
@@ -501,7 +602,26 @@ Sources: F202–F205, F162, F206–F211; F184; F212; F213–F216; F217.
 
 **Common mistakes.** Making a change and reading the first day's cost as the effect; changing budget and bid together (each is a separate test); scaling an ad set that has not left learning; assuming an ad set with a 20% budget rise is safe because a blog said so.
 
-Sources: F204, F77, F61, F66, F78, F88, F218–F220; F221–F224 (AI answer); F225–F229.
+**What does not restart learning under Advantage+ campaign budget.** Moving budget between ad sets inside a campaign does not send ad sets back into learning; adding an ad set to the campaign does not send the others back; the first learning period takes as long as with ad set budgets `[M]`. Adjusting the campaign budget or switching the campaign bid strategy, however, can send several ad sets back at once `[M]`.
+
+**Changing the bid strategy or goal after publishing.** The Help Centre page on editing says the optimisation goal and the bid strategy can be changed after publishing `[M]`. This sits beside other limits: a ROAS-goal campaign under Advantage+ campaign budget cannot switch strategy, and a bid strategy change is a significant edit. Read it as "the field is editable in general, and the result is a learning restart". The exact cases that are locked are those in 2.2.
+
+**Pausing and late-day edits.** Extensive pausing can interfere with the system's ability to optimise delivery and budget, and the system works to catch up and adapt over time `[M]`. Meta's example for late edits: doubling the daily budget at 22:00 leaves the system only two hours to spend the increase `[M]`. Arithmetic `[I]`: from USD 100 to USD 200, the extra USD 100 has 2 of 24 hours (8.3% of the day) in which to be spent. The practical rule is to make budget changes early in the day and judge the day after.
+
+**Where to look when delivery slows.** Use breakdowns in Ads Manager to see when delivery slowed or stopped, and check the campaign activity history for setup changes made just before `[M]`. For a boosted Instagram ad, changing the goal, audience or creative means ending the ad and creating a new one (see 2.12) `[M]`.
+
+**Reading cost per result after an edit.** When you judge cost per optimisation event against a cost control, Meta says to look at data since the last significant edit, not the whole life of the ad set `[M]`. If the last significant edit was seven days ago, the most useful reporting range is the last seven days `[M]`. About 50 optimisation events since that edit indicate that current costs are more stable `[M]`. The same number, 50, that is the learning threshold is also Meta's marker for when a cost reading can be trusted `[M]`.
+
+Why this matters `[I]`: a report range that reaches back before the edit mixes two different delivery states, so the average describes neither. Worked example: a cost per result goal was changed 7 days ago; the 30-day average cost is USD 42, but the last 7 days show USD 31 over 55 events. The 7-day figure is the one to compare with the goal; the 55 events exceed 50. (Numbers invented for the illustration.)
+
+**Choosing the optimisation goal when delivery is stuck.**
+
+- An ad set's performance goal can differ from the campaign's ad objective `[M]`. Some performance goals exist only with a specific objective and conversion location, and Ads Manager lists them `[M]`.
+- A higher-funnel event, such as link clicks instead of conversions, is an option when an ad set cannot reach enough events `[M]`. The cost is that the system then optimises for the easier action, which may be less valuable `[I]`; 2.2.7 covers this.
+- To improve performance, Meta may prioritise higher-quality clicks `[M]`.
+- Creative limited or Creative fatigue can appear in the Delivery column of an ad set or ad; increasing audience size can help avoid audience fatigue; if you are still stuck, troubleshoot at a different level of the campaign structure (campaign, ad set or ad) `[M]`.
+
+Sources: F204, F77, F61, F66, F78, F88, F218–F220; F221–F224 (AI answer); F225–F229; F680, F756–F761, F830–F835; F1039, F1044–F1046, F1048–F1051, F1067–F1069
 
 ### 2.9 Pacing and bidding theory from Meta's research, in plain words
 
@@ -517,7 +637,17 @@ The settings in this module sit on top of mathematics that Meta has partly publi
 
 **Limits of this evidence.** None of these publications states that the algorithm is used in Meta's production ads system, and none gives a setting or threshold. For that reason section 3 carries academic pacing results as outside evidence, not as Meta's method.
 
-Sources: F230–F241; F242, F243; F26.
+**Extending a campaign schedule.** This section is about research, and one practical rule follows from it: extending the campaign schedule can make the delivery system re-evaluate pacing and slow delivery `[M]`. The mechanism is pacing, which spreads the budget over the remaining time, so a new end date changes the plan `[I]`. Example `[I]`: a lifetime budget of USD 700 with 3 days left is planned at about USD 233 a day; extending the end date by 4 days moves the plan to about USD 100 a day, and the system may spend less per day than before. Meta gives no figure for the slowdown. If you must extend a campaign, do it early and expect a few days of different delivery.
+
+**Why the average cost rises as cheap optimisation events are used up.** Within an ad set, optimisation events do not all cost the same. Meta says that as the cheap events are used up, spending moves to more expensive ones so that the budget keeps being spent `[M]`. The number of events, and the ratio of cheap to expensive ones, varies from ad set to ad set, and advertisers usually cannot see the total number of opportunities per ad set or the cost of each result when running reports `[M]`.
+
+This is the mechanism behind the statement in 2.8 that costs rise as you scale: more budget buys the next-best events `[I]`. Meta's own example shows a consequence that surprises people. In the example, ad set A gets two optimisation events for USD 5 each when budgets are split evenly, the campaign's average cost per optimisation is USD 2.50, and switching off the ad set that looks most expensive would reduce results, so Meta does not recommend it. With ad set A turned off, the average cost per optimisation rises to USD 2.73 `[M]`.
+
+Why switching off the dearest ad set can raise the average `[I]`: an ad set's average hides the cheap events it also buys first. Removing the ad set removes those cheap events along with the expensive ones, and the remaining budget is pushed onto the next, dearer events elsewhere. The page does not give enough figures to rebuild the USD 2.50 and USD 2.73 from scratch, so treat the mechanism as the point and the numbers as illustrations.
+
+What to do differently: judge an ad set by whether total results fall when you remove it, not by its average cost alone `[I]`.
+
+Sources: F230–F241; F242, F243; F26; F858; F1017–F1023, F1109–F1124
 
 ### 2.10 Automated rules
 
@@ -559,11 +689,164 @@ Sources: F244–F260; F261–F304.
 | 2026-01-12 | 7-day and 28-day view windows return no data | Changelog `[M]` |
 | 2026-06-22 | Value rules: `LOCATION_DMA` replaced by `LOCATION_COMSCORE_MARKET` | Developer page `[M]` |
 | 2026-07-29 (v26.0) | Remaining legacy Advantage+ campaigns blocked from edits; campaigns using the existing-customer budget cap are paused | Changelog `[M]` |
+| 2026 (gradual rollout; no date stated) | Leads, App promotion and Sales campaigns default to Advantage+ placements and ad sets no longer offer placement selection; Awareness, Traffic and Engagement still allow it | Help Centre `[M]` ([source](https://www.facebook.com/business/help/175741192481247), [source](https://www.facebook.com/business/help/196554084569964)) |
 | 2027 | Bid multipliers API ends | Developer page `[M]` |
 
 The retirement stages of the legacy campaign types and the existing-customer budget cap are in [03-campaign-structure](03-campaign-structure.md).
 
-Sources: F42, F212, F152, F115, F193, F44, F194, F181, F305, F153, F45; F126, F128.
+Sources: F42, F212, F152, F115, F193, F44, F194, F181, F305, F153, F45; F126, F128; F864
+
+### 2.12 Ad editing errors and error codes
+
+This section lists the errors that stop you from creating or editing an app install campaign for iOS 14 and later, and the plain rules for editing ads. Error code 1860014 has no description in the sources read, so it is not described here (see 5.1).
+
+**iOS 14 campaign errors and what each means.** Developer pages list errors that appear when you create or edit an iOS 14 campaign through the Marketing API `[M]`. In plain words, "iOS 14 campaign" means an app install campaign for people on iOS 14.5 or later, where Apple's tracking prompt limits measurement (module 09, sections 2.6 and 2.7).
+
+| Error or message | What it says | Reading `[I]` of what to do |
+|---|---|---|
+| 1870125 | App activity Custom Audiences cannot be used for inclusion when you create or edit an iOS 14 campaign | Remove the app activity audience from the inclusion targeting |
+| 1870141 | App connections cannot be used for iOS 14 campaigns because of iOS 14.5 changes | Remove app-connection targeting |
+| iOS apps only | iOS 14 campaigns can only promote iOS apps | Use a separate campaign for Android |
+| Ad account limit | Meta limits how many ad accounts can promote one app in iOS 14 campaigns (the number is not given) | Check the Apps section of Advertising settings |
+| iTunes app ID | An iOS 14 campaign requires an iTunes app ID | Enter the App Store ID |
+| Target cost | Target cost bid strategy is not available for iOS 14 campaigns | Use highest volume, optionally with a bid cap |
+| Objective | All iOS 14 campaigns must use the app installs objective | Choose it |
+| Buying type | To reach iOS 14 devices with app installs, the campaign buying type must be auction | Do not use reservation |
+| Deferred deep links | Not available for this ad because of Apple's iOS 14 policy | Use a standard deep link or none |
+| Ownership | App ownership must be verified before you create a campaign with that app ID | Verify the app |
+| Minimum days | A cost cap or ROAS goal needs a campaign scheduled for at least a minimum number of days (a placeholder in the page) | The Help Centre says to run for at least three days; see 2.14 |
+| Value optimisation | The value set must be turned on in Events Manager first | Turn it on there |
+
+Sources for this table: the error list `[M]`. A placeholder in the page text means Meta's page shows no number; do not assume one.
+
+**Editing ads and the rules that decide it.**
+
+- To edit ads in Ads Manager from a business Instagram account, that account must be linked to a Facebook Page `[M]`.
+- You need an ad account admin role, or an admin must give you admin or advertiser role. Anyone with advertiser or admin role can publish, edit or delete ads, including ads they did not create; people and roles are managed in ad account settings `[M]`. Changing a budget requires admin access `[M]`.
+- For ads about social issues, elections or politics, changing the ad disclaimer counts as a significant edit and restarts learning `[M]`.
+- Active Instagram ads can have budget or duration edited from the Instagram app or instagram.com. In the app: Professional dashboard, then Ad tools, then View Insights below the ad. On instagram.com: Dashboard, then Edit under Manage ads `[M]`. An active Instagram ad's budget can only be increased; to lower it, end the ad and create a new one `[M]`.
+- After you publish, a new ad is reviewed and shows the status PENDING_REVIEW, then ACTIVE once approved; pausing a campaign makes its ad sets and ads show CAMPAIGN_PAUSED `[M]`. For app campaigns, insert the link that matches the destination: website link, iOS deep link or Android deep link `[M]`.
+
+**What you need before you can edit an ad.**
+
+- **Page role.** To edit ads on a Facebook Page you must be a Page admin or have an admin assign you a Page role `[M]`. Changing the Page that represents an ad needs admin or advertiser permission `[M]`.
+- **Pixel permission.** You need permission to any pixel used in an ad before you can edit that ad; an admin can grant it `[M]`.
+- **Where the ad was made.** An ad created from Meta Business Suite or a Facebook Page cannot be edited, deleted or duplicated in Ads Manager; it must be handled in the tool where it was created `[M]`.
+- **Deleted post.** An ad that uses a Page post which was later deleted from the Page cannot be edited; you need a new ad or a different post `[M]`.
+- **Boosted content.** Once a post, story or reel is boosted, its ad goal, audience and creative cannot be changed `[M]`.
+
+**What can change after publishing.** Published and draft campaigns can both be edited, but after publishing only a short list of settings can be changed and most others are locked `[M]`. The page lists these as changeable: a campaign's name and spending limit; the currency amount of a budget (only while budget optimisation is off); an ad's name; an ad's creative (headline, text, image and call to action) `[M]`. The call-to-action button cannot be edited on any ad that uses an existing post `[M]`. If selected ad sets use different saved audiences, editing the audience creates a new audience `[M]`. Changes to a campaign can take up to 15 minutes to take effect, as 2.6.1 says for budgets `[M]`.
+
+Campaigns with more than 70 ad sets face limits on which edits can be made after publishing `[M]`. 2.6.2 already records that such a campaign cannot change its bid strategy or turn the campaign budget off.
+
+**API error: "Creative Must Provide enroll_status for Standard Enhancements".** On API v17.0 and later, this error means you must follow Meta's Standard Enhancements guide when creating the creative `[M]`. The sources give no more detail on what the field contains.
+
+**Ad recommendations webhook.** A **webhook** is a web address of yours that Meta calls when something happens. To receive ad recommendations this way, you make a subscription call with an app access token that registers the `ad_recommendations` field and sets your callback URL `[M]`. Meta then sends a verification GET request to the callback URL, and your endpoint must echo `hub.challenge`; otherwise the subscription does not succeed `[M]`.
+
+Sources: F590–F592, F594–F603, F621, F629, F679, F865–F869, F917, F918, F926–F929; F959, F989–F991, F1024–F1038, F1043, F1047.
+
+
+### 2.13 Profile visit and multidestination ads
+
+**What they are.** A [**profile visit ad**](14-glossary.md#profile-visit-ad) is an ad whose result is a visit to an Instagram profile (destination `INSTAGRAM_PROFILE`), a Facebook Page (destination `FACEBOOK_PAGE`), or either one chosen per person (destination `INSTAGRAM_PROFILE_AND_FACEBOOK_PAGE`) `[M]`. The either-one version is a [**multidestination ad**](14-glossary.md#multidestination-ad) in the profile-visit sense: Meta sends each clicker to the Instagram profile or Facebook Page it predicts that person is most likely to engage with `[M]`. Meta uses "multidestination" a second time for messaging ads (click to multidestination), where one ad lets people start a conversation in Messenger, WhatsApp or Instagram Direct, set by the destination `MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP` `[M]`. The two products share a name and billing rules, and differ in goal.
+
+**Why the bid and budget rules look the same.** All of these ad sets bill when the ad is shown, so `billing_event` must be `IMPRESSIONS` on every page read `[M]`. That is the same unit as the bid arithmetic in 2.1: the bid strategy turns your goal into a per-impression bid `[I]`.
+
+**Bid strategy and amount.** For click to Instagram, multidestination messaging and Facebook Page and Instagram profile visit ad sets, the allowed `bid_strategy` values are `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP` and `COST_CAP`. `bid_amount` is required for the bid cap and the cost cap `[M]`. The ROAS goal (`LOWEST_COST_WITH_MIN_ROAS`) is not on any of these lists. Reading `[I]`: for these ad types there is no documented way to set a Min ROAS goal, which fits their goals (conversations, profile visits) having no purchase value to defend. Example `[I]`: a profile visit ad set with `COST_CAP` and a `bid_amount` of 2.00 in account currency asks for about USD 2.00 per profile visit on average; with the bid cap the 2.00 would be the most paid per predicted visit.
+
+**Optimisation goal, objective and other required settings.**
+
+| Ad type | Allowed objective | Optimisation goal | Other required settings |
+|---|---|---|---|
+| Click to Instagram | `OUTCOME_ENGAGEMENT`, `OUTCOME_SALES` or `OUTCOME_TRAFFIC` | Not fixed on the page read | `destination_type` `INSTAGRAM_DIRECT`; `promoted_object.page_id`; `special_ad_categories` field required |
+| Click to multidestination (messaging) | Same three | `CONVERSATIONS` | `page_id`; WhatsApp needs a business number connected to the Page; Instagram needs a business account connected to the Page; special ad categories must be NONE or empty; default greeting "Hello! Can I get more info on this?" |
+| Facebook Page visit | `OUTCOME_ENGAGEMENT` or `OUTCOME_TRAFFIC` | `PROFILE_VISIT` when the objective is traffic; `PROFILE_AND_PAGE_ENGAGEMENT` when it is engagement | `destination_type` `FACEBOOK_PAGE`; call to action `VISIT_PROFILE` |
+| Instagram profile visit | `OUTCOME_ENGAGEMENT` or `OUTCOME_TRAFFIC` | As above | `destination_type` `INSTAGRAM_PROFILE`; Page must have a connected Instagram business account; call to action `VIEW_INSTAGRAM_PROFILE`; can be built from an existing Instagram post |
+| Multidestination profile visit | `OUTCOME_ENGAGEMENT` or `OUTCOME_TRAFFIC` | As above | `INSTAGRAM_PROFILE_AND_FACEBOOK_PAGE`; both calls to action; `asset_feed_spec` type `UNIFIED_PROFILE_VISIT_DESTINATION` |
+
+All are `[M]`. Special ad categories (housing, credit, employment, politics) are not supported for profile visit or multidestination ads, so the field must be NONE or an empty array `[M]`. Messaging multidestination creatives need `asset_feed_spec` type `DOF_MESSAGING_DESTINATION`, an `instagram_user_id`, and call-to-action entries matching the ad set destination `[M]`.
+
+**Budget limits.** The daily and lifetime rules of 2.6 apply: a budget above 0 in account currency; a daily budget only for ad sets longer than 24 hours; a lifetime budget needs an end time `[M]`. An active Instagram ad promoted from the app can have its budget increased but not decreased; to decrease it, end the ad and create a new one `[M]`. Which performance goal needs a bigger budget follows Meta's rule that some results cost more (a conversion costs more than a landing page view) `[M]`; for a profile visit goal the daily budget rule of about ten times the cost of the performance goal applies by extension `[I]`: at USD 0.50 per profile visit, about USD 5 a day.
+
+**Availability.** Creating profile visit ads through the Marketing API is in limited availability and rolling out gradually; advertisers without access can contact their Meta representative or create profile visit ads in Ads Manager `[M]`. Whether the budget and bid limits differ in Ads Manager is not stated.
+
+**Mistakes.** Using `bid_strategy` ROAS goal for these ad types; leaving `end_time` empty with a lifetime budget; setting a daily budget on a same-day flight; assuming "multidestination" always means messaging.
+
+**Fields shared by the profile visit pages.**
+
+| Level | Rule | Page it comes from |
+|---|---|---|
+| Campaign | `status` accepts PAUSED or ACTIVE. A PAUSED campaign pauses its active ad sets and ads, which then show the effective status CAMPAIGN_PAUSED `[M]` | Facebook Page visit and multidestination profile visit |
+| Ad set | `bid_strategy` is optional and is chosen to suit the advertiser's goals `[M]` | Facebook Page visit |
+| Ad set | If `start_time` is empty the ad set starts at the current time; if `status` is empty it is ACTIVE; allowed values are ACTIVE, PAUSED, DELETED, ARCHIVED `[M]` | Facebook Page visit |
+| Ad set | `promoted_object` must include `page_id`, the Page that receives the traffic `[M]` | Facebook Page visit |
+| Ad set | `targeting` is required `[M]` | Facebook Page visit |
+| Creative | `object_story_spec` must include the `page_id` (Facebook Page visit) or the `instagram_user_id`, the Instagram business account that receives the traffic (Instagram profile visit) `[M]` | both |
+| Creative | To reuse a Page post, `object_story_id` takes the form postOwnerID_postID `[M]` | Facebook Page visit |
+| Multidestination | Each `call_to_actions` entry needs a `type` and a `value` holding the destination link `[M]` | multidestination profile visit |
+| Ad | Needs a creative: an existing `creative_id` or a new creative with all required fields; `status` is required `[M]` | all |
+
+You also need permission to advertise for the Page you use, and images or videos must be uploaded to Meta servers before use `[M]`.
+
+Bid limits: `bid_strategy` is optional on the Facebook Page visit page, and the allowed values are the three listed under Bid strategy and amount. No page found gives a minimum or maximum bid, a default strategy or a cost goal range for profile visit or multidestination ads `[I]`.
+
+**Click-to-Instagram messaging ads.**
+
+- Allowed optimisation goals depend on the campaign objective: ENGAGEMENT can optimise for CONVERSATIONS or LINK_CLICKS; SALES for CONVERSATIONS, OFFSITE_CONVERSIONS, LINK_CLICKS, IMPRESSIONS or REACH; TRAFFIC for CONVERSATIONS, LANDING_PAGE_VIEWS, LINK_CLICKS, IMPRESSIONS, REACH or POST_ENGAGEMENT `[M]`.
+- The app user needs the permissions ads_management, pages_manage_ads, pages_read_engagement and pages_show_list; the creative needs `instagram_actor_id`, the Instagram Account ID `[M]`.
+- The greeting message is customised with `page_welcome_message` under `object_story_spec`; the greeting and automated response can use the placeholders user_first_name, user_last_name, user_full_name and page_name `[M]`.
+- When a post is used as an ad, the IABP ID can be given as `object_id` instead of `page_id` `[M]`.
+- An ad is published through the API by a POST to `/<AD_ID>` with status ACTIVE; if no ad set status is given it defaults to ACTIVE `[M]`.
+
+**Click-to-multidestination messaging ads.** Optimisation goals again depend on the objective. `start_time` defaults to the current time and ad set `status` to ACTIVE `[M]`. Inside `page_welcome_message`, icebreaker titles must be 80 characters or fewer, icebreaker responses 300 or fewer, and the message text 300 or fewer `[M]`. Each ad requires a creative (an existing `creative_id` or a new one with all required fields) `[M]`.
+
+Sources: F593, F617–F620, F697–F709, F770, F772, F870–F918; F950–F958, F960–F988.
+
+
+### 2.14 App campaigns on iOS 14.5 or later
+
+**What it is.** App campaigns for iOS 14.5 or later are app install campaigns where Apple's tracking prompt means Meta measures results with Aggregated Event Measurement or SKAdNetwork instead of individual tracking (module 09). This section collects the limits that touch bids and budgets.
+
+**Strategy and structure rules.** Meta's Help Centre recommends: use highest volume (lowest cost), optionally with a bid cap; if you use a cost cap, schedule ad sets for at least three days; use Advantage+ app campaign ads and an Advantage+ campaign budget, and test creative in other campaigns `[M]`. The developer error list adds that target cost is not available for iOS 14 campaigns, the objective must be app installs and the buying type auction (2.12) `[M]`. Sales, leads and app promotion campaigns have Advantage+ campaign budget on by default `[M]`. Standard limits for campaigns, ad sets and ads still apply to iOS 14+ audiences `[M]`.
+
+The pages differ in names, so one question is open: the Help Centre allows a cost cap with three days, while the developer list says target cost is unavailable. A developer page states that target_cost was deprecated from Marketing API v9, that cost cap is to be used instead, and that campaigns on target_cost were paused `[M]` ([source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/bid-strategy.md)). No page says target cost and cost cap are the same strategy, so read them as different `[I]`.
+
+**Account and campaign limits.**
+
+- Each app can have at most 24 campaigns for iOS 14+ app promotion `[M]`.
+- An account running iOS 14+ campaigns can also run campaigns for iOS 13.7 or earlier and for Android; the iOS 14+ changes do not apply to those people `[M]`.
+- You choose Aggregated Event Measurement or SKAdNetwork as the attribution method for iOS 14+ campaigns; create specific iOS 14+ campaigns when planning `[M]`.
+- If the app sends events server to server, SKAdNetwork events are not sent automatically: set up the SKAdNetwork API in Events Manager `[M]`.
+- The app must use Facebook SDK 8.0 or later and a minimum version of the measurement partner's SDK (no number on the page) `[M]`.
+- The ad account needs permission from the app owner to run app installs for that app, and must have access to every app and pixel promoted object used in cross-channel setups `[M]`. Repeat the subscribed-apps call once for each ad account that should send events `[M]`. Some accounts cannot yet create iOS 14 campaigns; Meta says permission is coming `[M]`.
+- Check running app campaigns in the Apps section of Advertising settings `[M]`.
+
+**Error conditions for iOS 14 campaigns.** Meta's iOS 14 error-code reference lists conditions that stop a campaign from saving or publishing `[M]`:
+
+| Condition | Rule |
+|---|---|
+| Campaign type | Cannot be changed after the campaign is published |
+| Store link | An iTunes URL is required |
+| Optimisation | All ad sets in one campaign must use the same ad delivery optimisation; link clicks optimisation is not supported |
+| Billing | App installs cannot be both the billing event and the delivery optimisation |
+| Size | A maximum of 5 ad sets in one campaign |
+| App | The app promoted in each ad set must be the app the campaign promotes |
+| Minimum version | iOS 14.0 is the earliest version allowed |
+| App events | App events optimisation needs app events set up in Events Manager first; a selected event must be set up as an available conversion event or chosen again there |
+| Measurement partner | Support for apps that use a third-party mobile measurement partner is still in progress |
+| Web events | Every domain must be associated with a pixel event pair and an ad before the ad can publish; if a published ad set's event is not set up on a domain, duplicate the ad set before choosing a new event |
+| Waiting time | After conversion events are updated and the ad is paused, the ad must wait 72 hours before it can run again |
+
+All of these are `[M]`. As of December 2026 the reference carries no dates for the individual rules.
+
+**The help page for iOS 14+ campaigns says something different about size.** Meta's Help Centre states that each iOS 14+ campaign can have only one optimisation type; that each Advantage+ app campaign can contain only one ad set with one fixed optimisation choice; that manual setup is not supported for these campaigns (only Advantage+ setup); and that only auction buying is available, not reservation buying `[M]`. It advises consolidating (grouping campaigns and ad sets, using an existing product catalogue, avoiding audience overlap, using placement asset customisation and working with Meta business partners) and warns that creating such a campaign may mean adjusting ad accounts, campaigns and ad sets `[M]`.
+
+The two pages disagree on the number of ad sets: the developer error reference says up to 5 per iOS 14 campaign, the Help Centre says one per Advantage+ app campaign. Neither page says which applies to which campaign type, so for an Advantage+ app campaign plan on one ad set and treat 5 as a ceiling from the error reference only `[I]`.
+
+**Website and app conversions counted together.** Meta's page on omnichannel conversion optimisation says that when one impression leads to a website conversion, an in-app conversion, or both, all of those conversions count as optimised events `[M]`. Set-up rules on the same page: every `custom_event_type` in the app and the pixel must be the same event; every object store URL must be associated with the app ID in the app settings at developers.facebook.com; an ad needs a `tracking_specs` entry, and its `pixel_id` and `application_id` must match those in `promoted_object`; ad creation needs a creative as an ID or a spec; only one of ios, ipad or iphone may appear in `platform_specs` `[M]`. For Advantage+ catalog ads, `template_url_spec` sets deep links and can use dynamic fields such as product URL or ID; manual upload ads use `omnichannel_link_spec`, whose web URL must equal the link in `link_data` and whose `application_id` must match the one in `omnichannel_object` inside `promoted_object` `[M]`. Advertisers must insert the link matching their destination: a website link, an iOS deep link or an Android deep link `[M]`. Support for the SUBSCRIBE and START_TRIAL events is still under consideration, not confirmed `[M]`.
+
+Sources: F596–F603, F611–F613, F621, F628–F630, F788, F919–F936; F938–F949, F992–F1005, F1055–F1062.
+
 
 ## 3. Practitioner evidence
 
@@ -596,7 +879,23 @@ Until the method is shown, the three write-ups are unreliable: they cover differ
 | A vendor (unnamed in the sources) | Cost controls cut cost 15% to 25% | Unsourced | Not supported; conflicts with the CTC audit |
 | CTC | Turning off ads over a cost threshold (stop-loss) had no discernible effect on account results | No sample for this finding | See 3.8 |
 
-Sources: F306–F323; F324–F330.
+**Cost caps, bid caps and minimum ROAS.** Practitioners mostly repeat the cautions in section 2 (a cap guarantees nothing) and add three kinds of new material: the CTC audit's headline numbers, bid-shock recipes for new ad sets, and advice on running creative tests under a ROAS goal. None of the new numbers comes from a randomised test.
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| AdManage (vendor), 2026-02-11 | A cost cap or bid cap guarantees neither cost per acquisition, profit nor full delivery; a hard cost goal can leave budget unspent; a restrictive bid cap cuts the auctions you can enter; raising the budget does not fix an unreachable goal and does not make a cap a spending limit; save settings and read delivery diagnostics before changing a cap; use a native experiment because duplicating a campaign is not randomised; log bid strategy, amount, budget, IDs and dates | Opinion, no sample | Agrees with 2.1, 2.2.3, 2.2.5 and 2.6.4 |
+| AdManage (vendor), 2026-02-11 | Do not change bids, audiences, creative and budget together and then credit one of them | Opinion | Agrees with the advice that "each is a separate test" |
+| agrowth.io (author), no date | Keep a manual bid cap at 3 to 5 times target CPA until the ad set gets past early auction resistance; then lower it in 10 to 15% steps, only while hourly spend stays above USD 10 an hour; run a new ad set on highest volume for its first 4 to 6 hours | Opinion; no data shown | Adds to section 2; Meta gives no formula for a first cap. Example `[I]`: a USD 25 target CPA gives a starting cap of USD 75 to 125; a USD 100 cap lowered once by 10 to 15% becomes USD 85 to 90 |
+| Strike Social (agency), updated August 2025 | If a cost cap must stay, raise it gradually, starting with +20% | Opinion; Instagram ads | Compatible with Meta's "increase or remove the cap"; the 20% is the author's. Example `[I]`: a USD 40 cap becomes USD 48 |
+| CTC (agency), 2026-08-06 | Study of USD 200 million across 253 accounts, March 2025 to July 2026, DTC ecommerce. Min ROAS campaigns delivered 96.5% of target weighted by spend, but 67% of accounts were more than 5% below target when measured one at a time. In one account an average bid of USD 78 gave about USD 108 per result under a cost per result goal. Bid cap delivered 123% of target in a USD 3 million subset, which the author calls a limitation. CTC then made bid cap its default | Self-reported; method partly published | These numbers are already in the table above; the new items are the account-by-account versus weighted split and the stated limitation |
+| CTC (agency), 2026-08-25 | In a sample of 320 Meta accounts from March to June 2026, Min ROAS landed within several points of target at portfolio scale. The author recommends Min ROAS and target ROAS as the starting point, and cost caps and cost-per-result bidding for specific situations, not as the base of a structure; account-level results vary | Agency view from its own portfolio | Same sample as the earlier CTC row in this section. The source calls this "the Meta study"; the figures come from CTC and the 320 accounts advertise on Meta. It does not contradict the 96.5% (several points of 100% is compatible with 96.5%) |
+| CTC author, 2026-08-06 | The cost per result goal does not adjust for the mix of order values in a catalogue, which the author links to its overshoot | Author explanation of the study; no test | Adds a mechanism. Illustration `[I]`: two purchases of USD 30 and USD 300 both cost USD 100 to win; a cost goal sees one result each, a ROAS goal sees ROAS 0.3 and 3.0 |
+| CTC author, 2026-08-25 | Worked example: with a need of 2.0 ROAS and an incrementality factor of 1.2, set the on-platform target near 1.8 | Worked example, not data | Check: 2.0 ÷ 1.2 is 1.67, not 1.8 `[I]`. Use 1.67 if you accept the author's method |
+| Jon Loomer, 2026-03-04 | Even when optimising for purchases, manual bid controls would likely cause very inconsistent delivery and results; they are most viable when the campaign optimises for purchases | Opinion; podcast; no data | Disagrees in tone with CTC's bid-cap default; Meta advises caution with bid caps too (2.2.5) |
+| Segwise (vendor blog), no date | In tROAS campaigns most new ads in a batch get almost no spend over a full month (operators report it, no sample). Test new creatives in a separate ABO (ad set budget optimisation, meaning each ad set has its own budget) campaign; never set a tROAS target on a testing campaign; use cost caps or cost-per-result goals for tests; add a winner as a new ad inside the existing tROAS ad set rather than rebuilding it; tROAS suits proven winners with variable order values or large catalogues, not discovery | Opinion; quotes Gencomm and Kynship | Adds practice not covered in section 2. Meta says adding an ad is a significant edit (2.8), so the "add a winner" step carries a learning cost |
+| Segwise (vendor blog), no date | Budget about USD 750 per creative concept for a purchase test at a USD 25 CPA aiming for 30 conversions; give testing 20 to 30% of spend; an overly strict tCPA or very high tROAS target can throttle bids and cut delivery (quoting Gencomm) | Author calculation, no own sample | Arithmetic checks: 25 × 30 = 750 `[I]`. The throttling statement agrees with Meta's note that a tight goal can stall delivery (2.2.7). Example `[I]`: 25% of a USD 10,000 month is USD 2,500 |
+
+Sources: F306–F323; F324–F330; F614, F616, F634–F664, F682, F683
 
 ### 3.2 Starting values, minimum volume and under-delivery
 
@@ -612,7 +911,20 @@ What the evidence amounts to: practitioners mostly repeat Meta's own rules (a go
 | TheOptimizer (vendor) | Set a bid cap with a 10% to 20% buffer above the maximum acceptable CPA | No data | Meta gives no formula; Meta's own example sets the cap 25% above its USD 40 loss threshold (USD 50) |
 | LeadEnforce and Vizup (vendors) | The daily budget should be at least 5 times the target cost per acquisition (example: USD 10 goal, USD 50 a day), which they attribute to Meta | Both vendors | Agrees with Meta's Help Centre rule for the cost per result goal (2.6.5) |
 
-Sources: F331–F333, F199, F334–F340, F186.
+**Starting values, audience size and under-delivery.** What the evidence amounts to: practitioners add numeric thresholds that Meta does not publish (audience floors, tracking scores, warm-up spend); none shows test data. Treat them as habits to test, not rules.
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Agrowth.io author (undated) `[P]` | Estimated audience under 100,000 triggers a bidding penalty; 50,000 is the absolute floor for hyper-niche offers, below which delivery halts; shrinking below 100,000 raises CPM 150% to 300% compared with broad targeting in the same country | Author claims, no data; standard conversion campaigns, and restricted offers for the 50,000 figure | No official page read gives an audience floor; section 2 says only that a small audience can limit delivery |
+| Same author `[P]` | Collect 20 to 30 micro-conversions on a higher-funnel event, then switch the ad set back to the main event | Method, no data | Partly agrees with Meta's option of a higher-funnel event (2.8) |
+| Same author `[P]` | 72-hour warm-up at USD 20 to USD 50 a day on a new or unverified account before higher spend | New or unverified accounts; no data | Not in any official page here |
+| Same author `[P]` | Event Match Quality below 6.0 is "critical" and triggers silent throttling; adding hashed email, hashed phone, fbc and fbp to an IP and user-agent setup lifts EMQ from about 4.2 to 8.5 or higher | Single example, no test data | Meta says better match quality gives better results, with no threshold |
+| growwithsakib author, 2026-06-11 `[P]` | Recommends EMQ above 7.0 before launch (the same article also cites 6.0) | Opinion | Meta sets no pre-launch EMQ threshold; this is advice, not a rule |
+| Triple Whale blog, 2026-02-06 (vendor) `[P]` | Do not overhaul tracking when EMQ falls only 0.5 to 1 point, especially if conversion volume and ROAS are normal | Opinion | Compatible; no official figure |
+| growwithsakib author, 2026-06-11 `[P]` | Audience of 500,000 to 2 million for standard campaigns | Opinion | No official figure |
+| AdManage (vendor), 2026-02-11 `[P]` | A test arm that spends little may not produce enough data to judge | Opinion | Agrees with the learning arithmetic (2.6.5) |
+| Jon Loomer podcast answer, 2026-03-04 `[P]` | A USD 10 cost per result goal does not guarantee reaching USD 10; if cost per purchase cannot be held at the goal, expect throttled delivery | Opinion, no data | Agrees with Meta that goals are not guarantees (2.2.3) |
+
+Sources: F331–F333, F199, F334–F340, F186; F1070–F1077, F1092, F1094, F1097, F1098, F1125
 
 ### 3.3 Value optimisation and value rules
 
@@ -629,7 +941,16 @@ What the evidence amounts to: no source read reports a measured result for value
 | A practitioner (cited by PPC Land) | The value-rules breakdown appears only for campaigns with rule sets applied; Meta has not published the full metric list | Not verified | Agrees with Meta's page that a breakdown by rule exists |
 | Flighted (vendor) | Highest value and ROAS goal need conversion value tracking | | Agrees |
 
-Sources: F341, F342, F157, F343–F346, F160, F347–F352, F137–F140, F353, F354.
+**Value goals and ROAS.**
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| CTC author, 2026-08-06 | A cost per result goal ignores the mix of order values, which the author ties to its overshoot | Author explanation | Adds a reason why a value-based goal can hit its target more closely; the argument in 2.3 (expected value per impression) points the same way `[I]` |
+| CTC author, 2026-08-25 | Incrementality worked example: 2.0 ROAS needed, factor 1.2, target "about 1.8" | Not tested data | Arithmetic gives 1.67 `[I]` |
+| growwithsakib.com (blog), 2026-06-11 | Some accounts saw ROAS fall 15 to 40% during the Andromeda rollout (Meta's ad-retrieval system update), which the author blames on attribution changes | Unsourced claim attributed to the platform; no sample | No Meta page read says this; treat as unverified |
+| PPC Land (trade press), 2026-09-23 | One unnamed advertiser's ROAS rose from 1.8 to 3.2 after merging three USD 50-a-day ad sets into one USD 150-a-day Advantage+ campaign | One account; period not stated | Consistent with Meta's advice to consolidate (2.8); one case only. The budget is unchanged in total (3 × 50 = 150 `[I]`) |
+
+Sources: F341, F342, F157, F343–F346, F160, F347–F352, F137–F140, F353, F354; F682–F685
 
 ### 3.4 Attribution setting and incremental attribution
 
@@ -649,7 +970,7 @@ Sources: F355, F356, F154, F357–F360, F155–F158, F343, F361–F365, F159, F3
 
 ### 3.5 Budgets, structure and scheduling
 
-What the evidence amounts to: opinion on when to give a campaign one pooled budget and when to fix budgets by ad set, minimum budgets quoted as rules of thumb, and untested scheduling frameworks. Meta gives no recommendation on budget type for scaling.
+What the evidence amounts to: opinion on when to give a campaign one pooled budget and when to fix budgets by ad set, minimum budgets quoted as rules of thumb, and untested scheduling frameworks. Meta's comparison page says who each budget type suits but does not name scaling (2.6.2).
 
 | Who and when | What they found or do | Conditions | Relation to section 2 |
 |---|---|---|---|
@@ -663,7 +984,15 @@ What the evidence amounts to: opinion on when to give a campaign one pooled budg
 | LeadEnforce (vendor) | A dayparting test framework: five time blocks (5 to 9am, 9am to 12pm, 12 to 5pm, 5 to 9pm, 9pm to 2am), duplicate campaigns limited to a block or time rules, fixed budget, creative and targeting, 7 to 14 days per variation; test weekdays against weekends, then single days | No measured result | A test design, not evidence |
 | Vizup and Loomer | Ad scheduling needs a lifetime budget | | Agrees with 2.7 |
 
-Sources: F369, F197, F370, F371, F198, F372, F199, F185, F373, F186, F363, F374, F217.
+**Budgets.**
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| agrowth.io (author), no date | Fresh or unverified accounts that launch campaigns with high daily budgets trigger Meta's automated risk filter | Author claim; no data | No Meta page read says this; it cannot be confirmed here |
+| Tripledart (agency), 2026-10-27 | For a saturated ad set, cut the daily budget to about 60 to 70% of the original to match what the audience can deliver | Opinion, FAQ-level, no sample | Not stated by Meta; example `[I]`: USD 100 becomes USD 60 to 70 |
+| AdManage (vendor), 2026-02-11, quoting Meta's guide | With Advantage+ campaign budget, set the bid strategy at campaign creation and enter the control amount in each ad set's Performance goal section | Quotes Meta; UI may change | Agrees with 2.2 |
+
+Sources: F369, F197, F370, F371, F198, F372, F199, F185, F373, F186, F363, F374, F217; F805–F807
 
 ### 3.6 Scaling and learning
 
@@ -683,7 +1012,29 @@ What the evidence amounts to: step sizes range from "a few percent" to "double",
 | Loomer, on the opportunity score | A recommendation to "consider increasing the budget" with a projection of 29% more conversions for advertisers who followed it over 28 days; no amount given | One account, undated | Meta says the score does not reflect performance |
 | Practitioner explanation | Doubling a daily budget overnight means bidding into more expensive auctions and reaching people further from the best converters, so cost per result often rises even without a learning reset | Untested | Consistent with 2.8 |
 
-Sources: F375, F376, F225, F226, F369, F377, F378, F227, F379–F386, F337, F387–F389, F229, F390–F394, F75, F395–F398.
+**Scaling, learning resets and tracking.**
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| growwithsakib.com (blog), 2026-06-11 | Each learning reset costs about 5 to 15% ROAS for the following week; learning-phase CPAs are typically 20 to 50% above post-learning averages; budget changes above 20% always reset; some accounts see resets below 20% after Andromeda; the April 2026 Andromeda update tightened what counts as a significant edit; pausing 7 or more days resets; raise budgets in 20% steps every 3 to 4 days and never more than 20% in one edit; Event Match Quality (EMQ) below 6.0 slows learning exit (the same article elsewhere recommends 7.0) | Opinion; no sample or source; self-contradictory on EMQ | Meta gives no percentage (module 2.8); the seven-day pause agrees; the rest is unsupported. Example `[I]`: 20% steps on USD 200 give USD 240, then USD 288 |
+| PPC Land (trade press), 2026-09-23 | Meta treats targeting, placement, optimisation event or bid strategy changes, a new ad, pausing over seven days, and large budget or bid changes as significant edits | Quotes Meta documentation; ad set level | Agrees with 2.8 |
+| Segwise (vendor blog), no date | Editing budget, audience or bid on a live ad set resets learning; moving a winning creative from a test campaign to a scaling campaign resets learning on both campaigns (quoting Kynship); about 50 optimisation events in 7 days exit learning | Opinion; the 50 quotes Meta guidance | The 50 agrees; "any edit resets" is stronger than Meta's size-dependent rule |
+| Strike Social (agency), updated August 2025 | Switch from a manual bid or cost cap to highest volume when ads are not delivering; significant edits to targeting, creative or bidding in learning reset it; about 50 events in 7 days to exit | Opinion; Instagram | Agrees with Meta's "increase or remove" advice for stalled caps |
+| Tripledart (agency), 2026-10-27 | Advantage+ bid strategy on prospecting campaigns caused 34.7% over-delivery when auction competition dropped, by widening the audience; over-delivery is fixed with bid or budget caps, under-delivery with audience expansion or creative refresh | Author's B2B software accounts; no sample size or period | Not stated by Meta; "Advantage+ bid strategy" is not a Meta strategy name (2.2) |
+| agrowth.io (author), no date | A deduplication error rate above 5% makes Meta discard server signals; event_id must match 100% between browser and server events; a browser-only pixel can lose up to 50% of conversion signals | Opinion; no data | Not stated by Meta in the pages read; the signal rules belong to [02-signals](02-signals.md) |
+| AdManage (vendor), 2026-02-11 | Log the bid strategy, control amount, budget, IDs, dates and every later change | Opinion | Agrees with the advice to "keep a dated change log" (3.6) |
+
+**Learning phase, creative testing and review (practitioner).** What the evidence amounts to: one case study and several unsourced timing claims; the learning threshold itself matches Meta's.
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| growwithsakib author, 2026-06-11, agency-reported `[P]` | A professional services client with 8 to 12 qualified leads a week ran a Landing Page View campaign to build a retargeting pool, then a Lead campaign to that pool; the warm pool converted at 12% to leads, gave 50+ leads a week, left learning in under a week, and cost per lead fell 40% | One client; region not given | Consistent with Meta's advice to use an easier event when volume is low (2.2.7); single case |
+| Same author `[P]` | Learning exit went from 4 to 7 days to 7 to 14 days after Andromeda (the author dates its global rollout to January 2026); Advantage+ Shopping exits in 3 to 5 days against 7 to 14 for manual | Opinion, no sample; the date has no source | Not stated in official pages here |
+| Same author `[P]` | AddToCart, InitiateCheckout and ViewContent events do not count toward a Purchase-optimised ad set's threshold | Opinion | Consistent with Meta counting only the optimised event `[I]` |
+| Same author `[P]` | For a GBP 40 target CPA a Purchase ad set needs about GBP 285 a day; frequency above 3 to 4 signals fatigue; 6 to 10 distinct creative concepts per campaign | Opinion | The GBP figure is (40 x 50) / 7 = 285.7 `[I]`, the same arithmetic as 2.6.5 |
+| Segwise author `[P]` | Cut a creative that shows nothing after 48 to 72 hours and USD 50 to USD 100 of spend; Kynship (quoted) cuts after two weeks; purchases are often only 1 to 5 percent of clicks, so purchase creatives get little signal | Opinion, no sample | Not in official pages here |
+| Strike Social author, article updated August 2025 `[P]` | Ad review usually takes up to 24 hours; request manual review after 48 hours; editing an ad under review resets review; widen a lookalike to 3% to 5% instead of 1%; a custom audience under 1,000 may be too small; check text over 20% of an image (an older Meta rule, unsourced); delivery starts within a few hours of approval | Instagram ads; opinion | Review time agrees with Meta's help pages; the rest has no official counterpart here |
+
+Sources: F375, F376, F225, F226, F369, F377, F378, F227, F379–F386, F337, F387–F389, F229, F390–F394, F75, F395–F398; F615, F837–F855; F1074, F1083–F1089, F1091, F1093, F1095, F1096, F1099–F1108
 
 ### 3.7 Pacing and bidding theory outside Meta
 
@@ -694,7 +1045,26 @@ What the evidence amounts to: academic papers show that budget pacing is a well-
 | Academic papers on multiplicative pacing (2017 and 2018; authors not named in the sources read) | Each buyer scales its bids by one pacing multiplier between 0 and 1, applied to every auction; an equilibrium exists; one equilibrium can be inefficient; finding the best one is hard (NP-hard); multiple equilibria are rare in random test cases | Not Meta's production system | A multiplier of 0.6 on a value of USD 40 per action would mean a bid of USD 24 in every auction `[I]`; Meta describes raising or lowering the bid auction by auction, which is compatible with this idea but not stated to be it |
 | Same literature | Bidders on real platforms use a proxy bidder, so per-auction incentive analysis does not apply directly | | Consistent with the system placing bids for you (2.1) |
 
-Sources: F399–F403.
+**Pacing alerts and spend variance.** One agency (Tripledart, a B2B software agency, article of 2026-10-27) describes a pacing practice. All numbers are from its own accounts and no sample size or period is given.
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Tripledart (agency), 2026-10-27 | Week-over-week spend variance was 37% for campaigns with unmonitored pacing and under 8% for accounts monitored by AI | Author's own accounts; sample not stated | Not stated by Meta; no control group |
+| Tripledart, 2026-10-27 | In one account after a 3-week audit, a weekly pacing report cut spend variance from 37% to under 8% within 7 days | One B2B software account | A single before-and-after; no control |
+| Tripledart, 2026-10-27 | In the same account the lookalike ad set took 60% of the prospecting budget and the interest-based ad set 40%, which campaign-level pacing hid | Two ad sets under one campaign | Consistent with Meta's statement that spend may concentrate on one ad set; Meta says judge at campaign level (2.6), so this practice disagrees in emphasis |
+| Tripledart, 2026-10-27 | Use a 15% spend-variance alert for daily checks and 10% for weekly roll-ups; trigger it only after three consecutive days over threshold | Opinion; no sample | The thresholds are the author's. Meta's daily flexibility is up to 75% either way (2.6), so a 15% daily alert will fire often unless the three-day rule is used `[I]`. Example: expected spend USD 1,000 a day, alert outside USD 850 to 1,150 |
+
+**Pacing seen in one account.** What the evidence amounts to: one agency's 30-day audit of a B2B software account (3 campaigns, USD 300 a day combined) shows pacing swinging both ways; the thresholds the agency draws from it are its own.
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| TripleDart (agency), 2026-10-27 `[P]` | Prospecting averaged USD 134.72 a day against a USD 100 budget; retargeting spent only USD 72.41 against USD 100 | 14 days; 3 campaigns, USD 300 a day | The overspend is consistent with the daily flexibility rule (up to 75% above the daily budget); retargeting spent USD 72.41 of USD 100, which is inside the lower side of the daily flexibility (2.6.1), though no official page explains why it under-spent `[I]` |
+| Same `[P]` | Week two total USD 1,460 against a USD 2,100 target (30% under); week three USD 2,808 (34% over) | Days 5-11 and 12-18 of a product launch | 7 x USD 300 = USD 2,100 `[I]`; 1,460 is 69.5% and 2,808 is 133.7% of it `[I]`. The rule in 2.6.1 is that a week never exceeds seven times the daily budget, so a 34% overshoot would conflict with it; the source does not explain the gap (see 5.1) |
+| Same `[P]` | Prospecting CPA went from USD 48 (week two) to USD 113 (week four) while spend ran over plan; CPM rose from USD 17.11 to USD 20.88 in week three | Same account | Illustrates Meta's statement that costs rise as cheap events are used up (2.9) |
+| Same `[P]` | Retargeting frequency reached 2.25 by week four while spend fell; the team cut retargeting from USD 100 to USD 60 a day and moved USD 40 a day to the lookalike ad set with the best CPA (USD 48) | Week four | An example of reallocating by hand what a campaign budget would do automatically |
+| Same, as the agency's rules `[P]` | Investigate a CPM rise above 20% over the trailing 7-day average; flag an ad set when weekly frequency rises more than 0.3 or CPM rises more than 20% week on week; retargeting frequency above 2.0 a week and prospecting above 2.5 signal saturation; track frequency per ad set because campaign averages hide an ad set at 2.5; review ad-set spend variance under 15% | Author's rules of thumb, no sample | No official thresholds exist |
+| Same `[P]` | In over 90% of audited cases under-delivery was caused by frequency above 2.0, narrow targeting or creative fatigue | Agency's own claim, sample not stated | Partly agrees with Meta's list of fatigue causes (2.2.7) |
+
+Sources: F399–F403; F859–F863; F1109–F1124
 
 ### 3.8 Automated rules
 
@@ -742,7 +1112,7 @@ Each row is a hypothesis, not advice. The tests in the third column are ours `[I
 | Author, date not given | In highest volume, the last dollar spent earns the lowest ROAS of the day, so manual bids must sit well below the average of the rest of the spend | Compare the ROAS of the final share of daily spend with the daily average | Consistent with Meta's statement that costs rise as cheap opportunities run out (2.2.1) |
 | Andrew Faris (vendor coaching), 2025-06 | Highest volume, bid cap and cost cap ask Meta to optimise for spend and purchase count; "Target ROAS" adds order value | Not a testable claim | Agrees in substance; "Target ROAS" is not a Meta name (Meta: ROAS goal) |
 | Andrew Faris, 2025-06 (second-hand) | Meta representatives said there is no audience overlap between highest-volume or cost-cap ad sets and "Target ROAS" campaigns; the author puts the overlap at under 10% | Check overlap with Meta's tools where available | Second-hand; Meta's pages in [01-system-model](01-system-model.md#210-overlap-fragmentation-and-ad-volume) say overlap exists between any of an advertiser's eligible ad sets |
-| Loomer (podcast), date not given | Cost and bid caps usually cause inconsistent delivery and questionable quality and rarely beat the algorithm | A native experiment; judge on quality of customers as well as count | Contradicts the claim that cost controls reliably help; no data |
+| Loomer (podcast), 2026-03-04 | Cost and bid caps usually cause inconsistent delivery and questionable quality and rarely beat the algorithm | A native experiment; judge on quality of customers as well as count | Contradicts the claim that cost controls reliably help; no data |
 | Creator videos | Caps need 90 days of stable data and USD 30,000 a month; premature caps stop winners spending; poor creative makes cost caps spend very little of a large budget; products priced above USD 5,000, or with 30-day conversion lag, struggle with cost caps; cost caps work best alongside top-of-funnel brand activity elsewhere | Not directly testable; compare account results by size | Conflicts with other accounts' results; Meta states no minimum history beyond the two weeks of cost history it advises |
 | A creator | Cost caps need a purchase Event Match Quality of 9.3 | Compare delivery of a capped ad set before and after an Event Match Quality (EMQ) improvement | [02-signals](02-signals.md) owns this: Meta's developer pages recommend 6.0 or higher and no page ties a score to cost caps |
 
@@ -758,6 +1128,10 @@ Each row is a hypothesis, not advice. The tests in the third column are ours `[I
 | Taylor Holiday (CTC), 2026-08-14 | Cold start: for a ROAS goal on 7-day click enter about 109% of the business ROAS target (2.00 becomes 2.18); for a cost per result goal enter about 61% of business CPA (a USD 50 goal becomes USD 30); with mixed or unknown attribution, 104% and 65%; after 5 qualified episodes and USD 5,000 of comparable spend, replace the cross-account factor with the account's own | Compare delivered cost per result against the target after four weeks | Opposite in direction to Meta's rule for the cost goal (Meta: above recent average); the author calibrates against a business target, not recent actuals |
 | Andrew Faris, 2024-08 and 2025-03 | Migrate from automatic bidding by cutting the auto budget 25% and launching a bid-cap campaign on the same budget with caps 50% above the true target, lowering the caps until they govern, then moving spend across; or relaunch auto ads at the same budget, set controls about 50% lower ROAS than hoped and move them toward the real value by 5% to 10% a day | Reproduce on one product | Not in Meta's pages; Meta's sequence is to build cost history first |
 | Author, date not given | Move a bid only when the business objective changes, not when a dashboard moves | Keep a change log | Consistent with Meta's seven-day advice |
+| Creator video "Inside The Ad Account: How To Do Creative Testing In 2026" `[S]` | Cost-based bidding (cost cap, bid cap) and value-based bidding (highest value, ROAS goal) each need their own campaign | Run one campaign per type for 14 days on the same product and compare delivery | Meta says all ad sets under Advantage+ campaign budget share one bid strategy, which partly agrees; nothing says to avoid mixing across campaigns |
+| Same video `[S]` | With cost controls running, set the campaign budget (CBO, campaign budget optimisation) 30 to 50% above the daily spend you are willing to pay; without cost controls, budgets can be scaled 20 to 30% safely, or 50 to 100% when targets are far exceeded | Compare outcomes of two step sizes on matched campaigns | Meta gives no step size (2.8). Example `[I]`: a wanted spend of USD 1,000 gives a budget of USD 1,300 to 1,500 |
+| Creator video "Why We Turned OFF Flexible Ads & Cost Caps in 2026" `[S]` | Cost caps, bid caps and maximise conversion value enter different auctions, giving horizontal scaling for accounts above USD 300,000 a month; run cost caps in a separate ad account to avoid conflicts with maximise-conversion-value campaigns; cost-cap-only strategies damaged about half of the accounts of eight-figure brands in the creator's audit; cost caps alongside maximise conversion value were said to take conversions and last-click credit | Split spend between two accounts and compare incremental results with a holdout | No Meta page says the strategies enter different auctions or that a separate account helps; the audit is the creator's own |
+| Creator video "Why We Turned OFF Flexible Ads & Cost Caps in 2026" `[S]` | Run cost caps in a separate ad account so they do not conflict with maximise-conversion campaigns | Compare delivery with the two campaign types in one versus two accounts | Not stated by Meta; the 24-campaign limit in 2.14 applies per app, not per account `[I]` |
 
 For a target CPA of USD 50, arithmetic on those proposals `[I]`: 61% gives USD 30.50; the "10% below target" cost cap gives USD 45; the "15% to 20% above" bid caps give USD 57.50 to 60; "1.2 to 1.5 times" (3.2) gives USD 60 to 75; "50% above" for a migration test gives USD 75.
 
@@ -765,7 +1139,7 @@ For a target CPA of USD 50, arithmetic on those proposals `[I]`: 61% gives USD 3
 
 | Who and when | Claim | How to test it | Relation to Meta's statements |
 |---|---|---|---|
-| Barry Hott, 2025-08-17 | A USD 10,000 daily budget can spend USD 17,500 or as little as USD 2,500 on one day and at most USD 70,000 in a week | Read daily spend over several weeks for an account | Meta's pages state the upper side (up to 75% above, weekly cap 7 times); no Meta page read states a lower bound |
+| Barry Hott, 2025-08-17 | A USD 10,000 daily budget can spend USD 17,500 or as little as USD 2,500 on one day and at most USD 70,000 in a week | Read daily spend over several weeks for an account | Meta's pages state both sides (up to 75% above or below the daily budget on a day, 2.6.1) and the weekly cap of 7 times; the USD 17,500 and USD 2,500 are those limits on USD 10,000 `[I]` |
 | Ben Radack, 2025-06-07 | Meta paces a daily budget evenly and so misses early-day auctions; an inflated budget lets it bid harder early | Compare the hourly spend curve before and after raising a campaign budget | Meta says the system bids to spend the average daily budget each day and may spend more on better days; the early-day claim is the author's |
 | Nishimura (Japanese post), 2025-06-18; a Threads post in Malay, undated | A budget change of 20% or more (or above about 20% after 2 to 3 days) resets learning; raise by 20% or less every 2 to 3 days | Raise budgets in a controlled sequence and watch for the "Learning" status | Meta gives no percentage; the examples are 1% and 900%; Loomer's reported USD 100 to 179 alert is a counter-example |
 | Phil Kiel, 2026-01-08 | Duplicating a winning campaign into several small campaigns splits the auctions so each competes with the others; scaling one campaign raised CPA from USD 19 to USD 40, which recovered over 3 to 5 days (about USD 30,000 a month) | Scale one campaign and duplicate another on a matched product | Meta recommends consolidating; opposite to the practitioner view in 3.6 |
@@ -778,6 +1152,12 @@ For a target CPA of USD 50, arithmetic on those proposals `[I]`: 61% gives USD 3
 | Rich Muskett, 2024-02-19 | A single very engaged ad blocked spend for others; moving from campaign budget to ad set budgets with dynamic creative let new ads spend | Split-test | Consistent with Meta's statement that ads are not delivered equally |
 | Creator videos | A budget up to USD 1,000,000 a day ("SIB strategy", the acronym is not defined in the source) wins auctions but risks about USD 20,000 of unprofitable overspend when tracking fails | Not advisable to test | Extreme and unverified |
 | Phil Kiel, 2025-11-28 | Hourly spend figures are revised upward later in the day (1 to 2pm USD 2,000 became USD 2,400; end-of-day spend 35% higher); check against API figures before scaling on hourly numbers | Compare the Ads Manager hourly view with the API at end of day | Reporting timing and data freshness are in [10-measurement](10-measurement.md) |
+| Creator video "Do Custom Audiences Still Work in Meta Ads 2026?" `[S]` | Fully Advantage+ campaigns require the budget at campaign level | Try to create one with ad set budgets | Agrees with Meta's default of campaign budget for sales campaigns |
+| Creator video on Advantage+ catalog `[S]` | Advantage+ catalog campaigns for sales use a campaign budget, a website location, maximum conversions and the purchase event | Follow the setup | Agrees; see module 07 |
+| Creator video on catalog setup (2025) `[S]` | Advantage+ shopping campaigns use one ad set and one campaign budget; manual campaigns allow several ad sets with separate budgets | Open both setups | Partly agrees; legacy shopping campaigns are being retired (module 03) |
+| Creator video on turning off Advantage+ audience in lead campaigns `[S]` | Keeping Advantage+ on in lead campaigns wastes budget on low-quality leads | Run leads with it on and off, judge by qualified leads | Meta says Advantage+ leads campaigns use Advantage+ budget, audience and placements by default and in early testing averaged 14% lower cost per lead and 10% lower cost per qualified lead than with it off (Meta claim, test conditions not given); the quality complaint is opinion |
+| Creator video "Inside The Ad Account..." `[S]` | Letting CBO spread budget across creatives did better than forcing spend with ABO or minimum ad set budgets | Same creatives, two budget structures | Agrees with Meta's description that distribution is by opportunity; compare the note in 2.6.2 that minimums are best effort |
+| Creator video "This NEW Meta Ads Strategy... (Post Andromeda)" `[S]` | A 30% testing and 70% scaling split failed after Andromeda because of data fragmentation and audience overlap; consolidating up to 32 to 50 active creatives into one CBO ad set improved learning and budget distribution | Same total budget, one structure versus two, compared for two weeks | Meta says too many active ads reduce delivery per ad and the hard limit is 50 ads per ad set (module 2.8); 32 to 50 sits near that limit |
 
 **Value rules (creator videos)**
 
@@ -786,7 +1166,32 @@ For a target CPA of USD 50, arithmetic on those proposals `[I]`: 61% gives USD 3
 | Creator videos, 2026 | Value rules bid higher for high-value segments without excluding lower-value audiences; may raise cost per result while raising total ROAS; stop the system chasing cheap low-quality conversions; favour locations with lower shipping cost or higher order value, and desktop users; the default increase is 50%; keep ad sets broad; they work better in direct-to-consumer than in lead generation; like Google Ads bid adjustments | A split test of a rule against none, with the same budget | Meta says more conversions may come from preferred audiences but cost per result may rise; the default adjustment on Meta's page is 1.0 (no change), not +50% |
 | Creator video | Value rule settings are at ad set level only, while account settings apply globally | Check the Ads Manager settings page | Meta's page says rule sets are saved on the ad account and attached to ad sets |
 
-Sources: F328, F329, F425–F474; F475–F545; F546.
+**ROAS and creative decisions (creator videos)**
+
+| Who and when | Claim | How to test it | Relation to Meta's statements |
+|---|---|---|---|
+| Creator video on Advantage+ audience `[S]` | Value rules change bidding for segments by raising or lowering conversion value without limiting who sees the ad | Compare delivery with and without a rule on one segment | Agrees with 2.4 |
+| Creator video on product sets `[S]` | Advantage+ catalog ads featuring specific product sets gave the highest ROAS | Run a product-set ad set and an all-products ad set on the same budget | Not stated by Meta |
+| Creator video "Inside The Ad Account..." `[S]` | In the creator's account Meta spent 4 times more on ads at 2.63 ROAS than on ads at 3.4 ROAS, because the lower-ROAS ads reached 61% new visitors at lower cost per thousand impressions | Split ad spend by new versus returning visitors and compare | Consistent with 2.2 of module 01 (the system optimises its own estimate, not your reported ROAS) `[I]` |
+| Creator video "Meta Spends More Budget on Your WORST Ads?" `[S]` | Turn off top-spending ads whose ROAS is more than 30% below the campaign average, unless their frequency is more than 30% below average; keep them on if ROAS is less than 30% below, unless frequency is more than 30% above. A test: turning off a 0.72-ROAS top ad raised account ROAS from 1.57 to 2.91 in two days; another, a 1.22-ROAS ad, lifted monthly campaign ROAS from 3.84 to 4.26 while spend rose | Apply the rule to matched campaigns, one with and one without it | Not stated by Meta. Example `[I]`: with a campaign average of 3.0, "30% below" means under 2.1. CTC reported that stop-loss rules had no discernible effect (module 3.8), which disagrees |
+| Creator video "The Meta Creative Testing Framework for 2026" `[S]` | Set an automated rule to flag a 15% ROAS drop to catch creative fatigue | Compare detection time with and without the rule | Compatible with the rule examples in 2.10 |
+| Creator video "This NEW Meta Ads Strategy Increased Our ROAS by 95%..." `[S]` | Switching from separate testing and scaling campaigns to one CBO campaign raised ROAS from 0.70 to 1.37 at equal spend, reported as 94.84% | Same budget, two structures, same period | Arithmetic: 1.37 ÷ 0.70 is +95.7%, not 94.84%, so the inputs are probably rounded `[I]`. Consistent with Meta's advice to consolidate |
+| Creator video "Meta Ads Case Study: Doubling ROAS in 2 Months..." `[S]` | Merging two ad accounts into one "doubled" ROAS from 16 to 30 while cutting spend by 25% | Not designed as a test | 16 to 30 is +87.5%, not a doubling `[I]`; single case |
+| Creator video "Why We Turned OFF Flexible Ads & Cost Caps in 2026" `[S]` | Cost caps run beside maximise conversion value take conversions and last-click credit | See 2.2 | Not stated by Meta |
+
+**Budgets, structure and testing (video claims)**
+
+| Who and when | Claim | How to test it | Relation to Meta's statements |
+|---|---|---|---|
+| Video on Advantage+ Audience, 2026 `[S]` | Value rules can raise bids 30% for ages 18-24 and lower them 20% for ages 45+ | Run a value rule set on one ad set against a control with the same budget; compare cost per result and value per result | Example values only; Meta's developer limits are in 2.3 and 3.3 |
+| Video with Jon Loomer on creative testing, 2026 `[S]` | Adding budget to winners with a low sample size will not keep the same performance rate | Raise the budget on a test winner by a small step and compare against its earlier cost over 7 days | Consistent with Meta's advice to scale gradually (2.8) |
+| Video on custom audiences, 2026 `[S]` | Spend no more than 1% to 2% of budget on Audience Network | Exclude Audience Network in one ad set and compare | No official share is stated here |
+| Video "Inside the Ad Account", 2026 `[S]` | One CBO (campaign budget) campaign per product or offer; raise the budget 100% to 200% if efficiency is double the target, at most 50% if it only meets target; forcing ABO (ad set budget) spend on creatives that CBO rejected failed in 100% of the presenter's tests | Two matched campaigns, one letting CBO choose and one forcing spend; same period | Meta gives no step size (2.8); the presenter's steps are far above the practitioner steps in 3.6 |
+| Video on Advantage custom audiences, 2026 `[S]` | Expanding 30-day website visitors raised conversions 14% and cost per lead 5% (still profitable); expanding a 2-year customer list raised conversions 41% and cost per lead 37% (unprofitable); turn expansion on only after the campaign is profitable | Expansion on/off on the same list for 14 days; compare cost per lead against the break-even cost | Single-presenter tests; see the audiences module |
+| Video on consolidation, 2026 `[S]` | Consolidating ad accounts raised purchases 32% and cut cost per purchase from USD 135 to USD 77 | Merge overlapping ad sets and compare 4 weeks before and after | Direction matches Meta's advice to combine ad sets (2.8); the 43% fall is `[I]` arithmetic from 135 to 77 |
+
+
+Sources: F328, F329, F425–F474; F475–F545; F546; F632, F633, F665–F669; F686–F696; F800–F804, F808–F812; F856, F857; F937; F1126–F1135
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -808,6 +1213,9 @@ Meta's AI business assistant was asked a set of T4 questions on 2026-11-30 and d
 | Same | A 1-day click setting counts and optimises for conversions within 1 day of a click; 7-day within 7 days; a 7-day window learns from slower decision-makers, a 1-day window favours quick actors; different ad sets may use different settings and results are added across them; compare settings shows 1-day click, 7-day click, 1-day view and 28-day click, with value goals offering only 1-day and 7-day click | Compare two ad sets with different windows | The 1-day versus 7-day mechanics are consistent with 2.5; Meta's page says results cannot be compared in the overview table across attribution models; the 28-day option is shown in comparison only |
 | Same | Budget scheduling raises a daily budget without putting delivery back into learning (citing a FAQ); budget scheduling works at campaign level with a campaign budget and ad set level otherwise; ad scheduling uses the viewer's or account's time zone | Raise a budget through scheduling and watch the status | No Meta FAQ text was read; see section 5 |
 | Same | Bid per impression = bid per estimated action × estimated action rate; total value uses the same three components | | Agrees with 2.1 |
+| Meta AI assistant `[A]` | Creative testing works only with highest volume; cost cap and bid cap are not supported for creative testing | Open the creative testing setup in Ads Manager with a cost cap on the ad set and see whether it is refused | No Meta page found says this; compare with Segwise in 3.1, who recommends cost caps for tests |
+| Meta AI assistant `[A]` | Budget type, amount and campaign budget on or off can be changed after creation | Edit a live campaign | Partly agrees; Meta's pages add a 2-hour wait and publish-first rule |
+| Meta AI assistant `[A]` | A high demand period's total budget cannot exceed 8 times the daily budget (USD 800 on USD 100); delivery can spend up to 75% above the daily budget on a day but averages to the daily budget over a week | Create a period above 8 times and read the error | Section 5.1 notes the 8-times figure and that it is unclear whether it includes the base budget; this answer does not settle that |
 
 Sources: F547–F559, F196, F221–F224, F560–F563, F116, F564–F576, F200, F577–F580, F213–F216, F581–F585 (all AI answers).
 
@@ -815,19 +1223,37 @@ Sources: F547–F559, F196, F221–F224, F560–F563, F116, F564–F576, F200, F
 
 ### 5.1 What Meta does not publish
 
-- **The pricing rule and the weights of total value.** Meta's current pages state no formula for what a winner pays and no weights for the auction score; the only formula is from 2020 (see [01-system-model](01-system-model.md#22-the-auction-and-total-value)). A Meta AI blog post describes total value as the product of bid, estimated action rate and ad quality `[E]`, while the 2020 explainer adds the quality term `[M]`; neither gives units, so it is not known which form describes the current system.
+- **The pricing rule and the weights of total value.** Meta's current pages state no formula for what a winner pays and no weights for the auction score; the only formula is from 2020 (see [01-system-model](01-system-model.md#22-the-auction-and-total-value)). A Meta AI blog post on the Variance Reduction System states that total value is the product of bid, estimated action rate and ad quality `[E]` ([source](https://ai.meta.com/blog/advertising-fairness-variance-reduction-system-vrs/)), while the 2020 explainer adds the quality term `[M]`; neither gives units, so it is not known which form describes the current system.
 - **Which pacing type each bid strategy uses.** Meta says each strategy uses a different type and does not say which.
 - **A numeric boundary for a significant budget or bid change.** Meta's examples are USD 100 to 101 and USD 100 to 1,000. No percentage is published. It is also not stated whether the data an ad set gathered before a significant edit is discarded.
 - **Whether a scheduled budget increase restarts learning.** No Meta page read answers it. A Meta FAQ is cited by the AI assistant but its text was not read.
-- **How a goal's average is kept.** Meta says the weekly average is what the strategy keeps near the goal; what happens at day level, and whether the average ever covers a different period, is not stated.
+- **How a goal's average is kept within a day.** A Meta page states that the ROAS goal keeps the weekly average near the goal over the campaign lifetime, that daily ROAS fluctuates, and that results should be judged on weekly averages after waiting at least 7 days following an adjustment `[M]` ([source](https://www.facebook.com/business/help/1113453135474912)). What the system does within a single day is not known.
 - **Which bid strategies accept value rules; the range for placement rules; how value rules behave in special ad categories.** The Help Centre page on value rules was not found; the developer page was read in full for the limits, but not for which bid strategies accept value rules or for the placement range.
 - **Incremental attribution.** The Help Centre article on eligibility, interaction with bid controls, whether results add across ad sets, how the estimate is calibrated and the launch date were not found. Whether the "incremental results" reporting metric and the "incremental attribution" model are one feature is not stated.
 - **A matrix of which bid strategy works with which objective, optimisation goal, conversion location and budget type in the Ads Manager interface.** The developer pages list constraints for campaign budgets only.
 - **A technical minimum budget.** Meta's pages read give two multipliers (5 times the goal; about 10 times the cost of the optimised action) but no minimum amount; the text of the "budget too low" warning is not verified.
 - **How budget scheduling interacts with the 75% daily flexibility, whether the 8-times period maximum includes the base budget, and what "full day or part of a day" means for refunds.**
-- **A scaling step size, a recommended budget type for scaling, a benchmark for cost per result, CPM or ROAS, or any controlled comparison of bid strategies.** Meta publishes none; all comparisons are vendor data or single accounts.
+- **A scaling step size, a budget type that Meta recommends for scaling (2.6.2 gives only who each type suits), a benchmark for cost per result, CPM or ROAS, or any controlled comparison of bid strategies.** Meta publishes none; all comparisons are vendor data or single accounts.
 - **When each rename happened** (lowest cost to highest volume; cost cap to cost per result goal; minimum ROAS to ROAS goal).
 - **How the algorithms in Meta Research publications relate to production.** The posts state none.
+- Error code 1860014: no text for it in the pages read; what triggers it is not known.
+- Some numbers behind the iOS 14 limits are not given on the pages read: a Meta page states that for a cost per result goal or ROAS goal delivering to iOS 14.5+ users, the ad set should be scheduled for at least three full days `[M]` ([source](https://en-gb.facebook.com/business/help/491846184627504)); still not given are the maximum number of ad accounts per app, the minimum measurement-partner SDK version, and the maximum iOS version.
+- No page read gives a recommended bid or budget for these ad types, or a cost benchmark for a profile visit.
+- No page read says whether a ROAS goal is available for them in Ads Manager; the developer lists omit it.
+- Which optimisation goal click to Instagram requires is not stated on the page read.
+- Whether target cost and cost cap are the same strategy under two names is not stated by Meta.
+- What "standard limits" means for iOS 14+ audiences is not spelled out on the page read.
+- Whether the 25% mid-week proration is current is unresolved (2.6).
+- Whether Meta's "lower side" of daily flexibility (25% to 175% of budget) applies to lifetime budgets is not stated.
+- No page found gives a minimum or maximum bid or a default strategy for profile visit and multidestination ads; the developer pages list the allowed bid strategies (2.13) and say that `bid_strategy` is optional.
+- The Meta developer error reference (up to 5 ad sets per iOS 14 campaign) and the Help Centre (one ad set per Advantage+ app campaign) disagree or apply to different campaign types; neither says which.
+- Support for iOS 14 campaigns with a third-party measurement partner, and for the SUBSCRIBE and START_TRIAL events, is described as in progress or under consideration; no date is given.
+- Meta's example of switching off an ad set (average cost per optimisation USD 2.50 rising to USD 2.73) gives too few figures to rebuild.
+- It is not stated whether "the currency amount can be changed only while budget optimisation is off" covers every edit path or only one editing screen.
+- The editing and iOS 14 pages carry no dates, so when these rules took effect is unknown.
+- Audience-size floors (100,000; 50,000), pre-launch EMQ thresholds, warm-up spend, the Andromeda rollout date and learning-exit times come from practitioners only; no Meta page found states them.
+- One agency audit reports a week at 134% of the weekly target, which conflicts with the weekly cap of seven times the daily budget; the source gives no explanation (it may mean the budgets changed during the week).
+- Meta does not publish how the daily and weekly spending limits are set for an account.
 
 Sources: T04 consolidated conflicts C1, C3, C5, C17, C18, C25; gaps G2, G3, G4, G5, G6, G7, G9, G10, G12; F230–F241; F375, F390 (learning threshold); F242.
 
@@ -835,7 +1261,7 @@ Sources: T04 consolidated conflicts C1, C3, C5, C17, C18, C25; gaps G2, G3, G4, 
 
 | Topic | One side | Other side | Status |
 |---|---|---|---|
-| Daily budget flexibility | 75% above, weekly cap 7 times (changelog, 2025-10-08; Help Centre mid-day rule) | 25% (undated developer page; the Help Centre's mid-week example) | The 75% is current; whether the mid-week Help example (which adds 25%) has been updated is not stated |
+| Daily budget flexibility | 75% above, weekly cap 7 times (changelog, 2025-10-08; Help Centre mid-day rule) | 25% (undated developer page; the Help Centre's mid-week example) | The 75% is current for ordinary days; the same undated Help Centre page that gives the mid-week example (which adds 25%) now also states 175% for a day, so it still does not settle whether 25% is current for mid-week changes (2.6.1) |
 | Names | Help Centre: cost per result goal, ROAS goal | Developer: `COST_CAP`, `LOWEST_COST_WITH_MIN_ROAS`; older names in practitioner and AI material | Same strategies; user-facing names are the Help Centre's |
 | ROAS goal range | 0.001 to 1,000.00 (Help Centre) | 0.01 to 1,000.0 (developer) | Check what Ads Manager accepts |
 | Value rule limits | 4 criteria per rule, +1 to 1,000%, −1 to 90% (developer) | 2 criteria (AI assistant, a creator, a trade article); placement range +300%/−50% (AI assistant); 6 sets per account (trade article, and the developer page read in full on 1 December 2026) against 20 (an earlier partial reading of the developer page); default +50% (creator) against 1.0 (developer) | Meta's page governs; the other figures are unconfirmed |
@@ -843,9 +1269,9 @@ Sources: T04 consolidated conflicts C1, C3, C5, C17, C18, C25; gaps G2, G3, G4, 
 | Value rules and special ad categories | Not available for housing, employment or financial ad sets (trade article) | The older bid multipliers page restricts several bid adjustments in US housing, employment and credit ads | Scope open |
 | Budget change that resets learning | No percentage (Meta); 20% (practitioners, an AI answer); USD 100 to 179 shown without re-entering learning (one community alert) | Loomer: a budget increase on a high-performing ad set no longer restarts learning | No measured threshold exists |
 | Learning threshold wording | About 50 results in the week after the last significant edit (Help Centre, used in this module) | About 50 conversions a week as the minimum for predicting conversions; 50 to 100 or more a week works best for cost and ROAS goals (also Help Centre) | Both are Meta statements about different things; neither is a pass/fail rule |
-| Incremental results versus incremental attribution | A reporting metric (Meta) | An optimisation setting (Meta) | Probably two features; not confirmed |
+| Incremental results versus incremental attribution | A reporting metric (Meta) | An optimisation setting (Meta) | Meta's attribution dialog describes incremental attribution as optimisation and reporting based on predicted incremental conversions (2.5); whether it is separate from the incremental results metric is still not stated |
 | Ad set budget sharing | Up to 20% shared | A 75% figure in the same page's example | Different features: 20% is what is shared, 75% is the daily flexibility |
-| Turning on budget sharing mid-flight | A listed feature | "Not supported" in a later section of the same page | Unsupported until Meta confirms |
+| Turning on budget sharing mid-flight | A listed feature | "Not supported" in a later section of the same page | A Meta page states that turning it off mid-flight is supported and turning it on is listed as not supported (2.6.3) |
 | Ad scheduling and `day_parting` | `day_parting` is the campaign-budget pacing option, also called ad scheduling | Ad scheduling on the same page is individual start and end times | Terminology unresolved |
 | Rebalance rule types | Four listed (EVEN, PROPORTIONAL, NO_PAUSE_PROPORTIONAL, MATCHED_ONLY_PROPORTIONAL) | The page's example uses INVERSE_PROPORTIONAL | Use the listed four until Meta confirms |
 | Cost control choice | Meta: use the cost per result goal | CTC and other practitioners: bid caps | A real disagreement; Meta's pages state the reverse of the practitioners |
@@ -857,11 +1283,10 @@ Sources: T04 consolidated conflicts C1, C3, C5, C6, C7, C11, C12, C14, C15, C20,
 
 ### 5.3 Items waiting for verification
 
-- Changes reported by CTC and not confirmed on any Meta page read: ad-set placement and platform exclusions removed on 2026-08-21; Threads added as a default placement on 2026-10-19 (with value rules able to reduce Threads bids by up to 90%); an agentic assistant in Ads Manager announced 2026-10-07; location fees on European placements from July 2026 `[P]`.
+- Changes reported by CTC and not confirmed on any Meta page read: the exact date of the ad-set placement change (2026-08-21; Meta's pages state a gradual rollout during 2026, see 2.11); Threads added as a default placement on 2026-10-19 (with value rules able to reduce Threads bids by up to 90%); an agentic assistant in Ads Manager announced 2026-10-07; location fees on European placements from July 2026 `[P]`.
 - A per-ad budget with an "Ensure delivery of this ad" option, reported from June 2026 by one agency, with no launch date given `[P]`.
 - Meta's reported claim of 12% higher ROAS for "maximise value" goals (June 2025 coverage), not read.
 - The statement attributed to Meta that value rules can raise cost per result by 20% to 1,000%: not in the value rules page read; the page's warning is only that cost per result may rise.
-- A lifetime-budget rule attributed to Meta by one practitioner: a new lifetime amount must be at least the amount spent plus 10% of the last two days' spend; not read on a Meta page.
 - Loomer's statement that Meta predicts about 10 optimised actions a day; the 10 a day is not on a Meta page read.
 - Whether ad scheduling credits conversions outside the scheduled hours (a search snippet only).
 - Meta's own name "Capped Inflated Budget Strategy" and the "liquidity" idea, both used by authors, not found on a Meta page.
@@ -903,11 +1328,70 @@ Sources: T04 consolidated unverified claims U2, U6, U7, U8, U9, U13, U14, U16, U
 **10.** An agency reports that cost per result goals delivered 140% of target across 253 accounts. Why should you not plan around "cost goals overshoot by 40%"?
 *Answer:* It is the same firm's three write-ups giving different samples and results (140%, 164.1%, "less than half the time"), self-reported, with the method only partly published; it also changes with the attribution basis (164.1% became 116.5% when the same episodes were re-scored with 1-day view). It shows that averages are not guaranteed and that account spread is wide, not a reliable rate (3.1).
 
+**11.** A day's spend on a USD 100 daily budget lands at USD 30. Is that a fault by itself, and what should you judge instead?
+*Answer:* Not by itself. Meta says daily spend may vary up to 75% above or below the daily budget, so USD 25 to USD 175 is possible. Judge the week against the weekly cap of 7 times the daily budget.
+
+**12.** With a USD 100 daily budget and budget sharing at 20%, what are the daily and weekly caps?
+*Answer:* Up to USD 210 a day, from (100 + 20) × 1.75, and up to USD 840 a week, from (100 + 20) × 7.
+
+**13.** An ad set has had 5 optimisation events since its last significant edit. Should you copy its cost per result into a cost cap?
+*Answer:* Not yet. Meta says to wait for about 50 events since the last significant edit. With few events, one more event moves the average a lot, so the cap could sit far from the real cost.
+
+**14.** Which bid strategies can you use with cross-channel conversion optimisation, and which can you not?
+*Answer:* Only highest volume and bid cap. The cost cap and the ROAS goal are not listed for it.
+
+**15.** You are at 21:00 and want to double a daily budget. Why is that a poor time?
+*Answer:* Meta's own example says doubling at 22:00 leaves the system only two hours to spend the increase. Make budget changes early in the day and judge the day after.
+
+**16.** Why can switching off the ad set that looks most expensive raise the campaign's average cost per optimisation event?
+*Answer:* An ad set's average hides the cheap events it also buys first. Removing it removes those events, and the budget is pushed onto dearer events elsewhere. In Meta's example the average rises from USD 2.50 to USD 2.73.
+
 ## 7. Connects to
 
 - [01-system-model](01-system-model.md): the bid per impression (bid × estimated action rate) is the auction's advertiser value; pacing, the 75% flexibility and the learning threshold set the limits within which every setting in this module works.
-- [03-campaign-structure](03-campaign-structure.md): how many ad sets a budget can support (2.6.5), Advantage+ campaign budget against ad set budgets, the retirement stages of legacy campaigns and the existing-customer budget cap.
+- [03-campaign-structure](03-campaign-structure.md): how many ad sets a budget can support (2.6.5), Advantage+ campaign budget against ad set budgets, the retirement stages of legacy campaigns and the existing-customer budget cap; cross-channel conversion optimisation and multidestination ads (2.2, 2.13).
 - [10-measurement](10-measurement.md): attribution windows and the March 2026 redefinition, Compare attribution settings, incremental attribution and Conversion Lift; what a cost per result or ROAS figure means before you set a goal on it.
 - [11-diagnostics](11-diagnostics.md): under-delivery, learning limited, how long to wait, and scaling checks; the numbers in 3.6 are the practitioner side of those diagnoses.
 - [12-playbooks](12-playbooks.md): which strategy and budget approach to start with for a given business, and peak-season budget plans.
-- [02-signals](02-signals.md), [08-leads-messaging](08-leads-messaging.md), [09-app](09-app.md): value optimisation depends on the quality of the value sent (02) and on the lead and app rules (08, 09).
+- [02-signals](02-signals.md), [08-leads-messaging](08-leads-messaging.md), [09-app](09-app.md): value optimisation depends on the quality of the value sent (02) and on the lead and app rules (08, 09). iOS 14.5 or later app campaigns (09, sections 2.6 and 2.7) are applied in 2.12 and 2.14, messaging and multidestination ads (08) in 2.13, and the event match and deduplication rules (02) sit behind the practitioner tracking claims.
+- [14-glossary](14-glossary.md): definitions of the terms, including Min ROAS, multidestination ad and profile visit ad.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/04-bidding-budget.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.6.1, 5.2 | The Help Centre mid-week example (25% extra) "probably predates" the 75% change, and the current mid-week figure is not confirmed | The same undated page now also states 175% for a day and up to 25% mid-week proration together, so it still cannot settle whether 25% is current for mid-week changes; 25% is treated as the stated mid-week figure and 75% as the figure for ordinary days | F733 |
+| 4.1 (Barry Hott row) | "no Meta page read states a lower bound" for daily spend | A Meta Help Centre page says spend on a day may vary up to 75% above or below the daily budget (2.6.1) | F774 |
+| 2.6.2, 3.5, 5.1 | Meta gives no recommendation on which budget type to use for scaling | A Meta comparison page says who each budget type suits (2.6.2); it does not name scaling | F626, F779–F782, F785 |
+| 2.6.3, 5.2 | Turning on budget sharing mid-flight is listed as a feature and also as not supported, so it is unsupported until Meta confirms it | A Meta page states that budget sharing is enabled at campaign creation, that turning it off mid-flight is supported and that turning it on mid-flight is listed as not supported | [source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing.md) |
+| 4.1 (Loomer row) | Loomer, podcast, "date not given" | Dated 2026-03-04; he sees manual bid controls as most viable when the campaign optimises for purchases (3.1) | F652–F655 |
+| 5.1 | How a goal's average is kept: what happens at day level, and whether the average covers a different period, is not stated | A Meta page states that the ROAS goal keeps the weekly average near the goal over the campaign lifetime, that daily ROAS fluctuates, and that results should be judged on weekly averages after waiting at least 7 days; what the system does within a single day is still not known | [source](https://www.facebook.com/business/help/1113453135474912) |
+| 5.2 | Incremental results versus incremental attribution: "Probably two features; not confirmed" | The attribution dialog in Ads Manager says incremental attribution enables optimisation and reporting based on incremental conversions that models predict (seen on the screen; no public page found); whether it is separate from the incremental results metric is still not stated | Ads Manager dialog (2.5) |
+| 5.3, 2.11 | Ad-set placement removal on 2026-08-21 was reported only by CTC and not confirmed on a Meta page | Meta pages state a gradual rollout during 2026: Leads, App promotion and Sales campaigns default to Advantage+ placements and ad sets no longer offer placement selection; Awareness, Traffic and Engagement still allow it. The exact date and the Threads, assistant and location-fee items are still unconfirmed | [source](https://www.facebook.com/business/help/175741192481247), [source](https://www.facebook.com/business/help/196554084569964) |
+| 5.3, 2.6.1 | A lifetime-budget rule (new amount at least the amount spent plus 10% of the last two days' spend) came from a practitioner and was "not read on a Meta page" | A Meta Help Centre page states the rule (2.6.1) | [source](https://en-gb.facebook.com/business/help/203183363050448) |
+
+**Added** (nothing else earlier is replaced).
+
+None of the Meta pages read shows a publication date, so the first column says "undated" for them. They were read on 5 December 2026, a few days after the module's first check, so "new" here means "not yet in the module", not "changed this week".
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| Undated Meta Help Centre page, read 2026-12-05 | One page now states, side by side, the daily cap of 175% of the daily budget, the weekly cap of 7 times the daily budget, up to 210% a day with budget sharing, and a mid-week proration of up to 25% of the daily budget. Another page says daily spend may vary up to 75% above or below the daily budget. Until then no Meta page gave the lower side | 2.6.1, 2.6.3, 5.2 | `[M]` |
+| Undated, read 2026-12-05 | Advantage+ campaign budget has further rules: publish first, wait 2 hours before switching off, one budget type and one bid strategy across ad sets, up to 200 ad sets, switched on by default for sales, leads and app promotion | 2.6.2 | `[M]` |
+| Undated developer pages, read 2026-12-05 | Daily budgets through the API need an ad set longer than 24 hours when an end time is set; lifetime budgets need an end time | 2.6.1 | `[M]` |
+| Undated Help Centre page, read 2026-12-05 | Before setting a cost cap from the cost per optimisation event, wait for about 50 events since the last significant edit | 2.2.3 | `[M]` |
+| Undated developer pages, read 2026-12-05 | Cross-channel conversion optimisation accepts only highest volume and bid cap | 2.2, 2.3 | `[M]` |
+| Undated developer pages, read 2026-12-05 | New (section 2.13): profile visit and multidestination ads list only three bid strategies (no ROAS goal), bill on impressions, and Marketing API creation of profile visit ads is in limited availability | 2.13 | `[M]` |
+| Undated developer error list, read 2026-12-05 | Full list of iOS 14 campaign errors and the account and app limits behind them | 2.12, 2.14 | `[M]` |
+| 2026-03-04 | Jon Loomer dates his view that manual bid controls give inconsistent delivery and sees them as most viable for purchase campaigns | 2.2, 4.1 | `[P]` |
+| 2026-08-25 | CTC recommends Min ROAS and target ROAS as the starting point for Meta and Google, and says cost caps suit specific situations | 2.2, 3.1 | `[P]` |
+| 2026-10-27 | A B2B software agency publishes pacing alert thresholds (15% daily, 10% weekly, three days in a row) | 2.9, 3.7 | `[P]` |
+
+Sources: F593–F599, F602–F608, F631, F651–F655, F670–F672, F697–F700, F710, F730–F738, F753–F755, F762–F769, F774, F859–F863, F930
+
