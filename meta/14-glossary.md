@@ -807,7 +807,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Conversation turn
 **In plain words:** One round of a chat, a record holding the turn's timing, status and the model and tool-call steps the agent ran before responding.
 **Precisely:** `[M]`
-**Home:** [13-policy-privacy-update](13-policy-privacy-update.md)
+**Home:** [13-policy-privacy](13-policy-privacy.md)
 
 <a id="conversion"></a>
 ### Conversion
@@ -1043,7 +1043,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Data processing options
 **In plain words:** The parameter that carries the Limited Data Use choice, whose only accepted value is `LDU`, optionally with a country field and a state field.
 **Precisely:** `[M]`
-**Home:** [13-policy-privacy-update](13-policy-privacy-update.md)
+**Home:** [13-policy-privacy](13-policy-privacy.md)
 
 <a id="data-retention"></a>
 ### Data retention
@@ -1281,7 +1281,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Feed verification
 **In plain words:** A way for a partner to see what content appeared next to an advertiser's ads, through Meta's brand safety and suitability APIs, so the advertiser can judge brand suitability.
 **Precisely:** `[M]` `[I]`
-**Home:** [13-policy-privacy-update](13-policy-privacy-update.md)
+**Home:** [13-policy-privacy](13-policy-privacy.md)
 
 <a id="first-party-cookie"></a>
 ### First-party cookie
