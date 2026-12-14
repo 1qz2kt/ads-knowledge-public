@@ -933,7 +933,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Country feed
 **In plain words:** An extra feed that overrides certain main-feed fields, such as price, title and description, for viewers in one country.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="cpc"></a>
 ### CPC
@@ -1543,7 +1543,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Language feed
 **In plain words:** An extra feed that overrides certain main-feed fields for viewers who use one language.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="lead"></a>
 ### Lead
@@ -1855,7 +1855,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Offers integration
 **In plain words:** The way a platform partner sends sellers' discounts to Meta so they show on Meta's shopping surfaces and flow correctly through orders.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="omnichannel-ads"></a>
 ### Omnichannel ads
@@ -2148,7 +2148,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Quantity to sell
 **In plain words:** The number of units of a product that Meta may sell for you, held in the `quantity_to_sell_on_facebook` field, which replaces the older `inventory` field.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 ## R
 
@@ -2246,7 +2246,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Review feed
 **In plain words:** A file in which a platform or seller sends customer product reviews to Meta so they can show on the shop.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="roas"></a>
 ### ROAS
@@ -2542,7 +2542,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Value optimisation for profit
 **In plain words:** Telling Meta how much profit each product makes, through a margin per product in the catalog feed, so that delivery aims at profit rather than revenue.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="value-rule"></a>
 ### Value rule
