@@ -1651,7 +1651,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Local ads
 **In plain words:** Ads that promote a physical business to people near it, targeting a radius around a location.
 **Precisely:** `[M]`
-**Home:** [05-audiences-update](05-audiences-update.md)
+**Home:** [05-audiences](05-audiences.md)
 
 <a id="lookalike-audience"></a>
 ### Lookalike audience
@@ -2398,7 +2398,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Special ad audience
 **In plain words:** An audience made from a source audience for ads in a special ad category; new ones can no longer be created since 25 August 2022.
 **Precisely:** `[M]`
-**Home:** [05-audiences-update](05-audiences-update.md)
+**Home:** [05-audiences](05-audiences.md)
 
 <a id="special-ad-category"></a>
 ### Special ad category
@@ -2508,7 +2508,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Topic exclusion
 **In plain words:** A control that keeps ads away from content on chosen subjects.
 **Precisely:** It covers four topics and applies only at ad account level. [M]
-**Home:** [22-placements-brand-safety](22-placements-brand-safety.md) · **Also in:** [05-audiences-update](05-audiences-update.md)
+**Home:** [22-placements-brand-safety](22-placements-brand-safety.md) · **Also in:** [05-audiences](05-audiences.md)
 
 <a id="total-value"></a>
 ### Total value
