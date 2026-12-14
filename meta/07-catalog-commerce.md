@@ -136,7 +136,7 @@ Meta's Help Centre lists these as required for every product: `id`, `title`, `de
 | `id` | Unique, SKU preferred, case-sensitive, up to 100 characters, different from any `item_group_id`. For catalog ads it must exactly match the content ID in the Pixel code `[M]` |
 | `title` | Up to 200 characters; Meta recommends under 65 to avoid cut-off. No promotional words ("Sale", "Free delivery"), no subjective phrases ("Bestseller"), numerals not words, no all-caps `[M]` |
 | `description` | Plain text, 30 to 9,999 characters, no links, no all-caps, different from and longer than the title, only product information `[M]` |
-| `rich_text_description` | Optional HTML subset (p, b, i, ul, li); shown in Shops, not supported in ads; a plain `description` is still required as fallback. Limit: 9,999 bytes after sanitising, counting markup and entities (bytes, not characters); HTML that cannot be parsed is rejected `[M]` |
+| `rich_text_description` | Optional HTML subset (p, b, i, ul, li); shown in Shops, not supported in ads; a plain `description` is still required as fallback. Limit: 9,999 bytes after sanitising, counting markup and entities (bytes, not characters; a later check of Meta's pages still lists the units as not known, see section 5); HTML that cannot be parsed is rejected `[M]` |
 | `availability` | Developer reference: `in stock`, `out of stock` or `preorder` (preorder only for integrations eligible for preorders); the Help Centre lists `in stock` and `out of stock` `[M]` |
 | `condition` | Developer reference: `new`, `refurbished`, `used`, `used_like_new`, `used_good`, `used_fair`, `cpo` and `open_box_new`; the Help Centre lists `new`, `refurbished` and `used` `[M]` |
 | `price` | Number, space, three-letter ISO 4217 currency code, full stop as decimal separator, no symbol (for example `9.99 USD`). One currency per data file `[M]` |
@@ -233,7 +233,7 @@ Because one GPC ID can have two rows, the mapping cannot be applied blindly: che
 
 **Country feeds and language feeds.**
 
-**What they are.** A **main feed** holds each product's default data. A [**country feed**](14-glossary.md#country-feed) is an extra feed that overrides certain main-feed fields, such as price, title and description, for viewers in one country. A [**language feed**](14-glossary.md#language-feed) does the same for viewers who use one language. A data feed may contain only one currency, so other currencies need a country or language feed `[M]`. After a base catalog exists, you can upload these feeds with alternate product data `[M]`. Separate per-country or per-language catalogs can be merged by importing their country and language information or by uploading country and language feeds `[M]`.
+**What they are.** A **main feed** holds each product's default data. A [**country feed**](14-glossary.md#country-feed) is an extra feed that overrides certain main-feed fields, such as price, title and description, for viewers in one country. A [**language feed**](14-glossary.md#language-feed) does the same for viewers who use one language, according to one Meta page; the localisation rule in 2.2.4 says price, sale price, status and availability may be given only in a country feed, so Meta's pages differ on what a language feed can override. A data feed may contain only one currency, so other currencies need a country or language feed `[M]`. After a base catalog exists, you can upload these feeds with alternate product data `[M]`. Separate per-country or per-language catalogs can be merged by importing their country and language information or by uploading country and language feeds `[M]`.
 
 **Why it works this way.** Every product in the catalog is one row in the main feed. Localised data cannot be a second product row, because that would split the product's event history `[I]`. So an override feed holds only the fields that differ and is attached to the main row by the content ID: each product needs the same content ID in the main feed and in its country or language feed, and matching IDs pair each product with its localised data `[M]`.
 
@@ -297,8 +297,8 @@ Worked example `[I]`: a feed refreshes hourly and a product sells about 6 units 
 For seller-initiated order cancellations, set `restock_items` in the cancellations API to restock the product `[M]`.
 
 **Limits stated by the developer field reference.** The developer field reference gives these `[M]`:
-- **Additional images:** up to 50 additional image URLs per item, separated by commas or spaces. The main image must be a JPEG or PNG of at least 500 x 500 pixels and under 8 MB.
-- **`rich_text_description`:** the limit is 9,999 bytes after sanitising, counting markup and entities (so it is bytes, not characters). HTML that cannot be parsed, has no body or is too large after sanitising is rejected with an error. The sanitiser removes `aside`, `img`, `hr`, `meta`, `script` and `style` elements and warns you.
+- **Additional images:** up to 50 additional image URLs per item according to the developer field reference, separated by commas or spaces (two other Meta pages say 10 and 20; see the field table above and section 5). The main image must be a JPEG or PNG of at least 500 x 500 pixels and under 8 MB.
+- **`rich_text_description`:** the limit is 9,999 bytes after sanitising, counting markup and entities (so it is bytes, not characters, according to the developer field reference; a later check of Meta's pages still lists the units as not known, section 5). HTML that cannot be parsed, has no body or is too large after sanitising is rejected with an error. The sanitiser removes `aside`, `img`, `hr`, `meta`, `script` and `style` elements and warns you.
 - **`availability`:** `in stock`, `out of stock` or `preorder` (preorder only for integrations eligible for preorders).
 - **`condition`:** `new`, `refurbished`, `used`, `used_like_new`, `used_good`, `used_fair`, `cpo` and `open_box_new`.
 
@@ -351,7 +351,7 @@ Mistake to avoid: assuming a blank cell reverses an earlier setting. For `disabl
 | Rule | Value |
 |---|---|
 | Items per Batch API request | At most 5,000 |
-| Batch API calls | Up to 100 calls per hour, up to 5,000 items |
+| Batch API calls | Up to 100 calls per hour, up to 5,000 items (stated in the pages this table is taken from; the Batch API reference pages read give no call limit, see section 5) |
 | Processing time | Usually about 2 minutes; requests are asynchronous, so read the status and result to confirm each update worked |
 | When to use Batch rather than single Graph API calls | When updating more than about 12 products at a time |
 | Deleting through Batch | Always with a DELETE call to the API |
