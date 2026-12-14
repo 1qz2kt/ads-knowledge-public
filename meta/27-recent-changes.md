@@ -3,7 +3,7 @@
 Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module is a dated change log that sits on top of the rest of the knowledge base. It records what moved between 5 November and 4 December 2026 and points each change back to the module it updates.
-**Read first:** [00 — Foundations update](00-foundations-update.md), [10 — Measurement update](10-measurement-update.md), [13 — Policy and privacy update](13-policy-privacy-update.md)
+**Read first:** [00 — Foundations update](00-foundations-update.md), [10 — Measurement update](10-measurement.md), [13 — Policy and privacy update](13-policy-privacy-update.md)
 **After this you can:**
 - Say which ad, measurement, app-ad, AI-tool and regulatory changes were reported in the period, and which module each one updates.
 - Judge how sure a report is, and tell a confirmed rule from a trade-press report, a proposal, a preliminary finding or an opinion.
@@ -638,7 +638,7 @@ None recorded.
 - [07 — Catalog and commerce update](07-catalog-commerce-update.md): product browsing, offers and Muse shopping affect shop-based advertisers.
 - [08 — Leads and messaging update](08-leads-messaging-update.md): WhatsApp, Direct and Muse changes affect where conversations and leads come from.
 - [09 — App update](09-app-update.md): the 28-day value optimisation window and how to test it.
-- [10 — Measurement update](10-measurement-update.md): ThruPlay at 6 seconds, engage-through attribution and the Pixel setting change how to compare results.
+- [10 — Measurement update](10-measurement.md): ThruPlay at 6 seconds, engage-through attribution and the Pixel setting change how to compare results.
 - [13 — Policy and privacy update](13-policy-privacy-update.md): business terms, EU decisions, the Italian fine and data use.
 - [20 — Awareness and reach](20-awareness-reach.md): 6-second ThruPlay and reservation buying apply to Awareness campaigns.
 - [21 — Traffic and engagement](21-traffic-engagement.md): the Engagement objective carries the new video goal and Threads placement.

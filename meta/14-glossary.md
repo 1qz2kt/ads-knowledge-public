@@ -903,7 +903,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Cost per conversion lift
 **In plain words:** The cost of each conversion the ads added, which Meta's field list calls cost per incremental conversion; an estimate, because it divides spend by an estimated number of incremental conversions.
 **Precisely:** `[M]`
-**Home:** [10-measurement-update](10-measurement-update.md)
+**Home:** [10-measurement](10-measurement.md)
 
 <a id="cost-per-incremental-purchase"></a>
 ### Cost per incremental purchase
@@ -1621,7 +1621,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Lift percentage
 **In plain words:** Incremental conversions divided by the estimated conversions without the ads, for example 900 ÷ 4,500 = 20%.
 **Precisely:** `[M]` `[I]`
-**Home:** [10-measurement-update](10-measurement-update.md)
+**Home:** [10-measurement](10-measurement.md)
 
 <a id="lift-study"></a>
 ### Lift study
@@ -2422,7 +2422,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Split test
 **In plain words:** Meta's developer-documentation name for a controlled comparison of two or more strategies, each shown to a separate part of the audience; the Help Centre calls the same idea an A/B test.
 **Precisely:** `[M]`
-**Home:** [10-measurement-update](10-measurement-update.md)
+**Home:** [10-measurement](10-measurement.md)
 
 <a id="standard-event"></a>
 ### Standard event

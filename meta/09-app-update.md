@@ -401,5 +401,5 @@ Checked on 2026-12-05: open questions listed in [09-app](09-app.md) that a platf
 
 - [09 — App campaigns](09-app.md): the module this supplement updates
 - [04 — Bidding and budget](04-bidding-budget-update.md): bidding and budget changes that relate to value optimisation
-- [10 — Measurement](10-measurement-update.md): measurement changes, including the engage-through definition
+- [10 — Measurement](10-measurement.md): measurement changes, including the engage-through definition
 - [02 — Signals](02-signals-update.md): signal and event-sending changes
