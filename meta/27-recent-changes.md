@@ -635,7 +635,7 @@ None recorded.
 
 - [00 — Foundations update](00-foundations-update.md): the base rules that the dated changes here adjust.
 - [06 — Creative update](06-creative.md): multi-post ads, AI-created media labels and Offer merchandising feed into creative choices.
-- [07 — Catalog and commerce update](07-catalog-commerce-update.md): product browsing, offers and Muse shopping affect shop-based advertisers.
+- [07 — Catalog and commerce update](07-catalog-commerce.md): product browsing, offers and Muse shopping affect shop-based advertisers.
 - [08 — Leads and messaging update](08-leads-messaging.md): WhatsApp, Direct and Muse changes affect where conversations and leads come from.
 - [09 — App update](09-app.md): the 28-day value optimisation window and how to test it.
 - [10 — Measurement update](10-measurement.md): ThruPlay at 6 seconds, engage-through attribution and the Pixel setting change how to compare results.
