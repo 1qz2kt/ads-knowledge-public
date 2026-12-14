@@ -637,7 +637,7 @@ None recorded.
 - [06 — Creative update](06-creative.md): multi-post ads, AI-created media labels and Offer merchandising feed into creative choices.
 - [07 — Catalog and commerce update](07-catalog-commerce-update.md): product browsing, offers and Muse shopping affect shop-based advertisers.
 - [08 — Leads and messaging update](08-leads-messaging-update.md): WhatsApp, Direct and Muse changes affect where conversations and leads come from.
-- [09 — App update](09-app-update.md): the 28-day value optimisation window and how to test it.
+- [09 — App update](09-app.md): the 28-day value optimisation window and how to test it.
 - [10 — Measurement update](10-measurement.md): ThruPlay at 6 seconds, engage-through attribution and the Pixel setting change how to compare results.
 - [13 — Policy and privacy update](13-policy-privacy-update.md): business terms, EU decisions, the Italian fine and data use.
 - [20 — Awareness and reach](20-awareness-reach.md): 6-second ThruPlay and reservation buying apply to Awareness campaigns.

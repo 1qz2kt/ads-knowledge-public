@@ -1,6 +1,6 @@
 # 09 — App campaigns: getting installs, in-app actions and in-app value
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 1, 2.1 to 2.8, 2.12, 3, 4, 5, 6 and 7; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This is the app branch of the lower-funnel chain. [07-catalog-commerce](07-catalog-commerce.md) covers selling products from a website and [08-leads-messaging](08-leads-messaging.md) covers collecting leads; this module covers the third conversion destination, a mobile app, where the "conversion" happens on a phone, inside an app store or inside the app itself, and where Apple's privacy rules change how results are measured.
 **Read first:** [00-foundations](00-foundations.md), [01-system-model](01-system-model.md) (auction, optimisation event, learning phase), [02-signals](02-signals.md) (events, Conversions API, datasets), [10-measurement](10-measurement.md) (attribution settings, windows), [03-campaign-structure](03-campaign-structure.md) (Advantage+ campaigns) and [04-bidding-budget](04-bidding-budget.md) (bid strategies, budget arithmetic).
@@ -49,6 +49,12 @@ A [**deep link**](14-glossary.md#deep-link) is, in plain words, a link that open
 
 A [**deferred deep link**](14-glossary.md#deferred-deep-link) is, in plain words, a deep link for someone who has not installed the app yet: it remembers where they were going, sends them to the store, and after install and first open takes them to that screen. Precisely, deep links are for people who already have the app, deferred deep links for people who do not, and Meta uses them for install ads `[M]`.
 
+A [**value set**](14-glossary.md#value-set) is, in plain words, a group of price bands that lets Meta see roughly how big a purchase was when it cannot see exact amounts. Precisely, it is at least four distinct purchase ranges, each with a minimum and a maximum value `[M]` (2.4).
+
+[**AEM view-through**](14-glossary.md#aem-view-through) is, in plain words, crediting an install to an ad that someone saw but did not tap. Precisely, view-through attribution counts events within 1 day after an impression of your ad `[M]`, and a partner states Meta supports up to 1 day of view-through for install events under AEM `[P]` (2.7).
+
+The [**App Events API**](14-glossary.md#app-events-api) is, in plain words, Meta's older programming interface that lets an app's server send in-app events to Meta, instead of the app's code doing it. Precisely, Meta's page says it is no longer recommended for new integrations `[M]` (2.1).
+
 Six further terms are defined where they first matter:
 - [**App promotion**](14-glossary.md#app-promotion) is the objective for getting people to install an app or take an in-app action.
 - A [**conversion location**](14-glossary.md#conversion-location) is the place where the desired action happens.
@@ -83,7 +89,38 @@ No Ads Manager screen was observed for this topic; every Ads Manager path below 
 - Sending sensitive personal data in app events; Meta's Business Tools Terms forbid it `[M]`.
 - Using a URL where an app ID is required; see section 4.
 
-Sources: F1–F25; F26.
+**Limits and privacy rules on the App Events API**
+
+Meta no longer recommends the App Events API for new integrations; these rules matter to anyone running or inheriting it.
+
+**Limits and privacy rules on the App Events API.**
+
+- **Event-name cap.** An app can have at most 1,000 different event names. When the cap is reached, no new event types are logged and logging can return an invalid-parameter error `[M]`. Why this matters: every free-text event name you invent (for example one per product or per screen) uses one of the 1,000 for good, so keep names few and put variable detail in parameters `[I]`.
+- **Ad-tracking opt-out.** Each event must carry `advertiser_tracking_enabled` (1 = person allows ad tracking on iOS 14.5+, 0 = not). The app must fetch the person's setting and send it so Meta can decide whether the data may be used for optimisation or conversions. An in-app opt-out must persist across app launches. For an opted-out person, Meta uses the install or conversion event for reporting only, not for optimising delivery `[M]`. Meta also says it uses partner event data for ad reporting, fraud detection and product improvement but does not use data about an opted-out individual to personalise that person's ads `[M]`. Older iOS versions (before iOS 6) default the flag to 1 `[M]`.
+- **Server rules.** Before calling the API you need the advertiser ID (Android advertising ID or Apple IDFA). The app access token must stay on the server, never in the client app. Server-to-server calls must send the device's IP address in the `X-Forwarded-For` header `[M]`. Conversion events use `event=CUSTOM_APP_EVENTS`, and every individual event sets `advertiser_tracking_enabled` `[M]`.
+- **Which campaigns receive the claims.** Cross-campaign app-event claims are sent unless the campaign objective is mobile app install or mobile app engagement `[M]`.
+- **Install de-duplication.** Report only one install per user and de-duplicate at ID and user level. De-duplication of events uses `event_id` together with `event_name`; an inaccurate `event_id` can cause real conversions to be dropped as duplicates `[M]`.
+- **Hashing and formats.** All user data must be SHA256-hashed (a one-way scrambling that turns text into a fixed code) or Meta ignores it. Normalise before hashing: phone digits only with country and area code; first name lower-case letters; gender `f` or `m` or blank; birth date digits as year, month, day; city lower-case with spaces removed; state a lower-case two-letter code; ZIP digits only; country a lower-case two-letter code. `external_id` can be any unique advertiser ID such as a loyalty or user ID `[M]`.
+- **Device information (`extinfo`).** If used, all values are required, comma-separated in the indexed order; the version value is `a2` for Android and `i2` for iOS `[M]`. Mobile cookies must not be used for retargeting, and the attribution parameter that carries a mobile cookie works only for Android and iOS earlier than iOS 6 `[M]`.
+- **Purchase and subscription fields.** `fb_mobile_purchase` uses item count, content type, content ID and currency, with the purchase price as the value to sum; Subscribe uses order ID and currency with the subscription price. Currency is required whenever a value to sum is sent, and must be an ISO 4217 code such as EUR, USD or JPY `[M]`. A product object inside `fb_content` needs `id` and `quantity` `[M]`. `fb_payment_info_available` is 1 for yes, 0 for no `[M]`.
+
+Worked example of the cap: an app that logs one custom event per product page, with 1,200 products, would hit the cap after 1,000 products and fail to log the other 200 `[I]`. Logging one `ViewContent` event with the product ID as a parameter uses a single name.
+
+**Testing events**
+
+**Testing events.** Open Events Manager, click Data sources (left side), pick the data source by name and ID, click Test events, and for an app select the App channel; then open the app on a phone and use it so the events appear in the Test events tab `[M]`.  The tool checks that app and browser events are configured and received correctly `[M]`. See 2.12 for how long test data stays and what clearing it does.
+
+**Event slots and priority IDs**
+
+**Event slots and priority IDs.** Up to 63 individual or bundled app conversion events can be configured, each defined by a priority ID from 1 to 63; the cap is 8 events per domain on the web side `[M]`. A value set (2.4) consumes at least four of the 63 slots. A purchase event with five value ranges counts as five events, not six, because the purchase event itself is not counted `[M]`. The worked example in 2.4 (10 events + 5 ranges = 15 slots) matches this rule.
+
+**Catalogue ("product media") ads in apps**
+
+**Catalogue ("product media") ads in apps.** Ads that show products need: a catalogue in Commerce Manager (inside a business portfolio) holding the products to advertise; a Meta pixel on the website with the required events; and, for a mobile app, the Meta SDK with the required app events. The pixel or SDK must be connected to the catalogue `[M]`. Three app events are required: view a product, add to basket, purchase. Their SDK names are `FBSDKAppEventNameViewedContent`, `FBSDKAppEventNameAddedToCart`, `FBSDKAppEventNamePurchased` on iOS and `EVENT_NAME_VIEWED_CONTENT`, `EVENT_NAME_ADDED_TO_CART`, `EVENT_NAME_PURCHASED` on Android `[M]`. The `FB_MOBILE_*` names used by the testing tool are listed in the steps above; the two sets are the code constants versus the event names the tool displays `[I]`. If you use a measurement partner, it must pass these events on to Meta `[M]`.
+
+If registration, SDK or ad-account connection requirements are not met, the ad optimises for link clicks and the install metric shows zero results `[M]` (the same fallback as in the common mistakes above).
+
+Sources: F1–F25; F26; F449–F451, F469–F472, F474–F478, F480–F484, F486–F488, F490, F491, F495–F497, F541, F542, F571, F617–F641, F681
 
 ### 2.2 The App promotion objective: objective, conversion location, performance goal
 
@@ -100,6 +137,8 @@ Sources: F1–F25; F26.
 **Billing.** Install optimisation and app event optimisation are both charged per impression `[M]`. Cost Per Action billing is not available for SKAdNetwork campaigns `[M]`.
 
 **Targeting forced by the objective.** From API v19.0 (rules from 23 January 2024; all versions from 22 April 2024), conversion, value, app install and app event optimisations are forced into Advantage detailed targeting (Meta's broader audience expansion for that optimisation) with no opt-out: the API sets `targeting_as_signal` automatically for them `[M]`. In plain words, interests and similar choices you enter act as suggestions, not limits `[I]`; the audience model is in [05-audiences](05-audiences.md). New ad sets created through the API default to Advantage+ audience from v23.0 (29 May 2025), with opt-out `[M]`.
+
+**Performance goals and their conditions.** A Meta page states the goals are app events, app installs, value of conversions (in-app purchases, or in-app ad impressions on Android only) and link clicks `[M]` ([source](https://www.facebook.com/business/help/355670007911605)). Another states that Advantage+ app campaigns offer four goals with targeting conditions and primary KPIs: installs (broad targeting), link clicks, app events and value of conversions (any targeting) `[M]` ([source](https://www.facebook.com/business/help/675259936395308)).
 
 **Decision it drives.** Which objective you pick decides whether Meta looks for strangers (app promotion) or people who already have the app (traffic, engagement, sales, leads with the app conversion location).
 
@@ -132,7 +171,17 @@ Whether other legacy campaigns were paused is not stated. The developer pages th
 
 **Decision it drives.** For iOS 14.5+ there is no decision between manual and Advantage+ to make; elsewhere the choice is yours and the only comparisons available are practitioner reports (section 3).
 
-Sources: F47–F50, F32, F33, F51; F52; F53–F57.
+**Threads app ads: API rules**
+
+**Threads app ads: API rules.**
+
+1. In the ad set, include both `instagram` and `threads` under `publisher_platforms` and use the `threads_stream` placement. The Instagram stream placement must also be selected `[M]`.
+2. In the creative's `object_story_spec`, include both `instagram_user_id` and `threads_user_id` `[M]`.
+3. A successful creation request returns the new ad creative ID `[M]`.
+
+What is supported: mobile app install and app engagement ads; not desktop app install ads. Playable app ads (interactive demo ads) are not supported on Threads and are shown as video ads instead `[M]`. Decision it drives: if your app campaign includes a playable creative, expect its Threads delivery to be video, so make sure the video version is a good ad on its own `[I]`.
+
+Sources: F47–F50, F32, F33, F51; F52; F53–F57; F501–F505, F616
 
 ### 2.4 Optimising for installs, app events or value
 
@@ -152,7 +201,7 @@ Sources: F47–F50, F32, F33, F51; F52; F53–F57.
 - **Where it is set.** In Ads Manager, under Optimization for Ad Delivery choose "App Events", then pick an event from the App Events list; the same optimisation is available through the API `[M]`.
 - **Requirements** `[M]`: the Facebook SDK installed or an MMP connected; standard or custom app events set up; the app eligible for AEM or SKAdNetwork. With SDK v8.0+ on iOS, no extra SDK requirement applies to iOS 14+ campaigns that use AEM. Use SDK v8.0 or above for AEO. Meta recommends sending all conversion events when running app event optimisation.
 - **Standard events Meta lists as optimisable** (15 in the developer table; the Help Centre says 14, which is likely out of date): Achieve Level, Add Payment Info, Add to Cart, Add to Wishlist, Complete Registration, Content View, Initiate Checkout, Purchase, Rate, Search, Spend Credits, Start Trial, Subscribe, Tutorial Completion, Unlocked Achievement. Other standard events are not supported `[M]`. Meta's API enum also lists LEAD as an event type, but LEAD is not in the Ads Manager list; it is unverified for app event optimisation `[M]`.
-- **Custom events** can be optimised; if a custom event matches a standard one, Meta recommends optimising for the custom event. They cannot be optimised for value because they carry no value parameter `[M]`. Whether custom-event optimisation is limited to the older "App Installs" objective or open to App promotion is a point where Meta's pages differ (section 5).
+- **Custom events** can be optimised; if a custom event matches a standard one, Meta recommends optimising for the custom event. They cannot be optimised for value because they carry no value parameter `[M]`. A Meta page states the original App installs objective maps to App promotion with no changes `[M]` ([source](https://www.facebook.com/business/help/1438417719786914)), and another states custom events are usable for app promotion or sales objectives `[M]` ([source](https://en-gb.facebook.com/business/help/235457266642587)).
 - **Required parameters** `[M]`: for Purchase, currency and value; for Advantage+ catalog ads, content IDs, content type and contents; for Add to Cart, Initiate Checkout and Search, value, currency and content IDs are recommended.
 - **API form** `[M]`: `optimization_goal` OFFSITE_CONVERSIONS, `billing_event` IMPRESSIONS, `promoted_object` carrying `custom_event_type` (one event at a time); for a custom event, type OTHER plus `custom_event_str` with the event name. `bid_amount` is what you pay for a user to install and perform the event at least once.
 
@@ -168,12 +217,41 @@ Sources: F47–F50, F32, F33, F51; F52; F53–F57.
 - In Ads Manager the choices are In-app purchase (iOS and Android) or In-app ad impression (Android; the page showed iOS as open beta).
 - Through the API, value optimisation for apps is limited to partners and allow-listed advertisers; others contact their Meta representative.
 
+**Eligibility by event type**
+
+**Eligibility numbers by event type.**
+
+| Goal | Minimum, as Meta states | Window |
+|---|---|---|
+| Website conversions (standard and custom events), value optimisation | At least 100 conversion events with at least 5 distinct values (recommended) | Past 14 days |
+| Website conversions, predicted lifetime value (pLTV) | At least 100 conversion events per week with at least 5 distinct values | Past 28 days |
+| In-app purchase value | At least 15 in-app purchases with values | Last 7 days |
+| In-app ad impression value | At least 15 impressions with at least 2 distinct values | Last 28 days |
+`[M]`. pLTV has its own separate requirements. App events must be configured in Events Manager with maximise value turned on, and the conversion event must send both value and currency `[M]`. After the requirements are met, it can take a few weeks before the maximise-value goal can be selected `[M]`. An active integration is required: Conversions API, Meta pixel, Facebook SDK or a mobile measurement partner `[M]`. Reported conversions in Ads Manager may look as if they meet the thresholds before the system has enough usable data, because events with partial or missing data may not count `[M]`. To keep optimising for value on iOS 14.5+ people, switch it on in the SKAdNetwork event configuration `[M]`.
+
 **Pages disagree on three points; each version is given below and should be checked in a live account.**
 - *Attribution windows.* The API page says 1-day or 7-day click. The Help Centre says 1-day, 7-day and 28-day click, with 28-day for in-app purchases only and used for return on ad spend (ROAS) from day 14 `[M]`.
-- *Signal source.* One page says the app SDK must send purchase events with values; another says the Conversions API (with the Meta pixel) is required for value signals. Both may apply to different integrations `[M]`.
+- *Signal source.* One page says the app SDK must send purchase events with values; another says the Conversions API (with the Meta pixel) is required for value signals. A later Meta page settles it: value optimisation needs an active integration (Conversions API, Meta pixel, Facebook SDK or a mobile measurement partner) plus a conversion event that sends value and currency `[M]` ([source](https://en-gb.facebook.com/business/help/571188993373447)).
 - *Other optimisations* (predicted lifetime value, profit) need set-up periods of about two weeks and one week respectively `[M]`.
 
-**Value sets (SKAdNetwork only).** A value set is a group of purchase-value ranges. It needs at least four distinct ranges (for example GBP 10–15, 15–20, 20–25, 25–30), and a purchase event with five ranges counts as five events against the limit `[M]`. For SKAdNetwork, "maximise value" is switched on in Events Manager after an integration sends purchase events with values, and Meta sets value sets automatically unless customised, using at least four event slots `[M]`. For AEM, no maximise-value toggle and no value set is needed in Events Manager; value campaigns are created in Ads Manager and ROAS appears in the reporting table `[M]`.
+**Value sets.** A value set is a group of purchase-value ranges. It needs at least four distinct ranges (for example GBP 10–15, 15–20, 20–25, 25–30), and a purchase event with five ranges counts as five events against the limit `[M]`. For SKAdNetwork, "maximise value" is switched on in Events Manager after an integration sends purchase events with values, and Meta sets value sets automatically unless customised, using at least four event slots `[M]`. For AEM, no maximise-value toggle and no value set is needed in Events Manager; value campaigns are created in Ads Manager and ROAS appears in the reporting table `[M]`.
+
+**Value sets, completed.** The rules in full:
+
+| Rule | Value |
+|---|---|
+| Minimum ranges | 4 distinct ranges; custom value sets need at least 4 ranges per event, event bundle and currency |
+| Shape | Consecutive and not overlapping |
+| Web events | Range count can be adjusted from 4 up to 8 per event; the ranges themselves cannot be customised |
+| App events | Ranges can be customised, but only if the SKAdNetwork app event configuration is customised; otherwise they are set automatically |
+| Slots | Each range uses one event slot; a value set takes at least four of the 63 priority IDs |
+| Where available | Website purchase events prioritised in the AEM configuration; app purchase events prioritised in the SKAdNetwork configuration; value sets need not be enabled for app events sent through AEM |
+| Reuse | The same range can be used across purchase events or bundles, but then falls in different value sets |
+`[M]` for all rows. More ranges may make measurement more precise `[M]`, at the cost of slots `[I]`.
+
+**Why this affects ROAS reporting.** If value optimisation is off, Meta may be unable to report return on ad spend (ROAS) for people who may not have given App Tracking Transparency (ATT) permission; if it is on, Meta may be able to report ROAS for events on all iOS 14 devices `[M]`. Using maximise value of conversions for an event outside the iOS 14.5 priorities, without turning it on, may stop reaching people who did not give ATT permission `[M]`. For SKAdNetwork, the steps are: turn maximise value on in Events Manager, enable a value set per purchase event to maximise, and also turn it on in the app event configuration for SKAdNetwork; events sent through AEM do not need it `[M]`. It needs at least four value ranges and an eligible integration so Meta has data to set a value set; results then show in the ROAS column `[M]`.
+
+Worked example: a purchase event with five ranges plus three other bundled events uses 5 + 3 = 8 of 63 slots `[I]`.
 
 **Worked example: event slots.** Suppose an iOS app configures 10 standard events plus a Purchase event with five value ranges under SKAdNetwork. Slots used: 10 + 5 = 15 of 63, leaving 48 `[I]` (the 63 limit and the counting rule are Meta's).
 
@@ -191,7 +269,11 @@ Meta's general statement is that an ad set usually leaves the learning phase aft
 
 **Common mistakes.** Optimising for a rare event with a small budget and then splitting it across several ad sets; sending value-less purchase events to a value goal; expecting 28-day windows on events that do not support them.
 
-Sources: F58, F1, F59–F72, F6, F73–F75, F7, F76–F89; F35; F90.
+**Where the numbers come from, and the 30-day endpoint**
+
+**Where the numbers come from, and the 30-day endpoint.** The attribution endpoint (the server interface that returns installs and conversions) returns results based on ad clicks within 30 days `[M]`. Ads Manager reports use a 1-day view through 28-day click model, so figures can differ between the two `[M]`. Setting `consider_views=TRUE` returns view-through attribution for installs within 1 day of an impression `[M]`. For iOS 14+ install campaigns using Meta's attribution, reporting uses 1-day or 7-day click, depending on the setting `[M]`. Installs are attributed only if the app is registered with Meta and connected to the ad account `[M]`.
+
+Sources: F58, F1, F59–F72, F6, F73–F75, F7, F76–F89; F35; F90; F452, F453, F458, F489, F510–F525, F528–F535, F543, F546, F554, F605, F686–F692, F695, F696
 
 ### 2.5 Why iOS is different
 
@@ -201,7 +283,16 @@ Sources: F58, F1, F59–F72, F6, F73–F75, F7, F76–F89; F35; F90.
 
 **AdAttributionKit.** No Meta page read for this module mentions Apple's AdAttributionKit, Apple's newer attribution framework. Whether, when and how Meta supports it is not stated in any Meta page read for this module; section 5.
 
-Sources: F91–F95.
+**What the pages now say**
+
+**What the pages now say.**
+
+- For website conversion campaigns aimed at iOS 14.5 or later, no setup steps are needed to use AEM. Older advice to configure AEM to keep iOS delivery is outdated `[M]`. This module is about apps; if you read older guides for a mixed web-and-app business, this changes the web half.
+- As more devices update to iOS 14 or later, audiences built from app activity, and website and app connections, may shrink. Suggested alternatives: a broad inclusion audience or targeting expansion. Creating an iOS 14+ campaign may require changes to ad accounts, campaigns and ad sets `[M]`.
+- `advertiser_tracking_enabled`: the rules are in 2.1. Meta's developer page on the flag adds that an opted-in iOS 14.5+ event should carry it, true when ATT permission is granted and false when not, and that Meta may restrict use of events without it `[M]` ([source](https://developers.facebook.com/documentation/app-events/guides/advertising-tracking-enabled.md)).
+- AdAttributionKit (Apple's newer attribution framework): Meta's support is still not stated in any page read (above). One vendor (Singular, March 2026) says there is no meaningful production adoption of Apple's AdAttributionKit yet, and that SKAdNetwork 4 is still the main Apple attribution framework for most advertisers and networks `[P]`.
+
+Sources: F91–F95; F541, F543–F546, F567, F693, F694, F739
 
 ### 2.6 SKAdNetwork, explained from zero
 
@@ -224,13 +315,36 @@ Sources: F91–F95.
 **Illustration of a conversion-value map** (invented numbers, to show how six bits are used `[I]`). An app with a subscription could use value 0 for "installed only", 1–10 for "completed onboarding step n", 11–20 for "started a trial on day n" and 21–63 for "bought, banded by purchase size". The advertiser decides the map; the fine value can be set to a higher number only while its window is open.
 
 **What this means for what you can see.**
-- Results arrive late and coarse. Meta's pages give no delay figure for Ads Manager; Apple's randomised delays (above) are the best available source and are not Meta's `[P]`.
+- Results arrive late and coarse. Meta's SKAdNetwork reporting page states delays of at least 24 hours (below) `[M]`; Apple's randomised delays (above) are described by third parties and are not Meta's `[P]`.
 - Results are aggregated at campaign level and thresholded by crowd size; small advertisers, tightly targeted campaigns and small markets fall into the lower tiers more often (section 3).
-- Meta's page implies that SKAN campaigns carry conversion metrics (installs, purchases) that cannot be mixed with other campaigns' (above); an AI answer says SKAN campaigns show only reach, impressions, clicks and spend `[A]`. The two are not reconciled (section 5).
+- Meta's page implies that SKAN campaigns carry conversion metrics (installs, purchases) that cannot be mixed with other campaigns' (above); a Meta page lists delivery information for SKAN campaigns (reach, impressions, clicks and spend) and no results figure `[M]` ([source](https://www.facebook.com/business/help/1153577308409919)), and an AI answer said they show only those four `[A]`. What a live account shows is not known (section 5).
+
+**What Meta says about SKAdNetwork reporting**
+
+**What Meta says about SKAdNetwork reporting.**
+
+| Topic | What Meta says | Tag |
+|---|---|---|
+| Delay | Reporting has delays of at least 24 hours | `[M]` |
+| Dating of results | Results are dated by when they reach Meta, not when they occurred | `[M]` |
+| Level | Apple reports to Meta aggregated at campaign level; statistical modelling may be used to estimate results at ad set and ad level | `[M]` |
+| Modelling limits | Modelling is not used when the campaign has only a single ad or ad set; creative-level reporting is not supported when an ad has more than one creative element | `[M]` |
+| Attribution windows | SKAdNetwork does not support 1-day, 7-day or 28-day click or view windows, so results use the SKAdNetwork window | `[M]` |
+| Version 4.0 | Meta is rolling out SKAdNetwork 4.0 gradually, so some accounts may not have it | `[M]` |
+| A/B tests under 4.0 | Only at campaign level, not ad set or ad level | `[M]` |
+| Postbacks in Ads Manager | Only the first 4.0 postback, which carries a fine conversion value, is included. The first postback with a coarse value, and the second and third postbacks, are not | `[M]` |
+| Postbacks in the Insights API | Events received in the second and third postback windows are reported as coarse conversion values in Meta's Ads Insights API | `[M]` |
+| What it does not touch | Reporting for Android and iOS 13 and below does not depend on SKAdNetwork data; limits do not apply to impressions and link clicks or to AEM campaigns. Limits do apply to installs and other app events for iOS 14+ SKAdNetwork campaigns | `[M]` |
+
+The two postback rows can look contradictory. They concern different surfaces: Ads Manager excludes the second and third postbacks, while the Insights API (the reporting interface for scripts) reports those windows as coarse values ([source](https://www.facebook.com/business/help/584603712214119)). The pages do not explain further, so check both surfaces in your account `[I]`. What the reader should do differently: do not judge a SKAdNetwork 4.0 campaign's later-stage events in Ads Manager (only first-window fine values appear there), and give results at least a day before reading them. The advice above not to judge a campaign on its first two days stands, now with a Meta-stated floor of 24 hours `[I]`.
+
+**Set-up and slots.** To use SKAdNetwork for iOS 14+ app promotion, prepare the app setup first, then configure SKAdNetwork in Meta Events Manager `[M]`. Each value range uses one event slot, so turning on value optimisation uses at least four `[M]`. Value set ranges are set automatically unless the SKAdNetwork app event configuration is customised `[M]`. The conversion event must send both a value and a currency `[M]`. Under SKAdNetwork the attribution setting for iOS 14+ install campaigns is reported as From Apple's SKAdNetwork `[M]`. Value sets are available for app purchase events prioritised in the SKAdNetwork configuration `[M]`.
+
+**Campaign ID limit.** A Meta AI answer says the figure of 9 is Apple's SKAdNetwork campaign ID limit per app, separate from Meta's Ads Manager limit `[A]`; this section already gives Meta's developer-page figure of 9 SKAdNetwork campaigns per app ID, and the new answer is explanation, not confirmation.
 
 **Common mistakes.** Judging a SKAN campaign on its first two days; changing the conversion-value map or promoted object mid-flight; defining the same event name differently in SKAN and AEM, which makes the two sets of numbers differ `[A]` (a Meta AI answer; consistent with the idea that definitions must match but not confirmed by a Meta page).
 
-Sources: F96–F107, F91, F108–F111, F75, F112–F114, F92–F95, F115, F48, F49, F116, F117; F118–F123.
+Sources: F96–F107, F91, F108–F111, F75, F112–F114, F92–F95, F115, F48, F49, F116, F117; F118–F123; F459–F461, F493, F494, F548–F562, F578, F698, F699
 
 ### 2.7 Aggregated Event Measurement for apps
 
@@ -246,13 +360,36 @@ Sources: F96–F107, F91, F108–F111, F75, F112–F114, F92–F95, F115, F48, F
 
 **Speed.** No Meta page read states how quickly AEM data appears in Ads Manager; AI answers say it is near real-time and faster than SKAN `[A]`. For the separate, newer on-device web setting see [02-signals](02-signals.md).
 
+**Campaign types, attribution choice and reporting**
+
+**Campaign types, attribution choice and reporting.**
+
+- For iOS 14+ app promotion campaigns the attribution method is either AEM or Apple's SKAdNetwork `[M]`. If Meta finds the app eligible for AEM, AEM appears as the default option when creating campaigns (a vendor's description of Meta's flow) `[P]`.
+- For iOS 14+ app **re-engagement** campaigns (ads to people who already have the app) using AEM, reporting uses 1-day attribution `[M]`. The first setup step is to check whether the app is eligible for AEM; an eligible app can run iOS 14+ re-engagement and app promotion campaigns `[M]`. Reporting for these campaigns can differ from other campaign types, and some campaign types do not offer every attribution setting `[M]`. SKAdNetwork's limitations do not apply to AEM campaigns `[M]`.
+- Partner descriptions of coverage `[P]`: mobile app install campaigns on the app promotion objective are included; mobile app engagement campaigns are covered only when the destination is a mobile app (sales with catalogue on or off, leads and engagement), and need deep linking configured in the app.
+- What Meta uses data for: reporting, fraud detection and product improvement, not personalising ads for opted-out individuals `[M]`.
+
+**Engaged views, from 4 November 2026**
+
+**Engaged views, from 4 November 2026.** Meta began labelling previously unlabelled view-through claims as **engaged views** on 4 November 2026 for iOS app installs measured through AEM, expecting to finish by the end of November 2026 `[P]`. The partner's definition: a video view of at least five seconds followed by an app conversion with no click `[P]`. Meta does not expect the relabelling to change Ads Manager reporting `[P]`. A shift from "view-through" to "engaged view" in reports does not by itself mean more or fewer conversions, and an engaged view is not a click `[P]`. How it relates to module 10: [10 — Measurement](10-measurement.md) records that "engage-through" (1 day, a video played for 5 seconds or an interaction with no link click) replaced the name "engaged-view" from March 2026. The 4 November relabelling is a separate step reported only by a partner for app installs; the pages read do not say whether it uses the same rule as the engage-through definition `[I]`. What the reader should do: when an iOS install report moves some results from view-through to engaged view, do not treat it as a performance change. Check totals first.
+
+**Set-up with a measurement partner (vendor guidance)**
+
+**Set-up with a measurement partner (vendor guidance).**
+
+- Meta must enable AEM on its side for the account before AEM can be activated in the partner's dashboard; enable it in Meta first or event data shows Ineligible `[P]`.
+- Setting install and post-install events to the same preferred connection method in Meta (for example MMP) can improve AEM eligibility `[P]`.
+- Allow up to 24 hours for event configuration changes to propagate, and 24 to 48 hours after the first AEM campaign for meaningful data `[P]`.
+- Selecting AEM when creating a campaign is not required for the partner Singular to show AEM reporting `[P]`.
+- On speed (see Speed above), a vendor says AEM reporting is significantly faster than SKAdNetwork's 24 to 72 hour delay, with no test data `[P]`; Meta's own SKAdNetwork page says delays of at least 24 hours (2.6).
+
 **Common mistakes.** Not testing deep link verification; treating AEM and SKAN as complementary in one campaign (a campaign uses one); relying on the old eight-event limit when configuring.
 
-Sources: F124, F125, F74, F111, F126, F117, F127–F129, F84, F88.
+Sources: F124, F125, F74, F111, F126, F117, F127–F129, F84, F88; F455, F463–F466, F571–F583, F585–F590
 
 ### 2.8 Measurement partners, and why numbers differ
 
-**What Meta says** `[M]`: measure with a Meta Business Partner (MMP). It uses click- and impression-level data with timestamps. Deep links alone are not a measurement tool: Meta says not to use them to measure app ads because they do not attribute installs or app events accurately, cover only seven days of data, count clicks only (so view-then-install is lost) and cannot attribute cross-device installs, which an MMP can. MMP reports can differ from Ads Manager, typically because each app event uses a different attribution window; work with the MMP to find the cause. Meta's pages describe no further Meta-side reasons (section 5); the structural reasons practitioners give are in section 3.
+**What Meta says** `[M]`: measure with a Meta Business Partner (MMP). It uses click- and impression-level data with timestamps. Deep links alone are not a measurement tool: Meta says not to use them to measure app ads because they do not attribute installs or app events accurately, cover only seven days of data, count clicks only (so view-then-install is lost) and cannot attribute cross-device installs, which an MMP can. MMP reports can differ from Ads Manager, typically because each app event uses a different attribution window; work with the MMP to find the cause. Meta also states that its attribution window is generally larger than most MMPs', which can explain higher install counts in Ads Manager `[M]`; the structural reasons practitioners give are in section 3.
 
 **Why they must differ** `[I]`, using only facts above: Meta reports with its own attribution setting (see [10-measurement](10-measurement.md)), an MMP applies its own window and winner-takes-credit rules, and Apple's SKAN adds delay and thresholding. Three different rule sets applied to the same installs cannot be expected to give the same count.
 
@@ -260,7 +397,18 @@ Sources: F124, F125, F74, F111, F126, F117, F127–F129, F84, F88.
 
 **Duplicate events when both Meta's SDK and an MMP send events.** The practitioner check for duplicate events when both send is in section 3.
 
-Sources: F17, F130–F135; F136–F138.
+**Attribution models and settings**
+
+**Attribution models and settings.**
+
+- Meta currently supports standard and incremental attribution models when creating an ad set; attribution settings can be chosen only with the standard model; not all settings are available for every campaign type `[M]`. Some campaign types do not offer every setting for iOS 14.5+ ads `[M]`.
+- Click-through attribution counts events within 1 or 7 days after a link click; engage-through counts events within 1 day after a non-link click action, and for video also a play of 5 seconds (97% if the video is shorter than 5 seconds); view-through counts events within 1 day after an impression `[M]`. Custom attribution lets you share granular data from an external analytics tool with Meta `[M]`.
+- App results can be measured in Ads Manager or with an MMP. Results, Reach and Cost are available for every app ad; the app-specific metrics depend on app category, objective and optimisation settings, and are added via Columns, then the App engagement column group `[M]`.
+- **Retention windows.** Mobile app D2 retention (people still active two days after install) is available only with the 7-day and 28-day attribution windows; D7 retention only with the 28-day window `[M]`.
+- **Reattribution and exclusion.** Meta's page says Advantage+ app campaigns use a 90-day exclusion window automatically: people who installed or opened the app in the past 90 days are not shown ads. A trade report says Adjust and Singular users get 180 days by default, and AppsFlyer users can set a reattribution window from 0 to 180 days that Meta applies; no Meta page confirms the 180-day default `[P]`. Meta says extending exclusion from 90 to 180 days led to 20% fewer acquired users who did not meet the advertiser's new-user definition `[P]` (Meta's internal result, via trade press).
+- Android attribution mobile cookie: a random 22-character alphanumeric string `[M]`.
+
+Sources: F17, F130–F135; F136–F138; F456, F457, F592–F606, F682–F685, F737, F738
 
 ### 2.9 Deep links and deferred deep links
 
@@ -296,6 +444,52 @@ Meta's statements `[M]`: mobile install ads support photo, video, carousel and P
 
 Sources: F177, F139, F178–F180; F181, F156, F182.
 
+### 2.12 Automotive ad events
+
+Meta published a guide for **automotive ads**: ads that show vehicles to people who showed interest on your site or in your app. It requires three events, sent by the Meta pixel on a website or the SDK in an Android or iOS app: Search, ViewContent and AddToWishlist, each with code samples `[M]`. If a measurement partner is used, it must pass these events to Meta `[M]`. The `event_name` parameter is required for all three `[M]`.
+
+**Before you start**
+
+**Before you start.** The pixel setup assumes the Facebook pixel is already installed. The pixel base code must load before any event fires; with a tag manager, the tag containing the pixel code must be on every page, and the base tag must come before the tag with the event code. Meta Ads Data Advisor is the recommended tool to validate the pixel setup `[M]`.
+
+**When each event fires**
+
+**When each event fires.**
+
+| Event | Fires on | `content_ids` |
+|---|---|---|
+| Search | Search results page for vehicle or inventory searches | Recommended |
+| ViewContent | Pages where key content is tracked: vehicle detail, model, offer or incentive pages | Required; on pixel an array of vehicle IDs; on Android the content id of the vehicle shown |
+| AddToWishlist | When a vehicle is added to a wishlist | Required; on Android the content id of the vehicle added |
+`[M]`. `content_ids` is an array of strings. If `content_type` is sent in a pixel event its value must be `vehicle`; it is recommended for all three events `[M]`.
+
+**Parameters and their allowed values**
+
+**Parameters and their allowed values.**
+
+| Parameter | Rule |
+|---|---|
+| `price` | Recommended; up to 2 decimal places |
+| `preferred_price_range` | A minimum,maximum pair of floats with up to 2 decimals; one page line calls it optional and another recommended, so treat it as optional-to-recommended |
+| `currency` | Required if price and preferred price range are used; the same for both; ISO 4217 such as USD |
+| `country` | Full name, no abbreviations, for example United States |
+| `mileage.value` | Vehicle mileage in km or miles; 0 for new vehicles |
+| `mileage.unit` | `MI` for miles or `KM` for kilometres |
+| `state_of_vehicle` | Recommended: New, Used or CPO |
+| `transmission` | Automatic, Manual or Other |
+| `body_style` | One of the listed styles, from Convertible to Other |
+| `fuel_type` | Diesel, Electric, Flex, Gasoline, Hybrid or Other |
+| `drivetrain` | AWD, FOUR_WD, FWD, RWD, TWO_WD or Other |
+| `condition_of_vehicle` | Optional: Excellent, Good, Fair, Poor or Other |
+| `vin` | Recommended string, at most 17 characters |
+`[M]`. Send multiple values as a JSON-encoded array, not comma-joined text. On Android, if a recommended parameter is not used, remove it from the code rather than leave it empty `[M]`.
+
+**Testing with the test events tool**
+
+**Testing with the test events tool.** The test events tool in Events Manager checks that app and browser events are configured and received correctly, shows which web events are processed and which are deduplicated, and detects unusual activity. Steps: Data sources, select the source by name and ID, click Test events. For web, enter the site URL and click Open website; web activity is recorded only while the test events page is open. For apps, open the app on your phone and use it. Use the filter icon to choose activity types and filter by URL, parameters, active errors and warnings `[M]`. Click Clear activity when finished; cleared test activity still appears in Events Manager, Ads Reporting and Audience Creation results, so test with care `[M]`. Test information stays 24 hours or until cleared. Data may take 30 minutes or more to appear in analytics, so use the tool in the meantime. If events do not show, troubleshoot the error messages `[M]`. A Meta Technical Pro may be available for step-by-step help `[M]`.
+
+Sources: F454, F478–F482, F594, F609–F615, F642–F680
+
 ## 3. Practitioner evidence
 
 Most sources below are measurement partners, agencies or tool vendors, which sell products that benefit from app advertisers spending more or measuring more; "vendor" marks that. Almost none publish their method or sample. No source is an independent controlled test of Advantage+ app campaigns in 2025 or 2026, and Meta publishes no app cost benchmark; the sources report only that they found none.
@@ -330,8 +524,13 @@ Evidence amounts to vendor playbooks and a few experiments, none of them recent 
 | Linkrunner (MMP vendor), April 2026 | Manual at about INR 5–10 lakh a month of Meta spend (Advantage+ lacks learning volume at that size); a hybrid with 60–70% Advantage+ at INR 25–50 lakh a month; at least 10 active creatives before Advantage+ (fewer than 8 reported inconsistently); at least 150 weekly conversions on the proven event | No test data | Advice on structure; for iOS 14.5+ Meta says only Advantage+ set-up is available (2.3) |
 | Adapty (vendor), February–March 2026 | In creative discovery start with manual install campaigns; test about 200 creatives on Android install campaigns, then about 10 winners on iOS | Playbook; no results shown | Consistent only for Android or low-spend cases |
 | Adapty Q3 2026 report | Has an Advantage+ versus manual section | Numbers not in the public preview | Gap |
+| Admiral Media (agency), 2026 framework | Baseline stage: two Advantage+ App Campaigns at EUR 300 to 1,000 per day each, with 4 to 6 creative concepts per campaign | Opinion; no sample or period | Meta gives no such figures |
+| Admiral Media, 2026 | Scale stage: 70% of budget in Advantage+ App Value campaigns with minimum-ROAS bidding from month 4; elsewhere 60 to 80% of total budget in Advantage+ once proven, manual Value campaigns taking the rest | Opinion; no sample | Meta advises gradual change for ROAS-goal campaigns (see 2.4) |
+| Meta announcement, 3 November 2025, relayed by trade press (PPC Land) | Value optimisation gave 29% higher ROAS than optimising for conversion volume; Meta says the 29% comes from internal experiments and similar results are not guaranteed. An earlier 4 June 2025 expansion was reported at 12% | Meta internal result; app and gaming advertisers, global | 3.1 already records the 29% and the 12%; the addition is Meta's own caveat |
+| FunPlus UA manager and Banditos Studio, quoted in the same announcement | FunPlus said value optimisation was over 20% better than volume; Banditos put 85% of its Meta user-acquisition budget into value optimisation over 90 days for one RPG title | Single advertisers, not controlled tests | Illustrative only |
+| Same article | Value optimisation does not support campaigns already using ROAS goals, bid caps, or maximise-value goals alongside other manual bid strategies | Meta documentation as cited by the article; not checked against a Meta page | Unverified here; check the live page before relying on it |
 
-Sources: F191–F206; F207.
+Sources: F191–F206; F207; F506–F508, F539, F566, F731, F733–F736
 
 ### 3.3 Optimisation depth, event choice and volume
 
@@ -349,8 +548,18 @@ Practitioners agree with Meta's general direction: pick the deepest event with e
 | Airbridge (vendor) | Value optimisation tier needs at least 30 attributed purchases with 5 or more distinct values, stated once as "over 14 days" and once "per week" | Vendor; internally inconsistent | Disagrees with Meta's 15 purchases in 7 days with at least two values; use Meta's figure |
 | RocketShip (agency), March 2026 | ROAS goal: start 10–20% below recent ROAS; with no history start with highest value; wait at least 7 days after an adjustment; access to value optimisation can take a few weeks after thresholds are met | Agency; the first part is Meta's guidance relayed | Agrees with 2.4 |
 | RocketShip and Adapty, 2026 | Scale about 20% every 1–3 days when numbers have been stable 3–7 days; or 50–100% a week when cohort economics hold; seven consecutive 20% steps multiply budget by about 3.58 | Rule of thumb; arithmetic checked: 1.2⁷ ≈ 3.58, so USD 100 becomes about USD 358 `[I]` | Meta publishes no step size (see [11-diagnostics](11-diagnostics.md)) |
+| Vendors relayed by a trade site (PPC Land), page dated 23 September 2026; the vendor reports are from June 2024 | Meta's learning threshold fell to 10 events for purchase and app install campaigns | Vendor reports; Meta published no documentation for it | Disagrees with Meta's figure of about 50 results in the week after the last significant edit (2.4). Treat 10 as unconfirmed. |
+| Admiral Media (agency), 2026 | Moving from install bidding to value optimisation typically needs 30 to 50 weekly purchase or subscription events per campaign; below roughly 30 to 50 weekly conversions per ad set, value optimisation without a ROAS floor usually beats Target ROAS | Opinion; the same article also says 30 to 50 per ad set elsewhere | Meta's app minimum is 15 purchases in 7 days to select value; Meta gives no separate Target ROAS figure |
+| Same | Target ROAS can follow value optimisation once cohort ROAS has been steady for 21 days; exit test: hit or beat target ROAS at current spend for 14 consecutive days | Opinion | No Meta equivalent |
+| Same | Raise spend 20 to 30% every 4 to 7 days on winners, watching cohort ROAS not blended ROAS; apply increments to ad sets, not campaigns | Opinion | Both true under different conditions: Meta advises, for ROAS-goal campaigns, a budget that does not limit delivery, at least three weeks before scaling, gradual raises and bid changes only after one week |
+| Same | Exiting learning (30 to 50 events per ad set) typically takes 3 to 10 days at a proper budget; CPI and D7 ROAS stabilise around weeks 2 to 3; baseline can advance when CPI stays within plus or minus 15% week over week; CPI should not rise more than 15 to 25% as budget scales | Opinion | Meta says ad sets usually exit learning after about 50 results in the week after the last significant edit; value optimisation learning typically lasts at least a week. The agency's 3 to 10 days is its own estimate |
+| Same | Benchmarks after learning, Tier 1 Western markets (US, UK, Germany, France), blended Advantage+ and manual: eCommerce apps CPI EUR 2 to 6, D7 ROAS 0.50 to 1.20, D30 ROAS 1.30 to 2.50; health and productivity subscription CPI EUR 3 to 8, D7 0.15 to 0.30, D30 0.45 to 0.70; dating CPI EUR 2 to 6, D7 0.20 to 0.40, D30 0.55 to 0.85; casual gaming CPI EUR 1 to 4, D7 0.10 to 0.25, D30 0.35 to 0.55; mid-core gaming CPI EUR 4 to 12, D7 0.15 to 0.35, D30 0.55 to 0.90; fintech CPI EUR 5 to 20 (focus on cost per lead, no D7 target) | Agency analysis of live campaigns | Meta publishes no category benchmarks. D7 means return after 7 days, D30 after 30 `[I]` |
+| Same | Meta blended CPI about 20 to 35% below Google UAC in most Western markets (subscription and consumer apps); Meta takes 40 to 70% of paid install volume for most such apps | Agency portfolio data; period and region not given | No official comparison |
+| Same | Creative: test one variable per ad set; retire the bottom 25% of creatives weekly; 40 to 80 new variants a month at EUR 30K to 250K spend, 150 to 300 at EUR 500K+; top 20% of creatives drive 80% of cost-efficient installs; fatigue after 10 to 14 days on frequent placements; creative-stage exit test: at least three creatives with CPI 30% below baseline, stable over 14 days | Opinion; the 80/20 split comes from analysis across 150+ mobile brands, period not given | Meta gives no creative volume rule |
+| Same | Quarterly incrementality tests separate true Meta lift from organic and retargeting overlap | Opinion | Not covered by Meta's pages read |
+| Singular (vendor) webinar Q&A, 24 March 2026 | Meta's Ads Manager reports modelled conversions from its own attribution logic, while MMPs measure cross-channel installs and downstream events | Vendor; Meta and MMP differences | Agrees with 2.8 |
 
-Sources: F208–F214, F189, F215–F227.
+Sources: F208–F214, F189, F215–F227; F499, F531, F536–F538, F540, F702–F713, F719–F730, F732
 
 ### 3.4 iOS measurement, SKAdNetwork and what the reports can show
 
@@ -366,8 +575,16 @@ Sources: F208–F214, F189, F215–F227.
 | Adapty | Judge iOS installs by filtering App Store Connect by referrer (Facebook, Instagram) against Meta installs; Meta can undercount on iOS, sometimes about 50% on some days (anecdotal); judge over 7–30 days | Anecdote | Gives a store-side check |
 | AppsFlyer, 2022, dated | AEM allowed up to eight prioritised events per domain, each received by Meta in the past 90 days; deferred deep linking not available for iOS 14+ install campaigns | Dated; web-era rules | Superseded in part by the notes in 2.7 and 2.9 |
 | Airbridge, October 2024 | Provided AEM attribution data for events collected on or after 10 October 2024; with AEM on, both SKAN and AEM data are collected and Meta iOS campaigns may show higher reported performance | MMP integration date, not a Meta change | Adds |
+| Admiral Media (agency), 2026 | IDFA (Apple's advertising ID) opt-in hovers around 25% in 2026 | Opinion; no source cited | This module has only 2021 opt-in figures (historical); Meta publishes no 2026 opt-in rate |
+| Admiral Media, no period given | Scaling iOS in the United States: +1,253% iOS revenue and +824% iOS active subscriptions | Agency case study; one client | Illustrative; cannot be generalised |
+| Singular (vendor), 24 March 2026 | SKAdNetwork 4 still main framework; AdAttributionKit has no meaningful production adoption | iOS apps | Meta says nothing on AdAttributionKit in pages read |
+| Admiral Media (agency), 2026 | Exit test for a measurement set-up: conversion-value mapping should match server-side revenue within 5% | Opinion; no sample | Meta gives no such test |
+| Admiral Media, 2026 | Advertisers who configure AEM priority events, SKAdNetwork value mapping and server-side APIs usually recover 70 to 90% of pre-ATT measurement accuracy | Opinion; no sample | No Meta figure |
+| Singular (vendor), 24 March 2026 | SKAdNetwork 4 is still the main Apple framework for most advertisers and networks | iOS apps | Consistent with Meta rolling out 4.0 |
+| Branch (MMP, vendor), 9 November 2026 | Engaged-view labelling from 4 November; eligibility, set-up and delay guidance as in 2.7 | Vendor help page; iOS AEM | Meta's own page for this labelling was not found |
+| Singular (vendor), 21 October 2025 | Began view-through results for AEM-eligible iOS app promotion on 27 October 2025; Meta supports up to 1 day of view-through for installs under AEM | Vendor blog quoting Meta | Consistent with Meta's 1-day view-through definition |
 
-Sources: F228–F242, F122, F123, F243.
+Sources: F228–F242, F122, F123, F243; F547, F565, F567, F739, F563, F564, F567, F463–F467, F579–F590
 
 ### 3.5 Why Meta's, the MMP's and your own numbers differ
 
@@ -402,6 +619,8 @@ No Meta benchmark exists in the sources. The vendor figures below use different 
 
 **Worked example of the commission effect** `[I]`: a USD 10 subscription payment nets USD 7.00 after a 30% commission and USD 8.50 after 15%; the same ad cost therefore returns about 21% more at the lower rate (8.50 ÷ 7.00 = 1.21).
 
+Agency CPI and ROAS benchmarks for 2026 and a Meta-versus-Google CPI comparison are in the table in 3.3.
+
 Sources: F252–F256, F207, F257–F262, F216, F263, F225, F264, F227, F265, F266.
 
 ### 3.7 Web-to-app
@@ -422,6 +641,8 @@ Sources: F267–F270.
 | Adapty, Q3 2026 | 5% of ads took 81% of spend across the sample; testing volume therefore decides how often a winner is found | General creative context, not app-only; vendor | Adds to the volume advice in 2.11 |
 | Adapty, June 2026 | Most Meta creatives last about 2–3 weeks at typical spend; signs are falling click-through rate, flat or rising CPM, prospecting frequency above 2.5–3 and rising cost per acquisition | Vendor | Meta's own advice is 2–4 changes a month (2.11) |
 | Adapty, June 2026 | Allow 5–7 days before judging after changes; after a few hundred dollars with zero purchases, check cost per install, paywall and onboarding | Rule of thumb | Meta's learning figure is the only anchor (2.4) |
+
+Agency creative-volume, retirement and fatigue rules of thumb are in the table in 3.3.
 
 Sources: F256, F224, F190.
 
@@ -477,8 +698,10 @@ These are answers to questions put to Meta's AI assistant on 30 November 2026. N
 | Same | SKAN campaigns show reach, impressions, clicks and spend only; only the first postback with a fine value appears; AEM campaigns support eight breakdowns (age, gender, age and gender, country, impression device, platform, platform and device, placement); Columns → Compare attribution settings shows SKAN beside AEM | Open the columns panel on a live iOS campaign | Conflicts with Meta's page on conversion metrics for iOS 14 campaigns (2.6) |
 | Same | For value optimisation use at least 8 value ranges when 50–70% of budget is on Maximise Value and 16 when 70% or more | Check Events Manager's value-set screen | Meta's page gives a minimum of four ranges; the 8/16 figures are unconfirmed |
 | Same | Advantage+ app campaigns cannot be filtered in Ads Manager, so name them clearly | Try the filter | Unconfirmed |
+| Meta AI answer `[A]` | Deferred deep linking requires Facebook SDK integration and is used for Mobile App Install ads | Open the Meta help article on app deep links and compare | Consistent with 2.9 on deep links; not independently verified |
+| Meta AI answer `[A]` | App promotion campaigns no longer need SKAdNetwork event configuration and get near real-time reporting with 1-day and 7-day click attribution | Check Events Manager for the SKAdNetwork configuration page and the reporting delay | Disagrees with Meta's SKAdNetwork pages in 2.6 (configuration in Events Manager, at least 24 hours delay, no 1-day or 7-day windows). The 1-day and 7-day click figures resemble the AEM rules in 2.7, so the answer may be describing AEM `[I]` |
 
-Sources: F318–F348; F349, F350.
+Sources: F318–F348; F349, F350; F500, F462
 
 ### 4.3 AI summaries of creator videos `[A]` over `[S]`
 
@@ -502,21 +725,34 @@ These come from AI summaries (NotebookLM or a video "Ask" feature) of creator vi
 | Creators, via AI summary | Meta ads did not perform well for hobby apps; Apple Search Ads and Google Ads beat Meta at small budgets | Compare channels over the same period | Cross-platform comparison; no Meta statement |
 | Creator, via AI summary | Target tier-1 countries (US, Canada, UK, Australia, New Zealand); US traffic is the most expensive on Meta and TikTok | Compare cost per install by country | Meta publishes no country benchmark |
 | Creator, via AI summary | Apple's tracking prompt should appear at the first app open | Not testable through Meta | An Apple rule |
+| Creator video (How to connect app to Meta ad account in 2026), via NotebookLM `[S]` | To track app performance, assign app assets in Events Manager and link the ad account before launching | In Events Manager, check the app is listed and linked to the ad account before the campaign | Meta's pages say the app must be registered with Meta and connected to the ad account for installs to be attributed (see 2.4) |
+| Creator video (Copy This Meta Ads Campaign Setup for App Installs), via NotebookLM `[S]` | Manual app campaigns can exclude ages under 25 at ad-set level, while Advantage+ campaigns need account-level app settings (minimum age) | Open the ad set targeting for each type and look for the age control | Both true under different conditions: Meta's page for iOS 14.5+ app promotion says manual set-up is not supported there, so the manual age control can apply only outside iOS 14.5+ |
+| Same video `[S]` | Starting manual app install campaigns with 3 to 5 creatives per ad set is ideal because Meta concentrates spend on one or two | Run 3 to 5 creatives and read spend share per ad | Meta gives no creative count for app ad sets |
+| Creator video (Copy This Meta Ads Campaign Setup for App Installs) `[S]` | Meta recommends 50 conversion events per ad set per week for the algorithm to work well | Count weekly events per ad set against 50 | Matches Meta's general 50-results learning figure |
+| Same `[S]` | An initial setup with a USD 10K budget should consolidate into one campaign and one ad set; add ad sets only at enough volume, such as 100 trials per week per ad set at USD 20 per trial | Compare one versus split structure on the same total budget | Consistent with Meta's consolidation advice; the numbers are the creator's |
+| Same `[S]` | Meta optimises for only one event and has visibility only up to that milestone | Check the single optimisation event in the ad set | Consistent with the one-event API form in 2.4 |
+| Same `[S]` | Optimising for cheap cost per trial often targets 18 to 24 year olds who convert poorly for USD 60 to 70 a year products; tracking 3 to 5 early-funnel signals is enough as a value proxy | Break down results by age against paid conversion | Account data from one source |
+| Same `[S]` | Video creatives scale on Instagram Reels with younger users; static images on Facebook Feed with older users | Placement and age breakdown by creative format | No Meta statement |
+| Creator video (Copy This Meta Ads Campaign Setup for App Installs) `[S]` | On iOS, deep-funnel events such as trial-to-paid cannot be tracked in Ads Manager because of SKAdNetwork limits | Look in Ads Manager for the later event on an iOS SKAN campaign; compare with your MMP | Partly supported: Meta says SKAdNetwork limitations apply to installs and other app events on iOS 14+ |
+| Creator video (Copy This Meta Ads Campaign Setup for App Installs), account data via NotebookLM `[S]` | SKAdNetwork under-reports app trials by 40% or more against the actual uplift in product analytics | Compare Ads Manager trial counts with your product analytics for the same iOS cohort | Meta says only that results are delayed, aggregated and sometimes modelled |
+| Same `[S]` | Even with Meta's modelling, under-reporting is still 10 to 20% | Same test; compare before and after modelled results | Meta does not publish error rates |
+| Same `[S]` | Deep-funnel events such as trial-to-paid cannot be tracked in Ads Manager on iOS | See 2.5 | Partly supported |
+| Creator video (Copy This Meta Ads Campaign Setup for App Installs) `[S]` | For subscription apps, the trial start is the main in-app event to track when launching initial Meta campaigns | Compare cost per trial start to paid conversion in your product analytics | Meta lists Start Trial among optimisable events (2.4) but gives no priority advice |
+| Creator video (How to connect app to Meta ad account in 2026), via NotebookLM `[S]` | To connect an app, start in Meta Business settings, open the app section, enter the app ID and verify the connection on Meta's developer platform | Follow the steps and look for the app in Events Manager | Meta says the app must be registered and connected to the ad account (see 2.4) |
 
-Sources: F351–F448; F43–F46.
+Sources: F351–F448; F43–F46; F498, F468, F509, F740–F746, F494, F568–F570, F591, F607, F608
 
 ## 5. What is not known
 
 ### 5.1 What Meta does not publish (in the pages read for this knowledge base)
 
-- **Performance goals.** The goals for App promotion are listed on Meta's "About performance goals" page (app events, app installs, value of conversions, link clicks; see [03-campaign-structure](03-campaign-structure.md)); the conditions on each were not read, and whether every goal is offered inside Advantage+ app campaigns follows a separate Help page covered in 03.
 - **A learning threshold for app campaigns.** No Meta page read for this topic gives a threshold for install, app-event or value optimisation of its own; the only app-specific Meta thresholds are the value-optimisation purchase counts (2.4). The general figure, about 50 results in the 7 days after the last significant edit, is Meta's and is used as the best available anchor.
 - **Whether manual app campaigns still exist outside iOS 14.5+.** Only the iOS 14.5+ restriction is documented; no page read after 2025 covers manual app set-up. Whether the "one ad set, one optimisation type" structure applies to unified Advantage+ app promotion campaigns is also not stated.
 - **AdAttributionKit.** No Meta page read mentions it. Meta's support, and any timeline, is unknown.
-- **Reporting delays.** No Meta page gives how late SKAdNetwork or AEM data appears in Ads Manager. The delay figures in 2.6 are Apple's mechanism as third parties describe it.
-- **Meta-side reasons for gaps with an MMP.** Meta says only that windows differ; the other reasons come from vendors (3.5).
+- **Reporting delays.** Meta's SKAdNetwork reporting page states delays of at least 24 hours (2.6), but no Meta page gives how late AEM data appears in Ads Manager. The longer delay figures in 2.6 are Apple's mechanism as third parties describe it.
+- **Meta-side reasons for gaps with an MMP.** Meta says its window is generally larger than most MMPs' and that windows differ by app event (2.8); the other reasons come from vendors (3.5).
 - **Meta's supported MMP list and the event-mapping steps in Ads Manager.** Only vendors describe them.
-- **Conversions API and App Events API details for app events.** Only the opening sections of the SDK pages were read; app-event specifics belong to [02-signals](02-signals.md).
+- **Conversions API and App Events API details for app events.** The App Events API limits and privacy rules are in 2.1 and the ad-tracking flag in 2.5; the other app-event specifics belong to [02-signals](02-signals.md).
 - **Retention window for app-activity custom audiences.** 1 to 180 days on the developer page; the Help Centre page gives no maximum (see [05-audiences](05-audiences.md)).
 - **Advantage+ catalogue ads for apps.** Setup facts only; no performance evidence.
 - **Web-to-app flows.** No Meta page found; vendor and creator opinion only.
@@ -527,19 +763,30 @@ Sources: F351–F448; F43–F46.
 - **How Meta decides an install happened** (first open versus store confirmation) is not stated.
 - **Ads Manager screens.** No account was observed for this topic, so every Ads Manager path comes from Help Centre text and may differ from what you see.
 
+**Open points from later platform pages**
+
+- No Meta page read gives a date for the 1,000 event-name cap, the SKAdNetwork reporting wording or the Threads app-ad rules, so the changelog table in section 8 cannot say when they took effect.
+- Whether the 4 November 2026 engaged-view labelling uses the same rule as the March 2026 engage-through definition; only a partner page was found.
+- Whether the SKAdNetwork 4.0 rollout has reached all accounts; Meta says only "gradually".
+- No Meta page confirms a 180-day exclusion default for Adjust or Singular users; Meta's page says 90 days for Advantage+ app campaigns.
+- Meta has published no documentation for a 10-event learning threshold; the vendor claim stays unverified.
+- A developer page lists the minimum-ROAS bid strategy (LOWEST_COST_WITH_MIN_ROAS) as for value optimisation only, so a ROAS goal is not excluded [M] ([source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/bid-strategy.md)); whether value optimisation excludes campaigns with bid caps is still not stated there.
+- Meta AI's claim that SKAdNetwork configuration is no longer needed has no matching Meta page.
+- Whether `preferred_price_range` is optional or recommended in the automotive guide (the page says both).
+
 ### 5.2 Where Meta's own pages disagree, or sources conflict, and nothing settles it
 
 | Question | Side 1 | Side 2 | State of play |
 |---|---|---|---|
 | How many iOS 14+ campaigns per app | 9 campaigns per Meta App ID across up to 9 ad accounts, 5 ad sets each (developer page) | Up to 24 campaigns per app for iOS 14.5+ (Help Centre) | Neither page is dated; the lower figure is probably older `[I]`; an AI answer says "9" `[A]` and elsewhere says none is published `[A]` |
 | Deferred deep links on iOS 14+ SKAN campaigns | Not available (developer page) | Supported with SDK 18.0.3 or later (Help Centre) | Undated; a 2022 vendor says unavailable then |
-| Event limit under AEM for apps | 8 per web domain (older page) | 63 per app, ranges count as events (Meta's page for apps) | 63 is used; the scope of the 8 is not reconciled |
+| Event limit under AEM for apps | 8 per web domain (older page) | 63 per app, ranges count as events (Meta's page for apps) | A Meta page states eight events per domain and 63 per app, each value-set range counting as one slot `[M]` ([source](https://www.facebook.com/business/help/378857770047703)); 63 is the app limit |
 | Standard app events for optimisation | 15 (developer table) | 14 (Help Centre) | The developer table is more specific |
-| Custom-event optimisation | Only in the older "App Installs" objective | Usable for app promotion | Objective names changed |
+| Custom-event optimisation | Only in the older "App Installs" objective | Usable for app promotion | Settled: the App installs objective maps to App promotion with no changes, and custom events are usable for app promotion or sales objectives (2.4) `[M]` |
 | Value optimisation attribution window | 1-day or 7-day (API page) | 1-, 7- and 28-day click; 28-day for in-app purchases only, ROAS from day 14 (Help Centre) | Help Centre probably newer; undated |
-| Value optimisation signal source | SDK sends purchase events with values | Conversions API with pixel required | May describe different integrations |
-| Conversion metrics for iOS 14 campaigns in Ads Manager | Installs and purchases exist but cannot be aggregated with non-iOS-14 campaigns (Meta page) | SKAN campaigns show only reach, impressions, clicks and spend `[A]` | Check an account |
-| Recent-installer exclusion | 90 days `[A]` | 180 days (vendor relaying Meta, November 2025) | Not on any Meta page read |
+| Value optimisation signal source | SDK sends purchase events with values | Conversions API with pixel required | Settled: value optimisation needs an active integration (Conversions API, Meta pixel, Facebook SDK or MMP) plus a conversion event with value and currency (2.4) `[M]` |
+| Conversion metrics for iOS 14 campaigns in Ads Manager | Installs and purchases exist but cannot be aggregated with non-iOS-14 campaigns (Meta page) | SKAN campaigns have delivery information for reach, impressions, clicks and spend, with no results figure listed (Meta page, 2.6; first an AI answer `[A]`) | The page lists no results figure; what a live account shows is still not known |
+| Recent-installer exclusion | 90 days (Meta page, Advantage+ app campaigns, 2.8) `[M]` | 180 days (vendor relaying Meta, November 2025) | The 180-day default is on no Meta page read |
 | Which of Meta's two Advantage+ statements describes the current product | Developer page: one ad set, one fixed optimisation, creative as the only dynamic element | Help Centre: Advantage+ set-up on the App promotion objective with manual features still available | Different products or different dates; not settled |
 | Value optimisation beyond purchases | Post: rolled out June 2025 to subscriptions, content views, wishlist adds | Meta page: in-app purchase or in-app ad impression only | Meta's page is narrower; unconfirmed |
 | Developer route to register an app | Developer centre, then "Run ads" (Help Centre) | Business portfolio settings, API option `[A]` | Confirm in the live account |
@@ -549,8 +796,8 @@ Sources: F351–F448; F43–F46.
 
 - Whether the "Advanced Data Sharing" setting, the SKAdNetwork 4 account toggle in Events Manager and the Meta MMP alignment of November 2025 exist as described.
 - Whether the 29% value-optimisation claim and the 20% exclusion-window claim have Meta pages with methods.
-- Whether ROAS goals and value rules are available for app campaigns in the form practitioners describe.
-- Whether 28-day click windows and the "Incremental" attribution setting apply to app campaigns.
+- Whether value rules are available for app campaigns in the form practitioners describe. A Meta page says maximise value of conversions can also optimise app promotion campaigns for purchase values `[M]` ([source](https://www.facebook.com/business/help/296463804090290)), and another says the 28-day click window is for in-app purchases only and used for ROAS from day 14 `[M]` ([source](https://www.facebook.com/business/help/330074040129013)).
+- Whether 28-day click applies to other app campaigns, and whether the Incremental setting applies to app campaigns. A Meta page states iOS 14+ app install campaigns using Meta attribution report 1-day or 7-day click, and iOS 14+ re-engagement campaigns report 1-day attribution depending on the setting `[M]` ([source](https://www.facebook.com/business/help/460276478298895)).
 
 ## 6. Check yourself
 
@@ -567,7 +814,7 @@ Sources: F351–F448; F43–F46.
    SKAdNetwork is Apple's system: delayed, coarse, thresholded postbacks with a 63-event limit. AEM is Meta's own privacy-limited measurement, integrated through the Facebook SDK. A campaign uses one or the other (`campaign_attribution` is `SKADNETWORK` or `AEM`) `[M]` (2.5–2.7).
 
 5. **An iOS 14+ SKAN campaign shows few results after two days. Is it failing? Give two reasons it may not be.**
-   Not necessarily. Apple's design delays postbacks by 24–48 hours (first window) or up to 144 hours (later windows) and thresholds data by crowd size, so early data is incomplete. Meta states no delay of its own; the delays are Apple's mechanism as third parties describe it `[P]` (2.6).
+   Not necessarily. Apple's design delays postbacks by 24–48 hours (first window) or up to 144 hours (later windows) and thresholds data by crowd size, so early data is incomplete. Meta's own SKAdNetwork reporting page states delays of at least 24 hours `[M]`; the Apple delays above are the mechanism as third parties describe it `[P]` (2.6).
 
 6. **Meta shows 500 installs, your measurement partner 430, the app store 410. What is the first thing to establish before deciding which is right?**
    That the three count by different rules (attribution windows, view-through credit, winner-takes-credit across networks, dates, time zones), so a gap is expected; then check for duplicate event logging if both the SDK and the partner send events `[M]` `[P]` (2.8, 3.5). A 14% gap between Meta and the partner is inside the range one vendor calls normal, which is not a Meta tolerance `[I]`.
@@ -581,15 +828,75 @@ Sources: F351–F448; F43–F46.
 9. **Which statements in this module come from Meta's AI assistant or from AI summaries of videos, and how should you treat them?**
    Those in section 4.2 and 4.3. They are unverified answers, some of which conflict with Meta's pages (for example the claim that traffic, engagement, leads and sales objectives cannot be used for app ads). Treat them as hypotheses to test.
 
+10. **What is the maximum number of different event names an app can have under the App Events API, and what happens at the cap?**
+   1,000. After that no new event types are logged, and logging can return an invalid-parameter error. Keep names few and put variable detail in parameters.
+
+11. **What is a value set, and how many event slots does it use?**
+   At least four distinct, consecutive, non-overlapping purchase ranges, each with a minimum and maximum. Each range uses one of the 63 priority-ID slots, so a value set uses at least four.
+
+12. **What did Meta begin doing on 4 November 2026 for iOS app installs measured through AEM?**
+   It began labelling previously unlabelled view-through claims as "engaged views" (a video view of at least 5 seconds followed by an app conversion with no click). A partner reports Meta does not expect this to change Ads Manager reporting.
+
+13. **Which SKAdNetwork 4.0 postback does Ads Manager show, and where do later windows appear?**
+   Only the first postback, which carries a fine conversion value. Events from the second and third postback windows are reported as coarse conversion values in the Ads Insights API.
+
+14. **What is the minimum delay Meta states for SKAdNetwork reporting, and how are results dated?**
+   At least 24 hours, and results are dated by when they reach Meta, not when they occurred.
+
+15. **Which three events do automotive ads require?**
+   Search, ViewContent and AddToWishlist, sent by the Meta pixel on a website or the SDK in an Android or iOS app.
+
 ## 7. Connects to
 
-- [02-signals](02-signals.md): app events travel through the Conversions API, the SDK or an MMP; the 2.1 route choice and the event quality ideas there apply. The on-device web setting there is separate from app measurement.
+- [02-signals](02-signals.md): app events travel through the Conversions API, the SDK or an MMP; the 2.1 route choice and the event quality ideas there apply. The on-device web setting there is separate from app measurement. Later changes to signals and event sending are recorded there too.
 - [03-campaign-structure](03-campaign-structure.md): the Advantage+ definition and the staged retirement of the legacy campaign types carry over to App promotion.
-- [04-bidding-budget](04-bidding-budget.md): bid strategies, the goal-based starting values and the learning arithmetic apply to app optimisation with the iOS 14+ constraints in 2.4.
+- [04-bidding-budget](04-bidding-budget.md): bid strategies, the goal-based starting values and the learning arithmetic apply to app optimisation with the iOS 14+ constraints in 2.4. Later changes to bidding and budget that bear on value optimisation are recorded there.
 - [05-audiences](05-audiences.md): audience suggestions versus controls; custom audiences from app events (2.10).
 - [06-creative](06-creative.md): creative testing and fatigue; app-specific formats in 2.11.
 - [07-catalog-commerce](07-catalog-commerce.md): the catalogue used by Advantage+ catalogue ads for apps.
-- [10-measurement](10-measurement.md): attribution settings, the dates conversions are reported on, incrementality tests and why view windows changed.
+- [10-measurement](10-measurement.md): attribution settings, the dates conversions are reported on, incrementality tests and why view windows changed. The engage-through definition, which bears on the engaged-view labelling in 2.7, is recorded there too.
 - [11-diagnostics](11-diagnostics.md): waiting times, scaling steps and reading gaps between systems.
 - [13-policy-privacy](13-policy-privacy.md): ATT and Apple's rules in the wider consent and data-use picture; sensitive data in app events.
 - [14-glossary](14-glossary.md): the terms defined in section 1.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/09-app.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.2, 5.1 | Performance goals, listed on Meta's "About performance goals" page: "the conditions on each were not read"; whether every goal is offered inside Advantage+ app campaigns was left to a separate Help page covered in 03 | A Meta page lists the goals (app events, app installs, value of conversions, link clicks); another gives Advantage+ app campaigns four goals with targeting conditions and primary KPIs | Meta Help Centre pages linked in 2.2 |
+| 2.4, 5.2 | Value optimisation signal source: "Both may apply to different integrations" | Value optimisation needs an active integration (Conversions API, Meta pixel, Facebook SDK or MMP) plus a conversion event that sends value and currency | Meta Help Centre page linked in 2.4 |
+| 2.4, 5.2 | "Whether custom-event optimisation is limited to the older "App Installs" objective or open to App promotion is a point where Meta's pages differ" | The App installs objective maps to App promotion with no changes; custom events are usable for app promotion or sales objectives | Meta Help Centre pages linked in 2.4 |
+| 2.4 | Heading "Value sets (SKAdNetwork only)" | Value sets also exist for website purchase events prioritised in the AEM configuration; app purchase events use the SKAdNetwork configuration, and value sets need not be enabled for app events sent through AEM | F510–F525, F528–F535 |
+| 2.6, 5.1, 6 | "Meta's pages give no delay figure for Ads Manager"; "Meta states no delay of its own" | Meta's SKAdNetwork reporting page states delays of at least 24 hours and dates results by when they reach Meta | F459–F461, F548–F562 |
+| 2.6, 5.2 | Meta's page implies SKAN campaigns carry conversion metrics that cannot be mixed with other campaigns'; an AI answer says SKAN campaigns show only reach, impressions, clicks and spend; "The two are not reconciled" | A Meta page lists delivery information (reach, impressions, clicks and spend) for SKAN campaigns and no results figure; what a live account shows is still not known | Meta Help Centre page linked in 2.6 |
+| 2.8, 5.1 | "Meta's pages describe no further Meta-side reasons (section 5)" for gaps with an MMP | Meta states that its attribution window is generally larger than most MMPs', which can explain higher install counts in Ads Manager | F593 |
+| 2.1, 2.5, 5.1 | "Only the opening sections of the SDK pages were read", so Conversions API and App Events API details for app events were not covered | App Events API limits and privacy rules are in 2.1 and the ad-tracking flag rule in 2.1 and 2.5; other app-event details are still not known | F449–F451, F541; Meta page linked in 2.5 |
+| 5.2 | Event limit under AEM for apps: "the scope of the 8 is not reconciled" | A Meta page states eight events per domain and 63 per app, each value-set range counting as one slot | Meta Help Centre page linked in 5.2 |
+| 5.2 | Recent-installer exclusion of 90 days rested on an AI answer `[A]` | A Meta page says Advantage+ app campaigns apply a 90-day exclusion window automatically; the 180-day default is still on no Meta page | F592–F606 |
+| 5.3 | "Whether ROAS goals and value rules are available for app campaigns" in the form practitioners describe | Maximise value of conversions can optimise app promotion campaigns for purchase values; value rules for apps in the form practitioners describe are still not known | Meta Help Centre pages linked in 5.3 |
+| 5.3 | "Whether 28-day click windows and the "Incremental" attribution setting apply to app campaigns" | iOS 14+ app install campaigns using Meta attribution report 1-day or 7-day click, and iOS 14+ re-engagement campaigns report 1-day attribution; 28-day click for other app campaigns and the Incremental setting are still not known | Meta Help Centre page linked in 5.3 |
+
+**Added**
+
+Meta's pages and the trade sources below were read again on 2026-12-05. Most Meta pages carry no change date, so the table says "not dated" rather than guessing. An item listed here was not recorded before; that does not prove Meta changed the page after 1 December 2026.
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| 27 October 2025 | A measurement partner (Singular) began rolling out **view-through** results for iOS app promotion campaigns that qualify for Aggregated Event Measurement (AEM), reporting up to 1 day of view-through for install events. | 2.7 | `[P]` |
+| 4 November 2026 (expected finished by end of November 2026) | Meta began labelling view-through claims that had no label as **engaged views** for iOS app installs measured through AEM. A qualifying engaged view is a video view of at least 5 seconds followed by an app conversion with no click. Meta does not expect the relabelling to change Ads Manager reporting. A partner (Branch) reported this on 9 November 2026. | 2.7 | `[P]` |
+| Not dated | An app can have at most 1,000 different app event names; after that no new event types are logged. | 2.1 | `[M]` |
+| Not dated | The app's own ad-tracking opt-out setting must persist across launches; for opted-out users the install or conversion event is used for reporting only, not for optimisation. | 2.1, 2.5 | `[M]` |
+| Not dated | Meta is rolling out support for SKAdNetwork version 4.0 gradually, so some accounts may not have it. With 4.0, A/B tests are available only at campaign level, and Ads Manager shows only the first postback. | 2.6 | `[M]` |
+| Not dated | SKAdNetwork reporting delays are at least 24 hours, and results are dated by when they reach Meta. | 2.6 | `[M]` |
+| Not dated | Meta states that its attribution window is generally larger than most mobile measurement partners', which can explain higher install counts. | 2.8 | `[M]` |
+| Not dated | API rules for app ads on Threads (placements, creative fields, unsupported formats). | 2.3 | `[M]` |
+| Not dated | A new page lists three required events for automotive ads (Search, ViewContent, AddToWishlist). | 2.12 | `[M]` |
+| Not dated | A Meta AI answer says app promotion campaigns no longer need SKAdNetwork event configuration and get near real-time reporting. No Meta page read says this, and the SKAdNetwork pages in 2.6 say it is configured in Events Manager. | 2.6 | `[A]` |
+
+Sources: F449–F451, F459, F460, F462–F465, F467, F501, F558, F559, F579, F589, F593, F609

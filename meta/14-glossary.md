@@ -251,7 +251,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### AEM view-through
 **In plain words:** Crediting an install to an ad someone saw but did not tap, counting events within 1 day after an impression.
 **Precisely:** `[M]` `[P]`
-**Home:** [09-app-update](09-app-update.md)
+**Home:** [09-app](09-app.md)
 
 <a id="agent-budget"></a>
 ### Agent budget
@@ -323,7 +323,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### App Events API
 **In plain words:** Meta's older programming interface that lets an app's server send in-app events to Meta, no longer recommended for new integrations.
 **Precisely:** `[M]`
-**Home:** [09-app-update](09-app-update.md)
+**Home:** [09-app](09-app.md)
 
 <a id="app-install"></a>
 ### App install
@@ -2554,7 +2554,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Value set
 **In plain words:** A group of at least four distinct purchase ranges, each with a minimum and maximum, that lets Meta see roughly how big a purchase was when exact amounts are hidden.
 **Precisely:** `[M]`
-**Home:** [09-app-update](09-app-update.md)
+**Home:** [09-app](09-app.md)
 
 <a id="variant"></a>
 ### Variant
