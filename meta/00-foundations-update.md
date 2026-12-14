@@ -1168,7 +1168,7 @@ Checked on 2026-12-05: open questions listed in [00-foundations](00-foundations.
 ## Connects to
 
 - [00 — Foundations](00-foundations.md): the module this supplement updates
-- [02 — Signals](02-signals-update.md): measurement and event setup around the account
+- [02 — Signals](02-signals.md): measurement and event setup around the account
 - [07 — Catalog and commerce](07-catalog-commerce-update.md): catalogs, media titles and commerce integrations
 - [08 — Leads and messaging](08-leads-messaging.md): WhatsApp pricing and lead handling for Meta Business Agent
 - [13 — Policy and privacy](13-policy-privacy.md): disclaimers and authorisation for social issue, election and political ads

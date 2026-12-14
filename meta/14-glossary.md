@@ -305,7 +305,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### AppendAttribution
 **In plain words:** A Conversions API event, named exactly `AppendAttribution`, that your own attribution pipeline sends after an original event such as a Purchase or an Install.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="app-event"></a>
 ### App event
@@ -867,7 +867,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Conversions API Gateway
 **In plain words:** One of the two Gateway Products; an instance can be upgraded from it to the Signals Gateway.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="conversion-value"></a>
 ### Conversion value
@@ -1037,7 +1037,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Data pipeline
 **In plain words:** The route one set of events takes inside the Signals Gateway: one or more data sources, optional filters, and one or more data destinations.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="data-processing-options"></a>
 ### Data processing options
@@ -1935,7 +1935,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Parameter Builder
 **In plain words:** An open-source library (client-side JavaScript; server-side PHP, Java, Python, Node.js and Ruby) that builds `fbc`, `fbp` and the client IP address and normalises and hashes customer information.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="partner-attribution"></a>
 ### Partner attribution
@@ -2380,7 +2380,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Signals Gateway
 **In plain words:** A gateway you run that receives events from your site, can filter and route them, and sends them on to destinations such as Meta.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="significant-edit"></a>
 ### Significant edit
