@@ -257,7 +257,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Agent budget
 **In plain words:** A ceiling on how much the agent may be used, counted in tokens or AI turns over a time window.
 **Precisely:** It is not an Ads Manager budget. `[M]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="agentic"></a>
 ### Agentic
@@ -789,7 +789,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Content Lists API
 **In plain words:** The programming interface for lists of content kept in the Partnership Ads Hub.
 **Precisely:** `[M]` `[I]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="contribution-margin"></a>
 ### Contribution margin
@@ -825,7 +825,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Conversion Leads app
 **In plain words:** A free add-on installed inside Salesforce that reports what happened to each lead so the ad system can learn which leads become customers.
 **Precisely:** `[M]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="conversion-leads-optimisation"></a>
 ### Conversion leads optimisation
@@ -1677,7 +1677,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Managed Partner Ads
 **In plain words:** A programme in which a marketplace runs ads on behalf of its sellers.
 **Precisely:** `[I]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="manual-placements"></a>
 ### Manual placements
@@ -1719,7 +1719,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### MCP server
 **In plain words:** The service that exposes tools to the client.
 **Precisely:** Meta hosts the ads MCP server at https://mcp.facebook.com/ads. [M]
-**Home:** [26-ai-tools-automation](26-ai-tools-automation.md) · **Also in:** [00-foundations-update](00-foundations-update.md)
+**Home:** [26-ai-tools-automation](26-ai-tools-automation.md) · **Also in:** [00-foundations](00-foundations.md)
 
 <a id="median"></a>
 ### Median
@@ -1743,7 +1743,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Meta Business Agent
 **In plain words:** An automated assistant attached to a WhatsApp Business phone number that answers customers from the business's own information and calls the business's systems through connector tools.
 **Precisely:** `[M]` `[I]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="meta-business-agent-on-ads"></a>
 ### Meta Business Agent on ads
