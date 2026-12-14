@@ -1555,7 +1555,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Leadgen webhook
 **In plain words:** A message Meta's servers send to your server the moment someone submits a lead form, so you need not keep asking whether anything new arrived.
 **Precisely:** It is a notification for the `leadgen` field of a Page subscription, and the `leadgen_id` it carries is used to fetch the lead's data. `[M]`
-**Home:** [08-leads-messaging-update](08-leads-messaging-update.md)
+**Home:** [08-leads-messaging](08-leads-messaging.md)
 
 <a id="lead-id"></a>
 ### Lead ID
@@ -1573,7 +1573,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Lead retrieval
 **In plain words:** Getting the answers a person gave, through a Graph API read of a lead (or of all leads for a form) using the `leadgen_id`. It needs the `leads_retrieval` permission.
 **Precisely:** `[M]`
-**Home:** [08-leads-messaging-update](08-leads-messaging-update.md)
+**Home:** [08-leads-messaging](08-leads-messaging.md)
 
 <a id="learning-limited"></a>
 ### Learning limited
