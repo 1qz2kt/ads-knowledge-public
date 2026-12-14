@@ -1,6 +1,6 @@
 # 11 — Diagnostics: finding out why results changed
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.3, 2.9, 2.13, 2.15 to 2.17, 4.1, 4.2, 5.1, 6 and 7; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module teaches a method rather than a mechanism. It uses what the earlier modules explain (how ads are chosen, what signals feed the system, how bids and budgets work, what the metrics mean, what measurement can and cannot show) to answer one practical question: results changed, so what happened? It sits late in the chain because every earlier module supplies a suspect.
 **Read first:** [00-foundations](00-foundations.md) (the metrics and the mug-shop example reused here), [01-system-model](01-system-model.md) (auction, pacing, learning phase, the breakdown effect), [02-signals](02-signals.md) (whether the conversion data is sound), [04-bidding-budget](04-bidding-budget.md) (cost controls and budget changes), [06-creative](06-creative.md) (creative fatigue), [10-measurement](10-measurement.md) (attribution and why tools disagree).
@@ -49,6 +49,8 @@ Each term is given in plain words first, then precisely. Terms defined in earlie
 - [**Restriction**](14-glossary.md#restriction): in plain words, Meta limiting what an account, Page or payment method may do. Precisely, an enforcement state ranging from lower daily spend and lower payment thresholds, through loss of advertising features, to the loss of the ability to advertise; the review path is Business Support Home `[M]`.
 - [**Meta-set daily spending limit**](14-glossary.md#meta-set-daily-spending-limit): the most an ad account may spend per day, set by Meta (not the advertiser), starting low and rising with history; ads pause when it is reached and resume the next day `[M]`.
 - [**Ad limit**](14-glossary.md#ad-limit): the number of ads, active or in review, that one Facebook Page may have running; going over it blocks ads with error 3253001 `[M]`.
+- [**In-process ad object**](14-glossary.md#in-process-ad-object): a campaign, ad set, ad or creative whose request has been received and which is still in the background post-processing phase (`effective_status` value `IN_PROCESS`) `[M]`.
+- [**With-issues ad object**](14-glossary.md#with-issues-ad-object): a campaign, ad set, ad or creative for which post-processing failed (`effective_status` value `WITH_ISSUES`, with the error in `issues_info`) `[M]`.
 
 **Scaling**
 
@@ -222,7 +224,67 @@ Sources: F5 (change restarts learning; cost of a wrong instruction not shown), F
 
 **Common mistakes.** Editing the audience when the cause is a payment failure; overlooking an "Update required" ad set because its campaign shows "On"; assuming "Not delivering" is a rejection; raising the budget when delivery is bid-limited.
 
-Sources: F20–F42; F43–F45, F15–F17, F46, F19; F47; F48–F50; F51.
+**In-process ad objects and with-issues ad objects.**
+
+**What they are.** When you create or edit a campaign, ad set, ad or creative, the platform does not finish the work at once. It accepts the request and then carries out follow-up work in the background, called post-processing. An **[in-process ad object](14-glossary.md#in-process-ad-object)** is an object (campaign, ad set, ad or creative) whose request has been received and which is still in that post-processing phase. A **[with-issues ad object](14-glossary.md#with-issues-ad-object)** is an object for which post-processing failed. Both are named by the values `IN_PROCESS` and `WITH_ISSUES` of the field `effective_status`, which is the current delivery status of the object after processing. From version 4.0 of the Marketing API, `IN_PROCESS` stands for the post-processing phase after a request is received, and if post-processing fails the object becomes `WITH_ISSUES` and the error text appears in the field `issues_info` `[M]`.
+
+**Why the system behaves this way.** Creating an ad touches several systems (review, delivery setup, creative rendering). Instead of making your request wait for all of them, the platform answers early and finishes later `[I]`. The consequence for diagnosis: an object that you just created or edited can legitimately show neither "active" nor "rejected" for a short time, and an object that never leaves the `WITH_ISSUES` state has an error that you must read and fix before it can deliver `[I]`.
+
+**The full list of delivery statuses.** The allowed values of `effective_status` include `ACTIVE`, `PAUSED`, `DELETED`, `PENDING_REVIEW`, `DISAPPROVED`, `PREAPPROVED`, `PENDING_BILLING_INFO`, `CAMPAIGN_PAUSED`, `ARCHIVED`, `ADSET_PAUSED`, `WITH_ISSUES` and `IN_PROCESS` `[M]`. Before version 4.0, `effective_status` for campaigns and ad sets was the configured status or status, and for ads it was the pending-review value; the two new values are therefore what changed in v4.0 `[M]`. A separate field, `configured_status`, shows only whether the object is intended to be active; its allowed values are `ACTIVE`, `PAUSED`, `DELETED` and `ARCHIVED`, unchanged in v4.0 `[M]`. Read together: `configured_status` is what you asked for, `effective_status` is what the system is doing about it `[I]`. The field `status_name` gives the human-readable name of the status the object reached after processing `[M]`.
+
+| Field | Answers the question | Values (as documented) |
+|---|---|---|
+| `configured_status` | Did I ask for this object to run? | ACTIVE, PAUSED, DELETED, ARCHIVED |
+| `effective_status` | What state is it actually in? | The twelve values above, including IN_PROCESS and WITH_ISSUES |
+| `issues_info` | Why did processing fail? | Error text, present when the status is WITH_ISSUES |
+| `status_name` | What is the status in words? | Human-readable name |
+
+**Getting notified instead of polling.** Developers can receive an event when an object finishes processing, through a webhook called `in_process_ad_objects` (and a matching one for objects with issues). The setup has these properties `[M]`:
+
+1. Enabling the in-process webhook takes two API calls, and each call uses a different access token.
+2. One call, "subscribed apps", uses an ad account admin token and connects one specific ad account to your app so that its events reach the app. It must be repeated for every ad account that should send events. The with-issues webhook has the same requirement.
+3. When the subscription is created, your callback endpoint must send back the value of `hub.challenge`, or the subscription fails.
+4. The event's `level` field says which kind of object it is about: `CAMPAIGN`, `AD_SET`, `AD` or `CREATIVE`.
+
+**What to do when processing finishes.** An ad does not necessarily start by itself. After processing completes, you activate the ad by posting `status=ACTIVE` to the ad ID, and the parent ad set must also be activated with `status=ACTIVE` before delivery can begin `[M]`. This matches the "Update required" fixes above, after which the ad set must be switched on again by hand: an ad set left paused makes its active ads silent `[I]`.
+
+**Where it appears.** In the API and in webhook payloads. The pages read describe the fields and events; they do not say how Ads Manager labels these states on screen (see section 5.1).
+
+**Decision it drives.** If an object is `IN_PROCESS`, wait and re-read the status before changing anything. If it is `WITH_ISSUES`, read `issues_info` first; editing settings blindly can restart processing `[I]`. If it is `DISAPPROVED`, it is a review problem, not a processing problem, and the appeal path in 2.17 applies.
+
+**Common mistakes.** Treating `IN_PROCESS` as a rejection; activating the ad but not its ad set; reading `configured_status` (what you intended) as proof that the ad can deliver; forgetting to repeat the subscription for each ad account.
+
+**Publishing blocked by a missing destination (error 2061015).**
+
+**What it is.** The destination is where a click or tap sends the person. Not choosing one can raise error 2061015 and block publishing; choosing a destination fixes it `[M]`.
+
+**Why.** The destinations that are available depend on three things: the conversion location chosen at the ad set, the ad format, and the creative selections `[M]`. An ad cannot be built until it knows where it leads `[I]`. Where you pick it depends on the setup:
+
+| Setup | Where the destination comes from |
+|---|---|
+| Sales objective, website as conversion location | Picked in the "Main destination" drop-down `[M]` |
+| Engagement objective | You must choose a relevant call to action before the Destination option appears `[M]` |
+| Carousel | Each card can have its own destination URL, set in Ad creative `[M]` |
+| Collection ads | They normally open an Instant Experience, so no destination is chosen under Destination `[M]` |
+| Message destinations as conversion location | No destination needs to be provided during ad creation `[M]` |
+
+**Decision it drives.** If publishing fails with this error, check whether the conversion location, the call to action and the format leave the destination field empty or hidden; this is a setup error, not a delivery or policy one `[I]`.
+
+**Common mistakes.** Looking for a destination field in a collection or messages setup where none is expected; choosing a conversion location, then changing the format and not re-checking the destination.
+
+**Meta's troubleshooting topics for publishing and rendering.** The platform's Ads Manager troubleshooting page lists separate topics for these problems `[M]`:
+
+- An ad stuck in publishing.
+- Ad editing issues (error code 1860014).
+- Ad preview issues.
+- Ads that render incorrectly.
+- Disabled or restricted accounts (see 2.9).
+
+The pages read name the topics; the individual fix steps were not part of the facts read. They are therefore listed here as places to look, not as procedures `[M]`.
+
+**Reading delivery-blocking errors with the Ads MCP tools.** Meta's Ads connector for AI assistants (the "Ads MCP server") offers two help tools `[M]`. `ads_get_errors` returns the errors that block delivery for campaigns, ad sets, ads or an ad account. `ads_get_help_article` searches the Meta Business Help Center for articles on advertising concepts, policies or troubleshooting. They give you in one place what the fixed order above has you collect from three status levels (steps 1 and 4) `[I]`.
+
+Sources: F20–F42; F43–F45, F15–F17, F46, F19; F47; F48–F50; F51; F428–F437, F446, F447, F488, F489, F503–F511, F526–F531
 
 ### 2.4 Rising cost: what Meta documents, and what it does not
 
@@ -348,13 +410,13 @@ Meta lists reasons a payment fails (method not supported, card or recurring meth
 
 **Why it matters to diagnosis `[I]`.** A payment failure looks like a CPM or delivery problem in any report, because impressions fall to zero while the campaign status reads "Active". A practitioner account notes that failed payments stall delivery while the campaign shows active; the billing tabs (Paid, Pending, Failed) are where to look `[P]`.
 
-**Restrictions `[M]`.** A restricted account is handled in Business Support Home: Account overview, select the account, follow "What you can do". Possible steps are confirming identity, completing verification, securing the account and requesting a review; only an account admin can request a review. If an ad account is disabled for a policy violation and stays ineligible for reinstatement for six months, unused prepaid services may be forfeited where the law allows. Practitioners still cite the Account Quality page as the first step, and Leadsie (2026-10-19) reports that Business Support Home has replaced it for restriction review (change date not stated); Meta's help pages still use both names, so both names are in use and the interface may change `[M]` `[P]`. Triggers and appeals are covered in [00-foundations](00-foundations.md), section 2.10, and [13-policy-privacy](13-policy-privacy.md); this module adds only the diagnostic point that restrictions reset or disturb learning and raise cost on restart according to one vendor, with no data `[P]`. Meta gives no appeal or document window; the figures practitioners quote (30 days, 180 days) are in section 3.13.
+**Restrictions `[M]`.** Meta can restrict an ad account for policy violations, suspicious activity or incomplete verification. A restricted account is handled in Business Support Home: Account overview, select the account, follow "What you can do". Possible steps are confirming identity, completing verification, securing the account and requesting a review; only an account admin can request a review, so find out who the admins are before the six-month limit matters `[I]`. If an ad account is disabled for a policy violation and stays ineligible for reinstatement for six months, it can no longer be reinstated at all, and unused prepaid services may be forfeited where the law allows. Meta may also disable an account permanently before the six months end; the pages read give no list of those circumstances. Treat six months as a hard upper bound: finish any identity, verification or review step well before it, and move unused prepaid balances or services into use if the account is at risk; do not assume the full six months are always available `[I]`. Practitioners still cite the Account Quality page as the first step, and Leadsie (2026-10-19) reports that Business Support Home has replaced it for restriction review (change date not stated); Meta's help pages still use both names, so both names are in use and the interface may change `[M]` `[P]`. Triggers and appeals are covered in [00-foundations](00-foundations.md), section 2.10, and [13-policy-privacy](13-policy-privacy.md); this module adds only the diagnostic point that restrictions reset or disturb learning and raise cost on restart according to one vendor, with no data `[P]`. Meta gives no appeal or document window; the figures practitioners quote (30 days, 180 days) are in section 3.13.
 
 **Decision it drives.** Check billing and account status before any structural change; fix the root cause before appealing (a vendor's advice).
 
 **Common mistakes.** Opening a new ad account after a ban (practitioners say Meta can detect duplicates; one vendor treats it as circumvention); appealing before fixing the underlying issue; assuming ads that ran before a restriction restart by themselves (a vendor says they do not).
 
-Sources: F100–F103, F26, F104–F112, F40–F42; F113–F129; F130–F132.
+Sources: F100–F103, F26, F104–F112, F40–F42; F113–F129; F130–F132; F426, F427, F440–F442, F568–F570
 
 ### 2.10 The breakdown effect as a diagnostic trap
 
@@ -424,7 +486,38 @@ Sources: F77, F78, F61, F5; F147; F148; F149; F150; arithmetic ours.
 
 **Common mistakes.** No record of changes; a daily review that edits; a weekly review that ignores the log.
 
-Sources: F151, F152, F61, F143; F153–F157.
+**Duplicating campaigns, ad sets and ads.**
+
+**How it works.** In the Campaigns table you can duplicate several campaigns, ad sets or ads at once. For an ad set or ad you choose the destination: the original campaign, an existing campaign or a new one; you also choose how many copies to make `[M]`. A tick box carries existing reactions, comments and shares over to the new ads `[M]`. If a campaign is eligible, you can instead apply chosen recommendations or duplicate it with your current setup `[M]`.
+
+**What is copied, and what is not.**
+
+| Case | Behaviour |
+|---|---|
+| Advantage+ campaign | Duplicated with the Advantage+ settings turned on (see section 8) `[M]` |
+| Ad with Placements with Advantage+ on | The duplicate also gets placements that became available after the original was created `[M]` |
+| Creative customised for specific placements | Engagement can be carried to a duplicate only once `[M]` |
+| Ad set that was deleted | Duplicating it creates a new ad set with the same settings that you can edit `[M]` |
+| Ad originally generated with dynamic creative | Can be duplicated `[M]` |
+| Ad not originally generated with dynamic creative | Dynamic creative cannot be applied to its duplicate `[M]` |
+| Error 1487056 | The ad set may have been deleted, so only its name can be edited `[M]` |
+
+Duplicating an ad set also removes its detailed-targeting exclusions, except account-level ones (2.3). Two effects follow from the table: a duplicate of an ad with Placements with Advantage+ on is not an exact copy of the original's delivery surface, so comparing the two mixes a placement change with whatever you meant to test `[I]`; and engagement carried over once means a second-generation copy starts without the social proof `[I]`.
+
+**Copy and paste is a different tool.** Copy-and-paste works for one ad account, in one browser window, at a time. Copied ads cannot be pasted across ad accounts or across several browser windows, and the copied items are cleared when you refresh the Ads Manager tab, switch ad accounts or copy a new selection `[M]`. For a move between accounts, duplication is therefore not the answer `[I]`.
+
+**After you create or edit through the API.** Post-processing (see 2.3) belongs in the routine: after sending a request, wait until the object leaves `IN_PROCESS`, check `issues_info` if it becomes `WITH_ISSUES`, and only then activate the ad and its ad set `[M]`. A budget change after creation is a POST request to the ad account's adsets endpoint with the new budget parameters `[M]`.
+
+Every ad is reviewed against the Advertising Standards before it runs on Facebook or Instagram `[M]`, which is why a new duplicate shows "In review" like any other ad `[I]`.
+
+**Decision it drives, for duplicates.** Log, for every duplicate, whether the placements and engagement differ from the original, so a performance difference is not blamed on the wrong change.
+
+**Common mistakes with duplicates.** Pasting between accounts; assuming dynamic creative can be switched on for a copy of an older ad; treating a duplicate as identical to its original.
+
+
+---
+
+Sources: F151, F152, F61, F143; F153–F157; F425, F445–F452, F532–F541
 
 ### 2.14 The method assembled
 
@@ -442,6 +535,120 @@ The method, in order `[I]` (each step points to the section that explains it):
 What each step costs: steps 1 to 3 are free of side effects; steps 4 to 6 need only reports; steps 7 and 8 are the only steps that change the account.
 
 Sources: the order and the arithmetic are ours `[I]`; each step points to the section that holds its sources.
+
+### 2.15 Catalogue data feed troubleshooting
+
+A **catalog data feed** is the file or connection that lists your products for catalog ads. When a feed upload fails or items are rejected, catalog ads can stop or show fewer products. This section covers where to read the errors, the common causes and the fixes `[I]`.
+
+**Where to find upload errors.** Upload errors and warnings can be checked in the Diagnostics section of Commerce Manager or through the Feed API, and should be checked after each upload session `[M]`. Severity matters: a **fatal** error means Meta cannot ingest the item; a **warning** means some recommended attributes are missing or malformed `[M]`.
+
+**The full error report through the API.** The Data Feed Upload Error Report API can request a full error report for any feed upload session. To download the full list for Commerce, you must first query the most recent upload session `[M]`. The steps and statuses:
+
+1. Query the latest upload session and keep its `UPLOAD_SESSION_ID`; give it to a Meta representative if you need help with an upload `[M]`.
+2. Request the error report. If it is not ready, repeat the last call after a few seconds `[M]`.
+3. When `report_status` is `WRITE_FINISHED`, the field `file_handle` holds a CDN (content delivery network) address from which you download the report `[M]`.
+4. If the status is `FATAL_ERROR`, Meta failed to prepare the report; request it again to retry `[M]`.
+5. If the status is `ERROR_REPORT_OUTDATED`, the session is older than 30 days and its report is no longer available `[M]`.
+
+Because reports expire, download and store them each time rather than relying on being able to fetch them later `[I]`.
+
+**Fixing errors with rules.** Meta offers suggested rules that can fix errors in a data feed. A rule is applied by associating it with the feed through an HTTP POST call `[M]`. Limits and behaviours documented `[M]`:
+
+| Rule type or behaviour | Limit or condition |
+|---|---|
+| Letter Case Rule | The `type` parameter must be `capitalize_first`, `capitalize_all`, `to_upper` or `to_lower` |
+| Value Mapping Rule | At most 10 mappings; string length of 20 |
+| Updating a rule | Parameters can be updated; changing the attribute or the rule type means deleting and re-creating the rule |
+| Batch API | Rules cannot currently be used with it |
+| Error "Cannot access an object not managed by the business owning this app" | The app must belong to your business |
+
+**Data rules that cause errors.** Products need a price to run in ads, and a price must carry a cost and an ISO currency code: write `10 USD`, not `$10` `[M]`. Accepted GTIN (global trade item number) types are UPC, EAN, JAN and ISBN `[M]`.
+
+**Product reviews feed.** Product review data is a separate feed. Its file must be CSV, follow the Product Review Feed Schema, and be under 100 MB `[M]`. You create the feed by posting to the `product_feed` edge with `feed_type` `PRODUCT_RATINGS_AND_REVIEWS` for the catalog, then upload the file with a POST request to the feed's uploads edge `[M]`.
+
+**Ad-creation errors that name their own help topics.** Meta's Ads Manager troubleshooting page has a separate topic for each of these messages `[M]`:
+
+| Error message | Code |
+|---|---|
+| "Something went wrong" | 1487470 |
+| "The ad is not available" | 2446289 |
+| Unsupported ad type or removed post | not stated |
+| Ad processing error | several codes |
+| "Facebook Page is missing" | 1443121 |
+| "Pages don't match" | 1885029 |
+| No promotion object found | 1815430 and 1487790 |
+| Call-to-action buttons on ads from an existing post | 1815563 and 2446433 |
+| Display formats error | 1815952 |
+| Link failures | 2490193 |
+
+The fix steps for each were not part of the facts read; use the code to find the topic `[M]`.
+
+**Decision it drives.** Fatal errors first (they remove items), then price and currency format, then warnings. Re-check Diagnostics after each upload `[I]`.
+
+**Common mistakes.** Writing prices with a symbol only; fetching an error report after 30 days; trying to apply rules to a Batch API feed.
+
+
+---
+
+Sources: F453–F473, F490–F502
+
+### 2.16 Email deliverability for lead notifications
+
+Some Meta emails (for example the one that authorises a setting or sends lead notifications) never arrive. The platform's help page gives the checks, and the order is from your own settings outward `[I]`.
+
+1. Email notifications must be turned on, or the authorisation email will not arrive `[M]`.
+2. Confirm that the address used for notifications and updates is the one you intend `[M]`.
+3. If the email has not arrived after one hour, work through the remaining checks `[M]`.
+4. Check the spam or junk folder `[M]`. Even when the mail host accepts the sender, clients such as Outlook may still mark the email as spam or junk `[M]`.
+5. If you use an organisation's mail host, the email administrator must add `facebookmail.com` as a safe sender, and must enable Meta's listed origin server IP addresses so that the organisation does not reject mail from that domain `[M]`. Administrators are encouraged to set the safe sender centrally for everyone `[M]`.
+6. With Microsoft Exchange, `facebookmail.com` can be enabled using the `Set-MailboxJunkEmailConfiguration` cmdlet; to stop mail being lost in Outlook Clutter, Exchange Online administrators can create two transport rules with the Exchange Online PowerShell cmdlet `[M]`.
+
+**Why this order.** Steps 1 and 2 are things only you can have set; steps 4 to 6 involve your mail provider, which may be controlled by someone else, so asking for help comes last `[I]`.
+
+**Decision it drives.** Whether to change a Meta setting or ask your own IT administrator.
+
+**Common mistakes.** Waiting longer than an hour before checking; asking Meta about a missing email that a mail filter dropped.
+
+Sources: F474, F475, F542–F549
+
+### 2.17 Health and wellness policy rejections
+
+When an ad is rejected under health and wellness, the cause is a specific claim, image, targeting age or product type in Meta's health and wellness policy `[I]`. All items below come from that policy page `[M]`.
+
+**What is not allowed in any health ad.**
+
+- Claims the policy prohibits.
+- Clickbait tactics in health, weight loss and weight gain ads.
+- Specific outcomes promised within a set timeframe, unless disclaimers or qualifiers are included. Dietary weight ads may include a clear indication of the time it takes to reach noticeable results.
+- Ads claiming to cure, heal or eliminate listed incurable diseases or terminal illnesses, even when made by health professionals. The list includes diabetes, herpes, thyroid, psoriasis, Ebola, cancer, autism, Alzheimer's, Parkinson's, amyotrophic lateral sclerosis (ALS) and HIV. The ban does not cover claims about treating or managing symptoms of those conditions.
+- Skin whitening or bleaching products that cause permanent skin colour change.
+
+**Weight loss, weight gain and cosmetic ads.** Not allowed: a close-up of a body area with pinched fat; a claim that results come solely from wearable products; statements of inferiority about physical appearance (weight loss, weight gain or cosmetic ads).
+
+Allowed only when the audience is aged 18 or older:
+
+| Category | Examples named |
+|---|---|
+| Dietary weight loss or weight gain supplements or pills | Promotion allowed to those 18 and older |
+| General cosmetic ads with before-and-after transformations | Allowed to those 18 and older |
+| Cosmetic procedures | Breast augmentation, rhinoplasty |
+| Skin and hair treatments | Hair restoration, dermal fillers, skin rejuvenation, injectable treatments, chemical peels |
+| Device-based treatments | Micro-needling, non-ablative laser, laser or light treatments, micropigmentation |
+
+**Sexual and reproductive health.**
+
+- Not allowed: promoting the sale or use of adult sexual arousal products or services; products focused on sexual pleasure or enhancement (for example sex toys); adult sexual services (strip clubs, cabarets, adult cinemas); genital procedures focused on sexual pleasure (for example G-spot augmentation).
+- Allowed to people aged 18 or older only if the focus is health and medical efficacy, not pleasure: sexual and reproductive health or wellness products.
+- Reproductive genital surgeries may be promoted only for their medical benefits; the list is male circumcision, vaginoplasty, vasectomy and gender reassignment surgeries.
+- Family planning items for those 18 and older include IVF and other artificial insemination procedures.
+
+**If your ad was rejected.** You can request a review of an ad you believe was rejected incorrectly in Business Support Home `[M]`, and a disapproved ad can be appealed if you believe the disapproval was incorrect `[M]`. Compare the ad's text, image and age targeting against the lists above first; appealing before fixing a real violation wastes the appeal `[I]`.
+
+**Decision it drives.** For a rejected ad, decide whether it is a claim problem (change the copy or image), an audience problem (set minimum age to 18) or a product problem (not promotable).
+
+**Common mistakes.** Using a before-and-after image in a weight loss ad (not allowed) versus a general cosmetic ad (allowed to 18+); writing "cures cancer" when "helps manage symptoms" may be allowed.
+
+Sources: F477–F485, F525, F550–F567
 
 ## 3. Practitioner evidence
 
@@ -784,9 +991,39 @@ Everything here is a hypothesis: a claim from a social post, a creator video wit
 | Creator videos, n/d `[S]` | Meta Black Friday CPMs cost 60% more than in October; US Black Friday conversion rates doubled the previous year; Meta recommends locking holiday budgets in September; 42% of shoppers plan to buy before November (a different statistic from Meta's 42% on planned spending); vertical videos cost 48% more against 61% for other formats (wording unclear) | Compare with your own prior-year data | Lebesgue's panel gives +59% for the week against September (3.5); the Meta link for the budget claim was not found |
 | Creator videos, n/d `[S]` | Freeze Meta campaigns, creative and attribution from 20 November; leave conversion and attribution settings unchanged during peak week; new ads in late November reset learning in peak week; postpone site theme rebuilds and new app installs to December; exclude recent buyers from website retargeting pools | Plan a change freeze and record what you avoided | Meta gives no freeze date; the freeze logic matches "group changes" |
 
+**Not delivering or not spending**
+
+The reference is the fixed order of checks in 2.3 (status, dates, account, errors, then settings).
+
+| Who and when | Claim | How to test it | Relation |
+|---|---|---|---|
+| Video "Facebook Ads Not Spending? 5 Reasons", December 2026 or earlier | A cost cap or bid cap set too low stops spending; raising a tight cap or switching back to the default highest-volume setting restores it | Raise the cap in one grouped edit and compare spend over a full day | Agrees with 2.3: a bid cap or cost goal may need to rise; the "default settings" advice has no Meta page |
+| Same video | Broadening to a broad audience fixes non-spending; spreading a small budget over many ads stops effective spending; failed payment, reached account spending limit or an untrusted new account cause zero spend | Check payment and limit first (no test needed), then merge ad sets | Payment and limit agree with Gate 2 in 2.3; budget spreading and "untrusted new account" have no Meta page |
+| Same video | Ads do not spend while the Delivery column shows in review or rejected | Read the Delivery column | Agrees with Gate 1 in 2.3 |
+| Video "How to fix the Facebook Ads not delivering problem (step by step 2026)" | Delivery column shows the exact status; unpaid balances or declined payment methods halt delivery; ads in review are delayed until approved | Read the Delivery column; check Billing and payments | Agrees with 2.3 and 2.9 (status table, payment failure) |
+| Same video | Adding locations, age ranges, interests or behaviours restores delivery; very low daily budgets or aggressive manual bids keep ads out of auctions; a small budget rise or automatic bidding restores it quickly | One change at a time, holding creative fixed, for a few days | Partly supported: Meta's targeting fixes and "bid may need to rise" are in 2.3; "aggressive manual bid" and "small budget rise restores delivery" have no Meta page |
+| Same video | Repeated edits to targeting, budget or creative reset the learning phase and slow delivery; leaving the campaign alone for several hours fixes learning-phase delays | Log edits; compare delivery after a no-edit period | Agrees with the learning rule (significant edit restarts learning); "several hours" is not a Meta number |
+| Same video | A broken Meta Pixel or missing conversion event setup confuses optimisation and cuts delivery; verify firing in Events Manager | Events Manager test events | Partly agrees; the measurement checks in 2.2 apply |
+| Video "How to Fix Zero Impressions or No Delivery" | Advertisers with zero impressions, no delivery or under-delivery can submit Meta's support form with the ad account and issue | Submit the form; record the answer time | The form is described by the video only; the Meta page was not read |
+| Video "How to Use Click to WhatsApp Ads" | Published click-to-WhatsApp campaigns need enough balance in the Meta Ads wallet | Check the wallet balance | Partly agrees with the payment rules in 2.9 |
+| Video "How to connect app to Meta ad account in 2026" | A small test campaign after linking app assets prevents delivery errors | Run a small test after linking | No Meta page |
+| Video "Meta Ads Aggregated Event Measurement" | Optimising for an event that is not prioritised can stop delivery to iOS 14.5+ users who opted out of tracking; frequent changes to event priority hurt delivery | Compare delivery by operating system before and after | First claim is not covered elsewhere in this module; second partly agrees with Meta's priority guidance (see module 02) |
+
+**Account restrictions, email and policy rejections**
+
+| Who and when | Claim | How to test it | Relation |
+|---|---|---|---|
+| Video "Click-to-WhatsApp Ads Tutorial: The Ultimate Agency Lead Gen Strategy" `[S]` | If the WhatsApp Business account is not connected to the Facebook Page, ads show an error saying the account is not connected | Connect the accounts, then re-open the ad | Partly supported; no Meta page read confirms the exact message |
+| Video "Meta's Special Ad Category? What Insurance Agents Need to Know" `[S]` | Non-compliance with Special Ad Category rules risks a ban at ad account and advertiser level, including IP level; trying to bypass the requirements risks permanent suspension | Not testable without risking the account | No Meta page read says "IP level"; Meta's pages say only that accounts can be restricted or disabled |
+| Video "Meta Insurance Special Ad Category" `[S]` | Running non-compliant ads risks a permanent ban at identity and IP-address level | Same | Partly supported (permanent disabling is documented, the IP detail is not) |
+| Video "How to Fix Zero Impressions or No Delivery in Your Meta Ads" `[S]` | Completing Meta's troubleshooting support form connects advertisers directly with support staff about delivery problems | Submit the form and record the reply | The help pages read do not describe this form |
+| Video "HOW TO FIX THE FACEBOOK ADS NOT DELIVERING PROBLEM" `[S]` | Ads recently rejected, limited or flagged see significantly reduced delivery | Compare delivery on a new ad after one was rejected | Partly supported; no Meta page read gives a delivery penalty |
+| Video "Meta Ads Special Ad Categories" `[S]` | Not declaring a Special Ad Category when copy, creative or landing page cover regulated topics causes rejection | Declare the category and republish | Agrees with Meta's category requirements (module 13) |
+| Video "Meta's Special Ad Category? What Insurance Agents Need to Know" `[S]` | Zip code fields in lead forms under a Special Ad Category cause rejection | Remove the field and resubmit | No Meta page read; related restrictions in module 13 |
+
 **What the creator claims share.** The same numbers (20%, 50, 3 days, 1,000,000) recur across videos that do not cite data, which makes them familiar, not verified `[I]`.
 
-Sources: F314–F316, F246, F317–F323, F230, F231, F324–F328, F232, F247, F329–F331, F212, F332–F380, F214, F215, F381–F383, F216, F384–F399, F233, F311, F400–F412 (those tagged S); F243, F275, F303, F413–F416; section B of the topic file (U17–U24, U27).
+Sources: F314–F316, F246, F317–F323, F230, F231, F324–F328, F232, F247, F329–F331, F212, F332–F380, F214, F215, F381–F383, F216, F384–F399, F233, F311, F400–F412, F438, F439, F443, F444, F476, F486, F487, F578–F599 (those tagged S); F243, F275, F303, F413–F416; section B of the topic file (U17–U24, U27).
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -800,8 +1037,11 @@ These are answers from Meta's AI business assistant, collected for this knowledg
 | Meta AI business assistant, n/d `[A]` | Wait at least 3 to 7 days after a launch or major edit; do not judge on day 1 or 2; results unstable until about 50 per week; edits restart learning; do not make small edits daily; do not pause and restart | Test windows of 3 and 7 days on past data | The 7-day end matches the inference in 2.5; no Meta page gives 3 days |
 | Meta AI business assistant, n/d `[A]` | Peak season: prepare 3 to 4 weeks ahead and get ads approved early; check payment method, daily spend limit and account status; have 2 to 3 creative variations ready; avoid major edits 3 to 7 days before and during peak; raise budget in 20 to 30% steps; keep Advantage+ on; judge over 3 to 7 day windows; scale down gradually after peak; "the same principles used every year" | Compare with 3.12 | Shorter lead time than Meta's own reported mid-October start; the 20 to 30% step is unverified |
 | Meta AI business assistant, n/d `[A]` | A cost cap below what the auction currently needs limits spend; options: raise the cap 20 to 30%, switch to highest volume, broaden the audience; compare the cap with 7 to 14 day cost per result; wait 3 to 7 days after any change | Raise the cap by one step and compare spend and cost per result | Consistent with Meta's statement that the amount may need to rise; the percentages are unverified |
+| Meta AI business assistant, n/d `[A]` | "Preparing" means the ad passed review and is being matched to a bid and audience; after at least 1 impression it enters learning or becomes active | Watch status after a launch | Cited to a Help Centre article, not read directly |
+| Meta AI business assistant, n/d `[A]` | Learning limited means the ad set is unlikely to get about 50 optimisation events in the week after its last significant edit; low bids or cost controls can cause it; a tooltip on hover shows when; it is not a penalty and the ad set returns to Active once enough events arrive | Hover over the status; check events per week | Agrees with the "about 50 results" rule (2.6); the tooltip and "not a penalty" are unverified |
+| Meta AI business assistant, n/d `[A]` | A real decline would show clicks, views and conversions falling together | Check all three in the same week | Meta AI's own heuristic; no Help Centre source |
 
-Sources: F417–F422, F90; section B of the topic file (U1–U4).
+Sources: F417–F422, F90, F572–F577; section B of the topic file (U1–U4).
 
 ## 5. What is not known
 
@@ -821,6 +1061,12 @@ No Meta page found for this knowledge base gives any of the following. Each is a
 - The footnote and guide behind the claim that under 20% of spend in learning could cut cost per purchase by up to 68%; the Meta page called "Performance 5" was not found by title; Meta's peak-season Help Centre guidance was not located (only Meta news posts).
 - An appeal or document window for a disabled account.
 - The method, sample and period behind Meta's "about 28% more expensive per purchase under about 50 conversions a week", and behind the 17.8% Conversions API claim.
+- How Ads Manager labels in-process and with-issues states on screen, how long post-processing normally takes, and which errors appear in `issues_info`: the pages read describe API fields only.
+- Fix steps for each Ads Manager troubleshooting topic (stuck in publishing, editing issues 1860014, preview, rendering, and the error codes listed in 2.15): only the topic names were read.
+- The circumstances in which Meta permanently disables an account before six months, and the effective date of the six-month reinstatement rule.
+- Effective dates for the Advantage+ duplication behaviour and the 30-day error-report expiry.
+- Whether the learning-limited tooltip and "Preparing" definition given by Meta AI match the live Ads Manager (cited only through an AI answer).
+- Whether the `[S]` claims that a Special Ad Category ban reaches IP level, or that ads lose delivery after a rejection, are true: no Meta page read says so.
 
 Sources: T11 gaps G1–G19 and the Meta statements cited in sections 2 and 3.
 
@@ -894,6 +1140,24 @@ Average cost = 900 ÷ 38 = 23.68, under 24. Marginal cost of the extra 400 = 400
 **Q10. A campaign shows "On" but spends nothing. In what order do you look?**
 Status at ad set and ad level (the campaign hides errors); schedule and dates; account (spending limit, payment, restriction); errors such as "Update required" and the Page ad limit; the zero-conversion warning; bid, budget and audience; platform changes (2.3). Steps one to four change nothing in delivery.
 
+**Q11. An ad you just created through the API shows the status `IN_PROCESS`. Is it rejected, and what should you do?**
+No. `IN_PROCESS` means the request was received and post-processing is still running. Wait and re-read the status before changing anything. If it becomes `WITH_ISSUES`, read `issues_info` first.
+
+**Q12. After processing finishes, what must you activate for an API-created ad to start delivering?**
+Both the ad (post `status=ACTIVE` to the ad ID) and its parent ad set (`status=ACTIVE`). An ad set left paused keeps its active ads silent.
+
+**Q13. Publishing fails with error 2061015. What is the likely cause?**
+No destination was chosen. The available destinations depend on the conversion location, the ad format and the creative selections, and some setups (collection ads, message destinations) are not expected to show a destination field.
+
+**Q14. An ad account has been ineligible for reinstatement for six months. What is the position now?**
+It can no longer be reinstated, and the loss of unused prepaid services is a consequence. Meta may also disable an account permanently before the six months end, so finish any review step well before then.
+
+**Q15. Why is duplicating an ad with Placements with Advantage+ on not an exact copy for testing?**
+The duplicate also gets placements that became available after the original was created, so comparing the two mixes a placement change with whatever you meant to test.
+
+**Q16. You need a full catalog error report for an upload from 45 days ago. Can you get it?**
+No. Reports for sessions older than 30 days return `ERROR_REPORT_OUTDATED` and are not available, so download and store each report when you need it.
+
 ## 7. Connects to
 
 - [00-foundations](00-foundations.md): the definitions and the mug-shop numbers used for the running example; the unit-economics method (break-even ROAS and cost per acquisition) that decides which move is a problem.
@@ -901,5 +1165,36 @@ Status at ad set and ad level (the campaign hides errors); schedule and dates; a
 - [02-signals](02-signals.md): the signal-health checklist that decides whether the results column can be trusted (step 2 of the method).
 - [04-bidding-budget](04-bidding-budget.md): the cost controls and budget changes that step 7 adjusts; Meta's status-by-status fixes for cost-controlled delivery.
 - [06-creative](06-creative.md): Meta's creative fatigue statuses and the testing feature; this module carries only the diagnostic order.
+- [07-catalog-commerce](07-catalog-commerce.md): background for the catalog data feed troubleshooting in 2.15.
 - [10-measurement](10-measurement.md): why Ads Manager differs from the store, the attribution windows, and the experiments that test a hypothesis from section 4 properly.
 - [12-playbooks](12-playbooks.md): the playbooks use the method here to decide what to look at first, and use the practitioner tables of section 3 as ranges to be tested, not rules.
+- [13-policy-privacy](13-policy-privacy.md): policy background for the health and wellness rejections in 2.17.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/11-diagnostics.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.9 | If an ad account is disabled for a policy violation and stays ineligible for reinstatement for six months, unused prepaid services may be forfeited where the law allows | After six months of ineligibility the account can no longer be reinstated at all, and Meta may disable an account permanently before the six months end; forfeiting unused prepaid services is a consequence, not the whole rule | F426, F427, F440–F442, F568–F570 |
+
+**Added**
+
+The platform's pages do not give an effective date for most of the items below; the "Date" column says so where that is the case.
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| Not stated (as of December 2026) | A catalog error report older than 30 days is no longer available; requesting it returns the status `ERROR_REPORT_OUTDATED`. Download reports within that window. | 2.15 (new section: catalog feed troubleshooting) | `[M]` |
+| Not stated (as of December 2026) | Duplicating an Advantage+ campaign keeps its Advantage+ settings turned on. | 2.13 Launch and review routines | `[M]` |
+| Not stated (as of December 2026) | An ad account that stays ineligible for reinstatement for six months can no longer be reinstated; the earlier text said only that unused prepaid services may be lost. Meta may also disable an account permanently before the six months end. | 2.9 Account-level causes | `[M]` |
+| Not stated (as of December 2026) | New troubleshooting pages are available for ads stuck in publishing, "destination" error 2061015, and health and wellness policy rejections. | 2.3, 2.17 | `[M]` |
+| From API v4.0 (documented as current in December 2026) | Two object states, in-process and with issues, describe the time between sending a create or edit request and the ad being usable. | 2.3, 2.13 | `[M]` |
+
+
+---
+
+Sources: F423, F425, F427, F431, F446, F447, F570

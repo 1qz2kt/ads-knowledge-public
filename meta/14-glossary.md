@@ -1461,7 +1461,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### In-process ad object
 **In plain words:** A campaign, ad set, ad or creative whose request has been received and which is still in the background post-processing phase (`effective_status` value `IN_PROCESS`).
 **Precisely:** `[M]`
-**Home:** [11-diagnostics-update](11-diagnostics-update.md)
+**Home:** [11-diagnostics](11-diagnostics.md)
 
 <a id="insights-api"></a>
 ### Insights API
@@ -2605,7 +2605,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### With-issues ad object
 **In plain words:** A campaign, ad set, ad or creative for which post-processing failed (`effective_status` value `WITH_ISSUES`, with the error in `issues_info`).
 **Precisely:** `[M]`
-**Home:** [11-diagnostics-update](11-diagnostics-update.md)
+**Home:** [11-diagnostics](11-diagnostics.md)
 
 ## X
 
