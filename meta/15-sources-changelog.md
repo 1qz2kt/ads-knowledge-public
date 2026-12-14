@@ -445,7 +445,7 @@ Questions where Meta's own pages contradict each other come first. Each module's
 
 ## 7. December 2026 extension
 
-On 5 December 2026 the knowledge base was extended to the whole funnel (modules 20–27) and each module 00–13 (except 12) received an update supplement (`NN-…-update.md`). Sources for the extension, all read between 1 and 5 December 2026:
+On 5 December 2026 the knowledge base was extended to the whole funnel (modules 20–27) and each module 00–13 (except 12) received an update supplement (`NN-…-update.md`). In December 2026 (roadmap card M-10) the update files were folded into their modules, and each module's replaced statements are listed in its changelog section. Sources for the extension, all read between 1 and 5 December 2026:
 
 | Kind of source | Tag | Facts | Sources |
 |---|---|---|---|
