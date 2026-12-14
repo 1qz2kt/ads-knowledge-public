@@ -536,6 +536,6 @@ Checked on 2026-12-05: open questions listed in [08-leads-messaging](08-leads-me
 
 - [08 — Leads and messaging](08-leads-messaging.md): the module this supplement updates
 - [02 — Signals](02-signals-update.md): signals and event data that feed the CRM loop
-- [03 — Campaign structure](03-campaign-structure-update.md): campaign structure that leads and messaging campaigns sit inside
+- [03 — Campaign structure](03-campaign-structure.md): campaign structure that leads and messaging campaigns sit inside
 - [00 — Foundations](00-foundations-update.md): shared foundations and terms
 - [14 — Glossary](14-glossary.md): definitions of leadgen webhook and lead retrieval

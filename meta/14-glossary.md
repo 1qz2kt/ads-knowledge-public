@@ -1231,7 +1231,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Event ad
 **In plain words:** An ad that promotes a Facebook event, so people can respond to it or buy tickets, instead of promoting a product or a website.
 **Precisely:** `[M]`
-**Home:** [03-campaign-structure-update](03-campaign-structure-update.md)
+**Home:** [03-campaign-structure](03-campaign-structure.md)
 
 <a id="event-coverage"></a>
 ### Event coverage
@@ -1749,7 +1749,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Meta Business Agent on ads
 **In plain words:** A feature that lets Meta's agent chat with people who respond to an ad; it may not be available to every advertiser.
 **Precisely:** `[M]`
-**Home:** [03-campaign-structure-update](03-campaign-structure-update.md)
+**Home:** [03-campaign-structure](03-campaign-structure.md)
 
 <a id="pixel"></a>
 ### Meta pixel
@@ -1995,7 +1995,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Personalised destination
 **In plain words:** A setting that chooses where a person lands after clicking the ad's call to action, instead of one fixed address.
 **Precisely:** `[M]`
-**Home:** [03-campaign-structure-update](03-campaign-structure-update.md)
+**Home:** [03-campaign-structure](03-campaign-structure.md)
 
 <a id="placement"></a>
 ### Placement
