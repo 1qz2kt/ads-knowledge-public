@@ -2098,7 +2098,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Prompt-based ad creation
 **In plain words:** Building ad content from a written instruction you give the system, rather than from assets you supply (Meta's help page calls it "Prompts and responses").
 **Precisely:** `[M]`
-**Home:** [06-creative-update](06-creative-update.md)
+**Home:** [06-creative](06-creative.md)
 
 <a id="prompt-injection"></a>
 ### Prompt injection
@@ -2484,7 +2484,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Text generation
 **In plain words:** An Advantage+ creative feature that takes your own primary text and headline and proposes up to five alternative wordings of each.
 **Precisely:** `[M]`
-**Home:** [06-creative-update](06-creative-update.md)
+**Home:** [06-creative](06-creative.md)
 
 <a id="thread-control"></a>
 ### Thread control
