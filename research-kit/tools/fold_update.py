@@ -207,7 +207,9 @@ def parse_update(text):
         if m4:
             flush(); h4 = m4.group(1)
             base = cur.split("/")[0]
-            cur = f"{base}/{h4}"
+            cur, base_id, k = f"{base}/{h4}", f"{base}/{h4}", 2
+            while "title:" + cur in blocks:        # a #### heading that repeats under one ###: ids .../x, .../x~2
+                cur, k = f"{base_id}~{k}", k + 1
             buf = [l]
             blocks["title:" + cur] = h4
             continue
