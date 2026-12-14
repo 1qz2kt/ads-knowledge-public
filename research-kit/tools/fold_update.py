@@ -22,6 +22,8 @@ Usage:  FOLD_WORK=<work dir> python3 -I research-kit/tools/fold_update.py <comma
 Plan operations (applied in order, on the module text). Text fields may hold {{u:ID}} (a block of the update,
 F numbers already renumbered, Sources lines removed, #### headings turned into bold run-in headings).
   {"op":"replace","find":S,"with":R}              S must occur exactly once
+  {"op":"span","start":S,"end":E,"with":R}        replace the text from S through E (S exactly once; E is the first occurrence of
+        it after S, within 3000 characters): retype only the first and last words of a long old passage
   {"op":"insert_before","anchor":S,"text":R}      S exactly once; also insert_after
   {"op":"section_add","section":"2.1","text":R,"sources":"F505–F510"}
         add R at the end of module section ### 2.1 (before its last Sources: line) and append the sources to that line
@@ -276,6 +278,14 @@ def cmd_apply(nn, plan_path):
             if text.count(op["find"]) != 1:
                 sys.exit(f"op {n}: 'find' occurs {text.count(op['find'])} times: {op['find'][:70]!r}")
             text = text.replace(op["find"], expand_u(op["with"], blocks))
+        elif kind == "span":
+            s0 = text.find(op["start"])
+            if s0 < 0 or text.count(op["start"]) != 1:
+                sys.exit(f"op {n}: span start occurs {text.count(op['start'])} times: {op['start'][:70]!r}")
+            e0 = text.find(op["end"], s0)
+            if e0 < 0 or e0 + len(op["end"]) - s0 > 3000:
+                sys.exit(f"op {n}: span end not found within 3000 characters: {op['end'][:70]!r}")
+            text = text[:s0] + expand_u(op["with"], blocks) + text[e0 + len(op["end"]):]
         elif kind in ("insert_before", "insert_after"):
             a = op["anchor"]
             if text.count(a) != 1:
