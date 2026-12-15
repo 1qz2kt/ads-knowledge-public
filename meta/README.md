@@ -83,6 +83,8 @@ Reference page: [limits and rules](reference/limits.md) lists the numbers Meta s
 
 Reference page: [settings](reference/settings.md) lists the settings in Ads Manager and its tools by level (account, campaign, ad set, ad), with the options, the default where a source states one, and a picture of the screen where there is one.
 
+Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction, pacing and budgets first; more cards follow), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
+
 ## 2. How every module is laid out
 
 Each module from 00 to 13 has the same seven sections, so you always know where to look.

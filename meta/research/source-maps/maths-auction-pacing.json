@@ -1,0 +1,620 @@
+{
+ "F1": {
+  "fid": "v1-T01-official-F4-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F2": {
+  "fid": "v1-T01-official-F5-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F3": {
+  "fid": "v1-T01-official-F6-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F4": {
+  "fid": "v1-T01-official-F89-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F5": {
+  "fid": "v1-T01-official-F181-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "v1-T01-official-F183-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "v1-T00-official-F95-S8",
+  "url": "https://www.facebook.com/business/help/190490051321426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F8": {
+  "fid": "official-6a1ba1-fed050",
+  "url": "https://www.facebook.com/business/help/1388266028979935",
+  "tier": "M",
+  "src": "official"
+ },
+ "F9": {
+  "fid": "v1-T01-official-F1-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F10": {
+  "fid": "v1-T01-official-F2-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F11": {
+  "fid": "v1-T01-official-F3-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "v1-T01-official-F93-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "v1-T01-official-F180-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "v1-T01-official-F182-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "m03-20261215-07",
+  "url": "https://doi.org/10.1287/mnsc.2022.4310",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F16": {
+  "fid": "m03-20261215-05",
+  "url": "https://simons.berkeley.edu/talks/how-machine-learning-auction-theory-power-facebook-advertising",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F17": {
+  "fid": "m03-20261215-01",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F18": {
+  "fid": "m03-20261215-02",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F19": {
+  "fid": "m03-20261215-03",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F20": {
+  "fid": "m03-20261215-04",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F21": {
+  "fid": "v1-T01-official-F90-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "v1-T01-official-F91-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F23": {
+  "fid": "v1-T01-official-F92-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F24": {
+  "fid": "v1-T01-official-F10-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F25": {
+  "fid": "m03-20261215-09",
+  "url": "https://doi.org/10.1257/aer.104.5.442",
+  "tier": "P",
+  "src": "practitioner"
+ },
+ "F26": {
+  "fid": "m03-20261215-10",
+  "url": "https://doi.org/10.1257/aer.104.5.442",
+  "tier": "K",
+  "src": "practitioner"
+ },
+ "F27": {
+  "fid": "v1-T01-official-F101-S18",
+  "url": "https://en-gb.facebook.com/business/help/163066663757985",
+  "tier": "M",
+  "src": "official"
+ },
+ "F28": {
+  "fid": "v1-T01-official-F105-S19",
+  "url": "https://www.facebook.com/business/help/571961726580148",
+  "tier": "M",
+  "src": "official"
+ },
+ "F29": {
+  "fid": "v1-T01-official-F45-S9",
+  "url": "https://en-gb.facebook.com/business/help/1754368491258883",
+  "tier": "M",
+  "src": "official"
+ },
+ "F30": {
+  "fid": "v1-T01-official-F103-S19",
+  "url": "https://www.facebook.com/business/help/571961726580148",
+  "tier": "M",
+  "src": "official"
+ },
+ "F31": {
+  "fid": "v1-T01-official-F104-S19",
+  "url": "https://www.facebook.com/business/help/571961726580148",
+  "tier": "M",
+  "src": "official"
+ },
+ "F32": {
+  "fid": "v1-T01-official-F106-S19",
+  "url": "https://www.facebook.com/business/help/571961726580148",
+  "tier": "M",
+  "src": "official"
+ },
+ "F33": {
+  "fid": "v1-T01-official-F112-S24",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling",
+  "tier": "M",
+  "src": "official"
+ },
+ "F34": {
+  "fid": "v1-T01-official-F113-S24",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling",
+  "tier": "M",
+  "src": "official"
+ },
+ "F35": {
+  "fid": "v1-T01-official-F114-S24",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling",
+  "tier": "M",
+  "src": "official"
+ },
+ "F36": {
+  "fid": "v1-T01-official-F117-S24",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling",
+  "tier": "M",
+  "src": "official"
+ },
+ "F37": {
+  "fid": "v1-T01-official-F119-S24",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling",
+  "tier": "M",
+  "src": "official"
+ },
+ "F38": {
+  "fid": "v1-T01-official-F118-S24",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling",
+  "tier": "M",
+  "src": "official"
+ },
+ "F39": {
+  "fid": "v1-T01-official-F121-S26",
+  "url": "https://www.facebook.com/business/help/388669258876309",
+  "tier": "M",
+  "src": "official"
+ },
+ "F40": {
+  "fid": "v1-T01-official-F122-S26",
+  "url": "https://www.facebook.com/business/help/388669258876309",
+  "tier": "M",
+  "src": "official"
+ },
+ "F41": {
+  "fid": "v1-T01-official-F123-S26",
+  "url": "https://www.facebook.com/business/help/388669258876309",
+  "tier": "M",
+  "src": "official"
+ },
+ "F42": {
+  "fid": "m03-20261215-06",
+  "url": "https://doi.org/10.1287/mnsc.2022.4310",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F43": {
+  "fid": "m03-20261215-08",
+  "url": "https://doi.org/10.1287/mnsc.2022.4310",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F44": {
+  "fid": "m03-20261215-11",
+  "url": "https://arxiv.org/abs/2503.06942",
+  "tier": "K",
+  "src": "practitioner"
+ },
+ "F45": {
+  "fid": "m03-20261215-12",
+  "url": "https://arxiv.org/abs/2207.04690",
+  "tier": "P",
+  "src": "practitioner"
+ },
+ "F46": {
+  "fid": "m03-20261215-13",
+  "url": "https://patents.google.com/patent/US10325283B2/en",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F47": {
+  "fid": "m03-20261215-14",
+  "url": "https://patents.google.com/patent/US10325283B2/en",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F48": {
+  "fid": "m03-20261215-15",
+  "url": "https://patents.google.com/patent/US10325283B2/en",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F49": {
+  "fid": "m03-20261215-16",
+  "url": "https://patents.google.com/patent/US10325283B2/en",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F50": {
+  "fid": "m03-20261215-17",
+  "url": "https://patents.google.com/patent/US10325283B2/en",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F51": {
+  "fid": "m03-20261215-18",
+  "url": "https://patents.google.com/patent/US10325283B2/en",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F52": {
+  "fid": "v1-T00-official-F94-S8",
+  "url": "https://www.facebook.com/business/help/190490051321426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F53": {
+  "fid": "v1-T00-official-F96-S8",
+  "url": "https://www.facebook.com/business/help/190490051321426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F54": {
+  "fid": "v1-T00-official-F97-S8",
+  "url": "https://www.facebook.com/business/help/190490051321426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F55": {
+  "fid": "v1-T00-official-F98-S8",
+  "url": "https://www.facebook.com/business/help/190490051321426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F56": {
+  "fid": "v1-T00-official-F99-S8",
+  "url": "https://www.facebook.com/business/help/190490051321426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F57": {
+  "fid": "v1-T04-official-F132-S42",
+  "url": "https://en-gb.facebook.com/business/help/525189242169568",
+  "tier": "M",
+  "src": "official"
+ },
+ "F58": {
+  "fid": "v1-T04-official-dev-F21-S3",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/budgets.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F59": {
+  "fid": "v1--changelog-official-F46-S10",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version24.0.md",
+  "tier": "M",
+  "src": "changelog-official"
+ },
+ "F60": {
+  "fid": "official-6a1ba1-5c1606",
+  "url": "https://www.facebook.com/business/help/1388266028979935",
+  "tier": "M",
+  "src": "official"
+ },
+ "F61": {
+  "fid": "official-6a1ba1-b6e32f",
+  "url": "https://www.facebook.com/business/help/1388266028979935",
+  "tier": "M",
+  "src": "official"
+ },
+ "F62": {
+  "fid": "official-6a1ba1-135d04",
+  "url": "https://www.facebook.com/business/help/1388266028979935",
+  "tier": "M",
+  "src": "official"
+ },
+ "F63": {
+  "fid": "official-6a1ba1-047674",
+  "url": "https://www.facebook.com/business/help/1388266028979935",
+  "tier": "M",
+  "src": "official"
+ },
+ "F64": {
+  "fid": "v1-T04-official-dev-F45-S7",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F65": {
+  "fid": "v1-T04-official-dev-F48-S7",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F66": {
+  "fid": "v1-T03-official-F54-S6",
+  "url": "https://www.facebook.com/business/help/153514848493595?id=629338044106215",
+  "tier": "M",
+  "src": "official"
+ },
+ "F67": {
+  "fid": "v1-T03-official-F55-S6",
+  "url": "https://www.facebook.com/business/help/153514848493595?id=629338044106215",
+  "tier": "M",
+  "src": "official"
+ },
+ "F68": {
+  "fid": "v1-T03-official-F56-S6",
+  "url": "https://www.facebook.com/business/help/153514848493595?id=629338044106215",
+  "tier": "M",
+  "src": "official"
+ },
+ "F69": {
+  "fid": "v1-T03-official-F57-S6",
+  "url": "https://www.facebook.com/business/help/153514848493595?id=629338044106215",
+  "tier": "M",
+  "src": "official"
+ },
+ "F70": {
+  "fid": "v1-T04-official-dev-F25-S5",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/advantage-campaign-budget.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F71": {
+  "fid": "official-85b21b-4186fc",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F72": {
+  "fid": "official-85b21b-68152b",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F73": {
+  "fid": "official-85b21b-c4c75b",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F74": {
+  "fid": "official-85b21b-e0741c",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F75": {
+  "fid": "official-85b21b-d3f515",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F76": {
+  "fid": "official-85b21b-27d2df",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F77": {
+  "fid": "official-85b21b-6326b3",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F78": {
+  "fid": "official-85b21b-9a20e6",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F79": {
+  "fid": "official-85b21b-873d80",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F80": {
+  "fid": "official-85b21b-c90df8",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F81": {
+  "fid": "official-85b21b-ff9baa",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F82": {
+  "fid": "official-85b21b-c3a911",
+  "url": "https://www.facebook.com/business/help/258714594633281",
+  "tier": "M",
+  "src": "official"
+ },
+ "F83": {
+  "fid": "v1-T03-official-F146-S23",
+  "url": "https://en-gb.facebook.com/business/help/454681230514942",
+  "tier": "M",
+  "src": "official"
+ },
+ "F84": {
+  "fid": "v1-T03-official-F147-S23",
+  "url": "https://en-gb.facebook.com/business/help/454681230514942",
+  "tier": "M",
+  "src": "official"
+ },
+ "F85": {
+  "fid": "v1-T03-official-F151-S23",
+  "url": "https://en-gb.facebook.com/business/help/454681230514942",
+  "tier": "M",
+  "src": "official"
+ },
+ "F86": {
+  "fid": "v1-T03-official-F148-S23",
+  "url": "https://en-gb.facebook.com/business/help/454681230514942",
+  "tier": "M",
+  "src": "official"
+ },
+ "F87": {
+  "fid": "v1-T03-official-F149-S23",
+  "url": "https://en-gb.facebook.com/business/help/454681230514942",
+  "tier": "M",
+  "src": "official"
+ },
+ "F88": {
+  "fid": "v1-T01-official-F214-S51",
+  "url": "https://www.facebook.com/business/help/770303663944673",
+  "tier": "M",
+  "src": "official"
+ },
+ "F89": {
+  "fid": "v1-T01-official-F215-S51",
+  "url": "https://www.facebook.com/business/help/770303663944673",
+  "tier": "M",
+  "src": "official"
+ },
+ "F90": {
+  "fid": "v1-T01-official-F217-S51",
+  "url": "https://www.facebook.com/business/help/770303663944673",
+  "tier": "M",
+  "src": "official"
+ },
+ "F91": {
+  "fid": "v1-T01-official-F218-S51",
+  "url": "https://www.facebook.com/business/help/770303663944673",
+  "tier": "M",
+  "src": "official"
+ },
+ "F92": {
+  "fid": "v1-T01-official-F219-S51",
+  "url": "https://www.facebook.com/business/help/770303663944673",
+  "tier": "M",
+  "src": "official"
+ },
+ "F93": {
+  "fid": "official-6a1ba1-d52cb0",
+  "url": "https://www.facebook.com/business/help/1388266028979935",
+  "tier": "M",
+  "src": "official"
+ },
+ "F94": {
+  "fid": "official-6a1ba1-7e490b",
+  "url": "https://www.facebook.com/business/help/1388266028979935",
+  "tier": "M",
+  "src": "official"
+ },
+ "F95": {
+  "fid": "v1-T04-official-dev-F49-S7",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F96": {
+  "fid": "official-f16491-abf854",
+  "url": "https://www.facebook.com/business/help/2177212182495139",
+  "tier": "M",
+  "src": "official"
+ },
+ "F97": {
+  "fid": "official-f16491-564aec",
+  "url": "https://www.facebook.com/business/help/2177212182495139",
+  "tier": "M",
+  "src": "official"
+ },
+ "F98": {
+  "fid": "official-f16491-26f5a0",
+  "url": "https://www.facebook.com/business/help/2177212182495139",
+  "tier": "M",
+  "src": "official"
+ },
+ "F99": {
+  "fid": "official-f16491-869494",
+  "url": "https://www.facebook.com/business/help/2177212182495139",
+  "tier": "M",
+  "src": "official"
+ },
+ "F100": {
+  "fid": "official-f16491-fbf042",
+  "url": "https://www.facebook.com/business/help/2177212182495139",
+  "tier": "M",
+  "src": "official"
+ },
+ "F101": {
+  "fid": "v1-T01-official-F31-S8",
+  "url": "https://en-gb.facebook.com/business/help/316478108955072",
+  "tier": "M",
+  "src": "official"
+ },
+ "F102": {
+  "fid": "v1-T01-official-F32-S8",
+  "url": "https://en-gb.facebook.com/business/help/316478108955072",
+  "tier": "M",
+  "src": "official"
+ },
+ "F103": {
+  "fid": "official-e068bd-9d736a",
+  "url": "https://www.facebook.com/business/help/458847204894307",
+  "tier": "M",
+  "src": "official"
+ }
+}
