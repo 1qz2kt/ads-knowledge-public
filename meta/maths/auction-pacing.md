@@ -34,7 +34,7 @@ Four questions, in the order Meta's system meets them:
 | TV | Total value = b × r + q (the 2020 formula; 2026 pages name the three parts and give no formula) | same as b × r | `[M]` |
 | v, p | Value of an opportunity to the advertiser (b × r), and the smallest advertiser value that would win it | currency | `[I]` |
 | α | Pacing multiplier: the share of its full value the ad actually bids; 1 means no pacing | a number from 0 to 1 | `[E]` model |
-| λ | The "price" of the budget in the Lagrangian form of the problem; α = 1 ÷ (1 + λ) | a number from 0 up | `[I]` (Lagrangian form), same result in `[P]` |
+| λ | The "price" of the budget in the Lagrangian form of the problem; α = 1 ÷ (1 + λ) | a number from 0 up | `[I]` (Lagrangian form), same result in `[E]` and `[P]` |
 | D | Daily budget | currency per day | `[M]` |
 | s | Share of an ad set's daily budget that can be shared with other ad sets: up to 20% | a fraction | `[M]` |
 | x, c(x) | Results delivered by an ad set so far, and the cost of the next result | results, currency per result | `[I]` model |
@@ -43,15 +43,19 @@ Sources: F1–F8
 
 ## 4. The derivation
 
+**What a paper or a patent shows.** Where this page cites a Meta patent filing, a Meta engineering post or a paper by Meta researchers `[E]`, the source shows what Meta built, tested or described in a filing or post. It does not show what runs in Ads Manager today. Only the Help Centre and newsroom pages `[M]` speak about the current product.
+
 ### 4.1 Total value and the winner
 
-**Step 1: what one impression is worth to the advertiser.** If b is what one desired outcome is worth to you and r is the chance this impression produces it, the expected value of the impression is b × r. Meta's 2020 explainer calls exactly this product the advertiser value `[M]`; a paper by Meta researchers describes the advertiser's bid as the product of a constant per-event bid and a platform-generated, impression-specific event probability `[E]`; and a Facebook speaker's 2015 talk abstract says the ranking and pricing of ads depend on the predicted probability of clicks and conversions `[E]`. Units: if b is in currency per outcome and r is outcomes per impression, b × r is currency per impression `[I]`.
+**Step 1: what one impression is worth to the advertiser.** If b is what one desired outcome is worth to you and r is the chance this impression produces it, the expected value of the impression is b × r. Meta's 2020 explainer calls exactly this product the advertiser value `[M]`; a paper by Meta researchers describes the advertiser's bid as the product of a constant per-event bid and a platform-generated, impression-specific event probability `[E]`; and a Facebook speaker's 2015 talk abstract says the ranking and pricing of ads depend on the predicted probability of clicks and conversions `[E]`. Units: if b is in currency per outcome and r is outcomes per impression, b × r is currency per impression `[I]`. Meta's bid cap page states the same link between its two ways of wording a bid: bid per impression = bid per estimated action × estimated action rate `[M]`.
 
 **Step 2: add quality.** Meta's 2020 explainer gives the whole formula `[M]`:
 
 > total value = (bid × estimated action rate) + ad quality
 
 Meta's 2026 pages still name the same three parts, say a more relevant ad backed by a better customer experience can beat a higher bid, and say neither the highest bid nor the biggest budget wins automatically; they give no formula and no weights `[M]`. Do not read the 2020 formula as a calculator: the unit and the scale of q are unpublished.
+
+**What a Meta patent application describes `[E]`.** A Facebook patent application (US 2018/0150886, filed 2016, abandoned, now held by Meta Platforms) writes an auction with the same shape and a pacing multiplier in it. The advertiser's bid A is multiplied by the probability Pr that the user completes the conversion objective and by a pacing multiplier p between 0 and 1: B = Pr × p × A. The total bid of a candidate is T = B + O, where O is an "organic bid", an estimated like bid minus an estimated negative-feedback bid, and the candidate with the greatest total bid wins `[E]`. Set beside the 2020 explainer, B has the shape of bid × estimated action rate (with p in it) and O sits where ad quality sits `[I]`; the application does not call O "ad quality" and does not say which terms Ads Manager uses today.
 
 **Step 3: pick the winner.** The ad with the highest total value wins, subject to a price floor that can affect whether the ad is shown and what is paid `[M]`. Written for two ads: ad 1 beats ad 2 when b₁r₁ + q₁ > b₂r₂ + q₂.
 
@@ -79,9 +83,9 @@ Inputs: illustrative input, not a benchmark.
 - Quality Ad A would need in order to win at its current bid: q > 0.0270 − 0.0200 = 0.0070.
 <!-- /example:total-value -->
 
-Sources: F4, F9–F16
+Sources: F4, F9–F19
 
-**Step 5: why the rate has to be calibrated.** In step 1 the rate multiplies the bid, so an error in r is an error in the score of the same relative size. Meta researchers wrote in 2014 that the efficiency of an ads auction depends on the accuracy and the calibration of click prediction, defined calibration as the ratio of the average estimated rate to the observed rate (the closer to 1 the better), and said a model must be accurate and not only well ordered, to avoid under-delivery or over-delivery `[E]`. Their example: a model that over-predicts by 2 times is fixed by a global multiplier of 0.5 `[E]`. Our worked example shows how a 2-times error can hand an impression to the wrong ad `[I]`. Their formula for re-calibrating after negative downsampling (training on fewer non-clicks) is also reproduced.
+**Step 5: why the rate has to be calibrated.** In step 1 the rate multiplies the bid, so an error in r is an error in the score of the same relative size. Meta researchers wrote in 2014 that the efficiency of an ads auction depends on the accuracy and the calibration of click prediction, defined calibration as the ratio of the average estimated rate to the observed rate (the closer to 1 the better), and said a model must be accurate and not only well ordered, to avoid under-delivery or over-delivery `[E]`. Their example: a model that over-predicts by 2 times is fixed by a global multiplier of 0.5 `[E]`. Our worked example shows how a 2-times error can hand an impression to the wrong ad `[I]`. Their formula for re-calibrating after negative downsampling (training on fewer non-clicks) is also reproduced. Meta's engineering blog adds two later statements: a 2024 post says it is vital for advertiser experiences that the final prediction is well calibrated, and a 2025 post about Instagram ranking models (not the ads auction) defines calibration as predicted click-through rate ÷ empirical click-through rate, with a perfect predictor at 1 `[E]`. A 2026 preprint by Meta AI authors (MARCO) writes the conversion score used for auction ranking as click-through rate × post-click conversion rate, measures prediction quality with a calibration ratio (predicted ÷ observed conversion rate), and says miscalibration inside a subgroup pushes higher-converting candidates out of the auction `[E]`.
 
 **Worked example 2 (illustrative inputs, plus the paper's own).**
 
@@ -102,7 +106,7 @@ Re-calibration after negative downsampling (inputs from He et al. 2014: average 
 - Mapped back with q = p ÷ (p + (1 − p) ÷ w): 0.1%.
 <!-- /example:calibration -->
 
-Sources: F17–F23
+Sources: F20–F29
 
 ### 4.2 What the winner pays
 
@@ -137,7 +141,20 @@ Inputs: Ad A and Ad B as in the first example; the rule itself is the standard V
 | 100 | 0.1020 | wins | 0.0200 |
 <!-- /example:price -->
 
-Sources: F10, F24–F27
+**What a Meta patent application describes `[E]`.** The same application (US 2018/0150886, "Controlling a content auction with a threshold value") describes a price rule built on a per-user threshold. The threshold is set from historical auction data for the target user, and only content with a maximum bid at or above it can win. The winner is charged, when the user completes the conversion, W = max{ (T₂ − O) ÷ Pr, P }, where T₂ is the second-place total bid, O the winner's organic bid, Pr the winner's probability of conversion and P the threshold `[E]`. Next to step 4 this has the same form as the lowest winning bid b* = (TV₂ − q₁) ÷ r₁, with O in the place of q₁ and Pr in the place of r₁ `[I]`; with a pacing multiplier of 1 the two are equal, by the same algebra as step 4 `[I]`. The application does not say how the multiplier enters the charge, and it is a filing, not today's rule: it has the same second-price shape as our VCG reading, and it is not evidence of what Meta charges today.
+
+**Worked example 3b (the application's own example).**
+
+<!-- example:patent-price -->
+Inputs: the application's own example (threshold 83; bids A1 = 84, A2 = 92, A3 = 81, A4 = 78, A5 = 101; total bids of the items that clear the threshold: T1 = -2.1, T2 = 0.8, T5 = -0.5; organic bid of the winner -8.5; its probability of conversion 0.1).
+
+- Items at or above the threshold: 1, 2, 5. Items below it (3, 4) cannot win.
+- Highest total bid among them: item 2 (0.8), so it wins. The second place is item 5 (-0.5).
+- (T second − organic bid of the winner) ÷ probability = (-0.5 − (-8.5)) ÷ 0.1 = 80.
+- Charge = larger of that and the threshold = max(80, 83) = 83. The charge is set by the threshold, not by the second-place total.
+<!-- /example:patent-price -->
+
+Sources: F11, F13, F30–F36
 
 ### 4.3 Pacing: making a budget last
 
@@ -146,6 +163,7 @@ Sources: F10, F24–F27
 - Pacing is the process that turns your budget and goals into a bid for each impression, continually adjusted to maximise results within budget or cost constraints, based on live market conditions `[M, 2026-10-28]`. An older Help Centre wording defines it as raising or lowering your bid auction by auction, or deciding which auctions to enter and which to skip `[M]`.
 - Budget pacing and bid pacing "work in tandem" and are in practice one process: the system adjusts the bid, or which auctions it enters, based on how much budget and time are left for the ad set `[M]`. Each bid strategy uses a different type of pacing; the pages do not say which `[M]`.
 - The system may spend more when many optimisation events are available at costs matching the bid strategy and less when few are `[M]`. Meta's example: with a lifetime budget and the lowest-cost strategy over a week, pacing moves spend to later days when results are likely cheaper `[M]`.
+- A 2023 post on Meta's AI blog (about a fairness system) says pacing adjusts an ad's total value by adjusting a "pacing multiplier", and that pacing is used in ad auctions to help make sure an advertiser's whole campaign budget is not spent in a few days `[E]`. It gives no formula and does not say how the multiplier enters total value. It also says Meta reused this pacing mechanism so that the audience that sees an ad moves closer to the eligible audience: the multipliers are adjusted when the two differ `[E]`. That second use is not budget pacing.
 - Standard pacing, the default, enters your ad into every relevant auction and adjusts the bid over the day for smooth delivery. Accelerated delivery removes all pacing adjustments: the ad enters all eligible auctions at its full maximum bid, delivery is not smooth, and the budget may run out before the day ends `[M]`. Meta recommends it only for flash sales, live events and peak seasons.
 - With Advantage+ campaign budget, budget pacing is at campaign level; otherwise it is at ad set level `[M]`. A campaign that runs a day or less is not a pacing issue `[M]`.
 - Practical limits Meta states: change bid and budget at most two to three times a day, early in the day; doubling a budget late in the day may under-deliver that day; extending a schedule re-spreads spend and may slow delivery; frequent pauses interfere with allocating budget on schedule `[M]`.
@@ -153,6 +171,8 @@ Sources: F10, F24–F27
 #### 4.3.2 A model: pacing as a multiplier on the bid
 
 Meta has not published how its pacing is built. A paper by Meta researchers (Conitzer and co-authors, Management Science 2022) models budget management with a **pacing multiplier** α between 0 and 1 that scales down a bidder's bids across all auctions: a bidder whose full value for an opportunity is v bids α × v `[E]`. In their model each opportunity goes to the highest paced bid, a bidder's total payments stay within its budget, and a bidder that does not spend its whole budget has α = 1, that is, the platform does not pace an advertiser who is not spending its full budget `[E]`. The paper presents a model, not a description of Meta's delivery system. We use the multiplier as the simplest writing-down of what Meta's pacing definition says (raise or lower the bid, auction by auction) `[I]`.
+
+An earlier paper by two Facebook authors and two co-authors (arXiv 1706.07151, printed as forthcoming in Operations Research) defines the multiplier the same way, a factor between 0 and 1 that scales a buyer's bids uniformly across all auctions, and calls it a mechanism used in practice by several companies `[E]`. Its model uses second-price auctions `[E]`.
 
 #### 4.3.3 Why a multiplier is the right shape
 
@@ -163,19 +183,21 @@ Take the advertiser's problem for one day in a second-price-type auction: choose
 - If the budget is not binding, λ = 0 and α = 1: no pacing, which matches Meta's accelerated delivery ("full maximum bid") and the model's "no unnecessary pacing". If the budget is binding, λ > 0 and α < 1.
 - Pacing therefore acts as a **threshold on value for money**: only opportunities whose value divided by price is at least 1 ÷ α = 1 + λ are entered. A lower α raises the bar.
 
-A third-party guide to pacing algorithms (an arXiv paper, not peer reviewed) reaches the same result: with a budget constraint in a second-price auction the best bid is the value divided by 1 plus the budget's multiplier `[P]`. This derivation is ours `[I]` and is a model: the best bid in a real auction also depends on how the objective and the bid strategy are defined, which is the subject of the page on the maths of each bid strategy (card M-05, not yet written).
+A third-party guide to pacing algorithms (an arXiv paper, not peer reviewed) reaches the same result: with a budget constraint in a second-price auction the best bid is the value divided by 1 plus the budget's multiplier `[P]`. So does the introduction of the Facebook-authored paper above: for a buyer with a budget, bidding in hindsight sets the multiplier to 1 ÷ (1 + μ), where μ is the Lagrange multiplier on the budget constraint `[E]`; that is a remark about a general buyer, not a description of Meta's system. A 2024 survey by Google authors (arXiv; the PDF names no venue) gives the budget-only bid of a utility maximiser as the value divided by 1 plus the budget's dual value, for truthful auctions, and credits it to a 2015 paper in Management Science `[P]`; the survey says this form does not hold in first-price auctions `[P]`. This derivation is ours `[I]` and is a model: the best bid in a real auction also depends on how the objective and the bid strategy are defined, which is the subject of the page on the maths of each bid strategy (card M-05, not yet written).
 
 Whether Meta scales the bid or skips auctions does not change the shape of the threshold: Meta's own definition covers both `[M]`, and a third-party paper says Facebook uses throttling (entering only a share of auctions, with the bid never altered) `[P]`, citing a 2017 Facebook guide that could not be read. The paper's own definition is a model too. Which of the two Meta uses now is not stated `[I]`.
 
 #### 4.3.4 Who sets α, and how
 
-λ depends on the opportunities still to come, which nobody knows, so a real system sets the multiplier by feedback: when spend runs ahead of plan it lowers the bid, and when it runs behind it raises it, continually, from live conditions `[M]`. Meta's pages give no controller, no update rule and no plan for how spend should be distributed over the day. The one engineering document read for this page that describes a pacing method is a Facebook patent filed in 2014 and granted in 2019 (now held by Meta Platforms) `[E]`. It is a filing, not a description of Meta's delivery system today, and nothing in it says otherwise `[I]`. It describes three pieces:
+λ depends on the opportunities still to come, which nobody knows, so a real system sets the multiplier by feedback: when spend runs ahead of plan it lowers the bid, and when it runs behind it raises it, continually, from live conditions `[M]`. Meta's pages give no controller, no update rule and no plan for how spend should be distributed over the day. The engineering documents read for this page that describe a pacing method are two Facebook patent filings, both now held by Meta Platforms: US 10325283 (filed 2014, granted 2019) and the application US 2018/0150886 (filed 2016, abandoned) `[E]`. A patent shows what Meta described in a filing; it is not a description of Meta's delivery system today, and nothing in the filings says otherwise `[I]`. The 2014 patent describes three pieces:
 
 - A **pacing factor** worked out from the campaign budget and the amount spent so far. The bid amounts are multiplied by it for an interval (for a week-long campaign, a day). The patent gives no formula for the factor `[E]`.
 - An **interval budget**: a portion of what is left of the budget `[E]`.
 - A **scaling filter**: the ratio of the interval's objective to the number of earlier auctions in which the ad would have been selected. It sets the share of auctions that include the campaign, so a filter of 0.2 means a 20% chance of entering each auction `[E]`.
 
 The first is the bid-scaling form of pacing and the third the auction-skipping (throttling) form; Meta's own definition covers both `[M]`. The patent also spreads an objective evenly, for example 1 million impressions over 10 days as 100,000 a day, and says a linear or sub-linear spread is possible `[E]`. Worked example 5 uses its filter ratio.
+
+The 2016 application has a different, simpler multiplier: a pacing multiplier p between 0 and 1, assigned by the online system to help the advertiser spread its bid over a period such as 24 hours, which multiplies the bid (B = Pr × p × A, section 4.1). Its own illustration keeps p low at the start of the day and raises it in the afternoon, so that the ad wins afternoon auctions, when its target users are most active, instead of spending the budget on morning auctions `[E]`.
 
 **Worked example 4 (illustrative inputs).** Eight blocks of 1,000 impressions, a budget of USD 12 for the day, and four values of α chosen by hand.
 
@@ -218,7 +240,7 @@ Inputs: the patent's own example (an objective of 1,000,000 impressions over 10 
 
 What the example shows `[I]`: a filter is a plain ratio, so it falls when the predicted number of winnable auctions rises (there is more than enough to reach the objective, so a smaller share is entered) and rises when that number falls. The patent adjusts the filters at set intervals as performance comes in, without giving the rule.
 
-Sources: F6, F28–F51
+Sources: F6, F37–F66
 
 #### 4.3.5 Over a week: the daily budget and its flexibility
 
@@ -267,7 +289,7 @@ With ad set budget sharing (share s = 20% of D, so the ad set works with D × (1
 | 20 | 4 | 42 | 168 | Meta developer page |
 <!-- /example:flex -->
 
-Sources: F7–F8, F52–F65
+Sources: F7–F8, F67–F80
 
 ### 4.4 Budget allocation across ad sets
 
@@ -367,11 +389,11 @@ Inputs: Meta's Help Centre example.
 - Adding a new active ad set can take about two hours for Advantage+ campaign budget to re-adjust; pausing an ad set removes it from the budget's consideration; do not manually pause and unpause ad sets; keep a campaign at 70 ad sets or fewer; more ad sets and ads can mean a longer time in the learning phase `[M]`.
 - Budget changes can restart learning: a change to the budget amount is a significant edit depending on its size (Meta's example: USD 100 to USD 101 is unlikely to, USD 100 to USD 1,000 may); changing the campaign budget or bid strategy may put several ad sets back into learning `[M]`.
 
-Sources: F66–F103
+Sources: F81–F118
 
 ## 5. What is stated, what is standard theory, what is not stated
 
-**Meta states `[M]`/`[E]`:**
+**Meta states `[M]`/`[E]`.** A paper, patent or engineering post `[E]` shows what Meta built, tested or described; it does not show what runs in Ads Manager today.
 
 - The auction picks the highest total value, subject to a price floor; total value combines bid, estimated action rate and ad quality; the 2020 formula is bid × estimated action rate + ad quality `[M]`.
 - You are never charged more than your bid, and you should enter your true maximum bid `[M]`.
@@ -380,20 +402,24 @@ Sources: F66–F103
 - Advantage+ campaign budget distributes one budget to the best opportunities in real time, goes for the cheapest events first, and should be judged at campaign level `[M]`.
 - The efficiency of the auction depends on calibrated rate predictions `[E]`.
 - A 2014 Facebook patent describes pacing by a pacing factor on the bid and by a scaling filter on the share of auctions entered `[E]`.
+- A 2016 Facebook patent application describes a total bid of bid × probability × pacing multiplier plus an organic bid, and a charge equal to the larger of a per-user threshold and (second-place total bid − winner's organic bid) ÷ the winner's conversion probability `[E]`; it was abandoned and shows a design, not the current rule.
+- A paper with Facebook-affiliated authors says the pacing multiplier, a factor between 0 and 1 that scales a buyer's bids, is a mechanism used in practice by several companies `[E]`.
+- A 2023 Meta AI blog post says pacing adjusts an ad's total value by adjusting a pacing multiplier `[E]`.
+- Meta engineering posts of 2024 and 2025 call well-calibrated predictions vital for advertisers and define calibration as predicted ÷ empirical click-through rate `[E]`.
 
 **Cited theory `[T]`, a third-party guide `[P]`, and our use of them `[I]`:**
 
 - VCG pricing: pay the cost your presence imposes on others; truthful bidding is optimal `[T]`.
-- The multiplier form of pacing, α = 1 ÷ (1 + λ), from pricing the budget with a Lagrange multiplier `[I]`; a third-party guide gives the same bid `[P]`.
+- The multiplier form of pacing, α = 1 ÷ (1 + λ), from pricing the budget with a Lagrange multiplier `[I]`; a third-party guide and a survey give the same bid `[P]`, and so does a remark in a Facebook-authored paper `[E]`.
 - Buying the cheapest units first, and equal marginal cost at the optimum `[I]`.
 
 **Not stated (the library has found no page that says):**
 
 - The weights and units of the three parts of total value, how ad quality becomes a number, and the size of the price floor.
-- The rule that sets the price a winner pays. The VCG statement comes from a third-party paper `[P]`.
-- Which pacing type each bid strategy uses, what the controller is, the formula of the pacing factor (the patent gives none), and whether Meta scales bids or skips auctions today.
+- The rule that sets the price a winner pays. The VCG statement comes from a third-party paper `[P]`; a Meta patent application gives a threshold-based second-price charge `[E]`, but that is a filing, not a statement about today.
+- Which pacing type each bid strategy uses, what the controller is, the formula of the pacing factor (the patent gives none), whether Meta scales bids or skips auctions today, and whether the pacing multiplier scales the bid (as in both patents and the paper) or the whole total value (as the 2023 post's wording could be read).
 - How "opportunities" and their costs are estimated per ad set, and the exact rule by which Advantage+ campaign budget splits a budget.
-- Whether Meta's 2026 wording of the bid ("price you will pay for an impression") and its 2020 wording ("what the advertiser will pay for the desired outcome") describe the same quantity; page A says per outcome, page B says per impression.
+- Whether Meta's 2026 wording of the bid ("price you will pay for an impression") and its 2020 wording ("what the advertiser will pay for the desired outcome") describe the same quantity; page A says per outcome, page B says per impression. The bid cap page links the two (bid per impression = bid per estimated action × estimated action rate `[M]`), but which one the auction uses for each strategy is not stated.
 
 ## 6. What this means in practice (only where sources support it)
 
@@ -426,5 +452,8 @@ External works read for this page (all public):
 - H. Varian and C. Harris, "The VCG Auction in Theory and Practice", American Economic Review Papers and Proceedings 104(5), 2014.
 - Y. Chen, "A Practical Guide to Budget Pacing Algorithms in Digital Advertising", arXiv 2503.06942.
 - Z. Chen and co-authors, "Dynamic Budget Throttling in Repeated Second-Price Auctions", arXiv 2207.04690.
+- L. Wang and T. Chakraborty (Facebook), US patent application 2018/0150886 A1, "Controlling a content auction with a threshold value", filed 2016, published 2018, abandoned.
+- V. Conitzer, C. Kroer, E. Sodomka and N. Stier-Moses, "Multiplicative Pacing Equilibria in Auction Markets", arXiv 1706.07151 (forthcoming in Operations Research); G. Aggarwal and co-authors (Google), "Auto-bidding and Auctions in Online Advertising: A Survey", arXiv 2408.07685 (2024); S. Shen and co-authors (Meta AI), "MARCO: Click-Intent Decomposition for Calibrated Ads Conversion Prediction", arXiv 2608.10562 (2026).
+- Meta AI blog, "A new system to help ensure ads are delivered fairly to different demographic groups" (2023-01-09), and Engineering at Meta posts of 2024-07-10 (prediction robustness) and 2025-05-21 (Instagram recommendation models).
 - A. Karande, X. Jiang and Z. Zhu (Facebook), US patent 10325283 B2, "Pacing objectives of an advertising campaign throughout a duration of the advertising campaign", filed 2014, granted 2019.
 - E. Sodomka (Facebook), talk abstract "On How Machine Learning and Auction Theory Power Facebook Advertising", Simons Institute, 2015.

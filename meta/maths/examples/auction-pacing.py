@@ -16,6 +16,7 @@ import math
 import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 from pathlib import Path
 
 PAGE = Path(__file__).resolve().parent.parent / "auction-pacing.md"
@@ -142,6 +143,38 @@ def ex_price():
         f"{f(tv_a, 4)} minus Ad B's quality {f(AD_B['quality'], 4)} = {f(price_per_impression, 4)}. "
         f"At its own bid of {f(AD_B['bid'], 0)} the advertiser value would be {f(AD_B['bid'] * AD_B['rate'], 4)}, so the price is lower.", "",
         table(["Ad B's bid (USD)", "Ad B total value", "Result", "Price per impression (USD)"], rows),
+    ])
+
+
+# ---------------------------------------------------------------- 3b. the price rule in a Meta patent application
+# Inputs are the application's own example (US 2018/0150886, FIG. 6): threshold, bids, total bids, organic bid, probability.
+PATENT2_THRESHOLD = Fraction(83)
+PATENT2_BIDS = {1: Fraction(84), 2: Fraction(92), 3: Fraction(81), 4: Fraction(78), 5: Fraction(101)}
+PATENT2_TOTALS = {1: Fraction("-2.1"), 2: Fraction("0.8"), 5: Fraction("-0.5")}   # given for the items that clear the threshold
+PATENT2_ORGANIC_WIN = Fraction("-8.5")
+PATENT2_PROB_WIN = Fraction("0.1")
+
+
+def ex_patent_price():
+    t = PATENT2_THRESHOLD
+    clear = [i for i, b in PATENT2_BIDS.items() if b >= t]
+    out = [i for i in PATENT2_BIDS if i not in clear]
+    order = sorted(clear, key=lambda i: PATENT2_TOTALS[i], reverse=True)
+    win, second = order[0], order[1]
+    t_second = PATENT2_TOTALS[second]
+    raw = (t_second - PATENT2_ORGANIC_WIN) / PATENT2_PROB_WIN
+    charge = max(raw, t)
+    num = lambda x: f(float(x), 1, thousands=False) if x.denominator != 1 else f(float(x), 0, thousands=False)
+    return "\n".join([
+        f"Inputs: the application's own example (threshold {num(t)}; bids "
+        + ", ".join(f"A{i} = {num(b)}" for i, b in PATENT2_BIDS.items())
+        + f"; total bids of the items that clear the threshold: " + ", ".join(f"T{i} = {num(PATENT2_TOTALS[i])}" for i in sorted(clear))
+        + f"; organic bid of the winner {num(PATENT2_ORGANIC_WIN)}; its probability of conversion {num(PATENT2_PROB_WIN)}).", "",
+        f"- Items at or above the threshold: {', '.join(str(i) for i in clear)}. Items below it ({', '.join(str(i) for i in out)}) cannot win.",
+        f"- Highest total bid among them: item {win} ({num(PATENT2_TOTALS[win])}), so it wins. The second place is item {second} ({num(t_second)}).",
+        f"- (T second − organic bid of the winner) ÷ probability = ({num(t_second)} − ({num(PATENT2_ORGANIC_WIN)})) ÷ {num(PATENT2_PROB_WIN)} = {num(raw)}.",
+        f"- Charge = larger of that and the threshold = max({num(raw)}, {num(t)}) = {num(charge)}. "
+        f"The charge is set by the threshold, not by the second-place total.",
     ])
 
 
@@ -371,6 +404,7 @@ EXAMPLES = {
     "total-value": ex_total_value,
     "calibration": ex_calibration,
     "price": ex_price,
+    "patent-price": ex_patent_price,
     "pacing": ex_pacing,
     "patent": ex_patent,
     "flex": ex_flex,
