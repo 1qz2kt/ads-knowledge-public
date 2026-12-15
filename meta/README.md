@@ -105,7 +105,7 @@ Every non-trivial claim carries a tag saying where it comes from. Read the tag b
 | Tag | Source | How far to trust it |
 |---|---|---|
 | `[M]` | Meta's own Help Centre, business pages, developer documentation, Marketing API changelog, or a product screen | The authority on how the system is built and what the settings do. Still Meta's own description; performance figures Meta quotes about its own products are marked as such. |
-| `[E]` | Meta engineering blog posts, research papers, earnings-call remarks, official Meta videos | Reliable on what was built and tested. Usually describes Meta's systems as a whole, not what one advertiser will see. |
+| `[E]` | Meta engineering blog posts, research papers, patent filings, earnings-call remarks, official Meta videos | Reliable on what was built and tested; a patent filing shows a design, not proof that it was built. Usually describes Meta's systems as a whole, not what one advertiser will see. |
 | `[P]` | A named practitioner, agency, vendor, measurement company or trade publication | Useful observation, sometimes with data. Not confirmed by Meta. Vendors often have something to sell. |
 | `[S]` | A social post or creator video without disclosed data | A hypothesis to test. Never a fact. |
 | `[A]` | An answer from an AI assistant (Meta's business assistant inside Ads Manager, NotebookLM, YouTube's "Ask"), not confirmed on a page | A lead to check. Several such answers were found to be out of date when checked against Meta's pages. |

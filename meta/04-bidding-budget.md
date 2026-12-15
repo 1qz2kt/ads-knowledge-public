@@ -1,6 +1,6 @@
 # 04 — Bidding and budget: how you tell the system what to pay and how much to spend
 
-Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.11 to 2.14, 3, 4, 5 and 6; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.11 to 2.14, 3, 4, 5 and 6; what changed is in section 8) · Corrected on: 2026-12-15 (sections 2.9 and 5.1, the Variance Reduction System wording; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module follows [01-system-model](01-system-model.md). That module explains how one ad is chosen in one auction; this one covers the two inputs the advertiser controls most directly, the price attached to a result (the bid and its strategy) and the money available (the budget), and how they behave over days and weeks.
 **Read first:** [00-foundations](00-foundations.md) (objectives, hierarchy, cost per result), [01-system-model](01-system-model.md) (auction, total value, pacing, daily flexibility, the learning phase), [02-signals](02-signals.md) (how conversion events and their values are sent), [10-measurement](10-measurement.md) (attribution settings and windows), [03-campaign-structure](03-campaign-structure.md) (campaign, ad set, Advantage+ campaign budget).
@@ -633,7 +633,7 @@ The settings in this module sit on top of mathematics that Meta has partly publi
 
 **Pacing in a market where everyone paces `[E]`.** A 2018 paper (arXiv 1811.07166; one of seven authors was at Facebook Core Data Science according to a footnote) shows that when bidders use budget management in first-price auctions, the market has a unique steady state, can be computed efficiently with a standard convex program, and the bidders' regret stays small in realistic cases `[E]`. It is a research paper, and it does not say the production system works this way, and no Meta endorsement is implied.
 
-**The variance reduction system (VRS) is not a bid strategy `[E]`.** A Meta AI blog describes VRS as an offline reinforcement-learning framework that aims to reduce the difference between the people who saw an ad and the wider eligible audience across demographic groups; first applied to US housing ads, then to credit and employment ads. It works by changing a controller that alters one of the bid, the estimated action rate or the ad quality, which changes the ad's chance of winning; it uses aggregated delivery measurements, not individual age, gender or race `[E]`. It is a separate control on the auction; nothing in the bid strategy settings changes it (for the policy side see [13-policy-privacy](13-policy-privacy.md)).
+**The variance reduction system (VRS) is not a bid strategy `[E]`.** A Meta AI blog describes VRS as an offline reinforcement-learning framework that aims to reduce the difference between the people who saw an ad and the wider eligible audience across demographic groups; first applied to US housing ads, then to credit and employment ads. It works through a controller that can change one of the values used to calculate an ad's total value (the post names the three parts of total value, the bid, the estimated action rate and ad quality, and gives no formula), which changes the ad's chance of winning; it uses aggregated delivery measurements, not individual age, gender or race `[E]`. It is a separate control on the auction; nothing in the bid strategy settings changes it (for the policy side see [13-policy-privacy](13-policy-privacy.md)).
 
 **Limits of this evidence.** None of these publications states that the algorithm is used in Meta's production ads system, and none gives a setting or threshold. For that reason section 3 carries academic pacing results as outside evidence, not as Meta's method.
 
@@ -1223,7 +1223,7 @@ Sources: F547–F559, F196, F221–F224, F560–F563, F116, F564–F576, F200, F
 
 ### 5.1 What Meta does not publish
 
-- **The pricing rule and the weights of total value.** Meta's current pages state no formula for what a winner pays and no weights for the auction score; the only formula is from 2020 (see [01-system-model](01-system-model.md#22-the-auction-and-total-value)). A Meta AI blog post on the Variance Reduction System states that total value is the product of bid, estimated action rate and ad quality `[E]` ([source](https://ai.meta.com/blog/advertising-fairness-variance-reduction-system-vrs/)), while the 2020 explainer adds the quality term `[M]`; neither gives units, so it is not known which form describes the current system.
+- **The pricing rule and the weights of total value.** Meta's current pages state no formula for what a winner pays and no weights for the auction score; the only formula is from 2020 (see [01-system-model](01-system-model.md#22-the-auction-and-total-value)). A Meta AI blog post on the Variance Reduction System names the three parts of total value (the bid, the estimated action rate and ad quality) and gives no formula `[E]` ([source](https://ai.meta.com/blog/advertising-fairness-variance-reduction-system-vrs/)); the 2020 explainer's additive form (bid × estimated action rate, plus ad quality) is the only formula any Meta page gives `[M]`, and it gives no units, so it is not known whether that form describes the current system.
 - **Which pacing type each bid strategy uses.** Meta says each strategy uses a different type and does not say which.
 - **A numeric boundary for a significant budget or bid change.** Meta's examples are USD 100 to 101 and USD 100 to 1,000. No percentage is published. It is also not stated whether the data an ad set gathered before a significant edit is discarded.
 - **Whether a scheduled budget increase restarts learning.** No Meta page read answers it. A Meta FAQ is cited by the AI assistant but its text was not read.
@@ -1359,6 +1359,14 @@ Sources: T04 consolidated unverified claims U2, U6, U7, U8, U9, U13, U14, U16, U
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/04-bidding-budget.json`).
+
+### 2026-12-15: correction to the Variance Reduction System statement
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.9, 5.1 | A Meta AI blog post on the Variance Reduction System states that total value is the product of bid, estimated action rate and ad quality, and the VRS controller alters one of those three | The post names three components of total value and gives no formula (it never says "product" or "multiplied"); it says the controller can change one of the values used to calculate total value. The only formula any Meta page gives is the 2020 additive one | F235 (re-pointed to fact m03-20261215-33; the old fact v1-T04-engineering-F11-S4 stays in the facts file and is no longer cited) |
 
 ### 2026-12-05: later platform pages
 

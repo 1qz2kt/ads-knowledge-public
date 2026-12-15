@@ -96,7 +96,7 @@ HE_DOWNSAMPLE = 0.01
 
 
 def recalibrate(p, w):
-    """He et al. 2014, section 6.3: q = p / (p + (1 - p) / w), p in the downsampled space, w the sampling rate."""
+    """He et al. 2014, section 6.3: r′ = p / (p + (1 - p) / w), p in the downsampled space, w the sampling rate."""
     return p / (p + (1 - p) / w)
 
 
@@ -105,8 +105,10 @@ def ex_calibration():
     b_true = dict(AD_B, rate=B_TRUE_RATE)
     b_over = dict(AD_B, rate=B_TRUE_RATE * OVERPREDICTION)
     b_fixed = dict(AD_B, rate=B_TRUE_RATE * OVERPREDICTION * 1 / OVERPREDICTION)
+    a_both = dict(AD_A, rate=AD_A["rate"] * OVERPREDICTION)      # model-wide error: both ads 2 times too high
+    b_both = dict(AD_B, rate=B_TRUE_RATE * OVERPREDICTION)
     rows = []
-    for label, ad in (("true rate", b_true), ("rate predicted 2 times too high", b_over), ("after the fix, a multiplier of 0.5", b_fixed)):
+    for label, ad in (("true rate", b_true), ("rate predicted 2 times too high", b_over), ("after Ad B's predictions are corrected by a factor of 0.5 (a per-segment correction)", b_fixed)):
         tv = total_value(ad)
         rows.append([label, pct(ad["rate"]), f(ad["bid"] * ad["rate"], 4), f(tv, 4), "Ad A" if tv_a > tv else "Ad B"])
     ds = HE_BASE_CTR / (HE_BASE_CTR + (1 - HE_BASE_CTR) * HE_DOWNSAMPLE)
@@ -115,12 +117,16 @@ def ex_calibration():
         f"Inputs: Ad A as in the first example; Ad B's true rate and the size of the error are {ILLUSTRATIVE}.", "",
         table(["Ad B's rate used in the auction", "r", "b × r", "Ad B total value", "Wins against Ad A (total value " + f(tv_a, 4) + ")"], rows), "",
         f"- With the right rate Ad B's total value is {f(total_value(b_true), 4)}, below Ad A's {f(tv_a, 4)}, so Ad A should win. "
-        f"With the rate {OVERPREDICTION} times too high Ad B's total value is {f(total_value(b_over), 4)} and Ad B takes the impression.", "",
+        f"With the rate {OVERPREDICTION} times too high Ad B's total value is {f(total_value(b_over), 4)} and Ad B takes the impression.",
+        f"- The error hits Ad B only. If the whole model were {OVERPREDICTION} times too high, both ads' rates would double "
+        f"(Ad A {pct(a_both['rate'])}, Ad B {pct(b_both['rate'])}), their total values would be {f(total_value(a_both), 4)} and "
+        f"{f(total_value(b_both), 4)}, and Ad A would still win. A global multiplier of {f(1 / OVERPREDICTION, 1)} repairs an error that affects every ad "
+        f"alike; an error that affects one ad or one segment needs a correction for that ad or segment.", "",
         f"Re-calibration after negative downsampling (inputs from He et al. 2014: average click-through rate {pct(HE_BASE_CTR, 1)}, "
         f"negative downsampling rate {f(HE_DOWNSAMPLE, 2)}):", "",
         f"- Click-through rate in the downsampled data: {f(HE_BASE_CTR, 3)} ÷ ({f(HE_BASE_CTR, 3)} + {f(1 - HE_BASE_CTR, 3)} × "
         f"{f(HE_DOWNSAMPLE, 2)}) = {pct(ds, 1)} (the paper says \"roughly 10%\").",
-        f"- Mapped back with q = p ÷ (p + (1 − p) ÷ w): {pct(back, 1)}.",
+        f"- Mapped back with r′ = p ÷ (p + (1 − p) ÷ w) (p the rate in the downsampled data, w the sampling rate): {pct(back, 1)}.",
     ])
 
 
@@ -142,7 +148,7 @@ def ex_price():
         f"- Price per impression if Ad B wins = b* × r = {f(min_bid * AD_B['rate'], 4)}. The same number is Ad A's total value "
         f"{f(tv_a, 4)} minus Ad B's quality {f(AD_B['quality'], 4)} = {f(price_per_impression, 4)}. "
         f"At its own bid of {f(AD_B['bid'], 0)} the advertiser value would be {f(AD_B['bid'] * AD_B['rate'], 4)}, so the price is lower.", "",
-        table(["Ad B's bid (USD)", "Ad B total value", "Result", "Price per impression (USD)"], rows),
+        table(["Ad B's bid (USD per purchase)", "Ad B total value", "Result", "Price per impression (USD)"], rows),
     ])
 
 
@@ -197,6 +203,9 @@ def run_day(alpha, blocks=BLOCKS, budget=DAY_BUDGET):
     return wins, spend, value
 
 
+ALPHA_RIGHT = 0.6     # a multiplier inside the hindsight range of the pacing example
+
+
 def ex_pacing():
     rows_in = [[i, f(v, 0), f(p, 1), f(v / p, 2)] for i, (v, p) in enumerate(BLOCKS, 1)]
     rows = []
@@ -207,13 +216,20 @@ def ex_pacing():
     ratios = sorted((v / p for v, p in BLOCKS), reverse=True)
     top4 = ratios[3]
     nxt = ratios[4]
+    total_price = sum(p for _, p in BLOCKS)
+    total_value_all = sum(v for v, _ in BLOCKS)
+    share = DAY_BUDGET / total_price
+    value_right = run_day(ALPHA_RIGHT)[2]
     return "\n".join([
         f"Inputs: {ILLUSTRATIVE}. Each row is a block of 1,000 impressions that the ad could win, in arrival order; "
-        f"the daily budget is USD {f(DAY_BUDGET, 0)}.", "",
+        f"the daily budget is USD {f(DAY_BUDGET, 0)}. Rule used: a block is entered when α × v ≥ p and the money left covers p; otherwise it is skipped and the day goes on.", "",
         table(["Block", "Value v (USD)", "Price to win p (USD)", "v ÷ p"], rows_in), "",
         table(["Pacing multiplier α", "Smallest v ÷ p entered (1 ÷ α)", "Blocks won", "Spend (USD)", "Budget left (USD)", "Value won (USD)"], rows), "",
-        f"- With hindsight, any α strictly between {f(1 / top4, 2)} and {f(1 / nxt, 2)} enters exactly the blocks whose "
+        f"- With hindsight, any α from {f(1 / top4, 2)} up to but not including {f(1 / nxt, 2)} enters exactly the blocks whose "
         f"v ÷ p is {f(top4, 2)} or more and spends the whole budget on them.",
+        f"- Skipping at random instead: all blocks together cost USD {f(total_price, 1)}, so entering a random {pct(share, 1)} of blocks "
+        f"spends USD {f(DAY_BUDGET, 0)} on average and wins on average {pct(share, 1)} × {f(total_value_all, 0)} = {f(share * total_value_all, 1)} "
+        f"of value, against {f(value_right, 0)} with α = {f(ALPHA_RIGHT, 2)}: random skipping enters good and poor blocks at the same rate.",
     ])
 
 
@@ -229,9 +245,9 @@ def ex_patent():
     flt = per_day / PATENT_PREDICTED_WINS
     return "\n".join([
         f"Inputs: the patent's own example (an objective of {f(PATENT_OBJECTIVE, 0)} impressions over {PATENT_DAYS} days). "
-        f"The predicted count below is {ILLUSTRATIVE}.", "",
+        f"The count of earlier auctions below is {ILLUSTRATIVE}.", "",
         f"- Even pacing: {f(PATENT_OBJECTIVE, 0)} ÷ {PATENT_DAYS} days = {f(per_day, 0)} impressions a day (the interval objective).",
-        f"- Scaling filter = interval objective ÷ predicted auctions the ad would have won in the interval = "
+        f"- Scaling filter = interval objective ÷ number of previously completed auctions in which the ad would have been selected = "
         f"{f(per_day, 0)} ÷ {f(PATENT_PREDICTED_WINS, 0)} = {f(flt, 2)}.",
         f"- So the campaign is included in {pct(flt, 0)} of auctions, and the expected impressions are "
         f"{f(flt, 2)} × {f(PATENT_PREDICTED_WINS, 0)} = {f(flt * PATENT_PREDICTED_WINS, 0)}, the interval objective.",
@@ -273,7 +289,7 @@ def ex_flex():
         f"{f(week_max(d) / day_max(d), 2)}, so at most {full_days} (and then {f(rest, 0)} is left for the other days).", "",
         table(["Day", "Spend (USD)", "Share of D", "Within the daily maximum?"], rows
               + [["**Week**", f"**{f(total, 0)}**", pct(total / week_max(d), 0) + " of 7 × D", "yes" if total <= week_max(d) else "no"]]), "",
-        f"- Campaign shorter than a week: with a duration of 3 days the total cannot exceed D × 3 = {f(d * 3, 0)}.",
+        f"- Campaign shorter than a week: with an illustrative duration of 3 days the total cannot exceed D × 3 = {f(d * 3, 0)}.",
         f"- Mid-week change (Meta's example): the daily budget goes from USD {f(PRORATE_OLD, 0)} to USD {f(PRORATE_NEW, 0)} at 00:00 on Wednesday, "
         f"so {PRORATE_DAYS_LEFT} days are left (Wednesday to Saturday). Cap for those days: {PRORATE_DAYS_LEFT} × {f(PRORATE_NEW, 0)} + "
         f"{pct(PRORATE_MARGIN, 0)} × {f(PRORATE_NEW, 0)} = USD {f(PRORATE_DAYS_LEFT * PRORATE_NEW + PRORATE_MARGIN * PRORATE_NEW, 2)}, "
@@ -287,28 +303,71 @@ def ex_flex():
 
 # ---------------------------------------------------------------- 6. Meta's own campaign budget example
 META_BUDGET = 30          # Meta Help Centre example: campaign budget USD 30, 15 opportunities, three ad sets
-META_EVENTS_ACB = 12      # 12 optimisation events for USD 30 with Advantage+ campaign budget
-META_AVG_ACB = 2.50       # stated average cost per optimisation event
-META_AVG_A_OFF = 2.73     # stated average cost with ad set A turned off
+META_OPPS = {"A": [5] * 4, "B": [2] * 6, "C": [1, 1, 1, 7, 8]}   # Meta's list of opportunities and their costs (USD)
+# What Meta states for the three cases: (optimisation events, average cost per event)
+META_STATED = {"on": (12, 2.50), "a_off": (11, 2.73), "even": (11, 2.73)}
+
+
+def buy_cheapest(opps, budget):
+    """Buy the cheapest opportunities first until the next one no longer fits in the budget."""
+    pool = sorted((cost, k) for k, costs in opps.items() for cost in costs)
+    left, bought = budget, {k: [] for k in opps}
+    for cost, k in pool:
+        if cost > left:
+            break
+        left -= cost
+        bought[k].append(cost)
+    return bought
+
+
+def acb_breakdown(bought):
+    parts = []
+    for k, costs in bought.items():
+        if not costs:
+            parts.append(f"{k}: none")
+        elif len(set(costs)) == 1:
+            parts.append(f"{k}: {len(costs)} × USD {f(costs[0], 0)}")
+        else:
+            parts.append(f"{k}: {len(costs)} events, USD {f(sum(costs), 0)} (average {f(sum(costs) / len(costs), 2)})")
+    return "; ".join(parts)
 
 
 def ex_meta_acb():
-    avg = META_BUDGET / META_EVENTS_ACB
-    implied = META_BUDGET / META_AVG_A_OFF
-    n_off = round(implied)
+    cases = {
+        "on": ("Advantage+ campaign budget on (cheapest first)", buy_cheapest(META_OPPS, META_BUDGET)),
+        "a_off": ("Ad set A turned off", buy_cheapest({k: v for k, v in META_OPPS.items() if k != "A"}, META_BUDGET)),
+    }
+    share = META_BUDGET / len(META_OPPS)
+    even = {k: buy_cheapest({k: v}, share)[k] for k, v in META_OPPS.items()}
+    cases["even"] = ("Campaign budget off, USD 10 for each ad set", even)
+    rows = []
+    for key, (label, bought) in cases.items():
+        n = sum(len(c) for c in bought.values())
+        spend = sum(sum(c) for c in bought.values())
+        avg = spend / n
+        want_n, want_avg = META_STATED[key]
+        assert n == want_n and f(avg, 2) == f(want_avg, 2), f"script and Meta disagree in case {key}"
+        rows.append([label, f(n, 0), f(spend, 0), f(avg, 2), f"{want_n} events, {f(want_avg, 2)}", acb_breakdown(bought)])
+    on = cases["on"][1]
+    bought_all = [c for cs in on.values() for c in cs]
+    left_over = sorted(c for k, cs in META_OPPS.items() for c in cs)
+    for c in bought_all:
+        left_over.remove(c)
     return "\n".join([
-        "Inputs: Meta's Help Centre example (budget, events and the two averages are Meta's).", "",
-        table(["Step", "Calculation", "Result"], [
-            ["Average cost with the campaign budget on", f"{f(META_BUDGET, 0)} ÷ {f(META_EVENTS_ACB, 0)}", f"{f(avg, 2)}"],
-            ["Events implied by Meta's average with ad set A off", f"{f(META_BUDGET, 0)} ÷ {f(META_AVG_A_OFF, 2)} = {f(implied, 2)}, the whole number nearest", f"{f(n_off, 0)}"],
-            ["Average cost with ad set A off, from that count", f"{f(META_BUDGET, 0)} ÷ {f(n_off, 0)}", f"{f(META_BUDGET / n_off, 2)}"],
-            ["Results lost by turning ad set A off", f"{f(META_EVENTS_ACB, 0)} − {f(n_off, 0)}", f"{f(META_EVENTS_ACB - n_off, 0)}"],
-        ]),
+        "Inputs: Meta's Help Centre example. Opportunities: " + "; ".join(
+            f"ad set {k}: " + ", ".join(f"USD {f(c, 0)}" for c in costs) for k, costs in META_OPPS.items())
+        + f". Campaign budget USD {f(META_BUDGET, 0)}. The script buys the cheapest opportunities first (the rule of 4.4.2).", "",
+        table(["Case", "Events bought", "Spend (USD)", "Average cost (USD)", "Meta states", "By ad set"], rows), "",
+        f"- Cheapest first, the last result bought costs USD {f(max(bought_all), 0)}, and the cheapest opportunity left over also costs "
+        f"USD {f(min(left_over), 0)}: the last result costs the same wherever it is bought.",
+        f"- With ad set A off, the opportunities left after the USD 1 and USD 2 ones cost USD 7 and USD 8, so the budget buys "
+        f"{f(sum(len(c) for c in cases['a_off'][1].values()), 0)} events, "
+        f"{f(sum(len(c) for c in on.values()) - sum(len(c) for c in cases['a_off'][1].values()), 0)} fewer than with A on.",
     ])
 
 
 # ---------------------------------------------------------------- 7. equal marginal cost across ad sets
-# Illustrative inputs, not a benchmark: the cost of the next result in ad set s is a + b x, where x is how many
+# Illustrative inputs, not a benchmark: the cost of the next result in ad set k is a + β x, where x is how many
 # results the ad set has already delivered (cost rises as the cheap opportunities are used up).
 ADSETS = {"A": (2.0, 0.10), "B": (1.0, 0.30), "C": (1.5, 0.20)}
 CAMPAIGN_BUDGET = 180
@@ -348,10 +407,10 @@ def ex_allocation():
     rest = {k: v for k, v in ADSETS.items() if k != worst}
     lam2, x2 = solve_marginal(rest, CAMPAIGN_BUDGET)
     return "\n".join([
-        f"Inputs: {ILLUSTRATIVE}. The cost of the next result in ad set s is a + b × x, with x the results already delivered. "
+        f"Inputs: {ILLUSTRATIVE}. The cost of the next result in ad set k is a + β × x, with x the results already delivered. "
         f"Campaign budget USD {f(CAMPAIGN_BUDGET, 0)}.", "",
-        table(["Ad set", "a (USD)", "b (USD)", "Results x", "Spend (USD)", "Average cost per result (USD)", "Cost of the last result (USD)"], rows), "",
-        f"- Common price of the last result, λ: {f(lam, 2)}. Every ad set stops where its next result would cost λ.",
+        table(["Ad set", "a (USD)", "β (USD per result)", "Results x", "Spend (USD)", "Average cost per result (USD)", "Cost of the last result (USD)"], rows), "",
+        f"- Common price of the last result, c*: {f(lam, 2)}. Every ad set stops where its next result would cost c*.",
         f"- Splitting the budget evenly ({f(CAMPAIGN_BUDGET / len(ADSETS), 0)} each) buys {f(sum(even.values()), 1)} results, "
         f"against {f(tot, 1)} when the budget follows the equal-price rule.",
         f"- The ad set with the highest average cost is {worst} ({f(avg_cost[worst], 2)}). Turning it off leaves "
@@ -366,6 +425,11 @@ BREAKDOWN = {"Facebook Stories": (1.10, 50), "Instagram Stories": (1.46, 450)}
 DAY_ONE = {"Facebook Stories": 0.35, "Instagram Stories": 0.72}
 
 
+# Meta's own daily cost-per-result table in the same example (USD): day -> (Instagram Stories, Facebook Stories)
+DAILY_CPA = {1: (0.72, 0.35), 2: (0.78, 0.50), 3: (0.88, 0.75), 4: (1.02, 1.10), 5: (1.20, 1.55),
+             6: (1.42, 2.10), 7: (1.68, 2.75), 8: (1.98, 3.50), 9: (2.32, 4.35), 10: (2.70, 5.30)}
+
+
 def ex_breakdown():
     rows, res, spend = [], 0.0, 0.0
     for k, (cpa, sp) in BREAKDOWN.items():
@@ -374,11 +438,21 @@ def ex_breakdown():
         spend += sp
         rows.append([k, f(DAY_ONE[k], 2), f(cpa, 2), f(sp, 0), f(n, 1)])
     shares = {k: sp / spend for k, (_, sp) in BREAKDOWN.items()}
+    cross = min(d for d, (ig, fb) in DAILY_CPA.items() if fb > ig)
     return "\n".join([
         "Inputs: Meta's Help Centre example (the cost per result on day one, the final cost per result and the spend are Meta's).", "",
         table(["Placement", "Day-one cost per result (USD)", "Final cost per result (USD)", "Spend (USD)", "Results = spend ÷ cost"], rows), "",
         f"- Together: {f(spend, 0)} buys {f(res, 1)} results, a blended cost per result of {f(spend / res, 2)}.",
-        f"- Share of the spend: Instagram Stories {pct(shares['Instagram Stories'], 0)}, Facebook Stories {pct(shares['Facebook Stories'], 0)}.",
+        f"- Share of the spend: Instagram Stories {pct(shares['Instagram Stories'], 0)}, Facebook Stories {pct(shares['Facebook Stories'], 0)}.", "",
+        "Meta's daily cost per result in the same example:", "",
+        table(["Day", "Instagram Stories (USD)", "Facebook Stories (USD)", "Facebook ÷ Instagram"],
+              [[d, f(ig, 2), f(fb, 2), f(fb / ig, 2)] for d, (ig, fb) in DAILY_CPA.items()]), "",
+        f"- Facebook Stories is cheaper on days {f(min(d for d, (ig, fb) in DAILY_CPA.items() if fb < ig), 0)} to "
+        f"{f(cross - 1, 0)} and dearer from day {f(cross, 0)}; its cost per result rises by a factor of "
+        f"{f(DAILY_CPA[10][1] / DAILY_CPA[1][1], 1)} from day 1 to day 10, Instagram Stories' by {f(DAILY_CPA[10][0] / DAILY_CPA[1][0], 1)}.",
+        f"- On day 10 Facebook Stories costs {f(DAILY_CPA[10][1], 2)} against {f(DAILY_CPA[10][0], 2)}, "
+        f"{f(DAILY_CPA[10][1] / DAILY_CPA[10][0], 2)} times as much. Meta's final figures above and this daily table are as Meta prints them; "
+        "Meta does not say how they combine, so they are not combined here.",
     ])
 
 
@@ -396,7 +470,7 @@ def ex_limits():
             ["One ad set paused", f"{LIMIT_SETS - 1} × {f(LIMIT_EACH, 0)}", f(after, 0)],
         ]), "",
         f"- With a campaign budget of {f(LIMIT_CAMPAIGN, 0)}, the sum of the maximums falls to {f(after, 0)} after the pause, "
-        f"so {f(LIMIT_CAMPAIGN - after, 0)} of the budget cannot be spent unless the other maximums are raised.",
+        f"so about {f(LIMIT_CAMPAIGN - after, 0)} a day of the budget, on average over the week, cannot be spent unless the other maximums are raised.",
     ])
 
 
