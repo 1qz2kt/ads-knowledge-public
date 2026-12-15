@@ -34,9 +34,9 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PLATFORMS = ("meta", "google", "tiktok")
-TIERS = {"M", "E", "P", "S", "A", "K", "I"}
+TIERS = {"M", "E", "P", "S", "A", "K", "T", "I"}
 LANES = {"official", "engineering", "practitioner", "social", "youtube", "ai-advisor", "meta-ai", "ui", "earnings",
-         "changelog"}
+         "changelog", "reference"}
 REQUIRED = ("fid", "topic", "lane", "tier", "claim", "verified_at")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 # Any quoted span, paired left to right. (The old pattern asked for 20 characters inside the quotes, so a short quoted

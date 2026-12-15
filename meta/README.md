@@ -110,6 +110,7 @@ Every non-trivial claim carries a tag saying where it comes from. Read the tag b
 | `[S]` | A social post or creator video without disclosed data | A hypothesis to test. Never a fact. |
 | `[A]` | An answer from an AI assistant (Meta's business assistant inside Ads Manager, NotebookLM, YouTube's "Ask"), not confirmed on a page | A lead to check. Several such answers were found to be out of date when checked against Meta's pages. |
 | `[K]` | Background knowledge from before this research, not re-verified on a current page | Stated only where it helps understanding, and always labelled. |
+| `[T]` | A standard textbook or peer-reviewed result (statistics, auction or optimisation theory), cited | True as maths; says nothing about how Meta applies it. |
 | `[I]` | Our own inference or arithmetic | The reasoning is shown so that you can check it. |
 
 `(UI)` after a statement means it was observed directly on an Ads Manager screen (30 November and 1 December 2026).

@@ -33,6 +33,7 @@ Every claim carries a tag in square brackets saying where it comes from. **Read 
 | `[S]` | A social post or creator video without published data | A hypothesis to test, never a fact. |
 | `[A]` | An answer from the platform's AI assistant (for example Meta's business assistant or Google's "Ask Advisor") | A lead to check. Some answers turned out to be out of date. |
 | `[K]` | (Meta only) Background knowledge from before this research, not re-checked on a current page | Shown only to aid understanding, always labelled. |
+| `[T]` | (Meta only) A standard textbook or peer-reviewed result (statistics, auction or optimisation theory), cited | True as maths; says nothing about how the platform applies it. |
 | `[I]` | Our own explanation, worked example or arithmetic | The reasoning is shown so you can check it. Worked examples are invented to show the method, not benchmarks. |
 
 `(UI)` after a statement (Meta) means it was seen directly on an Ads Manager screen.

@@ -1,6 +1,6 @@
 # Auction value, pacing and budget allocation: the maths
 
-Verified on: 2026-12-15 (sources read on 2026-12-15) · Card M-03 · Tags: `[M]` Meta's pages, `[E]` Meta engineering and research, `[P]` named third party, `[K]` standard theory, `[I]` our own inference or arithmetic (full list in the [evidence tags](../README.md#evidence-tags)).
+Verified on: 2026-12-15 (sources read on 2026-12-15) · Card M-03 · Tags: `[M]` Meta's pages, `[E]` Meta engineering and research, `[P]` named third party, `[T]` cited textbook or peer-reviewed theory, `[I]` our own inference or arithmetic (full list in the [evidence tags](../README.md#evidence-tags)).
 
 This page writes down as formulas how Meta's auction scores ads (total value), what a winning ad could pay, how pacing spreads a budget over a day and a week, and how one campaign budget moves between ad sets, using only what Meta's pages, Meta's engineering work and papers, and standard theory support.
 
@@ -34,7 +34,7 @@ Four questions, in the order Meta's system meets them:
 | TV | Total value = b × r + q (the 2020 formula; 2026 pages name the three parts and give no formula) | same as b × r | `[M]` |
 | v, p | Value of an opportunity to the advertiser (b × r), and the smallest advertiser value that would win it | currency | `[I]` |
 | α | Pacing multiplier: the share of its full value the ad actually bids; 1 means no pacing | a number from 0 to 1 | `[E]` model |
-| λ | The "price" of the budget in the Lagrangian form of the problem; α = 1 ÷ (1 + λ) | a number from 0 up | `[K]` |
+| λ | The "price" of the budget in the Lagrangian form of the problem; α = 1 ÷ (1 + λ) | a number from 0 up | `[I]` (Lagrangian form), same result in `[P]` |
 | D | Daily budget | currency per day | `[M]` |
 | s | Share of an ad set's daily budget that can be shared with other ad sets: up to 20% | a fraction | `[M]` |
 | x, c(x) | Results delivered by an ad set so far, and the cost of the next result | results, currency per result | `[I]` model |
@@ -110,7 +110,7 @@ Sources: F17–F23
 
 **What a third party says `[P]`.** Two Google economists wrote in 2014 that Facebook uses a Vickrey-Clarke-Groves (VCG) auction. Meta has not confirmed this on a current page, and the statement is dated.
 
-**What standard theory gives `[K]`.** In a VCG auction each winner pays the cost its presence imposes on the others, worked out from the stated bids, and bidding the true value is the best strategy whatever the others do. For one impression and the total value of step 2, apply the rule like this `[I]`:
+**What cited theory gives `[T]`** (Varian and Harris, peer reviewed). In a VCG auction each winner pays the cost its presence imposes on the others, worked out from the stated bids, and bidding the true value is the best strategy whatever the others do. For one impression and the total value of step 2, apply the rule like this `[I]`:
 
 - Without ad 1 in the auction the best remaining total value is TV₂. With ad 1 shown, the other advertisers get nothing from this impression.
 - If the quality term q₁ is counted as value that belongs to the platform and the people using it (not to the advertiser), then ad 1 imposes a cost of TV₂ − q₁ on everyone else. That is the price in the same units as b × r.
@@ -156,14 +156,14 @@ Meta has not published how its pacing is built. A paper by Meta researchers (Con
 
 #### 4.3.3 Why a multiplier is the right shape
 
-Take the advertiser's problem for one day in a second-price-type auction: choose which opportunities j to enter (x_j = 1 or 0) to maximise the surplus Σ x_j (v_j − p_j), where v_j is the value of opportunity j and p_j the price needed to win it (step 4.2), subject to the budget Σ x_j p_j ≤ B `[K]`. Attach a price λ ≥ 0 to the budget (the Lagrangian form):
+Take the advertiser's problem for one day in a second-price-type auction: choose which opportunities j to enter (x_j = 1 or 0) to maximise the surplus Σ x_j (v_j − p_j), where v_j is the value of opportunity j and p_j the price needed to win it (step 4.2), subject to the budget Σ x_j p_j ≤ B `[I]`. Attach a price λ ≥ 0 to the budget (the Lagrangian form):
 
 - Enter opportunity j when v_j − p_j − λ p_j ≥ 0, that is when v_j ≥ (1 + λ) p_j.
 - That is the same as bidding α v_j with α = 1 ÷ (1 + λ): the paced bid wins exactly the opportunities worth entering.
 - If the budget is not binding, λ = 0 and α = 1: no pacing, which matches Meta's accelerated delivery ("full maximum bid") and the model's "no unnecessary pacing". If the budget is binding, λ > 0 and α < 1.
 - Pacing therefore acts as a **threshold on value for money**: only opportunities whose value divided by price is at least 1 ÷ α = 1 + λ are entered. A lower α raises the bar.
 
-A standard guide to pacing algorithms reaches the same result: with a budget constraint in a second-price auction the best bid is the value divided by 1 plus the budget's multiplier `[K]`. This derivation is ours `[I]` and is a model: the best bid in a real auction also depends on how the objective and the bid strategy are defined, which is the subject of the page on the maths of each bid strategy (card M-05, not yet written).
+A third-party guide to pacing algorithms (an arXiv paper, not peer reviewed) reaches the same result: with a budget constraint in a second-price auction the best bid is the value divided by 1 plus the budget's multiplier `[P]`. This derivation is ours `[I]` and is a model: the best bid in a real auction also depends on how the objective and the bid strategy are defined, which is the subject of the page on the maths of each bid strategy (card M-05, not yet written).
 
 Whether Meta scales the bid or skips auctions does not change the shape of the threshold: Meta's own definition covers both `[M]`, and a third-party paper says Facebook uses throttling (entering only a share of auctions, with the bid never altered) `[P]`, citing a 2017 Facebook guide that could not be read. The paper's own definition is a model too. Which of the two Meta uses now is not stated `[I]`.
 
@@ -282,7 +282,7 @@ Sources: F7–F8, F52–F65
 
 #### 4.4.2 A model: the equal-price rule
 
-Write c_k(x) for the cost of the next result in ad set k after x results (it rises as cheap opportunities are used up, which Meta describes) `[M]` `[I]`. Spending a budget B over several ad sets to get the most results is a standard problem of buying the cheapest units first `[K]`:
+Write c_k(x) for the cost of the next result in ad set k after x results (it rises as cheap opportunities are used up, which Meta describes) `[M]` `[I]`. Spending a budget B over several ad sets to get the most results is the plain problem of buying the cheapest units first `[I]`:
 
 1. List every opportunity in every ad set with its cost.
 2. Buy in order of cost, cheapest first, until the budget is spent.
@@ -381,11 +381,11 @@ Sources: F66–F103
 - The efficiency of the auction depends on calibrated rate predictions `[E]`.
 - A 2014 Facebook patent describes pacing by a pacing factor on the bid and by a scaling filter on the share of auctions entered `[E]`.
 
-**Standard theory `[K]` (and our use of it `[I]`):**
+**Cited theory `[T]`, a third-party guide `[P]`, and our use of them `[I]`:**
 
-- VCG pricing: pay the cost your presence imposes on others; truthful bidding is optimal.
-- The multiplier form of pacing, α = 1 ÷ (1 + λ), from Lagrangian duality.
-- Buying the cheapest units first, and equal marginal cost at the optimum.
+- VCG pricing: pay the cost your presence imposes on others; truthful bidding is optimal `[T]`.
+- The multiplier form of pacing, α = 1 ÷ (1 + λ), from pricing the budget with a Lagrange multiplier `[I]`; a third-party guide gives the same bid `[P]`.
+- Buying the cheapest units first, and equal marginal cost at the optimum `[I]`.
 
 **Not stated (the library has found no page that says):**
 

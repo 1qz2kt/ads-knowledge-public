@@ -29,7 +29,7 @@ A page is linked here only when it exists. The card names and order come from [R
 7. Links to the related modules.
 8. Sources.
 
-Every step carries its evidence tag (`[M]` Meta's pages, `[E]` Meta engineering and research, `[P]` practitioners, `[K]` standard theory or background knowledge, `[I]` our own inference or arithmetic; the full list is in the [evidence tags](../README.md#evidence-tags)) and, where a fact stands behind it, its `F` number. When two Meta pages disagree, the page says "page A says X, page B says Y". Inference is labelled as inference and never presented as something Meta says.
+Every step carries its evidence tag (`[M]` Meta's pages, `[E]` Meta engineering and research, `[P]` practitioners, `[T]` cited standard theory (textbook or peer-reviewed), `[K]` background knowledge, `[I]` our own inference or arithmetic; the full list is in the [evidence tags](../README.md#evidence-tags)) and, where a fact stands behind it, its `F` number. When two Meta pages disagree, the page says "page A says X, page B says Y". Inference is labelled as inference and never presented as something Meta says.
 
 ## How the numbers are checked
 
