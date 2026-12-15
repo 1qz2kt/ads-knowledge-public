@@ -2,8 +2,10 @@
 """Worked examples for meta/maths/auction-pacing.md. Python 3.9+, standard library only.
 
   python3 meta/maths/examples/auction-pacing.py            print every example block (what the page must contain)
-  python3 meta/maths/examples/auction-pacing.py --check    exit 1 if a block in the page differs from the script
-  python3 meta/maths/examples/auction-pacing.py --write    rewrite the blocks in the page from the script
+  python3 meta/maths/examples/auction-pacing.py --check [page]   exit 1 if a block in the page differs from the script
+  python3 meta/maths/examples/auction-pacing.py --write [page]   rewrite the blocks in the page from the script
+
+[page] is the path of a copy of the page to read (the mutation test passes a doctored copy); it defaults to the real page.
 
 No number in a worked example of the page is typed by hand: the page holds one block per example, between the
 lines "<!-- example:ID -->" and "<!-- /example:ID -->", and the block is exactly what this script prints for ID.
@@ -398,10 +400,11 @@ def main(argv):
     if mode not in ("--check", "--write"):
         print(__doc__)
         return 2
-    if not PAGE.exists():
-        print(f"page not found: {PAGE}")
+    target = Path(argv[2]) if len(argv) > 2 else PAGE
+    if not target.exists():
+        print(f"page not found: {target}")
         return 1
-    page = PAGE.read_text(encoding="utf-8")
+    page = target.read_text(encoding="utf-8")
     bad = 0
     for eid, text in rendered.items():
         m = block_re(eid).search(page)
@@ -426,8 +429,8 @@ def main(argv):
             print(f"page has a block the script does not compute: example:{eid}")
             bad += 1
     if mode == "--write":
-        PAGE.write_text(page, encoding="utf-8")
-        print(f"wrote {len(rendered) - bad} block(s) into {PAGE.name}")
+        target.write_text(page, encoding="utf-8")
+        print(f"wrote {len(rendered) - bad} block(s) into {target.name}")
         return 1 if bad else 0
     print("OK: every worked-example block matches the script" if not bad else f"{bad} problem(s)")
     return 1 if bad else 0

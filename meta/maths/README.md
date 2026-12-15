@@ -35,8 +35,9 @@ Every step carries its evidence tag (`[M]` Meta's pages, `[E]` Meta engineering 
 
 - Each page has a script in [`examples/`](examples/), named after the page, using only the Python standard library. Run it with no arguments to see every number the page's worked examples use.
 - No number in a worked example is typed by hand. Inputs come from a source (Meta's own example, a paper's example) with a citation, or they are plain round numbers labelled "illustrative input, not a benchmark". They are never presented as typical values.
-- `python3 meta/maths/examples/<page>.py --check` reads the page and exits with an error if any worked-example number differs from what the script computes.
+- `python3 meta/maths/examples/<page>.py --check [page]` reads the page and exits with an error if any worked-example number differs from what the script computes. The optional path lets a test hand the script a doctored copy; without it the script reads its own page. This `--check [page]` form is the convention for every script here.
 - The repository's pull request checks (`.github/scripts/pr_checks.py`) run every script in `examples/` with `--check`, so a page and its script cannot drift apart.
+- The mutation test (`python3 research-kit/tests/test_maths_mutation.py`) takes each script and its page, changes one checked number at a time (at least three per page, chosen by the test), runs `--check` on the copy and expects it to fail. A script that lets a wrong number through, or ignores the page argument, fails the test. Pages mark their computed numbers as `<!-- example:ID -->` blocks, `<!--c:KEY-->…<!--/c-->` or `<!--table:KEY-->` regions, or `<!-- check: key=value -->` lines; the test lists these styles.
 - Facts behind a page are in `meta/research/facts.jsonl`; its `F` numbers resolve through `meta/research/source-maps/maths-<page>.json`, the same way the modules' do.
 
 ## Adding a page
