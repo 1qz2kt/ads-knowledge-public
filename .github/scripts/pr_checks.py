@@ -18,6 +18,9 @@ Blocking (exit 1):
               and every number in the Value column is in one of the facts the row cites; on settings tables, every
               option is in a cited fact, every default is in a cited fact that speaks of a default, and every number
               in the row's text is in the cited facts
+  maths       every <platform>/maths/examples/*.py is run with --check; each must exit 0 (its worked-example numbers
+              match what the script computes). Pages in <platform>/maths/ get the citations and numbers checks, with the
+              source map <platform>/research/source-maps/maths-<page>.json
   private     changed files: words in KB_BAN_WORDS (a repository secret), home-folder paths, ad-account IDs
 Advisory (reported, never blocking):
   numbers     added sentences in a module whose numbers appear in none of the facts their block cites
@@ -31,9 +34,9 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PLATFORMS = ("meta", "google", "tiktok")
-TIERS = {"M", "E", "P", "S", "A", "K", "I"}
+TIERS = {"M", "E", "P", "S", "A", "K", "T", "I"}
 LANES = {"official", "engineering", "practitioner", "social", "youtube", "ai-advisor", "meta-ai", "ui", "earnings",
-         "changelog"}
+         "changelog", "reference"}
 REQUIRED = ("fid", "topic", "lane", "tier", "claim", "verified_at")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 # Any quoted span, paired left to right. (The old pattern asked for 20 characters inside the quotes, so a short quoted
@@ -151,8 +154,21 @@ def expand(spec):
     return out
 
 
+def module_of(path):
+    """Source-map name of a page: 'maths-<page>' for <platform>/maths/<page>.md, else the file name without .md."""
+    name = os.path.splitext(os.path.basename(path))[0]
+    return "maths-" + name if is_maths_page(path) else name
+
+
+def is_maths_page(path):
+    """<platform>/maths/<page>.md, not the folder's README."""
+    parts = path.split("/")
+    return (len(parts) == 3 and parts[0] in PLATFORMS and parts[1] == "maths" and parts[2].endswith(".md")
+            and parts[2] != "README.md")
+
+
 def check_citations(path, added):
-    platform, module = path.split("/")[0], os.path.splitext(os.path.basename(path))[0]
+    platform, module = path.split("/")[0], module_of(path)
     facts = load_facts(platform)
     smap = None
     for n, line in added:
@@ -343,6 +359,28 @@ def check_private(path, added_or_all):
                 break
 
 
+def check_maths_examples(root=ROOT):
+    """Run every <platform>/maths/examples/*.py with --check. Each script reads its page and exits non-zero when a
+    worked-example number differs from what the script computes."""
+    for platform in PLATFORMS:
+        folder = os.path.join(root, platform, "maths", "examples")
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith(".py") or name.startswith("_"):
+                continue
+            rel = f"{platform}/maths/examples/{name}"
+            try:
+                r = subprocess.run([sys.executable, "-I", os.path.join(folder, name), "--check"], capture_output=True,
+                                   text=True, timeout=120, cwd=root)
+            except subprocess.TimeoutExpired:
+                fails.append(f"maths: {rel} --check took more than 120 seconds")
+                continue
+            if r.returncode != 0:
+                last = (r.stdout.strip().splitlines() or r.stderr.strip().splitlines() or ["(no output)"])[-1]
+                fails.append(f"maths: {rel} --check failed (exit {r.returncode}): {last[:200]}")
+
+
 def norm_num(s):
     s = s.rstrip(".,").replace(",", "")
     return s
@@ -350,7 +388,7 @@ def norm_num(s):
 
 def check_numbers(path, added):
     """Advisory: numbers in added module sentences that none of the block's cited facts contain."""
-    platform, module = path.split("/")[0], os.path.splitext(os.path.basename(path))[0]
+    platform, module = path.split("/")[0], module_of(path)
     lines = open(os.path.join(ROOT, path), encoding="utf-8").read().splitlines()
     facts, smap = load_facts(platform), load_map(platform, module) or {}
     for n, line in added:
@@ -391,6 +429,7 @@ def main():
     if not os.environ.get("KB_BAN_WORDS"):
         warns.append("private: KB_BAN_WORDS is not set, so only the generic patterns were checked")
     check_structure(touched)
+    check_maths_examples()
     for f in files:
         full = os.path.join(ROOT, f)
         try:
@@ -409,6 +448,9 @@ def main():
             elif f.split("/")[0] in PLATFORMS and f.split("/")[1] == "reference":
                 check_citations(f, added)
                 check_reference(f, added)
+            elif is_maths_page(f):
+                check_citations(f, added)
+                check_numbers(f, added)
         elif f.endswith("research/facts.jsonl"):
             check_facts(f, added)
         elif "/research/source-maps/" in f and f.endswith(".json"):

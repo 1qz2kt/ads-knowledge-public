@@ -28,11 +28,12 @@ Every claim carries a tag in square brackets saying where it comes from. **Read 
 | Tag | Where it comes from | How far to trust it |
 |---|---|---|
 | `[M]` | The platform's own pages: help centre, business pages, developer documentation, policies, announcements, or a product screen | The authority on how the platform works and what the settings do. Still the platform describing itself. |
-| `[E]` | (Meta only) Meta engineering blog posts, research papers, earnings calls, official videos | Reliable on what was built; usually describes the system as a whole, not one advertiser's results. |
+| `[E]` | (Meta only) Meta engineering blog posts, research papers, patent filings, earnings calls, official videos | Reliable on what was built; a patent filing shows a design, not proof that it was built. Usually describes the system as a whole, not one advertiser's results. |
 | `[P]` | A named practitioner, agency, tool maker or trade publication | Useful observation, sometimes with data. Not confirmed by the platform. Vendors often have something to sell. |
 | `[S]` | A social post or creator video without published data | A hypothesis to test, never a fact. |
 | `[A]` | An answer from the platform's AI assistant (for example Meta's business assistant or Google's "Ask Advisor") | A lead to check. Some answers turned out to be out of date. |
 | `[K]` | (Meta only) Background knowledge from before this research, not re-checked on a current page | Shown only to aid understanding, always labelled. |
+| `[T]` | (Meta only) A standard textbook or peer-reviewed result (statistics, auction or optimisation theory), cited | True as maths; says nothing about how the platform applies it. |
 | `[I]` | Our own explanation, worked example or arithmetic | The reasoning is shown so you can check it. Worked examples are invented to show the method, not benchmarks. |
 
 `(UI)` after a statement (Meta) means it was seen directly on an Ads Manager screen.

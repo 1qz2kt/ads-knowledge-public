@@ -83,6 +83,8 @@ Reference page: [limits and rules](reference/limits.md) lists the numbers Meta s
 
 Reference page: [settings](reference/settings.md) lists the settings in Ads Manager and its tools by level (account, campaign, ad set, ad), with the options, the default where a source states one, and a picture of the screen where there is one.
 
+Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction, pacing and budgets first; more cards follow), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
+
 ## 2. How every module is laid out
 
 Each module from 00 to 13 has the same seven sections, so you always know where to look.
@@ -103,11 +105,12 @@ Every non-trivial claim carries a tag saying where it comes from. Read the tag b
 | Tag | Source | How far to trust it |
 |---|---|---|
 | `[M]` | Meta's own Help Centre, business pages, developer documentation, Marketing API changelog, or a product screen | The authority on how the system is built and what the settings do. Still Meta's own description; performance figures Meta quotes about its own products are marked as such. |
-| `[E]` | Meta engineering blog posts, research papers, earnings-call remarks, official Meta videos | Reliable on what was built and tested. Usually describes Meta's systems as a whole, not what one advertiser will see. |
+| `[E]` | Meta engineering blog posts, research papers, patent filings, earnings-call remarks, official Meta videos | Reliable on what was built and tested; a patent filing shows a design, not proof that it was built. Usually describes Meta's systems as a whole, not what one advertiser will see. |
 | `[P]` | A named practitioner, agency, vendor, measurement company or trade publication | Useful observation, sometimes with data. Not confirmed by Meta. Vendors often have something to sell. |
 | `[S]` | A social post or creator video without disclosed data | A hypothesis to test. Never a fact. |
 | `[A]` | An answer from an AI assistant (Meta's business assistant inside Ads Manager, NotebookLM, YouTube's "Ask"), not confirmed on a page | A lead to check. Several such answers were found to be out of date when checked against Meta's pages. |
 | `[K]` | Background knowledge from before this research, not re-verified on a current page | Stated only where it helps understanding, and always labelled. |
+| `[T]` | A standard textbook or peer-reviewed result (statistics, auction or optimisation theory), cited | True as maths; says nothing about how Meta applies it. |
 | `[I]` | Our own inference or arithmetic | The reasoning is shown so that you can check it. |
 
 `(UI)` after a statement means it was observed directly on an Ads Manager screen (30 November and 1 December 2026).

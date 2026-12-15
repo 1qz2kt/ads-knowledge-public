@@ -1,6 +1,10 @@
 """pr_checks.py quotation check: a short quoted phrase followed later by another quote must not be read as one long quote."""
 import importlib.util
+import json
 import os
+import subprocess
+import sys
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +44,180 @@ class QuoteTest(unittest.TestCase):
         self.assertEqual(len(pc.fails), 1)
         self.assertIn("meta/x.md:2", pc.fails[0])
         pc.fails.clear()
+
+
+PASSING = 'import sys\nsys.exit(0 if "--check" in sys.argv else 2)\n'
+FAILING = 'import sys\nprint("number 3.14 differs from the script")\nsys.exit(1)\n'
+
+
+class MathsExamplesTest(unittest.TestCase):
+    """Every <platform>/maths/examples/*.py is run with --check; a failing script blocks."""
+
+    def setUp(self):
+        pc.fails.clear()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.folder = os.path.join(self.tmp.name, "meta", "maths", "examples")
+        os.makedirs(self.folder)
+
+    def tearDown(self):
+        pc.fails.clear()
+        self.tmp.cleanup()
+
+    def add(self, name, text):
+        with open(os.path.join(self.folder, name), "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def test_passing_scripts_do_not_block(self):
+        self.add("a.py", PASSING)
+        self.add("b.py", PASSING)
+        pc.check_maths_examples(self.tmp.name)
+        self.assertEqual(pc.fails, [])
+
+    def test_a_failing_script_blocks_and_is_named(self):
+        self.add("a.py", PASSING)
+        self.add("bad.py", FAILING)
+        pc.check_maths_examples(self.tmp.name)
+        self.assertEqual(len(pc.fails), 1)
+        self.assertIn("meta/maths/examples/bad.py", pc.fails[0])
+        self.assertIn("3.14", pc.fails[0])
+
+    def test_files_that_are_not_scripts_are_skipped(self):
+        self.add("_helper.py", FAILING)
+        self.add("notes.txt", "x")
+        pc.check_maths_examples(self.tmp.name)
+        self.assertEqual(pc.fails, [])
+
+    def test_no_examples_folder_is_fine(self):
+        pc.check_maths_examples(os.path.join(self.tmp.name, "nowhere"))
+        self.assertEqual(pc.fails, [])
+
+    def test_maths_pages_use_their_own_source_map_name(self):
+        self.assertEqual(pc.module_of("meta/maths/auction-pacing.md"), "maths-auction-pacing")
+        self.assertEqual(pc.module_of("meta/04-bidding-budget.md"), "04-bidding-budget")
+        self.assertTrue(pc.is_maths_page("meta/maths/auction-pacing.md"))
+        self.assertFalse(pc.is_maths_page("meta/maths/README.md"))
+        self.assertFalse(pc.is_maths_page("meta/maths/examples/x.py"))
+
+
+FACT = {"fid": "m-1", "topic": "T01", "lane": "reference", "tier": "T", "claim": "A cited result.", "url": "https://example.org/a",
+        "verified_at": "2026-12-15"}
+
+
+class MathsCitationsTest(unittest.TestCase):
+    """A maths page cites F numbers that resolve through source-maps/maths-<slug>.json; tags T and lane reference are known."""
+
+    def setUp(self):
+        pc.fails.clear()
+        pc.warns.clear()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old_root = pc.ROOT
+        pc.ROOT = self.tmp.name
+        pc.load_facts.__defaults__[0].clear()
+        os.makedirs(os.path.join(self.tmp.name, "meta", "research", "source-maps"))
+        os.makedirs(os.path.join(self.tmp.name, "meta", "maths"))
+        self.write("meta/research/facts.jsonl", json.dumps(FACT) + "\n")
+
+    def tearDown(self):
+        pc.ROOT = self.old_root
+        pc.load_facts.__defaults__[0].clear()
+        pc.fails.clear()
+        pc.warns.clear()
+        self.tmp.cleanup()
+
+    def write(self, rel, text):
+        with open(os.path.join(self.tmp.name, rel), "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def smap(self, entries):
+        self.write("meta/research/source-maps/maths-foo.json", json.dumps(entries))
+
+    def cite(self, line="Sources: F1"):
+        pc.check_citations("meta/maths/foo.md", [(1, line)])
+
+    def test_a_cited_f_number_resolves_through_the_maths_map(self):
+        self.smap({"F1": {"fid": "m-1", "url": "", "tier": "T", "src": "reference"}})
+        self.cite()
+        self.assertEqual(pc.fails, [])
+
+    def test_the_plain_module_map_name_is_not_used_for_a_maths_page(self):
+        self.write("meta/research/source-maps/foo.json", json.dumps({"F1": {"fid": "m-1"}}))
+        self.cite()
+        self.assertEqual(len(pc.fails), 1)
+        self.assertIn("maths-foo.json", pc.fails[0])
+
+    def test_a_missing_map_blocks(self):
+        self.cite()
+        self.assertEqual(len(pc.fails), 1)
+        self.assertIn("does not exist", pc.fails[0])
+
+    def test_an_f_number_missing_from_the_map_blocks(self):
+        self.smap({"F1": {"fid": "m-1"}})
+        self.cite("Sources: F1, F2")
+        self.assertEqual(len(pc.fails), 1)
+        self.assertIn("F2 is not in source-maps/maths-foo.json", pc.fails[0])
+
+    def test_a_map_entry_pointing_at_an_unknown_fact_blocks(self):
+        self.smap({"F1": {"fid": "m-404"}})
+        self.cite()
+        self.assertEqual(len(pc.fails), 1)
+        self.assertIn("m-404", pc.fails[0])
+
+    def test_the_map_file_itself_is_checked(self):
+        self.smap({"F1": {"fid": "m-404"}})
+        pc.check_source_map("meta/research/source-maps/maths-foo.json")
+        self.assertEqual(len(pc.fails), 1)
+
+    def test_tier_t_and_lane_reference_are_known(self):
+        self.assertIn("T", pc.TIERS)
+        self.assertIn("reference", pc.LANES)
+        pc.check_facts("meta/research/facts.jsonl", [(1, json.dumps(FACT))])
+        self.assertEqual(pc.fails, [])
+
+    def test_an_unknown_tier_still_blocks(self):
+        bad = dict(FACT, tier="Z")
+        self.write("meta/research/facts.jsonl", json.dumps(bad) + "\n")
+        pc.check_facts("meta/research/facts.jsonl", [(1, json.dumps(bad))])
+        self.assertEqual(len(pc.fails), 1)
+        self.assertIn("tier 'Z'", pc.fails[0])
+
+
+KB_TOOL = os.path.join(HERE, "..", "tools", "check_kb.py")
+
+
+class CheckKbMathsTest(unittest.TestCase):
+    """check_kb.py reads meta/maths/*.md: links, 'Verified on', tag counts (including T)."""
+
+    def run_tool(self, files):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "maths"))
+            for rel, text in files.items():
+                with open(os.path.join(tmp, rel), "w", encoding="utf-8") as fh:
+                    fh.write(text)
+            r = subprocess.run([sys.executable, "-I", KB_TOOL, tmp], capture_output=True, text=True)
+            return r.stdout
+
+    GOOD = "# Page\n\nVerified on: 2026-12-15\n\nA claim `[T]` and another `[I]`; see [home](../README.md).\n"
+
+    def test_a_good_maths_page_is_listed_with_its_tags_and_no_problems(self):
+        out = self.run_tool({"README.md": "# Index\n", "maths/foo.md": self.GOOD})
+        self.assertIn("maths/foo.md", out)
+        self.assertRegex(out, r"maths/foo\.md\s+0\s+0\s+0\s+0\s+0\s+1\s+1")
+        self.assertIn("problems: 0", out)
+
+    def test_a_broken_link_in_a_maths_page_is_a_problem(self):
+        out = self.run_tool({"README.md": "# Index\n", "maths/foo.md": self.GOOD + "\n[x](nowhere.md)\n"})
+        self.assertIn("BROKEN link in foo.md: nowhere.md", out)
+        self.assertIn("problems: 1", out)
+
+    def test_a_maths_page_needs_a_verified_on_line_but_the_index_does_not(self):
+        out = self.run_tool({"README.md": "# Index\n", "maths/README.md": "# Maths index\n", "maths/foo.md": "# Page\n"})
+        self.assertIn("MISSING verified-on line: foo.md", out)
+        self.assertNotIn("MISSING verified-on line: README.md", out)
+        self.assertIn("problems: 1", out)
+
+    def test_k_claims_with_numbers_are_listed_for_maths_pages_too(self):
+        out = self.run_tool({"README.md": "# Index\n", "maths/foo.md": self.GOOD + "\nIt is 42 `[K]`.\n"})
+        self.assertIn("maths/foo.md:", out.split("claims containing a number")[1])
 
 
 if __name__ == "__main__":

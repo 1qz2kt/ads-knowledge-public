@@ -3,7 +3,8 @@
   python3 -I .github/scripts/build_llms_txt.py           # rewrite llms.txt from the READMEs and module files
   python3 -I .github/scripts/build_llms_txt.py --check   # exit 1 if llms.txt is out of date (the checks workflow)
 
-A reference page (<platform>/reference/*.md) is listed after the modules with its first sentence.
+A reference page (<platform>/reference/*.md) and a maths page (<platform>/maths/*.md) are listed after the modules with
+their first sentence.
 Each module's line comes from the "What each module is for" table in its platform README; a module missing
 from that table (such as a dated update supplement) gets its own title. Links point at the raw Markdown on main,
 so an agent can fetch any module directly.
@@ -99,6 +100,9 @@ def build():
         refs = os.path.join(ROOT, p, "reference")
         for f in sorted(x for x in os.listdir(refs) if x.endswith(".md")) if os.path.isdir(refs) else []:
             lines.append(f"- [reference/{f[:-3]}]({RAW}{p}/reference/{f}): {summary(os.path.join(refs, f))}")
+        maths = os.path.join(ROOT, p, "maths")
+        for f in sorted(x for x in os.listdir(maths) if x.endswith(".md")) if os.path.isdir(maths) else []:
+            lines.append(f"- [maths/{f[:-3]}]({RAW}{p}/maths/{f}): {summary(os.path.join(maths, f))}")
     trees = os.path.join(ROOT, "meta", "trees")
     if os.path.isdir(trees):
         lines += ["", "## Meta decision trees (data)", "",
