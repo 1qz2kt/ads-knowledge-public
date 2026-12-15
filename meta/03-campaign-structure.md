@@ -1,6 +1,6 @@
 # 03 — Campaign structure: objectives, locations, goals, budgets, placements and Advantage+
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (key terms, sections 2.1 to 2.6, 2.8, 2.10 to 2.14, 3.3, 3.5, 3.8, 4, 5, 6 and 7; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This is the fifth module in the chain. [01-system-model](01-system-model.md) explained how one ad opportunity is chosen and why an ad set needs enough results to learn; [02-signals](02-signals.md) explained how conversions reach Meta; [10-measurement](10-measurement.md) explained how they are credited. This module covers the choices you make when you build a conversion campaign (what to ask for, where, with how much money, in how many pieces, shown where, to whom), so that every later module (bidding, audiences, creative, catalog, leads, apps) can say which of those choices it refines.
 **Read first:** [00-foundations](00-foundations.md) (campaign, ad set, ad), [01-system-model](01-system-model.md) (learning phase, overlap, fragmentation, daily budget flexibility), [02-signals](02-signals.md) (Pixel, Conversions API, dataset), [10-measurement](10-measurement.md) (attribution setting).
@@ -49,7 +49,7 @@ Then the vocabulary of automation.
 
 Then money and structure.
 
-- [**Campaign budget**](14-glossary.md#campaign-budget) (Meta's label: Advantage+ campaign budget). In plain words, one pot of money for the whole campaign that Meta splits across the ad sets. Precisely, a single budget set at campaign level that Meta distributes in real time to the ad sets with the best opportunities `[M]`. Practitioners call it CBO (campaign budget optimisation) `[P]`.
+- [**Campaign budget**](14-glossary.md#campaign-budget) (Meta's label: Advantage+ campaign budget, also called Advantage Campaign Budget). In plain words, one pot of money for the whole campaign that Meta splits across the ad sets. Precisely, a single budget set at campaign level that Meta distributes in real time to the ad sets with the best opportunities `[M]`. Practitioners call it CBO (campaign budget optimisation) `[P]`.
 - [**Ad set budget**](14-glossary.md#ad-set-budget). In plain words, a separate pot for each ad set. Precisely, a daily or lifetime budget set on each ad set; each ad set spends only its own `[M]`. Practitioners call it ABO `[P]`. A **lifetime budget** is a hard cap over the whole run, not an average `[M]`.
 - [**Spend limit**](14-glossary.md#spend-limit). In plain words, a floor or a ceiling on what one ad set may spend inside a campaign budget. Precisely, an ad set minimum (a target the system tries to reach, not a guarantee) or maximum (a cap over a Sunday-to-Saturday week), available only with a campaign budget `[M]`.
 - [**Account controls**](14-glossary.md#account-controls). In plain words, rules set once for the whole ad account. Precisely, audience and placement limits (for example a minimum age, excluded locations, excluded placements) set in Advertising settings that apply to all active campaigns `[M]`.
@@ -57,7 +57,13 @@ Then money and structure.
 - [**Consolidation**](14-glossary.md#consolidation). In plain words, running fewer, larger pieces instead of many small ones. Precisely, combining ad sets (and campaigns) that share an objective, audience or creative so that each has enough results to learn; Meta's stated position `[M]`. **Liquidity** is Meta's word for the system having many options to choose among, which these combinations are meant to increase `[M]`.
 - [**Omnichannel ads**](14-glossary.md#omnichannel-ads). In plain words, one sales campaign that tries to win both website and in-store purchases. Precisely, a sales optimisation that uses web events from the Pixel and in-store events sent through the Conversions API `[M]`. **Shops ads** are ads that let people browse products and build a cart on Facebook or Instagram, with checkout on the advertiser's own website `[M]`.
 
-What the module does not claim: Meta publishes no numeric recommendation for the number of ad sets per campaign or ads per ad set beyond hard limits and one arithmetic formula; no controlled, independent comparison of Advantage+ against manual setups exists in the sources read; and several Ads Manager details (the state of placement controls, the segment look-back windows) are reported but not documented. Wherever it matters, the text says so.
+Then three terms that come with the later sections.
+
+- [**Event ad**](14-glossary.md#event-ad). In plain words, an ad for a Facebook event. Precisely, an ad that promotes a Facebook event, so people can respond to it or buy tickets, instead of promoting a product or a website `[M]` (2.11).
+- [**Meta Business Agent on ads**](14-glossary.md#meta-business-agent-on-ads). In plain words, Meta's agent chatting with the people who respond to your ad. Precisely, a feature that lets Meta's agent chat with people who respond to an ad; it may not be available to every advertiser `[M]` (2.14).
+- [**Personalised destination**](14-glossary.md#personalised-destination). In plain words, a landing place chosen for each person instead of one fixed address. Precisely, a setting that chooses where a person lands after clicking the ad's call to action, instead of one fixed address `[M]` (2.2).
+
+What the module does not claim: Meta publishes no numeric recommendation for ads per ad set beyond the hard limit of 50, and for the number of ad sets per campaign only a ceiling of 70 for an Advantage+ campaign budget (2.5), besides the hard limits and one arithmetic formula; no controlled, independent comparison of Advantage+ against manual setups exists in the sources read; and several Ads Manager details (the state of placement controls, the segment look-back windows) are reported but not documented. Wherever it matters, the text says so.
 
 ## 2. Mechanics
 
@@ -88,13 +94,44 @@ What the module does not claim: Meta publishes no numeric recommendation for the
 
 **History that explains the names.** Meta's outcome-based objectives (the "ODAX" set) became compulsory in stages: from Marketing API v19.0 (23 January 2024) ad copies must use them and legacy objectives return an error, and from v21.0 (2 October 2024) new campaigns, ad sets and ads cannot use legacy objectives, while existing ones keep running `[M]`. In the API the sales objective is `OUTCOME_SALES` and the leads objective `OUTCOME_LEADS` `[M]`. For app promotion Meta's pages give `APP_INSTALLS` in the creation steps and `APP_PROMOTION` in one example of the Advantage+ state field, and that example does not match its own step list; check the live API version before naming the value `[M]`.
 
-**Where you see it.** Ads Manager, create flow: choose the objective, then the conversion location and performance goal at ad set level. In the API, a campaign is created with a name, an objective and a status (and the page does not say whether a live campaign's objective can be changed) `[M]`. The campaign level also holds the buying type (almost everyone uses auction) and, for conversion objectives, the budget strategy (2.5) `[M]`.
+**Where you see it.** Ads Manager, create flow: choose the objective, then the conversion location and performance goal at ad set level. In the API, a campaign is created with a name, an objective and a status; the creation page does not say whether a live campaign's objective can be changed, but Meta's page on managing campaigns says a campaign's settings, including its objective, can be changed after creation by a POST to the campaign ID, and its example sets objective=CONVERSIONS (one of the old objective names in the table above) `[M]` ([source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/manage-campaigns.md)). No help page read says whether Ads Manager allows the change. The campaign level also holds the buying type (almost everyone uses auction) and, for conversion objectives, the budget strategy (2.5) `[M]`.
+
+**What decides which options appear.** The help pages say that the objective you choose decides which optimisation options appear later, that some placements and previews are unavailable for some objectives, and that the options shown also differ by account type and buying type `[M]`. This agrees with the objective working as a menu (see the paragraph above on why the system behaves this way). If an option you expect is missing, check the objective and the account type before looking for a bug `[M]`.
+
+A payment method must be on the ad account before you create a campaign; Ads Manager prompts you for one before you can publish your first ad `[M]`. A reservation campaign uses its own separate set-up instructions instead of the standard flow `[M]`. For the objective in the create flow, you pick one and click Continue; a third-party video says the choice is one of awareness, traffic, engagement, leads, app promotion or sales `[S]`. An AI assistant answer says the objective cannot be changed after the campaign is created; no help page read states this `[A]`. The API page reads the other way (see Where you see it above).
+
+**Creating an ad under an existing campaign or ad set.** Meta documents a path that avoids rebuilding a campaign `[M]`:
+
+1. In Meta Ads Manager select **Create**, then choose **Use existing campaign** and pick or type the campaign name in the Choose a campaign box.
+2. To make a new ad set and a new ad under that campaign, stop there and select **Continue**.
+3. To reuse an existing ad set as well, choose **Use existing ad set** in the ad set drop-down and select **Continue** to create the new ad.
+
+Rules that come with this path:
+- The campaign or ad set must have been published and approved before `[M]`.
+- The campaign's objective decides which placement options the new ad set offers and which ad formats the new ad offers `[M]`.
+- If the existing ad set has reached its end date, change the end date to a future date in the ad set's Budget and schedule section before you can use it `[M]`.
+- Duplicating an ad leaves the original unchanged. The duplicate stays in the older ("original") creative workflow if you switched back to the original creative experience or if the ad uses a feature the newer multi-media workflow does not yet support `[M]`.
+
+**Creating an ad from an existing post.** Choose the ad objective and click Continue, then in Ad setup use the drop-down to pick **Use existing post** `[M]`. Under Conversion, the conversion location **App** makes app ads, **Website** sends people to an online destination, **On your ad** gets people to watch a video or interact with the post or event, and **Messaging apps** makes ads that click to message `[M]`. The Conversion section does not appear for an awareness objective `[M]`. Full conditions are in 2.12.
+
+**Call ads and call add-ons: where they sit in the objective choice.** A call ad is an ad whose main action is a phone call; a call add-on is a Call now button added to an ad whose main action is something else `[M]`. At campaign level a call ad needs the **Sales** objective; at ad level the objective can be Traffic, Leads or Sales `[M]`. A new lead ad with calling is created in Ads Manager (desktop or app) by choosing **Calls** as the conversion location or destination, depending on the objective `[M]`. A call ad can run under Awareness, Traffic, Engagement, Leads or Sales; a call add-on only under Traffic, Leads or Sales `[M]`. The conversion-location tables in 2.2 list Calls under Sales and Leads only; call ads can also be created under Awareness, Traffic and Engagement `[M]`.
+
+**Other creation paths in one table.**
+
+| Path | Objective and key choice | Source tag |
+|---|---|---|
+| Event with tickets, from Ads Manager or a Page | Goal section picks the objective; Sell tickets or Awareness (see 2.11) | `[M]` |
+| App ad | Start with + Create; Conversion location must be App; Traffic is one of the two app objectives and aims to get more people to open the app | `[M]` |
+| Instagram Direct ad | Traffic, Engagement, Leads or Sales (see 2.2) | `[M]` |
+| Social issues ad | Select the special ad category in campaign setup (see 2.13) | `[M]` |
+
+After you finish the steps the campaign goes to review, and after it passes it should start on the schedule you set `[M]`. To start on desktop click **+ Create** at the top left of Ads Manager, name the campaign, and click Next at the bottom right to reach the ad set level `[M]`.
 
 **Decision it drives.** Which result you are paying the system to find. Meta's own guidance is to set a clear objective per campaign and allocate budget according to it, because different objectives may need different budget strategies `[M]`.
 
-**Common mistakes.** Choosing an objective by its name instead of by the goal it will allow; reading old guides without translating the old objective names; assuming the objective alone guarantees purchase-oriented delivery.
+**Common mistakes.** Choosing an objective by its name instead of by the goal it will allow; reading old guides without translating the old objective names; assuming the objective alone guarantees purchase-oriented delivery; assuming without checking that the objective can, or cannot, be changed later (the API page says it can, an AI assistant says it cannot); building a new campaign when an existing approved ad set would do; forgetting that an existing campaign's objective limits the formats and placements of a new ad.
 
-Sources: F1–F13; F14–F16; F17, F18; F19.
+Sources: F1–F13; F14–F16; F17, F18; F19; F432–F437, F441, F442, F445–F462, F465, F545, F626, F627, F635–F638, F641, F706–F710, F723–F728
 
 ### 2.2 Conversion locations and destinations
 
@@ -114,13 +151,39 @@ Sources: F1–F13; F14–F16; F17, F18; F19.
 
 **Leads details.** A combined location such as "Website and instant forms" sends each person to the website or to the instant form, whichever Meta expects them to convert on, so you do not need two campaigns `[M]`. The combinations Meta lists are Website and instant forms, Website and calls, and Instant forms and Messenger; one ad set or campaign optimises for both, and value rules are available `[M]` (value rules are in [04-bidding-budget](04-bidding-budget.md)). Limitation: for multi-location campaigns cost per result cannot be split by conversion location; Ads Manager shows total leads across locations `[M]`. For website and instant forms, a value-rule choice lets you say conversions from different locations are worth the same or worth differently, with an adjustable percentage `[M]`. At ad level the destination is a website address plus an instant form you create or select, with optional quality filters (require SMS verification, require a work email) `[M]`. Meta's Marketing API stopped allowing new Messenger lead forms through the API on 8 October 2025; they can still be created in Ads Manager `[M]`. Phone one-time-code verification for lead forms was added to the API on 4 November 2026 (v27.0) `[M]`. Instant form content and CRM-based optimisation: [08-leads-messaging](08-leads-messaging.md).
 
+**Personalised destinations: when the controls appear.** A [**personalised destination**](14-glossary.md#personalised-destination) is a setting that chooses where a person lands after clicking the ad's call to action, instead of one fixed address `[M]`. The options themselves are described under Website details above. The Main destination and Personalised destinations controls appear only for ads in a sales-objective campaign whose conversion location is Website `[M]`. The main destination can be the website, an Instant Experience or a Facebook event `[M]`. Some personalised features may be on by default, and the **Edit** link under Personalised destinations is where you switch them on or off and see an example preview of each `[M]`. Meta says the feature may not yet be available to every advertiser `[M]`.
+
+**Instagram Direct ads.** An Instagram Direct ad opens a chat in Instagram messages when someone clicks `[M]`. Rules `[M]`:
+1. You need an Instagram business account (professional account); create one if you have none. To advertise on Instagram generally the account must be professional (business or creator).
+2. Choose the objective Traffic, Engagement, Leads or Sales.
+3. For Traffic, Engagement or Sales set the conversion location to **Message destinations**; for Leads choose **Instagram**.
+4. If no Instagram account shows in the Message destination section, connect one there.
+5. Ads that click to Instagram messages cannot be targeted to people under 18.
+6. They appear in Instagram Feed or Stories.
+
+**Messaging lead generation.** Create a Leads campaign, choose Instagram, Messenger or WhatsApp as the message destination, and create a chat template; the ad sends interested people to the app you chose `[M]`. Three templates are named `[M]`:
+
+| Template | What it is | Meta recommends it for |
+|---|---|---|
+| Start conversations | A short list of frequently asked questions or icebreakers with instant replies, after which you chat directly | Businesses very responsive to messages that qualify and nurture leads in Messenger |
+| Automated chat | A flow that asks questions; afterwards you continue in Messenger or download lead data through a CRM or as a CSV file | Businesses that qualify a large number of leads |
+| Partner app | Messaging handled through a third-party app | Advanced advertisers who rely on such apps |
+
+Connecting a CRM to download leads is available for Instagram Direct and Messenger only with the Automated chat template `[M]`. Meta says messaging leads can be nurtured at lower cost than by phone and in a more responsive way than by email `[M]`. Under Message template you can create a new template or reuse one `[M]`. The table of conversion locations for Leads above already lists these destinations.
+
+**Calling and callbacks.** An optional callback-requests feature lets people pick a preferred date and time for a call back, delivered as a spreadsheet or on Messenger `[M]`. See 2.3 for goals and 2.4 for catalogue lead ads.
+
+**Meta Business Agent and chats.** Where chats from ads that use Meta Business Agent are managed, and what an ad needs before it can be switched on, is in 2.14.
+
+**Traffic objective (video).** A video says the Traffic objective optimises for link clicks, landing page views, Messenger, Instagram profile visits or calls at lower cost `[S]`.
+
 **Where you see it.** Ad set level, "Conversion" section (location, dataset, performance goal); ad level, "Destination".
 
 **Decision it drives.** Where the action happens and therefore which data you must have in place before launching: a Pixel or dataset for a website, an SDK for an app, a CRM link for qualified leads. Combined locations trade control for automation: Meta chooses the path per person, and you give up the cost-per-result split by location `[M]` `[I]`.
 
 **Common mistakes.** Picking a location whose events you are not sending; expecting a separate cost per result for each part of a combined location; treating "destination" and "conversion location" as the same setting.
 
-Sources: F1, F4, F20–F34, F8; F35–F37; F38.
+Sources: F1, F4, F20–F34, F8; F35–F37; F38; F467–F490, F612, F644, F667, F729–F733
 
 ### 2.3 Performance goals and what delivery optimises for
 
@@ -177,11 +240,17 @@ For Advantage+ app campaigns Meta lists four goals with a primary measure each: 
 
 **Value goals.** "Maximise value of conversions" bids on the value attached to each conversion event instead of counting every conversion equally `[I]`; it needs events that carry a value, sent through the Pixel and Conversions API `[M]`. For leads, Meta's stated requirements for value optimisation are: at least 5 distinct values per event, at least 100 conversions in the past 14 days, a run of at least 3 weeks aiming for 50 or more conversions a week, a budget for at least 50 conversions a week, and typical peak performance after about two weeks `[M]`. Bid strategies built on value ("Highest value", ROAS goal): [04-bidding-budget](04-bidding-budget.md).
 
+**Call ads and call add-ons.** For call ads, **Maximise number of calls** is the default goal and, at campaign level, the only goal you can choose `[M]`. The goal tables above list it; at campaign level no alternative exists. A call add-on is optimised only for website conversion events, not calls `[M]`. Calls are counted in Call insights in Meta Business Suite: calls placed, 20-second calls, 60-second calls and callback requests submitted `[M]`. The attribution setting for a call ad is chosen at ad set level `[M]`. In one Meta experiment, call ads scheduled to run only during business hours delivered more call conversions than ads not scheduled that way; no size or period is stated `[M]`. Scheduling to the business hours you list means someone is available to answer `[M]`.
+
+**Event goals.** Online events and events that need no tickets optimise for event responses and show an **Interested** button; in the Goal section, **Awareness** gives an Interested button and **Sell tickets** gives a Get tickets button `[M]`. See 2.11.
+
+**Staying in the learning phase.** Meta's learning-phase advice adds two points to the 50-results rule above: more ad sets and more ads in one campaign can keep it in learning longer (the chain in 2.6), and when you change campaign settings you should enter the changes in bulk to minimise learning time `[M]`. A vendor warns against switching to a higher-funnel event, such as add to cart, only to escape the Learning limited label `[P]`. This agrees with the worked example above, which shows the same trade-off. A video claims that turning on Advantage+ placements widens reach and helps ad sets reach 50 events a week `[S]`; see section 4.1.
+
 **Where you see it.** Ad set level, Conversion section, "Performance goal"; the list changes with the objective and location. In Ads Manager the Results column names the goal's event.
 
 **Common mistakes.** Optimising for a cheap proxy (clicks, landing page views) and judging it on sales; moving down the funnel to hit volume without checking what share of the proxy converts; comparing cost per result across ad sets with different goals.
 
-Sources: F22, F39–F42, F10, F43, F44, F13, F45–F54, F11; F19, F55; T11 (too few conversions).
+Sources: F22, F39–F42, F10, F43, F44, F13, F45–F54, F11; F19, F55; T11 (too few conversions); F415, F416, F421, F491–F498, F539, F670, F671, F687, F688, F694–F697
 
 ### 2.4 What makes a campaign Advantage+, and the retirement of the legacy types
 
@@ -227,13 +296,19 @@ What is not stated: a developer blog of 18 February 2026 said that all remaining
 
 **Account controls.** Account-level audience controls (a minimum age, location exclusions) and placement controls (excluded placements) are set once in Advertising settings and apply to all active campaigns, with changes taking up to 48 hours; they do not apply to social issue, election, political, financial, employment or housing ads `[M]`. They exist so that an advertiser using AI settings can still keep ads out of places wrong for the business `[M]`. As seen in Ads Manager on 30 November 2026, Advertising settings has an "Account controls" card (status "No account controls set" when none are set), an "Audience controls" card and a "Placement controls" card with the text "Set where you want your ads to appear"; the placement card's status text was not read `(UI)`.
 
+**Advantage+ catalogue ads for lead generation.** An Advantage+ catalogue ad shows items from a product catalogue (a list of products or services you upload) inside an ad. For lead generation you need a catalogue and a Meta pixel installed `[M]`. Create one by choosing **Instant forms** or **Calls** as the conversion location at ad set level `[M]`. For instant-form catalogue lead ads, select **Carousel** as the format at ad level `[M]`. The leads data then includes a retailer_item_id field that tells you which carousel card the person clicked `[M]`. For call ads, phone numbers typed into catalogue items in Commerce Manager are found and used for each item automatically `[M]`. Automotive advertisers must use a vehicles catalogue and modify the pixel for vehicles; travel advertisers need a hotel catalogue and a pixel modified for hotels `[M]`. The optional **Chat with leads from instant form** box under Follow up with leads helps nurture leads after they fill in the form, and leads can be downloaded from Meta or sent to a connected CRM `[M]`.
+
+**Where Advantage+ features are available.** In Ads Manager every Advantage+ feature available to the advertiser can be reached, and full Advantage+ features are available only there; Meta Business Suite offers some of them; boosting in the Instagram app sets audience and placements automatically `[M]`. Special ad category and pharmaceutical campaigns may not get all Advantage+ features `[M]`. An AI assistant answer says the Advantage+ set-up appears for Sales, App promotion and Leads, which matches the definition at the start of this section `[A]`.
+
+**Retargeting inside the shopping type.** A video repeats that the shopping type combines prospecting and retargeting in one campaign `[S]`; this agrees with the legacy shopping type serving new and existing customers from one ad set (key terms).
+
 **Where you see it.** Ads Manager creation: Create → Sales, App promotion or Leads → Continue; the top-right Advantage+ toggle shows On; Budget, Audience and Placements sections each show "Advantage+ on" by default `[M]`. In reporting, the opportunity section for leads and the Account overview.
 
 **Decision it drives.** Whether to keep all three levers on. Meta's position is yes unless you have a business reason, because each narrowing reduces what the system can choose from `[M]`. What the evidence says about whether Advantage+ outperforms manual setups is in 2.10 and section 3.
 
 **Common mistakes.** Turning a lever off for a small reason and not noticing the label has changed; applying old ASC rules (one ad set, up to 150 ads, an existing-customer cap) to the current format; assuming a legacy campaign was migrated automatically.
 
-Sources: F56–F90, F20, F91–F116; F117–F124; F125; F126, F127; F128.
+Sources: F56–F90, F20, F91–F116; F117–F124; F125; F126, F127; F128; F499–F503, F604, F665–F669, F713, F717, F758
 
 ### 2.5 Budget structure: campaign budget, ad set budgets and spend limits
 
@@ -272,13 +347,30 @@ Both limits on one ad set are not recommended; if both are used they must differ
 
 **Budget changes.** Meta's guidance is to avoid sudden budget spikes (the cheapest opportunities are used first) and to let the campaign exit learning before changes `[M]`. Meta's list of significant edits is in [01-system-model](01-system-model.md); whether switching the budget structure of a running campaign restarts learning is not documented (a vendor's advice is in section 3).
 
+**Meta's best practices and troubleshooting for Advantage+ campaign budget.** The mechanism of an Advantage+ campaign budget (one budget that Meta spreads across the ad sets automatically) is described above; Meta's troubleshooting page adds the following `[M]`.
+
+| Item | What the page says | How it relates to the rest of 2.5 |
+|---|---|---|
+| Ad set count | Keep each Advantage+ campaign budget campaign at no more than 70 ad sets | Above 70 ad sets editing is limited (Ad set limits above); the page also gives 70 as a goal |
+| New ad sets | After the initial set-up add extra ad sets in bulk; adding one active ad set can take about two hours for the budget to re-adjust | The two-hour figure appears only on this page |
+| Pausing | Do not pause and unpause ad sets by hand; pausing an ad set removes it from the budget's consideration; do not pause low-delivery ad sets | Not covered above |
+| Why not to pause | Pausing a low-delivery ad set today stops the budget finding later opportunities, which can raise the cost per action of active ad sets | Explains why the pausing rule exists |
+| Non-delivering ad set | An ad set that is not delivering is finding no opportunities, so no budget can be given to it; make sure every ad set can be delivered | Not covered above |
+| Audience size | Where audiences differ greatly in size, the largest audiences will probably get the most budget; if you need strict per-ad-set budgets use ad set budgets | The choice between the two budget types is above; this adds the effect of audience size |
+| Spend limits | Use ad set spend limits sparingly or not at all; too many constraints, especially with a cost or bid control, can make an ad set deliver less or not at all | Agrees with the spend-limit advice above; adds the link with cost controls |
+| Reading results | Analyse at campaign level; check total optimisation events and average cost per optimisation event | Agrees with the advice above to analyse at campaign level |
+
+If a campaign is not delivering as expected, Meta says that campaign, ad set or ad settings may be non-optimal, and that you should learn how the budget works so you can tell normal behaviour from a problem `[M]`.
+
+Worked example `[I]`: a campaign has 3 active ad sets and one has had almost no delivery for two days. If you pause it, the budget can no longer consider it, and if audience conditions improve later the system cannot use it; Meta says this can raise the cost per action of the active ad sets `[M]` `[I]`.
+
 **Where you see it.** Campaign level: Budget strategy; ad set level: "using campaign budget" or "using ad set budget"; Budget and schedule: Ad set spending limits; Insights: spend by ad set.
 
 **Decision it drives.** Who decides the split between ad sets, you or the system. Choose a campaign budget when the ad sets share a goal and you accept an uneven split; choose ad set budgets when ad sets have different goals, bid strategies, schedules or audiences of very different size, or when you need a minimum learning budget for each `[M]` `[I]`.
 
 **Common mistakes.** Judging an ad set by its share of campaign spend; putting limits on every ad set until the campaign budget cannot move; raising the campaign budget without raising maximum limits; setting a minimum above what a cost control allows; reading "minimum" as a promise.
 
-Sources: F129–F152, F43, F153–F163; F164–F166; F167–F175.
+Sources: F129–F152, F43, F153–F163; F164–F166; F167–F175; F507–F519, F524, F533, F535, F536, F639, F646–F652
 
 ### 2.6 Account structure, limits and consolidation
 
@@ -327,7 +419,7 @@ The same logic applies to ads: too many active ads means each ad delivers less o
 
 **Worked example: how many ad sets can this budget feed? `[M]` formula, `[I]` numbers.** Meta's formula (from its 2026-10-21 peak-season post, set out in 01, 2.10): weekly budget ÷ (cost per result × 50) is the largest number of ad sets that budget can support, so that each can reach about 50 results a week. Take a daily budget of USD 400, which is USD 2,800 a week, and a cost per result of USD 35: 2,800 ÷ (35 × 50) = 2,800 ÷ 1,750 = 1.6, so one ad set (rounding down, because a second would receive less than 50 results a week). With a cost per lead of USD 8 and a daily budget of USD 150 (USD 1,050 a week): 1,050 ÷ (8 × 50) = 1,050 ÷ 400 = 2.6, so two ad sets. Turned round: one ad set needs a daily budget of about 50 × cost per result ÷ 7, about 7.1 times the cost per result; at USD 35 that is about USD 250 a day. If the budget supports 1.6 ad sets, it is a signal to run one, not to run two with half the learning each `[I]`.
 
-**What Meta does not give.** Meta publishes no recommended number of ad sets per campaign and no recommended number of ads per ad set (its guidance is qualitative; the limits above are hard maxima); the formula is the only arithmetic. Specific numbers circulate (3 to 5 ad sets, up to 5 ads per ad set; 20 or more ads; 4 to 8 ads per ad set): all are practitioner opinions (sections 3 and 4).
+**What Meta does not give.** Meta publishes no recommended number of ads per ad set, and for ad sets per campaign only one ceiling: its troubleshooting page for an Advantage+ campaign budget says to keep each such campaign at no more than 70 ad sets (2.5) `[M]`. Otherwise its guidance is qualitative, the limits above are hard maxima, and the formula is the only arithmetic. Specific numbers circulate (3 to 5 ad sets, up to 5 ads per ad set; 20 or more ads; 4 to 8 ads per ad set): all are practitioner opinions (sections 3 and 4).
 
 **Where you see it.** Campaign and ad set tables in Ads Manager; the Delivery column ("Learning", "Learning limited"); Account overview recommendations; the Opportunity score (0 to 100; Meta says a high score does not reflect or guarantee performance, see 01, 2.12).
 
@@ -335,7 +427,7 @@ The same logic applies to ads: too many active ads means each ad delivers less o
 
 **Common mistakes.** Splitting by audience only to read the report; one ad set per creative; running more ad sets than the formula allows; assuming inactive ad sets do not count against limits; applying the 150-ad ASC figure to a regular ad set.
 
-Sources: F176–F193, F153, F194–F198, F155–F157, F199; F200–F203; T01 (overlap, learning); T11 (budget arithmetic).
+Sources: F176–F193, F153, F194–F198, F155–F157, F199; F200–F203; T01 (overlap, learning); T11 (budget arithmetic); F512
 
 ### 2.7 Audience segments, the existing-customer cap and customer lifecycle
 
@@ -387,7 +479,7 @@ Sources: F204–F220, F108, F221–F225; F226, F122; F227; F126, F228–F231.
 
 **What still limits placements.** Account-level placement controls apply to every active campaign, including when Advantage+ placements is used; Meta recommends setting them if the business can only advertise on specific placements `[M]`. In the Marketing API the account-level exclusion list contains only `audience_network_classic`, `audience_network_rewarded_video`, `audience_network_instream_video`, `facebook_marketplace` and `facebook_rhc` (the right column); every other placement stays included `[M]` (that reference page was last updated on 24 April 2024 and lists API versions 22.0 to 25.0, so a newer list may exist). Practitioner and AI accounts of the alternatives that remain after the removal are in sections 3 and 4.
 
-**What turns Advantage+ placements off (where the control still exists).** Excluding any placement in an ad set, or opting out of mobile or desktop devices, turns Advantage+ placements off, and with it the Advantage+ label of a Sales, Leads or App promotion campaign (2.4) `[M]`. For Sales, Leads and App promotion the option to select placements is removed, and ad sets default to Advantage+ placements; advertisers can still exclude devices, platforms and individual placements under Show more settings, and a setting ("Allow limited spending to excluded placements") can let up to 5% of budget go to excluded placements; whether it is on by default is not documented. Awareness, Traffic and Engagement keep manual selection `[M]`.
+**What turns Advantage+ placements off (where the control still exists).** Excluding any placement in an ad set, or opting out of mobile or desktop devices, turns Advantage+ placements off, and with it the Advantage+ label of a Sales, Leads or App promotion campaign (2.4) `[M]`. For Sales, Leads and App promotion the option to select placements is removed, and ad sets default to Advantage+ placements; advertisers can still exclude devices, platforms and individual placements under Show more settings, and a setting ("Allow limited spending to excluded placements") can let up to 5% of budget go to excluded placements; whether it is on by default is not documented. Awareness, Traffic and Engagement keep manual selection `[M]`. A Help article that describes the setup steps as they then were (undated) says that under Show more settings you can untick devices and operating systems, platforms and placements to exclude, and that placements not shown there are not available for that objective or ad type `[M]` ([source](https://www.facebook.com/business/help/175741192481247)).
 
 **The 5% allowance.** From API v24.0 (8 October 2025) the `placement_soft_opt_out` parameter lets up to 5% of spend go to placements you would otherwise exclude, when that is likely to improve performance; it works with Sales and Leads; a full opt-out is unchanged `[M]`. In Ads Manager the setting is "Allow limited spending to excluded placements", with "Manage excluded placements" to set it per placement `[M]`. Meta's pages word the 5% two ways: up to 5% of budget per excluded placement (one Help page) and up to 5% of the total budget on excluded placements (another). The date at which the allowance became a default in the interface is not on any Meta page (a practitioner's date is in section 3). Meta does not say how the allowance works once ad-set exclusions disappear.
 
@@ -485,7 +577,140 @@ Every figure below is Meta's, published without a method in the sources read; th
 
 Meta also says that if you keep the settings of an old shopping, app or manual campaign in the Advantage+ format, nothing changes in performance, and that the format supports features otherwise limited to manual campaigns, with similar performance `[M]`. Meta calls Advantage+ sales its most efficient way for sales-objective advertisers to drive online sales, with the most advanced optimisations enabled when audience, placements and budget are all on `[M]`. Meta's earlier developer comparison table said a legacy shopping campaign tested up to 150 creative combinations against 50 for manual campaigns; no test conditions are given `[M]`. An independent comparison of Advantage+ with manual setups does not exist in the sources read; the two vendor data sets are in section 3.
 
-Sources: F67, F68, F340, F341, F233, F342–F344, F90, F345, F346, F40, F347, F324, F348, F349, F252; F350; F351, F352.
+**How Meta says to test.** An A/B test splits your audience into groups that see different versions of one thing. Meta's advice `[M]`:
+- Test one variable at a time.
+- Do not use the A/B test audience in any other campaign running at the same time.
+- Results start to show once at least 100 events are observed for the cost per result being tested.
+- Keep the test running at least 2 weeks and no more than 30 days.
+- Judge the final result only after the test has ended; in Experiments, find the test and click **View report**; the Test details section shows name, schedule, ads seen and how spend was spread.
+- 65% or higher confidence represents a winning result for an A/B test; 90% or higher represents a statistically reliable result for a lift test.
+- Meta suggests tests have an estimated power of 80% or higher; a power calculation is only an estimate and does not guarantee a causal result.
+- In a Meta study, winning A/B tests had on average a 30% lower cost per result.
+
+An A/B test can be configured only after the campaign is published `[M]`. Two different confidence thresholds exist because the two test types answer different questions: 65% asks which version is likely better, 90% asks whether the ads caused extra conversions `[I]`. [10-measurement](10-measurement.md) explains reading results.
+
+**Other mentions of these figures.** An AI assistant answer relays the 11.7% lower cost per action claim for Advantage+ placements from the table above and notes that it is Meta's own claim `[A]`. A video says following Meta AI campaign-score suggestions cuts cost per result by 5 percent `[S]`; no page read gives this figure. A video repeats an average 22 percent higher return on ad spend for Advantage+ campaigns `[S]`; the table above records this as relayed from a developer announcement, and no Meta page read carries it. The omnichannel figures in the table apply to their stated conditions, so report each with its source `[M]` `[S]`.
+
+Sources: F67, F68, F340, F341, F233, F342–F344, F90, F345, F346, F40, F347, F324, F348, F349, F252; F350; F351, F352; F526, F528–F532, F534, F537, F538, F540, F544, F618–F620, F663, F664
+
+### 2.11 Event ads
+
+**What it is.** An [**event ad**](14-glossary.md#event-ad) is an ad that promotes a Facebook event, so people can respond to it or buy tickets, instead of promoting a product or a website `[M]`.
+
+**Requirements before you start.**
+
+1. A Facebook event must exist before it can be promoted `[M]`.
+2. You must be a Page admin or have advertiser permissions for the Page that hosts the event, and the Page chosen for the ad must host or co-host the event `[M]`.
+3. The ad account must be set up in Meta Ads Manager `[M]`. Without a Facebook Page you need a business portfolio with your Instagram account added to it `[M]`.
+4. If **Boost an event** does not appear, the event was probably created from a personal profile; it must be created from the Facebook Page `[M]`.
+
+**The two event ad types.**
+
+| | Interested-button ad | Get-tickets-button ad |
+|---|---|---|
+| Objective | Engagement | Sales |
+| Key setting | Engagement type: Event responses | Single image or video format in Ad setup |
+| Events that qualify | Online events or events with no tickets | Only in-person events that have tickets and Admission information; events without tickets, online events or events lacking Admission information cannot run Traffic or Sales event ads |
+| Goal-section label | Awareness gives an Interested button | Sell tickets gives a Get tickets button |
+| Instagram | not stated | Tickets button can run on Instagram, shown as Buy tickets |
+
+All from `[M]`.
+
+**Steps in Ads Manager.**
+
+1. Create a campaign with the objective for your ad type.
+2. Set the conversion location to **On your ad**.
+3. In the Event section, enter the event title or URL; the cover image or video and description fill in automatically.
+4. In Identity choose the Page used to promote the event.
+5. In Ad creative set the destination to **Facebook event**; change the media in the Media section or the text in Primary text. The Description box fills in automatically and can be edited.
+6. Click **Publish**; after approval the ad starts in the selected placements `[M]`.
+
+Only in-person events with tickets show in the Event box `[M]`.
+
+**Creating from a Page.** Click **Advertise** on the Facebook Page, choose the goal (Sell tickets or Awareness), then set audience, duration, budget and optional conversion tracking before publishing `[M]`. A Page-boosted event ad runs on Facebook Feed `[M]`. A Page can be linked to an Instagram professional account so ads appear on both `[M]`. If no image is available, a stock image can be chosen during creation `[M]`. Use an engaging image with little or no text, not a text-heavy flyer `[M]`.
+
+**Common mistakes.** Creating the event from a personal profile; choosing Sales for an event without tickets.
+
+Sources: F417, F443, F444, F493, F545–F565, F670–F674, F734–F739
+
+### 2.12 Ads from existing posts and previews
+
+**Using an existing post as an ad.** Steps: Create, pick the ad objective, Continue, in Identity select your Page and (if applicable) Instagram account, then in Ad setup choose **Use existing post** `[M]`. Conditions `[M]`:
+- Some posts are not compatible with the chosen objective; a post whose call to action has a different goal cannot be used; some calls to action are unavailable for existing posts.
+- An Instagram story can become an ad only if active; archived stories or stories added to highlights cannot be selected.
+- To search by post ID, use the ID shown in the ID column of page posts, not an ID copied from a URL.
+- Some ad types need extra information (a phone number for call ads, a website link for website ads); editing these details on the ad also changes the existing post.
+- The call to action can be removed from both the new ad and the post with **Remove**, but the button may be missing where the ad type requires a call to action.
+- Feed posts, Reels, Stories and partner content can be boosted from the Instagram app; boosting on instagram.com has the same features. The iOS app requires payment with available funds, and in most regions a 30% Apple service fee on the total ad payment, before taxes and local fees, may apply; instagram.com avoids it.
+
+Worked example of the fee `[I]`: if you add funds worth USD 100 in the iOS app, a 30% fee means about USD 30 goes to the fee, which Meta words as applying to the total ad payment `[M]`; on instagram.com no fee applies `[M]`.
+
+Meta Business Suite can schedule posts, create ads, manage permissions and show insights `[M]`.
+
+**Previewing an ad.** Ad preview shows how an ad may look across placements and devices `[M]`.
+
+| Case | How |
+|---|---|
+| Unpublished ad | In Ads Manager click + Create and complete the steps; preview appears right of the ad on desktop; the campaign must already contain at least one ad set; previewable at any stage |
+| Published ad | The campaign must contain at least one published ad; click Ads, select it, click Edit in the menu above the table; Advanced preview shows placements; See post opens a new browser tab |
+| View on Facebook | Previews on a mobile device: refresh the Feed to see it; it stays 10 minutes; it is not actually delivered |
+| Share | In Ad preview choose Share; copying the URL lets colleagues view published or unpublished ads |
+
+Sharing rules `[M]`:
+- Viewers of a published ad's preview are asked to allow the ad to show in all selected placements for 24 hours.
+- An unpublished ad's preview URL can stay active for 30 or 60 days, and stops working once the ad is published.
+- Shared previews show only the original creative and one possible variation (one page says only the original); variations cannot be shared. The platform's own help pages disagree here: one says a shared preview includes the original creative and one possible variation, another says only the original creative.
+- Sending the preview notification to a Facebook profile works only on iOS, not on Android or Instagram.
+- For an unpublished ad you can turn off creative enhancements to reject variations you dislike; Expand opens the advanced preview showing placements and Advantage+ creative enhancements.
+
+**Checks before publishing to avoid rendering problems.** Check the image's aspect ratio and resolution, that its format is supported, that its colour mode is RGB, whether placement asset customisation is used, which Advantage+ creative enhancements are on (they can be turned off in Ads Manager), and whether you are opted into testing new optimisations `[M]`. The campaign score (2.4) predicts how optimised the campaign is before publishing, and recommendations can be applied while drafting `[M]`. Opportunity score and recommendations are in Account overview when you are eligible `[M]`.
+
+Sources: F567–F582, F626–F634, F643, F653–F662, F675–F685, F700–F705, F711–F716
+
+### 2.13 Special ad category campaigns: set-up rules
+
+This section covers the set-up steps in Ads Manager; the policy is in [13-policy-privacy](13-policy-privacy.md).
+
+**What it is.** A [**special ad category**](14-glossary.md#special-ad-category) is a label you declare when creating a campaign whose ads concern credit (financial products and services), employment, housing, or social issues, elections or politics `[M]`. The platform's rule: declare it at the campaign, not a dataset; religion is not a category; if the ad fits none, leave it unselected `[M]`.
+
+**Set-up rules.**
+
+- Chosen in Meta Ads Manager while creating the campaign `[M]`.
+- Financial products and services is required for advertisers based in the US or showing ads to US audiences; credit ads in the US, Canada or parts of Europe can need a category `[M]`.
+- If qualifications apply and no category is chosen, the ad may be rejected `[M]`. The category does not change how long review takes `[M]`.
+- Meta applies extra audience restrictions to avoid discrimination, but the choice does not limit you to people interested in these topics `[M]`.
+- Special categories and pharmaceutical campaigns may not get all Advantage+ features `[M]`.
+- An ad believed wrongly rejected can be reviewed by requesting a review in Business Support Home `[M]`. Meta says its examples are not comprehensive or legal advice `[M]`.
+
+**Social issues, elections or politics.** Choose it in the Special ad category section during setup; if you do not and Meta decides the campaign is about these topics, the campaign is disapproved `[M]`. Ads can only target the country you are in `[M]`. You must be authorised; unauthorised advertisers are prompted to confirm identity, and if no ad account is linked or no disclaimer exists you are prompted to set them up `[M]`. Qualifying organisations, including non-governmental ones, can run social issue ads across markets if they completed authorisation and transparency requirements in at least one country `[M]`. Under the EU TTPA regulation, advertisers cannot create or edit such ads in the European Union `[M]`. Manually chosen placements can show a notice that some are unavailable `[M]`. Audience settings are in the Audience item of the left bar within the ad set `[M]`.
+
+**Common mistakes.** Leaving the category unselected for a US financial ad, which can cause rejection.
+
+Sources: F584–F604, F640, F698, F699, F718–F722
+
+### 2.14 Meta Business Agent on ads
+
+**What it is.** [**Meta Business Agent on ads**](14-glossary.md#meta-business-agent-on-ads) is a feature that lets Meta's agent chat with people who respond to an ad `[M]`. It may not be available to every advertiser: check eligibility in Meta Business Suite `[M]`.
+
+**Conditions.** It works only for campaigns that meet listed conditions `[M]`:
+
+| Condition | Required |
+|---|---|
+| Conversion location (ad set level, Conversion section) | Website, website and app, website and calls, or website and in-store |
+| Placements | Facebook Feed, Reels or Stories, or Instagram Feed, Reels or Stories |
+| Destination (ad level) | Details include a default website URL; the agent may offer other URLs on your domain |
+
+**Turning it on.**
+
+- Single image or video ad: Enhancements screen in Ad creative, toggle **Add Meta Business Agent**.
+- Carousel ad: at least two cards, then the toggle in the Advantage+ creative enhancements step, opened with **Edit**.
+- It is on when the toggle shows blue; turning it on means agreeing to the Meta Business Agent Terms.
+
+**Where chats are handled.** Facebook chats in Messenger, Instagram chats in Instagram Direct, and chats in Inbox in Meta Business Suite `[M]`. The agent can also be added to your website or to Messenger, Instagram or WhatsApp `[M]`.
+
+No help page read gives a price or a list of eligible regions for agent chats on ads.
+
+Sources: F467, F468, F605–F614, F621–F625
 
 ## 3. Practitioner evidence
 
@@ -536,10 +761,16 @@ Two vendor data sets, one agency report and one unexplained press figure exist. 
 | Haus (measurement vendor), as reported by AdExchanger, 2025-10-29 | 640 geo-lift tests over 18 months, brands averaging just over USD 1 million a month on Meta: Advantage+ outperformed manual in 42% of tests and manual in 58%; when Advantage+ won, gains were not large. Reported separately: Advantage+ delivered 12% lower incremental return on ad spend at 18% lower daily spend than manual, and 17% less lift in the post-test window | Geo experiments (see [10-measurement](10-measurement.md)); the number of tests per arm is not given and the article's wording on which arm is which is ambiguous; the findings predate later Andromeda personalisation updates | Contradicts Meta's claims (2.10) in direction; vendor bias possible |
 | Haus presenter, Marketecture Live, October 2025 (as reported) | Meta drove almost 20% lift to a brand's primary KPI on average, including new-customer revenue; Meta's click-based attribution underreports it by about 15% | Presentation summary | Relates to measurement, not structure |
 | ADDITIVE (agency), article 2026-06-04 | Across 25 hotel clients, Advantage+ leads campaigns compared with the agency's earlier lead strategy gave on average 20% more leads, 17% lower cost per lead, 48% more impressions and 10% more clicks | Hotels only; dates, method and sample detail limited; the part read reports no lead quality or downstream conversion | Direction agrees with Meta's 14% figure (2.10); not comparable |
+| Haus (measurement vendor) via MediaCat, 2025-07-30 | 640 tests over 18 months; at midpoint Advantage+ beat manual by 9% but lost its lead faster; by the end manual caught up and then outperformed it in the post-treatment window | Geographic hold-out, tests 18.6 days, then 8.8 days post-treatment; advertisers averaged USD 14m a year; region not given | The Haus row above has other figures; Meta's claims differ (2.10) |
+| Same | 58% of brands got higher incremental ROAS from their manual campaign; Advantage+ 12% lower DTC iROAS at 18% lower daily spend | DTC brands | The Haus row above gives 58% of tests; here it is brands |
+| Same | 70% of Advantage+ impact on new customers vs 65% manual; Meta drove 19% average lift; 77 of the 100 highest-lift experiments were Meta tests | Haus data | Not in Meta claims |
+| Same | Manual usually wins evergreen periods; Advantage+ may suit short promotions or holidays | Opinion | Meta recommends all levers on |
+| Wordstream (vendor), 2026-09-14 | Benchmark samples: 554 US campaigns (traffic) and 726 (leads), April 2024 to June 2025, described as search advertising campaigns | US | The source's own wording; the description is odd for Meta ads |
+| An expert quoted there | Use Advantage+ sparingly or add quality control to limit bot form submissions | Leads | No Meta statement |
 
 Conclusion on this evidence: no independent controlled test of Advantage+ against manual setups was found, the two vendor data sets disagree, and Meta's own claims have no published method. Test in your own account (a split test or a Conversion Lift test, see [10-measurement](10-measurement.md)) `[I]`.
 
-Sources: F374–F383.
+Sources: F374–F383; F504, F521–F523, F541–F543, F749–F754
 
 ### 3.4 Budget structure
 
@@ -566,7 +797,19 @@ Practitioner evidence agrees with Meta's direction and is mostly one account at 
 | Practitioner ad-limit notes | Advantage+ shopping allowed up to 150 ads in its single ad set; Advantage+ sales can hold 150 or more ads by spreading them over ad sets; the regular limit is 50 | Author's reads | Matches Meta (2.6): 150 is historical |
 | PPC Land, 2026-10-21 (reporting Meta's peak-season post) | Ad sets under about 50 conversions a week cost about 28% more per purchase; Meta published no method, period or sample for this figure; Meta advises fewer ad sets and fewer edits | Trade press report of Meta's post; also in [01-system-model](01-system-model.md) | Agrees |
 
-Sources: F385–F396.
+**Learning phase.** Practitioner data on the learning phase is mixed and does not clearly match Meta's advice (2.3, 2.6).
+
+| Who and when | What they found or do | Conditions | How it relates to section 2 |
+|---|---|---|---|
+| Lebesgue (vendor), 2026-09-21 | Ad sets still in learning had a 10% lower cost to acquire a customer (CAC) than ad sets that exited | Aggregated across accounts; period, vertical and region not stated | Meta says learning is less stable and costlier; this reverses it |
+| Same, large sample | Learning: CAC USD 45, CPC USD 1.90, conversion rate 5.7%, spend USD 65k, 2,204 conversions. Exited: CAC USD 51, CPC USD 1.82, 5%, USD 317k, 9,702 | As above | Not comparable with Meta's statement; the figures do not match each other: 65,000 ÷ 2,204 is about USD 29.5 `[I]` |
+| Same, small sample | Learning: CAC USD 81, CPC USD 0.85, 1.4%, 235 conversions. Exited: CAC USD 100, CPC USD 1.10, 1.5%, 591 | Smaller sample | Same direction; 0.85 ÷ 0.014 is about USD 61 `[I]`, not 81 |
+| Same | Restarts: targeting, placement, optimisation event, new ad, bid changes, budget over 20%, pause of 7 days or more; learning ends at 50 events in 7 days | Quotes Meta, not verified | [01-system-model](01-system-model.md) holds Meta's list |
+| Same | Do not switch to a higher event to escape Learning Limited | Opinion; ecommerce | Agrees with the worked example in 2.3 |
+| Same | Daily budget = target CPA × 50–60 ÷ 7; example USD 15 a day × 7 = USD 105, which buys 50 conversions at about USD 2.10 | Opinion | Same arithmetic as Meta's weekly formula (2.6) `[I]` |
+| Same | 3 to 5 ad sets with 1 ad each; broad audiences of at least 2 million perform better (restated Meta) | No sample | Agrees with the consolidation guidance |
+
+Sources: F385–F396; F423–F429, F496, F745–F748
 
 ### 3.6 Audience segments and the existing-customer cap
 
@@ -600,7 +843,14 @@ Sources: F404–F412, F358, F413, F414.
 
 No practitioner evidence on Website and shop or on omnichannel campaigns was found in the sources read. For leads, the one controlled practitioner test of instant forms against website forms is in [08-leads-messaging](08-leads-messaging.md).
 
-Sources: T03 practitioner (no Website and shop or omnichannel entries found; leads cross-reference only).
+**Lead quality and creative (secondhand).**
+
+| Who and when | What they found or do | Conditions | How it relates to section 2 |
+|---|---|---|---|
+| Shortgenius (blog), 2026-04-13 | Ask fit questions and prefer multiple choice in lead forms | B2B, services | Not covered in section 2 |
+| Same | Quoted secondhand: lookalike audiences gave cost per lead USD 3.10, 8% of leads active; AdEspresso: video gets 2x CTR; first-party data raises lead quality up to 10x | No sample | Unverified |
+
+Sources: T03 practitioner (no Website and shop or omnichannel entries found; leads cross-reference only); F430, F583, F755–F757
 
 ## 4. Field hypotheses (untested)
 
@@ -627,6 +877,16 @@ Section 4.1 is `[S]`: social posts and creator videos, without disclosed data un
 | Creators, 2026 (Advantage+ score) | A fully Advantage+ campaign needs campaign budget, audience suggestions with "go beyond" on and all placements; any change lowers the score (about 93 in the example); splitting spend with ad set budgets removes the budget criterion; excluding Audience Network or running only Reels and Stories removes full Advantage+ status; keep the score above 90 | Note the score before and after each change | Meta confirms a score appears while drafting and the three levers; the specific score effects and the Audience Network claim are not on a Meta page read |
 | Creators, 2026 | Partial Advantage+ is not less effective, it learns differently and keeps control; a separate retargeting campaign is still needed because Advantage+ does not reach the frequency wanted in 7 to 14 days (no data) | Run retargeting inside and outside the campaign for matched periods | Opposite of the claim attributed to Meta below |
 | Creator summary of a Meta claim | Meta promises no separate retargeting campaign is needed because one campaign serves new people and people with purchase intent; Meta sequences ads inside one ad set, using some as top-of-funnel and others as retargeting | Compare spend by audience segment (2.7) with and without a retargeting campaign | Not found on any Meta page read; attributed second-hand |
+
+**More claims on Advantage+ and structure (video)**
+
+| Who and when | Claim | How to test it | Relation to Meta's statements |
+|---|---|---|---|
+| Video, 2026 | Shopping campaign needs the sales objective and campaign budget; setting budget at ad set level lowers the score to about 93 | Create both and compare the score | The levers are in 2.4; the 93 is not on a Meta page read |
+| Same | Retargeting frequency in Advantage+ was too low to warm audiences in 7 to 14 days; split budget 80% top of funnel, 20% retargeting | Run a separate retargeting campaign against it | The key terms and a video say the shopping type already combines prospecting and retargeting |
+| Video, 2026 | Consolidate to 1 to 4 campaigns; Advantage+ placements help reach 50 events a week | Compare ad set events | Consistent with the consolidation guidance (2.6) |
+| Video, 2026 | Advantage+ audience is the default; best for scaling with conversion data; original targeting for new accounts, awareness, local, niche | Split test | Matches Meta; the best-fit claims are opinion |
+| Account data in a video | Automatic creative adjustments turned themselves back on after being switched off | Check settings weekly | No Meta statement |
 
 **Advantage+ versus manual**
 
@@ -685,6 +945,8 @@ Section 4.1 is `[S]`: social posts and creator videos, without disclosed data un
 | Social author, November 2026 | Audience Network formats changed; Meta expects higher click-through, more delivery and a lower conversion rate per click there; check placements when click-through rises | Compare Audience Network conversion rate before and after | Not on a Meta page read |
 | Social author, 2025-10-09 (relaying trade press) | A Marketing API update lets up to 5% of spend go to excluded placements when Meta predicts better results; legacy APIs to be deprecated in 2026 | None | The 5% parameter is confirmed (2.8) |
 
+Sources: F463, F464, F497, F505, F506, F524, F527, F566, F758, F761, F762, F770, F773
+
 ### 4.2 AI-assistant answers `[A]`
 
 Answers from Meta's AI business assistant, not confirmed by a Meta page unless the Relation column says so. They are hypotheses to check in Ads Manager or the documentation.
@@ -705,6 +967,11 @@ Answers from Meta's AI business assistant, not confirmed by a Meta page unless t
 | Account-level exclusion list | Audience Network native, banner and interstitial; Audience Network rewarded videos; Facebook Marketplace; Facebook right column; available for all six objectives | Open Advertising settings → Placement controls | Meta's developer list names Audience Network classic, rewarded video and in-stream video, Marketplace and the right column; the naming and the "by objective" scope differ |
 | Website and shop | The location "has been discontinued"; the same assistant elsewhere says Shops still works under the Website location through personalised destinations; Shops moved to website checkout in September 2025; Meta purchase metrics now show 0 (with up to 39 months of history), and you should track Website purchases and Shop-assisted purchases; draft campaigns were updated automatically; a Website and shop ad sending people only to the website needs an audience in a Shops country, a Feed, Stories or Reels placement, one of five conversion events and eligible product sets | Look for the location and the metrics in Ads Manager | The assistant contradicts itself; the checkout change agrees with Meta's pages (2.9); the metric claim and automatic update are not on a Meta page read |
 | Non-conversion goals | Landing page views, link clicks, reach and impressions do not optimise for likely buyers, so they give more clicks or reach at lower cost but fewer, more expensive purchases; Meta recommends a conversion goal for website sales once the Pixel is installed | Same budget, two goals, compare cost per purchase | Consistent with the mechanism in 2.3; no figure |
+| Changing the objective | A campaign objective cannot be changed after creation | Try it in the editing screen | Not on a help page read; the API page says the objective can be changed through the API (2.1) |
+| Customer lifecycle look-back | Purchase segments for the Customer lifecycle strategy use a 180-day look-back; new customers means no purchase in 180 days; acquire-new may raise cost | Compare with [05-audiences](05-audiences.md) | 2.7 says no Meta page read states the look-back window |
+| Advantage+ destination | With Advantage+ destination Meta picks where people act | Observe destination reports | Relayed; 2.4 notes that no page read defines the term |
+
+Sources: F462, F539, F740–F744
 
 ## 5. What is not known
 
@@ -712,15 +979,17 @@ Answers from Meta's AI business assistant, not confirmed by a Meta page unless t
 
 | Area | Not published or not found |
 |---|---|
-| Structure numbers | A recommended number of ad sets per campaign or ads per ad set (Meta gives hard limits and one formula only); the overlap or fragmentation level at which harm begins |
+| Structure numbers | A recommended number of ads per ad set (Meta gives the hard limit of 50 and one formula), and a recommended number of ad sets per campaign beyond the ceiling of 70 for an Advantage+ campaign budget (2.5); the overlap or fragmentation level at which harm begins |
 | Campaign budget | How the system decides the distribution across ad sets; how much one ad set can receive; whether switching the budget structure of a running campaign restarts learning; whether a new-campaign minimum budget floor exists (one practitioner reading only, with no value, scope or Meta source) |
 | Spend limits | How the developer recipe for the existing-customer cap (the same value for minimum and maximum) squares with the Help page's advice to keep a gap; the steps behind Meta's two Help-article replacements for the cap; whether the refund of overspend above a weekly maximum is automatic |
 | Advantage+ definition | What "Advantage+ destination" means on Meta's marketing page; how partial states are reported; whether other legacy campaigns were paused at v26.0; what "PCA" stands for in the changelog entry |
 | Performance goals | The goal list live in Ads Manager for combined website and instant forms, and for Advantage+ leads; whether Ads Manager shows lead value optimisation for every conversion location (its requirements are documented, 2.3); how delivery differs by goal for sales and leads (only practitioner explanations exist) |
-| Placements | The exact date manual placement selection was removed; whether the rollout has reached every account; what controls remain for Sales, Leads and App promotion beyond the removed selection option, exclusions under Show more settings and account controls (selection stays for Awareness, Traffic and Engagement); how the 5% allowance behaves now; the current account-level exclusion list (the reference read was last updated in April 2024); the Ads Manager date of the allowance default |
+| Placements | The exact date manual placement selection was removed; whether the rollout has reached every account; what controls remain for Sales, Leads and App promotion beyond the removed selection option, exclusions under Show more settings and account controls (selection stays for Awareness, Traffic and Engagement; an undated Help article that predates the removal lists the Show more settings exclusions, 2.8); how the 5% allowance behaves now; the current account-level exclusion list (the reference read was last updated in April 2024); the Ads Manager date of the allowance default |
 | Segments | The look-back window for purchase-based segments (any figure beyond the API's retention-day options is practitioner-only); who sees the breakdown and when; how "new" is determined for people in neither segment; whether the customer lifecycle goal appears in Ads Manager for Advantage+ sales |
 | Shops and omnichannel | Whether "Website and shop" is still selectable; its geographic limits (a "US only" note appears in an older flow); practitioner evidence for either location |
-| Evidence | The method and baseline behind every Meta-reported performance figure (2.10); any independent, controlled comparison of Advantage+ with manual setups; lead quality under Advantage+ leads; outcomes of Advantage+ app campaigns beyond Meta's and a vendor's claims; evidence on consolidation beyond single accounts and agencies; evidence on structuring leads and app campaigns |
+| Objective changes | Whether Ads Manager lets you change the objective of an existing campaign (the API page says it can be changed through the API; an AI assistant says it cannot, which no help page read states) |
+| Meta Business Agent on ads | What it costs and exactly who is eligible (no help page read gives a price or a list of eligible regions) |
+| Evidence | The method and baseline behind every Meta-reported performance figure (2.10); any independent, controlled comparison of Advantage+ with manual setups; lead quality under Advantage+ leads; outcomes of Advantage+ app campaigns beyond Meta's and a vendor's claims; evidence on consolidation beyond single accounts and agencies; evidence on structuring leads and app campaigns; the period, vertical and region of the practitioner learning-phase figures, which also do not reconcile (3.5); why the Wordstream benchmark samples (3.3) are described as search advertising campaigns, which does not match Meta placements (the source does not explain) |
 
 ### 5.2 Unresolved conflicts that matter to a learner
 
@@ -742,6 +1011,7 @@ Answers from Meta's AI business assistant, not confirmed by a Meta page unless t
 | Is campaign budget on by default? | Help: yes in the new flow `[M]` | One practitioner: accounts auto-switched in 2025 often had it off `[S]` | Check the Budget card |
 | Instagram Explore for catalog ads | API: removed 29 July 2026 `[M]` | Undated Instagram page: Explore is a placement `[M]` | Newer entry applies to the API; interface unconfirmed |
 | Does Advantage+ beat manual? | Meta: 9% to 22% better on varied metrics `[M]` `[P]` | Vendor panels: new-customer cost up; geo tests: manual wins 58% `[P]` | No independent evidence; test in your own account |
+| Does a shared preview include a variation? | One Help page: a shared preview includes the original creative and one possible variation `[M]` | Another Help page: only the original creative `[M]` | Unresolved; the two pages disagree and nothing read reconciles them |
 
 ### 5.3 Items waiting for verification
 
@@ -779,14 +1049,63 @@ Check whether the control exists in your account; if it does, remember that an e
 **10. Meta shows 9% and 20% lower cost for Advantage+ sales on different pages. Can you average them to expect about 14.5%?**
 No. Each is a Meta figure with an unread footnote, a different baseline and no published method; they cannot be compared, added or averaged, and no independent controlled test exists `[M]` `[I]`.
 
+**11. Which objective does a call ad need at campaign level, and which objectives allow a call add-on?**
+At campaign level a call ad needs the Sales objective. A call add-on is limited to Traffic, Leads or Sales `[M]`.
+
+**12. Why does Meta advise against pausing a low-delivery ad set in an Advantage+ campaign budget?**
+A paused ad set is removed from the budget's consideration, so the budget cannot use it if conditions improve later. This can raise the cost per action of the active ad sets `[M]`.
+
+**13. What do you need before you can promote an event, and which events can run the Get-tickets-button ad?**
+A Facebook event must exist, created from the Page rather than a personal profile, and you need Page admin or advertiser permissions. Only in-person events with tickets and Admission information can run the Sales ad with a Get tickets button `[M]`.
+
+**14. Which confidence level counts as a winning A/B test result, and which counts as reliable for a lift test?**
+65% or higher for a winning A/B test result, and 90% or higher for a statistically reliable lift test result `[M]`.
+
+**15. When do the Main destination and Personalised destinations controls appear?**
+Only for ads in a sales-objective campaign whose conversion location is Website `[M]`.
+
+**16. What conversion locations must a campaign have for Meta Business Agent to be switched on in the ad's creative step?**
+Website, website and app, website and calls, or website and in-store, with Facebook or Instagram Feed, Reels or Stories placements `[M]`.
+
 ## 7. Connects to
 
-- [04-bidding-budget](04-bidding-budget.md): bid strategies that campaign budget shares across ad sets, value rules, the 5-times and 10-times minimum-budget rules, scaling steps and the cost-control evidence build on 2.3 and 2.5.
-- [05-audiences](05-audiences.md): Advantage+ audience controls and suggestions, custom audience windows, customer lists and lookalikes, and the ad set goal for customer lifecycle build on 2.4 and 2.7.
+- [04-bidding-budget](04-bidding-budget.md): bid strategies that campaign budget shares across ad sets, value rules, the 5-times and 10-times minimum-budget rules, scaling steps and the cost-control evidence build on 2.3 and 2.5, including the bidding and budget changes that go with 2.5.
+- [05-audiences](05-audiences.md): Advantage+ audience controls and suggestions, custom audience windows, customer lists and lookalikes, and the ad set goal for customer lifecycle build on 2.4 and 2.7, including the audience changes that go with the campaign set-up paths described in section 2.
 - [06-creative](06-creative.md): ad volume, flexible ads, per-placement media, creative specifications and Instagram format rules build on 2.6 and 2.8.
 - [07-catalog-commerce](07-catalog-commerce.md): Advantage+ catalog ads, product sets, Shops and the checkout change build on 2.2 and 2.9.
-- [08-leads-messaging](08-leads-messaging.md): instant forms, qualified-leads optimisation, messaging goals and Advantage+ leads build on 2.2 and 2.3.
+- [08-leads-messaging](08-leads-messaging.md): instant forms, qualified-leads optimisation, messaging goals and Advantage+ leads build on 2.2 and 2.3; lead forms, messaging and calls (2.1 to 2.3) are treated there in more depth.
 - [09-app](09-app.md): Advantage+ app campaigns, SKAdNetwork and Aggregated Event Measurement limits build on 2.3 and 2.4.
 - [11-diagnostics](11-diagnostics.md): learning-limited ad sets, fragmentation and spend drift to existing customers are the structure causes to check first.
 - [12-playbooks](12-playbooks.md): the structure decisions here (one or two ad sets, campaign or ad set budget, segment definitions) are the starting layouts.
-- [13-policy-privacy](13-policy-privacy.md): special ad categories restrict Advantage+ features and the customer lifecycle goal.
+- [13-policy-privacy](13-policy-privacy.md): special ad categories restrict Advantage+ features and the customer lifecycle goal; 2.13 gives the set-up rules and the policy is there.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/03-campaign-structure.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 1 (what the module does not claim) | Meta publishes no numeric recommendation for the number of ad sets per campaign or ads per ad set beyond hard limits and one formula | Meta's troubleshooting page for an Advantage+ campaign budget says to keep each such campaign at no more than 70 ad sets; none is published for ads per ad set | F512 |
+| 2.1 | In the API a campaign is created with a name, an objective and a status, and the page does not say whether a live campaign's objective can be changed | A Meta developer page says a campaign's settings, including its objective, can be changed after creation by a POST to the campaign ID (the example sets objective=CONVERSIONS); no help page read says whether Ads Manager allows it, and an AI assistant says it cannot | F15 |
+| 2.2 | Calls listed only as a Sales and Leads conversion location, with no objective limits | A call ad can be created under Awareness, Traffic, Engagement, Leads or Sales (campaign level: Sales; ad level: Traffic, Leads or Sales); a call add-on only under Traffic, Leads or Sales | F441, F442, F453, F454 |
+| 2.6 | Meta publishes no recommended number of ad sets per campaign | A ceiling of 70 ad sets for an Advantage+ campaign budget (2.5); still none for ads per ad set | F512 |
+| 5.1 structure numbers | A recommended number of ad sets per campaign is not published | A ceiling of 70 for an Advantage+ campaign budget; none for ads per ad set | F512 |
+| 5.1 placements | What controls remain for Sales, Leads and App promotion beyond the removed selection option, exclusions under Show more settings and account controls, is not known | An undated Help article that predates the removal lists what the Show more settings step offers: untick devices and operating systems, platforms and placements; placements not shown are not available for the objective or ad type (2.8). The removal date, rollout reach, the 5% allowance and the exclusion list are still not known | F244 |
+
+**Added** (nothing earlier is replaced). None of the pages states a date for these changes, so each row is true as of the December 2026 reading.
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| As of December 2026 (undated help pages) | Meta's learning-phase advice now names two structure habits: too many ad sets and ads in one campaign lengthens the time spent in the learning phase, and changes to campaign settings should be entered in bulk to keep that time short | 2.3 Performance goals (learning phase); 2.5 Budget structure; 2.6 Account structure | `[M]` |
+| As of December 2026 | Call ads can be created at campaign level (objective Sales) or at ad level (objective Traffic, Leads or Sales); a call add-on is limited to Traffic, Leads or Sales; call ads and call add-ons can be scheduled to Business hours | 2.1, 2.2, 2.3 | `[M]` |
+| As of December 2026 | A call to action can be removed from an ad made from an existing post, and a stock image can be picked during event-ad creation when no image exists (where the button is shown) | 2.11, 2.12 | `[M]` |
+| As of December 2026 | Meta Business Agent (a Meta feature whose chats with people who respond to ads are managed in Messenger, Instagram Direct or Meta Business Suite) can be switched on in the ad's creative step for eligible campaigns | 2.14 | `[M]` |
+| As of December 2026 | Event ads, ads from existing posts, ad previews and the special-ad-category set-up steps are written up as full paths | 2.11, 2.12, 2.13 | `[M]` |
+| 2026-09-21 (practitioner article) | A vendor published aggregated data that compares ad sets still in learning with ad sets that exited it | 2.3, 3.5 (evidence) | `[P]` |
+| As of December 2026 (video claim) | A video says the Advantage+ shopping campaign "is no longer available under the old name" and is now the Advantage+ sales campaign; section 2.4 already records the retirement of the legacy type in stages, so this adds only the name | 2.4 | `[S]` |
+
+Sources: F415–F421, F423–F427, F431, F450, F452–F454, F607, F608

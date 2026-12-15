@@ -1,6 +1,6 @@
 # 05 — Audiences: who the system may show your ad to, and what you give it to start from
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2, 2.4 to 2.6, 2.8, 2.9, 2.11 to 2.13, 3.1, 3.6, 3.7, 4.2, 5 and 6; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module covers the first stage of the chain in [01-system-model](01-system-model.md), eligibility: which people an ad set is allowed to reach, and which starting hints (customer lists, website visitors, lookalikes, interests) you hand to the prediction stages that come after it. It follows bidding and budget because audience choices decide how many auctions an ad set can enter, and so how fast it learns.
 **Read first:** [00-foundations](00-foundations.md) (campaign, ad set, ad, objective), [01-system-model](01-system-model.md) (eligibility, the auction, overlap, saturation), [02-signals](02-signals.md) (Pixel, Conversions API, match quality: the data audiences are built from), [03-campaign-structure](03-campaign-structure.md) (Advantage+ campaigns and where audience settings sit).
@@ -40,6 +40,8 @@ Each term is given in plain words first, then precisely.
 **Excluding and retargeting.** An [**exclusion**](14-glossary.md#exclusion) is a group you tell Meta never to show the ad to. [**Prospecting**](14-glossary.md#prospecting) means advertising to people who have not yet bought from or engaged with you; [**retargeting**](14-glossary.md#retargeting) (also called remarketing) means advertising to people who already visited, engaged or bought. Meta's own wording for the website case: people who visited the site in the last 30 days and have not converted `[M]`. These are practitioner words for two ends of the audience; Meta's current setup instead uses [**audience segments**](14-glossary.md#audience-segments) (engaged, existing customers, new), which the advertiser defines from custom audiences `[M]`.
 
 **Account-level and restricted tools.** [**Account controls**](14-glossary.md#account-controls) are minimum-age and location exclusions (and a few placement exclusions) set once in Advertising settings that apply to every campaign in the ad account `[M]`. A [**saved audience**](14-glossary.md#saved-audience) is a stored set of demographics, interests and behaviours for reuse `[M]`. A [**special ad category**](14-glossary.md#special-ad-category) is a declaration (housing, employment, financial products and services, social issues/elections/politics) that switches on restrictions on audience options `[M]`.
+
+**Special categories, topics and local ads.** A [**special ad audience**](14-glossary.md#special-ad-audience) is, in plain words, an audience made from a source audience for ads in a special ad category; precisely, a type of which new ones can no longer be created since 25 August 2022 `[M]` (2.5, 2.9). A [**topic exclusion**](14-glossary.md#topic-exclusion) is a setting that keeps your ads from appearing next to organic (non-paid) content on a topic: Gaming, News, Politics, and Religion and spirituality `[M]` (2.11). [**Local ads**](14-glossary.md#local-ads) are ads that promote a physical business to people near it, targeting a radius around a location `[M]` (2.12).
 
 ## 2. Mechanics
 
@@ -94,9 +96,9 @@ Seven people could be eligible for an auction:
 
 What the example shows: a control removes people absolutely; a suggestion only changes the order in which the system looks. The sources give no rule for how much spend goes to people like A versus people like B; practitioners measure it (section 3).
 
-**Switching a hint into a fence.** To make reaching a specific audience more important than performance, choose "Further limit your audience" or "Further limit the reach of your ads", which sets Age, Gender, Detailed targeting and Custom audience inclusions as audience controls; where needed, untick "Use as a suggestion" for that input `[M]`. The ad set then behaves under the original audience options, where the inputs act as constraints (subject to the expansions in 2.6). Whether the ad set still counts as Advantage+ after doing this is not stated on the Meta pages read (section 5). The control that returns an ad set to the original options was named "Switch to original audience options" in one 2025 social post `[S]` (section 4); its current label was not observed.
+**Switching a hint into a fence.** To make reaching a specific audience more important than performance, choose "Further limit your audience" or "Further limit the reach of your ads", which sets Age, Gender, Detailed targeting and Custom audience inclusions as audience controls; where needed, untick "Use as a suggestion" for that input `[M]`. The ad set then behaves under the original audience options, where the inputs act as constraints (subject to the expansions in 2.6). Whether the ad set still counts as Advantage+ after doing this is not stated on the Meta pages read (section 5). The control that returns an ad set to the original options is labelled "Switch to original audience options" on a Meta page `[M]` (below); one 2025 social post `[S]` (section 4) used the same name, and the label was not observed in the interface (section 5).
 
-**API view.** `targeting_automation.advantage_audience` set to 1 opts in and 0 opts out `[M]`. From v23.0 (29 May 2025) new ad sets using the default or relaxed audience setup are opted in by default, with opt-out at creation; updating an existing ad set does not change it `[M]`. If the ad set's age, gender, custom-audience and detailed-targeting inputs are non-default and the flag is not explicit, the call returns an error `[M]`. From v26.0 (29 July 2026) an explicit flag is required for new or copied constrained ad sets (special-category ad sets); the entry's body was not read, so the exact rule is not known `[M]`. Three separate expansion flags exist, with different defaults `[M]`: custom-audience expansion (on by default for supported objectives; opt out with 0), lookalike expansion (on by default; opt out with 0) and detailed-targeting expansion (`targeting_optimization`; off by default, opt in with `expansion_all`, opt out with `none`). For a list of optimisation goals, Meta sets the detailed-targeting and lookalike flags to 1 itself: Value, App installs, App events, Conversations, Offsite clicks, Landing page views, Replies, Messaging purchase conversions, Research poll responses, In-app value, Subscribers, Clicks, Reminder set, Social impressions, Offer claims, Offsite conversions, Return on ad spend, Onsite conversions, App installs and offsite conversions, Incremental offsite conversions, Store visits; not in reservation (Reach and Frequency) flows `[M]`. Because the API has separate flags with different defaults, the Ads Manager default for each needs checking in the account (the Help page on defaults was not read). That Advantage+ audience became the Ads Manager default for new ad sets in the first quarter of 2026 is a single vendor report with no Meta confirmation `[P]`.
+**API view.** `targeting_automation.advantage_audience` set to 1 opts in and 0 opts out `[M]`. From v23.0 (29 May 2025) new ad sets using the default or relaxed audience setup are opted in by default, with opt-out at creation; updating an existing ad set does not change it `[M]`. If the ad set's age, gender, custom-audience and detailed-targeting inputs are non-default and the flag is not explicit, the call returns an error `[M]`. From v26.0 (29 July 2026) an explicit flag is required for new or copied constrained ad sets (special-category ad sets) `[M]`. A Meta page states that `advantage_audience` defaults to 1 when age, gender, custom audience inclusion and detailed targeting inclusion are default or omitted, or when individual relaxation settings are used, and that non-default, non-relaxed setups error unless the flag is set explicitly `[M]` ([source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-audience)). The full text of the v26.0 changelog entry was not read. Three separate expansion flags exist, with different defaults `[M]`: custom-audience expansion (on by default for supported objectives; opt out with 0), lookalike expansion (on by default; opt out with 0) and detailed-targeting expansion (`targeting_optimization`; off by default, opt in with `expansion_all`, opt out with `none`). For a list of optimisation goals, Meta sets the detailed-targeting and lookalike flags to 1 itself: Value, App installs, App events, Conversations, Offsite clicks, Landing page views, Replies, Messaging purchase conversions, Research poll responses, In-app value, Subscribers, Clicks, Reminder set, Social impressions, Offer claims, Offsite conversions, Return on ad spend, Onsite conversions, App installs and offsite conversions, Incremental offsite conversions, Store visits; not in reservation (Reach and Frequency) flows `[M]`. Because the API has separate flags with different defaults, the Ads Manager default for each needs checking in the account (the Help page on defaults was not read). That Advantage+ audience became the Ads Manager default for new ad sets in the first quarter of 2026 is a single vendor report with no Meta confirmation `[P]`.
 
 **Advantage+ app campaigns.** Targeting is limited to operating system, countries and language (at least one country; language optional). They offer no exclusion targeting, detailed audience expansion, device targeting, gender or relationship status, and no lookalike or custom audience selection at creation; custom audience exclusions are set in Advertising settings. Age is automatically 18+ (21 in some countries) on an older, undated page; minimum age can be changed in Advertising settings. A person who installed or opened the app in the last 90 days is not eligible. Advantage+ placements are used for all ad sets `[M]`. A second Help page says a custom audience created inside an Advantage+ app campaign can be used only as a suggestion; the two pages are not reconciled (section 5).
 
@@ -104,7 +106,49 @@ What the example shows: a control removes people absolutely; a suggestion only c
 
 **Common mistakes.** Setting "Women" as a suggestion and expecting no men; using Advantage+ audience for a retargeting campaign Meta says it is not meant for; assuming a custom audience you added as a suggestion will receive all the spend; copying an ad set in the API without an explicit `advantage_audience` flag after the default changed.
 
-Sources: F9, F10, F3, F11–F26, F4, F27–F39; F40–F44; F45–F49.
+**The official label for turning Advantage+ audience off.**
+
+Meta's page "Meta Advantage+ audience" gives the label itself: to turn Advantage+ audience off on a new campaign, select **Switch to original audience options** `[M]`. A different Meta page explains what the age tick box does: unticking "Use as a suggestion" for age under "Further limit the reach of your ads" only turns age from a hint into a hard limit; it does not turn Advantage+ audience off `[M]`.
+**What to do differently:** a creator video says that disabling the age suggestion turns Advantage+ audience off in lead campaigns `[S]`. Meta's pages disagree, so do not rely on it: use "Switch to original audience options" when you want the original audience setup, and use the age tick box only when you want a hard age limit.
+
+**When Advantage+ audience is switched on for you.** Meta's page says that on a new campaign Advantage+ audience is applied automatically when it is available, except in an Advantage+ sales campaign `[M]`. Duplicating a campaign with recommended settings also applies it automatically, again except with the Advantage+ sales objective `[M]`. If you edit or duplicate a campaign and it is off, select **Switch to Advantage+ audience** under Audience to turn it on `[M]`. The API default (flag value 1 for new ad sets from v23.0) is described above; this is the Ads Manager side of the same default.
+
+*Why it matters.* If you duplicate an old campaign to reuse its targeting, check the Audience section afterwards: the copy may have been given Advantage+ audience, which turns your old inputs into suggestions `[I]` (2.2).
+
+**A saved audience chosen in the search bar.** Meta says that when you pick a saved audience in the audience search bar, its settings are applied either as audience controls or as an audience suggestion `[M]`. Which of the two a given setting becomes is not stated. This matters because a control is a hard limit and a suggestion is only a hint (2.2): check each applied setting in the ad set before you publish.
+
+**Recommendations that appear before you publish.** Ads Manager can now warn you before publishing that your cost per result is likely to be high. Meta states `[M]`:
+
+- The feature may not yet be available to every advertiser.
+- A high cost per result is "predicted" when it may be twice what your past ads achieved.
+- Meta compares with earlier ad sets or campaigns that had the same performance goal, and with ad performance and costs of similar advertisers by size and industry.
+- When the prediction is high, recommendations appear before the campaign is published. Meta says they may help reduce cost per result, but results and cost impacts may vary.
+
+Meta gives two named reasons for a high prediction:
+
+| Reason | Why it raises cost | Recommended response |
+|---|---|---|
+| Audience too specific | A narrow audience may cost more to reach the relevant people; broadening it can lower cost per result | Broaden the audience; combine similar ad sets, which widens the pool so delivery can find opportunities more efficiently |
+| Budget significantly higher than usual | Cost per result may rise; Meta says the increase may be temporary or sustained | Let the campaign exit the learning phase before making further changes; use Advantage+ campaign budget, which Meta says spreads the budget to the ad sets with the best opportunities in real time |
+
+Meta describes the budget as used in the auction to capture the lowest-cost opportunities first, so a much larger budget has to reach further into more expensive opportunities `[M]`. Worked example `[I]`: if your recent ads cost USD 12 per result, the warning threshold under Meta's wording is about 2 × 12 = USD 24 per result (the page gives the rule in words; no calculation is shown). Related, Meta says Advantage+ placements are typically the most efficient use of budget `[M]`.
+
+Meta's Account overview page also shows an **opportunity score** with recommendations to apply. Recommendations show only when you are eligible, and Meta says a high score does not guarantee ad performance `[M]`.
+
+**Meta's cost claim: extra conditions.** Meta's 14.8%, 9.7% and 7.2% figures (above) come with no published method. One Meta page adds a condition: it reports a **14.8% median cost-per-acquisition improvement at 99.9% confidence for campaigns using upper funnel optimisation goals** `[M]`. That is the same number described with a goal type and a confidence level; the sample, dates and comparison group are still not given.
+
+**Advantage+ app campaigns: additions.** More items on Advantage+ app campaigns `[M]`:
+
+- Automatic 90-day exclusion window: people who installed or opened the app in the last 90 days are not shown ads. A trade publication reports a 180-day default for users of two measurement partners (Adjust and Singular); no Meta page confirms the 180 days `[P]`.
+- No limit on how many Advantage+ app campaigns you can create.
+- Reporting breakdowns include age, gender, country, platform and placement, plus impression device and platform-and-device. Designated market area (DMA) breakdowns exist only for campaigns that target Android devices.
+- Delivery information differs by campaign type: Android and non-SKAN campaigns show reach, impressions, clicks, results and spend; SKAN campaigns (Apple's privacy-limited attribution) show reach, impressions, clicks and spend, with no results figure listed.
+
+Meta also states that "end-to-end" Advantage+ campaign solutions exist only for sales, app promotion and leads objectives `[M]`, and that Meta's wrongful-discrimination standards still apply when Advantage+ detailed targeting is used `[M]`.
+
+*Common mistakes.* Expecting a 180-day exclusion because a measurement partner's article says so; reading a "no results" SKAN column as zero results.
+
+Sources: F9, F10, F3, F11–F26, F4, F27–F39; F40–F44; F45–F49; F577, F584–F588, F595–F599, F601, F603, F610–F617, F631, F841, F845, F847, F848, F872–F882, F898–F900
 
 ### 2.3 Audience controls: ad set and account level, age, location, language, device
 
@@ -189,7 +233,41 @@ Sources: F14, F18, F20, F21, F50, F24, F51–F59, F32, F33, F60–F72; F73–F77
 
 **Not confirmed on any Meta page read.** Reports that purchase-based audiences can now run to 730 days from 18 May 2026, and what "Acquire new customers" excludes in Ads Manager, are in section 3 and 4 with their tiers. Meta's developer guide does list 730 days among the look-back options for the existing-customer auto-exclusion (see [03-campaign-structure](03-campaign-structure.md); T03 official S50).
 
-Sources: F82–F137, F39, F138–F146; F147–F172; F173–F177; F5–F8, F178; T03 official#S50.
+**Audiences built in the Leads Centre.**
+
+**What it is.** The **Leads Centre** is a page reached from Meta Business Suite for the leads you have generated using Meta technologies `[M]`. Meta says audiences can be created there `[M]`.
+
+**Requirements and path `[M]`.**
+
+1. You need a business portfolio before you can create audiences here.
+2. The audiences feature becomes available once you have generated more than 20 leads using Meta technologies.
+3. Open the Leads Centre from the menu in Meta Business Suite, or from All tools under "Engage audience".
+4. Choose "Create custom audience" from the Audiences drop-down menu in the Leads Centre.
+5. Name the group, or select one from "Recommended groups" instead of naming a new one. Adding other leads to the group is optional. Click Create to finish.
+6. Saved audiences are viewed from the same drop-down with "View saved audiences".
+
+**Why it matters.** It gives a route to an audience for businesses that collect leads through forms and may not use the customer-list upload described above. The pages do not say how often the audience refreshes or what retention window applies (section 5).
+
+**Audiences based on a deleted Facebook Page.** Meta states that new ad sets cannot be created with audiences based on a deleted Facebook Page `[M]`. The restriction also covers engagement custom audiences, associated lookalikes, special ad audiences and saved audiences built on them `[M]`. Practical effect: if a Page is deleted or merged away, every audience derived from it stops being usable in new ad sets, so keep the Page, or rebuild the audience from another source before the Page goes.
+
+**Event audiences.** The type table above lists "Events" (people who responded to Facebook Events, up to 365 days). Meta's event pages add `[M]`:
+
+- Two ways to use it: include people who responded to events or expressed interest in buying tickets, or exclude them.
+- One type is people who responded **Going** only.
+- You can build a custom audience from past attendees, or upload a list of past ticket buyers in Ads Manager, to reach people who may not have seen the current event.
+- Excluding people who already responded reaches a new audience unfamiliar with the event.
+- The audience page notes that a new audience appears in your list of All audiences.
+
+How these audiences are used in an event ad is in 2.12.
+
+**Other small additions.**
+
+- Audience options are limited when an audience includes people under 18 (or older in some countries) `[M]`.
+- If you cannot delete an audience in Audience Manager, Meta says to request deletion through the Help form, selecting your ad account `[M]`.
+
+*Common mistakes.* Expecting the Leads Centre audience option before 20 leads exist; building event audiences on a Page that may later be deleted.
+
+Sources: F82–F137, F39, F138–F146; F147–F172; F173–F177; F5–F8, F178; T03 official#S50; F641–F646, F651–F654, F660–F663, F692, F699, F700, F729, F903–F906
 
 ### 2.5 Lookalike audiences
 
@@ -228,7 +306,38 @@ Sources: F82–F137, F39, F138–F146; F147–F172; F173–F177; F5–F8, F178; 
 
 **Common mistakes.** Seeding with all site visitors; seeding with fewer than 100 people (the lookalike is not created); assuming a 1% lookalike restricts delivery to 1% when Advantage+ lookalike is on; building the lookalike on a flagged audience.
 
-Sources: F102, F106, F179–F190, F107, F191, F133, F192–F197; F198, F199; F175, F200, F201.
+**Permissions required to create a lookalike.** Meta lists who may create one `[M]`:
+
+| Source | Permission needed |
+|---|---|
+| A custom audience | Admin or advertiser permission on the ad account |
+| A Page or a Meta pixel | Admin permission for that Page or pixel |
+| An app | Administrator or developer of that app |
+
+If the option is missing or fails, check your role on the source (the account, Page, pixel or app) before assuming the source is too small.
+
+**Creation steps in the interface, and one size-range difference.** Meta's Help pages describe the steps `[M]`: on the Audiences page choose Lookalike Audience from the Create audience drop-down; choose the source; pick the audience size with a slider; use Advanced options to create a set of lookalikes at once; **Preview** shows the new lookalike before you create it; a value-based lookalike needs its source to be Ready first and the source must be a custom audience you created that has a value column.
+
+One page, written for creating a lookalike in the Leads Centre, says you choose an audience size range of **1 to 10 percent**, and that a 1% lookalike contains the people most similar to the source `[M]`. The requirements table above gives a range of 1% to 20% (steps of 0.01). The pages do not explain the difference. One possible explanation is that the Leads Centre flow offers a smaller range `[I]`; no page says so. If you create lookalikes in a Leads Centre flow, read the range the dialog offers.
+
+**Advantage+ lookalike in practice.** A creator video says Advantage+ (Advantage) lookalike expands reach beyond the selected percentage, depending on campaign objective `[S]`, which agrees with the Advantage+ lookalike description above.
+
+**Special ad audiences (now history).** A **[special ad audience](14-glossary.md#special-ad-audience)** was an audience made for ads in a special ad category, created from a source audience `[M]`. Meta's help page states `[M]`:
+
+- It could be created only during campaign creation in Ads Manager (from the Create New drop-down in the Custom Audience subsection of an ad set), never in Audience Manager, and only for campaigns in a special ad category.
+- Campaigns using one had to comply with Meta's Discriminatory Practices Policy.
+- The source could shrink because it may not include some iOS 14 users, which could reduce accuracy.
+- From 25 August 2022, new special ad audiences can no longer be created.
+
+Special ad audiences that were built on a deleted Page fall under the deleted-Page rule in 2.4 `[M]`.
+
+**Europe.** One Meta page says ongoing changes to align with European privacy rules may affect campaigns targeting people in the European Region `[M]`. It does not name lookalikes. A Meta AI answer says campaigns needing more personalised targeting in the EU, EEA and Switzerland may see a lower estimated audience size and higher cost per result and CPM `[A]`. Treat the second statement as a hypothesis.
+
+**Where lookalikes can and cannot be used.** Meta says custom or lookalike audiences can be used for targeting in awareness, traffic, engagement, sales, app promotion and leads campaigns `[M]`.
+
+*Common mistakes.* Trying to create a lookalike from a Page you do not administer; building a value-based lookalike before the source finishes populating.
+
+Sources: F102, F106, F179–F190, F107, F191, F133, F192–F197; F198, F199; F175, F200, F201; F580, F639, F647–F649, F678, F679, F681–F689, F691, F693–F702, F704–F708, F752, F753, F860, F892
 
 ### 2.6 Detailed targeting: expansion, removals and consolidation
 
@@ -259,7 +368,37 @@ Meta's stated reason for removing exclusions is an advertiser test where median 
 
 **Common mistakes.** Rebuilding an old interest-exclusion stack through a long list of narrow interests; leaving an ad set created before 8 October 2025 with consolidated options and finding it stopped delivering on 15 January 2026; assuming Advantage+ detailed targeting broadens age or location.
 
-Sources: F27, F28, F53, F202–F205, F64; F206, F40–F44, F207–F211, F76; F45, F78, F212, F46, F47, F213.
+**Changes to the deprecation labels.**
+
+- **DEPRECATING.** Existing ad sets keep delivering but cannot be duplicated, and updates are rejected unless the term is removed (see Deprecated options above). Meta's page adds that a DEPRECATING target cannot be used to create or update ad sets, and that an ad set with one is rejected on update unless the target is removed `[M]`.
+- **NON-DELIVERABLE-IN-EXCLUSION.** Meta's page states the rule: such targets cannot be used in targeting exclusions `[M]`. Practical effect: an exclusion list that works for one term can fail for another; fix by removing that term.
+- To check the current or planned status of a targeting object, use the `targeting_option_list` parameter `[M]`.
+
+**Searching for options in the API.** Meta's Targeting Search reference adds these rules `[M]`:
+
+| Task | Rule |
+|---|---|
+| Validate an interest | Interest names can change at any time, so validating by name can fail. Validate with the ID list (`interest_fbid_list`). When no ID list is given, `interest_list` is required; its terms are case sensitive |
+| Interest names | Returned in the language of the locale in language_TERRITORY format; default en_US |
+| Interest search coverage | It does not return every available interest |
+| Behaviours | Retrieved with type `adTargetingCategory` and class `behaviors` |
+| Demographics | `class` accepts life_events, industries, income, family_statuses or user_device, or `demographics` for all; with `adTargetingCategory` the query string `q` is ignored and `class` selects the options. Not offered in every country; results can be empty or different depending on the home country of the token's user |
+| Geography | Use `location_types` rather than `type=adcountry`. `match_country_code` (default false) decides whether a country is matched by code or by name. `electoral_district` is available only in the US |
+| Regions and cities | A city can be targeted by region only when `supports_region` is true; a region with `supports_region` true can be targeted, and `supports_city` true means it has city codes |
+| Metro areas | METRO_AREA targeting is not yet available |
+| Zip codes | Search with type `adgeolocation` and `location_types` set to zip; codes must be full with a country prefix, for example US:92103; the optional `list` parameter (adzipcode) returns Facebook global IDs instead of FIPS codes |
+| Result size | `limit` returns at most 8 results by default. Queries must be UTF-8 |
+| Radius | Request `suggested_radius` to get a radius that reaches enough people (used in 2.12) |
+
+Worked example `[I]`: you validate the interest "Running" by name in March, Meta renames it in April, and the check fails. Validating by the stored ID keeps working because the ID does not change. Always store IDs.
+
+**Default audience choice and related notes.** Meta says the default audience selection in Ads Manager is the option for new customers with specific interests or from a specific location `[M]`. Meta's lookalike help says demographics, interests and behaviours of the source audience are used to find similar people `[M]`.
+
+**Creator video.** A video says Advantage detailed targeting expands reach beyond targeted interests only if Meta believes it improves results `[S]`; this matches Meta's pages.
+
+*Common mistakes.* Validating interests by name; assuming a city can always be targeted by region; expecting METRO_AREA to work.
+
+Sources: F27, F28, F53, F202–F205, F64; F206, F40–F44, F207–F211, F76; F45, F78, F212, F46, F47, F213; F570–F574, F676, F711–F716, F720, F721, F728, F793–F808
 
 ### 2.7 Excluding existing customers, prospecting and retargeting
 
@@ -303,7 +442,14 @@ Sources: F12, F18, F21, F214, F204, F126, F215–F217; F218, F219; T03 structure
 
 **Common mistakes.** Judging whether an Advantage+ ad set is "too broad" from the audience gauge; reading overlap percentages without noting which audience was selected first.
 
-Sources: F4, F103–F105, F114, F62, F220–F223, F193, F194; F224, F225, F43; see [01-system-model](01-system-model.md) 2.10–2.11.
+**Meta's size guidance for delivery.**
+
+Meta's ad targeting page says delivery works best when the audience is between **2 and 10 million people** `[M]`. It also says to use interest targeting only when the audience is at least **2 million** people `[M]`. No Meta page found supports a figure of 1,000 active users as the minimum for best delivery.
+**Conditions:** the pages state the figures without naming the measure; they most likely refer to the estimated audience size shown in Ads Manager `[I]`. As explained above, that estimate is not reliable once Advantage+ products expand the audience: Meta says the estimate then does not show the total of matching Accounts Centre accounts `[M]`. So apply the 2 to 10 million band to original-audience ad sets, not to Advantage+ audience ad sets.
+**Worked example** `[I]`: an interest-targeted ad set shows an estimate of 800,000. Under Meta's wording it is below 2 million, so Meta's guidance points to widening the interest list or location, not to adding more interests.
+The audience meter in Ads Manager shows whether the audience is too specific, too broad or just right `[M]`; it is the gauge described above.
+
+Sources: F4, F103–F105, F114, F62, F220–F223, F193, F194; F224, F225, F43; see [01-system-model](01-system-model.md) 2.10–2.11; F581, F584, F677, F678, F708, F729, F840
 
 ### 2.9 Special ad category limits
 
@@ -317,7 +463,39 @@ Sources: F4, F103–F105, F114, F62, F220–F223, F193, F194; F224, F225, F43; s
 
 **Common mistakes.** Using an old campaign with `CREDIT`; copying an Advantage+ ad set into a special-category campaign; assuming lookalikes remain available.
 
-Sources: F226, F28, F227–F230, F51, F231, F52, F232, F233, F56, F31, F190, F67, F197, F234, F235; F170; F236, F173, F174, F237–F239; T12 policy (special categories).
+**Scope of the category rules.** A Meta Help Centre page states that for advertisers in the US or US territories, and for those showing ads to the US, Canada and certain European countries, age, gender, ZIP or postcode, audience exclusions, lookalikes, saved audiences and some interests are limited or unavailable `[M]` ([source](https://en-gb.facebook.com/business/help/2220749868045706)). The customer-list restriction status and the financial-products dates are not covered by this page.
+
+**Special ad audiences.** These are explained in 2.5; new ones can no longer be created since 25 August 2022 `[M]`. Why this matters now: an old campaign may still show the term; the lookalike advice for special categories (lookalikes limited or unavailable) is the current rule.
+
+**Prescription drugs.** Meta's policy page says `[M]`:
+
+- Promoting prescription drugs is not allowed without authorisation from Meta. Ads that only educate, advocate or give public service announcements about prescription drugs need no authorisation. Ads that promote telehealth services generally need none.
+- Authorisation is open only to online pharmacies, telehealth providers and pharmaceutical manufacturers. Requirements vary by business type. There are two application routes: Meta's internal review, or the LegitScript process. Authorisation can be shared across ad accounts.
+- Authorised ads may only target people in eligible countries (United States, Canada or New Zealand), only in the countries where the advertiser is certified, and only people aged 18 or older. The advertiser must comply with all other policies; the list of allowed examples is not exhaustive.
+
+*Decision it drives.* Check three things before targeting: the country list, the certification countries and a minimum age of 18.
+
+**Online gambling and games.** Meta's gambling page says `[M]`:
+
+- Authorisation is requested in the Authorisations and verifications tab in Meta Business Suite. Advertisers must also declare their intent to advertise there, before targeting a jurisdiction for the first time. A list of unsupported markets is on the Online gambling and games transparency page.
+- Meta does not allow targeting of online gambling and games ads to people under 18.
+- Social casino and free-to-play game ads need no prior authorisation if conditions are met: no chance to win money, coins, gifts or anything of monetary value; no targeting of people under 18; no targeting of prohibited countries (the list is on the transparency page).
+
+**Social issue, election and political ads: authorisation details.** These ads end in the EU (6 October 2025). Meta's page adds `[M]`:
+
+- Advertisers cannot create or edit such ads in the EU; selected advertisers and intergovernmental organisations can run social issue ads that target several countries.
+- Authorisation is only for advertisers who live in and are located in the targeted country when they run ads. Authorisation documents must be issued by the advertiser's local country or state; in selected countries a notarised form is accepted.
+- Ads need a disclaimer naming the entity that paid. An ad without one is paused, disapproved and added to the Ad Library until authorisation is complete. All such ads go into the Ad Library, even before authorisation.
+- Qualifying charitable and humanitarian organisations can run specific social issue ads in the UK and US.
+- Several placements, including Messenger, WhatsApp, right-hand column, Marketplace and search, do not support these ads. Dynamic product ads and boosted ambient live video are the only unsupported formats.
+
+A trade publication adds dates and API details `[P]`: Meta reminded API users on 6 October 2026 to select `ISSUES_ELECTIONS_POLITICS` to get the disclaimer; Meta told developers it would block new US political ads from 27 October to 3 November 2026; and since 9 January 2024 political ads with digitally created or altered content carry the ad-level value `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA`.
+
+**Declaration in the API: history (as reported).** Every API campaign must send `special_ad_categories`. A trade publication, quoting developer documentation, adds that this has been required since 31 March 2020 even if the value is NONE; that `special_ad_category_country` takes two-letter country codes and is required whenever a category is set; and that the requirement began in the US on 4 December 2019, reaching Canada on 3 December 2020 and parts of Europe on 7 December 2021 `[P]`. Ads that belong in a category but were not declared can be rejected `[P]`.
+
+**Location in restricted categories.** The same publication says that in housing, employment and credit categories location targeting must cover at least a 15-mile radius around any chosen point, which rules out ZIP-code targeting `[P]`. Meta's pages, as given above, call postcode and tight location options "limited or unavailable" without a number; this supplies a number but only from a secondary source.
+
+Sources: F226, F28, F227–F230, F51, F231, F52, F232, F233, F56, F31, F190, F67, F197, F234, F235; F170; F236, F173, F174, F237–F239; T12 policy (special categories); F580, F583, F742–F761, F849–F857, F861–F871, F883–F889
 
 ### 2.10 Placement and brand-safety controls
 
@@ -341,6 +519,7 @@ Sources: F240–F254, F2, F255–F264, F218, F219; F265, F266, F37; F267; T03 st
 
 | Date | Change | Where explained |
 |---|---|---|
+| 25 Aug 2022 | New special ad audiences can no longer be created | 2.5, 2.9 |
 | 23 Jan 2024 (from 22 Apr 2024) | Forced detailed-targeting expansion for conversion-type optimisations; `targeting_optimization` restrictions | 2.6 |
 | 7 Oct 2024 | Financial products and services special category added | 2.9 |
 | 14 Jan 2025 | `CREDIT` category deprecated | 2.9 |
@@ -351,14 +530,112 @@ Sources: F240–F254, F2, F255–F264, F218, F219; F265, F266, F37; F267; T03 st
 | 6 Oct 2025 | Social issues, elections and politics ads end in the EU | 2.9 |
 | 8 Oct 2025 (v24.0; applying 6 Jan 2026) | Detailed-targeting consolidation; flagged seeds blocked; `lookalike_spec` type checks; 5% placement soft opt-out | 2.4–2.6, 2.10 |
 | 6 and 15 Jan 2026 | Consolidation takes effect; pre-8 October ad sets with old options stop delivering | 2.6 |
+| 29 Jan 2026 | Threads accounts created after this date must be added manually to the Business Portfolio | 2.13 |
+| March 2026 (reported) | Review said to judge implied meaning of ad copy; a vendor estimates health, wellness and beauty advertisers saw rejection rates 34% higher in Q1 2026 than Q4 2025, and undisclosed AI content about 14% of rejections (estimates; no sample or method given) `[P]` | 2.9 |
 | 30 Apr 2026 | Audience labels on customer file, website and app audiences | 2.4 |
 | 22 Jun 2026 | Comscore Markets replace Nielsen DMA (designated market area) | 2.3 |
 | 29 Jul 2026 (v26.0) | Explicit `advantage_audience` flag required for constrained ad sets | 2.2 |
 | Oct 2026 | Video engagement audience options updated | 2.4 |
+| 6 Oct 2026 | Reminder to API users to use `ISSUES_ELECTIONS_POLITICS` (reported) `[P]` | 2.9 |
 | 19 Oct 2026 | Creative audience pairing | 2.3 |
+| 27 Oct to 3 Nov 2026 | New US political ads blocked (reported) `[P]` | 2.9 |
 | 4 Nov 2026 (v27.0) | Lookalikes lose their own country; device-reach default on for eligible Sales ad sets | 2.3, 2.5 |
+| Not dated | Topic exclusions for Facebook in-stream reels and Facebook Reels ads rolling out in specific regions; content-type exclusions introduced gradually | below |
 
-Sources: F45, F236, F173, F174, F237, F78, F212, F48, F46, F47, F239, F268, F175, F200, F267, F213, F177, F79, F49, F80, F81, F201; F269–F273, F232, F274–F286, F92, F287–F298, F111, F299–F304.
+**Topic exclusions and live-video exclusions.** A **[topic exclusion](14-glossary.md#topic-exclusion)** lets you exclude your ads from appearing next to organic (non-paid) content on a topic. Meta lists four topics: Gaming, News, Politics, and Religion and spirituality, set at ad account level `[M]`. Topic exclusions for Facebook in-stream reels and Facebook Reels ads are rolling out gradually in specific regions only `[M]`. Content-type exclusions are also being introduced gradually and may not be available to you yet `[M]`. You can stop in-stream reels and Facebook Reels ads from appearing in live videos, including current and previously live content, and from appearing in videos published by non-partners `[M]`. You can stop in-stream reels from appearing in organic content within live videos `[M]`.
+
+Meta also says brand suitability controls cannot guarantee that all content and publishers match your standards `[M]`. So a topic exclusion lowers the chance of adjacency; it does not remove it.
+
+What to do: look for the exclusion options at ad account level; if they are missing, your account or region may not yet be in the rollout `[I]`.
+
+Sources: F45, F236, F173, F174, F237, F78, F212, F48, F46, F47, F239, F268, F175, F200, F267, F213, F177, F79, F49, F80, F81, F201; F269–F273, F232, F274–F286, F92, F287–F298, F111, F299–F304; F578, F580, F582, F763–F771, F891
+
+### 2.12 Event and local ads audiences
+
+Meta's Marketing API event-ads guide and two Help pages describe how audiences work for ads for events and for local businesses. Terms used here:
+
+- An **event ad** promotes a Facebook Event, with goals such as event responses or ticket sales.
+- **[Local ads](14-glossary.md#local-ads)** promote a physical business to people near it. They target a radius around a location and reach people by where they live and their most recent location `[M]`.
+
+**Event ads: targeting people connected to a Page or event.**
+
+**What it is.** The `targeting:connections` field lets you target people connected to pages, apps or events `[M]`. For events, the **Connections** field set when creating the ad reaches people who responded to an event from your Page and their friends `[M]`.
+
+**Why the system behaves this way.** A response to an event is a signal that the person, and by social proximity their friends, may care about the event. `[I]`
+
+**Where it appears.** In the ad set's targeting (API field `targeting`); in Ads Manager as the Connections field `[M]`.
+
+**Decisions it drives.**
+- For events at one place, choose the city and set a radius around it `[M]`. Events held in multiple locations should each be a separate event `[M]`. Use the targeting search type `adradiussuggestion` to get a suggested radius `[M]`.
+- Combine Connections targeting with the audiences in 2.4: include "Going" responders or past attendees, or exclude responders to reach people unfamiliar with the event `[M]`.
+- A lookalike built from attendees finds people similar to them `[M]`.
+
+**Event ad set types.** Meta's guide lists these set-ups `[M]`:
+
+| Goal | Campaign objective | Ad set optimisation goal | Notes |
+|---|---|---|---|
+| Event responses (standard event ad) | `EVENT_RESPONSES` | `EVENT_RESPONSES` | Creative object type EVENT; `object_story_spec` holds the `page_id` and the event link |
+| Ticket sales, website clicks | `OUTCOME_TRAFFIC` | `LINK_CLICKS` | The event needs a ticket URL; the Get Tickets button sends people to an external ticket site |
+| Ticket sales, website conversions | `CONVERSIONS` | `OFFSITE_CONVERSIONS` | The ad set must set `promoted_object` with `pixel_id` and `custom_event_type` |
+| Ticket sales on Facebook | (ticket checkout on Facebook) | (not given in the pages read) | Shows a Get Tickets button that opens checkout on Facebook; needs tickets published to the event by a qualified ticketing partner |
+
+Creative details: if the `picture` field is omitted, Facebook scrapes a default image from the event link `[M]`. Carousel event ads use `child_attachments` for each card; `link_data:link` is the URL of the final card and `child_attachments:link` holds the links for the image cards at the start `[M]`. A video event ad's `object_story_spec` contains `page_id` and `video_data` with title, image URL, video ID and call to action `[M]`.
+
+**Local ads: audience and set-up rules.** Meta's guide states `[M]`:
+
+1. Campaign objective: `OUTCOME_AWARENESS`. Ad set optimisation goal: `REACH`. Local ads can use optimised CPM bidding to maximise reach and control frequency.
+2. The ad set creation call needs `name`, `campaign_id`, `billing_event`, `targeting`, `lifetime_budget`, `bid_amount` and `end_time`.
+3. `promoted_object` must include the `page_id` of the advertised business. Local ads can use only posts from that Page as the promoted object: an unpublished Page post must be created for the ad; currently linked Page posts are supported; video Page posts only work with the GET_DIRECTIONS call to action.
+4. Targeting may combine `geo_locations` except countries, and all locations must be in the same country.
+5. Example in the guide: a 10-mile radius around an address, excluding zip code 94040. Custom-location targeting lets you request a suggested radius that reaches enough people around the business.
+
+**Call-to-action rules for local ads `[M]`:**
+
+| Call to action | Rule |
+|---|---|
+| LEARN_MORE | Any link allowed; for all others the link must match the business's Facebook Page URL |
+| GET_DIRECTIONS | Opens a map with directions to the store; the link must be the store's coordinates |
+| CALL_NOW | Opens the phone dialer with the number filled in; a telephone number must be set. The number must start with a plus sign and the country code, and apart from the plus only numeric characters; it must come from the same country as the ad set's targeted locations; the ad set should not target people younger than 18; combine with a mobile targeting option so the device can place a call; with several geotargeted locations all must be in one country |
+| MESSAGE_PAGE | Needs no value; opens the Messenger composer to message the Page |
+
+**Worked example `[I]`.** A dentist's local ad in the US uses CALL_NOW with number +14155550100 (plus sign, country code 1, digits only), targets a 10-mile radius around the clinic, excludes zip 94040, targets adults aged 18 and over on mobile, and uses objective `OUTCOME_AWARENESS` with goal `REACH`. If the number were written (415) 555-0100, it would fail the format rule.
+
+**Common mistakes.** Targeting a country in a local ad; mixing locations from two countries; using a phone number from another country; using a published post rather than an unpublished Page post (the guide states an unpublished post is needed).
+
+Sources: F575, F576, F633, F634, F642–F646, F652–F654, F679, F717–F719, F772–F779, F800, F809–F839, F858, F859
+
+### 2.13 Threads ads audiences
+
+Threads is one of the apps where Meta ads can appear. The Meta page found describes set-up and creative rules for Threads ads but no Threads-only targeting options, so the audience choices are made through the placement and account rules below `[M]`.
+
+**Which ads are delivered on Threads.**
+
+1. The ad set's `publisher_platforms` must include both `instagram` and `threads`. To select the Threads placement `threads_stream` (the Threads Feed), the Instagram stream placement must also be added.
+2. The Threads Feed placement is compatible with awareness, traffic, engagement and sales objectives.
+3. If a Threads account is linked to a matching Instagram account in the Business Portfolio, or is Instagram-backed, that Instagram account must be used for the ad. The Facebook Page name does not appear on a Threads ad.
+4. Threads accounts created after 29 January 2026 are not added to the Business Portfolio automatically; add them manually.
+5. Some Threads Ads updates are not yet available to every advertiser.
+
+*Why this matters for audiences.* Because Threads delivery rides on the Instagram placement, the audience you build for Instagram (2.2–2.6) is the audience that Threads ads reach `[I]`. The pages do not say whether Threads-specific audience data is used.
+
+**Creative rules that decide whether an ad delivers on Threads.**
+
+| Item | Rule |
+|---|---|
+| Formats | Image, video and carousel image |
+| Caption | Up to 1,000 characters; a longer ad is created for Instagram but not delivered on Threads. 80 to 160 characters recommended. Hashtags and URLs cannot be used in the caption |
+| Hashtags | At most 30 per ad |
+| Image width | At least 500 px |
+| Image ratio | 1.91:1 to 9:16 supported; images taller than 4:5 are cropped to 4:5 |
+| Carousel image ratio | 1.91:1 to 9:16 supported; images that are not 1:1 are centre cropped to 1:1 |
+
+The page lists a hashtag limit of 30 and also says hashtags cannot be used in the caption; it does not say where hashtags may go, which is unresolved (section 5).
+
+Worked example `[I]`: a 1080 × 1920 image has ratio 9:16 (0.5625). It is taller than 4:5 (0.8), so it is cropped to 4:5, which at 1080 px width gives 1080 × 1350.
+
+*Common mistakes.* A caption longer than 1,000 characters; forgetting to include Instagram in `publisher_platforms`; expecting the Page name to show.
+
+Sources: F568, F569, F763, F781–F792
 
 ## 3. Practitioner evidence
 
@@ -378,7 +655,16 @@ The evidence amounts to: in the one detailed public test, Advantage+ audience wi
 | Seer, 30 July 2025 | Broad targeting and hyper-narrow segments such as retargeting had the lowest incremental performance; refined mid-funnel audiences the clearest lift; no figures; in six accounts Meta reported 87% incremental against Google Analytics 67% | Agency; six accounts, USD 1.05M | Adds; small sample; not an audience-setting test |
 | Alex Neiman, undated | One creative in three ad sets (no audience, Advantage+ with no seed, Advantage+ with a detailed-interest seed) converged on near-identical CPA within 72 hours | One operator; no figures | Agrees that inputs change little |
 
-Sources: F305–F323.
+**Advantage+ against manual campaigns (2.2, 2.8).** One vendor's account data is the only quantitative comparison found; the other items are structure rules of thumb with no tests. The same dataset appears in two articles dated June 2025 and November 2025.
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Wicked Reports (attribution vendor), June and November 2025 | Advantage+ nCAC rose from USD 257 to USD 528 between May 2024 and May 2025; manual campaigns acquired new customers more cheaply in 2025 than in 2024 | 55,661 Meta campaigns, January to May 2024 against 2025; vertical and region not stated | Meta publishes no comparable figure |
+| Same | Budget share moving toward Advantage+ over manual swung 4% year over year (a swing in share, not absolute spend) | Same data | None |
+| Same | Advantage+ last-click ROAS ran well above first-click ROAS over the last three months, and first-click ROAS fell sharply in May 2025 | Advantage+ campaigns only | Different attribution views of one campaign; Meta states neither |
+| Same, as an opinion | Use Advantage+ for bottom-of-funnel and manual campaigns for top-of-funnel cold traffic, if the trends hold another month | Conditional on the trend | Meta recommends testing Advantage+ audience for almost all campaign types except retargeting; this differs from Meta's advice |
+
+Sources: F305–F323; F625, F626, F734–F740, F948
 
 ### 3.2 Do suggestions change delivery, and how much goes to people already close to the business?
 
@@ -456,17 +742,40 @@ Sources: F359–F361, F313, F362, F363, F316, F364–F379.
 | TrackBee, 6 July 2026 (vendor) | Saturation shows as three signals moving the wrong way together over one to two weeks: 7-day frequency up, CPM up, click-through rate down. If only one ad drops it is creative fatigue; if all ads to one audience soften while the same ads hold elsewhere it is saturation. For prospecting most advertisers keep 7-day frequency under about 2–3; browser pixels commonly miss an estimated 30–60% of sales | Rules of thumb, no test; the check path cites the retired Inspect tool | Meta gives no threshold (01); the Inspect tool is retired |
 | Loomer, Pubcast, July 2026 | Fatigue is likely only with a limited audience or few creative assets; with broad delivery, detailed and lookalike inputs are almost always suggestions | Opinion | Agrees with 2.2 |
 
-Sources: F364, F365, F380–F389.
+**Account structure and frequency (2.8).** Vendor articles give starting points. None shows test data.
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Benly (tool vendor), January 2026 | 2–3 campaigns for startups, 5–8 for mid-market, 10–15+ for enterprise; startup at USD 1,000–10,000 a month: 2–3 campaigns with 2–4 ad sets each; at USD 5,000 a month on one product: one Advantage+ Shopping campaign for most of the budget plus one manual retargeting campaign | Opinion, not tested | Meta states no such counts |
+| Benly, January 2026 | Meta cannot reliably optimise below about 50 conversions per ad set per week; move budget to consolidated campaigns over 2–4 weeks; campaign budget optimisation is the default in the Advantage+ era; name campaigns Objective_Audience_Geography_DateOrVersion | Opinion | The 50-conversion figure is not in Meta's pages read here; consolidation agrees with Meta's advice to combine similar ad sets |
+| Segwise (vendor), 2026 | Maximum ad sets per campaign = weekly budget ÷ (50 × target CPA); if below 1, run one ad set. Example `[I]`: weekly budget USD 2,100, target CPA USD 30, so 50 × 30 = 1,500 and 2,100 ÷ 1,500 = 1.4, so one ad set. Keep a retargeting campaign only if it can reach about 50 results a week on its own budget | Rule of thumb; worked example by the author uses a USD 30 CPA | Not a Meta rule |
+| Segwise, 2026 | Start with two campaigns, add a third only with its own job and enough budget; split by goal, CPA target or budget owner; split by product only when margin or target CPA differ; several ad sets in a scaling campaign only if each does a different job; agencies: one ad account per brand with the same template | Opinion | Not covered by Meta pages |
+| Cropink (vendor blog), March 2026 | Frequency above about 3–4 may signal an audience that is too small; let an ad run 4–7 days before judging; refresh creatives every 2–3 weeks; submit ads 48 hours before launch; review usually within 24 hours but longer at peak seasons; an unnamed study says the average Facebook ad reaches 2.2% of a brand's followers organically; Auction Overlap shows losing auctions to competitors; to fix low delivery switch bid strategy to Highest Value or Lowest Cost | No test data | Meta publishes no frequency threshold (section 5); Meta says to let campaigns exit the learning phase before making changes |
+| Triple Whale (vendor), February 2026 | For Add-to-Cart and Initiate Checkout events, aim for an Event Match Quality of 6 to 8 | Opinion, no sample | Event Match Quality is covered in [02-signals](02-signals.md) |
+| WordStream (vendor), September 2026 | Block specific email domains or phone numbers on lead forms to limit spam leads | Lead forms with Advantage+ targeting | Not a Meta statement |
+
+Sources: F364, F365, F380–F389; F730–F733, F872, F874, F908–F918, F940–F947, F949
 
 ### 3.7 Settings reported by practitioners that no Meta page read confirms
 
 | Who and when | Claim | Status |
 |---|---|---|
 | Practitioner reports, 5–18 May 2026 | Maximum purchase-audience retention raised from 180 to 730 days on 18 May 2026, with existing purchase audiences migrated unless opted out beforehand | Not on any Meta page read; one search snippet says an account's 180-day audience did not change |
-| A vendor, Q1 2026 | Advantage+ audience became the default for new Ads Manager ad sets | Not confirmed; the dated Meta default is the API's, 29 May 2025 |
+| A vendor, Q1 2026 | Advantage+ audience became the default for new Ads Manager ad sets | A Meta page says Advantage+ audience is applied automatically on new campaigns, except in Advantage+ sales campaigns (2.2), but gives no date, so the Q1 2026 timing is not confirmed; the dated Meta default is the API's, 29 May 2025 |
 | A shared screenshot, April 2026 | Screens "Reach new and existing customers" (default) and "Acquire new customers"; and "Reach engaged or non-engaged audiences" | From a shared screenshot, not seen in an account |
 
-Sources: F390, F391, F366, F367, F369, F370, F392.
+**Special categories and policy (2.9, 2.11).** A trade publication (October 2026) summarises Meta documentation, with audits and a vendor's reported rules:
+
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| PPC Land, October 2026, citing developer documentation | Restricted special categories (housing, employment, credit): lookalike audiences, saved audiences, targeting expansion, bid multipliers, location exclusions and detailed-targeting exclusions are unavailable; the system blocks restricted targeting with a hard error, not a warning; age fixed at 18 to 65+ except credit ads in Europe | Secondary summary | Agrees with the list in 2.9; adds bid multipliers and the hard error |
+| PPC Land, citing Jon Loomer (consultant) | Lead forms for financial and employment ads cannot ask for age, gender or location | Opinion by a third party | Not read on a Meta page |
+| PPC Land | The financial products and services category was introduced on 14 January 2025, mandatory for US-based or US-targeting campaigns | Secondary | Disagrees with 2.9, which gives 7 October 2024 for the category being added, 14 January 2025 for CREDIT being deprecated and 21 January 2025 for US requirement; the dates in 2.9 stand |
+| PPC Land | Political ads need identity authorisation, residence in the targeted country and a paid-for-by disclaimer | Secondary | Agrees with Meta's page |
+| Academic audits cited by PPC Land | A June 2025 external evaluation (Imana and colleagues, ACM FAccT) of Meta's Variance Reduction System found racial variance below 10% in all 18 paired tests for housing ads, but reach fell 9.82% and cost per 1,000 people reached rose 12.02%; Meta's voluntary extension to employment and credit ads did not bring variance below 10%. A 2021 audit (Imana, Korolova and Heidemann) found gender skew in Facebook job ad delivery that qualifications could not explain, and none on LinkedIn | Academic studies, second-hand | Background for why category limits exist; no Meta page here cites them |
+| Denote (vendor blog), March 2026 | Advertiser verification required in 38 countries (up from 12 in 2024); Account Health Score below 25 means Restricted Delivery and below 50 longer reviews (recovery up to 90 days); automated Request Review resolves about 35% of false positives within 24 hours; do not duplicate and resubmit a rejected ad (flagged as evasion); age targeting for housing, employment and credit (HEC) ads limited to 18–65+; crypto ads may not target under 25; supplement ads must carry a disclaimer in ad copy; AI-generated or substantially modified visuals or audio must carry a label at submission; run creator content as Partnership Ads; check creator whitelisting consent is no older than 90 days | Opinion, unsourced | Not confirmed by any Meta page read; treat each as unverified |
+
+Sources: F390, F391, F366, F367, F369, F370, F392; F624, F709, F768–F770, F920–F939
 
 ## 4. Field hypotheses (untested)
 
@@ -481,7 +790,7 @@ Everything here is a hypothesis to test in your own account, not advice. Where a
 | Relayed post (Loomer), no dates | Four setups (Advantage+ with no suggestions; with suggestions; custom audience plus Advantage custom audience; country only) gave nearly the same ad performance | Four ad sets, equal budget, 14 days, one creative | Consistent with section 3.2 |
 | Post, January 2024 | An "Advantage detailed targeting" setting expands the interests you specify (skincare extends to cosmetics); copied ad sets may have it on with no visible check | Compare the API `targeting_optimization` value of an original and its copy | Meta's pages say expansion is off by default in the API for supported objectives but forced on for some goals (2.2) |
 | Post, 2025 | "Narrow reach further" lets you set age and gender per ad set but turns the optimisation half off and the ad set stops being Advantage+ | Apply it to a copy and read the campaign label | Meta describes the setting but not the label (section 5) |
-| Post, 2025 | The control that returns an ad set to the original options is named "Switch to original audience options" | Look for it in an ad set | Not on a Meta page read |
+| Post, 2025 | The control that returns an ad set to the original options is named "Switch to original audience options" | Look for it in an ad set | A Meta page gives the same label (2.2) |
 | Post, 2025 | After the May 2025 Advantage+ sales update, exclusions sit under "show other controls" in the audience section | Open the audience section of a new Sales ad set | Not on a Meta page read |
 | Post, no source | Meta has a built-in 25% remarketing share in the Advantage+ setup | Read the audience-segment breakdown of a cold ad set | No Meta page; measured shares in section 3.2 range from 9% to 35% |
 | Posts, 2026 | The "Develop new customers" lifecycle option does not automatically exclude existing customers and custom audiences must be chosen by hand; a second post claims the opposite: it excludes recent buyers dynamically from sales data, Pixel and Conversions API, while uploaded lists are static; the first author says "Get conversions from all audiences" is usually cheaper unless the product is subscription or high repurchase | Run both settings on equal budgets and compare the existing-customer share of results | Unresolved; no Meta page read on this option |
@@ -519,8 +828,21 @@ These are YouTube creators in 2025–2026 (ages given by YouTube as relative tim
 | Creators | Targeting specific postcodes may stop ads serving to tourists in the area | Check location breakdown for visitors | Meta says location includes people who recently spent time there (2.3) |
 | Creator | A client's supplement brand got 70% of purchases from women despite a male gender setting | Check the gender breakdown of purchases | Consistent with gender being a suggestion by default |
 | Creators | Account results: USD 3.69M for 214,000 leads in a year; USD 1M in five months at 3.1x ROAS; USD 5–10M a month across 30 accounts "validating" broad | None; unverifiable | Not evidence |
+| Jon Loomer video "Creative Testing on Meta Ads in 2026" | Custom audiences with expansion enabled reached the targeted custom audience users less than wide-open broad targeting did (own test) | Compare the share of delivery to list members with and without expansion | Not covered by Meta pages |
+| Video "Do Custom Audiences Still Work in Meta Ads 2026?" | Top-of-funnel campaigns should use strict custom audience exclusions to keep frequency below 2; retargeting of website visitors from 7–14 days is "critical"; e-commerce retargeting of 7-day visitors should keep frequency of at least 3 to 5 | Track frequency by campaign type | Meta states no frequency target |
+| Video "Advantage Custom Audiences" | The system models website visitor traits from the past 30 days to reach similar users beyond lists; own tests: expanding 30-day visitors raised conversions 14% with a 5% rise in cost per lead; expanding a 2-year customer list raised conversions 41% but inflated cost per lead 37%; wait until a custom audience campaign is profitable before expansion | Run the same audience with expansion on and off | Meta says Advantage+ custom audience can go beyond the list; the 30-day modelling is not on a Meta page |
+| Video "How Advantage Expansion Targeting Works" | The expansion can be toggled; Advantage detailed targeting expands only if Meta thinks it helps; Advantage lookalike expands beyond the selected percentage depending on objective | Read the toggle in the ad set | Agrees with 2.5 and 2.6 |
+| Video "Inside The Ad Account: How To Do Creative Testing In 2026" | Shopify audiences beat 180-day pixel purchase audiences for customer exclusions; exclude lifetime customers using Klaviyo or Shopify audiences; dedicated retention campaigns for lapsed customers give incremental sales; on broad targeting, 65+ women and 18-year-old men in one ad set reach the right demographics | Compare exclusion sources by match rate and duplicate purchases | Meta states match rules but not which source is better |
+| Video "Meta Ads Case Study: Doubling ROAS in 2 Months" | 10% lookalikes tested alongside 1% lookalikes gave top account performance (ROAS 51); retargeting 14-day visitors with small catalogue ads had USD 0.18 per click and USD 7 CPM; 2% buyer lookalikes with top-10% income zip codes gave USD 0.03 per click | Single-account results; replicate with your own account | Not supported by Meta pages |
+| Video "Advantage+ Audience… 2026" | Advertisers in India can target based on income levels | Open detailed targeting in an India account | Not read on a Meta page |
+| Video "How to Create Product Sets in Meta Advantage+ Catalog Ads" | International advertisers must filter product sets by country to avoid showing foreign audiences the wrong currency symbols | Check currency display per country | Not confirmed on a Meta page |
+| Video "Why We Turned OFF Flexible Ads & Cost Caps in 2026" | Creating region-specific Facebook Pages lets large DTC (direct-to-consumer) brands bypass account page limits when targeting international audiences | Check page limits in an international account | Not confirmed on a Meta page |
+| Video "How to Setup Facebook Catalog Ads (2025)" | Manual catalogue campaigns allow multiple ad sets with separate audiences while Advantage+ shopping campaigns do not | Create each type | Conflicts with another video (see the caution below) |
+| Video "Meta Spends More Budget on Your WORST Ads?" | Frequency above 2.0 indicates middle and bottom-of-funnel targeting; below 2.0 top-of-funnel | Compare against known funnel position | Opinion; not a Meta rule |
 
-Sources: F425–F532 (selected).
+**Caution.** The rows on custom audiences, lookalikes and expansion that end this table are creator opinions or single-account results; none is a controlled test. The conflict between two videos about multiple ad sets in Advantage+ shopping campaigns remains open.
+
+Sources: F425–F532 (selected); F632, F667–F675, F710, F741, F762, F780, F950–F958
 
 ### 4.3 Meta's business assistant `[A]`
 
@@ -528,7 +850,7 @@ Answers from Meta's AI business assistant, asked on 30 November 2026 (no Help Ce
 
 | Who and when | Claim | How to test it | Relation to Meta's statements |
 |---|---|---|---|
-| Meta AI assistant, 30 Nov 2026 | Using "Further limit" turns Advantage+ audience off for the ad set, and the audience section shows Advantage+ as off | Apply it to a copy | Meta's page describes the change but not the label |
+| Meta AI assistant, 30 Nov 2026 | Using "Further limit" turns Advantage+ audience off for the ad set, and the audience section shows Advantage+ as off | Apply it to a copy | Meta's page describes the change; a Meta page gives the label "Switch to original audience options" (2.2) |
 | Same | Account controls override campaign-level controls and suggestions; they can include or exclude countries or country groups, set a minimum age and exclude audiences | Set an account control and try to violate it in a campaign | Meta's pages support the controls applying to all campaigns but do not use the word "override" |
 | Same | The website audience retention list is "typically 180" and engagement sources go to 365, then contradicts itself; Instagram 365; the website audience fills from creation with no backfill; at most five rules per website audience | Create each audience and read the dialog | Meta's developer page gives 1–180 days, prefill on by default and up to 10 rules; the assistant's statements about backfill and five rules are wrong |
 | Same | The 22.6% result came from 15 worldwide A/B tests between April and June 2024 | None | Meta's page describes one advertiser test |
@@ -537,7 +859,7 @@ Answers from Meta's AI business assistant, asked on 30 November 2026 (no Help Ce
 | Same | "Acquire new customers" has the advertiser choose existing-customer custom audiences to exclude; Meta then applies extra treatments that raise reach to new people; the smaller audience may raise cost per result | Set it and read the exclusions it lists | Contradicts the claim of an automatic purchaser exclusion (3.5); unresolved |
 | Same | Minimum age is 13; more identifiers and correct mapping raise the match rate; lookalikes up to 500 per source and several per ad set; Advantage+ lookalike expands beyond the chosen percentage; "Only exclusions" lists cannot target or seed lookalikes | — | Agrees with Meta (2.3–2.5) |
 | Same | Under broad targeting, location, age and gender limits still apply and only the interest part expands | Compare with an ad set where age is a suggestion | True of Advantage+ detailed targeting; not true of Advantage+ audience where age and gender are suggestions (2.2, 2.6) |
-| Same | European privacy rule alignment may affect EU campaigns that use lookalikes | None found | No Meta page read |
+| Same | European privacy rule alignment may affect EU campaigns that use lookalikes | None found | A Meta page says European privacy alignment may affect campaigns targeting the European Region; it does not name lookalikes (2.5) |
 
 Sources: F533–F567 (selected).
 
@@ -546,32 +868,41 @@ Sources: F533–F567 (selected).
 **Not published by Meta (as far as the pages read show)**
 
 - How much of an Advantage+ ad set's spend goes to people matching your suggestions compared with people beyond them. Meta says only that matching people come first.
-- Any measured effect of audience controls, account-level controls or exclusions on CPM or cost per result, and any minimum audience size for delivery (only the advice "several hundred people" for website audiences; one Meta page for tailored campaigns suggests an audience of at least 1 million people, see [03-campaign-structure](03-campaign-structure.md)).
+- Any measured effect of audience controls, account-level controls or exclusions on CPM or cost per result. For audience size, Meta's ad targeting page says delivery works best at 2 to 10 million people and that interest targeting needs at least 2 million, without naming the measure (2.8); other size advice is "several hundred people" for website audiences, and one Meta page for tailored campaigns suggests an audience of at least 1 million people, see [03-campaign-structure](03-campaign-structure.md).
 - A similarity formula for lookalikes, and the value weighting for value-based lookalikes.
 - Numeric thresholds for audience saturation, frequency and overlap; the numbers in circulation are vendor and creator rules of thumb (section 3).
 - Test conditions, dates or method for Meta's claims of 14.8%, 9.7% and 7.2% lower cost per result with Advantage+ audience, and for the 22.6% figure.
 - How language is applied when a person's app language and ad language differ.
 - Match-rate benchmarks for customer lists with disclosed data (only a vendor scale), and the rounding rule behind the match score's half-point steps.
 - Which detailed-targeting options were consolidated on 6 January 2026 (the list of affected options was not read).
+- Which Advantage+ audience settings a saved audience chosen in the search bar becomes (control or suggestion), and whether the 2 to 10 million band and the 2 million interest-targeting minimum apply to Advantage+ audience ad sets, whose estimate is not reliable.
+- The cost-per-result recommendation before publishing "may not yet be available to every advertiser"; no page says who has it or what the recommendations contain beyond broadening the audience and combining ad sets.
+- Leads Centre audiences: the retention window, the refresh rate and whether the lead threshold (more than 20 leads) applies per portfolio or per account.
+- Whether special ad audiences created before 25 August 2022 still deliver, and until when.
+- Threads: no Meta page found describes Threads-specific audience targeting; the pages list a limit of 30 hashtags per ad but also say hashtags cannot be used in the caption, and do not say where hashtags may go.
+- Event and local ads: the optimisation goal for on-Facebook ticket ads is not given in the pages found.
+- Topic exclusions and content-type exclusions: the regions and the end of the rollout are not stated.
 
 **Conflicts that Meta's own pages leave open**
 
 - *Maximum retention.* Instagram and Page engagement: 365 days (Help Centre) against 730 (developer page); Shopping: 180 against 365; website: 1–180 days for the audience field, while the rule syntax allows up to 365 at rule level. Video engagement: no maximum stated. Check the live creation dialog.
-- *Age and gender expansion.* They are suggestions under Advantage+ audience and fences under the original options; whether an ad set that has used "Further limit your audience" still counts as Advantage+ is not stated.
+- *Age and gender expansion.* They are suggestions under Advantage+ audience and fences under the original options; whether an ad set that has used "Further limit your audience" or "Switch to original audience options" still counts as Advantage+ is not stated. Meta's page says unticking "Use as a suggestion" for age only makes age a hard limit.
 - *Suggestion wording.* The Help page says matching people come first and others when likely to help; a practitioner observed new wording on 25 February 2026 that adds reach beyond any custom audience, age, gender and detailed targeting. Which text is current was not settled.
 - *Location expansion.* The Help rule is that nothing is delivered beyond chosen locations unless "Reach more people likely to respond" is ticked; the API has had a location-expansion field since v22.0 (21 January 2025). The default in new ad sets was not observed.
 - *Advantage+ app campaigns.* One Help page says no custom audience selection at creation; another says a custom audience created inside the campaign can be used only as a suggestion.
-- *Special ad categories.* The customer-list restriction (announced for March 2025, then described as "will not proceed" and its certification field cancelled in v23.0); the scope of the category rules (US only, US plus Canada, or US, Canada and certain European countries); and the financial-products category, which is required from 21 January 2025 ("Credit" was deprecated on 14 January 2025).
+- *Special ad categories.* The customer-list restriction (announced for March 2025, then described as "will not proceed" and its certification field cancelled in v23.0); and the financial-products category, which is required from 21 January 2025 ("Credit" was deprecated on 14 January 2025); a trade article gives 14 January 2025 for the category itself, which is not reconciled (3.7).
 - *Lookalike location.* From v27.0 (4 November 2026) a lookalike takes the ad set's location; other API versions follow about 90 days later, date to be confirmed; one search snippet gave 1 September 2026, unconfirmed.
+- *Lookalike size range.* Meta's Leads Centre help page says 1 to 10 percent; section 2.5 gives 1% to 20%. The pages do not explain the difference.
 
 **Waiting for verification**
 
-- The Ads Manager audience creation dialogs, the source grouping in the custom audience dialog, the current Advantage+ audience section and the labels "Switch to original audience options", "Reach new and existing customers" and "Acquire new customers": the observed account was restricted and creation was disabled on 30 November 2026.
-- Practitioner reports that purchase-based audiences can run to 730 days from 18 May 2026 (and that existing audiences were migrated), that "Acquire new customers" adds an automatic exclusion of purchasers from conversion data, that lookalikes are forced into suggestions for some goals, that lookalikes are being phased out, that Advantage+ audience became the Ads Manager default in the first quarter of 2026, and that Meta describes an audience in words and generates detailed targeting options (observed March 2026). None is on a Meta page read.
+- The Ads Manager audience creation dialogs, the source grouping in the custom audience dialog, the current Advantage+ audience section and the labels "Switch to original audience options" (on a Meta page, 2.2, but not seen in the interface), "Reach new and existing customers" and "Acquire new customers": the observed account was restricted and creation was disabled on 30 November 2026.
+- Practitioner reports that purchase-based audiences can run to 730 days from 18 May 2026 (and that existing audiences were migrated), that "Acquire new customers" adds an automatic exclusion of purchasers from conversion data, that lookalikes are forced into suggestions for some goals, that lookalikes are being phased out, that Advantage+ audience became the Ads Manager default in the first quarter of 2026 (a Meta page says it is applied automatically on new campaigns, 2.2, but gives no date), and that Meta describes an audience in words and generates detailed targeting options (observed March 2026). Apart from the default itself, none is on a Meta page read.
 - Meta's own Help Centre statement on the "Acquire new customers" lifecycle option.
-- The body of the v26.0 changelog entry on the explicit `advantage_audience` flag; the Help page on Advantage+ detailed targeting defaults by objective; the Meta page on the lookalike location change (redirected, unread).
-- The effect of European privacy rules on lookalikes (one AI answer only).
+- The full v26.0 changelog entry on the explicit `advantage_audience` flag (a Meta page gives the default rule, 2.2); the Help page on Advantage+ detailed targeting defaults by objective; the Meta page on the lookalike location change (redirected, unread).
+- What Meta means by European "privacy alignment" for lookalikes: one Meta page says campaigns targeting the European Region may be affected but does not name lookalikes; only a Meta AI answer names lower estimated size and higher costs (2.5).
 - Placement and brand-safety screens in Ads Manager (developer pages only).
+- No Meta page confirms a 180-day default exclusion window for Advantage+ app campaigns for Adjust or Singular users; Meta's page says 90 days.
 
 **Evidence gaps**
 
@@ -579,6 +910,7 @@ Sources: F533–F567 (selected).
 - No retargeting-only holdout with a published result: the vendor geo tests cover all of Meta.
 - No measured effect of auction overlap on cost beyond Meta's description, and no data on frequency and saturation by audience size.
 - No evidence that Advantage+ audience performs better or worse for lagged incremental return beyond the vendor data set and single accounts.
+- The vendor figures (Wicked Reports nCAC, Benly, Segwise, Cropink, Denote) have no stated vertical, region or method; Denote's claims about verification countries, Account Health Score tiers and HEC rules have no Meta source.
 
 ## 6. Check yourself
 
@@ -612,6 +944,24 @@ Sources: F533–F567 (selected).
 **10.** Which audience options disappear for a housing campaign, and where is the full policy?
 *Answer:* Advantage+ audience, lookalikes and Advantage+ lookalike, most detailed targeting, audience exclusions, specific genders (age is fixed at 18–65+), postcode and tight location options. The full policy is in [13-policy-privacy](13-policy-privacy.md).
 
+**11.** You edit an old campaign and want a hard age limit but still want Advantage+ audience. What does unticking "Use as a suggestion" for age do, and which control turns Advantage+ audience off?
+*Answer:* Unticking it only turns age from a hint into a hard limit; it does not turn Advantage+ audience off. To return to the original setup, select "Switch to original audience options". `[M]`
+
+**12.** Your Page was deleted. What happens to audiences built on it?
+*Answer:* New ad sets cannot be created with them. This covers engagement custom audiences, associated lookalikes, special ad audiences and saved audiences built on them. `[M]`
+
+**13.** Why should you validate an interest by its ID and not by its name in the API?
+*Answer:* Interest names can change at any time, so validating by name can fail. Validate with the ID list (`interest_fbid_list`). `[M]`
+
+**14.** An interest-targeted ad set shows an estimated audience of 800,000. What does Meta's guidance suggest?
+*Answer:* Meta says delivery works best at 2 to 10 million people, and interest targeting should be used only at 2 million or more. Widen the interest list or location instead of adding more interests. The band is for original-audience ad sets, not Advantage+ audience ad sets. `[M]` `[I]`
+
+**15.** What is a special ad audience, and can you still create one?
+*Answer:* It was an audience made from a source audience for campaigns in a special ad category. New ones can no longer be created since 25 August 2022. `[M]`
+
+**16.** What rules decide whether a Threads ad delivers?
+*Answer:* The ad set's `publisher_platforms` must include both `instagram` and `threads`, and the Instagram stream placement must also be added to select the Threads Feed. A caption over 1,000 characters is created for Instagram but not delivered on Threads. `[M]`
+
 ## 7. Connects to
 
 - [01-system-model](01-system-model.md): the eligibility stage that audience settings control; overlap, saturation and the learning arithmetic that limit how many audiences an account can feed.
@@ -622,4 +972,43 @@ Sources: F533–F567 (selected).
 - [07-catalog-commerce](07-catalog-commerce.md): catalogue audiences, exclusion windows for catalogue ads.
 - [10-measurement](10-measurement.md): incrementality, holdouts, the audience-segment breakdown, why customers who would have bought anyway inflate reported results.
 - [13-policy-privacy](13-policy-privacy.md): special ad categories, flagged audiences, data-source restrictions, Limited Data Use, circumvention rules.
+- [14-glossary](14-glossary.md): definitions of special ad audience, topic exclusion and local ads.
 - [11-diagnostics](11-diagnostics.md) and [12-playbooks](12-playbooks.md): diagnosing a stalled ad set from audience size, exclusions and overlap; applying the tests in section 4.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/05-audiences.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.2, 4.1, 4.3, 5 | The label "Switch to original audience options" came from one 2025 social post `[S]`; no Meta page was read and the current label was not observed | Meta's page "Meta Advantage+ audience" gives the label `[M]`; it was still not seen in the interface | F586 |
+| 2.2 (API view), 5 | The body of the v26.0 entry on the explicit `advantage_audience` flag was not read; the exact rule was not known | A Meta page states the default (1 when age, gender, custom audience inclusion and detailed targeting inclusion are default or omitted) and that other setups error unless the flag is explicit; the full changelog entry is still unread | Meta developer page (link in 2.2) |
+| 2.2, 3.7, 5 | Advantage+ audience as the Ads Manager default (vendor, Q1 2026) was not on any Meta page | A Meta page says Advantage+ audience is applied automatically on new campaigns when available, except in Advantage+ sales campaigns, and on campaigns duplicated with recommended settings; it gives no date `[M]` | F585, F588 |
+| 2.5, 4.3, 5 | European privacy alignment for lookalikes came from one AI answer only; no Meta page was read | One Meta page says European privacy alignment may affect campaigns targeting the European Region; it does not name lookalikes `[M]` | F581 |
+| 2.9, 5 | The scope of the special ad category rules was unclear (US only, US plus Canada, or US, Canada and certain European countries) | A Meta Help Centre page says that for advertisers in the US or US territories, and for those showing ads to the US, Canada and certain European countries, age, gender, ZIP or postcode, audience exclusions, lookalikes, saved audiences and some interests are limited or unavailable `[M]` | Meta Help Centre page (link in 2.9) |
+| 5 (not published by Meta) | No minimum audience size for delivery beyond "several hundred people" for website audiences and one page for tailored campaigns | Meta's ad targeting page says delivery works best at 2 to 10 million people and that interest targeting needs at least 2 million `[M]` | F584, F677 |
+
+**Added**
+
+The table lists dated changes first, then changes Meta's pages show without a date. "Not dated" means no page found gives a start date; read it as "true as of December 2026".
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| 25 August 2022 | New **special ad audiences** (a type of audience once offered for housing, jobs and credit ads) can no longer be created. They are explained in 2.5 and 2.9 | 2.5, 2.9 | `[M]` |
+| 29 January 2026 | Threads accounts created after this date are not linked to the Business Portfolio automatically; they must be added by hand | 2.13 | `[M]` |
+| March 2026 (reported) | A vendor article says an enforcement update made ad review judge the implied meaning of ad copy, not only its literal words. No Meta page found says this | 2.9, 2.11 | `[P]` |
+| 6 October 2026 | Meta reminded API users to select the category `ISSUES_ELECTIONS_POLITICS` so the required disclaimer is added to political ads (as reported by a trade publication) | 2.9 | `[P]` |
+| 27 October to 3 November 2026 | Meta told API developers it would block new US political ads in this window (as reported by a trade publication) | 2.9, 2.11 | `[P]` |
+| Not dated | The "Switch to original audience options" control is now documented by Meta; unticking "Use as a suggestion" for age only makes age a hard limit | 2.2 | `[M]` |
+| Not dated | Ads Manager can predict a high cost per result before you publish and show recommendations | 2.2 | `[M]` |
+| Not dated | Meta now states that European privacy alignment may affect campaigns that target people in the European Region | 2.5, 2.8 | `[M]` |
+| Not dated | Topic exclusions for Facebook in-stream reels and Facebook Reels ads are rolling out gradually in specific regions; content-type exclusions are also introduced gradually | 2.10, 2.11 | `[M]` |
+| Not dated | Audiences built on a deleted Facebook Page cannot be used in new ad sets | 2.4, 2.5 | `[M]` |
+| Not dated | API: ad sets with a DEPRECATING target are rejected on update unless the target is removed; targets marked NON-DELIVERABLE-IN-EXCLUSION cannot be used as exclusions; METRO_AREA geographic targeting is not yet available | 2.6 | `[M]` |
+| Not dated | Threads ads: image ratios from 1.91:1 to 9:16 are supported for images and for carousels; some Threads updates are not yet available to every advertiser | 2.13 | `[M]` |
+
+Sources: F568–F570, F578, F580–F583, F610, F611, F761, F763, F765–F767, F770, F771

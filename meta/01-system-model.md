@@ -1,6 +1,6 @@
 # 01 — The system model: how an ad is chosen, paced and learned
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.1, 2.5, 2.7, 2.10, 2.12, 2.14 to 2.16, 3.3, 3.7, 4, 5 and 6; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This is the second module in the chain. It follows one ad opportunity from "a person opens the app" to "the ad set learns", so that every later module (signals, structure, bidding and budget, audiences, creative, diagnostics) can say which stage of this chain it changes.
 **Read first:** [00-foundations](00-foundations.md) (the campaign / ad set / ad hierarchy and what an objective is).
@@ -51,6 +51,8 @@ Three counting words appear throughout:
 - [**Frequency**](14-glossary.md#frequency): how many times each person saw the ads on average. Precisely, impressions ÷ reach `[M]`.
 - [**CPM**](14-glossary.md#cpm): the cost of 1,000 impressions. Precisely, amount spent ÷ impressions × 1,000. Meta's own wording of the definition is in [00-foundations](00-foundations.md).
 
+Three more terms appear in the later sections. [**Ad volume**](14-glossary.md#ad-volume) is the number of ads running at the same time `[M]` (2.10). A [**rule template**](14-glossary.md#rule-template) is a ready-made automated rule with recommended conditions and actions already filled in `[M]` (2.14). A [**CRM**](14-glossary.md#crm) (customer relationship management) is a system that stores what happens to a lead after the form: called, qualified, sold `[I]` (2.16).
+
 What the module does not claim: Meta publishes the form of the auction calculation only in a 2020 explainer, publishes no weights, no units and no pricing rule, and publishes most of its model-gain figures without a method. Wherever that matters, the text says so and the figure is labelled.
 
 ## 2. Mechanics
@@ -95,7 +97,19 @@ One sentence per stage:
 
 Two cautions about the picture. First, it is a simplification `[I]`: Meta describes pacing as the process that sets the bid for each impression, so stage 5 acts on the bid that enters stage 4, not only after it; Meta says its two aspects, budget pacing and bid pacing, work in tandem and are in practice one process `[M]`. Second, the sequence retrieval → ranking → auction is Meta's description of its ads pipeline; where a source places a different job on a model (for example, saying a model "makes the final ad selection"), section 2.8 and section 5 say which version Meta's own posts support.
 
-Sources: F1–F9; F10, F11; F12; F13, F14.
+**What happens when you change something.** The chain above does not change when you edit an ad. What Meta's pages add sits around it, not inside it: how Ads Manager and the API (application programming interface, the way software talks to Meta) treat an edit.
+
+**Levels of an account.** The campaign level holds the ad objective, the overall goal. The ad set level holds the audience (demographics, interests, behaviours or custom audiences), the placements (where ads appear) and the budget (daily or lifetime) `[M]`. Meta puts the schedule at ad set level too (2.14).
+
+**Editing: what Meta says about publishing.** When you edit a published campaign, ad set or ad, the new version replaces the old one. Edits become active only when you click Publish; clicking Close instead saves them as a draft to publish later, and drafts are highlighted in green in the main table `[M]`. An ad can look active (a blue toggle is on) while your edits are still unpublished, so confirm that you published `[M]`. Meta states three limits: published changes cannot be reversed; there is no way to separate metrics from before and after an edit; and the text, images or video of a boosted post cannot be edited once the post has been reviewed and published as an ad `[M]`.
+
+What the reader should do differently `[I]`: because results cannot be split at the moment of an edit, write down the date and time of each edit yourself, and use the "Last significant edit" column described in 2.7 to see which edits reset learning. Check performance before editing, as Meta advises `[M]`. Editing can also change the opportunity score (section 2.12) `[M]`.
+
+**Merging by language.** Meta says you can combine ad sets by setting several languages in a single ad set instead of one ad set per language `[M]`. The reason is fragmentation, explained in 2.10: fewer ad sets means more results per ad set.
+
+**API rules that touch the chain.** Meta says it may audit your Marketing API activity at any time, and that API changes are versioned with change windows of 90 days `[M]`. Suggested bids refresh within a few hours and depend on what competitors bid `[M]`, so a bid read in the morning may be stale by afternoon `[I]`. Meta also asks that ad objects you no longer need be moved from archived to deleted `[M]`.
+
+Sources: F1–F9; F10, F11; F12; F13, F14; F506–F508, F511, F512, F520–F524, F526, F531, F633–F643.
 
 ### 2.2 The auction and total value
 
@@ -197,13 +211,13 @@ That is everything Meta's pages say. The rule that sets the price a winner pays 
 
 **What the background note would imply, using the 2.2 example `[I]`, valid only if the VCG-type rule holds and only as arithmetic.** Ad B's total value is 0.26 and Ad A's is 0.22. Ad B would still beat A with any bid for which 0.020 × bid + 0.02 is at least 0.22, that is bid ≥ USD 10.00. So B would pay as if it had bid USD 10, not USD 12 `[I]`. Meta charges usually on impressions unless another billing basis (for example link clicks) was chosen at creation, and the cost per result goal strategy requires impression billing (see [00-foundations](00-foundations.md) and [04-bidding-budget](04-bidding-budget.md)); which billing event applies to each optimisation goal in Ads Manager is not documented in the pages read (section 5), so this is not a statement about your invoice.
 
-**How the charge reaches your bill (Meta's Help Centre).** You are usually charged based on delivery `[M]`. The payment method added with your first ad sets the payment schedule. Two funding modes exist: automatic billing (you are charged when you reach a payment threshold) and available funds (you add money in advance, with an optional auto-reload). Meta charges leftover accrued costs on the monthly bill date, and charges nothing on that date if there are no outstanding costs or the accrued costs are below USD 1.00. If an ad credit is active, charging works differently and the threshold may not appear as usual. Meta may add location fees for ads delivered in specific regions, to cover digital service taxes, on top of delivery charges. The final bill can exceed a single ad's budget because it includes charges for all ads and location fees. Meta may also apply a daily spending limit, limits on adding funds and payment thresholds; the linked articles on those controls were not read. To check charges, use the "Amount spent" column in Ads Manager, or Billing and payments for the full activity `[M]`.
+**How the charge reaches your bill (Meta's Help Centre).** You are usually charged based on delivery `[M]`. The payment method added with your first ad sets the payment schedule. Two funding modes exist: automatic billing (you are charged when you reach a payment threshold) and available funds (you add money in advance, with an optional auto-reload). Meta charges leftover accrued costs on the monthly bill date, and charges nothing on that date if there are no outstanding costs or the accrued costs are below USD 1.00. If an ad credit is active, charging works differently and the threshold may not appear as usual. Meta may add location fees for ads delivered in specific regions, to cover digital service taxes, on top of delivery charges. The final bill can exceed a single ad's budget because it includes charges for all ads and location fees. Meta may also apply a daily spending limit, limits on adding funds and payment thresholds. A Meta page says the daily spending limit is set by Meta and is different from the payment threshold, that ads can pause if the daily spending limit is hit, and that payment thresholds do not apply to available-funds accounts `[M]`. The limit amounts and how they are set are not published, and the linked articles on limits on adding funds were not read. To check charges, use the "Amount spent" column in Ads Manager, or Billing and payments for the full activity `[M]`.
 
 **Decision it drives.** Enter the maximum you are truly willing to pay rather than a tactical, lowered number (Meta's advice); expect the amount charged per result to be set by the auction, not equal to your bid.
 
 **Common mistakes.** Assuming you pay your bid; assuming a "second-price" rule as a documented fact; confusing the budget (an amount allocated, a cost control), the amount spent (approximate total spent) and the amount added (money added to available funds) `[M]`.
 
-Sources: F2, F20, F39–F53; F54 (AI answer); F55 (S, unsourced); rulings (K); F56; F57.
+Sources: F2, F20, F39–F53; F54 (AI answer); F55 (S, unsourced); rulings (K); F56; F57; F666.
 
 ### 2.6 Pacing and daily spend
 
@@ -290,17 +304,19 @@ Pausing for less than seven days is not listed `[M]`. For the magnitude-dependen
 
 **Shops ads (Meta's storefront ads): a separate case.** An ad set is learning limited for Shops ads if it has fewer than 17 purchases through the website and 5 through Meta after 7 days; learning completes at 17 website purchases and 5 Meta purchases `[M]`.
 
+**Conversion Leads campaigns: a different window.** For Conversion Leads campaigns (lead ads optimised on CRM outcomes), Meta describes a separate learning phase of 2–4 weeks after funnel analysis, before training finishes, and says to wait for it to end before turning on the optimisation if performance looks poor `[M]`. The 50-results rule does not apply to them; see 2.16.
+
 **What Meta says about cost.** In its peak-season post of 2026-10-21, Meta said ad sets below roughly 50 conversions a week ran about 28% more expensive per purchase; the post publishes no method, period, vertical or sample size `[M, 2026-10-21]`. Meta gives a formula in the same post for the number of ad sets a budget can support (2.10) and recommends grouping changes so one learning phase is used instead of several, and measuring a stable setup with an A/B test or Conversion Lift study rather than by reading results after each change `[M, 2026-10-21]`. A vendor reported the opposite direction in its own data (ad sets still in learning had about 10% lower acquisition cost than those that had exited, with no sample size) `[P]`; Meta's statement is the authority and the data point is unexplained (section 3).
 
-**Where you see it.** The Delivery column (Learning, Learning limited, Active; also Preparing after passing review and Processing after changes, where Processing normally takes a few minutes and up to 8 hours for some updates); a "Last significant edit" column; an "Optimisation events" column (Columns → Customise columns → Optimisation events) to compare results with the date of the last significant edit `[M]`. The learning tooltips and any learning-status column were not observed in the account used for this knowledge base on 2026-11-30, because every campaign was off, and no learning-status column was found in Customise columns `(UI)`, so product text here comes from the Help Centre.
+**Where you see it.** The Delivery column (Learning, Learning limited, Active; also Preparing after passing review and Processing after changes, where Processing normally takes a few minutes and up to 8 hours for some updates); a "Last significant edit" column; an "Optimisation events" column to compare results with the date of the last significant edit: open Columns, choose Customise columns, tick Optimisation events and click Apply. If your columns are customised, add the Last significant edit and Results columns by hand to see results since the last edit `[M]`. When a low bid or cost control is the cause of Learning limited, hovering over the status shows a tooltip that says so `[M]`. This tooltip was not observed in the account used for this knowledge base on 2026-11-30, because every campaign was off, and no learning-status column was found in Customise columns `(UI)`, so product text here comes from the Help Centre.
 
-**Decisions it drives.** Meta's recommendations: wait to edit an ad set until it is out of learning, because edits during learning reset it and delay optimisation; avoid unnecessary edits and make edits only when you have reason to believe they will improve performance; use realistic budgets, since a small or inflated budget gives the system an inaccurate picture; avoid frequent budget changes; and do not try to avoid learning completely, since testing new creative and strategy is essential `[M]`.
+**Decisions it drives.** Meta's recommendations: wait to edit an ad set until it is out of learning, because edits during learning reset it and delay optimisation; avoid unnecessary edits and make edits only when you have reason to believe they will improve performance; use realistic budgets, since a small or inflated budget gives the system an inaccurate picture; avoid frequent budget changes; and do not try to avoid learning completely, since testing new creative and strategy is essential `[M]`. Meta words the balance as giving the system "enough opportunity to learn about each ad" `[M]`.
 
-**What is unknown.** Whether earlier data is discarded when an ad set re-enters learning (Meta says the status resets, not what happens to the data); whether the 7-day window is strict (Meta says "usually"); Meta's exact current wording for non-purchase goals; whether adding a new ad to an active ad set always restarts learning; the exact point at which a budget change becomes significant.
+**What is unknown.** Whether earlier data is discarded when an ad set re-enters learning (Meta says the status resets, not what happens to the data); whether the 7-day window is strict (Meta says "usually"); Meta's exact current wording for non-purchase goals; whether adding a new ad to an active ad set always restarts learning; the exact point at which a budget change becomes significant; whether budget scheduling resets learning (only an AI assistant answers, and says it does not, see 4.2; Meta's list of significant edits does not name it).
 
 **Common mistakes.** Editing during learning; confusing "Learning limited" with an error or a penalty; expecting 50 results from a budget that cannot pay for them (cases A and B); applying the Shops thresholds (17 and 5) to all ad sets or the 50 threshold to Shops ads; counting results from before the last significant edit.
 
-Sources: F86–F119; changelog (none changes learning); F120, F121.
+Sources: F86–F119; changelog (none changes learning); F120, F121; F517, F538–F562, F568, F611.
 
 ### 2.8 The ranking stack: retrieval, ranking and the models behind them
 
@@ -408,21 +424,30 @@ Sources: F232–F243; F244–F248; official#S45 (dated note, no fact row).
 
 **Meta's thresholds.** Meta publishes no numeric threshold for auction overlap rate; it says in its guidance that overlap can be diagnosed through Opportunity score recommendations in Account overview or an automated rule `[M]`. The "keep overlap below 20%" figure is not on any Meta page read (section 4).
 
-**Reducing it, per Meta.** Consolidate campaigns across fewer ad accounts; combine similar ad sets and their budgets; turn off overlapping ad sets, especially learning-limited or lowest-result ones, and move their budget to the active ad set so optimisation events stay similar or higher `[M]`. Automated rules can notify you or combine ad sets when audience fragmentation is detected `[M]`.
+**Reducing it, per Meta.** Consolidate campaigns across fewer ad accounts; combine similar ad sets and their budgets; turn off overlapping ad sets, especially learning-limited or lowest-result ones, and move their budget to the active ad set so optimisation events stay similar or higher `[M]`.
+
+**Rule templates for overlap and fragmentation.** Meta also offers rule templates: ready-made automated rules with recommended conditions and actions already filled in (2.14). You can still build a custom rule by choosing conditions in a form. For overlap and fragmentation there are two:
+
+| Template | What the rule can do | Notification-only option |
+|---|---|---|
+| Reduce audience fragmentation | Combine ad sets, audiences and budgets automatically. When ad sets are combined, the best-performing ad set is kept and expanded, and it takes over the audiences and budgets of the ones turned off. | Yes: set it to send a notification when fragmentation is detected |
+| Reduce auction overlap | Turn off overlapping ad sets and raise the budget on the remaining ones. Ad sets that compete with each other and get no results are permanently paused. | Yes: set it to send a notification when ad sets are competing |
+
+Two limits from Meta: overlapping ad sets that are all performing well are not paused, and automatic changes happen only if the advertiser chooses to allow them `[M]`. An automated rule can notify you or combine ad sets when audience fragmentation is detected, and the overlap template can also pause ad sets; the word "permanently" matters because a pause you did not make is hard to notice `[M]` `[I]`. What to do differently: start with the notification-only option, and check the notified ad sets in Ads Manager before allowing automatic changes, since Meta says you are notified even when changes are automatic `[M]`.
 
 **Fragmentation: three forms.** In an official Meta video, audience fragmentation is several ad sets with similar audiences competing; creative fragmentation is different images or messages for similar audiences, which dilute impact and make learning harder; budget fragmentation is spend spread over so many ad sets that each lacks adequate budget `[E]`. Meta's fix: combine ad sets with similar audiences, creatives or budgets `[E]`. Too many ad sets means each gets fewer chances to learn and fewer results, so they stay longer in learning `[M]`. Meta's position is to consolidate: fewer ad sets, each with enough conversions `[M]`. Ad sets still need to be separate for some purposes (by product or audience, use value rules (bid rules for chosen audiences, placements or conversion locations), value optimisation or Advantage+ catalogue ads; by location, use item-based local inventory, omnichannel ads or conversion location value rules); for reporting by audience, use breakdowns rather than separate ad sets `[E]` `[M]`.
 
 **Worked example: how many ad sets can a budget support?** Meta's formula, from its 2026-10-21 peak-season post: weekly budget ÷ (cost per result × 50) = the largest number of ad sets that budget can support, so that each can reach about 50 results a week `[M]`. With a weekly budget of USD 1,400 (USD 200 a day) and a cost per result of USD 25: 1,400 ÷ (25 × 50) = 1,400 ÷ 1,250 = 1.12, so one ad set. With a weekly budget of USD 5,000: 5,000 ÷ 1,250 = 4, so four ad sets `[I]`. Meta says to run it on your own account before peak season.
 
-**Ad volume.** Meta gives no recommended number of ads per ad set. Its guidance is to decrease ads per ad set while keeping creative diverse, since one ad can hold up to ten creative assets, and to use multiple text optimisation and dynamic creative instead of several ads for text and creative variants. Its stated reason: too many active ads means each ad delivers less often, fewer ads exit learning and more budget is spent before optimisation. The hard limit is 50 ads per ad set `[M]`. Inside an ad set, the system shows the ad most likely to achieve the lowest cost per optimisation event for the given person, so ads are not delivered equal numbers of times; over time it gives the better ads more delivery `[M]`. Meta also cites Nielsen research that more than 50% of auction outcomes can be attributed to visually diverse creative, and recommends diversifying settings, characters, emotions and product benefits (a cited figure; the Nielsen source was not checked) `[M]`. All specific ad-count numbers you may see (2–3, 3–10, 6, 20+) are opinions (section 3).
+**Ad volume.** Meta gives no recommended number of ads per ad set. Its guidance is to decrease ads per ad set while keeping creative diverse, since one ad can hold up to ten creative assets, and to use multiple text optimisation and dynamic creative instead of several ads for text and creative variants. Its stated reason: too many active ads means each ad delivers less often, fewer ads exit learning and more budget is spent before optimisation. Meta says multiple text optimisation in one ad is usually more effective than several ads without it, and that dynamic creative finds the best creative per person within one ad `[M]`. Other ways Meta lists to need fewer ads: asset customisation, which picks the best assets per placement; catalogue ads with a language and country feed, which cover several languages and countries; shop location features, which customise ads for many physical shops; and Meta's industry-specific solutions, which let you promote a whole catalogue with fewer ads `[M]`. Combining ad sets and campaigns is also Meta's suggested fix for slow results, and a larger audience gives more people a chance to complete the optimisation event `[M]`. The hard limit is 50 ads per ad set `[M]`. A separate wording limits ad volume per Page: Meta says to monitor active ad volume and not exceed the limit per Page for ads that are running or in review. A Meta page gives that limit by spend: 250 ads for Pages spending under USD 100K in their highest-spending calendar month, 1,000 under USD 1M, 5,000 under USD 10M and 20,000 at USD 10M or more, applying globally regardless of industry `[M]`. No page read says how the per-Page limit relates to the limit of 50 ads per ad set, so both stand. Inside an ad set, the system shows the ad most likely to achieve the lowest cost per optimisation event for the given person, so ads are not delivered equal numbers of times; over time it gives the better ads more delivery `[M]`. Meta also cites Nielsen research that more than 50% of auction outcomes can be attributed to visually diverse creative, and recommends diversifying settings, characters, emotions and product benefits (a cited figure; the Nielsen source was not checked) `[M]`. All specific ad-count numbers you may see (2–3, 3–10, 6, 20+) are opinions (section 3).
 
-**Where you see it.** Opportunity score recommendations (2.12), the automated rule "Reduce auction overlap" (named by a practitioner), the Audiences overlap tool, and the Delivery status. First-time impression ratio and auction overlap rate were not found as columns in the account observed on 2026-11-30 `(UI)`; the older Inspect tool is retired (2.11).
+**Where you see it.** Opportunity score recommendations (2.12), the rule templates "Reduce audience fragmentation" and "Reduce auction overlap" (2.14), the Audiences overlap tool, and the Delivery status. First-time impression ratio and auction overlap rate were not found as columns in the account observed on 2026-11-30 `(UI)`; the older Inspect tool is retired (2.11).
 
 **Decision it drives.** How many ad sets to run, whether to merge them, how many ads to put in one ad set. Structure in depth: [03-campaign-structure](03-campaign-structure.md).
 
 **Common mistakes.** Believing your own ad sets bid against each other; keeping a "20% overlap" rule; splitting an audience into many ad sets merely to report by audience; running more ad sets than the budget can feed with 50 results a week each.
 
-Sources: F249–F270, F116, F271; F272–F276; official (limit of 50 ads per ad set per rulings, T3); F91, F93, F255.
+Sources: F249–F270, F116, F271; F272–F276; official (limit of 50 ads per ad set per rulings, T3); F91, F93, F255; F513–F516, F531, F563, F577–F583, F626, F644–F653, F665.
 
 ### 2.11 Audience saturation, frequency, first-time impression ratio and the breakdown effect
 
@@ -462,6 +487,8 @@ Sources: F277–F281, F78, F80, F282–F299; F300–F302; F303, F304; T0 rulings
 
 **How points work.** Each recommendation's point value depends on business type, objective, characteristics, budget allocation and experiment results; recommendations include best practices and also errors and warnings (formatting, missing information, policy violations) `[M]`. Meta's example: a score of 60 can rise 35 points by fixing audience fragmentation and 5 points by enabling Advantage+ placements, giving up to 100 if both are applied `[M]`. Meta does not publish the full list of recommendations, their point values or how estimated impact is calculated (section 5).
 
+**Per account.** Meta's developer documentation says the score is 0–100 per ad account and reflects how optimised the account is; recommendations carry point values and raise the score when applied `[M]`.
+
 **Where you see it.** In Account overview, on the Campaigns tab and when creating an ad `[M]`; with a restricted account the observed screen showed "We can't calculate a score when your account is restricted", and Meta says the score does not appear if the ad account has an error `(UI, 2026-11-30)` `[M]`. For software, Meta's developer documentation (2026-11-03) describes recommendation stages (before creation, while creating, for active objects) and returns fields such as the score, points lift per recommendation, a lift estimate (for example "Up to 8% lower cost per result") and the level (ad set, campaign or ad account); the lift estimate for eligible campaigns uses a new data source from 2026-05-04 `[M]`.
 
 **Update timing: Meta's pages differ.** An older Help Centre page says the score may not update in near real time and that a campaign with several errors gets no points until all errors are fixed; the 2026-11-03 developer documentation says the score is refreshed near real time after changes and after applying recommendations. Both are Meta pages; the developer page is newer and they are not reconciled `[M]`. Consolidation and fragmentation recommendations ("combine ad sets") and creative fatigue recommendations appear through the score when eligible `[M]`.
@@ -470,7 +497,7 @@ Sources: F277–F281, F78, F80, F282–F299; F300–F302; F303, F304; T0 rulings
 
 **Decision it drives.** Treat recommendations as hypotheses; check them against your objective and measurement before accepting; do not optimise for the number. **Common mistakes.** Reading the score as a performance grade; switching off a campaign because the score is low; expecting 100 to be reachable when some recommendations are dismissed or inapplicable.
 
-Sources: F305–F313, F260, F314–F319; F320; F321.
+Sources: F305–F313, F260, F314–F319; F320; F321; F667.
 
 ### 2.13 What moves CPM
 
@@ -494,6 +521,52 @@ CPM was defined in section 1 (cost of 1,000 impressions) and is an outcome of ma
 **Where you see it.** The CPM column; breakdowns by placement, time and delivery (2.11). **Decision it drives.** Optimise for cost per result or return, not for a low CPM; remove self-imposed restrictions before chasing a cheaper audience. **Common mistakes.** Judging a conversion ad set by its CPM; turning off the placement with the highest cost per result; reading earnings figures as your own CPM trend.
 
 Sources: F322–F324, F81, F325, F326; F327, F328; F329–F331.
+
+### 2.14 Automated rule templates
+
+**What a rule template is.** An automated rule runs a check on your ads and then takes an action, for example notify you or turn something off. You can build one yourself by choosing conditions in a form (a custom rule), or start from a **rule template** that already contains recommended conditions and actions `[M]`. Templates can apply across the whole ad account `[M]`. Meta says templates exist to help spend budget more efficiently and exit the learning phase sooner `[M]`.
+
+**The templates for overlap and fragmentation.** The two known templates, Reduce audience fragmentation and Reduce auction overlap, are in the table in 2.10. Each can instead only notify `[M]`.
+
+**When a rule can disturb delivery.** Meta says changes from a template happen automatically only if the advertiser allows it, and that you are still notified so you can check them in Ads Manager `[M]`. The pages read do not say whether a combined or turned-off ad set counts as a significant edit. What follows is reasoning, not a Meta statement `[I]`: the kept ad set receives other ad sets' audiences and budgets, and Meta's own list of significant edits (2.7) names any targeting change and, depending on size, the budget, so a combine step could put the kept ad set back into learning. Treat that as a risk to test, not a fact.
+
+What Meta does say about edit types for review: changes to bid amount, budget or ad set schedule do not affect review status `[M]`. That is about review, not learning. The ad set schedule sets when ads run through start and end dates and time-of-day scheduling `[M]`.
+
+**Common mistakes.** Turning on automatic combining without first running the notification-only version; assuming "permanently paused" can be undone by the rule; reading the lack of review as the lack of a learning reset `[I]`.
+
+Sources: F515, F516, F577–F580, F585–F591, F626.
+
+### 2.15 Review of social issues, elections or politics ads
+
+**How all ads are reviewed.** All ads are reviewed by the ad review system before they are shown on Facebook or Instagram. The system relies mainly on automated technology; teams build it and sometimes review ads by hand `[M]`. Review can cover an ad's images, video, text and targeting, plus its landing page. Advertisers must follow the Community Standards (all content) and the Meta Advertising Standards (paid ads) `[M]`.
+
+**Which edits send an ad back to review.** Changing the creative (image, text, link, video) triggers review; changing targeting triggers review; changing the optimisation goal or billing event may trigger it `[M]`. Bid amount, budget and ad set schedule changes do not `[M]`. Meta's help page adds only that some edits cause another review `[M]`.
+
+What review does to delivery: an ad that enters review while Paused stays Paused afterwards; otherwise it becomes Active `[M]`. So an edit that triggers review can interrupt delivery while the ad waits, and this is separate from a learning reset, although creative and targeting edits trigger both `[I]`. The pages read give no review duration.
+
+**Ads that need authorisation.** Ads about elections or politics need authorisation and a "Paid for by" disclaimer when the content includes: advocacy for a politician, candidate or party; grassroots advocacy that calls people to contact an elected official or sign a petition aimed at one; or information about voting such as when and where `[M]`. Ads about social issues need authorisation and a disclaimer when they discuss, debate or advocate on social issues, in certain countries `[M]`; the pages read do not list the countries or issues. Ads mainly selling a product or promoting a service may not need either, but this exemption does not cover products or services that mention politicians, parties, elections or legislation `[M]`.
+
+Link to the learning phase: changing the disclaimer on these ads counts as a significant edit and re-enters learning (2.7). Authorisation itself is outside this module.
+
+Sources: F585, F594–F607, F654–F656.
+
+### 2.16 Follow-up steps after a CRM integration
+
+A **CRM** (customer relationship management) system stores what happens to a lead after the form: called, qualified, sold. A Conversion Leads campaign tells Meta's delivery system which leads turned into outcomes, so it can optimise toward better leads, not only more leads `[I]`.
+
+**What Meta says to check after setup.**
+
+1. When the integration completes, a confirmation modal appears. After that, no further work is needed unless the system finds a data issue `[M]`.
+2. Conversion events must occur within 28 days of lead generation and have a conversion rate of 1–40% `[M]`. A rate near zero gives too few outcomes to learn from; a very high rate gives no contrast between good and poor leads `[I]`.
+3. You need at least as many days of good data as your lead conversion window `[M]`. Example `[I]`: with a 28-day window, you need at least 28 days of good data.
+4. After the funnel analysis, a learning phase of 2–4 weeks follows before training finishes. If performance is poor, wait for it to end before enabling the optimisation `[M]`.
+5. Enable Conversion Leads optimisation in the Optimization and Delivery menu in Ads Manager `[M]`. The ad account must have access to the Meta Pixel; add accounts under Connected Assets in Business Settings to give it `[M]`.
+6. Changing the pixel after this step restarts training `[M]`.
+
+What the reader should do differently: do not judge a Conversion Leads campaign by the standard 50-result rule; allow 2–4 weeks and keep the pixel fixed `[I]`.
+
+Sources: F509, F510, F538, F539, F608–F610, F612–F614.
+
 
 ## 3. Practitioner evidence
 
@@ -540,7 +613,7 @@ Sources: F332–F337 (Push Delivery); cluster 4 academic note (arXiv 2106.09503)
 | Creator videos with screens shown (named in the video sources read for this knowledge base) | Account share of spend in learning is read in Account Overview; one account spent USD 50,000 over 7 days with 24% in learning; rebuilds or seasonal changes push the share to 50–70%; an ad set launched 18 February reached 50 purchases on 11 March; a new ad set at 13 of 50 purchases swung daily cost per purchase (USD 20, 40, 80) while ROAS stayed near 3.5 | Screens shown by the creators; single accounts | Not in section 2; illustrate that cost per result is volatile during learning, consistent with Meta |
 | Client partner via PPC Land, 2026-04 | Agents with write access can trigger repeated learning resets through frequent edits | Secondhand LinkedIn post | Follows from the significant-edit list; no data |
 
-Sources: F338–F342, F120, F121, F343–F345; F346–F350; F351–F362; F98.
+Sources: F338–F342, F120, F121, F343–F345; F346–F350; F351–F362; F98; F568.
 
 ### 3.4 The ranking stack
 
@@ -587,7 +660,7 @@ Sources: F363–F365, F382–F390; F391, F360, F392.
 | Meta via B&T partner content, 2025-12 | 8% median decrease for large advertisers who adopted recommendations | Vendor-bias, partner content | As above |
 | Meta test as reported | 7–9% average CPA improvement for AI optimisations and a combined score plus streamlined Advantage+ setup | No sample size; the two sources describe the test differently | As above |
 | flyadeal case (vendor partner content) | ROAS up 11.5 times and purchases up 7.5 times after adopting Advantage+ audience and placement recommendations | No baseline | Single case |
-| Loomer | The score is account-level at the top of the table view; applying every recommendation should give 100, but the full list is not published | Opinion | Meta's pages say the score appears in Account overview and Campaigns and covers campaigns, ad sets and ads; the account-level claim is not on a Meta page read |
+| Loomer | The score is account-level at the top of the table view; applying every recommendation should give 100, but the full list is not published | Opinion | Meta's pages say the score appears in Account overview and Campaigns and covers campaigns, ad sets and ads; Meta's developer documentation agrees that the score is per ad account (2.12) |
 | Hunch (vendor) | The score measures alignment with Meta best practices, not results | Vendor | Agrees with Meta |
 
 The three cost reductions (5%, 12%, 8%) come from different dates, are relayed by press and have no published method; do not average or compare them.
@@ -659,6 +732,10 @@ Everything in 4.1 is `[S]`: social posts and creator videos, without disclosed d
 | Creator video | Meta support calls the mechanism an "exploratory algorithm" delivering broadly until exit | Not testable | Second-hand; no Meta page read says so |
 | Creator video | Spending USD 700 of USD 1,000 daily on testing with ad-set-level budgets (ABO) and USD 300 on scaling with a campaign-level budget (CBO) destabilises the account | Compare account ROAS before and after moving test spend | Opinion |
 | Creator video | At USD 30–50 a day and a USD 20–30 CPM an ad set gets only about 1,000–1,500 impressions a day; running 5–20 ads at that budget leaves too few impressions per ad; spend of at least USD 100 a day is more competitive; low-budget accounts lose auctions to higher bidders | Compute impressions = budget ÷ CPM × 1,000 | The creator states 1,000–1,500 impressions a day; our arithmetic on the stated inputs gives USD 30 ÷ 30 × 1,000 = 1,000 to USD 50 ÷ 20 × 1,000 = 2,500 `[I]`, so the stated range is narrower than the inputs allow; the direction (few impressions per ad) follows from the arithmetic |
+| Creator video on learning limited (2026) | Every new ad set enters learning; about 50 events within 7 days of the last significant edit; learning limited if Meta predicts it will not reach 50; causes are small budgets, narrow audiences, infrequent events | Compare the Delivery column with Optimisation events | Agrees with Meta's help pages (the 7-day window is "usually") |
+| Creator video on the learning mistake (2026) | About 50 conversions per ad set per week; splitting budget across 20–30 campaigns can leave ad sets learning limited | Count weekly results per ad set; merge ad sets and compare | Threshold agrees; the 20–30 campaign figure is an account observation |
+| Same video | Keep 20% or less of budget in learning; the account overview shows the share spent in learning over the last 7 days | Read the share in Account overview weekly | Not on a Meta page read; see also the account-share-of-spend row in 3.3 |
+| Creator video on Advantage+ shopping (2026) | Unticking full Advantage+ targeting and placement options may change learning and lengthen it | Compare time to exit with and without the options | No Meta page read says this |
 
 **The ranking stack and platform change**
 
@@ -695,11 +772,27 @@ Everything in 4.1 is `[S]`: social posts and creator videos, without disclosed d
 | X post, no source | Performance drops 40% after four or more impressions per user | Track conversion rate by frequency band | No Meta number; Meta only defines creative fatigue relative to your own past cost (2.11) |
 | Creator videos (Madgicx, sells an ads tool) | Historical average CPA does not predict what the next block of spend will buy; use marginal cost; a low historical cost may come from the system stopping delivery after an easy-to-convert group is exhausted; a budget change can make one row look better while the total gets worse; the effect "does not prove Meta is right" about where it spends, so choose the level that controls the budget and turn suspicion into a test | Hold out a placement or ad for a week and compare total results | Agrees with Meta's evaluation rule and with the worked example in 2.11; the vendor sells an ads tool |
 
+**Budget scheduling**
+
+| Who, when | Hypothesis | How one could test it | Versus section 2 |
+|---|---|---|---|
+| Creator videos (2026) | Budget scheduling lets you plan budget increases at campaign level (CBO) or ad set level (ABO), with initial budgets and incremental increases over days; good for high-urgency windows | Run a scheduled uplift on one ad set and note delivery and learning status | Partly supported; Meta pages read here do not describe scheduling |
+| Same series | Scheduled budget may be spent during unpredictable drops in account performance | Compare spend against results across the window | No platform statement found |
+| Creator video on Advantage+ (2026) | Advantage+ budget delivery can spend 150% or more of the daily budget between 1 a.m. and 2 a.m. with no conversions | Check the hourly breakdown | Account observation; module 2.6 covers spending above daily budget |
+
+**Other claims**
+
+| Who, when | Hypothesis | How one could test it | Versus section 2 |
+|---|---|---|---|
+| Creator video on event match quality (2026) | Scores of six or below throttle delivery in competitive auctions; the same video also says below seven loses priority | Raise the score and compare delivery | The video contradicts itself; verify on a Meta page |
+| Creator video on audiences (2026) | Advantage+ audience expands beyond the selected parameters; original targeting restricts delivery strictly to the manual choices | Compare delivery with expansion on and off | Original options fix location, age, gender and exclusions, but Meta expands detailed targeting and lookalikes for many goals; both are true under different conditions |
+| Creator videos | Auction is the main buying type; bidding strategies include highest volume or highest value | n/a | Agrees with Meta's page saying most advertisers use auction |
+
 **Dated item**
 
 - 2024-09-15, Ben Heath post: Meta was rolling out an Opportunity Score in Account Overview `[S]`; not confirmed by a Meta page read (the 2025 rollouts are in 3.7).
 
-Sources: F440–F448, F55, F449–F451, F348, F452, F350, F408, F453–F458, F332–F337; F459–F461, F440, F462, F441, F463, F442, F464–F469, F444–F447, F450, F470, F451, F408, F453–F458, F471–F475; F427, F428, F439, F476, F351–F362, F429, F477, F430, F433.
+Sources: F440–F448, F55, F449–F451, F348, F452, F350, F408, F453–F458, F332–F337; F459–F461, F440, F462, F441, F463, F442, F464–F469, F444–F447, F450, F470, F451, F408, F453–F458, F471–F475; F427, F428, F439, F476, F351–F362, F429, F477, F430, F433; F28, F32, F33, F63, F65–F72, F88, F89, F154, F155, F157, F158, F532–F537, F569–F576, F592, F593, F629, F660–F664.
 
 ### 4.2 AI-assistant answers `[A]`
 
@@ -720,8 +813,11 @@ Answers from Meta's AI business assistant, asked on 2026-11-30, and from creator
 | Ranking stack | Lattice predicts the estimated action rate per person; GEM is the retrieval and ranking model and stands for "Generalized Entity Matching"; Andromeda is the personalisation system | Contradicted by Meta's engineering on all three roles and on the GEM name; follow Meta's posts (2.8) |
 | Opportunity score | Near-real-time refresh; no score for a restricted account | Matches the 2026-11-03 developer documentation and the observed screen |
 | Breakdown effect | First answer: a split of results into segments; follow-up: Meta's definition (citing article 770303663944673); numbers for day 4 (Facebook 1.10, Instagram 1.02) and day 10 (5.30, 2.70) | The first answer is wrong; the day-4 and day-10 figures are not in the Meta article as read |
+| Learning and budget scheduling (asked December 2026) | Budget scheduling does not trigger a new learning phase | Meta's list of significant edits does not name budget scheduling; unconfirmed. How to test: schedule an increase, then check the Last significant edit column |
+| Budget scheduling (asked December 2026) | Works only with daily budgets; the 75% daily flexibility applies to the higher scheduled budget | Unconfirmed; no Meta page read. How to test: try a lifetime-budget ad set and read the daily spend cap |
+| Buying type (asked December 2026) | Buying type (Auction or Reservation) is fixed at creation | Unconfirmed. How to test: try to edit it on a live campaign |
 
-Sources: F478, F479, F54, F480–F484; F485–F487, F483, F488–F491, F484, F492–F503.
+Sources: F478, F479, F54, F480–F484; F485–F487, F483, F488–F491, F484, F492–F503; F567, F657, F658, F659.
 
 ## 5. What is not known
 
@@ -731,16 +827,18 @@ Sources: F478, F479, F54, F480–F484; F485–F487, F483, F488–F491, F484, F49
 |---|---|
 | Auction | The weights and units of bid, estimated action rate and ad quality; how ad quality becomes a number; how the estimated action rate is modelled for each optimisation goal; the value of the price floor; the rule that sets the price a winner pays (only the background note in 2.5 exists, and it is `[K]`/`[A]`); the billing event Ads Manager applies to each optimisation goal (the default, impressions, is documented) |
 | Meta's wording | An older Meta page says the auction uses several factors "equally" rather than the highest bid alone; the 2026 pages repeat the total-value wording without "equally". It is loose wording, not a weighting, and is not used as one here |
-| Pacing | Which pacing type each bid strategy uses; how close is "very close" for Paced Auction Bid; which accounts already have the 75% daily flexibility (the rollout is gradual); the detail of Meta's daily spending limit (the linked article was not read); where accelerated delivery appears in Ads Manager |
-| Learning | Whether earlier data is discarded when an ad set re-enters learning; whether the 7-day window is strict; Meta's exact current wording for non-purchase goals; the magnitude at which a budget or bid change becomes significant; whether adding an ad to an active ad set always restarts learning; any independent test of learning effects; the learning tooltips and a learning-status column (not observed on 2026-11-30 because every campaign in the observed account was off); the `learning_stage_info` field in the Marketing API (unchecked) |
+| Pacing | Which pacing type each bid strategy uses; how close is "very close" for Paced Auction Bid; which accounts already have the 75% daily flexibility (the rollout is gradual); the amounts of Meta's daily spending limit and how they are set (what a Meta page says is in 2.5); where accelerated delivery appears in Ads Manager |
+| Learning | Whether earlier data is discarded when an ad set re-enters learning; whether the 7-day window is strict; Meta's exact current wording for non-purchase goals; the magnitude at which a budget or bid change becomes significant; whether adding an ad to an active ad set always restarts learning; any independent test of learning effects; a learning-status column and the learning tooltips beyond the one for a low bid or cost control (not observed on 2026-11-30 because every campaign in the observed account was off); whether budget scheduling resets learning; the `learning_stage_info` field in the Marketing API (unchecked) |
 | CPM | No Meta data on what drives an advertiser's CPM; how Meta's "average price per ad" relates to an advertiser's CPM; current CPM benchmarks (only vendor data) |
 | Ranking stack | The method, baseline and period behind most gain figures; any advertiser-level or independent evidence for Andromeda, GEM, Lattice or the Adaptive Ranking Model; whether GEM contributes to candidate retrieval (Meta's engineering says it is not used directly at serving time); whether Lattice makes final ad selection (only `[S]` and `[P]` sources say so); full architecture details (several of Meta's posts and papers were read only in part); the Q2 and Q3 2026 earnings transcripts (not read; their figures reach the sources read through trade press) |
 | Diagnostics | Whether moving a ranking changes delivery (no test found); the cut-offs between below average, average and above average; whether the "Creative diversity" column is a live diagnostic |
-| Opportunity score | The full list of recommendations, their point values and how the estimated impact is calculated; any effect measured with a stated method; whether the score is per account or per campaign (Meta's pages say it covers campaigns, ad sets and ads; a practitioner says account-level) |
-| Overlap and volume | The overlap level at which harm occurs; whether consolidating ad sets improves results (anecdotes only); the effect of Andromeda on fragmentation; a number of ads per ad set (Meta gives only the limit of 50); the text of the "Reduce auction overlap" rule; Meta's own overlap example in the Help Centre lists percentages that could not be reconciled from the recorded figures, so it is not reproduced here |
+| Opportunity score | The full list of recommendations, their point values and how the estimated impact is calculated; any effect measured with a stated method |
+| Overlap and volume | The overlap level at which harm occurs; whether consolidating ad sets improves results (anecdotes only); the effect of Andromeda on fragmentation; a recommended number of ads per ad set (Meta gives only the limit of 50, and a per-Page limit by spend, see 2.10); how the per-Page limit relates to the 50; the full text and conditions of the "Reduce auction overlap" rule (what it does is in 2.10); whether a combine or turn-off by a rule template counts as a significant edit and re-enters learning; Meta's own overlap example in the Help Centre lists percentages that could not be reconciled from the recorded figures, so it is not reproduced here |
 | Saturation | Numeric thresholds for first-time impression ratio or frequency on conversion goals; Meta's statement on frequency caps for conversion-optimised delivery; whether saturation charts exist in the current Ads Manager (Meta's article was inaccessible; none was observed); how large the breakdown effect is in practice (Meta's example is an illustration, and three sentences of the page were truncated in the record) |
+| Review and authorisation | How long ad review takes; which countries and which social issues need authorisation (the pages read do not list them) |
+| Dates of changes | When each change in 2.1, 2.7, 2.10 and 2.14 to 2.16 took effect: the pages state no date, except one that gives 2026-07-01 for the Meta Business Agent message category of WhatsApp pricing `[M]` |
 
-Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F299; F10, F136, F146, F150; F504, F244–F248, F300, F320, F301.
+Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F299; F10, F136, F146, F150; F504, F244–F248, F300, F320, F301; F665–F668.
 
 ### 5.2 Unresolved conflicts that matter to a learner
 
@@ -767,6 +865,7 @@ Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F
 | Pacing by bid strategy | Meta: each strategy uses a different pacing type | AI assistant: highest volume has budget pacing only `[A]` | Unverified |
 | Overlap rule | Meta: only the highest total value from one advertiser enters `[M]` | 2021 creator videos: "bidding against yourself" `[S]` | Meta's rule applies; the videos predate the current stack |
 | Account structure | Meta: consolidate `[M]` | Social opinion: structure matters less `[S]`; an advertiser: consolidation brings reach without impact `[P]` | No independent test; consolidation is Meta's position |
+| Event Match Quality threshold | One creator video: scores of six or below throttle delivery in competitive auctions `[S]` | The same video: below seven loses priority `[S]` | The video contradicts itself; verify on a Meta page (signals are in [02-signals](02-signals.md)) |
 
 **Settled in this module (not conflicts):** the daily budget flexibility is 75% (the "25%" is the pre-October-2025 figure); the Shops ads thresholds are a separate case from the general 50; GEM, Lattice and Andromeda roles follow Meta's engineering posts; the 10-billion-ads-per-second figure is a kernel benchmark; the "user value" term and the VCG claim are not Meta's published wording.
 
@@ -810,6 +909,24 @@ No. They are Meta-reported, mostly without baseline or method, over different pe
 **10. An ad's conversion rate ranking is below average, yet it meets its cost-per-result goal. What do you do, and are the diagnostics auction inputs?**
 Meta says diagnostics are for diagnosing under-performing ads; if the ad meets its objectives they may not be needed, and a below-average ranking can be acceptable. They are reports on past performance and are not inputs to the auction `[M]`.
 
+**11. You edited an ad set and the ad shows a blue active toggle. What must you confirm, and what can you not do afterwards?**
+A: Confirm that you clicked Publish, because edits take effect only then. Clicking Close saves a draft, shown in green in the main table. Published changes cannot be reversed, and metrics from before and after an edit cannot be separated.
+
+**12. Which edits send an ad back to review, and which do not?**
+A: Changes to creative (image, text, link, video) and to targeting trigger review. Changes to the optimisation goal or billing event may. Changes to bid amount, budget or ad set schedule do not.
+
+**13. Why should you start with the notification-only version of the "Reduce audience fragmentation" or "Reduce auction overlap" templates?**
+A: Automatic changes happen only if you allow them, and the overlap rule can permanently pause ad sets, which is hard to notice. Check the notified ad sets in Ads Manager first. Whether a combine step resets learning is not known.
+
+**14. How should you judge a Conversion Leads campaign that performs poorly early on?**
+A: Not by the 50-result rule. After funnel analysis, a learning phase of 2–4 weeks follows. Wait for it to end before enabling the optimisation, and keep the pixel fixed, because changing it restarts training.
+
+**15. What conditions does Meta give for conversion events after a CRM integration?**
+A: Events must occur within 28 days of lead generation and have a conversion rate of 1–40%. You also need at least as many days of good data as your lead conversion window.
+
+**16. What does Meta say about ad volume, and how does it compare with the 50 ads per ad set?**
+A: Meta says to monitor active ad volume and not exceed the limit per Page for ads running or in review, and a Meta page gives that per-Page limit as 250 to 20,000 ads, depending on the Page's highest monthly spend. The 50 is a limit per ad set. They may be two different limits; no page says how they relate.
+
 ## 7. Connects to
 
 - [02-signals](02-signals.md): the estimated action rate and the learning phase run on the conversion events you send; this module says why quality and completeness matter, that module says how to achieve them.
@@ -818,3 +935,36 @@ Meta says diagnostics are for diagnosing under-performing ads; if the ad meets i
 - [06-creative](06-creative.md): ad quality (2.4), creative fatigue (2.11) and the ad-volume guidance (2.10) set what creative has to do for delivery.
 - [10-measurement](10-measurement.md): results, attribution and the breakdown effect (2.11) determine what you can safely conclude from the numbers; Conversion Lift and A/B tests are the check Meta recommends.
 - [11-diagnostics](11-diagnostics.md): the learning statuses, relevance diagnostics, saturation indicators and the opportunity score (2.7, 2.9, 2.11, 2.12) are the instruments for diagnosing a stalled account.
+- [08-leads-messaging](08-leads-messaging.md): Conversion Leads and the follow-up steps after a CRM integration (2.7, 2.16) are applied there.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/01-system-model.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.5 | Meta may apply a daily spending limit, limits on adding funds and payment thresholds; "the linked articles on those controls were not read" | A Meta page says the daily spending limit is set by Meta and is different from the payment threshold, that ads can pause if it is hit, and that payment thresholds do not apply to available-funds accounts; the amounts are not published | F666 |
+| 2.7 | The learning tooltips were not observed, so product text comes from the Help Centre | A Meta page describes one tooltip (low bid or cost control as the cause of Learning limited); still not observed in the account | F558 |
+| 2.10 | Automated rules can notify you or combine ad sets when audience fragmentation is detected | Rule templates can also turn off overlapping ad sets and raise budget on the rest; ad sets that compete and get no results are permanently paused | F580, F590 |
+| 2.10 | The automated rule "Reduce auction overlap" was named by a practitioner | It is a rule template described on a Meta page | F590 |
+| 3.7 | "the account-level claim is not on a Meta page read" | Meta's developer documentation says the score is 0–100 per ad account | F667 |
+| 5.1 pacing | "the detail of Meta's daily spending limit (the linked article was not read)" | What the page says is in 2.5; the amounts and how they are set are not known | F666 |
+| 5.1 learning | "the learning tooltips and a learning-status column" not observed | The tooltip for a low bid or cost control is described on a Meta page; the status column and other tooltips are still not observed | F558 |
+| 5.1 opportunity score | "whether the score is per account or per campaign" | Per ad account | F667 |
+| 5.1 overlap and volume | "the text of the 'Reduce auction overlap' rule"; "a number of ads per ad set (Meta gives only the limit of 50)" | What the rule does is in 2.10; a per-Page limit of 250 to 20,000 ads by spend is given on a Meta page, and how it relates to the 50 is not stated | F590, F665 |
+
+**Added** (nothing earlier is replaced). None of the pages states a date for these changes, so each row is true as of the December 2026 reading.
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| Not stated (read December 2026) | Meta's developer pages list the edits that send an ad back into review (creative, targeting, and in some cases optimisation goal or billing event). Changes to bid amount, budget or ad set schedule do not. | 2.7 (which edits reset learning) and 2.15 (review) | `[M]` |
+| Not stated (read December 2026) | A rule template can now combine ad sets, audiences and budgets automatically, or turn off overlapping ad sets, if the advertiser allows it. | 2.10 and 2.14 | `[M]` |
+| Not stated (read December 2026) | Ads Manager highlights unpublished drafts in green in the main table. Edits take effect only after Publish. | 2.7 and 2.1 | `[M]` |
+| Not stated (read December 2026) | After a CRM (customer relationship management) integration, Meta lists follow-up conditions: events within 28 days of the lead and a 1–40% conversion rate. | 2.16 | `[M]` |
+| Not stated (read December 2026) | Meta tells API users to move ad objects they no longer need from archived to deleted, and says suggested bids refresh within a few hours. | 2.1 and 2.14 | `[M]` |
+
+Sources: F505–F508, F585, F609.

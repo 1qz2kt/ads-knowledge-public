@@ -1,6 +1,6 @@
 # 02 — Signals: how conversion data reaches Meta
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2, 2.3, 2.5 to 2.8, 2.10, 2.11, 2.14, 2.15, 2.17, 2.19, 3, 4, 5, 6 and 7; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This is the third module in the chain. Module 01 showed that every auction depends on a prediction of what a person will do and that the prediction learns from outcomes. This module covers how those outcomes, the "signals", get from your website, app, shop or CRM to Meta, and what makes them good or bad.
 **Read first:** [00-foundations](00-foundations.md) (campaigns, ad sets, objectives, results) and [01-system-model](01-system-model.md) (auction, estimated action rate, learning phase).
@@ -66,6 +66,14 @@ Definitions moved from the opening story, in plain words first:
 - [**Deduplication**](14-glossary.md#deduplication). In plain words, recognising that two messages describe one action and keeping only one. Precisely, the process by which Meta discards a later copy when the event name and the event ID match and both arrive within 48 hours `[M]`.
 - [**Event coverage**](14-glossary.md#event-coverage). In plain words, how much of what the Pixel sees the server also sends. Precisely, the ratio of Conversions API events to unique Pixel browser events for the same event; Meta's target is 75% `[M]`.
 
+**Gateways and attribution.**
+
+- [**Parameter Builder**](14-glossary.md#parameter-builder). In plain words, a ready-made library that builds the click and browser identifiers and the hashed customer details for you. Precisely, an open-source library (client-side JavaScript; server-side PHP, Java, Python, Node.js and Ruby) that builds `fbc`, `fbp` and the client IP address and normalises and hashes customer information `[M]`.
+- [**Signals Gateway**](14-glossary.md#signals-gateway). In plain words, a gateway you run between your site and Meta. Precisely, a gateway you run that receives events from your site, can filter and route them, and sends them on to destinations such as Meta `[M]`.
+- [**Data pipeline**](14-glossary.md#data-pipeline). In plain words, the route one set of events takes inside the gateway. Precisely, one or more data sources, optional filters and one or more data destinations `[M]`.
+- [**Conversions API Gateway**](14-glossary.md#conversions-api-gateway). In plain words, one of the two Gateway products. Precisely, one of the two Gateway Products; an instance can be upgraded from it to the Signals Gateway `[M]`.
+- [**AppendAttribution**](14-glossary.md#appendattribution). In plain words, a message that passes your own attribution result back to Meta. Precisely, a Conversions API event named exactly `AppendAttribution`, which your own attribution pipeline sends after an original event such as a Purchase or an Install `[M]`.
+
 **Measurement under privacy limits.**
 
 - [**Aggregated Event Measurement**](14-glossary.md#aggregated-event-measurement) (AEM). In plain words, Meta's privacy method for measuring conversions from people on iPhones that have opted out of tracking. Precisely, a protocol for web and app events from iOS 14 and later devices (tied to the iOS 14.5 tracking prompt) in which identifiers are removed, differential privacy is added and data are aggregated across users `[M]`.
@@ -112,7 +120,7 @@ Sources: F1–F6; F4, F5; F7–F13; rulings C4 (T1); module 01.
 
 **Automatic events.** A Help Centre note dated 2026-08-03 says AI identifies standard events such as purchases or leads on the website without code; the toggle is in Events Manager → Datasets → the dataset → Settings → Event setup; for new Pixels set up through Google Tag Manager, a screen after setup asks whether to enable them; detected events can be reviewed or switched off `[M]`. Automatic events are deduplicated against manually set events, Meta recommends keeping them on, and they count in the Pixel Overview tab as total events received `[M]`. Trade press quoting Meta reports that Automatic Events is enabled by default for Pixels added to a business portfolio on or after 3 August 2026 `[P]`; the Meta page read does not confirm this for all new Pixels (section 3 gives the practitioner quotation of 3 August 2026, section 5 the gap).
 
-**Automatic page and product information.** A separate setting, "Automatically include more detailed page and product info", was announced on 2026-04-15. Meta's own announcement text was not available; what is known comes from trade press quoting Meta (section 3 and section 5).
+**Automatic page and product information.** A separate setting, "Automatically include more detailed page and product info", was announced on 2026-04-15. Meta's own announcement text was not available; what is known comes from trade press quoting Meta (section 3 and section 5). Meta's Pixel settings screen in Events Manager states that the toggle lets AI identify and send extra page details, reviews and pricing with Pixel data, and sits beside a second toggle, "Measure conversions on customer devices" `[M]` (seen on the screen; no public page found).
 
 **Tools to check it.** Meta Ads Data Advisor (renamed from Meta Pixel Helper; page updated 2026-10-06) is a free Chrome and Edge extension that shows how many Pixel events fired on a page, checks Pixel and Conversions API installation, and flags missing `content_ids`, `value` and `currency` `[M]`.
 
@@ -120,7 +128,56 @@ Sources: F1–F6; F4, F5; F7–F13; rulings C4 (T1); module 01.
 
 **Common mistakes.** Installing the Pixel on some pages only; adding events both by hand and through a codeless tool without checking the result (section 4); sending a Purchase event without `value` and `currency`.
 
-Sources: F14–F25; F26; F27, F28.
+**The Signals Gateway Pixel, installed beside the Meta Pixel.**
+
+**What it is.** The Signals Gateway Pixel is a second script for the same website. It is separate from the Meta Pixel and is the browser-side source for a [**Signals Gateway**](14-glossary.md#signals-gateway) instance (a gateway you run; section 2.19 explains the product). A native Meta Pixel itself can be installed in two ways: through Custom HTML tags, or through a Meta-provided Google Tag Manager (GTM) template `[M]`.
+
+**Why two scripts.** The gateway script sends events to your own gateway instance, so the gateway can filter and route them before anything reaches Meta `[I]`. The two scripts must therefore describe the same events: the track commands of the Meta Pixel (`fbq`) and of the Signals Gateway Pixel (`cbq`) must match `[M]`.
+
+**Where each value comes from.** The installation instructions are on the Setup guide tab of the Signals Gateway Pixel settings, which lists the Pixel ID, the Pixel host and the Pixel script URL `[M]`. The code goes at the bottom of the page header, just above the closing `</head>` tag, on every page `[M]`. In a Custom HTML setup you add it below the existing Meta Pixel code inside each tag that already has the Meta Pixel `[M]`.
+
+**Steps for the GTM template route `[M]`.** Meta's page says the GTM steps reflect that product as it was when the page was published and may be out of date.
+
+1. Add the Meta Signals Gateway Pixel template to your GTM workspace from the template gallery.
+2. On the template's Permissions tab, set "Allowed URL match patterns" so that it matches the Signals Gateway Pixel script URL from the Setup guide.
+3. Create the tags (section 2.10 shows how each Facebook Pixel tag gets a matching Signals Gateway Pixel tag).
+4. Use GTM Preview mode to check that the pixel loads on the site before publishing.
+5. Publish the container. Publishing is what starts data flowing from the Signals Gateway Pixel.
+
+**Checking it: the Signals Gateway Pixel Helper `[M]`.** This is a separate Chrome extension from the Chrome Web Store, not Meta Ads Data Advisor. A blue icon with a badge means the page has Signals Gateway Pixels, and the badge counts them. A yellow caution sign means the event has one of the issues the page lists. Meta's advice: if the same event is sent with different custom data parameters, combine them into one pixel event.
+
+**Decision it drives.** Whether you add a gateway script at all (only if you run a gateway) and whether you use Custom HTML or the GTM template.
+
+**Common mistakes.** Putting the gateway script on some pages only; making the `fbq` and `cbq` calls differ in event name or parameters; forgetting to publish the GTM container after Preview looks correct.
+
+**Installing the Pixel by hand for ads that show product media.** The setup route above says to install the base code and set up events by hand or with a partner. For ads that show products from a catalogue, Meta's pages add a checklist `[M]`:
+
+1. Install the Meta Pixel and set up the required events and parameters. To add events and parameters during setup, choose manual installation in Events Manager; the options chosen produce a code snippet, which you paste into the pixel base code on each relevant page. If the Pixel is already on the site, check that the correct standard events and parameters exist; adding missing ones may need a developer to edit the existing code on each relevant page.
+2. Connect the Pixel to a product catalogue. Ads then show catalogue products automatically to people who interacted with the business's website or app.
+3. Make each product's **content ID** ([glossary](14-glossary.md#content-id)) equal the content ID in the Pixel events code on your site. Without that equality an event cannot be tied to a product.
+
+App-based ads that show product media have their own list of required app SDK events `[M]`. Section 2.3 gives the catalogue match rate that shows whether step 3 worked.
+
+**Landing page view optimisation.**
+
+**What it is.** A [**landing page view**](14-glossary.md#landing-page-view) optimisation goal tells delivery to find people whose click leads to a loaded page, rather than to any click. Meta says delivery may prioritise higher-quality clicks for this goal `[M]`.
+
+**When Meta recommends it `[M]`.**
+
+| Situation | What Meta says |
+|---|---|
+| You want more traffic to specific pages of your website | Landing page view optimisation is recommended over link click optimisation |
+| A conversion ad set gets too few conversions per week | Landing page view optimisation can be an effective alternative (Meta gives no number for "too few" in the pages read) |
+| You have not yet set up lower-funnel events such as purchases with the Pixel | It also suits that case |
+| The ad format leads to a Facebook Page or a video (Offers, Messenger) | Set the goal to maximise Page visits, not landing page views |
+
+Eligible advertisers can receive landing page view recommendations through **opportunity score** (Meta's score of suggested improvements for an ad account) `[M]`.
+
+**Why the system behaves this way.** A conversion goal needs enough conversion events to learn from (module 01); when events are scarce, a goal that fires much more often still gives delivery something to learn from `[I]`. The cost is that a loaded page is a weaker sign of interest than a purchase `[I]`.
+
+**Common mistake.** Choosing landing page views for a destination that is not a web page, where Meta's own advice is the Page visits goal.
+
+Sources: F14–F25; F26; F27, F28; F827, F828, F837–F850, F852, F853, F856–F866, F919, F982, F1007
 
 ### 2.3 Standard events and their parameters
 
@@ -157,7 +214,7 @@ The shared parameters, usable on standard and custom events `[M]`:
 | `predicted_ltv`, `status` | predicted lifetime value; registration status |
 | `delivery_category` | in_store, curbside or home_delivery |
 
-Custom properties (your own keys) can be added to events to define audiences; key values used for audiences must contain no spaces `[M]`. The server side adds `net_revenue` (the margin value of a conversion), `order_id`, and vertical parameters for travel, hotel, vehicle and real estate with fixed allowed values `[M]`.
+Custom properties (your own keys) can be added to events to define audiences; key values used for audiences must contain no spaces `[M]`. `net_revenue` (the margin value of a conversion) can be sent from the Pixel or the server side (see below); the server side also adds `order_id` and vertical parameters for travel, hotel, vehicle and real estate with fixed allowed values `[M]`.
 
 **Why the system behaves this way.** A standard event has a fixed name and meaning, so Meta can treat "Purchase" the same way across advertisers and offer it as an optimisation event; a custom event means whatever you decide, so Meta cannot interpret it without help. (Whether Meta's models predict standard events better than custom ones is an AI-assistant claim only; see section 4.) `value` and `currency` exist so that Meta can optimise for how much a conversion is worth, not only how many there are (see [04-bidding-budget](04-bidding-budget.md)); `content_ids` and `contents` exist so that catalogue ads can connect an event to a product (see [07-catalog-commerce](07-catalog-commerce.md)).
 
@@ -167,7 +224,68 @@ Custom properties (your own keys) can be added to events to define audiences; ke
 
 **Common mistakes.** Omitting `value` or `currency` on Purchase; sending `content_ids` without a matching `content_type`; reading ViewContent as proof the person saw a product.
 
-Sources: F29–F46, F15–F17, F47–F53; F54–F62.
+**Profit value: `net_revenue` on the Pixel as well as on the API.**
+
+**What it is.** `net_revenue` is the margin value of a conversion. Profit values for website conversions can be shared through the Pixel too: you add `net_revenue` as an extra parameter to the Purchase event you already send, either in real time or through Google Tag Manager `[M]`. Through the Conversions API you add the same field to the existing Purchase event next to `value` and `currency` `[M]`.
+
+**Rules that are easy to miss `[M]`.**
+- There is no separate currency field for `net_revenue`. The Purchase event's `currency` applies to both `value` and `net_revenue`, so both numbers must be in the same currency.
+- The field takes a number, the profit value.
+- Sending profit does not replace an existing Conversions API integration; the field is added to the event already sent.
+- If changing the event payload is too much work, a per-product profit value can be set in the catalogue instead.
+- To check, open Events Manager, choose View event parameters, and confirm `net_revenue` appears among the received parameters.
+- Completing the integration and being ready for testing takes around one week.
+
+**Worked example `[I]`.** A shop sells a jacket for USD 80.00 and, by its own accounting, keeps USD 22.50 after product and delivery costs. The browser call becomes `fbq('track','Purchase',{value:80.00,currency:'USD',net_revenue:22.50})`. If the server copy sent `net_revenue` of 22.50 but a `currency` of `EUR`, the profit would be read as 22.50 euros, which is the error the single-currency rule prevents. Meta's pages read give no formula for profit; what to subtract is your decision.
+
+**Decision it drives.** Whether to optimise for profit rather than revenue (the bidding side is in [04-bidding-budget](04-bidding-budget.md)), and whether you can reach the weekly conversion volume in the next section.
+
+**Common mistakes.** Putting `net_revenue` in a different currency from `value`; sending profit only from one side (browser or server) and not checking it in View event parameters; building a second integration instead of adding the field.
+
+**Value optimisation: the conditions Meta states.** `value` is required for any value-optimised event. Meta's Help Centre pages add the conditions below `[M]`. [**Value optimisation**](14-glossary.md#value-optimisation) shows ads to people more likely to convert with higher value, rather than chasing the most conversions at the lowest cost.
+
+| Topic | Rule |
+|---|---|
+| Where it is offered | "Maximise value of conversions" can also optimise app promotion campaigns for purchase values. For app promotion it is the only value option offered; the other value optimisations are limited to web campaigns under the Sales objective |
+| Setup in Ads Manager | Choose Sales as the campaign objective |
+| Signals needed | Send value signals to Meta before using it. One page says conversion values can be sent through the Pixel, the Conversions API, or both; another says the Conversions API is required, together with the Pixel (the pages disagree; see section 5) |
+| Purchase events | The `currency` and `value` parameters must be on the purchase events, and specific events and parameters must be set up for Advantage+ catalogue ads |
+| Conversion value selector | Appears only when two values are sent on one event, or for predicted lifetime value optimisation |
+| Predicted lifetime value ([**pLTV**](14-glossary.md#predicted-lifetime-value-pltv)) | The figure is sent up to 7 days after the conversion event; the optimisation needs a validated pLTV model with at least five unique values |
+| Budget | Cover at least 50 conversions per week; 100 or more for pLTV and for profit value |
+| Custom events | A custom event must be reviewed in Events Manager before you can optimise for it; creating a new custom event and campaign does not affect campaigns optimised for purchase events |
+
+**Worked example (Meta's own numbers).** With a USD 200 budget, optimising for purchases gave 4 purchases and USD 250 revenue, a return on ad spend (ROAS, revenue divided by spend) of 250 ÷ 200 = 1.25. Maximising value gave 3 purchases and USD 500 revenue, a ROAS of 500 ÷ 200 = 2.5 `[M]`. Dividing the spend by purchases shows the cost: 200 ÷ 4 = USD 50 per purchase against 200 ÷ 3 = about USD 66.67 `[I]`. This is why Meta warns that value optimisation can have a higher cost per result and can produce fewer total conversions, especially during learning `[M]`: the system accepts fewer, dearer purchases to reach bigger ones.
+
+**Decision it drives.** Whether your event volume (at least 50 a week, 100 for pLTV and profit) supports value optimisation; if it does not, the stated budget rule means either raising the budget to cover that volume or choosing a goal that fires more often, such as landing page views (section 2.2) `[I]`.
+
+**Common mistakes.** Judging a value-optimised campaign by cost per purchase (it should be judged by value per spend); sending `value` without `currency`; expecting a conversion value selector when only one value is sent.
+
+**Tying events to products: content IDs and the catalogue match rate.** `content_ids` and `contents` connect an event to a product. Meta's pages add a way to measure whether they do. The [**catalogue match rate**](14-glossary.md#match-rate) is shown in Commerce Manager `[M]`. Its denominator is the total number of content IDs in all events Meta receives from the website or app `[M]`. A high rate means most product events match catalogue products, so ads can show the most relevant products; a low rate means events cannot be matched, which may point to a Pixel, app SDK or catalogue setup issue `[M]`.
+
+**Worked example `[I]`.** In one week your site sends events carrying 1,000 content IDs, and 920 match items in the catalogue: the match rate is 920 ÷ 1,000 = 92%. A drop to 600 matches would give 60% and point first to IDs in the Pixel that differ from catalogue IDs.
+
+Keep all products in a single catalogue, because splitting them splits the match rate `[M]`. Meta may block events or parameters that appear to violate its terms (section 2.5 explains what you see) `[M]`.
+
+**Adding products by hand `[M]`.** In Commerce Manager, select your catalogue, open the Catalogue tab, go to Products, click + Add at the top right and choose Manual entry. To copy a product, open its menu and choose Duplicate item, then edit what differs. Manual adding is not available for travel, automotive, property or local product catalogues. For automotive ads, Meta's advice is to optimise for automotive detail pages and the cost per action your Pixel tracks.
+
+**Custom parameters and hashing.** Meta's help page on parameters adds two points to the lists above. If no standard parameter fits the detail you want to record, you can create a custom parameter and give it any name `[M]`. And some parameters must be hashed (turned into a fixed scrambled string, so the raw value is never sent) before they leave your system, to protect people's privacy `[M]`. Section 2.8 lists which ones.
+
+**Running a first test of value optimisation.**
+
+**What it is.** Value optimisation tells the system to look for people likely to bring the most purchase value, not the most purchases. How to send `value` is covered above; Meta's page "About maximising the value of conversions" adds rules for running the first test `[M]`.
+
+- **Prediction input.** If you use predicted lifetime value (pLTV, an estimate of how much a customer will spend over time), every pLTV value in the model must be zero or higher. Negative values are not allowed `[M]`.
+- **Set-up time.** Finishing the pLTV integration and training the model takes about two weeks `[M]`.
+- **Test length and volume.** Run the first test for at least three weeks, aiming for 50 or more conversions a week, or 100 or more for pLTV `[M]`. Meta's reason: peak performance is typically reached after about two weeks, so a shorter test measures the learning period, not the result `[M]`. The learning phase (the period when delivery is still being tuned) usually lasts at least one week for value optimisation, so do not judge results early `[M]`.
+- **A different rule: lift tests.** The three-week rule is for value optimisation. It is not a rule for conversion lift tests (experiments that compare exposed and unexposed groups); one agency suggests 2–4 weeks for those, which is the agency's view `[P]`.
+- **New accounts.** Meta limits some features until an advertiser meets requirements, so a new business portfolio or ad account may lack some features. Check Business Support Home `[M]`.
+
+**Worked example `[I]`.** A shop earns 30 purchases a week. At 50 or more conversions a week as the aim, it is below the target, so it may need to optimise for a higher-volume event first or accept a slower test. A shop with 120 purchases a week meets the 50 target but not the 100 target for pLTV.
+
+**Common mistake.** Judging the result after one week, inside the learning phase.
+
+Sources: F29–F46, F15–F17, F47–F53; F54–F62; F817, F823, F824, F851, F852, F867, F877–F881, F883–F889, F895–F910, F920, F1000, F1008, F1010, F1202–F1209
 
 ### 2.4 Custom events and custom conversions
 
@@ -216,11 +334,38 @@ Sources: F15, F47–F50, F63–F79; F80.
 
 **Common mistakes.** Relinking an app to a different dataset ID without expecting the totals to change; sharing a custom conversion without giving access to the dataset behind it.
 
-Sources: F81–F91; F92–F96; F97; F82, F98.
+**How the dataset ID relates to Pixel and app IDs.** The Pixel ID is used as the dataset ID in the endpoint for web events. Meta's Help Centre states the full rule, for people who have the new dataset experience `[M]`:
+
+| Situation | What happens to the ID |
+|---|---|
+| An existing Pixel is linked to the dataset | The dataset ID stays the same as the Pixel ID |
+| No existing Pixel is linked | A new dataset ID is issued |
+| A dataset is set up for an app | The app ID stays the same and is linked to the dataset ID; app events can connect only after the mobile app ID is linked |
+
+One dataset ID can replace the separate IDs for each integration, covering website, app, offline and messaging data, and it can be used wherever a Pixel ID is used, for example in Pixel setup or in the Conversions API `[M]`. With a dataset and a linked app, the Conversions API alone can connect website, app, offline and messaging data, so you manage one API integration with Meta instead of several `[M]`. Website, app, offline and messaging events are being merged into one view in Events Manager `[M]`.
+
+**Why it matters.** The same ID in browser code, server code and the Events Manager dataset is what lets Meta put the copies of one action in one place (section 2.10) `[I]`. **Common mistake.** Treating the "new dataset ID" case as a new Pixel: when a Pixel is linked, nothing about the ID changes.
+
+**Blocked and deactivated parameters.**
+
+**What it is `[M]`.** Meta may block events or parameters that appear to violate its terms and policies. Blocked parameters appear as deactivated in Events Manager. Sensitive user data must not be shared with Meta when you set up events.
+
+**How to recover `[M]`.**
+1. Find the deactivated parameter in Events Manager.
+2. Fix the cause. If the parameters held customer information, remove any that is unhashed; parameters with names or email addresses must be hashed before they are sent.
+3. Click the event in Events Manager; that reactivates it after the fix.
+
+**Decision it drives.** Check Events Manager for deactivated parameters whenever a value or product parameter seems to have stopped arriving. The wider rule on sensitive data is in 2.15 and in [13-policy-privacy](13-policy-privacy.md).
+
+**Reading dataset statistics and creating event rules through Meta's Ads AI connector.** Meta's developer documentation has a section "Ads AI connectors" (an Ads MCP server) whose signal tools can be called by an AI assistant. Two are described `[M]`:
+- `ads_get_dataset_stats` reports event volume for a dataset over a window of up to 28 days, optionally broken down by device or event source.
+- A pixel event rule created with `ads_pixel_event_create` starts inactive and must be activated separately. The page read does not define "pixel event rule"; the starts-inactive behaviour is what matters for safety, since nothing changes in delivery until someone activates it.
+
+Sources: F81–F91; F92–F96; F97; F82, F98; F910, F914, F920–F933, F983, F984, F993, F1011, F1082
 
 ### 2.6 The Conversions API: what it is, why it exists, and the four setup options
 
-**What it is.** The Conversions API connects marketing data (website, app, business messaging and offline conversions) from the advertiser's server, website platform, app or CRM to Meta's systems that optimise targeting, lower cost per result and measure outcomes `[M]`. One integration can send several event types, instead of one connection per source `[M]`. It supports website, physical-shop, email, business chat, phone, mobile app and offline events `[M]`. For new setups it replaces the App Events API and the Offline Conversions API; existing users may keep using those unless they need to create datasets (see 2.14 for the offline status) `[M]`.
+**What it is.** The Conversions API connects marketing data (website, app, business messaging and offline conversions) from the advertiser's server, website platform, app or CRM to Meta's systems that optimise targeting, lower cost per result and measure outcomes `[M]`. One integration can send several event types, instead of one connection per source `[M]`. It supports website, physical-shop, email, business chat, phone, mobile app and offline events `[M]`. For new setups it replaces the App Events API and the Offline Conversions API; existing users may keep using those unless they need to create datasets (see 2.14 for the offline status); Meta recommends the Conversions API and no longer recommends the App Events API for new integrations `[M]`.
 
 **Why it exists.** The Pixel lives in the browser (2.2). The Conversions API sends from a server to Meta's server, so it does not depend on the visitor's browser. Meta names three benefits: wider data (CRM data, lower-funnel events such as qualified leads, multi-site paths); data control in server-only setups (for example adding product margin or a customer value score before sending); and reliability, since it is less exposed to browser crashes and connectivity problems `[M]`. In a redundant setup it can recover events the Pixel misses because of network or page-loading problems, and send events that happen offline or later `[M]`. (Why events were lost in the first place is the signal-loss story in 2.16; the creator and practitioner histories of when the problem started are unsourced.)
 
@@ -255,7 +400,7 @@ Meta's page that says which advertisers are offered the one-click option was not
 | Deduplication | the Gateway creates the `event_id` key automatically and the Pixel tag fires to both Meta and the Gateway | pipeline-dependent |
 | Defined as a product | public release 2021-09-23 | changelog v2.0.0 of 2025-01-15 defines it as a product in the advertiser's own cloud instance |
 
-`[M]` for the table. Cost: Meta charges nothing; the business pays cloud costs, which one Help Centre page puts at from about USD 30 a month, varying by region and traffic, while the developer page states no figure `[M]`. Setup time: Meta's pages say "from weeks to hours or minutes", "under 30 minutes" and, in a video, "usually under an hour", and one page says the AWS stack takes about 30 to 40 minutes; after the first login server and browser counts can show 0 for 5 minutes to 2 hours `[M]` `[E]`. Meta's AI assistant said "Signals Gateway" is not a standard Meta product name; that is wrong, since Meta's own Gateway pages define it `[A]`.
+`[M]` for the table. Cost: Meta charges nothing; the business pays cloud costs, which one Help Centre page puts at from about USD 30 a month, varying by region and traffic, while the developer page states no figure but says the cost is lower than a manual integration and that it runs on AWS EKS, AWS ECS Express or GCP in a cloud account the business owns `[M]`. Setup time: Meta's pages say "from weeks to hours or minutes", "under 30 minutes" and, in a video, "usually under an hour", and one page says the AWS stack takes about 30 to 40 minutes; after the first login server and browser counts can show 0 for 5 minutes to 2 hours `[M]` `[E]`. Meta's AI assistant said "Signals Gateway" is not a standard Meta product name; that is wrong, since Meta's own Gateway pages define it `[A]`.
 
 **How the Gateway's checks work `[M]`.** The admin interface at `/hub/capig` shows connected Pixels, event volume from the Pixel and from the Gateway, the API success rate and update notifications. A healthy Gateway shows Total Received (from the Pixel) equal to Total sent (to the API), both matching Events Manager; in Events Manager the green line (server events) should follow the blue line (browser events) with a very small or zero gap. Gateway counts may differ from Ads Manager because they include organic and ad-driven events together. A "not receiving events" check starts with the Blocked Websites list and the base code being in the page head. The "Enhance events" option (off by default) lets the Gateway set a browser cookie with fuller user data; "Include Facebook Login data" (Gateway v1.6.0 or later) is also off by default.
 
@@ -306,7 +451,58 @@ Website events through the API need `client_user_agent`, `action_source` and `ev
 
 **Common mistakes.** Sending an `event_time` older than 7 days; omitting `event_source_url` on website events; hashing `fbp`, `fbc` or the IP address; changing the case of `fbc`.
 
-Sources: F192–F215, F89, F125; F216–F233, F54–F62, F234–F240, F92, F241–F245, F94, F246–F265, F136, F266–F270.
+**AppendAttribution events.**
+
+**What it is.** [**AppendAttribution**](14-glossary.md#appendattribution) is a Conversions API event whose `event_name` must be exactly `AppendAttribution`; the value must not be changed `[M]`. The advertiser's own attribution pipeline sends it after an original event such as a Purchase or an Install, as a passback event (a message passed back to Meta) `[M]`. The pages read describe the fields and timing, not Meta's use of the result beyond saying every `action_source` value enables ad measurement and custom audience creation `[M]`; what Meta does with it beyond that is not stated.
+
+**Fields `[M]`.** The server-event table above still applies; AppendAttribution adds the following.
+
+| Field | Rule |
+|---|---|
+| `event_name` | Required; exactly `AppendAttribution` on web, and identifies the event as a passback event for apps |
+| `event_time` | Required integer in seconds: when the passback event was generated by the advertiser's attribution pipeline (web) or when the passback event was generated, not the Purchase or Install time (app) |
+| `action_source` | Required on web: `email`, `website`, `app`, `phone_call`, `chat`, `physical_store`, `system_generated`, `business_messaging` or `other` |
+| `event_source_url` | Required for web; the browser URL where the event happened; should match the verified domain; available only when the server library call is `processRequestFromContext` |
+| `event_id` | Optional but highly recommended; should uniquely identify the AppendAttribution event, not the original Purchase or Install |
+| `original_event_data.event_time` | Can be up to 7 days before the event is sent to Meta; should be after the attributed click time (`touchpoint_ts`) |
+| `original_event_data.order_id` | Optional; the transaction order ID as a string |
+| `user_data.fbc` | Required if available; from the `_fbc` cookie under your domain |
+| `user_data.client_user_agent` | Required; the browser user agent for the conversion event |
+| `user_data.client_ip_address` | Valid IPv4 or IPv6, never hashed; added automatically for browser events, configured manually for server events |
+| `user_data.em` | Optional; trim spaces, lowercase, then hash (hashing is required) |
+| `user_data.external_id` | Optional but recommended; one or more advertiser IDs per event |
+| `custom_data.currency` | Required when applicable; a three-letter ISO 4217 code such as USD (the page says "three-digit" but gives USD as the example) |
+| `app_data.campaign_ids` | An encrypted string appended to the outbound URL or deep link; required on iOS and on Android if available |
+| `app_data.extinfo` | Missing values are filled with an empty string as a placeholder |
+
+**Timing and counting `[M]`.** AppendAttribution events must reach Meta less than 48 hours after the original event. If matching browser or app and server events arrive within 48 hours of each other, only the first is counted. The original event name must match the browser or app event name for the same customer action so the two can be deduplicated. For app events the Pixel must be correctly associated with the app first, to prevent API errors. If any `original_event_data.event_time` is more than 7 days old, Meta returns an error for the whole request and processes no events.
+
+**What `action_source` now decides `[M]`.** All values enable ad measurement and custom audience creation. Every value except `physical_store` also enables ad optimisation. `physical_store` is required for all offline and store events; this adds the consequence for AppendAttribution events.
+
+**Worked example `[I]`.** A purchase happens at 10:00 on Monday. The advertiser's attribution pipeline sends an AppendAttribution event at 16:00 on Monday, six hours later, inside the 48-hour limit. Its `original_event_data.event_time` is Monday 10:00, which is after the click at 09:40 (`touchpoint_ts`), as required, and 6 hours before sending, inside 7 days. Had the pipeline waited until Thursday, the event would be more than 48 hours after the purchase and outside the stated limit.
+
+**Decision it drives.** Whether you run your own attribution and want to pass its result to Meta.
+
+**Common mistakes.** Reusing the original Purchase's `event_id`; changing the `event_name`; sending the event more than 48 hours late; hashing `client_ip_address`; leaving `extinfo` slots out instead of filling them with empty strings.
+
+**AppendAttribution: the fields.**
+
+**More fields `[M]`.** AppendAttribution also carries attribution information (which ad click deserves credit) for a conversion that Meta already received, such as a Purchase or an app install. The timing rules above (less than 48 hours after the original event; `event_name` exactly `AppendAttribution`) apply. Meta's reference page adds the field rules below.
+
+| Field | Required? | What it holds |
+|---|---|---|
+| `attribution_data.ad_id` | required | the ad click context ID you received from Meta `[M]` |
+| `attribution_data.attribution_share` | required | the fraction of credit given to that click, from 0 to 1; 0 means no credit `[M]` |
+| `user_data.ph` | optional | phone number: strip symbols, letters and leading zeros, include the country code, then hash `[M]` |
+| `app_data.advertiser_tracking_enabled` | required on iOS 14.5 and later | 1 if the person allowed tracking through the App Tracking Transparency prompt (ATT), 0 if not `[M]` |
+| `app_data.application_tracking_enabled` | required | the app-level ad tracking choice: 0 disabled, 1 enabled `[M]` |
+| `app_data.extinfo` | optional | if used, every value is required, in the indexed order Meta lists `[M]` |
+
+**Worked example `[I]`.** A customer buys after clicking ad A and ad B. You decide ad A earns 0.6 and ad B earns 0.4. You send two AppendAttribution events, one per click, with `attribution_share` 0.6 and 0.4. The shares add to 1, so the purchase is credited once in total. The pages do not say the shares must add to 1; that is an inference.
+
+**Common mistakes.** Using `attribution_share` above 1 or below 0; leaving out the tracking flags for iOS app events; sending the events later than 48 hours.
+
+Sources: F192–F215, F89, F125; F216–F233, F54–F62, F234–F240, F92, F241–F245, F94, F246–F265, F136, F266–F270; F873–F876, F943–F956, F962–F965, F994–F999, F1038, F1039, F1132–F1137
 
 ### 2.8 Telling Meta who the event is about: customer information, hashing, fbp, fbc
 
@@ -339,8 +535,8 @@ Offline events use different names (`email`, `phone`, `gen`, `zip`) `[M]`. Not h
 
 **Cookies and click IDs `[M]`.**
 
-- `fbp` (browser ID): from the `_fbp` cookie, a first-party cookie the Pixel saves automatically if none exists. Format `fb.{subdomainIndex}.{creationTime}.{randomnumber}`, for example `fb.1.1596403881668.1116446470`; not hashed.
-- `fbc` (click ID): from the `_fbc` cookie when present; otherwise built from the `fbclid` query parameter. The `fbclid` is case-sensitive and must not be changed. Format `fb.{subdomainIndex}.{creationTime}.{fbclid}`. `subdomainIndex`: `com` = 0, `example.com` = 1, `www.example.com` = 2; a server building `fbc` with no cookie uses 1. `creationTime` is Unix milliseconds: when the `_fbc` cookie was saved, or when the `fbclid` was first seen.
+- `fbp` (browser ID): from the `_fbp` cookie, a first-party cookie the Pixel saves automatically if none exists. Format `fb.{subdomainIndex}.{creationTime}.{randomnumber}` (values returned by the Parameter Builder end with an appendix, see below), for example `fb.1.1596403881668.1116446470`; not hashed.
+- `fbc` (click ID): from the `_fbc` cookie when present; otherwise built from the `fbclid` query parameter. The `fbclid` is case-sensitive and must not be changed. Format `fb.{subdomainIndex}.{creationTime}.{fbclid}` (values returned by the Parameter Builder end with an appendix, see below). `subdomainIndex`: `com` = 0, `example.com` = 1, `www.example.com` = 2; a server building `fbc` with no cookie uses 1. `creationTime` is Unix milliseconds: when the `_fbc` cookie was saved, or when the `fbclid` was first seen.
 - A server can set `_fbc` as an HTTP cookie with a 90-day expiry, only if no `_fbc` exists and the `fbclid` was read from the URL, or if the URL's `fbclid` differs from the cookie's value; alternatively store the formatted value in backend storage and keep the latest. `fbc` can be sent with an API event when no Pixel runs, provided the page URL has `fbclid`.
 - Meta recommends always sending `fbc` and `fbp` when available, refreshing them regularly because values change across browser sessions, and saving them as early as possible, without lowercasing or reformatting.
 
@@ -354,7 +550,47 @@ Offline events use different names (`email`, `phone`, `gen`, `zip`) `[M]`. Not h
 
 **Common mistakes.** Hashing `fbp`, `fbc` or the IP address; lowercasing `fbc`; sending phone numbers without country codes; sending placeholder email or phone values (2.11); relying on `external_id` alone for customer-file audiences.
 
-Sources: F271, F272, F192, F195, F196, F273–F299; F300–F327, F250–F265, F328; F283–F290, F329.
+**Parameter Builder: formats, server call and IP handling.** The [**Parameter Builder**](14-glossary.md#parameter-builder) is an open-source library (client-side JavaScript; server-side PHP, Java, Python, Node.js and Ruby) that builds `fbc`, `fbp` and the client IP address and normalises and hashes customer information `[M]`. Four points differ from or add to the formats and IP handling given earlier in this section:
+
+| Topic | Given earlier in this section | The Parameter Builder page now says `[M]` |
+|---|---|---|
+| `fbc` format | `fb.{subdomainIndex}.{creationTime}.{fbclid}` | `fb.subdomain_index.creation_time.fbclid.appendix` |
+| `fbp` format | `fb.{subdomainIndex}.{creationTime}.{randomnumber}` | `fb.subdomain_index.creation_time.random_number.appendix` |
+| Server call | not named above | `processRequestFromContext`; the older `processRequest` is deprecated (section 8) |
+| IP handling | section 5 notes IP support differs by language | If you supply a `getIpFn` function, the `fbi` value is saved in a cookie from that function's result; try IPv6 first and fall back to IPv4 when IPv6 cannot be retrieved on the client |
+
+The pages read do not say what the appendix contains, nor whether it may be absent; the examples above have none. Do not strip or rebuild it: send the values the library returns as they are `[M]`. The same page does not define the `fbi` cookie beyond "saved from the `getIpFn` result".
+
+**How the pieces work together `[M]`.**
+1. The client-side builder (`clientParamBuilder`) must be loaded when the page initialises.
+2. Read the `_fbp` and `_fbc` cookies when the landing page loads, not only on later events.
+3. On the server, `processRequestFromContext` returns a list of recommended cookies that the client should update. The server library does not write cookies itself.
+4. The returned values are case sensitive and can be sent as-is without lowercasing; never change the case of `_fbc`.
+5. Normalise and hash customer information only once, on the client or the server. The library does it automatically, so no extra action is needed.
+6. Apply the libraries on every surface and domain you want to track. The client-side and server-side SDKs can be used together in the same web application and are compatible with each other.
+
+**Why this order matters `[I]`.** The click ID arrives in the landing-page URL; if it is not saved on that first load, a later purchase has nothing to send. Hashing twice produces a value Meta cannot match, which is why the only-once rule exists.
+
+**Decision it drives.** Whether to use the library instead of building `fbc` and `fbp` yourself, and on which domains.
+
+**Common mistakes.** Calling the deprecated `processRequest`; lowercasing the values; loading the client builder after the first event; hashing on both client and server.
+
+**Parameter Builder: what it returns and what to watch.** The Parameter Builder builds `fbc`, `fbp`, IP and hashed email and phone (above). Meta's library pages add the following `[M]`.
+
+- **The 8-character appendix.** Each parameter value it processes ends with an 8-character appendix recording the SDK version, whether the value is incrementality-related, and the SDK language. A 2-character appendix is a legacy format that holds only the language; upgrade the SDK to the latest version if you see it `[M]`.
+- **Hashing helper.** `getNormalizedAndHashedPII` accepts these `dataType` values: email, phone, first_name, last_name, date_of_birth, gender, city, state, zip_code, country and external_id `[M]`.
+- **Consent first.** `processAndCollectAllParams` saves or updates cookies, so the website must have the visitor's cookie consent before calling it `[M]`. This links to the consent section (2.15).
+- **Order of calls in the browser.** Call `processAndCollectAllParams` before `getFbc()`, `getFbp()` or `getClientIpAddress()`, so the values are in cookies first `[M]`.
+- **IPv6 cookie.** The IPv6 address returned by `getIpFn` is stored in a cookie named `_fbi` `[M]`.
+- **On the server.** Call `builder.processRequestFromContext` with the input data. Cookies to save come from `updatedCookieList` or from `builder.getCookiesToSet` `[M]`. The older `processRequest` is deprecated (see section 8).
+
+**Why the order matters `[I]`.** The getters read cookies. If the cookie has not been written yet, they return nothing, and the event goes out without `fbc` or `fbp`.
+
+**Common mistakes.** Calling it before consent; calling the getters first; ignoring a 2-character appendix after an upgrade.
+
+**Phone number example.** Practitioner example: a Thai number written 081 234 5678 becomes 66812345678 before hashing (leading zero dropped, country code 66 added) `[P]`. This matches Meta's rule that the country code is included and leading zeros are removed `[M]`.
+
+Sources: F271, F272, F192, F195, F196, F273–F299; F300–F327, F250–F265, F328; F283–F290, F329; F805, F806, F882, F966–F981, F1134, F1138–F1145, F1243
 
 ### 2.9 Timing: how fast events should arrive
 
@@ -390,7 +626,7 @@ Sources: F330, F4, F5, F331–F337; F338.
 
 **Method 2: `fbp` or `external_id`.** The event name plus `fbp` and/or `external_id`, used consistently on browser and server. Meta compares each server event with the earlier browser event on that combination. It works only browser first, then server; a server event is not discarded if no matching browser event arrived in the previous 48 hours; and it never deduplicates two events from the same source, so consecutive identical browser-only or server-only events are both kept `[M]`. Meta calls event ID "always best" and the alternative "fairly complex" `[M]`. A creator and Meta's AI assistant say Meta falls back to this method when event IDs do not match; no Meta page says so and the documented method is separate, so the fallback claim is unverified (section 4).
 
-**The window and which copy is kept `[M]`.** The two copies must be received within 48 hours of the first event with that ID. Meta generally keeps the event it received first when the two do not differ meaningfully; the Help Centre says "we prefer the event received first". A developer page dated 2026-10-15 adds that if the server and the browser (or app) event arrive within about 5 minutes of each other, the browser or app event is favoured; the Help Centre page does not contain that 5-minute rule. Read both pages before advising on which copy's parameters will be used. Meta's pages do not describe deduplication across three or more sources (for example Pixel, API and a Gateway) (section 5).
+**The window and which copy is kept `[M]`.** The two copies must be received within 48 hours of the first event with that ID. Meta generally keeps the event it received first when the two do not differ meaningfully; the Help Centre says "we prefer the event received first". A developer page dated 2026-10-15 adds that if the server and the browser (or app) event arrive within about 5 minutes of each other, the browser or app event is favoured; a Help Centre page now states both rules together: matching events within 48 hours are counted once and only the first is considered, while a server and a browser or app event arriving within about 5 minutes of each other favour the browser or app event `[M]` ([source](https://www.facebook.com/business/help/104039186799009)). Meta's pages do not describe deduplication across three or more sources (for example Pixel, API and a Gateway) (section 5).
 
 **Special cases `[M]`.** App events use the same `event_id` plus `event_name` logic across the API, SDK and App Events API. App installs are already deduplicated: one install is attributed per 90-day window. Offline events deduplicate only against other offline events (by `order_id`, otherwise by customer information; maximum window 7 days). An inaccurate event ID can cause a real conversion to be wrongly deduplicated. The Gateway creates the `event_id` automatically.
 
@@ -410,11 +646,32 @@ Result: one Purchase is counted. The two copies differ by less than 5 minutes, s
 
 **Common mistakes.** Using a random ID on the server and a different random ID in the browser; sending the ID from only one side; dropping the server event's `event_name` into a different casing or naming scheme; assuming a platform route is deduplicated without looking (Shopify posters report duplicates on the official app route, a Gateway practitioner says it is automatic on the Shopify route; both are anecdotes, section 4).
 
-Sources: F339–F341, F14, F342–F351, F199, F205, F352–F356; F218, F224, F357, F27, F358–F364, F133, F365, F366; F147.
+The Conversions API Gateway creates the `event_id` itself, while the Signals Gateway is "pipeline-dependent" (table in 2.6). Meta's Signals Gateway page for Google Tag Manager (GTM) now gives the procedure for the route where a Signals Gateway Pixel runs beside the Meta Pixel.
+
+**Deduplication with a Signals Gateway Pixel in GTM.**
+
+**What it is.** In GTM the browser already fires a Facebook Pixel tag for each event. Adding a Signals Gateway Pixel tag creates a second browser-side message for the same action, so both must carry the same event ID or Meta may count the action twice `[I]`.
+
+**Steps `[M]`.**
+1. Make sure an Event ID variable exists in the GTM workspace; the deduplication setting cannot use one that does not exist.
+2. For each existing Facebook Pixel tag, create a matching Signals Gateway Pixel tag with the same Event Name and the same Firing Triggers.
+3. In the Signals Gateway Pixel tag, set the ID under More Settings, in the Event ID section.
+4. In each existing Meta Pixel tag, also put the `{{Event ID}}` variable in More Settings, Event ID section, to support deduplication.
+5. Use Preview mode, then publish (section 2.2).
+
+**Why every tag needs it `[I]`.** A tag left without the variable sends an event with no ID, and Meta compares IDs to decide that two copies are one action (above).
+
+**Where to check.** The Event Deduplication tab and Test Events, (2.11).
+
+**Common mistake.** Adding the ID only to the new Signals Gateway tag and leaving the older Meta Pixel tags without it.
+
+**AppendAttribution and deduplication.** AppendAttribution events (section 2.7) have their own deduplication note: matching browser or app and server events within 48 hours count once, only the first `[M]`.
+
+Sources: F339–F341, F14, F342–F351, F199, F205, F352–F356; F218, F224, F357, F27, F358–F364, F133, F365, F366; F147; F952, F1003–F1006
 
 ### 2.11 Event Match Quality, advanced matching, coverage, freshness, diagnostics and test events
 
-**Event Match Quality: what it is.** EMQ shows how effective the customer information parameters sent with a server event may be at matching that event to Meta accounts. Better EMQ means more matched events, which can help attribution and delivery to likely converters and can lower cost per action `[M]`. It applies only to website events sent through the API with `action_source` set to website, for standard and custom web events; for offline and store events, app events, conversion leads, and integrations in alpha or beta, Meta says to contact a Meta representative `[M]`. The Help Centre defines it as a score from 0 to 10, calculated from the quality of the customer information sent for a specific server event and the percentage of event instances matched to Meta accounts, using the last 48 hours of data, so events must be sent regularly to keep the score current; developer pages say "1 to 10". Both are written here as "out of 10" because the Events Manager display was not observed `[M]`. Meta does not publish how the score is weighted beyond those two inputs (section 5).
+**Event Match Quality: what it is.** EMQ shows how effective the customer information parameters sent with a server event may be at matching that event to Meta accounts. Better EMQ means more matched events, which can help attribution and delivery to likely converters and can lower cost per action `[M]`. It applies only to website events sent through the API with `action_source` set to website, for standard and custom web events; for offline and store events, app events, conversion leads, and integrations in alpha or beta, Meta says to contact a Meta representative `[M]`. The Help Centre defines it as a score from 0 to 10, calculated from the quality of the customer information sent for a specific server event and the percentage of event instances matched to Meta accounts, using the last 48 hours of data, so events must be sent regularly to keep the score current; developer pages say "1 to 10". A developer page states that web events are scored 1 to 10 and can be checked in Events Manager under Pixel, Event, View details, Event Quality, or with the Integration Quality API `[M]`. Both scales are written here as "out of 10" because the Events Manager display itself was not observed. Meta does not publish how the score is weighted beyond those two inputs (section 5).
 
 **Targets.** Meta's developer pages say it typically recommends 6.0 or higher and that a higher score can help lower cost per action; the Help Centre page gives no rating labels and no target; the Gateway pages say "Good" or "Great" is the optimal designation `[M]`. Meta gives no target specific to Purchase. The Conversion Lift guidance uses a different figure (EMQ above 5, see [10-measurement](10-measurement.md)).
 
@@ -457,7 +714,24 @@ A 2026 best-practice page (updated 2026-06-28) names email, client IP address, f
 
 **Common mistakes.** Chasing a score without looking at which events carry it (a Purchase with weak match keys matters more than a PageView); reading Test Events as proof of correctness (it shows arrival, not completeness or deduplication); leaving `test_event_code` in production.
 
-Sources: F367–F372, F271, F272, F373–F392, F353, F354, F393–F400, F21, F401–F405; F315, F406–F422; F171–F177, F423; rulings A-C1–C3, A-C8–C9.
+**What Meta Ads Data Advisor can do besides checking.** Meta Ads Data Advisor is described above as a checking extension. Meta's Help Centre also says it acts `[M]`:
+
+| Action | Detail |
+|---|---|
+| Install | From the Chrome Web Store or the Microsoft Edge Add-ons store |
+| Verify | Checks Pixel installation and event firing; flags errors such as broken events or missing parameters such as price or currency |
+| Set up the Pixel and Conversions API | Can do so via Google Tag Manager |
+| Connect a Shopify store | Includes Pixel, Conversions API and catalogue setup |
+| Connect a catalogue | For Advantage+ catalogue ads |
+| Report | Gives a summary of every action it has taken |
+
+Meta's examples of third-party platforms it can work with are Google Tag Manager, Shopify, Salesforce and HubSpot `[M]`. Because it changes things, read its summary and compare it with Events Manager before relying on the result `[I]`.
+
+**Is there an Event Match Quality target?.** Meta's recommendation of 6.0 or higher and the gateway pages' "Good" or "Great" are given above. The vendor and creator sources add many unofficial numbers. What Meta itself publishes: no per-event target; its Conversions API setup-verification page scores Event Match Quality (EMQ) from 1 to 10; its best-practices page says only that matched events are used for delivery optimisation and that higher match quality gives better results `[M]`. Meta's AI assistant suggests 6 or above as good and 9 or above for Purchase, which is an assistant answer, not a Meta page `[A]`. The vendor and creator figures follow in sections 3.4 and 4.1; none is a platform figure.
+
+**Decision it drives.** Use 6.0 and the "higher is better" statement as the only Meta-backed anchors; treat per-event bands as a vendor's working goals.
+
+Sources: F367–F372, F271, F272, F373–F392, F353, F354, F393–F400, F21, F401–F405; F315, F406–F422; F171–F177, F423; rulings A-C1–C3, A-C8–C9; F854, F855, F890, F1009, F1041–F1045, F1050, F1067, F1237, F1238, F1251–F1253
 
 ### 2.12 Aggregated Event Measurement, then and now
 
@@ -511,7 +785,7 @@ Sources: rulings 0.1; F471–F479; F480–F498; F499–F501.
 
 **What it is.** Offline events are conversions that happen away from your website or app: physical-store sales, phone calls, actions on devices such as smart TVs or game consoles, and offline subscriptions. CRM events are the later stages of a lead as your sales team records them. Meta recommends the Conversions API as the integration method for both `[M]`. The container for all offline events is the Conversions API sending to a dataset, with an `action_source` other than website; `physical_store` is required for all offline and store events `[M]`. Offline conversions can be used for optimisation in a Sales objective campaign when "Website and in store" is selected `[M]`.
 
-**Status of the standalone Offline Conversions API.** The v20.0 changelog (2024-05-21) and a Help Centre page say it was to be discontinued in May 2025, with uploads to offline event sets no longer possible; Meta's Graph API v17.0 note says it no longer supports offline events and advises converting to the Conversions API `[M]`. A developer offline-events page updated on 2026-01-05 still documents the legacy API and says `upload_tag` is still supported for legacy users, and the Conversions API overview calls the App Events API and the Offline Conversions API "no longer recommended", not discontinued `[M]`. Reading these together: do not build anything new on the legacy API; existing integrations may still run; Meta gives no deadline after May 2025 and does not say what happened to existing offline event sets (section 5).
+**Status of the standalone Offline Conversions API.** The v20.0 changelog (2024-05-21) and a Help Centre page say it was to be discontinued in May 2025, with uploads to offline event sets no longer possible, and that advertisers already using it may continue unless they need to create datasets ([source](https://www.facebook.com/business/help/2041148702652965)); Meta's Graph API v17.0 note says it no longer supports offline events and advises converting to the Conversions API `[M]`. A developer offline-events page updated on 2026-01-05 still documents the legacy API and says `upload_tag` is still supported for legacy users, and the Conversions API overview calls the App Events API and the Offline Conversions API "no longer recommended", not discontinued `[M]`. Reading these together: do not build anything new on the legacy API; existing integrations may still run; Meta gives no deadline after May 2025 and does not say what happened to existing offline event sets (section 5).
 
 **How to send offline events `[M]`.**
 - Create a dataset before the campaign, associate it with the ad account, then upload offline interaction data through the API, a partner integration or manually. Check that a dataset is consolidated and eligible with a GET on the Pixel endpoint with `fields=is_consolidated_container`.
@@ -551,7 +825,39 @@ Sources: rulings 0.1; F471–F479; F480–F498; F499–F501.
 
 **Common mistakes.** Sending only the final sale and not the middle stages; losing the Lead ID or click ID when the CRM merges contacts (a vendor recommends storing the `fbclid` on the contact at lead creation `[P]`); expecting the offline column to equal the rows uploaded (match quality and windows differ).
 
-Sources: rulings A-C7, A-C11–C12, A-C28, B-C8–C11; F379, F383, F384, F502, F82, F98, F503, F297, F504, F83, F505, F352, F506, F115, F507, F508, F84, F509–F515, F405; F93, F516, F363, F364, F517–F529, F249, F530–F545; F546–F548; F549.
+**Connecting a CRM in Events Manager.** The Help Centre page for connecting a CRM gives the steps `[M]`. Why do it: a CRM connection lets the CRM send lead data so Meta can optimise lead ads for higher quality rather than volume. Meta also says Salesforce or HubSpot CRM data can be connected to help targeting and measurement.
+
+1. In Events Manager, choose Connect data.
+2. Select CRM and click Next in the Connect a new data source editor.
+3. Choose the dataset where CRM events will appear, or create a new one by name.
+4. Choose a connection method; one method is to search for a partner or enter your CRM name.
+5. Follow the partner-specific instructions for Conversions API for CRM, which are linked for each listed partner such as HubSpot or Salesforce.
+6. Open the Overview tab, which shows your CRM integration status and the actions that remain.
+
+The Conversions API can send website, app, offline and messaging events `[M]`.
+
+**The CRM connection page.** Meta's CRM connection help page names these routes `[M]`:
+
+| Route | What it needs |
+|---|---|
+| Partner route | no developer resources, such as coding, for onboarding |
+| Manual route | you code it yourself or invite a developer |
+| Google Sheets | can also be connected to send conversion leads data |
+| Leads Centre | if you use it, leads from instant forms are sent automatically with no setup |
+
+After connecting, the first initial event should be sent to Meta `[M]`. Besides webhooks and downloads, the page adds Google Sheets and the Leads Centre shortcut.
+
+**The Zapier route.** Zapier is a third-party automation service. Meta documents two ways to use it `[M]`:
+- **Sending events to the Conversions API.** Before using it, set up the data source fields to match Facebook's event schema. After the Zap (Zapier's name for a saved automation) is activated, an event is posted to the Conversions API each time the trigger happens. Action events can be Purchase, Lead or Other Events, and custom events are also allowed.
+- **Conversion leads.** Events usually take about 30 minutes to appear in Events Manager. Each event must include populated `lead_event_source` and `event_source` custom parameters; an event without them is not registered as a conversion leads event.
+
+CRM quality scores are measured over a 24–48 hour period `[M]`, so a score will not move the moment you fix a field. The separate rule above that events first appear within "about an hour" still stands; the 30 minutes is specific to this route.
+
+**Worked example `[I]`.** A lead record leaves the CRM at 09:00 and Zapier posts it. By about 09:30 it should show in Events Manager. If it shows but is not counted as a conversion leads event, the likely cause is an empty `lead_event_source` or `event_source`. The quality score will take 24–48 hours to reflect later fixes.
+
+**Common mistake.** Fixing a field and reading the quality score the same afternoon.
+
+Sources: rulings A-C7, A-C11–C12, A-C28, B-C8–C11; F379, F383, F384, F502, F82, F98, F503, F297, F504, F83, F505, F352, F506, F115, F507, F508, F84, F509–F515, F405; F93, F516, F363, F364, F517–F529, F249, F530–F545; F546–F548; F549; F915, F916, F942, F1001, F1040, F1071, F1072, F1075–F1082, F1210–F1214
 
 ### 2.15 Consent, Limited Data Use, first-party cookies, page and product information, sensitive data
 
@@ -568,13 +874,13 @@ Sources: rulings A-C7, A-C11–C12, A-C28, B-C8–C11; F379, F383, F384, F502, F
 
 - **Why it is used:** typical reasons are a customer opting out of sale or sharing of data, or an opt-out signal such as the Global Privacy Control extension from California or Colorado; the choice is the advertiser's, with legal counsel `[M]`.
 - **Effect:** when enabled, campaign performance and effectiveness may be affected, and retargeting and measurement capabilities are limited `[M]`. Whether flagged conversions still appear in Ads Manager reporting is not stated by Meta; one vendor says they still count for conversion measurement and modelling but not for building audiences (section 3).
-- **States:** the Help Centre's newer table lists 13 states for Business Tools and the Audience Network (California, Colorado, Connecticut, Delaware, Florida, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Texas) with customer-list audiences limited to California; the columns were hard to read in the version available. The 13 states above plus Rhode Island (from 2025-11-17, on a developer data-processing page newer than that table) make up the current list. An older page (dated 2023-05-01) listed California, Colorado and Connecticut with effect from 2023-06-01 `[M]`.
+- **States:** the Help Centre's newer table lists 13 states for Business Tools and the Audience Network (California, Colorado, Connecticut, Delaware, Florida, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Texas) with customer-list audiences limited to California; the columns were hard to read in the version available. The 13 states above plus Rhode Island (from 2025-11-17, on a developer data-processing page newer than that table) make up the current list. That developer page for US users (current, undated) lists these 14 states with effective dates from 1 June 2023 (Colorado, Connecticut) to 17 Nov 2025 (Rhode Island); the California row has no date `[M]`. An older page (dated 2023-05-01) listed California, Colorado and Connecticut with effect from 2023-06-01 `[M]`.
 - **How to send it on the server:** `data_processing_options` accepts `LDU` only; an empty array states explicitly that the event is not processed under LDU; omit the field or send an empty array to opt out; `data_processing_options_country` (1 = United States, 0 = Meta geolocates) is required with LDU; `data_processing_options_state` (1000 = California, 0 = geolocate) is required when a country is set and, with LDU, when no IP address is sent. The flag can be sent with web API events and the Gateway accepts the same fields in custom destinations.
 - **How to send it on the Pixel:** call `fbq('dataProcessingOptions', ...)` before `fbq('init')`: `[]` turns it off; `['LDU'], 0, 0` enables it with Meta geolocation; `['LDU'], 1, 1000` enables it for California. The image tag uses `dpo`, `dpoco`, `dpost`.
 
-**First-party cookies.** The Pixel saves `_fbp` as a first-party cookie for the website domain if none exists; `_fbc` is stored under the advertiser's domain; a server can set `_fbc` with a 90-day expiry as described in 2.8; `fbc` and `fbp` are never hashed `[M]`. A vendor says serving the server container from a custom subdomain makes the cookies first-party and improves EMQ; Meta's pages read do not say so (section 4).
+**First-party cookies.** The Pixel saves `_fbp` as a first-party cookie for the website domain if none exists; `_fbc` is stored under the advertiser's domain; a server can set `_fbc` with a 90-day expiry as described in 2.8; `fbc` and `fbp` are never hashed `[M]`. A vendor says serving the server container from a custom subdomain makes the cookies first-party and improves EMQ; Meta's GTM server-side page states that the Browser ID and Click ID are sent automatically when a custom domain is used and the tagging server domain is first-party, and otherwise you create first-party cookie variables for `_fbp` and `_fbc` and fill the GA4 fields `x-fb-ck-fbp` and `x-fb-ck-fbc` `[M]`; that page does not say it improves EMQ (section 5).
 
-**Automatic page and product information.** "Automatically include more detailed page and product info" was announced on 2026-04-15. Meta's own text was not available. Trade press quoting a Meta spokesperson, and vendors, report that the Pixel infers page details (title, description, type), product details (name, price, currency, availability) and some business details (name, location); existing Pixel users get a notice and a 30-day review before it switches on and it can be turned off; the spokesperson said existing consent frameworks, privacy settings and Business Tools terms still govern what may be shared and that sensitive information may not be sent `[P]`. Related setting: the automatic configuration in 2.2, which can be disabled with `autoConfig`. The default-on date for existing Pixels (about 2026-05-15) and the exclusion of special ad categories come from one vendor only; the claim that it reads rendered page content rather than the data layer is a vendor interpretation; Meta's own text for the setting was not available (sections 3 and 5) `[P]`.
+**Automatic page and product information.** "Automatically include more detailed page and product info" was announced on 2026-04-15. Meta's own announcement text was not available; Meta's Pixel settings screen describes the toggle (2.2). Trade press quoting a Meta spokesperson, and vendors, report that the Pixel infers page details (title, description, type), product details (name, price, currency, availability) and some business details (name, location); existing Pixel users get a notice and a 30-day review before it switches on and it can be turned off; the spokesperson said existing consent frameworks, privacy settings and Business Tools terms still govern what may be shared and that sensitive information may not be sent `[P]`. Related setting: the automatic configuration in 2.2, which can be disabled with `autoConfig`. The default-on date for existing Pixels (about 2026-05-15) and the exclusion of special ad categories come from one vendor only; the claim that it reads rendered page content rather than the data layer is a vendor interpretation; no public Meta page for the setting was found (sections 3 and 5) `[P]`.
 
 **Sensitive data.** You must not send health, financial or other sensitive categories, or anything barred by the Business Tools terms, through any Business Tool, including URL parameters, custom events, custom audiences, custom conversions, event names and custom data. Meta's systems try to block it; the advertiser is responsible. Consequences: violating the terms, audit, performance issues, data restrictions, or suspension or termination of Business Tools; Meta removes detected data and sends email or Events Manager or Ads Manager alerts `[M]`. Data-source category restrictions, special ad categories and the wider policy are in [13-policy-privacy](13-policy-privacy.md); this module notes only that custom conversions that suggest restricted information are blocked (2.4) and that automatic advanced matching can be unavailable for restricted verticals (2.11).
 
@@ -633,7 +939,17 @@ Use in this order; each item points to the fact it rests on. It is built from do
 
 Item 13's ratio check comes from practitioners, not from Meta `[P]`; it is included because the on-device setting changes counts without changing credit `[I]`.
 
-Sources: this checklist is derived from 2.3–2.15; no new facts.
+**Automated setup checks.** Meta's help page describes an automated setup and troubleshooting tool that runs as a browser extension. The page as extracted does not name the tool in the lines available; Shopify is the only e-commerce platform it names now, and more are to follow `[M]`. What it does `[M]`:
+
+- Before each job it checks what is needed and reports anything missing.
+- It notifies you of setup problems and recommends fixes; it applies them from the browser only with your approval.
+- It can set up advanced matching.
+
+What it needs `[M]`: a Facebook profile to authenticate you; full access to the Meta ad account; admin access to the connected third-party platform; and ad blockers turned off, so the extension can detect the Pixel and website events.
+
+Add to the checklist: if this tool is in use, confirm those access levels first, because a missing one is the likeliest reason a job fails to start `[I]`.
+
+Sources: this checklist is derived from 2.3–2.15, plus the automated setup checks below; F1189–F1198
 
 ### 2.18 When the sale happens somewhere you do not own: mini apps, marketplaces and chats
 
@@ -676,6 +992,96 @@ Two rules apply to any server route. Give every order its own `event_id`: Meta's
 
 Sources: F586–F604; F605–F609.
 
+### 2.19 Signals Gateway and data pipelines
+
+Section 2.6 compares the two Gateway products in one table. This section adds what a [**Signals Gateway**](14-glossary.md#signals-gateway) is made of, who is responsible for what, and how it is installed, maintained and removed.
+
+**Gateway products, hosts and accounts.**
+
+**What they are `[M]`.** "Gateway Products" is Meta's name for two products: the [**Conversions API Gateway**](14-glossary.md#conversions-api-gateway) and the Signals Gateway. An instance can be upgraded from the first to the second. A **Host** is the agency, partner, reseller or advertiser that creates and manages a Gateway Products instance. In a **Managed account**, the advertiser's data implementations are also managed by an agency, partner or reseller acting as host, and the host is given delegated admin access to the specific Meta Pixel(s) in the advertiser's Events Manager.
+
+**Who is responsible for what `[M]`.** The host configures, monitors and troubleshoots the instance, and handles cloud service account management and billing. When the product runs on a cloud provider such as AWS, the advertiser maintains the hardware and operating system. Before onboarding an account, verify the prerequisites. The people onboarding an account, and any future account admins, need administrator access to the DNS provider (the service that holds the domain's records) for the domain the account uses to reach the Gateway.
+
+**Allow and block lists `[M]`.** The Permitted websites list shows every domain whose events the connected Pixels have sent to the Gateway. Events from a domain set to blocked are not sent from the instance to the data destination. The "Blocked Websites list" check in 2.6 refers to this control.
+
+**Activating a Conversions API Gateway instance `[M]`.** Meta recommends doing the initial setup in Google Chrome. The gateway organisation name should match the business name shown in the corresponding Meta Business Account, and that account must be connected during setup. After initial configuration, the final step is adding a domain to the instance.
+
+**Facebook Login data `[M]`.** Advertisers who built Conversions API Gateway pipelines in the Signals Gateway can use Facebook Login data. Section 2.6 already says it is off by default. Where to turn it on: the admin console is a page on the advertiser's own subdomain (it can also be launched from the Signals Gateway section of the Events Manager Settings tab); in it, open Account settings in the side navigation, find Advanced matching, and turn on "Include customer Facebook Login ID for advanced matching".
+
+**Host and account management.** A host is the agency or partner that runs the Gateway instance, and the host sets the terms of the service offered to connected businesses `[M]`. Do onboarding in Google Chrome, because some functions may fail in other browsers `[M]`.
+
+- **How many accounts.** Meta recommends one account for one or more Pixels that are managed by the same group of people or fire on the same advertiser domain. All users of the account can then reach the Pixel through the business account `[M]`.
+- **Managed account.** The host creates account users with set permissions for the advertiser's staff: administer, manage or view only `[M]`.
+- **Unmanaged account.** The host creates the account and invites the business, as account admin, to onboard and connect to the instance `[M]`.
+- **Updates.** Admins can turn automatic updates off with the toggle in Settings, Updates. If off, the business must update manually from the same menu `[M]`.
+
+**Pipelines, sources and destinations.** A [**data pipeline**](14-glossary.md#data-pipeline) is the route one set of events takes inside the Signals Gateway: one or more data sources, optional filters, and one or more data destinations `[M]`. Meta's control plane API (the programming interface to set these up; its pages call write operations mutations and read operations queries) names the objects and their allowed types `[M]`:
+
+| Object | Allowed types or key fields |
+|---|---|
+| Pipeline type | `META_CAPI_PIPELINE`, `GATEWAY_PIPELINE`. Connecting a Meta Pixel creates a Meta Conversions API pipeline |
+| Data source type | `META_PIXEL`, `ADVERTISER_HOSTED_PIXEL`, `FILE_UPLOAD`, `UNKNOWN` |
+| Data destination type | `META_CONVERSIONS_API`, `CUSTOM_HTTP_API`, `AUDIENCE_STORAGE`, `GOOGLE_BIGQUERY_API`, `UNKNOWN` |
+| Pipeline fields | `pipelineName` (optional; a default is generated if omitted), `active`, `dataSources`, destinations, data filters |
+| Data source fields | `pipelineId` required when creating; `name` optional when updating |
+| Data destination fields | `pipelineId` required when creating; the input object itself is required; an `active` field sets whether it is active |
+
+Read together with the table in 2.6 (Pixels connect to Gateway pipelines, not to Signals Gateway pipelines), the pages show the type is named "Conversions API Gateway pipeline" in the Create data pipeline menu; it allows only the Meta Pixel as data source and the Meta Conversions API as destination [M] ([source](https://developers.facebook.com/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline.md)); compare the type names on your own instance `[I]`.
+
+**Operations `[M]`.**
+- Create a pipeline: returns the new pipeline's information; its `dataSources` list is expected to be empty in that response, because sources are added afterwards.
+- Get a pipeline: returns it with its data sources, destinations and data filters, looked up by ID. Update changes its fields. Delete removes it and works for both pipeline types.
+- Data sources: update, or delete by ID (the mutation returns that ID). A mutation generates the Gateway Pixel header code that the advertiser adds to the site header, and `updateGatewayPixelConfig` changes Signals Gateway Pixel settings.
+- Data destinations: query returns a list with ID, name, type and status. For Meta's Conversions API the configuration needs `metaDatasetId` (the Pixel ID to integrate), `businessId`, and `accessToken`, which comes from Meta Business Extension (MBE) setup or is generated manually in Events Manager. `apiVersion` should hold the latest Graph API version and is not marked required. `createOB` decides whether the events routing connection with Meta is created; it defaults to true and is recommended. The update returns true or false for success. The create call returns 401 when the caller is not authorised, but the page's wording speaks of viewing event metrics rather than data routing.
+
+**Filters `[M]`.** The filter update mutation sets which event types a pipeline blocks (`blockedEventTypes`; `filterStatus` shows whether the filter is active). A separate destination filter update sets which event types are blocked for one destination within the pipeline (`destinationFilterBlockedEventTypes`).
+
+**Worked example `[I]`.** A shop's pipeline has two sources, its Pixel (`META_PIXEL`) and a CSV file upload (`FILE_UPLOAD`), and two destinations, Meta's Conversions API and Google BigQuery. The pipeline filter blocks PageView; the BigQuery destination filter also blocks AddToCart. If the two filters stack (the pages read do not say), the result is:
+
+| Event | Sent to Meta | Sent to BigQuery |
+|---|---|---|
+| Purchase | yes | yes |
+| AddToCart | yes | no |
+| PageView | no | no |
+
+**Decision it drives.** Which events reach which destination, for example keeping low-value events out of an analytics warehouse without removing them from Meta.
+
+**Common mistakes.** Forgetting that the pipeline filter applies to every destination in it; creating a destination without `pipelineId`; using an `accessToken` that did not come from MBE setup or Events Manager.
+
+**Control plane API: pipelines and destinations.** The control plane API sets up pipelines (a pipeline is a path from a source of events to a destination). Fields and allowed values `[M]`:
+
+| Item | Rule |
+|---|---|
+| Pipeline `pixelId` | required; the Pixel ID to integrate |
+| Pipeline `externalId` | required; must match `external_business_id` in the setup object |
+| Custom HTTP destination `endpoint` | required URL |
+| HTTP methods | GET, POST, PUT, UNKNOWN |
+| Auth types | NONE, API_KEY, BASIC, CLIENT_CREDENTIALS, JSON_WEB_TOKEN, UNKNOWN |
+| Where auth is added | HEADER, QUERY_PARAM, UNKNOWN |
+| Delete a destination | `id` required; returns the deleted destination's ID |
+
+**Versions, updates and the CDN.** Automatic software updates exist only from version 1.0.8 and are on by default; Automatic System Optimizations are available from version 1.11.0 and are on by default `[M]`. A CDN is enabled for Signals Gateway Pixel customers from version 1.13 `[M]`.
+
+**Enabling the CDN by hand `[M]`.** Customers on an earlier version who do not use Cloudflare for domain management must activate it manually in AWS, and only after the instance has been upgraded from Conversions API Gateway to Signals Gateway. The fallback domain used to find the CloudFront distribution is shown on the DNS setup page. Completing the steps enables a CDN domain for static `.js` files.
+
+**Activation, CDN and Google Tag Manager.**
+
+- Some browsers cause errors when linking the Gateway to Meta; turn ad blockers off during setup `[M]`.
+- For the CDN (content delivery network) option, the cache policy time-to-live values are 1800, 3600 and 3600, and all other cache settings stay at default `[M]`. The page does not say in the extracted line which setting each number belongs to.
+- In Google Tag Manager, `eventID` must be passed: as the 4th argument for `track` and `trackCustom`, and as the 5th for `trackSingle` and `trackSingleCustom` `[M]`. This is what makes deduplication (2.10) work through the Gateway.
+
+**Uninstalling `[M]`.**
+
+- **Conversions API Gateway:** step 1 disconnects an onboarded Pixel from the gateway; repeat for every data source connected.
+- **AWS:** start by opening the installed CloudFormation stack for the gateway.
+- **Google Cloud:** run the uninstall script; it lists current gateway installations and you select the one to delete. Afterwards delete the CNAME record for the instance and the CNAME records for each account created during Data Routing setup.
+
+**Common mistakes.** Deleting cloud resources while a Pixel is still connected; leaving CNAME records behind.
+
+**What uninstalling deletes.** On AWS, start with the Delete button in the CloudFormation navigation bar and follow the prompts. Deleting the stack also deletes the AWS resources it created, including EC2 instances and security groups `[M]`. On Google Cloud, you confirm by typing the installation name `[M]`. Check nothing else depends on those resources first `[I]`.
+
+Sources: F807–F809, F825–F836, F917, F918, F1002, F1073, F1074, F1086–F1129, F1146–F1167
+
 ## 3. Practitioner evidence
 
 Practitioner sources on signals are mostly vendors that sell tracking, hosting or consent tools, plus agencies and trade press quoting Meta. Their technical rules usually restate Meta's documentation; their numbers (share of conversions lost, uplift from a server setup) are almost always unsourced and come from the seller of the fix. No independent, non-vendor measurement of the effect of the Conversions API or of match quality on cost per result was found. Read the "Conditions" column before the "What they found" column.
@@ -692,8 +1098,11 @@ Evidence amounts to: trade press and vendors report two 2026 automation changes 
 | Loomer, 2026 | an older "Track events automatically without code" toggle still exists next to Automatic Events and the two can be changed separately without warning | one practitioner's reading | adds |
 | Vaizle, 2026 | Automatic Events do not replace the API, do not guarantee events when consent, browser limits or blockers stop the Pixel, and are not optimisation events by themselves | vendor | agrees with 2.2 and 2.6 |
 | Aimerce, 2026 | Landing Page Views were affected by a Pixel reporting bug from 2026-01-06 to 2026-01-14 (fixed 2026-01-13); the share of events with `fbc` dipped slightly then recovered across 1,000+ brands | vendor; aggregated, no method; Meta has not confirmed | adds |
+| Aspiration (agency blog), 2026-05-11 | Mobile landing pages should load in under 3 seconds, otherwise Meta's crawler pauses ad delivery | Opinion; no test and no source; a claim about Meta's crawler | No Meta page found says this; unverified |
+| Usercentrics (vendor), reported by CustomerLabs (vendor), article dated 2025-01-09 | Adding the Signals Gateway pixel to an existing Pixel-plus-Conversions-API setup cut cost per action by 23% on average | Meta-analysis of 15 A/B experiments run May 2024 to January 2025; testers not named | No official figure for this effect; do not average it with the 13% and 17.8% figures in 2.6, which describe other groups |
+| Aspiration (agency blog), 2026-05-11 | After temporarily optimising for Add to Cart or Initiate Checkout because purchase data is low, return to Purchase once the campaign gets 50 events per week | Opinion; campaigns with zero purchase conversions in the learning stage; no sample; no source | Meta states 50 conversions per week as the minimum budget coverage for value optimisation, which is a different rule; the practitioner's 50 is not from a Meta page |
 
-Sources: F610–F629; F614–F617, F626–F629.
+Sources: F610–F629; F614–F617, F626–F629; F870–F872, F904, F912, F913
 
 ### 3.2 Conversions API: setup options and benefit claims
 
@@ -728,8 +1137,10 @@ Evidence amounts to: vendors and one consultant agree that click IDs can be lost
 | WorkMagic, 2025 | if `fbclid` is stripped Meta falls back to weaker signals (cookies, IP, personal data) and timing, so a conversion may still count but the link to the ad often breaks | vendor wording, "deterministic" is the vendor's term | adds an unverified mechanism |
 | Stape (vendor) | the cookies are first-party when the Pixel sets them; a custom subdomain for the server container makes them first-party and improves EMQ; Stape's own parameter priority table puts click ID and Facebook Login ID in the medium tier | vendor; layout of the table was ambiguous | partly disagrees with the Help Centre tiers in 2.11 |
 | Trackingplan (vendor) | normalise before hashing; keep `fbp`/`fbc` unhashed; richer keys on Purchase and Lead than on PageView; one unnamed source says hashed email alone lifts EMQ by up to 4 points | vendor; the lift is unsourced | the rules match Meta; the lift is unsupported |
+| Relevant Audience (agency), 2026-10-05 | A low Event Match Quality score usually means few identifiers are sent, such as no hashed email or phone and no `fbc` or `fbp` | Opinion; no data | Part supported: Meta says send several high-priority parameters |
+| Relevant Audience (agency), 2026-10-05 | For Thai customers, phone numbers must drop the leading zero and add the country code before SHA-256 hashing | Thailand; the article quotes Meta's rule and applies it | Agrees with the rule in 2.8 (remove leading zeros; always include the country code) |
 
-Sources: F644–F652, F612, F653–F662; F653–F659, F662.
+Sources: F644–F652, F612, F653–F662; F653–F659, F662; F989, F990
 
 ### 3.4 Deduplication, Event Match Quality and testing
 
@@ -748,8 +1159,30 @@ Evidence amounts to: vendors repeat Meta's event-ID rule and add audit routines;
 | Vendors (Trackingplan among them) | lines such as "87% of advertisers lose up to 40% of conversions when EMQ is poor", "70% of initial setups fail deduplication", "a Shopify brand raised EMQ from 5.2 to 8.1 with a 15% lower Q4 CPA" | vendors; unsourced | unsupported |
 | Angler AI (vendor) | A/B test in Ads Manager Experiments: one campaign optimising Purchase through a predictive API, one through a basic or advanced API; same budget; cost per website purchase as the metric; about two weeks | vendor; no results published | a method, not a finding |
 | Tracify (vendor) | dataset A/B test: two campaigns differing only in the conversion dataset; primary metric new-customer CPA; switch if at least 10% lower; at least one week of data; about 100 conversions per campaign; budget at least 2–3 times the expected CPA; Experiments tool and manual splits need about double budget | vendor; "90% confidence by default" and "no audience overlap" are unverified | adds a testing design; see [10-measurement](10-measurement.md) |
+| Analyzify (vendor), guide of 2025-05-23 | To check duplicates, compare Meta's Purchase count in Events Manager (not Ads Manager) with Shopify orders over a few complete days | Shopify stores; opinion | Partly supported: Meta says Ads Manager and Events Manager counts can differ. The Overview shows counts before deduplication (2.11), so the "processed" count is the one to compare `[I]` |
+| Relevant Audience (agency), 2026-10-05 | Purchases in Events Manager over a week should roughly match orders in your own platform; large gaps suggest missing events or failed deduplication | Opinion; no test data | No Meta rule gives a tolerance |
+| WeltPixel (vendor), 2026-04-06 | After setup, place a few test orders with the Meta test event code and look at the Events Manager Overview 24 hours later | Shopify stores; opinion | Meta's Test Events tab shows server events at once (2.11); the 24 hours is the author's choice |
+| Analyzify (vendor), 2025-05-23 | For storefront events such as PageView, ViewContent, AddToCart and Search, generate one event ID in the browser and send that same ID with the server copy | Shopify; opinion | Consistent with the "same ID on both sides" rule in 2.10; order numbers are named only for purchases |
+| Analyzify (vendor), 2025-05-23 | The Overview shows counts before deduplication, so a raw count of about twice the order count is not by itself a problem | Shopify; opinion | Part supported: the Overview shows events received before deduplication (2.11) |
+| Analyzify (vendor), 2025-05-23 | Ads Manager conversions follow their own attribution settings and are not meant to match Shopify order counts; do not use them for the deduplication check | Shopify; opinion | Part supported: Meta has a separate article on why counts differ |
+| Analyzify (vendor), 2025-05-23 | Common causes of a double-fired Pixel: the Shopify Facebook and Instagram channel plus a tracking app, two tracking apps, or Pixel code left in the theme | Shopify; opinion | No Meta page lists causes; consistent with the duplicate-Purchase anecdotes in section 4 |
+| Relevant Audience (agency), 2026-10-05 | Deduplication on event name plus `fbp` or `external_id` works only when the browser event arrives first, and is weaker than the event-ID method | Opinion; quotes Meta in part | Agrees with 2.10 (browser first; Meta calls the alternative "fairly complex") |
+| Aspiration (agency blog), 2026-05-11 | Keep EMQ above 7 out of 10 to avoid silent delivery throttling; check weekly in Events Manager and act below 7 | Opinion; agency; no sample; no source | Not supported by any Meta page; Meta says only that higher match quality gives better results |
+| CustomerLabs (vendor), article updated October 2026 | Per-event EMQ targets: Purchase 8.8–9.3; InitiateCheckout and Lead 7.5–8.5; AddToCart and ViewContent 7.0–8.0; PageView 6.0–7.2 | Vendor recommendation | Not a Meta figure. Meta's AI assistant suggests 6 or above as good and 9 or above for Purchase `[A]`; the vendor's and the assistant's numbers do not agree, and Meta publishes neither |
+| CustomerLabs (vendor), same article | An FAQ in the same article says Purchase EMQ should reach at least 8.5 | Same article | Contradicts the 8.8–9.3 Purchase range in the article's own summary |
+| CustomerLabs (vendor), same article | Meta's "Good" rating is 6.0 or higher and "Great" is 8.0 or higher | The author's mapping of Meta's rating labels to scores | Not a platform figure; Meta's gateway pages use the labels without numbers (2.11) |
+| CustomerLabs (vendor) | When EMQ drops overnight, check Events Manager diagnostics first, then recent site or GTM changes, consent tool updates and failed server events | Vendor troubleshooting order | Part supported: Meta's diagnostics tab is the first place Meta points to |
+| Dundas Life (Canadian insurer), published by CustomerLabs | EMQ rose from 3 to 7 after moving to first-party, server-side tracking; audience match rate became twice the Pixel-only rate after fuller identity data was sent from the server | One customer case study published by a vendor; no period given | New; a single case, not a benchmark |
+| WeltPixel (vendor), 2026-04-06 | Purchase EMQ below 6: check the parameter coverage breakdown first; the cause is usually missing email on the server event. AddToCart EMQ of 5 to 7 is normal even when well configured. Configuration changes reach the Overview EMQ number within about 24 hours | Shopify; opinion; the same article says EMQ updates in real time | The two timing claims in the article disagree; Meta says the score uses the last 48 hours of data (2.11), which makes a lag plausible `[I]` |
+| Analyzify, 2025-05-23 (vendor) | if the browser sends two copies of one purchase with different IDs, both are counted | Shopify | agrees with the rule that IDs must match (2.10) |
+| WeltPixel, 2026-04-06 (vendor) | `em` should be on close to 100% of Purchase events; below 90%, fixing it is usually the biggest lift | Shopify; no sample | no official threshold; opinion |
+| WeltPixel, 2026-04-06 | running Shopify's native channel with a server-side integration is safe | Shopify; no sample | 2.10 warns of double routes without a shared ID; check deduplication |
+| CustomerLabs, 2025-01-09 (vendor) | Dundas Life cost per lead fell 60% (top of funnel) and 67% (retargeting) after server-side tracking | one Canadian insurance case; no period | vendor case; not a controlled test |
+| CustomerLabs, 2025-01-09 | Meta's 2018 test: Advanced Matching raised matched purchases about 8% | old test | not a current benchmark |
+| CustomerLabs, 2025-01-09 | Safari caps JavaScript-set cookies at 7 days; since Safari 16.4 server cookies from a mismatched IP are limited; Safari 26 (September 2025) turned on Advanced Fingerprinting Protection by default | browser behaviour as restated | Meta gives no cookie lifetime for Safari (2.8); this is outside Meta's pages |
+| CustomerLabs, 2025-01-09 | from January 2025 Meta restricted lower-funnel events for some sensitive categories, such as health and wellness | no scope detail | no official page in this set confirms scope |
 
-Sources: F644–F650, F663–F670, F660, F671, F661, F672–F674; F667–F669, F675, F671, F676–F683.
+Sources: F644–F650, F663–F670, F660, F671, F661, F672–F674; F667–F669, F675, F671, F676–F683; F936, F938, F940, F1019, F1022–F1024, F1027, F1048–F1055, F1058–F1061, F1220, F1237–F1242, F1251–F1253
 
 ### 3.5 Aggregated Event Measurement and on-device measurement
 
@@ -781,8 +1214,10 @@ Evidence amounts to: agencies describe operational routines for uploads; none gi
 | SaaSHero | offline conversions get a 0–10 data quality score with bands 8–10 high, 4–7 medium, 0–3 low and EMQ is not calculated for offline | agency | the 0–10 composite exists in Meta's beta page; the bands are not Meta's (Meta mentions only 8.5 for omnichannel ads) |
 | Creators (YouTube) | send only qualified leads back through the API, filter at form level; a workflow tool fires the event on a stage change; one creator enters a purchase value per won job (example USD 5,000); run "maximise leads" in month 1, then "qualified leads" in months 2–3 | creators' own funnels; no data | illustrations of 2.14 |
 | Make blog, Zapier, a Meta case study | 21%, about 9.5% and 8% lower cost per qualified lead in different cases | vendor snippets; the 21% and 9.5% are on Meta's Help page "About performance goals for lead ads" (undated, no method; see 08); not independent | Meta claim without method; the 8% is unsupported |
+| CustomerLabs (vendor), 2025-01-09 | A test found Conversions API for CRM with Conversion Leads optimisation gave a 21% lower cost per quality lead than standard Leads campaigns across 1,031 advertisers | Test source and period not named | 2.14 already lists a 21% figure from other sources; the 1,031-advertiser count is new and unverified |
+| Relevant Audience (agency), 2026-10-05 | Meta recommends sending Conversions API events as soon as they occur, ideally within an hour, rather than in a daily batch | Quotes Meta; no test data | 2.14 says Meta recommends real-time or daily uploads for offline events; the hour figure applies to the API in general |
 
-Sources: F691–F694, F659, F695–F700, F673, F701, F674, F702–F704, F662, F705–F718; F719.
+Sources: F691–F694, F659, F695–F700, F673, F701, F674, F702–F704, F662, F705–F718; F719; F1084, F1085
 
 ### 3.7 Consent, Limited Data Use, EU model and court items
 
@@ -828,8 +1263,19 @@ Each row is a hypothesis to test, not advice. `[S]` rows come from social posts 
 | Social post, 2023 history | AEM was first modelled on Apple's Private Click Measurement; some third-party tools could send IP address and user agent with AEM events | none; history only | no Meta source |
 | Seufert, 2026-04-23 | Meta's April 2026 Pixel and API automation is an effort to expand Meta's optimisation into advertisers' own properties | none; opinion | not a Meta statement |
 | Merchant reply | Meta counts view-through conversions that Shopify never records, so counts never match exactly | compare Meta's attribution breakdown to store orders; see [10-measurement](10-measurement.md) | consistent with Meta counting view-through (10) |
+| Video "Meta CAPI Event Match Quality: How to Improve Your EMQ Score" (date not given) | Adding `fbc`, `fbp` and `external_id` pushes EMQ above 7. Email alone gives 5 to 7; email plus phone gives 7 to 9 | Change one parameter at a time and read the Event matching tab after the 48-hour window | Meta says several high-priority parameters help; it gives no score bands for combinations |
+| Same video | An EMQ of 6 causes campaign throttling in competitive auctions; below 7 costs priority in Meta ad auctions | Hard to test directly; compare delivery of two similar ad sets with different EMQ only if you can hold everything else equal | Meta publishes no such threshold; its pages say only that matched events are used for optimisation and higher quality helps |
+| Video "How to Set Up Conversion API for Facebook Ads (2026)" | EMQ above 8 improves attribution and optimisation; below 4 or 5 signals missing hashed parameters | Read the parameter breakdown for the event | Meta says higher helps; no thresholds |
+| Video "Event Match Quality on Meta Ads - What Media Buyers Should Know" | Sending empty customer parameters on upper-funnel events (PageView, AddToCart) misleads Meta's tracking | Compare Diagnostics before and after removing empty fields | Part supported: Meta's diagnostics flag a large share of events carrying one repeated placeholder email or phone value (2.11) |
+| Video "Meta Conversion API Deduplication: Fix Meta Event Deduplication" (date not given) | Generate the event ID once in the GTM web container and pass it to the server through GA4 parameters | Send a test purchase and read Test Events for both copies | No Meta page read describes this route |
+| Same video | Event name must match exactly including capitalisation; event ID must be the same string, format and case; a case difference stops deduplication | Send two test events that differ only in case and read the deduplication rate | 2.10 says the case rule is not stated and advises identical names; consistent with that advice, but Meta states no case rule |
+| Same video | Events Manager shows a duplicated badge on purchase events when deduplication works | Look for the badge | 2.10 names the Event Deduplication tab; no badge is described by Meta pages read |
+| Video "How to Set Up Conversion API for Facebook Ads (2026)" | If the event ID fails, the external ID and browser cookie ID act as fallback identifiers | Break the event ID on a test and check the count | Meta's pages describe the `fbp` or `external_id` method as a separate method, not as an automatic fallback; 2.10 keeps the fallback claim unverified |
+| Partner-access video (via NotebookLM) | offline event sets can be shared with partners for integrations such as Shopify point-of-sale | share one set with a test partner | 2.5 covers dataset sharing; offline-set sharing not stated |
+| Agency-access video | business portfolio asset sharing lets you share Pixels and datasets with agencies | check the sharing screen | agrees with 2.5 |
+| Invite-team video | Pixels and datasets can be assigned as portfolio assets when inviting people | invite a test user | agrees with 2.5 |
 
-Sources: F746–F763; F764–F771; F772–F776, F746, F777–F787, F762; F788, F709.
+Sources: F746–F763; F764–F771; F772–F776, F746, F777–F787, F762; F788, F709; F991, F992, F1064, F1065, F1067–F1070, F1029, F1031–F1033, F1036, F1037, F1254–F1256
 
 ### 4.2 AI assistant answers `[A]`
 
@@ -848,45 +1294,69 @@ Sources: F746–F763; F764–F771; F772–F776, F746, F777–F787, F762; F788, F
 | Same | Pixel AI enrichment identifies page information in the HTML in addition to schema.org or Open Graph; is on by default and reviewable under Events Manager → Data sources → Settings; is used to build a catalogue when no feed exists and to create custom conversions | read the setting; compare events before and after | not on any Meta page read; the catalogue and custom-conversion uses are unconfirmed |
 | Same | missing `fbc` removes the direct link between a website action and an ad click; `fbp` alone is usable but `fbc` adds much stronger matching | compare match rates on events with and without `fbc` | consistent in spirit with the High tier for click ID (2.11); the wording is not Meta's |
 | Same | events are accepted up to 7 days after occurring for web, app and offline | as in 2.14 | conflates two rules: 7 days for `event_time`, 62 days for `physical_store` uploads |
+| Meta AI (Help Centre wording quoted) | After May 2025 the standalone Offline Conversions API can no longer upload events to offline event sets | Check your Events Manager offline event sets | Agrees with 2.14 |
+| Meta AI | Meta recommends datasets instead of offline event sets; existing offline event sets can be converted in Events Manager | Look for a convert option on an offline event set | Not covered in 2.14 as a conversion route |
+| Meta AI | Offline events with the same event time are counted as duplicates and skipped on upload | Upload two test rows differing only in other fields | Simplification: 2.14 lists event time among several key fields (dataset ID, event name, item number, order ID or customer information) |
+| Meta AI | The 8-event ranking no longer applies, including to iOS app campaigns and accounts that have not migrated; value optimisation no longer needs value sets | Open the Aggregated Event Measurement tab | Agrees with the reading of the AEM hub in 2.12; the cited page was not verified |
+| Meta AI | Meta recommends consent gating for the Pixel and the Conversions API; one-click setup is Meta's hosted Conversions API option, and it can run alongside a direct server connection only with deduplication | Read consent settings; check the deduplication tab | Agrees in direction with 2.6 and 2.15 |
+| Meta AI (Help Centre article cited) | "Automatically include more detailed page and product info" is on by default for eligible Pixels, and can be turned on or off with a toggle in Events Manager under the Pixel's Settings | Open the Pixel's Settings in Events Manager and read the toggle | Agrees with the trade-press reading in 2.15 that existing Pixels were switched on after a notice; 2.2 gives a different path for automatic events, so the navigation is unconfirmed |
+| Meta AI | Help Centre lists `content_ids` or `contents` as required for product media ads, and does not list `content_type` | Check the required-events page | Agrees with the table of events and parameters in 2.3 |
+| Meta AI answer | an offline event with invalid fields still uploads; Meta skips those fields | upload one test row with a bad field and check the dataset | section 5 notes that sources disagree on batches; unresolved |
+| Meta AI answer | Automatic Events are not on by default for all Pixels; the question appears on a screen after setup and can be declined | create a Pixel and note the screens | 2.2 reports a default for Pixels added from 2026-08-03; scope differs |
+| Meta AI answer | tab removal and no-ranking change apply once an account has access, not after manual migration | compare two accounts | not confirmed by an official page |
+| Meta AI answer | one-click setup goes to advertisers with a Pixel and no partner integration such as Shopify or WooCommerce | check eligibility in Events Manager | partly matches the one-click description in 2.6 |
 
-Sources: F789–F801; F499, F500, F580, F581, F802, F501, F803, F804, F801.
+Sources: F789–F801; F499, F500, F580, F581, F802, F501, F803, F804, F801; F818–F820, F868, F869, F911, F934, F935, F1012–F1014, F1083, F1215–F1219
 
 ## 5. What is not known
 
 **What Meta does not publish (as far as the pages read show).**
-- How Event Match Quality is weighted beyond "quality of customer information" and "share matched"; the rating labels and a target for the Help Centre version; the Events Manager display and scale (0 or 1 to 10) were not observed.
+- How Event Match Quality is weighted beyond "quality of customer information" and "share matched"; the rating labels and a target for the Help Centre version; the Events Manager display and the Help Centre scale (0 to 10) were not observed (a developer page states 1 to 10 for web events and where to read it, 2.11).
 - The weighting of the offline composite score (2.11).
 - The method and calibration of modelled conversions (Meta defines them only in general terms).
 - How long `_fbp` and `_fbc` persist in Safari and other browsers; the lifetime of `external_id` and `fbp` matches ("periodic" and "expires").
 - How deduplication behaves with three or more sources (Pixel, API and a partner or Gateway).
 - Which advertisers are offered the one-click Conversions API, and whether it can be combined with a partner or direct integration; the full partner list and eligibility.
-- Meta's own text for "Automatically include more detailed page and product info" (activation date, exclusions, list of fields, data flow); whether Automatic Events are on by default for all new and existing Pixels; the label of the automatic-configuration toggle in Events Manager.
+- Meta's own public text for "Automatically include more detailed page and product info" (Meta's Pixel settings screen describes the toggle, 2.2; still unknown: activation date, exclusions, list of fields, data flow); whether Automatic Events are on by default for all new and existing Pixels; the label of the automatic-configuration toggle in Events Manager.
 - On-device measurement: the start date on a Meta page (trade press says 12 November 2026); whether purchase value and currency are transmitted; which browsers and operating systems are covered, and whether it runs in-app, in-browser or both; how it interacts with server events and deduplication; whether visitors who declined consent are excluded; which identifier links a match to a campaign; whether sensitive sectors are treated differently; whether recovered conversions feed bidding, delivery or value optimisation or only reporting.
-- Whether flagged Limited Data Use conversions still appear in reporting; the current state list with certainty (the Help Centre table's columns were hard to read); whether a server event can override a browser LDU restriction.
+- Whether flagged Limited Data Use conversions still appear in reporting; whether a server event can override a browser LDU restriction.
 - The error codes of the API's troubleshooting page; what `lead_event_source` means; whether `madid` is hashed in all channels (one page lists it without a note, the offline page says it is not hashed).
 - Whether Meta backfills events lost during a tracking gap (posters say no; no Meta page says either way).
 - The effect of the EU less-personalised option on signals or conversions: no measured figures found; the Commission's current position on Meta's revised model (its page was not read); Meta's own March 2026 DMA report; the Dresden judgment text.
 - Independent (non-vendor) measurement of the effect of the Conversions API, one-click setup or higher EMQ on cost per result.
 - Meta's consent guide linked from the Business Tools terms and the prohibited-information article were not read; the consent rules for the API in each market are not stated beyond the general requirement.
 - Whether a Sales campaign can use a sale completed in a mini app, super-app or marketplace as its conversion, under which conversion location, and how Meta treats landing page views for non-web destinations (no Meta page read documents any of these); whether a Zalo mini app can send Pixel or Conversions API events at all (Zalo's documentation read does not say); and which of the two Meta statements on `action_source` and optimisation applies to `other`, `chat` and `system_generated`.
+- Which changes happened after 1 December 2026: most pages carry no change date, so the Added table in section 8 cannot say. No fact found mentions renamed products.
+- AppendAttribution: the 48-hour limit after the original event and the 7-day limit for `original_event_data.event_time` appear on one page and are not reconciled. Meta's reference page says `original_event_data.event_name` is the field used to match it against events sent by the Pixel, App Events API or SDK; events with the same name sent within 48 hours are matched and only the first is counted; and `event_id` must uniquely identify the AppendAttribution event [M] ([source](https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/append-attribution/reference.md)); how this squares with the original event's `event_id` is still unclear. What Meta does with the passed-back attribution is not stated.
+- Parameter Builder: what the appendix at the end of `fbc` and `fbp` contains and whether it can be absent; the `fbi` cookie (key `_fbi`) holds the IP address from the `getIpFn` function, is saved only when `getIpFn` is supplied, and is read back with `getClientIpAddress()` and sent as `client_ip_address` [M] ([source](https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameter-builder-library/workflow-and-examples.md)); any other use is not stated.
+- Value signals: one Meta page says values can go through the Pixel, the Conversions API or both; another says the Conversions API is required. The profit formula behind `net_revenue` is not given.
+- Landing page view: the number of weekly conversions that counts as "too few".
+- Datasets: what decides whether an account has the new dataset experience; a pixel event rule created by `ads_pixel_event_create` starts inactive and must be activated separately, and `ads_pixel_event_update` activates or deactivates it [M] ([source](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-tools-signals-and-datasets.md)); other details of the rule are not stated.
+- Event Match Quality: no Meta page gives a per-event target or a throttling threshold; the developer pages say 1 to 10 and the Help Centre 0 to 10; the vendor and assistant figures disagree. Meta AI could not confirm that "Measure conversions on customer devices" is on by default from 12 November 2026 with EU and UK exclusions `[A]`; Meta Help pages state the setting is on by default for eligible pixels, can be turned off, and should be kept on to see more conversions in campaign reporting [M] ([source](https://www.facebook.com/business/help/4237575203200036); [source](https://www.facebook.com/business/help/2192875204996675)), but they do not confirm the 12 November 2026 date or the EU and UK exclusions.
+- CRM: how a "CRM quality score" is computed (the page says only that it is measured over 24–48 hours).
+- Signals Gateway: the pipeline type matching "Gateway pipelines" in 2.6 is named "Conversions API Gateway pipeline" in the Create data pipeline menu and allows only the Meta Pixel as source and the Meta Conversions API as destination [M] ([source](https://developers.facebook.com/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline.md)); whether pipeline and destination filters stack; the remaining AWS uninstall steps; the odd 401 wording on the destination page; Meta says the Google Tag Manager steps may be out of date.
+- "Activity from other businesses": Meta's own page was not read; the rollout facts come from one trade-press article whose date and content do not match.
+- Which setting each of the three cache TTL numbers (1800, 3600, 3600) belongs to.
+- The name of the browser-extension setup tool, and which platforms beyond Shopify it will support.
+- Whether AppendAttribution shares must add up to 1.
+- Whether an invalid field in an offline upload is skipped or the batch is rejected; sources conflict.
+- The scope of the January 2025 restriction on lower-funnel events for sensitive categories: Meta's page says data source categories with additional restrictions can trigger up to three restriction types (core setup, which restricts custom parameters and parts of URLs after the domain; restriction on certain standard events, which restricts specific mid- and lower-funnel events; and full restrictions, which block sharing of all events in specific regions or all regions), country-specific, region-specific or global [M] ([source](https://www.facebook.com/business/help/511197658391698)); the page does not tie these to January 2025 or list the events.
 
 **Unresolved conflicts between Meta's own pages (both versions are given; check the live page).**
 - Event Match Quality scale: 0 to 10 (Help Centre) versus 1 to 10 (developer pages); target 6.0 or higher (developer) versus none (Help Centre) versus "Good or Great" (Gateway).
 - Which parameters matter most: the Help Centre tiers versus the 2026 best-practice page (first name Low versus a key parameter).
-- Which duplicate is kept: first received (both pages) versus the browser or app event within about 5 minutes (developer page, 2026-10-15).
 - Invalid events in a batch: valid events accepted (general API page) versus the whole batch discarded (CRM guide); likely endpoint-specific.
 - Test events: kept and used (Using the API) versus "may get discarded" if they match no account (best-practice page).
 - Whether every `action_source` enables optimisation (general pages) or all except `physical_store` (the attribution-append reference).
-- Whether to use the App Events API or the Conversions API for app-event optimisation (one end-to-end guide says App Events API; others say the Conversions API for new integrations).
-- The status of the standalone Offline Conversions API after May 2025.
-- The Gateway's cost and setup time, and which clouds it runs on; the Help Centre says from about USD 30 a month and "AWS or GCP", developer pages give no price.
+- The actual status of the standalone Offline Conversions API after May 2025 (a Help Centre page says it will be discontinued in May 2025 and that existing users may continue unless they need to create datasets, 2.14).
+- The Gateway's exact price: the Help Centre says from about USD 30 a month and "AWS or GCP"; the developer page says the cost is lower than a manual integration, names AWS EKS, AWS ECS Express or GCP in an account the business owns, and gives no price (2.6).
 - The date of the one-click API launch: 2026-04-15 (announcement) versus 2026-04-27 ("went live", PPC Land).
 - Event coverage denominator: total events sent (one best-practice page) versus API events against unique Pixel browser events (the tab).
 - Conversion Leads: Instant Forms only versus Instant Forms or website forms; learning time 2–4 weeks versus 1–2 months.
 - Whether the web 8-event figure and value-set requirement in "About value sets" still apply; the hub says no, and Meta's pages give no removal date.
 - SDK handling of `client_ip_address`: the PHP and Node.js samples fill it, the other languages say the developer must set it, and the Parameter Builder lists IP as coming soon for Java, Python and Ruby.
 - Click-ID stripping on Apple devices: sources disagree on iOS version (17 or 26) and on Mail and Messages; Apple's documentation was not read.
-- When EMQ diagnostics were added: 28 May 2025 and an expanded six-issue version in September 2026 (probably two steps; not confirmed).
+- When the six-issue expansion of EMQ diagnostics was added: a developer page dates EMQ diagnostics to 28 May 2025 and value diagnostics and event delay to September 2026; only a third-party post dates the six-issue expansion to September 2026 (2.11).
 - The EU model: the Commission's December 2025 position and BEUC's March 2026 objection stand side by side; this module does not settle it.
 
 **Items waiting for verification.** The standard-event list is dated 2024-07-16 and no newer Meta event list was read. The Help Centre sub-articles on AEM event slots, priority and domains were unreadable. Whether the eight-event ranking still applies to iOS app campaigns and unmigrated accounts rests on one vendor. Where the on-device toggle sits (Pixel settings, "Meta pixel settings") was not observed in the product.
@@ -903,15 +1373,59 @@ Sources: F789–F801; F499, F500, F580, F581, F802, F501, F803, F804, F801.
 8. **After 12 November 2026 reported conversions rise 8% while store orders are flat. What is the most likely reading, and what do you do?** Answer: the on-device setting changes which conversions Meta can measure without changing how they are credited, so reported conversions can rise without more sales; compare the ratio of reported conversions to backend orders against a baseline, and run a holdout test before crediting the rise to performance; the testing advice is practitioners', not Meta's (2.13, 3.5).
 9. **What is the difference between Limited Data Use and consent?** Answer: consent is the lawful basis and the visitor's permission to be tracked and to share data with Meta at all; LDU is a flag on events that are sent, telling Meta to process them as a service provider or processor under US state rules with restricted uses (2.15).
 10. **What does the removal of the eight-event limit mean for a website advertiser in late 2026?** Answer: nothing to configure for web conversion optimisation; no AEM tab; value sets not needed for value optimisation; domain verification not needed for event configuration, though Meta's pages are not fully consistent and still mention 8 and 63 on the value-sets page (2.12).
+11. **Which server-library call should new Parameter Builder users call, and what is available only through it?** Answer: `processRequestFromContext`; the older `processRequest` is deprecated, and `event_source_url` is available only through the new call (2.8).
+12. **Why must a Purchase event's `currency` be right when you send `net_revenue`?** Answer: there is no separate currency field for `net_revenue`; the Purchase event's `currency` applies to both `value` and `net_revenue`, so both numbers must be in the same currency (2.3).
+13. **What weekly conversion volumes and minimum length does Meta state for a first value-optimisation test?** Answer: aim for at least 50 conversions a week, or 100 or more for predicted lifetime value and profit value; run the first test for at least three weeks, because peak performance is typically reached after about two weeks (2.3).
+14. **How late can an AppendAttribution event arrive, and what must its `event_name` be?** Answer: it must reach Meta less than 48 hours after the original event, and its `event_name` must be exactly `AppendAttribution`; any `original_event_data.event_time` more than 7 days old makes Meta return an error for the whole request (2.7).
+15. **When you add a Signals Gateway Pixel tag in Google Tag Manager, where does the Event ID go, and which tags need it?** Answer: in More Settings, in the Event ID section, using the `{{Event ID}}` variable; both the new Signals Gateway Pixel tag and each existing Meta Pixel tag need it so that Meta can deduplicate (2.10).
+16. **Does Meta publish an Event Match Quality target for each event?** Answer: no; Meta's only backed anchors are the 6.0 recommendation and the statement that higher match quality gives better results; per-event bands come from vendors, and an assistant's answer is not a Meta page (2.11).
 
 ## 7. Connects to
 
 - [03-campaign-structure](03-campaign-structure.md): the number of optimisation events an ad set receives decides how many ad sets a budget can support; the event arithmetic in 2.1 feeds consolidation decisions.
-- [04-bidding-budget](04-bidding-budget.md): `value` and `currency` make value optimisation and ROAS goals possible; late or missing values limit those strategies.
+- [04-bidding-budget](04-bidding-budget.md): `value` and `currency` make value optimisation and ROAS goals possible; late or missing values limit those strategies; profit values (`net_revenue`) and the conditions Meta states for value optimisation are in 2.3.
 - [05-audiences](05-audiences.md): website custom audiences, `external_id` audiences and lookalikes are built from the events and identifiers in 2.3 and 2.8.
 - [07-catalog-commerce](07-catalog-commerce.md): `content_ids`, `contents` and `content_type` drive catalogue matching; the Pixel or SDK must be connected to the catalogue.
 - [08-leads-messaging](08-leads-messaging.md): CRM events, Lead IDs and Conversion Leads (2.14) are the signal side of lead campaigns; messaging events use `business_messaging`.
 - [09-app](09-app.md): app events through the API, `advertiser_tracking_enabled`, SKAdNetwork and AEM (2.7, 2.12).
-- [10-measurement](10-measurement.md): attribution windows, modelled and incremental results, and why Meta and your store disagree depend on how events are matched, deduplicated and consented (2.13, 2.15, 2.16).
+- [10-measurement](10-measurement.md): attribution windows, modelled and incremental results, and why Meta and your store disagree depend on how events are matched, deduplicated and consented (2.13, 2.15, 2.16); the retired Facebook Attribution tool and why Ads Manager and Events Manager counts differ are covered there too.
 - [11-diagnostics](11-diagnostics.md): the signal-health checklist (2.17) is the first step when results look wrong.
 - [13-policy-privacy](13-policy-privacy.md): sensitive data, data-source restrictions, LDU, consent and the EU model are expanded there.
+- [14-glossary](14-glossary.md): definitions of the Parameter Builder, Signals Gateway, data pipeline, AppendAttribution and Conversions API Gateway entries.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/02-signals.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.3 | "The server side adds `net_revenue`" (the margin value of a conversion) | `net_revenue` can also be added to the Pixel's Purchase event, in real time or through Google Tag Manager; through the Conversions API the same field is added to the existing Purchase event next to `value` and `currency` | F817, F823, F824, F851, F852, F867, F877–F881, F883–F889, F895–F910, F920, F1000, F1008, F1010 |
+| 2.8 | `fbp` and `fbc` formats end in the random number or the `fbclid` (`fb.{subdomainIndex}.{creationTime}.{randomnumber}`, `...{fbclid}`) | The Parameter Builder page gives `fb.subdomain_index.creation_time.random_number.appendix` and `fb.subdomain_index.creation_time.fbclid.appendix`; send the values as the library returns them | F805, F806, F882, F966–F981 |
+| 2.2, 2.15, 5 | Meta's own text for "Automatically include more detailed page and product info" was not available | Meta's Pixel settings screen states that the toggle lets AI identify and send extra page details, reviews and pricing, beside "Measure conversions on customer devices"; no public page found; activation date, exclusions, field list, data flow and default state are still not known | seen on the screen in Events Manager (December 2026) |
+| 2.15, 5 | A vendor says a custom subdomain makes cookies first-party; "Meta's pages read do not say so" | Meta's GTM server-side page: Browser ID and Click ID are sent automatically with a custom domain and a first-party tagging server domain; otherwise create first-party cookie variables for `_fbp` and `_fbc` and fill `x-fb-ck-fbp` and `x-fb-ck-fbc`; whether this improves EMQ is not stated | [source](https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/gtm-server-side.md) |
+| 2.11, 5 | The Event Match Quality scale (0 or 1 to 10) and where it shows were not observed | A developer page states 1 to 10 for web events and where to read it (Pixel, Event, View details, Event Quality, or the Integration Quality API); weighting, rating labels and target are still not published | [source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/best-practices/omni-optimal-setup-guide.md) |
+| 2.15, 5 | The current Limited Data Use state list was uncertain (the Help Centre table's columns were hard to read) | A developer page lists 14 states with effective dates from 1 June 2023 to 17 Nov 2025; the California row has no date | [source](https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/data-processing-options.md) |
+| 2.10, 5 | The Help Centre page "does not contain that 5-minute rule"; which duplicate is kept was an unresolved conflict | A Help Centre page states both: the first event within 48 hours is considered, and a server and a browser or app event within about 5 minutes favour the browser or app event | [source](https://www.facebook.com/business/help/104039186799009) |
+| 2.6, 5 | Whether to use the App Events API or the Conversions API for app-event optimisation was an unresolved conflict | Meta recommends the Conversions API, which supports web, app and offline events, and no longer recommends the App Events API for new integrations | [source](https://developers.facebook.com/documentation/ads-commerce/conversions-api/using-the-api) |
+| 2.14, 5 | The status of the standalone Offline Conversions API after May 2025 was an unresolved conflict | A Help Centre page says it will be discontinued in May 2025 and that existing users may continue unless they need to create datasets; the actual status after May 2025 is still not known | [source](https://www.facebook.com/business/help/2041148702652965) |
+| 2.6, 5 | The Gateway's cost, setup time and clouds were unclear | A developer page says setup time is cut from weeks to hours or minutes, cost is lower than a manual integration, and it runs on AWS EKS, AWS ECS Express or GCP in a cloud account the business owns; an exact price is not given | [source](https://developers.facebook.com/documentation/ads-commerce/gateway-products/conversions-api-gateway.md) |
+| 2.11, 5 | When EMQ diagnostics were added was not confirmed (28 May 2025, then an expanded version in September 2026) | A developer page dates EMQ diagnostics to 28 May 2025 and value diagnostics and event delay to September 2026; no Meta page dates the six-issue expansion | [source](https://developers.facebook.com/documentation/ads-commerce/conversions-api/dataset-quality-api) |
+
+**Added** (nothing earlier is replaced)
+
+Most of the pages behind these changes carry no change date. The table therefore says "undated" where a page gives none; those rows record what the pages say as of December 2026 and cannot be proved to have changed after 1 December. Items this module already stated correctly are left out.
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| Undated (as of December 2026) | In Meta's Parameter Builder server library, the older call `processRequest` is deprecated. New users should use `processRequestFromContext`, and existing users should migrate to it. The `event_source_url` value is available only through `processRequestFromContext`. | 2.7, 2.8 (see the Parameter Builder part of 2.8) | [M] |
+| Undated | Signals Gateway customers who use the Meta Pixel get a CloudFront content delivery network (CDN, servers that deliver the script files near the visitor) from gateway version 1.13. On earlier versions without Cloudflare, the CDN is switched on by hand in AWS, and only after the instance has been upgraded from Conversions API Gateway to Signals Gateway. | 2.19 | [M] |
+| Undated | Uninstall guidance now exists for Google Cloud (a script lists installations; CNAME records must be deleted afterwards), for AWS (start from the CloudFormation stack) and for the Conversions API Gateway (disconnect every data source first). | 2.19 | [M] |
+| Undated | Website, app, offline and messaging events are being merged into one view in Events Manager; the Help Centre page applies only to people who already have the new dataset experience. | 2.5 | [M] |
+| 2021-08-25 and 2022-10-01 | Facebook Attribution (an older Meta attribution product, not the attribution settings of an ad set) stopped being available on 2021-08-25 and its measurement tags stopped being supported on 2022-10-01. Retiring it affects no other Meta product. This module does not otherwise mention it; it matters only when you meet old guides that tell you to install its tags. | 2.2 (old tag guides); [10-measurement](10-measurement.md) | [M] |
+| July 2026 (rollout) | A trade-press article reports that Meta began rolling out an "Activity from other businesses" setting that replaces the earlier control over activity that businesses send to Meta from outside Meta's apps. The author expects match rates to change in the second half of 2026. The article is dated 2025-01-09 but quotes later events, so its text was updated; the rollout may be partial. | 2.15, 2.16 | [P] |
+
+Sources: F805, F806, F808–F815, F821, F834, F924, F925, F956, F1096, F1097, F1127–F1129

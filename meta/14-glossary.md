@@ -245,19 +245,19 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Ad volume
 **In plain words:** The number of ads running at the same time.
 **Precisely:** `[M]`
-**Home:** [01-system-model-update](01-system-model-update.md)
+**Home:** [01-system-model](01-system-model.md)
 
 <a id="aem-view-through"></a>
 ### AEM view-through
 **In plain words:** Crediting an install to an ad someone saw but did not tap, counting events within 1 day after an impression.
 **Precisely:** `[M]` `[P]`
-**Home:** [09-app-update](09-app-update.md)
+**Home:** [09-app](09-app.md)
 
 <a id="agent-budget"></a>
 ### Agent budget
 **In plain words:** A ceiling on how much the agent may be used, counted in tokens or AI turns over a time window.
 **Precisely:** It is not an Ads Manager budget. `[M]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="agentic"></a>
 ### Agentic
@@ -305,7 +305,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### AppendAttribution
 **In plain words:** A Conversions API event, named exactly `AppendAttribution`, that your own attribution pipeline sends after an original event such as a Purchase or an Install.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="app-event"></a>
 ### App event
@@ -323,7 +323,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### App Events API
 **In plain words:** Meta's older programming interface that lets an app's server send in-app events to Meta, no longer recommended for new integrations.
 **Precisely:** `[M]`
-**Home:** [09-app-update](09-app-update.md)
+**Home:** [09-app](09-app.md)
 
 <a id="app-install"></a>
 ### App install
@@ -789,7 +789,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Content Lists API
 **In plain words:** The programming interface for lists of content kept in the Partnership Ads Hub.
 **Precisely:** `[M]` `[I]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="contribution-margin"></a>
 ### Contribution margin
@@ -807,7 +807,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Conversation turn
 **In plain words:** One round of a chat, a record holding the turn's timing, status and the model and tool-call steps the agent ran before responding.
 **Precisely:** `[M]`
-**Home:** [13-policy-privacy-update](13-policy-privacy-update.md)
+**Home:** [13-policy-privacy](13-policy-privacy.md)
 
 <a id="conversion"></a>
 ### Conversion
@@ -825,7 +825,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Conversion Leads app
 **In plain words:** A free add-on installed inside Salesforce that reports what happened to each lead so the ad system can learn which leads become customers.
 **Precisely:** `[M]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="conversion-leads-optimisation"></a>
 ### Conversion leads optimisation
@@ -867,7 +867,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Conversions API Gateway
 **In plain words:** One of the two Gateway Products; an instance can be upgraded from it to the Signals Gateway.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="conversion-value"></a>
 ### Conversion value
@@ -903,7 +903,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Cost per conversion lift
 **In plain words:** The cost of each conversion the ads added, which Meta's field list calls cost per incremental conversion; an estimate, because it divides spend by an estimated number of incremental conversions.
 **Precisely:** `[M]`
-**Home:** [10-measurement-update](10-measurement-update.md)
+**Home:** [10-measurement](10-measurement.md)
 
 <a id="cost-per-incremental-purchase"></a>
 ### Cost per incremental purchase
@@ -933,7 +933,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Country feed
 **In plain words:** An extra feed that overrides certain main-feed fields, such as price, title and description, for viewers in one country.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="cpc"></a>
 ### CPC
@@ -1037,13 +1037,13 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Data pipeline
 **In plain words:** The route one set of events takes inside the Signals Gateway: one or more data sources, optional filters, and one or more data destinations.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="data-processing-options"></a>
 ### Data processing options
 **In plain words:** The parameter that carries the Limited Data Use choice, whose only accepted value is `LDU`, optionally with a country field and a state field.
 **Precisely:** `[M]`
-**Home:** [13-policy-privacy-update](13-policy-privacy-update.md)
+**Home:** [13-policy-privacy](13-policy-privacy.md)
 
 <a id="data-retention"></a>
 ### Data retention
@@ -1231,7 +1231,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Event ad
 **In plain words:** An ad that promotes a Facebook event, so people can respond to it or buy tickets, instead of promoting a product or a website.
 **Precisely:** `[M]`
-**Home:** [03-campaign-structure-update](03-campaign-structure-update.md)
+**Home:** [03-campaign-structure](03-campaign-structure.md)
 
 <a id="event-coverage"></a>
 ### Event coverage
@@ -1281,7 +1281,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Feed verification
 **In plain words:** A way for a partner to see what content appeared next to an advertiser's ads, through Meta's brand safety and suitability APIs, so the advertiser can judge brand suitability.
 **Precisely:** `[M]` `[I]`
-**Home:** [13-policy-privacy-update](13-policy-privacy-update.md)
+**Home:** [13-policy-privacy](13-policy-privacy.md)
 
 <a id="first-party-cookie"></a>
 ### First-party cookie
@@ -1461,7 +1461,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### In-process ad object
 **In plain words:** A campaign, ad set, ad or creative whose request has been received and which is still in the background post-processing phase (`effective_status` value `IN_PROCESS`).
 **Precisely:** `[M]`
-**Home:** [11-diagnostics-update](11-diagnostics-update.md)
+**Home:** [11-diagnostics](11-diagnostics.md)
 
 <a id="insights-api"></a>
 ### Insights API
@@ -1543,7 +1543,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Language feed
 **In plain words:** An extra feed that overrides certain main-feed fields for viewers who use one language.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="lead"></a>
 ### Lead
@@ -1555,7 +1555,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Leadgen webhook
 **In plain words:** A message Meta's servers send to your server the moment someone submits a lead form, so you need not keep asking whether anything new arrived.
 **Precisely:** It is a notification for the `leadgen` field of a Page subscription, and the `leadgen_id` it carries is used to fetch the lead's data. `[M]`
-**Home:** [08-leads-messaging-update](08-leads-messaging-update.md)
+**Home:** [08-leads-messaging](08-leads-messaging.md)
 
 <a id="lead-id"></a>
 ### Lead ID
@@ -1573,7 +1573,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Lead retrieval
 **In plain words:** Getting the answers a person gave, through a Graph API read of a lead (or of all leads for a form) using the `leadgen_id`. It needs the `leads_retrieval` permission.
 **Precisely:** `[M]`
-**Home:** [08-leads-messaging-update](08-leads-messaging-update.md)
+**Home:** [08-leads-messaging](08-leads-messaging.md)
 
 <a id="learning-limited"></a>
 ### Learning limited
@@ -1621,7 +1621,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Lift percentage
 **In plain words:** Incremental conversions divided by the estimated conversions without the ads, for example 900 ÷ 4,500 = 20%.
 **Precisely:** `[M]` `[I]`
-**Home:** [10-measurement-update](10-measurement-update.md)
+**Home:** [10-measurement](10-measurement.md)
 
 <a id="lift-study"></a>
 ### Lift study
@@ -1651,7 +1651,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Local ads
 **In plain words:** Ads that promote a physical business to people near it, targeting a radius around a location.
 **Precisely:** `[M]`
-**Home:** [05-audiences-update](05-audiences-update.md)
+**Home:** [05-audiences](05-audiences.md)
 
 <a id="lookalike-audience"></a>
 ### Lookalike audience
@@ -1677,7 +1677,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Managed Partner Ads
 **In plain words:** A programme in which a marketplace runs ads on behalf of its sellers.
 **Precisely:** `[I]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="manual-placements"></a>
 ### Manual placements
@@ -1719,7 +1719,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### MCP server
 **In plain words:** The service that exposes tools to the client.
 **Precisely:** Meta hosts the ads MCP server at https://mcp.facebook.com/ads. [M]
-**Home:** [26-ai-tools-automation](26-ai-tools-automation.md) · **Also in:** [00-foundations-update](00-foundations-update.md)
+**Home:** [26-ai-tools-automation](26-ai-tools-automation.md) · **Also in:** [00-foundations](00-foundations.md)
 
 <a id="median"></a>
 ### Median
@@ -1743,13 +1743,13 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Meta Business Agent
 **In plain words:** An automated assistant attached to a WhatsApp Business phone number that answers customers from the business's own information and calls the business's systems through connector tools.
 **Precisely:** `[M]` `[I]`
-**Home:** [00-foundations-update](00-foundations-update.md)
+**Home:** [00-foundations](00-foundations.md)
 
 <a id="meta-business-agent-on-ads"></a>
 ### Meta Business Agent on ads
 **In plain words:** A feature that lets Meta's agent chat with people who respond to an ad; it may not be available to every advertiser.
 **Precisely:** `[M]`
-**Home:** [03-campaign-structure-update](03-campaign-structure-update.md)
+**Home:** [03-campaign-structure](03-campaign-structure.md)
 
 <a id="pixel"></a>
 ### Meta pixel
@@ -1791,7 +1791,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Min ROAS
 **In plain words:** The older name of the ROAS goal, a floor for return on ad spend (purchase value divided by spend) that the system tries to keep on average.
 **Precisely:** `[M]`
-**Home:** [04-bidding-budget-update](04-bidding-budget-update.md)
+**Home:** [04-bidding-budget](04-bidding-budget.md)
 
 <a id="mix-shift"></a>
 ### Mix shift
@@ -1815,7 +1815,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Multidestination ad
 **In plain words:** One ad that can send the person who clicks to more than one place; Meta uses the word for profile visit ads (Instagram profile or Facebook Page) and for messaging ads (Messenger, WhatsApp or Instagram Direct).
 **Precisely:** `[M]`
-**Home:** [04-bidding-budget-update](04-bidding-budget-update.md)
+**Home:** [04-bidding-budget](04-bidding-budget.md)
 
 <a id="muse"></a>
 ### Muse
@@ -1855,7 +1855,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Offers integration
 **In plain words:** The way a platform partner sends sellers' discounts to Meta so they show on Meta's shopping surfaces and flow correctly through orders.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="omnichannel-ads"></a>
 ### Omnichannel ads
@@ -1935,7 +1935,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Parameter Builder
 **In plain words:** An open-source library (client-side JavaScript; server-side PHP, Java, Python, Node.js and Ruby) that builds `fbc`, `fbp` and the client IP address and normalises and hashes customer information.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="partner-attribution"></a>
 ### Partner attribution
@@ -1995,7 +1995,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Personalised destination
 **In plain words:** A setting that chooses where a person lands after clicking the ad's call to action, instead of one fixed address.
 **Precisely:** `[M]`
-**Home:** [03-campaign-structure-update](03-campaign-structure-update.md)
+**Home:** [03-campaign-structure](03-campaign-structure.md)
 
 <a id="placement"></a>
 ### Placement
@@ -2086,7 +2086,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Profile visit ad
 **In plain words:** An ad whose goal is to bring people to an Instagram profile or a Facebook Page rather than to a website.
 **Precisely:** `[M]`
-**Home:** [04-bidding-budget-update](04-bidding-budget-update.md)
+**Home:** [04-bidding-budget](04-bidding-budget.md)
 
 <a id="promotion"></a>
 ### Promotion** and **offer
@@ -2098,7 +2098,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Prompt-based ad creation
 **In plain words:** Building ad content from a written instruction you give the system, rather than from assets you supply (Meta's help page calls it "Prompts and responses").
 **Precisely:** `[M]`
-**Home:** [06-creative-update](06-creative-update.md)
+**Home:** [06-creative](06-creative.md)
 
 <a id="prompt-injection"></a>
 ### Prompt injection
@@ -2148,7 +2148,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Quantity to sell
 **In plain words:** The number of units of a product that Meta may sell for you, held in the `quantity_to_sell_on_facebook` field, which replaces the older `inventory` field.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 ## R
 
@@ -2246,7 +2246,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Review feed
 **In plain words:** A file in which a platform or seller sends customer product reviews to Meta so they can show on the shop.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="roas"></a>
 ### ROAS
@@ -2294,7 +2294,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Rule template
 **In plain words:** A ready-made automated rule with recommended conditions and actions already filled in.
 **Precisely:** `[M]`
-**Home:** [01-system-model-update](01-system-model-update.md)
+**Home:** [01-system-model](01-system-model.md)
 
 ## S
 
@@ -2380,7 +2380,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Signals Gateway
 **In plain words:** A gateway you run that receives events from your site, can filter and route them, and sends them on to destinations such as Meta.
 **Precisely:** [M]
-**Home:** [02-signals-update](02-signals-update.md)
+**Home:** [02-signals](02-signals.md)
 
 <a id="significant-edit"></a>
 ### Significant edit
@@ -2398,7 +2398,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Special ad audience
 **In plain words:** An audience made from a source audience for ads in a special ad category; new ones can no longer be created since 25 August 2022.
 **Precisely:** `[M]`
-**Home:** [05-audiences-update](05-audiences-update.md)
+**Home:** [05-audiences](05-audiences.md)
 
 <a id="special-ad-category"></a>
 ### Special ad category
@@ -2422,7 +2422,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Split test
 **In plain words:** Meta's developer-documentation name for a controlled comparison of two or more strategies, each shown to a separate part of the audience; the Help Centre calls the same idea an A/B test.
 **Precisely:** `[M]`
-**Home:** [10-measurement-update](10-measurement-update.md)
+**Home:** [10-measurement](10-measurement.md)
 
 <a id="standard-event"></a>
 ### Standard event
@@ -2484,7 +2484,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Text generation
 **In plain words:** An Advantage+ creative feature that takes your own primary text and headline and proposes up to five alternative wordings of each.
 **Precisely:** `[M]`
-**Home:** [06-creative-update](06-creative-update.md)
+**Home:** [06-creative](06-creative.md)
 
 <a id="thread-control"></a>
 ### Thread control
@@ -2508,7 +2508,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Topic exclusion
 **In plain words:** A control that keeps ads away from content on chosen subjects.
 **Precisely:** It covers four topics and applies only at ad account level. [M]
-**Home:** [22-placements-brand-safety](22-placements-brand-safety.md) · **Also in:** [05-audiences-update](05-audiences-update.md)
+**Home:** [22-placements-brand-safety](22-placements-brand-safety.md) · **Also in:** [05-audiences](05-audiences.md)
 
 <a id="total-value"></a>
 ### Total value
@@ -2542,7 +2542,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Value optimisation for profit
 **In plain words:** Telling Meta how much profit each product makes, through a margin per product in the catalog feed, so that delivery aims at profit rather than revenue.
 **Precisely:** `[M]`
-**Home:** [07-catalog-commerce-update](07-catalog-commerce-update.md)
+**Home:** [07-catalog-commerce](07-catalog-commerce.md)
 
 <a id="value-rule"></a>
 ### Value rule
@@ -2554,7 +2554,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### Value set
 **In plain words:** A group of at least four distinct purchase ranges, each with a minimum and maximum, that lets Meta see roughly how big a purchase was when exact amounts are hidden.
 **Precisely:** `[M]`
-**Home:** [09-app-update](09-app-update.md)
+**Home:** [09-app](09-app.md)
 
 <a id="variant"></a>
 ### Variant
@@ -2605,7 +2605,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 ### With-issues ad object
 **In plain words:** A campaign, ad set, ad or creative for which post-processing failed (`effective_status` value `WITH_ISSUES`, with the error in `issues_info`).
 **Precisely:** `[M]`
-**Home:** [11-diagnostics-update](11-diagnostics-update.md)
+**Home:** [11-diagnostics](11-diagnostics.md)
 
 ## X
 

@@ -1,6 +1,6 @@
 # 06 — Creative: what the ad itself does to delivery, and how to test it
 
-Verified on: 2026-11-30 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2 to 2.5, 2.8, 2.11, 3.2, 3.4, 3.5, 4, 5, 6 and 7; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module follows audiences. By now the chain in [01-system-model](01-system-model.md) is known (retrieval, ranking, auction, learning), and the advertiser's choices about structure, bidding and audience are set; the ad itself (pictures, video, words, the creators who appear in it) is the input the system reads and the one the advertiser changes most often. It also covers the tools Meta offers to change creative automatically, how to test creative fairly, and how to tell when it has worn out.
 **Read first:** [00-foundations](00-foundations.md) (campaign, ad set, ad; click-through rate and cost per result), [01-system-model](01-system-model.md) (sections 2.3, 2.4, 2.8 and 2.10: what the system predicts, ad quality, retrieval, ad volume and the learning phase), [03-campaign-structure](03-campaign-structure.md) (placements, Advantage+ placements, campaign budget), [05-audiences](05-audiences.md) (Advantage+ audience), [10-measurement](10-measurement.md) (attribution, Conversion Lift).
@@ -51,7 +51,7 @@ Each term is given in plain words first, then precisely. Terms already defined i
 
 [**Dynamic creative**](14-glossary.md#dynamic-creative). In plain words, you upload several pictures, headlines and texts and Meta mixes them. Precisely, an ad-level feature in which the advertiser provides several creative elements and Meta combines them into variations according to the elements and placements chosen `[M]`.
 
-[**Flexible ad**](14-glossary.md#flexible-ad). In plain words, one ad that holds many assets and lets Meta choose the combination for each person. Precisely, Meta's recommended replacement for dynamic creative in Sales and App promotion campaigns; one ad can hold up to ten images or videos `[M]`. Meta's own description page for it was not read for this knowledge base (section 5); the detail in this module comes from practitioners `[P]`.
+[**Flexible ad**](14-glossary.md#flexible-ad). In plain words, one ad that holds many assets and lets Meta choose the combination for each person. Precisely, Meta's recommended replacement for dynamic creative in Sales and App promotion campaigns; one ad can hold up to ten images or videos `[M]`. Meta's pages on it say which objectives allow it (section 2.5); the rest of the detail comes from practitioners `[P]`.
 
 [**Flexible media**](14-glossary.md#flexible-media). In plain words, a switch that lets one image or video run on more placements than it was made for. Precisely, an automated feature that delivers a single image or video asset to additional placements when it may improve performance; it is a different feature from the flexible ad `[M]`.
 
@@ -74,6 +74,10 @@ Each term is given in plain words first, then precisely. Terms already defined i
 [**Hook rate**](14-glossary.md#hook-rate). In plain words, the share of people who watched past the opening. Precisely, a practitioner ratio, not a Meta metric: 3-second video plays ÷ impressions (the formula one vendor states) `[P]`.
 
 [**Hold rate**](14-glossary.md#hold-rate). In plain words, of those who got past the opening, the share who stayed. Precisely, a practitioner ratio, not a Meta metric: video plays that reached the 50% point ÷ 3-second video plays (the formula one vendor states); other formulas are in use `[P]`.
+
+[**Text generation**](14-glossary.md#text-generation). In plain words, a writing assistant: you give Meta your own primary text and headline and it proposes alternative wordings. Precisely, an Advantage+ creative feature that can produce up to five variations each of primary text and headline from your original text `[M]` (section 2.4).
+
+[**Prompt-based ad creation**](14-glossary.md#prompt-based-ad-creation). In plain words, building ad content from a written instruction you give the system, rather than from assets you supply. Precisely, the feature Meta's help page calls "Prompts and responses" `[M]` (section 2.4).
 
 What the module does not claim: Meta publishes no number for how many ads to run, how different they must be, when an ad begins to wear out or how much to spend on a test. Every such figure here is attributed to its author.
 
@@ -131,6 +135,8 @@ Sources: F1, F2; F3; F4–F16; T01-B engineering (retrieval, GenRecs) and F17–
 **Decision it drives.** How many ads to launch per ad set, and whether to put a new creative into an existing ad set or a new one. Meta does not say which; practitioner views are tabled in section 3.2 and they disagree.
 
 **Common mistakes.** Quoting a specific ad count as Meta's recommendation (the figures of 3 to 6, 6 and 10 to 20 are practitioner opinions or answers from Meta's AI assistant, section 3.2 and 4.2; 50 is Meta's documented hard limit, not a practitioner figure); counting copies of the same idea as diversity; launching more ads than the budget can feed with results.
+
+**What a Meta Help Centre page adds `[M]`.** A Meta page recommends fewer ads per ad set with diverse creative, up to ten creative assets in one ad, combining ad sets, and using multiple text optimisation and dynamic creative instead of many ad variants ([source](https://www.facebook.com/business/help/2720085414702598)). Still not known: an exact number of ads, and whether a new creative should go into an existing or a new ad set.
 
 Sources: F31, F32; F33–F35; F36–F59 (summarised in 01 section 2.10); F60–F65 (Meta official video on fragmentation, via 01).
 
@@ -208,7 +214,55 @@ Threads ads accept images, videos and carousels; a caption over 1,000 characters
 
 **Common mistakes.** Putting the offer or logo in the bottom 35% of a vertical ad; supplying only one ratio and letting automatic cropping decide; treating a Help Centre recommended minimum as a limit; copying a specification from a three-year-old guide without checking the Ads Guide.
 
-Sources: F66–F97; F98–F124; F125–F128; T08 ruling C20 (Messenger Stories removal).
+**Tracking parameters on the ad link: url_tags.**
+
+**What it is.** A **url_tag** is a text string that Meta appends to the link people reach when they click your ad, so your website analytics can tell which campaign, ad set and ad sent the visit. It is set on the ad creative in the Marketing API (the programming interface for Ads Manager) `[M]`.
+
+**How it works.** You write ordinary parameters as name=value pairs. When you give several pairs, they are joined by the `&` character `[M]`. Instead of typing a fixed value you can use one of six macros (placeholders that Meta fills in): `{{campaign.id}}`, `{{adset.id}}`, `{{ad.id}}`, `{{campaign.name}}`, `{{adset.name}}` and `{{ad.name}}` `[M]`. Meta replaces `{{ad.name}}` with the ad's name when the link is rendered for the viewer `[M]`. The name-based macros read the value from a stored snapshot, not from the name as it is today in your account `[M]`.
+
+*Worked example `[I]`.* The string `utm_source=facebook&utm_campaign={{campaign.name}}&utm_content={{ad.name}}` has three pairs joined by two `&` characters. A viewer who clicks an ad named "Spring-video-A" in a campaign named "Spring-sales" lands on a link ending `utm_source=facebook&utm_campaign=Spring-sales&utm_content=Spring-video-A`. Because name macros come from the stored snapshot, renaming the ad in Ads Manager later does not necessarily change the value that analytics receives; compare names in your analytics with the snapshot, not with the live name.
+
+**Decision it drives.** Whether to use IDs or names in tags. IDs never contain spaces or special characters and do not depend on the name snapshot; names are readable. **Common mistake:** assuming a renamed ad appears under its new name in analytics straight away.
+
+**Story background colours.**
+
+**What it is.** A Stories ad is vertical (9:16). If your image or video does not fill the screen, the space above and below is a background. The API lets you set that background as a **hex colour code** (a six-character code such as `#1A1A1A` that names a colour) separately for the top and for the bottom `[M]`.
+
+**Where it works.** The setting (called Customize Stories) works for all Stories placements on Instagram, Facebook and Messenger, and for single-image ads, video ads and ads that use placement asset customisation `[M]`. It is not supported for Advantage+ catalogue ads or Collection ads `[M]`. Note: the placement table in this section records a removal of Messenger Stories; the developer page still names Messenger, so check the placement list in your account before relying on it.
+
+**Decision it drives.** Choose a top and bottom colour that match the creative's edge so that a letterboxed (padded) image does not show a mismatched bar. *Example `[I]`:* a 1:1 product photo on a white studio background shown in a 9:16 placement leaves two empty bands; setting both to white (`#FFFFFF`) hides the join.
+
+**Creating an ad through the API, and Instagram specifics.** Instagram ad requirements are similar to Facebook's but have exceptions, including the recommended aspect ratio, size and cropping, so check them separately `[M]`. An Instagram ad creative can be created inline with `object_story_spec` (a required parameter holding the creative's specification, such as the Page, the media and the text) and `call_to_action` `[M]`. A creative request carries the ad name, message, image or video URLs, call-to-action buttons and destination URLs `[M]`. If a request must be retried after a network failure, send the `X-Client-Idempotent-Key` header so the retry does not create a duplicate creative `[M]`.
+
+*Why the key matters `[I]`.* Without it, a request that reached Meta but whose reply was lost looks, to your code, like a failure; a naive retry then creates a second identical creative. With the key, Meta can recognise the repeat.
+
+The `instagram_permalink_url` link for a post, opened in a website, shows something different from what people see in the mobile app `[M]`.
+
+**Comments on Instagram ads (new rules for moderation).**
+- Post moderation is not available for Instagram Stories `[M]`.
+- Comment moderation does not work with Advantage+ catalogue ads `[M]`.
+- Age-restricted media and their comments cannot currently be retrieved through the Graph API `[M]`.
+- Managing comments through the Instagram Graph API needs additional permissions `[M]`.
+- For an ad boosted from an existing post, reading the comments edge on either media ID returns both organic and non-organic (paid) comments. For an ad not boosted from a post, the effective Instagram media gives only non-organic comments `[M]`.
+- The `ordered_comments` edge returns comments in Instagram's display order and can cover every Instagram media item of a multi-media ad `[M]`.
+
+**Creating an ad in Ads Manager, previewing and sharing a preview.**
+
+1. Create ads in Ads Manager on a desktop web browser `[M]`. The ad is created only after the campaign and ad set settings are complete `[M]`.
+2. Choose Create ad, then select the ad format `[M]`. In Ad setup you pick one of three ways to build the ad `[M]`. Type an ad name in the Ad name box; use a name that helps you identify the creative later `[M]`.
+3. In Identity, choose the Facebook Page and Instagram account that represent the business `[M]`. If a Page was already chosen at ad set level, it is pre-selected `[M]`.
+4. For a single image or video ad, click Set up creative, then choose Image ad or Video ad; fill primary text, headline, description and destination URL `[M]`. For a carousel (two or more scrollable cards, each with its own media, headline, link and description) click Add cards, then Add image cards or Add video cards; a carousel needs at least two cards `[M]`. The collection format requires a product catalogue `[M]`.
+5. Turn on the Ad preview toggle to see the ad as people would see it, then publish when you are satisfied `[M]`. Meta recommends checking and approving the previews of all ads before they go live `[M]`.
+
+**Sharing a preview.** You can check an ad on different placements by generating an ad preview link `[M]`. Sharing needs one of: at least partial access to the catalogue, at least partial access to the business portfolio, or advertiser access to the ad account `[M]`.
+
+**Why a preview can differ from the live ad.** Rendering and interaction depend on device, format and other factors `[M]`. If the ad's text is left blank, the preview may show text pulled from the destination website `[M]`. If the ad uses an existing Facebook Page post, its creative text cannot be edited `[M]`.
+
+**Destination warnings.** A warning appears when ads in the same campaign have a destination not supported for the chosen objective or conversion location; the warning icon gives guidance `[M]`. In an Awareness campaign with WhatsApp Status ads, WhatsApp Status stays in the placements section even when some destinations are unsupported `[M]`.
+
+**Catalogue crops (scoped).** For Advantage+ catalogue ads on Instagram Stories, images are cropped to 1:1 whatever their original size, and non-square catalogue images on Instagram are cropped when displayed.
+
+Sources: F66–F97; F98–F124; F125–F128; T08 ruling C20 (Messenger Stories removal); F586, F594–F596; F592, F617, F618, F664, F665; F593, F597–F602, F692–F698; F587, F603–F612, F626, F679, F706, F708–F717, F768
 
 ### 2.4 Advantage+ creative: enhancements, generative AI, defaults, switching off, labels
 
@@ -252,7 +306,50 @@ An opt-in feature that is ineligible for the ad setup is removed from the featur
 
 **Common mistakes.** Assuming an enhancement is off because the ad was approved with it off, then duplicating the ad; skipping the preview of AI-made creative; treating the label as proof an ad was made by AI (the label appears on ads that used certain features, including significant edits); mixing up Ads Manager names and API names when auditing an account.
 
-Sources: F129–F148; F149–F163; F164–F167; F168, F169; F170.
+**Text generation.**
+
+**What it is.** [**Text generation**](14-glossary.md#text-generation) is an Advantage+ creative feature, in plain words a writing assistant: you give Meta your own primary text and headline and it proposes alternative wordings. Precisely, it can produce up to five variations each of primary text and headline from your original text `[M]`. Meta shows a variation only when it predicts the variation can improve performance `[M]`. As noted earlier in this section, it uses a Llama model and is opted in with `text_generation` through the API.
+
+**Where it is available.** In Meta Ads Manager, on the Facebook Page and in Meta Business Suite `[M]`. It is being rolled out gradually, so it is not in every region or language `[M]`. Text variations with and without personas (versions aligned with how you speak to customers) are currently available only when your primary text is in English, Portuguese or Spanish `[M]`. You can choose to generate variations using personas `[M]`.
+
+**Controls.** When you add branding to an ad, you can set the text tone and block specific words `[M]`. After branding is applied you can still edit your ad at any time `[M]`. Meta is currently testing whether text generation can reflect a brand's tone using key selling points from past campaigns `[M]`.
+
+**Reporting limit.** Reporting is based on the single ad, so performance is not shown for individual text variations `[M]`. *Consequence `[I]`:* a test of five headlines inside one ad cannot tell you which headline won; use separate ads in an A/B test (section 2.7) for that.
+
+**Who may not get it at once.** Advertisers in financial services, pharma and health, housing, employment, credit, social issues, elections and politics, and some countries, may not have immediate access to all generative AI features `[M]`. The Ad Creative Generative AI Terms apply to the existing generative features, including text generation, and to future ones `[M]`.
+
+**Prompts and responses (prompt-based ad creation).**
+
+**What it is.** [**Prompt-based ad creation**](14-glossary.md#prompt-based-ad-creation) means building ad content from a written instruction you give the system, rather than from assets you supply. Meta's help page for it uses the name "Prompts and responses". The pages read here set out who can use it but do not describe its output, so how the responses look is not stated here (section 5).
+
+**Who can use it, step by step.**
+1. Your account must have it: prompts and responses may not yet be available to every account `[M]`.
+2. The campaign objective must be Sales; choose it and click Continue `[M]`.
+3. At the ad set's Conversion section, pick one supported website conversion location: website, website and app, website and calls, or website and in-store `[M]`.
+4. The ad may run only on Facebook Feed (including the Friends tab), Facebook Reels and Facebook Stories `[M]`.
+5. A carousel ad needs at least two cards before you set up the feature `[M]`.
+6. Turn the Prompts and responses toggle on (blue means on). Turning it on means you agree to the Meta Ad Creative Generative AI Terms `[M]`.
+
+**Previews, switching off, the API and the AI logo.**
+
+- Advantage+ creative tools appear in Ads Manager when you add an image or video or build a catalogue ad `[M]`. Some enhancements may be on by default; any can be turned off at any time, including from the preview `[M]`. The preview shows examples of possible versions, not every media variation `[M]`. Advanced preview shows all placement variations and how Advantage+ creative may adapt the ad `[M]`. When text generation is used, the preview may show variations predicted to improve performance `[M]`.
+- The Marketing API currently supports opt-in and opt-out for Advantage+ creative, and previews for some features `[M]`.
+- Features that use generative AI show an AI logo under the feature name `[M]`.
+- Story backgrounds cannot be customised for Advantage+ creative for catalogue ads (see 2.3) `[M]`.
+- From October 2026 the ad creative screens are being changed gradually and some options move to Ad experiences (section 8) `[M]`.
+
+**Meta's own results figures (as of December 2026).** Meta's creative page states these; Meta presents them as published figures, not guaranteed results, and the method is not given `[M]`.
+| Feature | Figure on the page |
+|---|---|
+| Background generation, Advantage+ catalogue ads | 2 to 3% conversion lift |
+| Video expansion, Facebook Reels | 2% conversion lift |
+| Related media | +13% more conversions |
+
+Meta also says advertisers using its video generation tools saw conversion rates more than 3% higher in tests (relayed from its Q1 2026 earnings call by a third-party blog) `[P]`; section 3.4 already records the 3% claim.
+
+*Why the figures cannot be compared `[I]`:* each one has a different baseline, feature and placement, so they cannot be added or ranked.
+
+Sources: F129–F148; F149–F163; F164–F167; F168, F169; F170; F630–F639, F718–F721; F640–F647, F722; F619–F625, F627–F630, F678, F707, F736
 
 ### 2.5 Flexible ads, dynamic creative and placement asset customisation
 
@@ -269,7 +366,7 @@ Sources: F129–F148; F149–F163; F164–F167; F168, F169; F170.
 
 *Where Meta's pages differ.* (a) Objectives: Ads Manager may not let you use dynamic creative for Sales or App promotion (as of June 2024) and Meta recommends the flexible ad format for a similar result (availability varies: the setting was still offered for Sales ad sets in one account checked on 2 December 2026 `(UI)`), yet the API page lists OUTCOME_SALES and OUTCOME_APP_PROMOTION among supported objectives; treat Ads Manager as the practical limit and test the API route. (b) Placements: one page says WhatsApp Status cannot be selected while dynamic creative is on (turning it off resets placements to Advantage+ placements, which include WhatsApp Status); another says all placements are supported except sponsored messages on Messenger. Check the placement list in Ads Manager.
 
-**Flexible ad `[M]` `[P]`.** Meta's recommendation is the flexible format in place of dynamic creative for Sales and App promotion; one ad can hold up to ten images or videos `[M]`. Meta's Help page for the flexible ad format was not read for this knowledge base. A practitioner's description of it (April 2025, Meta documents not checked) is in section 3.5: Sales or App promotion only, up to ten assets mixed, one destination URL, no per-placement customisation, not compatible with Advantage+ catalogue ads `[P]`. Do not confuse it with flexible media, below.
+**Flexible ad `[M]` `[P]`.** Meta's recommendation is the flexible format in place of dynamic creative for Sales and App promotion; one ad can hold up to ten images or videos `[M]`. Which objectives allow it differs by page (below). A practitioner's description of it (April 2025) is in section 3.5: Sales or App promotion only, up to ten assets mixed, one destination URL, no per-placement customisation, not compatible with Advantage+ catalogue ads `[P]`. Do not confuse it with flexible media, below.
 
 **Why per-asset conclusions are hard: worked example `[I]`.** A practitioner notes that 10 images × 5 primary texts × 5 headlines gives too small a sample for per-creative conclusions `[P]`. The arithmetic: 10 × 5 × 5 = 250 combinations. With the 56 results a week from the ad set in section 2.2, that is 56 ÷ 250 = about 0.22 results per combination per week. Even if the system concentrates delivery on a handful, no single combination gathers enough results to rank it reliably. Flexible and dynamic ads are for letting the system pick, not for learning which asset won; for a readable comparison use a test (section 2.7).
 
@@ -285,7 +382,22 @@ Sources: F129–F148; F149–F163; F164–F167; F168, F169; F170.
 
 **Common mistakes.** Reading aggregate dynamic-creative results as a test; using flexible media and placement asset customisation together without knowing which asset wins each placement; hitting the 1,000-ad dynamic creative limit because switched-off ads still count (a practitioner's report; Meta says delete or archive some) `[P]`.
 
-Sources: F171–F176, F31, F32, F177–F179, F137; F33, F180–F191, F34, F192–F199, F35, F200, F201, F149; F202, F125; F203–F210; F211; F212–F216.
+**Which objectives allow the flexible ad format.**
+
+As of December 2026 the platform's pages differ by where you look, and both are correct for their own scope. The Marketing API page for the flexible ad format supports only `OUTCOME_SALES` and `OUTCOME_APP_PROMOTION` `[M]`. Meta's Help Centre page "Available ad placements and ad formats by ad objectives" says the flexible ad format is available for Traffic, Engagement, Sales and App promotion campaigns `[M]`. Flexible media is a separate feature (see above). **What to do differently:** if you buy through the API or a tool built on it, plan for Sales and App promotion only; if you build in Ads Manager, check whether the format is offered for Traffic and Engagement in your account.
+
+**API rules for building a flexible ad.**
+
+- Several creative assets are supplied through `creative_asset_groups_spec` `[M]`.
+- Each asset group must contain at least one image or one video `[M]`.
+- All call-to-action buttons in the ad must be the same type `[M]`.
+- A group can hold at most five text entries for each `text_type` `[M]`.
+
+*Worked example `[I]`.* A group with 10 images, 5 primary texts and 5 headlines is allowed (the text limit is per type), and its raw combinations are 10 × 5 × 5 = 250; the per-combination sample arithmetic above therefore applies.
+
+**Story backgrounds.** Customize Stories background colours work for single image ads, video ads and ads using placement asset customisation (see 2.3) `[M]`.
+
+Sources: F171–F176, F31, F32, F177–F179, F137; F33, F180–F191, F34, F192–F199, F35, F200, F201, F149; F202, F125; F203–F210; F211; F212–F216; F664–F666, F702–F705
 
 ### 2.6 Partnership ads
 
@@ -404,7 +516,7 @@ Sources: F280–F298; official (2–5 / 2–7 cells) per T06 rulings C2–C5 and
 | Creative limited | Cost per result is above that of past ads, but less than twice as much |
 | Creative fatigue | Cost per result is twice as much as that of past ads, or more |
 
-Exposure to an image or video counts across all recent exposures, including other campaigns from the same Page. Meta attaches no frequency threshold to either label (as analysed by a practitioner reading Meta's definitions) `[P]`.
+Exposure to an image or video counts across all recent exposures, including other campaigns from the same Page `[M]` ([source](https://www.facebook.com/business/help/1346816142327858)). Meta attaches no frequency threshold to either label (as analysed by a practitioner reading Meta's definitions) `[P]`.
 
 **Worked example `[I]`.** Suppose the ad's past cost per result was USD 20. A current cost of USD 30 is 1.5 times as much, above the past figure but under twice, so the status is "Creative limited". A current cost of USD 40 or more is at least twice as much: "Creative fatigue". Meta's page does not say how far back "past ads" reaches or whether it means this ad's own history or other ads, so the baseline window is unknown (section 5).
 
@@ -430,7 +542,22 @@ The recommendations also appear through the opportunity score, which is not a gu
 
 **Common mistakes.** Pausing the ad as soon as a label appears (Meta advises against it); duplicating the same creative into a new ad set as the "fresh" ad; treating a frequency figure from a blog as Meta's limit; reading "Creative fatigue" as proof that the creative is at fault when cost rose for another reason.
 
-Sources: F323–F327; F328–F334 (Meta official video, tier E); F335, F336.
+**The `creative_fatigue` webhook.**
+
+**What it is.** A **webhook** is a message Meta's servers send to an address you provide when something happens. Here, Meta tells your system about an ad's creative fatigue level so you need not check Ads Manager by hand `[M]`. The labels "Creative limited" and "Creative fatigue" describe the Ads Manager column; the webhook reports a level field.
+
+**The level field.** `creative_fatigue_level` takes one of LOW, MEDIUM or HIGH `[M]`. How these levels map to the two Ads Manager labels is not stated on the page read (section 5).
+
+**Setting it up: two calls with two different tokens `[M]`.**
+1. Subscription call, using an **app access token**, registers the `creative_fatigue` field and your callback URL `[M]`.
+2. The `subscribed_apps` call must use an ad account admin token and runs once per ad account; repeat it for every ad account that should send events `[M]`.
+3. Your callback endpoint must return `hub.challenge` for the subscription to succeed (this is the standard check that the endpoint belongs to you) `[M]`.
+
+*Worked example `[I]`.* An agency with 12 client ad accounts needs one subscription call (one app, one callback URL) and 12 `subscribed_apps` calls, one per account, each with that account's admin token.
+
+**Decision it drives.** Whether to send an alert or start a creative refresh automatically when a level reaches HIGH. **Common mistakes:** using one token for both calls; forgetting to repeat step 2 for a newly added account; an endpoint that does not return `hub.challenge`.
+
+Sources: F323–F327; F328–F334 (Meta official video, tier E); F335, F336; F673–F675, F699–F701
 
 ### 2.9 Video metrics: Meta's definitions and the practitioner ratios built on them
 
@@ -486,6 +613,49 @@ Sources: F337–F345; F197, F198; F346 (formulas).
 
 Sources: F347–F351, F76.
 
+### 2.11 Creative statistics and benchmarks
+
+**A warning first.** Every figure below is secondary: it comes from a blog, an agency or a vendor repeating or collecting data, not from Meta's own pages, unless it is marked `[M]`. Samples, periods and definitions differ between sources, so figures cannot be added together or used as targets. Use them to see which way a number tends to move, then build your own baseline.
+
+**Meta's own figures.** Meta states +2% conversions for video expansion on Facebook Reels, as a published figure, not a guarantee `[M]`. See 2.4 for the two other Meta figures. Meta recommends comparing hook rate with your own account history rather than a public benchmark; this comes from Meta's AI assistant, which attributes it to Meta, and is unverified `[A]`. The assistant also says the hook-rate article has no benchmarks by format (Reels, Feed, Stories) `[A]`.
+
+**The benchmark tables.** All rows in this section are `[P]` from one benchmark blog dated 25 September 2026 unless another source is named. Meta's own pages give none of these.
+
+**Averages and medians.**
+
+| Who and when | What they found | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Coupler.io blog, 25 Sep 2026 | 2026 averages: cost per click (CPC) USD 0.60 for traffic campaigns; cost per lead (CPL) USD 27.39 for lead campaigns; ecommerce return on ad spend (ROAS) 1.88 | Aggregated third-party benchmarks, all accounts, global, sample not stated | No Meta benchmark exists to compare |
+| Same blog | SaaS and cloud advertisers on Facebook: click-through rate (CTR) 1.40%, CPC USD 2.02 from July 2025 to July 2026; CPL USD 80.08 against USD 44.10 globally | SaaS and cloud companies; sample not stated | The CPL gap is 80.08 − 44.10 = USD 35.98, or 80.08 ÷ 44.10 = 1.82 times `[I]` |
+| Triple Whale data, via the same blog | Medians for ecommerce on Meta: CPM USD 15.06, CTR 2.39%, conversion rate 1.53%, cost per acquisition (CPA) USD 38.99, ROAS 1.88, average order value (AOV) USD 73.36 | Median ecommerce brands, 2026, year-on-year changes shown | Consistency check `[I]`: AOV ÷ CPA = 73.36 ÷ 38.99 = 1.88, which equals the ROAS shown. Chaining the other medians gives cost per click 15.06 ÷ (1,000 × 0.0239) = USD 0.63 and CPA 0.63 ÷ 0.0153 = about USD 41.18, close to but not equal to 38.99, because medians of separate metrics are not from one account |
+| Triple Whale | CTR rose in all 17 ecommerce verticals, CPM in 16 of 17 and CPA in 14 of 17 year on year; in Electronics CTR rose 21.5% while conversion rate fell 15.7% | Year-on-year, 2026 | A rising CTR with a falling conversion rate means more clicks of lower intent `[I]` |
+| Triple Whale | Brands put 66.88% of their total ad budget on Meta | Ecommerce brands, 2026 | No platform comparison |
+| Meta earnings calls, via the blog | Average price per ad up 12% year on year in Q1 and Q2 2026, with impressions up 19% then 14%; GEM ranking model and language-model understanding raised Facebook ad clicks 8.3% and conversions 15.7% in Q2 2026; incremental attribution model gave 24% more incremental conversions than standard attribution in Q4 2025 | Meta's own statements, secondhand through a blog | The 15.7% figure is not the same as the Electronics 15.7% fall above; they are unrelated |
+| DataReportal citing Meta planning data, Oct 2025 | Facebook potential ad reach 2.35 billion people | A planning estimate, not delivery | Not a delivery figure |
+| Indian apparel brand Underneat (Meta case study) | 13% incremental purchases and 16% more add-to-cart conversions after moving to Advantage+ sales campaigns | One brand; period not stated | A single-brand case, not a benchmark |
+
+**Winners, hit rates and invalid traffic.**
+
+| Who and when | What they found | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Motion benchmark, 2026 | A "winner" is an ad that gets at least 10 times the account's median spend; about 5% of Meta ads become winners and about half get little or no spend | More than 550,000 Facebook and Instagram ads, about USD 1.3 billion spend | Newer, larger sample than the March 2026 Motion report in section 3.2 (about 500,000 ads, over USD 1 billion); the 10-times definition fills a gap noted in section 3.2 |
+| Motion | Hit rate (share of ads that become winners): text-only 11.60%, product image with text 8.75%, user-generated content 7.56% | Same sample | Matches the values in section 3.3 |
+| Lunio vendor report (sells click-fraud protection) | 8.20% of Meta ad clicks are invalid (a vendor estimate, not a precise waste figure); lead generation campaigns show 32% higher invalid-traffic rates than transactional ones | 2.7 billion paid clicks across five platforms | Invalid clicks are not the same as Meta's own invalid-activity filtering; no Meta figure |
+| Blog author | Check Meta's status page before rebuilding a campaign when results fall suddenly; the status history lists 20 resolved incidents in 2026 (12 delivery, 6 creation or editing, 2 reporting) | Counts from Meta's Ads Manager status history; opinion for the advice | 12 + 6 + 2 = 20 `[I]` |
+| Blog author | If CPM rises while CTR stays stable, read it as auction or audience pressure; if clicks stay stable but onsite engagement weakens, read it as traffic quality or landing-page trouble; Ads Manager conversions and ROAS can fall after the March 2026 attribution change even when backend revenue moves much less | Opinion; Facebook | See [10-measurement](10-measurement.md) for attribution; not an official diagnostic order |
+| Blog, quoting Meta | From March 2026 website and in-store conversions count as click-through conversions only when someone clicks a link; the engaged-view threshold for video ads dropped from 10 seconds to 5 seconds | Reported as part of the March 2026 attribution change | Matches the platform's attribution statements recorded in module 10 `[P]` |
+
+**What agency account data says about creative volume and variety.**
+
+| Who and when | What they found | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Synergist Digital Media, 26 Nov 2025 | After one Shopify brand created 15 genuinely different concepts, CPA improved 47%; its first setup with 5 product images on different backgrounds gave an 11% bump | One brand; period not stated | Supports the concepts-over-variants point in section 3.2; one case |
+| Same author | Reshooting videos with bold text overlays and visual metaphors in the first second raised CTR 34% for one B2B SaaS client, while the original talking-head videos had minimal impact; the first 1 to 2 seconds of video must work as a static image | One client; opinion | Consistent with the hook-rate logic in section 2.9 |
+| Same author | For one luxury goods client, engagement-optimised automatic enhancements raised CTR 12% but the brand team ended the campaign | One client | Shows a higher CTR need not mean a better outcome for the brand |
+| Same author | Campaigns that kept performance added new assets every 2 to 3 weeks; recommends 3 to 5 new concepts per month, a 30 to 40% higher creative production budget when planning 2026, and says campaigns under USD 1,000 a month do not give the AI enough data | Opinion from the 50-campaign test; manual testing time cut by about 60% | Meta gives no monthly budget minimum or refresh interval |
+
+Sources: F681–F684, F687, F688, F728, F735, F737, F738, F740, F741; F685, F686, F725–F727, F729–F734, F739; F689–F691, F745, F750–F753, F755
+
 ## 3. Practitioner evidence
 
 All rows are `[P]`: named practitioners, agencies, vendors and trade press. Many authors sell creative tools or services, which is flagged as "vendor". Figures that reached the sources only through a second party are marked second-hand. Creator-video claims without disclosed data are in section 4.1.
@@ -532,11 +702,11 @@ What the evidence amounts to: ad-count advice ranges from 3 to 50 per ad set wit
 | Motion, March 2026 | 5 to 8% of ads win: 20 ads give about 1 to 1.6 winners, 50 ads about 2.5 to 4; with equal budgets, brands launching more creative get about twice the winners. A warning: account A with 5 launches and 1 winner (20%) has fewer winners than account B with 50 launches and 5 winners (10%) | Vendor; winner undefined | Arithmetic checks: 20 × 5% = 1 and 20 × 8% = 1.6 `[I]` |
 | Web Tonic, 2026-08-21 | Most accounts turn 10 to 15% of tested ads into winners, strong accounts 20 to 25%; ads to test = winners needed ÷ win rate, then ÷ 3 to 5 ads per concept | Vendor; no source for the win rates | Disagrees with Motion's 5 to 8% (winner not defined in either) |
 | Mile Marker, opinion | Upper funnel can support more concepts if each gets budget; mid-funnel a tighter set; lower funnel fewer concepts and more performance variants | Opinion | Adds |
-| Charles Group via Marketing Brew, 2026-04-07 | One client asked for 300 unique assets under one concept; four personas × five concepts reached 1,000 assets; the agency's view is that several fully distinct concepts beat many minor variations | Agency opinion; interview | Adds; consistent with the concept versus variant distinction |
+| Charles Group via Marketing Brew, 2026-04-07 | One client asked for 300 unique assets under one concept; four personas × five concepts reached 1,000 assets; the agency's view is that several fully distinct concepts beat many minor variations | Agency opinion; interview | Adds; consistent with the concept versus variant distinction (4 personas × 5 concepts = 20 concept-persona pairs, so 1,000 ÷ 20 = 50 assets per pair `[I]`) |
 
 *Worked example of Web Tonic's formula `[I]`.* To obtain 2 winners at a 15% win rate you must test 2 ÷ 0.15 = about 13 ads; at 10%, 2 ÷ 0.10 = 20 ads. At 3 to 5 ads per concept that is between 13 ÷ 5 = about 2.7 and 20 ÷ 3 = about 6.7 concepts, so roughly 3 to 7. The output depends wholly on the unsourced win rate.
 
-Sources: F378–F395; F396; F397–F401 (study editions, section 4.1).
+Sources: F378–F395; F396; F397–F401 (study editions, section 4.1); F589
 
 ### 3.3 Formats and creative types
 
@@ -579,12 +749,26 @@ What the evidence amounts to: Meta's own results claims are relayed by trade pre
 | Dan Pantelo, 2025-11-25 | Enhancements are auto-on for most accounts; can rewrite headlines, mix primary text with descriptions, add animations and adjust brightness and contrast | Author's description | Meta says only that some are on by default |
 | A user's Ads Manager observation, 2025-03-25 | The enhancements counter showed 0/10 with "optimize text per person" enabled; turning off the text enhancements changed it to 0/11 | Single user | Shows the counter is not a simple count of what is on |
 | Observation of 100 top ads, 2026-10-15 | None of the 100 top ads from 10 large direct-to-consumer (DTC) accounts read as AI-made; four AI-made drama ads from different brands shared one hook template | Author's sample; vendor; the same post says the Ad Library has no AI label, so a zero means "none spotted" | Adds; internal tension noted |
+| Author of a 50-campaign test, 26 November 2025 | Start with 20 to 30% of budget in Advantage+ campaigns and scale after testing `[P]` | Opinion; based on the author's own 50-campaign test; region not stated | Partly supported by the platform's advice to review previews and turn off options you do not want; the platform gives no budget split |
 
-Sources: F403–F420, F395, F421, F422; F423–F428; F429–F433.
+**Advantage+ creative: what practitioners measured.** The largest new dataset is one agency's test of 50 campaigns, published 26 November 2025. It is vendor-side opinion and own data, not a controlled experiment.
+| Who and when | What they found or do | Conditions | How it relates to the official rules |
+|---|---|---|---|
+| Synergist Digital Media (agency), 26 Nov 2025 | Advantage+ Creative averaged a 23% better cost per conversion than manual campaigns `[P]` | 50 campaigns, about USD 2.1M total spend, e-commerce, B2B and lead gen, past eight months; region not stated | Meta gives no comparable average; section 3.4 has only Meta's 22% ROAS claim |
+| Same test | 14 of 50 campaigns improved by 40% or more; 4 had 8 to 15% higher cost per acquisition than manual controls; 11 changed by no more than 5% either way `[P]` | Versus manual controls. 50 − 14 − 4 − 11 = 21 campaigns remain unreported `[I]` | The average hides a wide spread; the 23% average is therefore not what a typical campaign got |
+| Same test | Three of the four underperformers were B2B companies selling technical products `[P]` | 4 of 50 campaigns | No platform statement |
+| Same test | Campaigns letting the AI modify headlines and primary text with brand safety guardrails averaged 19% better than locked-text campaigns; one finance client's best AI-rewritten headline did 28% better with approved regulatory terms left unchanged `[P]` | Own test; one finance client | Matches the platform's block-words and tone controls (above) |
+| Same test | With little creative input the AI made minor changes and performance stayed flat; 10 to 15 distinct concepts recommended before running; one outdoor-gear client saw 247 combinations tested; mismatched image and headline pairs beat logical pairs by 31% for that client `[P]` | One campaign; opinion; one client | Extends the point in section 3.2 that variants of one concept add little |
+| Same test | Early results from three campaigns suggest Advantage+ Creative works well together with Advantage+ Shopping `[P]` | Three campaigns; early | No platform statement |
+| Marketing Brew, 7 April 2026 | Meta said that as of March, opting out of Advantage+ creative is saved for future campaigns; a media buyer at an agency says marketers are often opted into new AI features without choosing them `[P]` | Quotes a Meta spokesperson; opinion | Same two sides as the Meta and agency rows above (unresolved) |
+| Marketing Brew, 7 April 2026 | Meta says advertisers who opt out of AI features are not penalised and delivery optimises to the objectives set; manual controls beyond certain thresholds may switch a campaign to Advantage+ off, reducing automation benefits; threshold values are not disclosed `[P]` | Spokesperson statements; not independently verified | The threshold values appear on no platform page read |
+| Marketing Brew, 7 April 2026 | Meta says Andromeda changes in Q3 2025 gave a 14% improvement in ads quality on Facebook; Hawke Media says Advantage+ makes up 60 to 70% of its Meta spend; a growth agency says Meta's built-in creative AI did worse than its third-party systems `[P]` | Statements and agency data; no figures for the last | Adds; no method |
+
+Sources: F403–F420, F395, F421, F422; F423–F428; F429–F433; F590; F651–F657, F667, F742–F749, F754–F761
 
 ### 3.5 Flexible ads and dynamic creative
 
-What the evidence amounts to: Meta's Help page for the flexible ad format was not read, so its documented behaviour comes from one prolific practitioner; he did not check Meta's documents.
+What the evidence amounts to: Meta's own pages on the format are in section 2.5; the behaviour described here comes from one prolific practitioner, who did not check Meta's documents.
 
 | Who and when | What they found or do | Conditions | Relation |
 |---|---|---|---|
@@ -594,8 +778,9 @@ What the evidence amounts to: Meta's Help page for the flexible ad format was no
 | Search Engine Journal, 2025-11-12 | Breakdown by creative shows per-image and per-video clicks, link clicks, impressions, CPC, CTR, reach, frequency and spend; custom conversions cannot be broken down by asset; dynamic creative shows which assets are served most and get the highest CTR | Screens as of October 2025 | Corrects the April 2025 "no breakdown" statement; see section 2.5 |
 | Report dated 2026-10-27 | Reporting expansion: Breakdown > Creative > Media shows per-image and per-video impressions, clicks and spend; Breakdown > Dynamic creative element shows text variations; excludes carousel and collection ads; availability varies by account | Needs check; some values labelled estimates in a 5 November 2026 examination, second-hand | Later state of the same feature |
 | Social post, 2026-03-04 | An account can hold up to 1,000 dynamic creative ads including switched-off ones, and up to 250 live ads per Page unless the Page spends over USD 100K a month | Author | The 1,000 figure matches Meta's account limit; the 250 matches Meta's "Ad limits per Page" page for Pages spending under USD 100K in their highest month `[M]` (see [03-campaign-structure](03-campaign-structure.md)) |
+| Synergist Digital Media (agency), 26 Nov 2025 | Keep about 60 to 70% of creative flexible for the AI, with logo, claims and regulatory language locked `[P]` | Opinion from the 50-campaign test | Platform gives no share; consistent with the block-words control in 2.4 |
 
-Sources: F305, F415, F203–F208, F308, F209, F210; F211; F434.
+Sources: F305, F415, F203–F208, F308, F209, F210; F211; F434; F667
 
 ### 3.6 Partnership ads and creator content
 
@@ -698,8 +883,30 @@ Dates are not given for the YouTube creators unless shown. Several creators sell
 | A creator and a social post | Personal storytelling ads beat problem-solution; a 40+ age segment produced higher video retention and website conversions; educational breakdown ads perform well for fashion and beauty; evergreen content is more sustainable than launch content | Test per audience and vertical | No Meta statement; single accounts |
 | Social post, 2025-10-07 and 2026-01-27 | Meta says different motivators unlock new audiences 89% of the time; "preheating creatives" is Meta-confirmed best practice; Meta now recommends 16 ads per ad set | Look for the original Meta source; none was found | Unsourced; none of the three appears on a Meta page read |
 | A creator (vendor) | The Ads Creative Studio (under All tools, then Advertise) can scale top creatives by purchase ROAS and reports hook rate, hold rate and ThruPlay | Check whether the tool exists in your account and whether the formulas are stated | Not on any Meta page read; vendor |
+| Creator video on Advantage+ Audience, 2026 `[S]` | After the Andromeda retrieval change, advertisers must upload about 10 to 15 or more creatives because creative now drives targeting | Compare delivery share and cost per result in two matched ad sets, one with 3 distinct creatives and one with 12 | Consistent in direction with section 2.1 (the ad shapes who sees it); the platform names no number of creatives |
+| Creative testing video (Jon Loomer), 2026 `[S]` | Under Andromeda, creatives must vary in format (static, video, carousel), video length, primary text and headlines | Run one ad set with four variants of one format and another with four formats; compare delivery share | Direction matches the concept-versus-variant guidance in section 2.2; no platform figure |
+| Creative testing video, 2026 `[S]` | On broad targeting, creative text and visuals drive targeting more than ad set demographic settings | Change only the creative in two matched ad sets and compare who is reached (age and gender breakdown) | Consistent with section 2.1 |
+| Catalogue ads video, 2025 `[S]` | Catalogue ads support a single image or video for one product and a carousel for slideshows; the collection format creates an Instant Experience and can auto-make cover videos from product images | Create one of each in a test catalogue and read the preview | Partly matches the platform's pages: three catalogue formats (single image, carousel, collection) `[S]` |
+| Custom DPA feed video, 2026 `[S]` | Standard 4:5 product images show white bars unless custom frames or feed treatments are used; standard feeds with white backgrounds go stale and limit reach; custom video feeds can carry product videos in the spreadsheet feed | Preview the same product with and without a frame on Instagram Stories | The platform says catalogue images are cropped to 1:1 in some placements (above); the white-bar claim is not on a page read |
+| Catalogue ads video, 2026 `[S]` | Catalogue image templates let you add logo or discount PNG badges, crop non-square images and choose background colours | Open the template step in a test catalogue ad | Not found on a platform page read |
+| Catalogue ads video, 2026 `[S]` | Pixel and Conversions API data trigger carousels that match a user's browsing history; Meta AI shows the product the user is likeliest to buy first | Compare the first card shown with the viewer's last viewed product in a test | Matches the general catalogue logic in [07-catalog-commerce](07-catalog-commerce.md); no platform figure |
+| Creative testing video (Jon Loomer), 2026 `[S]` | Using 5 primary texts and 5 headlines can generate thousands of variations from one ad; the music enhancement lets you choose up to five tracks | Count the options offered in the enhancement screen | The platform says up to five variations each of primary text and headline for text generation (above) |
+| Same video `[S]` | Meta AI video translation covers Spanish, Portuguese and Hindi with lip-sync | Check the translation option on a test video | Contradicted for ads: the platform's voiceover translation is English to Spanish only, an AI voice similar to the speaker, for single videos in Facebook and Instagram Feed and Reels; Portuguese, Hindi and lip-sync are not listed for ads |
+| Catalogue video, 2026 `[S]` | Dynamic Media, placement adaptation, generated backgrounds and info labels change uploaded catalogue visuals automatically; Advantage+ Sales campaigns support multiple ad sets | Compare the catalogue preview with the source image | Partly matches the enhancement list above |
+| Ads Manager observation (video), 2026 `[S]` | A breakdown compares original images against AI-generated images | Look for it under Breakdown in a test account | Not found on a platform page read |
+| Creative testing video (Jon Loomer) `[S]` | One flexible ad holds up to 10 images or videos | Count slots in a new flexible ad | Agrees with the figure above (up to ten) |
+| Video "Why we turned off flexible ads", 2026 `[S]` | Bundling 10 assets helps high-volume brands get around Meta page limits; DTC brands instead create cloned or regional pages | Count live ads per Page before and after | Not covered by a platform page read; section 5 notes the 250 live ads per Page figure |
+| Same video `[S]` | Flexible ads hide reporting on individual assets, so you cannot tell which creative drove results | Open Breakdown > Creative on a flexible ad | Disagrees with section 3.5, which records per-image and per-video breakdowns from late 2025 and October 2026; check your account |
+| Same video `[S]` | Flexible ads crop images in uncontrolled ways (1:1 stretched to 9:16) and place static images into carousels with poor layouts | Preview every placement in Advanced preview | Meta's flexible media detects cropping risk for images only (section 2.3) |
+| Creative video `[S]` | Creatives can be customised per placement, for example 9:16 for Reels and Stories | Use placement asset customisation | Agrees with the placement asset customisation rules above |
+| Creative testing framework video, 2026 `[S]` | An automated rule that flags a 15% ROAS drop protects accounts from fatigue | Create a rule on a test ad set and record how often it fires before the cost-per-result label appears | Meta itself uses cost per result (twice the past cost) for its label; no ROAS rule is stated |
+| Post-Andromeda strategy video, 2026 `[S]` | When creatives are consolidated in one ad set, ads for every awareness stage are needed to prevent high frequency; up to 32 active creatives in one campaign-budget-optimised ad set maximises learning; duplicating creatives between test and scale campaigns creates overlap and duplicate bidding | Run two structures with equal budgets for two weeks and compare frequency | Consistent with the consolidation advice in [03-campaign-structure](03-campaign-structure.md); the 32 figure is not on a platform page read |
+| Creative testing video, 2026 `[S]` | Launch new creative batches weekly; top messaging themes rotate about every two months with seasons; high-click-through "clickbait" ads cause temporary overspend because of past conversion rate assumptions | Record theme winners by month; compare spend before and after a high-CTR ad | No platform statement |
+| Creator video, 2026 `[S]` | Full-funnel creative diversity requires supplying top-of-funnel and bottom-of-funnel messages for Meta to allocate; Meta gives about 4 times more spend to lower-ROAS top-of-funnel ads, reaching 61% net new website visitors | Split spend by funnel stage in a breakdown for four weeks | Not on a platform page read |
+| Same video `[S]` | Creative diversity needs distinct messages, visual contrast and different customer-persona angles inside ad sets | Label ads by message and angle; count distinct angles per ad set | Matches the definition of a concept in the key terms |
+| Case-study video, 2026 `[S]` | Reusing existing ad posts with high social proof and engagement improves conversion performance | Run a post-ID ad against a new-creative ad with matched budgets | Meta's existing-post ads keep their likes and comments; no performance claim is stated |
 
-Sources: F470–F491, F397–F401, F492–F553; F362, F554, F375, F555; F378.
+Sources: F470–F491, F397–F401, F492–F553; F362, F554, F375, F555; F378; F591; F613–F616, F765–F767, F769–F772; F648–F650, F658–F663; F668–F672, F763, F781; F676, F677, F775–F777, F779, F780; F773, F774, F778, F782
 
 ### 4.2 Answers from Meta's AI business assistant `[A]`
 
@@ -718,14 +925,15 @@ The answers below were given by Meta's AI assistant on 30 November 2026. They ar
 | AI assistant | Product tags are an Advantage+ catalogue enhancement that appears only on Instagram Feed; Add product tags may be on by default for Traffic or Sales with an eligible catalogue | Create a Traffic ad with an eligible catalogue and check the default | Meta's page says the advertiser must turn Add product tags on and describes it as an Instagram ad feature; no feed-only limit is stated |
 | AI assistant | Copy advice: be specific about the offer; match the goal (a reason to message for message goals, a question or offer for engagement); use the words customers use | A/B test two copy approaches | Not on a Meta page read |
 | AI assistant | Creative limited and Creative fatigue thresholds, eligibility and recommendations as in section 2.8; partnership ad eligibility, permissions and procedures as in section 2.6 | None needed | Match Meta's pages; not confirmation |
+| AI assistant | Meta's updates to its commercial, catalogue, self-serve ad and generative AI terms are paused and will not take effect on 20 November 2026 | Read the current terms page and note its effective date | Not verified against a platform page; the platform page says only that the Terms apply to existing and future features |
 
-Sources: F556–F585, F212–F216, F309–F320, F273–F279; F492 (creator citing the same 2 to 7 variants and 20% budget).
+Sources: F556–F585, F212–F216, F309–F320, F273–F279; F492 (creator citing the same 2 to 7 variants and 20% budget); F648–F650, F658–F663
 
 ## 5. What is not known
 
 **What Meta does not publish, found nowhere in the pages read for this knowledge base:**
 - How the content of an ad decides who sees it: which features are read, how "similar" two ads are judged, and whether similar ads are treated as one. Whether Meta's similarity or "Creative diversity" measure is a published metric, what its levels and thresholds are, and what it measures (the first three seconds, thumbnails, or the share of the frame changed) are unknown; the column was seen once, marked in development `(UI)`. A help article that Meta's AI assistant cited for it was not read.
-- A recommended number of ads per ad set or per campaign, and how different ads must be to count as diverse. The only hard limit found is 50 ads per ad set; one ad can hold up to ten assets.
+- An exact recommended number of ads per ad set or per campaign (a Meta page recommends fewer ads per ad set with diverse creative, section 2.2), whether a new creative belongs in an existing or a new ad set, and how different ads must be to count as diverse. The only hard limit found is 50 ads per ad set; one ad can hold up to ten assets.
 - Any frequency level, impression count or time at which an ad wears out. The baseline behind "past ads" in the Creative limited and Creative fatigue statuses is not defined (how far back, this ad or other ads). Why Advantage+ catalogue ads, dynamic creative and Advantage+ app campaigns are exempt, and how fatigue would be measured for them, are not stated.
 - A Meta definition of hook rate or hold rate, or any Meta benchmark for them, for click-through rate by format, or for performance by format (static, video, carousel, Reels). Meta's average play time metric is marked "in development".
 - Meta's own evidence for the figures practitioners attribute to it (a 20% test-budget share, 45% lost after four exposures, 89% of the time, 16 ads per ad set, hybrid 60 to 70% Advantage+).
@@ -733,8 +941,14 @@ Sources: F556–F585, F212–F216, F309–F320, F273–F279; F492 (creator citin
 - What happens to a running partnership ad when the creator revokes permission; which objectives and placements partnership ads support (the setup article links to a page that was not read); how audience sharing with the creator works in detail.
 - Whether the Meta Ad Library shows the "AI info" label; one practitioner's observation says it does not.
 - User-generated content as a creative type, production volume and cost benchmarks: no Meta page read covers them.
+- What the "Prompts and responses" feature produces, and how its responses are shown: the pages read set out who can use it but not its output (section 2.4).
+- How the `creative_fatigue_level` values LOW, MEDIUM and HIGH relate to the Ads Manager labels "Creative limited" and "Creative fatigue" (section 2.8).
+- Which Ads Manager screens the October 2026 rollout of ad creative changes has reached in a given account, and which options move to Ad experiences (section 8).
+- The threshold values at which manual controls switch a campaign to Advantage+ off (section 3.4).
+- Whether the paused update to Meta's terms, reported only by Meta's AI assistant (section 4.2), is real: no platform page confirms it.
+- A method for Meta's three conversion-lift figures for creative features (section 2.4).
 
-**Pages not read, so their content is unknown:** Meta's Help page for the creative testing feature (so its variant count, budget rule, duration, winner logic, requirement for a particular bid strategy and whether the original ad takes part are all unestablished, and whether it can be used with an Advantage+ campaign budget); the Help page for setting up Advantage+ creative and its controls (which enhancements are on by default); the Help page for the flexible ad format; the Facebook Stories design page (it returned an error), so there is no documented Facebook Stories specification or safe zone.
+**Pages not read, so their content is unknown:** Meta's Help page for the creative testing feature (so its variant count, budget rule, duration, winner logic, requirement for a particular bid strategy and whether the original ad takes part are all unestablished, and whether it can be used with an Advantage+ campaign budget); the Help page for setting up Advantage+ creative and its controls (which enhancements are on by default); the Facebook Stories design page (it returned an error), so there is no documented Facebook Stories specification or safe zone.
 
 **Unresolved conflicts between Meta's own pages or between sources** (each with its sides in the section named):
 - A/B test duration: at least 7 days (1 to 30 allowed) versus at least two weeks up to 30 days; neither dated (section 2.7). Whether Meta's "at least 100 events" is per version or in total (section 2.7).
@@ -748,6 +962,8 @@ Sources: F556–F585, F212–F216, F309–F320, F273–F279; F492 (creator citin
 - Meta's results claims about Advantage+ creative (22% higher ROAS) against an unidentified incrementality test (17% of attributed conversions): unresolved (section 3.4).
 - Voiceover translation: English to Spanish only (Meta's developer page) versus a creator's claim of three languages with lip-sync; the translation feature is also described elsewhere as still in testing `[P]`.
 - The date and scope of Andromeda's rollout as stated by practitioners (2024 versus late 2024 expanding in mid-2025); Meta's own dates are in 01.
+- Whether Messenger Stories still accept background colours: the developer page states the top and bottom background colours can be set as hex codes for all Stories placements on Instagram, Facebook and Messenger `[M]` ([source](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/customize-stories.md)), while section 2.3 records a Messenger Stories removal.
+- Whether the flexible format is offered in Ads Manager for Traffic and Engagement in every account, given that the API supports only Sales and App promotion (section 2.5).
 
 **Waiting for verification.** The scheduled removal on 2026-12-01 of the two older partnership-ad content endpoints (confirm it took effect); the merger of the Creator Marketplace and Partnership Ads Hub reported by trade press; the reporting expansion reported on 2026-10-27; the "Creative diversity" column's documentation; whether Meta has updated the 2024-era figures about its generative tools (1 million advertisers, 15 million ads, +7% conversions).
 
@@ -783,15 +999,61 @@ Answer: content-level permission for the single promotion and account-level perm
 **10. A creator says Meta treats ads with the same first three seconds as one ad. How do you classify the claim and how would you test it?**
 Answer: it is a hypothesis in the creator-claim tier, not a Meta statement (no Meta page documents any similarity mechanism). Test with matched ad sets, one with one video and four hooks and one with four different videos, and compare the share of spend per ad and cost per result (section 4.1).
 
+**11. You rename an ad in Ads Manager and your analytics still shows the old name in `utm_content={{ad.name}}`. Why can this happen?**
+Answer: The name-based macros read the value from a stored snapshot, not from the name as it is today in your account. Using IDs avoids this. `[M]`
+
+**12. You test five headlines inside one ad with text generation. Can you tell which headline won?**
+Answer: No. Reporting is based on the single ad, so performance is not shown for individual text variations. Use separate ads in an A/B test instead. `[M]` `[I]`
+
+**13. Which conditions must hold before "Prompts and responses" can be used?**
+Answer: The account must have it, the objective must be Sales, the conversion location must be a supported website one, the ad may run only on Facebook Feed, Reels and Stories, a carousel needs at least two cards, and the toggle must be on, which means agreeing to the Ad Creative Generative AI Terms. `[M]`
+
+**14. An agency with 12 client ad accounts sets up the `creative_fatigue` webhook. How many calls does it need?**
+Answer: One subscription call (using an app access token) and 12 `subscribed_apps` calls, one per ad account, each with that account's admin token. The callback endpoint must return `hub.challenge`. `[M]` `[I]`
+
+**15. For which objectives is the flexible ad format available?**
+Answer: The Marketing API supports only Sales and App promotion. Meta's Help Centre page says it is available for Traffic, Engagement, Sales and App promotion, so check your account if you build in Ads Manager. `[M]`
+
+**16. Can you add together or rank Meta's three conversion-lift figures for Advantage+ creative features?**
+Answer: No. Each figure has a different baseline, feature and placement, and the method is not given. `[M]` `[I]`
+
 ## 7. Connects to
 
 - [01-system-model](01-system-model.md): carries over the total-value logic (the ad's content feeds the estimated action rate and ad quality), the retrieval step that comes before the auction, the learning threshold and the ad-volume guidance this module applies. Sections 2.1, 2.2 and 2.8 rely on it.
 - [03-campaign-structure](03-campaign-structure.md): carries over consolidation (fewer ad sets, enough conversions each), placements and Advantage+ placements, campaign budget versus ad set budget (which shapes how test spend is allocated), and the Advantage+ campaign definition.
 - [05-audiences](05-audiences.md): creative audience pairing and Advantage+ audience; suggestions versus controls, which decide how much the creative has to do to find people.
-- [07-catalog-commerce](07-catalog-commerce.md): catalogue ads, product tags, product showcase, Dynamic Media and format automation; the creative rules here apply, with catalogue-specific rules there.
+- [07-catalog-commerce](07-catalog-commerce.md): catalogue ads and their image cropping, product tags, product showcase, Dynamic Media and format automation; the creative rules here apply, with catalogue-specific rules there.
 - [08-leads-messaging](08-leads-messaging.md): click-to-message and lead-form creative, and the Messenger Stories removal.
-- [10-measurement](10-measurement.md): attribution, Conversion Lift and the 90% confidence rule that sits above the A/B test's 65%; how to judge claims such as Advantage+ creative ROAS.
+- [10-measurement](10-measurement.md): attribution, Conversion Lift and the 90% confidence rule that sits above the A/B test's 65%; how to judge claims such as Advantage+ creative ROAS, and the March 2026 attribution change that the benchmark rows in 2.11 refer to.
 - [11-diagnostics](11-diagnostics.md): fatigue versus saturation, how long to wait before judging a creative, and the order of checks when cost per result rises; Creative limited and Creative fatigue as inputs.
 - [12-playbooks](12-playbooks.md): testing cadence, creative refresh and peak-season creative routines; this module supplies the mechanisms and the evidence tiers.
 - [13-policy-privacy](13-policy-privacy.md): the Ad Creative Generative AI Terms, the status of Meta's updated ad terms, AI features and advertiser responsibility, special ad categories, and partnership ad eligibility in the EU.
 - [14-glossary](14-glossary.md): every term bolded in section 1.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/06-creative.json`).
+
+### 2026-12-05: later platform pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 1 (key terms) and 2.5 | Meta's own page for the flexible ad format was not read; the detail came from practitioners | The Marketing API page supports only Sales and App promotion; the Help Centre page "Available ad placements and ad formats by ad objectives" also lists Traffic and Engagement | F664–F666, F702–F705 |
+| 3.5 and 5 (pages not read) | Meta's Help page for the flexible ad format was not read, so its behaviour came from one practitioner | Meta's pages on the format are summarised in 2.5; the rest of the behaviour described in 3.5 is still practitioner-sourced, and the page is off the list of pages not read | F664–F666, F702–F705 |
+| 2.8 | That exposure counts all recent exposures, including other campaigns from the same Page, was a practitioner's reading of Meta's definitions `[P]` | A Meta Help page states it `[M]`; still no frequency or time level, and how far back past ads go is not stated | Meta Help page linked in 2.8 |
+| 2.2 and 5 | Meta gives no recommended number of ads per ad set (only the limit of 50) | A Meta Help page recommends fewer ads per ad set with diverse creative; still no exact number | Meta Help page linked in 2.2 |
+
+**Added**
+
+The rows below are changes on the platform; the body also gained detail from later pages (sections listed in the header line).
+
+| Date | What changed | Where it matters (section) | Tag |
+|---|---|---|---|
+| Not dated on the page (as of December 2026) | The url_tags macro for the ad's name, `{{ad.name}}`, is filled in with the ad's name at the moment the ad link is shown to a viewer. Five sibling macros exist (section 2.3 below) | 2.3 Formats and specifications | [M] |
+| Not dated on the page (as of December 2026) | When a Page was already chosen at ad set level, the ad opens with that same Page pre-selected | 2.3 Formats and specifications (creating the ad) | [M] |
+| From October 2026 | The ad creative screens in Ads Manager are being changed in a gradual rollout, and some options move into a section called Ad experiences. Your account may show the old or the new layout, so a click path in this knowledge base may not match your screen | 2.4 Advantage+ creative; 2.5 Flexible ads | [M] |
+
+Sources: F586–F588
+
