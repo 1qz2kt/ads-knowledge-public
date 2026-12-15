@@ -262,5 +262,17 @@
   "url": "https://en.wikipedia.org/wiki/Overdispersion; https://en.wikipedia.org/wiki/Poisson_distribution",
   "tier": "K",
   "src": "reference"
+ },
+ "F45": {
+  "fid": "v1-T01-official-F170-S37",
+  "url": "https://www.facebook.com/business/news/you-dont-beat-the-auction-you-brief-it",
+  "tier": "M",
+  "src": "official"
+ },
+ "F46": {
+  "fid": "v1-T00-official-F75-S14",
+  "url": "https://en-gb.facebook.com/business/help/762109693832964",
+  "tier": "M",
+  "src": "official"
  }
 }

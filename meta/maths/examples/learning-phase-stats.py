@@ -31,7 +31,7 @@ META_DAYS = 7              # Meta: the week after the last significant edit
 CONF = 0.95                # the usual confidence level; a convention, not a Meta figure
 # illustrative inputs (round numbers, not benchmarks):
 RATE = 0.025               # a conversion rate of 2.5% results per trial, used in example 2
-RATE_ROWS = [(1, 40), (10, 400), (50, 2000), (100, 4000), (500, 20000)]    # (results k, trials n), each k/n = 2.5%
+RATE_ROWS = [(1, 40), (10, 400), (50, 2000), (100, 4000), (500, 20000)]    # (results k, trials t), each k/t = 2.5%
 SPEND = 1000.0             # spend over the week, example 3
 LAMBDAS = [10, 25, 50, 100, 200]       # expected results over the week, example 3
 COUNT_ROWS = [5, 10, 20, 50, 100, 200, 400, 1000]    # observed counts, example 1
@@ -40,6 +40,8 @@ FORECAST_RATE_PER_DAY = 5  # results per day in example 5 (5 a day is 35 a week)
 EDIT_N1 = 2000             # trials before the edit, example 7 (50 results at 2.5%)
 EDIT_M = 200               # trials after the edit, example 7
 EDIT_CHANGES = [0.10, 1.00]  # relative change of the rate caused by the edit, example 7
+EDIT_M_ROWS = [200, 400, 800]  # trials after the edit, second table of example 7
+SORT_LAMBDAS = [40, 50, 60]    # expected results of identical ad sets, example 8 (sorting by the same week's count)
 COMPARE_N = [50, 100, 200, 500]   # results per ad set in example 6
 COMPARE_GAP = 0.20         # a 20% gap in cost per result, example 6
 POWER = 0.80               # a usual power level; a convention
@@ -160,6 +162,49 @@ def rmse_pool(n1, p1, m, p2):
     return sd_a, math.sqrt(var_b), bias_b, math.sqrt(var_b + bias_b ** 2)
 
 
+def week_end_chance(k, d, total=META_DAYS, thr=META_RESULTS, prior=0.5):
+    """Chance that the week ends with at least thr results, given k results in the first d days.
+    The daily rate is unknown: gamma posterior with shape k + prior and rate d (prior 0.5 = Jeffreys, 1 = flat).
+    The results still to come, over total - d days, then follow a negative binomial (gamma-Poisson mixture)."""
+    need = thr - k
+    if need <= 0:
+        return 1.0
+    a, tau = k + prior, total - d
+    if tau <= 0:
+        return 0.0
+    p, q = d / (d + tau), tau / (d + tau)
+    cdf = math.fsum(math.exp(math.lgamma(j + a) - math.lgamma(a) - math.lgamma(j + 1) + a * math.log(p) + j * math.log(q))
+                    for j in range(need))
+    return max(0.0, 1.0 - cdf)
+
+
+def best_mix(n1, p1, m, p2):
+    """Best weight w on the OLD estimate (and 1 - w on the new one) for the NEW rate p2, and its RMSE."""
+    v1, v2, bias = p1 * (1 - p1) / n1, p2 * (1 - p2) / m, p1 - p2
+    w = v2 / (v1 + v2 + bias ** 2)
+    return w, math.sqrt(w * w * v1 + (1 - w) ** 2 * v2 + (w * bias) ** 2)
+
+
+def pool_breakeven(m, rise=True):
+    """Change of the rate (as a share of the old rate) at which pooling and new-data-only have equal total error."""
+    def gap(ch):
+        sd_a, _, _, rm_b = rmse_pool(EDIT_N1, RATE, m, RATE * (1 + ch))
+        return rm_b - sd_a
+    return bisect(gap, 0.0, 3.0, True, 0.0) if rise else bisect(gap, -0.99, 0.0, False, 0.0)
+
+
+def sorting_gap(lam, thr=META_RESULTS):
+    """Identical ad sets, equal spend, results ~ Poisson(lam). Group 'below' = results < thr, group 'rest' = results >= thr.
+    Cost per result of a group = its total spend / its total results = 1 / (mean results of the group) at equal spend.
+    Returns (share of ad sets below thr, cost per result of 'below' relative to 'rest' minus 1)."""
+    top = int(lam + 15 * math.sqrt(lam) + 60)
+    pm = [math.exp(-lam + n * math.log(lam) - math.lgamma(n + 1)) for n in range(top)]
+    pl = math.fsum(pm[:thr])
+    mean_below = math.fsum(n * pm[n] for n in range(thr)) / pl
+    mean_rest = math.fsum(n * pm[n] for n in range(thr, top)) / math.fsum(pm[thr:])
+    return pl, mean_rest / mean_below - 1
+
+
 # ---- formatting ----------------------------------------------------------------------------------------------
 def pct(x, d=1):
     return f"{100 * x:.{d}f}%"
@@ -171,6 +216,20 @@ def spct(x, d=1):
 
 def num(x, d=1):
     return f"{x:,.{d}f}"
+
+
+def pct_tail(x):
+    """A chance as a whole percent, but never 0% or 100% for something that is merely very unlikely or very likely."""
+    if x < 0.005:
+        return "<1%"
+    if x > 0.995:
+        return ">99%"
+    return pct(x, 0)
+
+
+def pct_small(x):
+    """A small chance with one decimal; below 0.05% it reads <0.1%."""
+    return "<0.1%" if x < 0.0005 else pct(x, 1)
 
 
 def table(header, rows):
@@ -217,16 +276,16 @@ def compute():
 
     # Example 2: a conversion rate from few results
     rows = []
-    for k, n in RATE_ROWS:
-        wl, wh = wald(k, n)
-        sl, sh = wilson(k, n)
-        cl, ch = clopper_pearson(k, n)
-        rows.append([k, f"{n:,}", pct(k / n, 2),
+    for k, t in RATE_ROWS:
+        wl, wh = wald(k, t)
+        sl, sh = wilson(k, t)
+        cl, ch = clopper_pearson(k, t)
+        rows.append([k, f"{t:,}", pct(k / t, 2),
                      f"{pct(wl, 2)} to {pct(wh, 2)}".replace("-", "−"),
                      f"{pct(sl, 2)} to {pct(sh, 2)}",
                      f"{pct(cl, 2)} to {pct(ch, 2)}",
-                     pct((sh - sl) / 2 / (k / n), 0)])
-    T["rate"] = table(["Results k", "Trials n", "Estimate k/n", "Wald 95%", "Wilson 95%", "Exact (Clopper–Pearson) 95%",
+                     pct((sh - sl) / 2 / (k / t), 0)])
+    T["rate"] = table(["Results k", "Trials t", "Estimate k/t", "Wald 95%", "Wilson 95%", "Exact (Clopper–Pearson) 95%",
                        "Wilson half-width ÷ estimate"], rows)
     V["rate"] = pct(RATE, 1)
     k50, n50 = 50, 2000
@@ -274,11 +333,13 @@ def compute():
     mean10, sd10 = cpr_moments(SPEND, 10)
     V["bias10"] = spct(mean10 / (SPEND / 10) - 1)
     V["lam_demo"] = str(lam)
+    V["bias10_approx"] = spct(1 / 10)
+    V["p0_ten"] = pct(math.exp(-10), 3)
 
     # Example 4: will an ad set with expected lambda reach 50 results in 7 days?
     rows = []
     for lam in REACH_LAMBDAS:
-        rows.append([lam, f"{lam / META_DAYS:.2f} × cost per result", pct(poisson_sf_ge(META_RESULTS, lam), 0)])
+        rows.append([lam, f"{lam / META_DAYS:.2f} × cost per result", pct_tail(poisson_sf_ge(META_RESULTS, lam))])
     T["reach"] = table(["Expected results in the 7 days", "Daily budget needed (λ ÷ 7 × cost per result)",
                         "Chance of at least 50 results"], rows)
     p_at_50 = poisson_sf_ge(META_RESULTS, META_RESULTS)
@@ -298,16 +359,23 @@ def compute():
         k = FORECAST_RATE_PER_DAY * d
         lo, hi = garwood(k)
         f = META_DAYS / d
-        rows.append([d, k, num(k * f, 0), f"{num(lo * f, 2)} to {num(hi * f, 2)}", "yes" if hi * f >= META_RESULTS else "no"])
+        rows.append([d, k, num(k * f, 0), f"{num(lo * f, 2)} to {num(hi * f, 2)}",
+                     pct_small(week_end_chance(k, d, prior=0.5)), pct_small(week_end_chance(k, d, prior=1.0))])
     T["forecast"] = table(["Days seen, d", "Results so far, k", "Weekly forecast k × 7/d",
-                           "95% interval for the weekly rate", "Interval still reaches 50?"], rows)
+                           "95% interval for the weekly rate (not for the final count)",
+                           "Chance the week ends with 50 or more (Jeffreys prior)",
+                           "Chance the week ends with 50 or more (flat prior)"], rows)
     V["fc_week"] = str(FORECAST_RATE_PER_DAY * META_DAYS)
     V["fc_rate"] = str(FORECAST_RATE_PER_DAY)
     lo2, hi2 = garwood(FORECAST_RATE_PER_DAY * 2)
     V["fc2_k"] = str(FORECAST_RATE_PER_DAY * 2)
     V["fc2_lo"], V["fc2_hi"] = num(lo2 * META_DAYS / 2, 0), num(hi2 * META_DAYS / 2, 0)
-    first_no = next(d for d in range(1, 7) if garwood(FORECAST_RATE_PER_DAY * d)[1] * META_DAYS / d < META_RESULTS)
-    V["fc_first_no"] = str(first_no)
+    for d in (1, 2, 3, 5):
+        k = FORECAST_RATE_PER_DAY * d
+        V[f"fc_p{d}_j"] = pct_small(week_end_chance(k, d, prior=0.5))
+        V[f"fc_p{d}_f"] = pct_small(week_end_chance(k, d, prior=1.0))
+    V["fc_d1"], V["fc_d3"], V["fc_d5"] = "one", "three", "five"
+    V["fc_hi5"] = num(garwood(FORECAST_RATE_PER_DAY * 5)[1] * META_DAYS / 5, 1)
 
     # Example 6: how big a gap can 50 results hide?
     rows = []
@@ -344,12 +412,16 @@ def compute():
     V["pool_n1"], V["pool_m"] = f"{EDIT_N1:,}", f"{EDIT_M}"
     V["pool_k1"] = str(round(EDIT_N1 * RATE))
 
-    def gap(ch):
-        p2 = RATE * (1 + ch)
-        sd_a, _, _, rm_b = rmse_pool(EDIT_N1, RATE, EDIT_M, p2)
-        return rm_b - sd_a
-    ch_star = bisect(gap, 0.0, 3.0, True, 0.0)
-    V["pool_breakeven"] = pct(ch_star, 0)
+    ch_star = pool_breakeven(EDIT_M, rise=True)
+    V["pool_breakeven"] = spct(ch_star, 0)
+    ch_fall = pool_breakeven(EDIT_M, rise=False)
+    V["pool_breakeven_fall"] = spct(ch_fall, 0)
+    p2_up = RATE * (1 + ch_star)
+    w_mix, rm_mix = best_mix(EDIT_N1, RATE, EDIT_M, p2_up)
+    sd_a_up = rmse_pool(EDIT_N1, RATE, EDIT_M, p2_up)[0]
+    V["mix_w"], V["mix_rmse"], V["mix_ext"] = pct(w_mix, 0), pct(rm_mix, 2), pct(sd_a_up, 2)
+    rows = [[f"{m:,}", spct(pool_breakeven(m, True), 0), spct(pool_breakeven(m, False), 0)] for m in EDIT_M_ROWS]
+    T["pool2"] = table(["Trials after the edit", "Break-even: the rate rises by", "Break-even: the rate falls by"], rows)
 
     # Example 8: below 50 by arithmetic
     V["thr_cost"] = num(SPEND / META_RESULTS, 2)
@@ -357,6 +429,15 @@ def compute():
     V["thr_hi_n"] = num(SPEND / 25.0, 0)
     V["thr_lo_cost"] = num(15.0, 2)
     V["thr_lo_n"] = num(SPEND / 15.0, 1)
+    rows = []
+    for lam in SORT_LAMBDAS:
+        share, gap_ = sorting_gap(lam)
+        rows.append([lam, pct(share, 0), spct(gap_, 0)])
+        V[f"sort_gap_{lam}"] = spct(gap_, 0).lstrip("+")
+        V[f"sort_share_{lam}"] = pct(share, 0)
+    T["sorting"] = table(["Expected results of each (identical) ad set", "Share of ad sets that land below 50",
+                          "Cost per result of the below-50 group vs the rest"], rows)
+    V["sort_lam_lo"], V["sort_lam_hi"] = str(SORT_LAMBDAS[0]), str(SORT_LAMBDAS[-1])
 
     # words and counts the prose needs, so that no number in the worked examples is typed by hand
     V["pct_lo"], V["pct_hi"] = "2.5th", "97.5th"
@@ -462,6 +543,35 @@ def selftest():
     # Delta method: SD of spend/N relative to spend/lambda is close to 1/sqrt(lambda) for large lambda
     mean, sd = cpr_moments(1000.0, 400)
     eq("delta method at lambda=400", sd / (1000.0 / 400), 1 / math.sqrt(400), 2e-3)
+    # Chance the week ends with 50 or more: closed form (negative binomial) against numerical integration of the
+    # gamma posterior of the daily rate times the Poisson chance of the results still to come (trapezoid rule)
+    for k_, d_, prior_ in ((10, 2, 0.5), (15, 3, 1.0), (5, 1, 0.5)):
+        a_, rate_, tau_ = k_ + prior_, float(d_), META_DAYS - d_
+        top_, steps_ = 8.0 * (a_ + 10) / rate_, 40000
+        h_ = top_ / steps_
+        tot_ = 0.0
+        for i_ in range(1, steps_ + 1):
+            x_ = i_ * h_
+            logpdf = a_ * math.log(rate_) + (a_ - 1) * math.log(x_) - rate_ * x_ - math.lgamma(a_)
+            tot_ += math.exp(logpdf) * poisson_sf_ge(META_RESULTS - k_, tau_ * x_) * (0.5 if i_ == steps_ else 1.0)
+        eq(f"week-end chance, k={k_}, d={d_}, prior={prior_} (closed form vs integration)",
+           week_end_chance(k_, d_, prior=prior_), tot_ * h_, 1e-5)
+    # Sorting gap: closed form against a direct sum with factorials
+    for lam_ in (40, 50, 60):
+        pm_ = [math.exp(-lam_) * (lam_ ** n / math.factorial(n)) for n in range(0, 200)]
+        below_ = sum(n * pm_[n] for n in range(50)) / sum(pm_[:50])
+        rest_ = sum(n * pm_[n] for n in range(50, 200)) / sum(pm_[50:])
+        eq(f"sorting gap, lambda={lam_} (closed form vs direct sum)", sorting_gap(lam_)[1], rest_ / below_ - 1, 1e-9)
+    # Best weight on old data against a grid search
+    w_star, rm_star = best_mix(EDIT_N1, RATE, EDIT_M, RATE * 1.59)
+    v1_, v2_, b_ = RATE * (1 - RATE) / EDIT_N1, RATE * 1.59 * (1 - RATE * 1.59) / EDIT_M, RATE - RATE * 1.59
+    grid_ = min(math.sqrt((w / 1000) ** 2 * v1_ + (1 - w / 1000) ** 2 * v2_ + (w / 1000 * b_) ** 2) for w in range(0, 1001))
+    eq("best mix of old and new data (formula vs grid search)", rm_star, grid_, 1e-6)
+    # Break-evens: at each, pooled and new-data-only total errors are equal
+    for rise_ in (True, False):
+        ch_ = pool_breakeven(EDIT_M, rise_)
+        sd_a_, _, _, rm_b_ = rmse_pool(EDIT_N1, RATE, EDIT_M, RATE * (1 + ch_))
+        eq(f"break-even ({'rise' if rise_ else 'fall'}): pooled error minus new-data error", rm_b_ - sd_a_, 0.0, 1e-9)
     print("selftest:", "passed" if ok else "FAILED")
     return ok
 
