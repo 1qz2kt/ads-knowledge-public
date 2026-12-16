@@ -182,6 +182,24 @@ Decision it drives: treat Attention needed as a deadline, not a notice. Because 
 
 Sources: F1, F2, F3, F4, F5, F72, F73, F74, F75, F76
 
+#### Ad review: timing, checklist and account warnings
+- **Review time.** Most ads are reviewed within 24 hours, but some take longer. [M] The advertiser gets a notification once an ad is approved and published. [M]
+- **Video length.** A video ad must be between 5 seconds and 10 minutes long. Ads shorter than 5 seconds or longer than 10 minutes will not be approved. [M]
+- **What the review checklist asks for.** Media must meet the image and video specifications, and video ads need clear audio. [M] The creative and the ad copy must be in a language accepted in the target location. [M] An ad must not tell viewers to take an action the app does not support, for example "swipe up" or showing a mouse cursor, because the viewer cannot do it. [M]
+- **Responsibility.** Advertisers are responsible for their own ads. [M] TikTok may also revoke participation in, or end, alpha or beta tests (early-access trials of a feature) at any time. [M]
+- **Warnings and appeals.** In the account warning notices, the view of warned campaigns may include ad groups that have since been deleted. [M] If an ad group in a warning was flagged by mistake, the advertiser can appeal through the TikTok sales representative or on their own. [M]
+- **Where to get help.** The "?" icon in the bottom-right corner of Ads Manager opens the help options. [M]
+
+#### Ad account health: customer feedback
+Ad account health includes a customer-feedback signal: buyers of an advertised product can rate their experience. [M] The platform's own pages disagree on the scale. The Ad After Conversion Experience: Customer Review Guidelines page (July 2025) says sampled customers give a 1 to 5 star rating, 1 being Poor and 5 being Perfect. The About Ad Account Health in TikTok Ads Manager page (November 2026) says buyers rate on a 0 to 5 scale. [M] The 1 to 5 star version is the better documented; treat the 0 to 5 wording as unreconciled.
+
+| Status | Meaning |
+|---|---|
+| Good | Feedback is positive and no action is needed. [M] |
+| Attention needed | The ads have received complaints and low ratings. [M] |
+
+Sources: F949, F950, F951, F959, F960, F962, F963, F964, F965, F956, F957, F958, F974, F975
+
 #### Warnings, suspension and appeals
 Suspension has two paths. Continued policy violations may lead to suspension [M], but some violations can cause immediate suspension with no prior warning [M]. You can get more than one suspension warning in a day for repeated violations [M]. After a warning, review the violations listed on the campaign page in Ads Manager [M]. A valid intellectual property report can lead to temporary or permanent suspension depending on severity [M].
 
@@ -222,6 +240,11 @@ Enforcement mechanism: advertiser accounts are suspended for detected counterfei
 Event rules show IP policy in practice. The 2022 International Football Championship event handbook barred counterfeit or unauthorized replicas and infringing use of official brands unless the advertiser was a sponsor or partner [M]. The material reviewed does not say whether that handbook still applies [I].
 
 Sources: F116, F117, F118, F134, F135, F144, F145, F147, F148, F149, F153, F214, F263
+
+#### Intellectual property reports
+Intellectual property (IP) means creations the law protects, such as brands and music. Third-party brands may not appear in ads without authorization. [M] To report an ad that infringes IP, the reporter files the online webform. Finding the ad in the Ad Library (the public archive of ads) does not replace filing that report. [M] The webform accepts one URL per report at present. [M] For a complete, valid and clear-cut report, TikTok usually removes the ad within 2 working days. [M] The advertiser may appeal a removal by following the guidance in the removal notification. [M]
+
+Sources: F1075, F1076, F1077, F1078, F1079
 
 #### Services and content whose rules vary by market
 The "Other products and services" policy sets different answers by market. The help pages name only the first and last market of each list, so the middle is unknown here.
@@ -280,6 +303,13 @@ Certain debt-related services are allowed with restrictions in Denmark, Finland,
 
 Sources: F49, F50, F51, F197, F198, F199, F204, F205, F206, F216, F230, F231, F232, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242, F243, F244, F245, F246, F247, F264
 
+#### Financial services: disclosure, NFT and P2P rules
+- In Canada and the United States, financial ads must meet disclosure requirements, and evidence of regulator and third-party accreditations or certifications may be required. [M]
+- In Canada and the United States, NFT (non-fungible token) ads must not imply that NFTs are an investment or can be traded in the market. [M]
+- In South Korea, peer-to-peer (P2P) investment ads must show the highest annual rate in the ad itself. [M]
+
+Sources: F1039, F1040, F1041
+
 #### Gambling, games and prediction markets
 Gambling ads require passing TikTok's certification process [M] and are allowed only in specified markets where gambling is legal and all local certifications are met [M], and only if they comply with local law or are lawful in the delivery market [M]. They must include clear risk warnings and legally mandated disclaimers [M], and where possible link to addiction help [M]. Unlicensed or illegal gambling is not allowed [M]. Ads may not feature or appeal to young people [M] and may not target audiences below the legal gambling age [M]. Requirements may change and other restrictions may apply [M].
 
@@ -291,6 +321,15 @@ Sources: F58, F59, F141, F217, F248, F249, F250, F251, F252, F253, F254, F274, F
 Alcohol advertising, promotion, sale or branding must meet the listed requirements plus market-specific ones [M]. Ads may not target people below the legal drinking age [M]. Sale and delivery services are not allowed unless the market's requirements allow them [M]. An update page titled June 2026 says alcohol ads in Cyprus and Luxembourg may be allowed only with strict compliance [M].
 
 Sources: F47, F67, F215, F223
+
+#### Alcohol, drugs and weight management: further rules
+- **Alcohol licences.** Advertisers must obtain and submit all licences needed from the authorised regulators, or be established as lawful in each target market. [M] Alcohol ads may not mention, show or encourage irresponsible drinking. [M] In Cyprus and Luxembourg, alcohol advertisers must work with a TikTok sales representative to get eligibility and permission (policy update of June 2026). [M] An event handbook for a 2022 football championship states that alcohol promotion was not authorised in Argentina, Chile, Colombia, Ecuador, Mexico, Uruguay and Peru. [M]
+- **Drugs.** Ads may not depict drug use, drug abuse or prescription drug abuse. [M]
+- **Weight management (May 2026 update).** A second change in the weight-management and body-image policy applies to a list of markets where only weight-loss surgery and meal-replacement ads are allowed. [M] The page excerpt available here does not list those markets (see "What is not known").
+- **Other products.** Jump scares and horror or supernatural visuals may appear in ad creatives only after the first 6 seconds. [M] Real estate advertisers must follow the relevant laws and be registered and licensed with regional authorities. [M] Prediction market ads (ads for platforms where people take positions on the outcome of future events) must be age-targeted to the appropriate audience and must carry the required disclosures, including disclaimers. [M]
+- **HFSS food and drink.** HFSS means high in fat, salt or sugar, a food category regulated in some markets. For auction ads (ads sold by real-time bidding), the advertiser can declare HFSS status when uploading a new ad group. For reservation ads (booked in advance through a representative), HFSS status is disclosed through the TikTok representative. [M] When uploading an ad group, advertisers must also attest compliance with the Less Healthy Food Regulations 2024. [M]
+
+Sources: F1037, F1038, F1130, F1131, F1012, F1132, F1080, F1081, F1085, F1086, F1082, F1083, F1084
 
 #### Minors and body image
 TikTok does not allow advertising material that might endanger the health or safety of minors [M]. Dating apps, chat rooms and fictional content with adult scenes go only to adults [M]. Film, TV and gaming products with excessive violence, torture or horror can only target adults [M]. Using a minor's image to advertise AI photo-generation features is prohibited [M]. Weight-loss, weight-gain and muscle-gain product ads, including gyms with such claims, are not permitted [M]; content harmful to body image or well-being is not allowed [M].
@@ -575,6 +614,50 @@ The same help pages restrict other regulated categories by age. Financial servic
 
 Sources: F350, F353, F354, F355, F356, F357, F358, F359, F360, F361, F362, F363, F364, F365, F366, F367, F368, F369, F370, F371, F372, F373, F374, F375, F376, F377, F457, F458, F459
 
+#### Healthcare and pharmaceuticals by country
+Healthcare ads face local rules. The items below are the country-specific points documented in the platform's healthcare policy page. "OTC" means over-the-counter, sold without a prescription.
+
+| Topic | Market | Rule |
+|---|---|---|
+| Pharmacy | United States | Proof of certification by a third-party licensing organisation such as NABP or LegitScript, or a regional equivalent. [M] |
+| Pharmacy | Canada | Brick-and-mortar and online pharmacies need certification by a third party such as NABP or LegitScript. [M] |
+| Pharmacy | Canada, Australia | Proof of licensing may be needed before approval. [M] |
+| Pharmacy | Australia | Proof of certification by a third-party licensing organisation. [M] |
+| Therapeutic goods | Australia | The good must be on the Australian Register of Therapeutic Goods (ARTG). [M] |
+| Therapeutic goods testimonials | Australia | No testimonial from a person paid or incentivised in any form; none from a person presenting as qualified to diagnose, treat or prevent disease; none from a person or family member involved in producing, marketing or supplying the good, or from a corporation. [M] |
+| OTC, devices, cosmetic clinics, institutions, pharmacies, condoms | Bolivia | Target users aged 18 or older. [M] |
+| OTC, devices, cosmetic clinics, institutions, pharmacies | Croatia, Latvia, Lithuania, Serbia, Slovakia | Registered with the regulating authorities. [M] |
+| OTC medicine | Bahrain, Egypt, Iraq, Kuwait, Morocco, Oman, Saudi Arabia | Disclose safety and usage requirements. [M] |
+| Comparison with prescription medicines | Same Gulf and North Africa group | Ads must not suggest a product is equivalent to or better than prescription-only medicines. [M] |
+| OTC medicine | Japan | Wording must follow the guidelines for each product. [M] |
+| OTC medicine | Taiwan | Must include the deliberation number. [M] |
+| OTC medicine | Sri Lanka | Work with a TikTok Sales Representative to determine eligibility. [M] |
+| Condoms | Cambodia | Target users aged 18 or older. [M] |
+| Condoms and lubricants | Brazil | Comply with all applicable laws and contact a TikTok Sales Representative. [M] |
+| Aesthetic treatment | Cyprus | Work with a TikTok sales representative for eligibility and permission. [M] |
+| Weight-loss surgery | Indonesia | Work with a TikTok sales representative and obtain permission. [M] |
+| Cosmetic surgery | Philippines | Surgeons need Board Certification in General Surgery. [M] |
+| Gynecology and andrology | Philippines | FDA registration and a licence to operate (LTO) as proof. [M] |
+| Cosmetic clinic | Taiwan | No shocking or disturbing elements in surgical scenes. [M] |
+| Oral and emergency contraceptives, morning-after pills | Malaysia | Ads not allowed. [M] |
+
+Rules that apply more widely:
+- Condom and lubricant ads must not focus on sexual pleasure or be overtly sexual. [M]
+- Cosmetics and beauty ads must not claim to remove or cure acne, remove wrinkles or treat hair loss. [M]
+- Ads must not call a product or service a miracle or claim it holds the secret or cure. [M]
+
+**Infant formula and baby food.** Ads need proof of licence and registration and contact with a TikTok Sales Representative. [M] Country limits differ:
+
+| Market | Rule |
+|---|---|
+| Greece | No infant formula ads for children 12 months and under. [M] |
+| Philippines | No infant formula ads for children 24 months and younger. [M] |
+| Malaysia | No infant formula ads for children 36 months and younger. [M] |
+| Kazakhstan | Follow-on formula and baby food must not be described as a breast milk substitute or compared with breast milk. [M] |
+| Pakistan | Work with a TikTok sales representative to confirm eligibility and get permission; the page's example allows infant formula for 6 months and above and toddler food for 1 to 3 years only in Punjab, Khyber Pakhtunkhwa and Balochistan. [M] |
+
+Sources: F1042–F1074
+
 ### 2.6 Politics, governments and elections
 
 Political content is treated very differently depending on whether it is organic (an ordinary unpaid post) or paid (an ad, sponsored creator content or a boosted post). Ads are the product this guide is about, so the short answer for an advertiser is that paid political advertising is banned. The rest of this section explains what exactly is covered, who counts as a prohibited advertiser, and the narrow exceptions for governments and election authorities.
@@ -708,6 +791,16 @@ Some markets, including the United States and the United Kingdom, have additiona
 
 Sources: F290, F582
 
+#### Minors and age targeting: further rules
+- Ads must follow the age-targeting restrictions of each market to be delivered as intended. [M]
+- TikTok does not deliver personalised ads to users aged 13 to 17 in the EEA, UK, Switzerland and Brazil based on their activity on or off TikTok. [M]
+- Ads cannot show minor models in inappropriate or illegal behaviour. [M]
+- A veterinary service must target adults. [M] Items such as water pistols and toy drones may not target minors. [M]
+- Campaigns that include US users under 18 show reduced targeting options because of these initiatives. [M]
+- Whoever promotes a video through Promote must be 18 or older. [M]
+
+Sources: F966, F1022, F1023, F1024, F1025, F1026, F955
+
 #### Destination Links
 
 A Destination Link is a clickable link attached to an organic video or at the top of its comments, sending viewers to an external page [M]. Up to 100 external links can be added in Business Suite, and one Destination Link can be attached to any new or existing video [M]. With Spark Ads enabled, videos with Destination Links can be boosted with paid traffic [M]. Requirements:
@@ -726,6 +819,16 @@ Where possible, creative for TikTok Out-of-Phone (OOP, advertising outside the a
 TikTok Instant Pages, lightweight native landing pages for ads, became available to all users in January 2022 [M]. The platform states they load up to 11 times faster than standard mobile pages; this is a platform claim, not a guaranteed speed [M]. As of December 2026, no page found here says whether Instant Pages remain available in that form.
 
 Sources: F327, F583, F587, F588
+
+#### Destination, location and placement rules
+- Non-EU users cannot target EU markets, and non-US users cannot target the US. Availability varies for some customers; the page says to check with a TikTok representative. [M]
+- Lead generation (collecting sign-ups inside TikTok) is available to Europe, the UK and Israel. [M]
+- Placement location lists exist for the Global App Bundle (managed accounts) and for TikTok Ad Network placement (the in-app network that shows ads in partner apps, covering Middle East and Africa and North and South American markets). The market lists are not reproduced in the facts available here. [M]
+- As of January 2022, Japan was removed as an available targeting location for all regions and placements except Japan itself. [M]
+- Out-of-phone (OOP, ads shown on screens outside the phone such as billboards): design for sound-off viewing because most screens have no sound, and add captions or subtitles so the message works without audio. [M] Billboard videos should be 10 to 15 seconds or shorter. [M] Full technical specifications come through a TikTok sales representative. [M]
+- To add a product link to a video, go to the Post module and click Add Link. [M] To import creative from Meta, go to Tools in Ads Manager, then Creative Library under Creative. [M]
+
+Sources: F953, F952, F1027, F967, F968, F969, F1013, F970, F971, F972, F973, F961, F954
 
 #### Branded Effect specifications
 
@@ -755,6 +858,22 @@ Sources: F611, F612, F613, F614, F615, F616, F617, F618, F619, F620, F621, F622,
 An ad with a Countdown Sticker must include a URL, which can be the same as the destination page URL [M]. For the Download Card, the safe zone (the screen area free of app interface elements) depends on the ad format (vertical, horizontal or square) and the caption length; use the preview tool to check key elements appear as intended within the safe zone [M]. Clicking the optional Super Like pop-up card takes the viewer to the ad landing page [M].
 
 Sources: F637, F638, F639, F640
+
+#### Interactive add-ons: specifications
+An interactive add-on is an extra element laid over a video ad that the viewer can tap. Key elements must sit inside the safe zone (the screen area not covered by app buttons and captions), or they may be covered or cropped. [M]
+
+| Add-on | Specifications |
+|---|---|
+| Countdown Sticker | Size, angle and position adjustable in Ads Manager. Colour orange, black, blue or pink; custom colours not supported. Title up to 54 characters (27 in Chinese, Japanese or Korean), text only, no hashtag symbol, shown in the language typed with no auto-translation. Use phrases such as "ends in" or "starts in". The call to action matches the one chosen in Ads Manager and is translated into the viewer's app language. Time is translated and calculated from each viewer's time zone. Must sit inside the blue safe zone. [M] |
+| Download Card | A longer caption makes the safe zone smaller. The standard left-to-right (LTR) safe zone applies to all regions except Arabic, which uses the right-to-left (RTL) version; safe zones are shown in green. [M] |
+| Super Like | Design at most 196 by 196 px and at least 160 by 160 px; image file 50 KB or less; output size 200 by 200 px, and the visual may not go beyond it; rectangular designs need corners rounded to 24 px; minimum key element 160 px wide and 160 px high; avoid hollow, shadow, dispersed, unplump or stereoscopic visuals; pop-up card file 3 MB or less. [M] |
+| Voting Sticker | A title and two options, A and B. Title is white and fixed; option text can be red, light blue or dark blue. Title up to 65 English characters (32 Chinese, Japanese or Korean); each option up to 16 English characters (8 CJK). Must sit inside the safe zone. [M] |
+
+Worked check [I]: a Super Like design of 150 by 150 px is below the 160 by 160 px minimum and would need to be redrawn. As of January 2022 the Voting Sticker added one voting topic and two poll options to an ad. [M]
+
+Branded effect assets: a spokesperson or IP figure has no specific requirement, but its display area must be within 480 by 270 px. [M] Hint text should be under 24 English characters so it appears in the top row on major mobile devices. [M] Official music tracks must be 15 seconds to one minute; longer tracks may not work fully on older app versions. [M] Keep song and artist name to 12 English characters or fewer. [M] The advertiser must sign an authorisation letter allowing TikTok to upload the music and let people use it. [M]
+
+Sources: F1087–F1116, F1021, F1100, F1101
 
 #### Responsibility and related tools
 
@@ -907,6 +1026,58 @@ Common mistakes in this section [I]: confirming a Promote order before checking 
 
 Sources: F647–F730, F790–F803, F811, F822, F824, F843, F844, F884, F941–F943
 
+#### Licence and certificate requirements in Asia
+Some industries need a certificate or licence from a local regulator before TikTok approves the ad. The platform's table for Southeast Asia and North-East Asia lists these entries. Note that Vietnam entries are not among the facts available here.
+
+| Industry | Market | Required |
+|---|---|---|
+| Accounting and taxation | Indonesia | PSE certificate [M] |
+| Banking | Cambodia | National Bank of Cambodia online licence [M] |
+| Banking | Indonesia | OJK licence [M] |
+| Banking | Philippines | SEC or BSP certificate [M] |
+| Banking | Thailand | Bank of Thailand (BOT) licence [M] |
+| Cosmetics | Indonesia | BPOM licence [M] |
+| Cosmetics | Philippines | FDA licence [M] |
+| Dietary supplements | South Korea | Food Safety Korea certificate [M] |
+| Dietary supplements | Thailand | FDA licence [M] |
+| Games | South Korea | Game Rating and Administration Committee (GRAC) certificate [M] |
+| Oral contraceptives and morning-after pills | Indonesia | Approval from the National Agency of Drug and Food Control plus a distribution licence [M] |
+| Oral contraceptives and morning-after pills | Philippines | FDA registration and licence to operate [M] |
+| Pregnancy or ovulation test kits | Philippines | FDA registration and licence to operate [M] |
+| Pregnancy or ovulation test kits | Thailand | FDA licence [M] |
+| Menstrual and ovulation trackers and apps | Philippines | FDA registration and licence to operate [M] |
+| Menstrual and ovulation trackers and apps | Thailand | FDA licence [M] |
+| Menstrual and ovulation trackers and apps | Malaysia | No licence needed [M] |
+| Hand sanitiser | Malaysia | Proof of product registration and Medicine Ads Board approval [M] |
+| Hand sanitiser | South Korea | MFDS registration [M] |
+| Milk powder or baby food | Indonesia | BPOM licence [M] |
+| NGO and NPO | Cambodia | Check certificate requirements with a TikTok sales representative [M] |
+| OTC medicine | Malaysia | Medicine Advertisements Board licence [M] |
+| Recruitment services | Malaysia | Private Employment Agency licence, Ministry of Human Resources [M] |
+| Recruitment services | Singapore | Employment Agency licence, Ministry of Manpower [M] |
+| Recruitment services | Thailand | Licence under the EJPA, Ministry of Labour [M] |
+| Stock trading investment | Malaysia | Securities Commission Malaysia approval [M] |
+| Stock trading investment | Philippines | SEC licence [M] |
+| Stock trading investment | Singapore | Monetary Authority of Singapore approval [M] |
+| Stock trading investment | South Korea | KOFIA and FSS approval [M] |
+
+For Taiwan, several industry tables tell the advertiser to contact a TikTok sales representative about certificate requirements instead of listing them. [M]
+
+Sources: F982–F1011, F1002–F1011
+
+#### Messaging, Promote and shop terms: further rules
+- Messages must not carry coupons or offers using TikTok branding unless they use an existing TikTok ad feature. [M]
+- A corporation setting up TikTok Shop through Seller Center must upload images of the documents listed for it. [M]
+- The Cafe24 TikTok channel can install a new TikTok Pixel or connect an existing one and enable Events API. [M]
+
+**Promote terms.** Promote is the tool for boosting a video. All information and authorisations given to TikTok must be complete, correct and current. [M] When ordering, the advertiser gives the amount to spend and the number of days the ad runs. [M] A bid in another currency or in Coins is converted into US dollars. [M] Payment is due as soon as the bid is submitted, and TikTok uses any existing balance on new orders before asking for more payment. [M] The advertiser authorises TikTok to charge the full amount of each purchase or prepurchase to the chosen payment method. [M] If the advertiser does not promptly provide the information needed to refund to another method, the refund request is treated as cancelled. [M]
+
+Disputes: the terms say disputes raised after a seven-day period are deemed waived, and the same page notes that this conflicts with a 30-day window stated elsewhere in it. [M] Liability is capped at the lesser of $100.00 USD or what the advertiser paid in the last 6 months. Example [I]: if the advertiser paid $40 in six months, the cap is $40; if they paid $5,000, the cap is $100. TikTok is not liable for click fraud, technical issues or other invalid clicks that affect reach. [M]
+
+**GMV Pay** (paying for Promote from shop sales). Once connected it becomes the default payment method. Activation may take time, and a notification and email arrive when ready. To pay, click Pay, select GMV Pay, then click Make Payment. [M]
+
+Sources: F1117, F1028, F1118, F1119–F1128, F979, F980, F981
+
 ### 2.9 Credits, incentives and legal terms
 
 Money that TikTok gives you is not the same as money you deposit. Ad Credits and coupons come with conditions, and the conditions decide whether a credit helps you or is lost.
@@ -992,6 +1163,14 @@ The financial services policy lists categories that are not allowed: advisory se
 - Legal counseling content is not allowed in listed markets, including India, Macau, South Korea and Taiwan. [M] Legal consulting, lawyer hiring and arbitration ads are not allowed in the listed markets from Albania to Uganda. [M] The full lists are not in the material available here.
 
 Sources: F685, F731–F789, F760–F762, F804–F809, F823, F845
+
+#### Credits, coupons and payment methods
+- **Promo codes.** Spending counts toward a promo code offer only after the code is activated. To activate manually, open Tools in Ads Manager, go to Settings, then Billing, enter the code and click Activate. [M]
+- **Shopify promotional ad credit.** Merchants have 14 days to create a campaign and meet the program spending threshold. [M] Coupon terms: you must be offered the coupon by TikTok (for example by message or email); one coupon per order; it cannot be used after its validity window ends; some coupons need at least $500 spent on the discounted service; a coupon described "Save up to $100" gives at most $100 off (for example [I], a calculated $140 discount would be paid as $100); it cannot be transferred or sold; it is void if obtained by theft, fraud, deception or unlawful means; and you must meet the minimum age for the service where you live. [M]
+- **Payment methods added in January 2022.** PIX in Brazil and ShopeePay in Indonesia; in Malaysia advertisers could pay with FPX, Touch 'n Go or Boost. [M]
+- **Billing Group** became available in select markets only. [M]
+
+Sources: F976, F977, F978, F1129, F1029–F1036, F1018, F1019, F1016
 
 ### 2.10 Vietnam: VAT and CIT and local rules
 
@@ -1117,192 +1296,13 @@ During campaign set-up you must agree to the Promote Terms of Service and acknow
 
 Sources: F912–F947
 
-### Supplementary rules and details
-This part collects rules and settings that belong to several sections of the module (ad review, regulated industries, formats, Promote terms, credits, privacy) but were not covered in the earlier parts. Each topic below names the section it extends.
-
-#### Ad review: timing, checklist and account warnings (extends 2.2)
-- **Review time.** Most ads are reviewed within 24 hours, but some take longer. [M] The advertiser gets a notification once an ad is approved and published. [M]
-- **Video length.** A video ad must be between 5 seconds and 10 minutes long. Ads shorter than 5 seconds or longer than 10 minutes will not be approved. [M]
-- **What the review checklist asks for.** Media must meet the image and video specifications, and video ads need clear audio. [M] The creative and the ad copy must be in a language accepted in the target location. [M] An ad must not tell viewers to take an action the app does not support, for example "swipe up" or showing a mouse cursor, because the viewer cannot do it. [M]
-- **Responsibility.** Advertisers are responsible for their own ads. [M] TikTok may also revoke participation in, or end, alpha or beta tests (early-access trials of a feature) at any time. [M]
-- **Warnings and appeals.** In the account warning notices, the view of warned campaigns may include ad groups that have since been deleted. [M] If an ad group in a warning was flagged by mistake, the advertiser can appeal through the TikTok sales representative or on their own. [M]
-- **Where to get help.** The "?" icon in the bottom-right corner of Ads Manager opens the help options. [M]
-
-#### Ad account health: customer feedback (extends 2.2)
-Ad account health includes a customer-feedback signal: buyers of an advertised product can rate their experience. [M] The platform's own pages disagree on the scale. The Ad After Conversion Experience: Customer Review Guidelines page (July 2025) says sampled customers give a 1 to 5 star rating, 1 being Poor and 5 being Perfect. The About Ad Account Health in TikTok Ads Manager page (November 2026) says buyers rate on a 0 to 5 scale. [M] The 1 to 5 star version is the better documented; treat the 0 to 5 wording as unreconciled.
-
-| Status | Meaning |
-|---|---|
-| Good | Feedback is positive and no action is needed. [M] |
-| Attention needed | The ads have received complaints and low ratings. [M] |
-
-Sources: F949, F950, F951, F959, F960, F962, F963, F964, F965, F956, F957, F958, F974, F975
-
-#### Intellectual property reports (extends 2.3)
-Intellectual property (IP) means creations the law protects, such as brands and music. Third-party brands may not appear in ads without authorization. [M] To report an ad that infringes IP, the reporter files the online webform. Finding the ad in the Ad Library (the public archive of ads) does not replace filing that report. [M] The webform accepts one URL per report at present. [M] For a complete, valid and clear-cut report, TikTok usually removes the ad within 2 working days. [M] The advertiser may appeal a removal by following the guidance in the removal notification. [M]
-
-Sources: F1075, F1076, F1077, F1078, F1079
-
-#### Alcohol, drugs and weight management (extends 2.4 and 2.5)
-- **Alcohol licences.** Advertisers must obtain and submit all licences needed from the authorised regulators, or be established as lawful in each target market. [M] Alcohol ads may not mention, show or encourage irresponsible drinking. [M] In Cyprus and Luxembourg, alcohol advertisers must work with a TikTok sales representative to get eligibility and permission (policy update of June 2026). [M] An event handbook for a 2022 football championship states that alcohol promotion was not authorised in Argentina, Chile, Colombia, Ecuador, Mexico, Uruguay and Peru. [M]
-- **Drugs.** Ads may not depict drug use, drug abuse or prescription drug abuse. [M]
-- **Weight management (May 2026 update).** A second change in the weight-management and body-image policy applies to a list of markets where only weight-loss surgery and meal-replacement ads are allowed. [M] The page excerpt available here does not list those markets (see "What is not known").
-- **Other products.** Jump scares and horror or supernatural visuals may appear in ad creatives only after the first 6 seconds. [M] Real estate advertisers must follow the relevant laws and be registered and licensed with regional authorities. [M] Prediction market ads (ads for platforms where people take positions on the outcome of future events) must be age-targeted to the appropriate audience and must carry the required disclosures, including disclaimers. [M]
-- **HFSS food and drink.** HFSS means high in fat, salt or sugar, a food category regulated in some markets. For auction ads (ads sold by real-time bidding), the advertiser can declare HFSS status when uploading a new ad group. For reservation ads (booked in advance through a representative), HFSS status is disclosed through the TikTok representative. [M] When uploading an ad group, advertisers must also attest compliance with the Less Healthy Food Regulations 2024. [M]
-
-Sources: F1037, F1038, F1130, F1131, F1012, F1132, F1080, F1081, F1085, F1086, F1082, F1083, F1084
-
-#### Financial services (extends 2.4)
-- In Canada and the United States, financial ads must meet disclosure requirements, and evidence of regulator and third-party accreditations or certifications may be required. [M]
-- In Canada and the United States, NFT (non-fungible token) ads must not imply that NFTs are an investment or can be traded in the market. [M]
-- In South Korea, peer-to-peer (P2P) investment ads must show the highest annual rate in the ad itself. [M]
-
-Sources: F1039, F1040, F1041
-
-#### Healthcare and pharmaceuticals by country (extends 2.5)
-Healthcare ads face local rules. The items below are the country-specific points documented in the platform's healthcare policy page. "OTC" means over-the-counter, sold without a prescription.
-
-| Topic | Market | Rule |
-|---|---|---|
-| Pharmacy | United States | Proof of certification by a third-party licensing organisation such as NABP or LegitScript, or a regional equivalent. [M] |
-| Pharmacy | Canada | Brick-and-mortar and online pharmacies need certification by a third party such as NABP or LegitScript. [M] |
-| Pharmacy | Canada, Australia | Proof of licensing may be needed before approval. [M] |
-| Pharmacy | Australia | Proof of certification by a third-party licensing organisation. [M] |
-| Therapeutic goods | Australia | The good must be on the Australian Register of Therapeutic Goods (ARTG). [M] |
-| Therapeutic goods testimonials | Australia | No testimonial from a person paid or incentivised in any form; none from a person presenting as qualified to diagnose, treat or prevent disease; none from a person or family member involved in producing, marketing or supplying the good, or from a corporation. [M] |
-| OTC, devices, cosmetic clinics, institutions, pharmacies, condoms | Bolivia | Target users aged 18 or older. [M] |
-| OTC, devices, cosmetic clinics, institutions, pharmacies | Croatia, Latvia, Lithuania, Serbia, Slovakia | Registered with the regulating authorities. [M] |
-| OTC medicine | Bahrain, Egypt, Iraq, Kuwait, Morocco, Oman, Saudi Arabia | Disclose safety and usage requirements. [M] |
-| Comparison with prescription medicines | Same Gulf and North Africa group | Ads must not suggest a product is equivalent to or better than prescription-only medicines. [M] |
-| OTC medicine | Japan | Wording must follow the guidelines for each product. [M] |
-| OTC medicine | Taiwan | Must include the deliberation number. [M] |
-| OTC medicine | Sri Lanka | Work with a TikTok Sales Representative to determine eligibility. [M] |
-| Condoms | Cambodia | Target users aged 18 or older. [M] |
-| Condoms and lubricants | Brazil | Comply with all applicable laws and contact a TikTok Sales Representative. [M] |
-| Aesthetic treatment | Cyprus | Work with a TikTok sales representative for eligibility and permission. [M] |
-| Weight-loss surgery | Indonesia | Work with a TikTok sales representative and obtain permission. [M] |
-| Cosmetic surgery | Philippines | Surgeons need Board Certification in General Surgery. [M] |
-| Gynecology and andrology | Philippines | FDA registration and a licence to operate (LTO) as proof. [M] |
-| Cosmetic clinic | Taiwan | No shocking or disturbing elements in surgical scenes. [M] |
-| Oral and emergency contraceptives, morning-after pills | Malaysia | Ads not allowed. [M] |
-
-Rules that apply more widely:
-- Condom and lubricant ads must not focus on sexual pleasure or be overtly sexual. [M]
-- Cosmetics and beauty ads must not claim to remove or cure acne, remove wrinkles or treat hair loss. [M]
-- Ads must not call a product or service a miracle or claim it holds the secret or cure. [M]
-
-**Infant formula and baby food.** Ads need proof of licence and registration and contact with a TikTok Sales Representative. [M] Country limits differ:
-
-| Market | Rule |
-|---|---|
-| Greece | No infant formula ads for children 12 months and under. [M] |
-| Philippines | No infant formula ads for children 24 months and younger. [M] |
-| Malaysia | No infant formula ads for children 36 months and younger. [M] |
-| Kazakhstan | Follow-on formula and baby food must not be described as a breast milk substitute or compared with breast milk. [M] |
-| Pakistan | Work with a TikTok sales representative to confirm eligibility and get permission; the page's example allows infant formula for 6 months and above and toddler food for 1 to 3 years only in Punjab, Khyber Pakhtunkhwa and Balochistan. [M] |
-
-Sources: F1042–F1074
-
-#### Licence and certificate requirements in Asia (extends 2.5 and 2.10)
-Some industries need a certificate or licence from a local regulator before TikTok approves the ad. The platform's table for Southeast Asia and North-East Asia lists these entries. Note that Vietnam entries are not among the facts available here.
-
-| Industry | Market | Required |
-|---|---|---|
-| Accounting and taxation | Indonesia | PSE certificate [M] |
-| Banking | Cambodia | National Bank of Cambodia online licence [M] |
-| Banking | Indonesia | OJK licence [M] |
-| Banking | Philippines | SEC or BSP certificate [M] |
-| Banking | Thailand | Bank of Thailand (BOT) licence [M] |
-| Cosmetics | Indonesia | BPOM licence [M] |
-| Cosmetics | Philippines | FDA licence [M] |
-| Dietary supplements | South Korea | Food Safety Korea certificate [M] |
-| Dietary supplements | Thailand | FDA licence [M] |
-| Games | South Korea | Game Rating and Administration Committee (GRAC) certificate [M] |
-| Oral contraceptives and morning-after pills | Indonesia | Approval from the National Agency of Drug and Food Control plus a distribution licence [M] |
-| Oral contraceptives and morning-after pills | Philippines | FDA registration and licence to operate [M] |
-| Pregnancy or ovulation test kits | Philippines | FDA registration and licence to operate [M] |
-| Pregnancy or ovulation test kits | Thailand | FDA licence [M] |
-| Menstrual and ovulation trackers and apps | Philippines | FDA registration and licence to operate [M] |
-| Menstrual and ovulation trackers and apps | Thailand | FDA licence [M] |
-| Menstrual and ovulation trackers and apps | Malaysia | No licence needed [M] |
-| Hand sanitiser | Malaysia | Proof of product registration and Medicine Ads Board approval [M] |
-| Hand sanitiser | South Korea | MFDS registration [M] |
-| Milk powder or baby food | Indonesia | BPOM licence [M] |
-| NGO and NPO | Cambodia | Check certificate requirements with a TikTok sales representative [M] |
-| OTC medicine | Malaysia | Medicine Advertisements Board licence [M] |
-| Recruitment services | Malaysia | Private Employment Agency licence, Ministry of Human Resources [M] |
-| Recruitment services | Singapore | Employment Agency licence, Ministry of Manpower [M] |
-| Recruitment services | Thailand | Licence under the EJPA, Ministry of Labour [M] |
-| Stock trading investment | Malaysia | Securities Commission Malaysia approval [M] |
-| Stock trading investment | Philippines | SEC licence [M] |
-| Stock trading investment | Singapore | Monetary Authority of Singapore approval [M] |
-| Stock trading investment | South Korea | KOFIA and FSS approval [M] |
-
-For Taiwan, several industry tables tell the advertiser to contact a TikTok sales representative about certificate requirements instead of listing them. [M]
-
-Sources: F982–F1011, F1002–F1011
-
-#### Minors and age targeting (extends 2.7 and 2.11)
-- Ads must follow the age-targeting restrictions of each market to be delivered as intended. [M]
-- TikTok does not deliver personalised ads to users aged 13 to 17 in the EEA, UK, Switzerland and Brazil based on their activity on or off TikTok. [M]
-- Ads cannot show minor models in inappropriate or illegal behaviour. [M]
-- A veterinary service must target adults. [M] Items such as water pistols and toy drones may not target minors. [M]
-- Campaigns that include US users under 18 show reduced targeting options because of these initiatives. [M]
-- Whoever promotes a video through Promote must be 18 or older. [M]
-
-Sources: F966, F1022, F1023, F1024, F1025, F1026, F955
-
-#### Destination, location and placement rules (extends 2.7)
-- Non-EU users cannot target EU markets, and non-US users cannot target the US. Availability varies for some customers; the page says to check with a TikTok representative. [M]
-- Lead generation (collecting sign-ups inside TikTok) is available to Europe, the UK and Israel. [M]
-- Placement location lists exist for the Global App Bundle (managed accounts) and for TikTok Ad Network placement (the in-app network that shows ads in partner apps, covering Middle East and Africa and North and South American markets). The market lists are not reproduced in the facts available here. [M]
-- As of January 2022, Japan was removed as an available targeting location for all regions and placements except Japan itself. [M]
-- Out-of-phone (OOP, ads shown on screens outside the phone such as billboards): design for sound-off viewing because most screens have no sound, and add captions or subtitles so the message works without audio. [M] Billboard videos should be 10 to 15 seconds or shorter. [M] Full technical specifications come through a TikTok sales representative. [M]
-- To add a product link to a video, go to the Post module and click Add Link. [M] To import creative from Meta, go to Tools in Ads Manager, then Creative Library under Creative. [M]
-
-Sources: F953, F952, F1027, F967, F968, F969, F1013, F970, F971, F972, F973, F961, F954
-
-#### Interactive add-ons: specifications (extends 2.7)
-An interactive add-on is an extra element laid over a video ad that the viewer can tap. Key elements must sit inside the safe zone (the screen area not covered by app buttons and captions), or they may be covered or cropped. [M]
-
-| Add-on | Specifications |
-|---|---|
-| Countdown Sticker | Size, angle and position adjustable in Ads Manager. Colour orange, black, blue or pink; custom colours not supported. Title up to 54 characters (27 in Chinese, Japanese or Korean), text only, no hashtag symbol, shown in the language typed with no auto-translation. Use phrases such as "ends in" or "starts in". The call to action matches the one chosen in Ads Manager and is translated into the viewer's app language. Time is translated and calculated from each viewer's time zone. Must sit inside the blue safe zone. [M] |
-| Download Card | A longer caption makes the safe zone smaller. The standard left-to-right (LTR) safe zone applies to all regions except Arabic, which uses the right-to-left (RTL) version; safe zones are shown in green. [M] |
-| Super Like | Design at most 196 by 196 px and at least 160 by 160 px; image file 50 KB or less; output size 200 by 200 px, and the visual may not go beyond it; rectangular designs need corners rounded to 24 px; minimum key element 160 px wide and 160 px high; avoid hollow, shadow, dispersed, unplump or stereoscopic visuals; pop-up card file 3 MB or less. [M] |
-| Voting Sticker | A title and two options, A and B. Title is white and fixed; option text can be red, light blue or dark blue. Title up to 65 English characters (32 Chinese, Japanese or Korean); each option up to 16 English characters (8 CJK). Must sit inside the safe zone. [M] |
-
-Worked check [I]: a Super Like design of 150 by 150 px is below the 160 by 160 px minimum and would need to be redrawn. As of January 2022 the Voting Sticker added one voting topic and two poll options to an ad. [M]
-
-Branded effect assets: a spokesperson or IP figure has no specific requirement, but its display area must be within 480 by 270 px. [M] Hint text should be under 24 English characters so it appears in the top row on major mobile devices. [M] Official music tracks must be 15 seconds to one minute; longer tracks may not work fully on older app versions. [M] Keep song and artist name to 12 English characters or fewer. [M] The advertiser must sign an authorisation letter allowing TikTok to upload the music and let people use it. [M]
-
-Sources: F1087–F1116, F1021, F1100, F1101
-
-#### Messaging, Promote and shop terms (extends 2.8)
-- Messages must not carry coupons or offers using TikTok branding unless they use an existing TikTok ad feature. [M]
-- A corporation setting up TikTok Shop through Seller Center must upload images of the documents listed for it. [M]
-- The Cafe24 TikTok channel can install a new TikTok Pixel or connect an existing one and enable Events API. [M]
-
-**Promote terms.** Promote is the tool for boosting a video. All information and authorisations given to TikTok must be complete, correct and current. [M] When ordering, the advertiser gives the amount to spend and the number of days the ad runs. [M] A bid in another currency or in Coins is converted into US dollars. [M] Payment is due as soon as the bid is submitted, and TikTok uses any existing balance on new orders before asking for more payment. [M] The advertiser authorises TikTok to charge the full amount of each purchase or prepurchase to the chosen payment method. [M] If the advertiser does not promptly provide the information needed to refund to another method, the refund request is treated as cancelled. [M]
-
-Disputes: the terms say disputes raised after a seven-day period are deemed waived, and the same page notes that this conflicts with a 30-day window stated elsewhere in it. [M] Liability is capped at the lesser of $100.00 USD or what the advertiser paid in the last 6 months. Example [I]: if the advertiser paid $40 in six months, the cap is $40; if they paid $5,000, the cap is $100. TikTok is not liable for click fraud, technical issues or other invalid clicks that affect reach. [M]
-
-**GMV Pay** (paying for Promote from shop sales). Once connected it becomes the default payment method. Activation may take time, and a notification and email arrive when ready. To pay, click Pay, select GMV Pay, then click Make Payment. [M]
-
-Sources: F1117, F1028, F1118, F1119–F1128, F979, F980, F981
-
-#### Credits, coupons and payment methods (extends 2.9)
-- **Promo codes.** Spending counts toward a promo code offer only after the code is activated. To activate manually, open Tools in Ads Manager, go to Settings, then Billing, enter the code and click Activate. [M]
-- **Shopify promotional ad credit.** Merchants have 14 days to create a campaign and meet the program spending threshold. [M] Coupon terms: you must be offered the coupon by TikTok (for example by message or email); one coupon per order; it cannot be used after its validity window ends; some coupons need at least $500 spent on the discounted service; a coupon described "Save up to $100" gives at most $100 off (for example [I], a calculated $140 discount would be paid as $100); it cannot be transferred or sold; it is void if obtained by theft, fraud, deception or unlawful means; and you must meet the minimum age for the service where you live. [M]
-- **Payment methods added in January 2022.** PIX in Brazil and ShopeePay in Indonesia; in Malaysia advertisers could pay with FPX, Touch 'n Go or Boost. [M]
-- **Billing Group** became available in select markets only. [M]
-
-Sources: F976, F977, F978, F1129, F1029–F1036, F1018, F1019, F1016
-
-#### Tracking and cookies: dated platform changes (extends 2.11)
+#### Tracking and cookies: dated platform changes
 From February 28, 2022, the TikTok Pixel uses first- and third-party cookies, and pixels created after that date have cookies on by default. [M] Other items in the January 2022 release notes: TikTok Instant Pages became available globally from January 25, 2022; Video Shopping Ads (product cards in ads) were in Beta for allow-listed accounts only; and from January 18, 2022 each iOS 14 Dedicated Campaign supports 2 ad groups. [M] These are history; check the current help pages before relying on them (as of December 2026).
 
 Sources: F1020, F1014, F1015, F1017
+
+### Supplementary rules and details
+This part collects rules and settings that belong to several sections of the module (ad review, regulated industries, formats, Promote terms, credits, privacy) but were not covered in the earlier parts. Each topic below names the section it extends.
 
 ## 3. Practitioner evidence
 

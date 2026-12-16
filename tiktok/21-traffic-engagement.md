@@ -109,6 +109,14 @@ Sources: F1, F2, F12, F17, F18, F19
 
 Sources: F3, F5, F20, F40, F41
 
+#### Lead delivery troubleshooting
+Three integrations send form leads onward, and all follow one rule: only leads collected after the integration was completed are delivered; earlier leads are not synced. [M]
+- LeadsBridge: the bridge must be Active for leads to arrive. [M]
+- Webhook: to find missing leads, compare when they were collected with the form's subscription time. [M]
+- Zapier: the Zap must be switched On. The Zapier panel (an iframe) should be loaded in Google Chrome, and it can take more than 10 seconds to load. [M]
+
+Sources: F424–F432
+
 #### Common mistakes
 - Treating Community Interaction as a Traffic variant: it is a separate objective that runs only on Spark Ads (see 2.5 and 2.7). [M]
 - Picking Traffic for a purchase goal. Traffic is a Consideration objective; Sales is the Conversion objective. [M]
@@ -193,6 +201,14 @@ Sources: F66, F72, F73, F74, F279, F346
 
 Sources: F27–F30, F67, F316
 
+#### Placements and keyword quality
+- Following Feed is added automatically when For You Feed is selected, and you cannot opt out in Ads Manager. [M]
+- The TikTok Ad Network (Pangle) placement is chosen when the ad group is created and cannot be changed later. Playable Ads run only on Pangle. A Block List excludes specific media placements on Pangle. [M]
+- Targeting (audiences, demographics, interests and behaviors, device) is set at the ad group level. [M]
+- For search ads, the keyword quality search volume label has three values: High, Medium and Low. If no label shows for your industry, aim for at least 1 million monthly searches per ad group. When the label is Medium or Low, add at least 20 relevant keywords and avoid vague or irrelevant ones. Broad match is the suggested default match type. [M]
+
+Sources: F359, F360–F363, F400, F408–F410
+
 #### Common mistakes
 - Comparing campaigns on cost per click when they optimize for different events: the cost per result is only comparable for the same event. [I]
 - Changing manual bids early: the help pages warn this can lower CTR and raise CPC. [M]
@@ -242,6 +258,11 @@ Decision it drives: start with Maximum Delivery to learn what results cost, then
 
 Sources: F8, F76, F77, F80, F85, F88, F96–F100
 
+#### Cost per view and the budget types
+Under cost per view (CPV) bidding, a charge can occur when someone interacts with your ad within its first 6 seconds. [M] A campaign budget can be daily, lifetime or no limit. [M]
+
+Sources: F378, F423
+
 #### Common mistakes
 - Setting a Bid Cap below the market price: the budget then may not be spent, because the system will not bid above the cap. [I]
 - Confusing the bidding method with the optimization goal: oCPM is how you are charged; Clicks or Landing page views is what the system looks for. [I]
@@ -284,6 +305,13 @@ Common mistakes: mixed capitalization, duplicate parameters, and never testing t
 
 Sources: F42, F116–F122, F287
 
+#### Landing-page links, UTM and deeplinks
+A **UTM parameter** is a tag added to a web address so your analytics tool can tell which ad sent a visit. One formatting rule matters: the "#" character is not accepted in ad URL links, and anything written after a "#" in a URL is dropped. So never put UTM tags after a "#". [M]
+
+A **deeplink** is a link that opens a specific screen inside an app instead of a web page. Deeplinks are mainly for people who already have the app installed, so use them to engage and re-engage existing app users. [M]
+
+Sources: F433–F436
+
 #### Related tracking settings
 Playback Events Tracking measures viewer behavior at specific video points, usually at 2 seconds and 6 seconds. [M]
 
@@ -320,6 +348,16 @@ A Business Account Audience is a group of people who interacted with your organi
 
 Sources: F171–F177, F182, F185–F189
 
+#### Comments on ads and Blocked Words
+A **comment rate** is the share of ad views that produce a comment (see [**comment rate**](14-glossary.md#comment-rate)). Three help-page statements explain why it can read low or differ between ads:
+- The "comment on" feature must be turned on for your ads. If the comment rate is low, check this first. [M]
+- Comments made on an organic post before it was turned into an ad are not counted in the ad's comment rate. So a post with many older comments can still show a low ad comment rate. [M]
+- Comment rates differ between video ad types, so compare like with like. [M]
+
+**Blocked Words** is a list of words that hide any comment containing them. To open it, hover over Tools in Ads Manager and click Comments or Comments Manager. Deleting a word from the list makes comments that contain it public again. To manage many words at once, tick the checkbox beside each word; the bulk actions are Delete and Export. [M]
+
+Sources: F356–F358, F394–F396
+
 #### Limits
 - Creator Accounts and Spark Ads accounts, with or without creator consent, cannot create Business Account Audiences, and Business Account Audience does not support them. [M]
 - Frequency Capping lets you raise the limit on how many times one user account sees your ad in a set period; Reach counts unique user accounts and is estimated. [M]
@@ -345,6 +383,11 @@ Eligibility blockers: the update does not happen if Promote funds remain, Promot
 Reversibility: you can opt out at any time during the trial (in the app or Seller Center). After the update it cannot be turned back into a Personal or Business Account. There are no fees. [M]
 
 Sources: F153–F160, F229–F233, F271, F335, F336
+
+#### Converting to an Organization Account
+When a personal or business account is converted to an Organization Account, the help page lists these consequences: personal social contacts (contact book information and Facebook friends) are scheduled for deletion; restoring chat history may fail when it holds several thousand entries; and sounds from the General Music Library in current posts are muted, because only the Commercial Music Library can be used afterwards. [M] Check your existing posts for muted sounds after converting.
+
+Sources: F373–F375
 
 #### What changes and what is kept
 | Item | Result |
@@ -412,6 +455,11 @@ Sources: F248, F262, F284, F138
 
 Sources: F250, F256–F262
 
+#### Spark Ads eligibility
+A video can be sparked only if it is 10 minutes or shorter. Organic posts that TikTok has banned are rejected in Ads Manager. [M]
+
+Sources: F406, F407
+
 #### Steps and permissions
 1. Turn on Existing posts and TikTok posts permissions for the account (Business Center). [M]
 2. For a member to deliver Spark Ads, turn on Existing posts and Publish and manage new videos. [M]
@@ -434,6 +482,11 @@ Steps and notes from the help page: [M]
 6. The ad goes live only after a payment method is set up and TikTok approves it.
 
 Sources: F31–F34, F114, F137, F240, F281–F283, F348
+
+#### Publishing through an e-commerce partner platform
+When you publish ads through a partner platform, the help page states: for a Website promotion type you enter the website URL; a daily or lifetime budget must be at least $20; and the first-week budget should be at least 50 times the target cost per action (CPA). Example [I]: with a target CPA of $4, the first-week budget should be at least 50 x $4 = $200. Ticking Run continuously makes the ad run indefinitely after its scheduled start. The Reporting tab in Ads Manager is where you export performance data. [M]
+
+Sources: F401–F405
 
 #### Creative Selection flow
 Creative Selection is available globally for Smart+ campaigns. [M] To start, enter the destination URL or products in the What to promote section. Creative sources depend on the campaign objective. Each Recommended Group has one automation setting: Auto-add, Review before adding or Don't add; review it for each group. [M]
@@ -476,6 +529,20 @@ Related: ads may not give material support to violent or hateful advertisers; wa
 
 Sources: F37, F81, F82, F139, F286, F83, F317–F323, F349, F350
 
+#### Content restrictions
+| Topic | Rule |
+|---|---|
+| Dating apps | Where allowed: audience 18 and older only; requires working with a TikTok Sales Representative; no models who appear 21 or younger; banned in Bahrain, Iraq, Jordan, Kuwait, Lebanon, Morocco, Oman, Qatar and Saudi Arabia |
+| Sexual products | Not allowed: pornographic material, sex toys, fetish or fantasy costumes; also products said to enhance sexual performance, pleasure or body appearance (for example enlargement products) |
+| Suicide and self-harm | Ads that promote, depict or document it are prohibited (zero tolerance) |
+| Dangerous activities | No dangerous activities, challenges or violence; approved easy-to-copy stunt or extreme-sport depictions must be restricted to ages 18+ and may need a warning such as "Do not try this at home" |
+| War and conflict | May not be used to promote, glorify or advocate war, armed conflict, hostilities or uprising |
+| Promote-only markets | Only the Promote paid form is allowed in: Albania, Brunei, El Salvador, Ethiopia, Honduras, Kyrgyzstan, Laos, Libya, Mali, Mauritius, Monaco, Myanmar, Nicaragua, Senegal, Tanzania, Uganda |
+
+All rows [M]. Separately, advertisers must follow the platform's data standards when collecting and distributing user data, and may not distribute malicious, undisclosed, hard-to-remove software, or software that sends user information without the user knowing. [M]
+
+Sources: F381–F385, F411–F417, F418–F422
+
 ### 2.10 LIVE GMV Max best practices and case studies
 
 #### Pointer to module 07
@@ -488,6 +555,11 @@ LIVE GMV Max (TikTok's automated LIVE-stream shopping campaign type) is covered 
 - Measurement: LIVE Shopping metrics are in the Campaign tab. Video views apply only to Video-to-LIVE creatives. Product GMV Max ROI and cost per order include organic traffic, so they do not show ad effectiveness alone; do not remove products or videos only because their ad spend is higher. In one example, video A cost $200 with ROI of 5 and a cost per order of $2.
 
 Sources: F51, F75, F84, F104, F150, F337–F343, F347, F351–F353
+
+#### LIVE GMV Max extras
+Viewer Boost has its own extra budget, separate from and running beside the Target ROI campaign, and it is not eligible for ROI protection. A Viewer Boost with an end time stops at that time even if a daily duration is set. If spending is slower than expected one day after launch, consider lowering the ROI target in campaign settings. [M] Planning Inspiration benchmarks are for reference only and guarantee neither results nor accuracy. [M]
+
+Sources: F364–F367, F376, F399
 
 #### Case study: Stepful (Lead Generation)
 Stepful used Lead Generation with the Web Form option and its own interest form, optimized for the Submit Form event, excluded existing leads, and built a lookalike audience from site traffic. Reported results: over 85K submissions, a 9.6% form submission rate, over 183M impressions and 887K clicks; cost per lead fell from $23 to $13.29. [M] Check [I]: 887K / 183M = about 0.48% CTR; 85K / 887K = about 9.6%, matching the stated rate; (23 − 13.29) / 23 = about 42%, consistent with "more than 40%". The page credits scaling daily spend and monthly invoicing for lower cost per lead. [M]
@@ -502,78 +574,6 @@ Sources: F140–F142
 ### 2.11 Supplementary rules and settings that apply across this module
 
 This block collects platform rules that did not fit the main sections but affect traffic and engagement campaigns. Each sub-section names the main section it belongs next to. The facts are the platform's own help-page statements; the platform does not publish the reasoning behind most of them, so only the stated rules are given. All statements are as of December 2026.
-
-#### Comments on ads and Blocked Words (next to 2.5 Community Interaction)
-A **comment rate** is the share of ad views that produce a comment (see [**comment rate**](14-glossary.md#comment-rate)). Three help-page statements explain why it can read low or differ between ads:
-- The "comment on" feature must be turned on for your ads. If the comment rate is low, check this first. [M]
-- Comments made on an organic post before it was turned into an ad are not counted in the ad's comment rate. So a post with many older comments can still show a low ad comment rate. [M]
-- Comment rates differ between video ad types, so compare like with like. [M]
-
-**Blocked Words** is a list of words that hide any comment containing them. To open it, hover over Tools in Ads Manager and click Comments or Comments Manager. Deleting a word from the list makes comments that contain it public again. To manage many words at once, tick the checkbox beside each word; the bulk actions are Delete and Export. [M]
-
-Sources: F356–F358, F394–F396
-
-#### Cost per view and the budget types (next to 2.3 Bidding methods)
-Under cost per view (CPV) bidding, a charge can occur when someone interacts with your ad within its first 6 seconds. [M] A campaign budget can be daily, lifetime or no limit. [M]
-
-Sources: F378, F423
-
-#### Landing-page links, UTM and deeplinks (next to 2.4 Engaged Session and UTM tracking)
-A **UTM parameter** is a tag added to a web address so your analytics tool can tell which ad sent a visit. One formatting rule matters: the "#" character is not accepted in ad URL links, and anything written after a "#" in a URL is dropped. So never put UTM tags after a "#". [M]
-
-A **deeplink** is a link that opens a specific screen inside an app instead of a web page. Deeplinks are mainly for people who already have the app installed, so use them to engage and re-engage existing app users. [M]
-
-Sources: F433–F436
-
-#### Converting to an Organization Account (next to 2.6)
-When a personal or business account is converted to an Organization Account, the help page lists these consequences: personal social contacts (contact book information and Facebook friends) are scheduled for deletion; restoring chat history may fail when it holds several thousand entries; and sounds from the General Music Library in current posts are muted, because only the Commercial Music Library can be used afterwards. [M] Check your existing posts for muted sounds after converting.
-
-Sources: F373–F375
-
-#### Spark Ads eligibility (next to 2.7)
-A video can be sparked only if it is 10 minutes or shorter. Organic posts that TikTok has banned are rejected in Ads Manager. [M]
-
-Sources: F406, F407
-
-#### Publishing through an e-commerce partner platform (next to 2.8)
-When you publish ads through a partner platform, the help page states: for a Website promotion type you enter the website URL; a daily or lifetime budget must be at least $20; and the first-week budget should be at least 50 times the target cost per action (CPA). Example [I]: with a target CPA of $4, the first-week budget should be at least 50 x $4 = $200. Ticking Run continuously makes the ad run indefinitely after its scheduled start. The Reporting tab in Ads Manager is where you export performance data. [M]
-
-Sources: F401–F405
-
-#### Lead delivery troubleshooting (applies to lead forms in 2.1)
-Three integrations send form leads onward, and all follow one rule: only leads collected after the integration was completed are delivered; earlier leads are not synced. [M]
-- LeadsBridge: the bridge must be Active for leads to arrive. [M]
-- Webhook: to find missing leads, compare when they were collected with the form's subscription time. [M]
-- Zapier: the Zap must be switched On. The Zapier panel (an iframe) should be loaded in Google Chrome, and it can take more than 10 seconds to load. [M]
-
-Sources: F424–F432
-
-#### Placements and keyword quality (next to 2.2)
-- Following Feed is added automatically when For You Feed is selected, and you cannot opt out in Ads Manager. [M]
-- The TikTok Ad Network (Pangle) placement is chosen when the ad group is created and cannot be changed later. Playable Ads run only on Pangle. A Block List excludes specific media placements on Pangle. [M]
-- Targeting (audiences, demographics, interests and behaviors, device) is set at the ad group level. [M]
-- For search ads, the keyword quality search volume label has three values: High, Medium and Low. If no label shows for your industry, aim for at least 1 million monthly searches per ad group. When the label is Medium or Low, add at least 20 relevant keywords and avoid vague or irrelevant ones. Broad match is the suggested default match type. [M]
-
-Sources: F359, F360–F363, F400, F408–F410
-
-#### LIVE GMV Max extras (next to 2.10)
-Viewer Boost has its own extra budget, separate from and running beside the Target ROI campaign, and it is not eligible for ROI protection. A Viewer Boost with an end time stops at that time even if a daily duration is set. If spending is slower than expected one day after launch, consider lowering the ROI target in campaign settings. [M] Planning Inspiration benchmarks are for reference only and guarantee neither results nor accuracy. [M]
-
-Sources: F364–F367, F376, F399
-
-#### Content restrictions (next to 2.9)
-| Topic | Rule |
-|---|---|
-| Dating apps | Where allowed: audience 18 and older only; requires working with a TikTok Sales Representative; no models who appear 21 or younger; banned in Bahrain, Iraq, Jordan, Kuwait, Lebanon, Morocco, Oman, Qatar and Saudi Arabia |
-| Sexual products | Not allowed: pornographic material, sex toys, fetish or fantasy costumes; also products said to enhance sexual performance, pleasure or body appearance (for example enlargement products) |
-| Suicide and self-harm | Ads that promote, depict or document it are prohibited (zero tolerance) |
-| Dangerous activities | No dangerous activities, challenges or violence; approved easy-to-copy stunt or extreme-sport depictions must be restricted to ages 18+ and may need a warning such as "Do not try this at home" |
-| War and conflict | May not be used to promote, glorify or advocate war, armed conflict, hostilities or uprising |
-| Promote-only markets | Only the Promote paid form is allowed in: Albania, Brunei, El Salvador, Ethiopia, Honduras, Kyrgyzstan, Laos, Libya, Mali, Mauritius, Monaco, Myanmar, Nicaragua, Senegal, Tanzania, Uganda |
-
-All rows [M]. Separately, advertisers must follow the platform's data standards when collecting and distributing user data, and may not distribute malicious, undisclosed, hard-to-remove software, or software that sends user information without the user knowing. [M]
-
-Sources: F381–F385, F411–F417, F418–F422
 
 ## 3. Practitioner evidence
 

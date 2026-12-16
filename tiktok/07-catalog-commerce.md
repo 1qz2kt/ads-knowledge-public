@@ -164,6 +164,35 @@ Organic content that promotes a brand, product or service should carry a commerc
 
 Sources: F12, F17, F18, F19, F20, F28, F29, F37, F38, F50, F56, F57, F58, F59, F152, F153, F178, F179, F180, F182, F208, F209, F210, F211, F212, F213, F214, F215, F216, F217, F218, F219, F221, F222, F234, F235, F236, F257, F270, F280, F281, F282, F283, F332, F344, F345, F351, F387, F388, F389, F390
 
+#### General product fields and event parameters: exact rules
+A **product feed** row is checked field by field. The help pages give these exact rules for the general catalog fields [M]:
+| Field | Rule |
+|---|---|
+| title | No promotional text such as "free shipping" or "wholesale"; valid unicode only; no emoji |
+| availability | Only: in stock, available for order, preorder, out of stock, discontinued |
+| condition | Only: new, refurbished, used |
+| image link | Should end in JPG or PNG |
+| brand | A real brand name, not a meaningless value |
+| age_group | Only: Newborn, Infant, Toddler, Kids, Adult (the page states an age range for each) |
+| gender | Only: male, female, unisex |
+| sale_price | Period as the decimal separator (for example 19.99, not 19,99) |
+| sale_price_effective_date | Start and end date-time separated by a slash; start must be before end |
+| shipping | Recommended format COUNTRY:STATE:SHIPPING_TYPE:PRICE:SERVICE; separate regions with semicolons |
+
+Why this matters: a value outside an accepted list (for example "in-stock" or "Male") is not one of the listed values, so the row cannot be read as intended. This is [I] reasoning from the "accepts only" wording; the pages do not describe the exact error for each field.
+
+#### GTIN
+A **GTIN** (Global Trade Item Number) is the barcode number that identifies a product worldwide. The page sets the length by barcode type [M]:
+| Barcode type | Required gtin length |
+|---|---|
+| North American UPC | 12 digits (GTIN-12); convert 8-digit UPC-E to 12 |
+| European EAN | 13 digits (GTIN-13) |
+| Book ISBN | 13 digits; convert ISBN-10 to ISBN-13 |
+| Multipack ITF-14 | 14 digits |
+
+If a product has both a shorter and a 13-digit code, include only the 13-digit number [M].
+Sources: F1111–F1127
+
 ### 2.3 Creating and managing catalogs and feeds
 
 #### Before you start: who may create a catalog
@@ -285,6 +314,19 @@ Interpretation [I]: if one order contains products C, C and D, the product repor
 
 Sources: F2, F49, F50, F139, F140, F141, F142, F143, F144, F145, F154, F155, F174, F175, F176, F233, F234, F235, F236, F238, F320, F324, F325, F326, F327, F339, F340, F341, F343, F348, F350, F351, F352, F353, F354, F157, F158
 
+#### Event parameters and the content_id spelling
+Match rate (how many website or app events can be linked to catalog items) depends on the event sending the same product ID that the catalog holds. Three details from the help pages [M]:
+- Avoid unnecessary symbols and spaces in content_ID values, so they equal the catalog IDs exactly.
+- The attribution_share parameter is set by the advertiser per conversion event, typically between 0.0 and 1.0.
+- Supported currency codes run alphabetically in three blocks on the parameters page: AED to GBP, GTQ to PHP, and PKR to ZAR. The full codes are on that page.
+
+The platform's pages disagree on the parameter name. The "about parameters" page says the name must be content_ids with an "s", whether one ID or an array is sent. The page "how to troubleshoot catalog match rate issues" says it must be spelled content_id, not content_ids. No page found resolves this, so check which name your own event setup and the diagnostics page accept before relying on either [M].
+Sources: F1052–F1056, F1154, F1155
+
+#### Purchase counting in reports
+The catalog product performance report counts purchases by each campaign's purchase occurrence [M]. Page-event metrics include complete payment, initiate checkout and page view counts and values [M]. In Shop ads reporting, a purchase is not double counted because it appears once under each metric [M].
+Sources: F1047, F1158, F1162
+
 ### 2.5 Travel, Automotive and Streaming catalogs
 
 Three industries have their own catalog types, with different fields from a shop catalog. In every case the same logic holds [I]: each item needs a unique ID, the website or app must send that same ID in its events, and images and videos must meet minimum sizes. Only the field names change.
@@ -396,6 +438,50 @@ Streaming Ads support two creative formats: Singular Media Card and Media Card [
 - Creating a streaming catalog with fewer than 5 titles [M].
 
 Sources: F16, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F66, F67, F68, F69, F70, F71, F72, F105, F106, F107, F108, F109, F110, F152, F153, F184, F185, F186, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F202, F203, F204, F205, F206, F220, F221, F222, F249, F264, F265, F266, F267, F268, F269, F270, F271, F272, F284, F285, F292, F293, F294, F295, F296, F297, F298, F299, F300, F337, F338, F356, F357, F358, F360, F361, F362, F363, F364, F365, F366, F367, F368, F369, F370, F371, F372, F373, F374, F375, F376, F377, F378, F379, F380, F381, F382, F383, F384, F385, F386, F391, F392, F394, F395, F396, F398, F399, F400
+
+#### Travel catalogs: field rules (flights, hotels, destinations)
+Flight fields [M]:
+- Up to 20 additional image links, separated by commas.
+- price is written as the cost, a space, then the ISO 4217 currency code (the three-letter international currency standard), for example 250.00 EUR [I example].
+- sale_price must be strictly less than price.
+- airline_company and cabin_class accept only the values the page lists (the airline list is long, ending at Aeroflot).
+- Internal labels: at most 100 characters each, with a label amount limit of 5000.
+
+Hotel fields [M]:
+| Field | Rule |
+|---|---|
+| availability | Only "in stock" or "out of stock"; anything else causes an error |
+| latitude / longitude | -90 to 90 / -180 to 180 |
+| base_price, sale_price | Cost, a space, ISO 4217 code |
+| base_price count | One base_price per hotel_id |
+| category, room_type | Only the listed values |
+| star_rating | 1 to 5 |
+| number_of_reviewers (in guest_rating) | 0 or more |
+
+Destinations: destination types are words separated by commas, and each destination_id should have only one price [M].
+Sources: F1067–F1084
+
+#### Automotive catalogs: field rules
+For vehicle inventory catalogs [M]:
+- If the same vehicle_id appears more than once, TikTok ignores all instances of it, not just the duplicates. A feed with two rows for vehicle "V100" therefore shows neither [I from the stated rule].
+- The description must not contain promotional text or links and must not be in all capital letters.
+- Mileage: current mileage for used vehicles, 0 for new vehicles. Marketplace listings need more than 500 miles or kilometers.
+- Vehicles marked not available are not shown.
+- days_on_lot is 0 or more and should rise by one each day.
+- A dealer phone number is needed for the Call button on a Marketplace listing, in a valid format with the country code.
+For model catalogs, duplicate vehicle_id values are likewise all ignored, and without image links you must use the manual upload method [M].
+For automotive event parameters: mileage.unit is MI (miles) or KM; mileage.value is an integer, 0 for new vehicles; content_type, if sent, must be "vehicle" [M].
+Sources: F1085–F1095, F1097–F1099
+
+#### Streaming catalogs: field rules and Media Cards
+Streaming ads page details [M]:
+- Titles show up to 2 lines and are truncated after 35 characters.
+- Genre values must come from a pre-approved list. The fields page says the maximum is 2 genres, but the same page also says up to five may be selected; the page contradicts itself and the limit is unresolved.
+- Custom labels carry a value proposition of 1 to 4 words per title.
+- The caption is cut to one line and hidden by the Media Cards once they scroll; the recommended maximum is 35 characters.
+- Media Card assets: crop images to 2:3 and videos to 9:16. A crop box cannot be scaled when the chosen size is below the minimum.
+- In the Singular Media Card, clicking the card opens the matching title landing page.
+Sources: F1058, F1096, F1129–F1132, F1140, F1141
 
 ### 2.6 Catalog Ads and Product Shopping Ads
 
@@ -570,6 +656,18 @@ Test both LIVE creative and video creative for TikTok Shop ads, and redesign vid
 
 Sources: F412–F416, F430–F431, F434–F441, F446–F448, F450–F451, F471, F474–F480, F483–F490, F501, F504–F508, F515, F520, F527–F539, F541, F543, F550, F560, F572, F577–F586, F607–F608, F612, F616–F617, F620–F625, F627, F669–F670, F695, F708, F710, F712, F717, F722, F587
 
+#### Video Shopping Ads: add-ons, Spark Ads and budgeting (further rules)
+- Display cards are 750 px wide and 421 px tall and sit at the bottom of the ad [M].
+- Spark Ads (ads that boost an existing organic post) in Video Shopping Ads: the "Only show in ads" checkbox is under Ad settings and keeps the post out of organic placements; it needs TikTok app version 21.3 or later [M].
+- Best-practice settings for Video Shopping Ads with TikTok Shop [M]: at least 3 to 5 creatives per ad group; optimize for Gross revenue or Purchases; choose age 18 or older for enhanced audience expansion; keep audience size Fairly Broad or Balanced.
+- Sale-day plan [M]: start at least two weeks before a mega sale day and scale budget gradually, for example 30% per day. Example [I]: 100 USD on day 1 becomes 130, then 169, then about 220 USD.
+- Cold start [M]: set CPA (cost per action) 20 to 30 percent above the intended CPA. Example [I]: intended 10 USD becomes 12 to 13 USD.
+- For highest gross revenue ad groups, review the previous 7 days of ROAS (return on ad spend, revenue divided by cost) on a rolling basis each week before changing budget [M].
+- For LIVE Shopping Ads, use the Available audience estimator to check the pool is large enough [M].
+- Keyword expansion is set at ad group level, and ads may still run while keywords are in review [M].
+- Eligible Indonesian sellers can choose Tokopedia placement in ad group settings [M]. Store Promotion Ads are available only to invited sellers as of December 2026 [M].
+Sources: F1049, F1057, F1066, F1104–F1110, F1128, F1139, F1156, F1157, F1159, F1160
+
 ### 2.8 TikTok Shop ads and Seller Center
 
 [**Seller Center**](14-glossary.md#seller-center) is the seller's back-end for a TikTok Shop: products, orders, affiliate settings, finance and an Ads tab live there. Ads Manager is where campaigns are built and reported. The two have to be linked through accounts and permissions, and most failures at launch are permission or linking failures, not ad-settings failures [I]. This sub-section follows the chain: seller account, shop, official account, Business Center, ad account, authorization, then money (commission, savings, payment) and reporting.
@@ -695,6 +793,19 @@ A Storefront needs at least 1 synced product (5 to 2,000 is recommended). For US
 
 Sources: F424, F452, F491–F497, F510–F513, F516–F519, F521–F526, F537, F541–F542, F544, F546, F548–F557, F559–F561, F564–F568, F569–F570, F588, F591–F606, F614–F615, F618–F619, F628–F660, F661–F668, F671–F677, F679–F682, F683, F686–F691, F694, F696–F702, F705–F707, F709, F713–F716, F718–F734, F735–F736, F639–F645, F481–F482
 
+#### Accounts, linking and Business Pages (further rules)
+| Topic | Rule [M] |
+|---|---|
+| Organization Account | A registered company submits a business license as its qualification document |
+| Trial period | Ending the Organization Account trial manually permanently converts the TikTok account; it can be ended early only while in the trial |
+| Linking a marketing account in Seller Center | Owner must be 18 or older; at most 10 links within 180 days; the owner has 48 hours to accept the invitation |
+| Business Page | Only for a Verified Business Account, set up in the TikTok mobile app, user over 18; photo gallery holds up to 10 photos and needs at least 5 to display |
+| GMV Max setup in Promote | The TikTok account must first be integrated with TikTok for Business |
+| Connecting another TikTok account | Ads tab, Account Management, then Connect Account |
+Other limits: ads created from a TikTok account were raised from 1,000 to 2,000 (April 2022); agencies or resellers sharing the per-app campaign limit should plan how many campaigns each gets; TikTok templates offer more than 50 templates [M].
+The Agentic Hub can be browsed without logging in; downloading a solution needs a TikTok for Business account; AI Skills are downloaded and set up in your own AI agent environment [M].
+Sources: F1065, F1100, F1137, F1138, F1142, F1143, F1146–F1148, F1150–F1153, F1133–F1136, F1161
+
 ### 2.9 Product GMV Max
 
 This section covers **Product GMV Max**, the campaign type in which a seller promotes products from a TikTok Shop and lets the system run the ads. Two measures appear throughout. **GMV** ([**gross merchandise value**](14-glossary.md#gmv)) is the total value of the orders placed, before returns and fees are taken out [I]. **ROI** (return on investment, as the help pages use it for this campaign) is GMV divided by ad cost [I]; the platform's own recommended-ROI formula, shown below, is built exactly that way [M].
@@ -793,6 +904,14 @@ Worked example, with invented figures for illustration [I]. A shop had total GMV
 GMV Max optimizes toward ROI daily, so frequent changes to the ROI target interrupt learning [M]. Keep the campaign budget at or above the total of the ad group budgets in related shopping ads to avoid unstable delivery [M].
 
 Sources: F758, F795, F830–F832, F837, F921–F924, F973, F974
+
+#### Product GMV Max settings and ROI (further rules)
+ROI here equals Gross revenue divided by Cost [M]. Example [I]: 5,000 USD revenue on 1,000 USD cost is ROI 5.0.
+- The campaign spends its full budget only if the ROI target is met; a high ROI target can lower budget utilization [M].
+- Without past data, start with the system's recommended ROI and budget [M]. Keep each ROI setting at least three full days before adjusting [M]. Keep budget use below 80 percent and raise budgets when performance improves [M].
+- One-click campaign creation [M]: an existing campaign's ROI cannot be higher than the baseline period; a new campaign's ROI must be below 5.0 for POP sellers and below 2.5 for L2L sellers.
+- Commission savings waiver: one option is that the ROI target is at or below the recommended value with sufficient budget [M].
+Sources: F1048, F1050, F1051, F1101–F1103, F1144, F1145, F1149
 
 #### Creatives: videos, affiliate posts and generated images
 
@@ -1043,125 +1162,6 @@ Sources: F818, F846, F872, F1044–F1046
 
 ### 2.13 Supplementary field rules, limits and account details
 This part collects exact rules that belong with the sections above but were not placed in them. Each sub-section names the section it extends.
-
-#### Extending 2.2: general product fields and event parameters
-A **product feed** row is checked field by field. The help pages give these exact rules for the general catalog fields [M]:
-| Field | Rule |
-|---|---|
-| title | No promotional text such as "free shipping" or "wholesale"; valid unicode only; no emoji |
-| availability | Only: in stock, available for order, preorder, out of stock, discontinued |
-| condition | Only: new, refurbished, used |
-| image link | Should end in JPG or PNG |
-| brand | A real brand name, not a meaningless value |
-| age_group | Only: Newborn, Infant, Toddler, Kids, Adult (the page states an age range for each) |
-| gender | Only: male, female, unisex |
-| sale_price | Period as the decimal separator (for example 19.99, not 19,99) |
-| sale_price_effective_date | Start and end date-time separated by a slash; start must be before end |
-| shipping | Recommended format COUNTRY:STATE:SHIPPING_TYPE:PRICE:SERVICE; separate regions with semicolons |
-
-Why this matters: a value outside an accepted list (for example "in-stock" or "Male") is not one of the listed values, so the row cannot be read as intended. This is [I] reasoning from the "accepts only" wording; the pages do not describe the exact error for each field.
-
-#### Extending 2.2: GTIN
-A **GTIN** (Global Trade Item Number) is the barcode number that identifies a product worldwide. The page sets the length by barcode type [M]:
-| Barcode type | Required gtin length |
-|---|---|
-| North American UPC | 12 digits (GTIN-12); convert 8-digit UPC-E to 12 |
-| European EAN | 13 digits (GTIN-13) |
-| Book ISBN | 13 digits; convert ISBN-10 to ISBN-13 |
-| Multipack ITF-14 | 14 digits |
-
-If a product has both a shorter and a 13-digit code, include only the 13-digit number [M].
-Sources: F1111–F1127
-
-#### Extending 2.2 and 2.4: event parameters and the content_id spelling
-Match rate (how many website or app events can be linked to catalog items) depends on the event sending the same product ID that the catalog holds. Three details from the help pages [M]:
-- Avoid unnecessary symbols and spaces in content_ID values, so they equal the catalog IDs exactly.
-- The attribution_share parameter is set by the advertiser per conversion event, typically between 0.0 and 1.0.
-- Supported currency codes run alphabetically in three blocks on the parameters page: AED to GBP, GTQ to PHP, and PKR to ZAR. The full codes are on that page.
-
-The platform's pages disagree on the parameter name. The "about parameters" page says the name must be content_ids with an "s", whether one ID or an array is sent. The page "how to troubleshoot catalog match rate issues" says it must be spelled content_id, not content_ids. No page found resolves this, so check which name your own event setup and the diagnostics page accept before relying on either [M].
-Sources: F1052–F1056, F1154, F1155
-
-#### Extending 2.4: purchase counting in reports
-The catalog product performance report counts purchases by each campaign's purchase occurrence [M]. Page-event metrics include complete payment, initiate checkout and page view counts and values [M]. In Shop ads reporting, a purchase is not double counted because it appears once under each metric [M].
-Sources: F1047, F1158, F1162
-
-#### Extending 2.5: Travel catalogs (flights, hotels, destinations)
-Flight fields [M]:
-- Up to 20 additional image links, separated by commas.
-- price is written as the cost, a space, then the ISO 4217 currency code (the three-letter international currency standard), for example 250.00 EUR [I example].
-- sale_price must be strictly less than price.
-- airline_company and cabin_class accept only the values the page lists (the airline list is long, ending at Aeroflot).
-- Internal labels: at most 100 characters each, with a label amount limit of 5000.
-
-Hotel fields [M]:
-| Field | Rule |
-|---|---|
-| availability | Only "in stock" or "out of stock"; anything else causes an error |
-| latitude / longitude | -90 to 90 / -180 to 180 |
-| base_price, sale_price | Cost, a space, ISO 4217 code |
-| base_price count | One base_price per hotel_id |
-| category, room_type | Only the listed values |
-| star_rating | 1 to 5 |
-| number_of_reviewers (in guest_rating) | 0 or more |
-
-Destinations: destination types are words separated by commas, and each destination_id should have only one price [M].
-Sources: F1067–F1084
-
-#### Extending 2.5: Automotive catalogs
-For vehicle inventory catalogs [M]:
-- If the same vehicle_id appears more than once, TikTok ignores all instances of it, not just the duplicates. A feed with two rows for vehicle "V100" therefore shows neither [I from the stated rule].
-- The description must not contain promotional text or links and must not be in all capital letters.
-- Mileage: current mileage for used vehicles, 0 for new vehicles. Marketplace listings need more than 500 miles or kilometers.
-- Vehicles marked not available are not shown.
-- days_on_lot is 0 or more and should rise by one each day.
-- A dealer phone number is needed for the Call button on a Marketplace listing, in a valid format with the country code.
-For model catalogs, duplicate vehicle_id values are likewise all ignored, and without image links you must use the manual upload method [M].
-For automotive event parameters: mileage.unit is MI (miles) or KM; mileage.value is an integer, 0 for new vehicles; content_type, if sent, must be "vehicle" [M].
-Sources: F1085–F1095, F1097–F1099
-
-#### Extending 2.5: Streaming catalogs and Media Cards
-Streaming ads page details [M]:
-- Titles show up to 2 lines and are truncated after 35 characters.
-- Genre values must come from a pre-approved list. The fields page says the maximum is 2 genres, but the same page also says up to five may be selected; the page contradicts itself and the limit is unresolved.
-- Custom labels carry a value proposition of 1 to 4 words per title.
-- The caption is cut to one line and hidden by the Media Cards once they scroll; the recommended maximum is 35 characters.
-- Media Card assets: crop images to 2:3 and videos to 9:16. A crop box cannot be scaled when the chosen size is below the minimum.
-- In the Singular Media Card, clicking the card opens the matching title landing page.
-Sources: F1058, F1096, F1129–F1132, F1140, F1141
-
-#### Extending 2.7: Video Shopping Ads add-ons, Spark Ads and budgeting
-- Display cards are 750 px wide and 421 px tall and sit at the bottom of the ad [M].
-- Spark Ads (ads that boost an existing organic post) in Video Shopping Ads: the "Only show in ads" checkbox is under Ad settings and keeps the post out of organic placements; it needs TikTok app version 21.3 or later [M].
-- Best-practice settings for Video Shopping Ads with TikTok Shop [M]: at least 3 to 5 creatives per ad group; optimize for Gross revenue or Purchases; choose age 18 or older for enhanced audience expansion; keep audience size Fairly Broad or Balanced.
-- Sale-day plan [M]: start at least two weeks before a mega sale day and scale budget gradually, for example 30% per day. Example [I]: 100 USD on day 1 becomes 130, then 169, then about 220 USD.
-- Cold start [M]: set CPA (cost per action) 20 to 30 percent above the intended CPA. Example [I]: intended 10 USD becomes 12 to 13 USD.
-- For highest gross revenue ad groups, review the previous 7 days of ROAS (return on ad spend, revenue divided by cost) on a rolling basis each week before changing budget [M].
-- For LIVE Shopping Ads, use the Available audience estimator to check the pool is large enough [M].
-- Keyword expansion is set at ad group level, and ads may still run while keywords are in review [M].
-- Eligible Indonesian sellers can choose Tokopedia placement in ad group settings [M]. Store Promotion Ads are available only to invited sellers as of December 2026 [M].
-Sources: F1049, F1057, F1066, F1104–F1110, F1128, F1139, F1156, F1157, F1159, F1160
-
-#### Extending 2.8: accounts, linking and Business Pages
-| Topic | Rule [M] |
-|---|---|
-| Organization Account | A registered company submits a business license as its qualification document |
-| Trial period | Ending the Organization Account trial manually permanently converts the TikTok account; it can be ended early only while in the trial |
-| Linking a marketing account in Seller Center | Owner must be 18 or older; at most 10 links within 180 days; the owner has 48 hours to accept the invitation |
-| Business Page | Only for a Verified Business Account, set up in the TikTok mobile app, user over 18; photo gallery holds up to 10 photos and needs at least 5 to display |
-| GMV Max setup in Promote | The TikTok account must first be integrated with TikTok for Business |
-| Connecting another TikTok account | Ads tab, Account Management, then Connect Account |
-Other limits: ads created from a TikTok account were raised from 1,000 to 2,000 (April 2022); agencies or resellers sharing the per-app campaign limit should plan how many campaigns each gets; TikTok templates offer more than 50 templates [M].
-The Agentic Hub can be browsed without logging in; downloading a solution needs a TikTok for Business account; AI Skills are downloaded and set up in your own AI agent environment [M].
-Sources: F1065, F1100, F1137, F1138, F1142, F1143, F1146–F1148, F1150–F1153, F1133–F1136, F1161
-
-#### Extending 2.9: Product GMV Max settings and ROI
-ROI here equals Gross revenue divided by Cost [M]. Example [I]: 5,000 USD revenue on 1,000 USD cost is ROI 5.0.
-- The campaign spends its full budget only if the ROI target is met; a high ROI target can lower budget utilization [M].
-- Without past data, start with the system's recommended ROI and budget [M]. Keep each ROI setting at least three full days before adjusting [M]. Keep budget use below 80 percent and raise budgets when performance improves [M].
-- One-click campaign creation [M]: an existing campaign's ROI cannot be higher than the baseline period; a new campaign's ROI must be below 5.0 for POP sellers and below 2.5 for L2L sellers.
-- Commission savings waiver: one option is that the ROI target is at or below the recommended value with sufficient budget [M].
-Sources: F1048, F1050, F1051, F1101–F1103, F1144, F1145, F1149
 
 ## 3. Practitioner evidence
 
