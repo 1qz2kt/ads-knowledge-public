@@ -1,0 +1,524 @@
+{
+ "F1": {
+  "fid": "m06-20261216-23",
+  "url": "https://arxiv.org/pdf/2307.11096",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F2": {
+  "fid": "m06-20261216-18",
+  "url": "https://arxiv.org/html/2502.06834v1",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F3": {
+  "fid": "v1-T01-engineering-F64-S8",
+  "url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/meta-meta-q4-2025-earnings-call-transcript/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F4": {
+  "fid": "m06-20261216-22",
+  "url": "https://arxiv.org/pdf/2307.11096",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F5": {
+  "fid": "v1-T01-official-F181-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "v1-T01-official-F89-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "m06-20261216-21",
+  "url": "https://arxiv.org/html/2502.06834v1",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F8": {
+  "fid": "m03-20261215-02",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F9": {
+  "fid": "m06-20261216-20",
+  "url": "https://arxiv.org/html/2502.06834v1",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F10": {
+  "fid": "v1-T01-engineering-F30-S3",
+  "url": "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F11": {
+  "fid": "v1-T01-official-F94-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "m06-20261216-15",
+  "url": "https://help.instagram.com/119516847899397",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "v1-T01-engineering-F49-S5",
+  "url": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F14": {
+  "fid": "v1-T01-engineering-F16-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F15": {
+  "fid": "m06-20261216-01",
+  "url": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F16": {
+  "fid": "v1-T01-official-F2-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "v1-T01-official-F3-S6",
+  "url": "https://en-gb.facebook.com/business/help/430291176997542",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "v1-T01-engineering-F50-S5",
+  "url": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F19": {
+  "fid": "m06-20261216-10",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "m06-20261216-17",
+  "url": "https://arxiv.org/html/2502.06834v1",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F21": {
+  "fid": "v1-T01-engineering-F101-S16",
+  "url": "https://engineering.fb.com/2026/11/11/ml-applications/intelligent-delivery-serve-better-ads/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F22": {
+  "fid": "v1-T01-engineering-F4-S1",
+  "url": "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F23": {
+  "fid": "m06-20261216-08",
+  "url": "https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F24": {
+  "fid": "m06-20261216-26",
+  "url": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F25": {
+  "fid": "m06-20261216-02",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F26": {
+  "fid": "v1-T01-engineering-F13-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F27": {
+  "fid": "v1-T01-engineering-F14-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F28": {
+  "fid": "v1-T01-engineering-F8-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F29": {
+  "fid": "v1-T01-engineering-F53-S5",
+  "url": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F30": {
+  "fid": "v1-T01-engineering-F56-S5",
+  "url": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F31": {
+  "fid": "v1-T01-engineering-F51-S5",
+  "url": "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F32": {
+  "fid": "v1-T01-engineering-F10-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F33": {
+  "fid": "v1-T01-engineering-F11-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F34": {
+  "fid": "v1-T01-engineering-F12-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F35": {
+  "fid": "v1-T01-engineering-F19-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F36": {
+  "fid": "v1-T01-engineering-F18-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F37": {
+  "fid": "v1-T01-official-F189-S41",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F38": {
+  "fid": "v1-T01-engineering-F20-S2",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F39": {
+  "fid": "m06-20261216-24",
+  "url": "https://arxiv.org/pdf/2307.11096",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F40": {
+  "fid": "m06-20261216-19",
+  "url": "https://arxiv.org/html/2502.06834v1",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F41": {
+  "fid": "m06-20261216-04",
+  "url": "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F42": {
+  "fid": "m06-20261216-06",
+  "url": "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F43": {
+  "fid": "v1-T01-official-F195-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F44": {
+  "fid": "m06-20261216-25",
+  "url": "https://arxiv.org/html/2512.09200",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F45": {
+  "fid": "v1-T01-engineering-F114-S19",
+  "url": "https://arxiv.org/html/2512.09200",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F46": {
+  "fid": "v1-T01-engineering-F3-S1",
+  "url": "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F47": {
+  "fid": "v1-T01-engineering-F43-S6",
+  "url": "https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F48": {
+  "fid": "m06-20261216-27",
+  "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F49": {
+  "fid": "v1-T01-engineering-F105-S17",
+  "url": "https://engineering.fb.com/2026/03/31/ml-applications/meta-adaptive-ranking-model-bending-the-inference-scaling-curve-to-serve-llm-scale-models-for-ads/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F50": {
+  "fid": "v1-T01-official-F193-S41",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F51": {
+  "fid": "m06-20261216-09",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F52": {
+  "fid": "v1-T01-engineering-F23-S3",
+  "url": "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F53": {
+  "fid": "m06-20261216-07",
+  "url": "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F54": {
+  "fid": "v1-T01-engineering-F26-S3",
+  "url": "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F55": {
+  "fid": "v1-T01-engineering-F34-S4",
+  "url": "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F56": {
+  "fid": "m06-20261216-05",
+  "url": "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F57": {
+  "fid": "v1-T01-engineering-F39-S4",
+  "url": "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F58": {
+  "fid": "v1-T01-engineering-F113-S19",
+  "url": "https://arxiv.org/html/2512.09200",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F59": {
+  "fid": "v1-T01-official-F78-S14",
+  "url": "https://www.facebook.com/business/news/ai-innovation-in-metas-ads-ranking-driving-advertiser-performance",
+  "tier": "M",
+  "src": "official"
+ },
+ "F60": {
+  "fid": "v1-T01-engineering-F125-S19",
+  "url": "https://arxiv.org/html/2512.09200",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F61": {
+  "fid": "v1-T02-engineering-F3-S1",
+  "url": "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F62": {
+  "fid": "v1-T01-engineering-F1-S1",
+  "url": "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F63": {
+  "fid": "v1-T01-engineering-F46-S6",
+  "url": "https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F64": {
+  "fid": "m06-20261216-28",
+  "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F65": {
+  "fid": "m06-20261216-29",
+  "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F66": {
+  "fid": "v1-T01-engineering-F106-S17",
+  "url": "https://engineering.fb.com/2026/03/31/ml-applications/meta-adaptive-ranking-model-bending-the-inference-scaling-curve-to-serve-llm-scale-models-for-ads/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F67": {
+  "fid": "v1-T01-official-F90-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F68": {
+  "fid": "v1-T01-official-F91-S16",
+  "url": "https://www.facebook.com/business/news/good-questions-real-answers-how-does-facebook-use-machine-learning-to-deliver-ads",
+  "tier": "M",
+  "src": "official"
+ },
+ "F69": {
+  "fid": "m06-20261216-13",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F70": {
+  "fid": "v1-T01-official-F81-S14",
+  "url": "https://www.facebook.com/business/news/ai-innovation-in-metas-ads-ranking-driving-advertiser-performance",
+  "tier": "M",
+  "src": "official"
+ },
+ "F71": {
+  "fid": "v1-T01-engineering-F35-S4",
+  "url": "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F72": {
+  "fid": "v1-T01-engineering-F2-S1",
+  "url": "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F73": {
+  "fid": "v1-T01-official-F80-S14",
+  "url": "https://www.facebook.com/business/news/ai-innovation-in-metas-ads-ranking-driving-advertiser-performance",
+  "tier": "M",
+  "src": "official"
+ },
+ "F74": {
+  "fid": "v1-T01-official-F194-S41",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F75": {
+  "fid": "m04-20261215-07",
+  "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm; https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F76": {
+  "fid": "v1-T01-official-F76-S14",
+  "url": "https://www.facebook.com/business/news/ai-innovation-in-metas-ads-ranking-driving-advertiser-performance",
+  "tier": "M",
+  "src": "official"
+ },
+ "F77": {
+  "fid": "v1-T01-official-F197-S41",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F78": {
+  "fid": "v1-T01-official-F198-S41",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F79": {
+  "fid": "m06-20261216-16",
+  "url": "https://arxiv.org/html/2502.06834v1",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F80": {
+  "fid": "m06-20261216-03",
+  "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F81": {
+  "fid": "v1-T01-official-F184-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F82": {
+  "fid": "m06-20261216-14",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F83": {
+  "fid": "m06-20261216-11",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F84": {
+  "fid": "m06-20261216-12",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F85": {
+  "fid": "v1-T01-official-F190-S41",
+  "url": "https://business.meta.com/news/three-new-ai-innovations-in-ads-ranking/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F86": {
+  "fid": "v1-T01-official-F180-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F87": {
+  "fid": "v1-T01-official-F185-S40",
+  "url": "https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/",
+  "tier": "M",
+  "src": "official"
+ }
+}
