@@ -411,6 +411,29 @@ Other regional specifics: Brazil Boleto (see 2.2), Vietnam VNPay (2.2), tax rule
 
 Sources: F21, F43, F44, F105–F108, F241, F242, F364–F366, F391, F392, F413
 
+#### Tax registration numbers by country
+
+Meta sells ads from different company entities in different countries, so the tax and paperwork rules that apply to a purchase depend on where the buyer is located and whether the buyer is a business. In many countries the rule works the same way: if you enter your tax registration number in the ad account settings, Meta treats the purchase as a business purchase and does not add the local sales tax; if you do not, Meta treats you as an ordinary consumer and adds it. [M] Meta's help pages state the following country rules (as of December 2026).
+
+| Country or region | What the help page says | Where the number goes |
+|---|---|---|
+| Australia | GST-registered business buyers should give Meta their ABN (Australian Business Number) so GST (goods and services tax) is not added. [M] | Ad account settings |
+| Canada (federal) | GST or HST applies only when neither a GST ID nor an HST ID is on the ad account. [M] | Ad account settings |
+| Canada (Quebec) | QST is added to Quebec purchases only when no QST registration number is on the ad account. [M] | Ad account settings |
+| New Zealand | For purchases sold by Meta Platforms Ireland LTD, Meta applies no GST. [M] | Not applicable |
+| Singapore | GST is added only when no GST registration number is on the ad account. [M] | Ad account settings |
+| New Caledonia | GCT applies only when no RIDET number is on the ad account. [M] | Ad account settings |
+| Taiwan | From 1 March 2023 Meta collects the business ID (BAN) to tell domestic individuals from business buyers. Buyers purchasing for a business purpose or group must enter a correct BAN; buyers who give none are treated as domestic individuals buying for non-business purposes. [M] | Ad account settings |
+| Nepal | Buyers who give no business declaration are treated as purchasing for a non-business purpose. Business buyers should give Meta a declaration and their PAN. [M] | Ad account settings |
+| Laos | A taxpayer identification number is entered in the settings. [M] | Ad account settings |
+| Bhutan | GST applies when no taxpayer identification number (TIN) is on the ad account, and also when the services were not acquired for an economic activity carried on through a fixed place in Bhutan. GST-registered business buyers should give their TIN so GST is not added. [M] | Ad account settings |
+
+One restriction is not about tax: advertisers located in Russia are currently unable to create or run ads anywhere in the world. [M]
+
+Common mistake: assuming the tax is added to every invoice automatically and cannot be changed. The tables above show that, in these countries, a missing registration number on the account is the usual reason tax is charged. [I]
+
+Sources: F560–F576
+
 ### 2.8 Business verification and organisation confirmation
 
 [**Business verification**](14-glossary.md#business-verification) confirms that a business is the legal entity it says it is. It is required to access certain advertising, developer, billing and spending features [M]. [**Organisation confirmation**](14-glossary.md#organisation-confirmation) is the confirmation step for issue or political ad disclaimers; it uses documents proving the organisation's legal name, address and EIN (US employer identification number) when automatic confirmation fails [M].
@@ -444,120 +467,6 @@ If auto-confirmation fails you must submit documents proving legal name, address
 A rejected application may be eligible for appeal [M]. To check a rejected verification, visit the platform where it was started, such as Security Centre or Commerce Manager [M].
 
 Sources: F114, F346–F350, F373–F390, F393–F397
-
-### 2.9 Account quality, restrictions and disabled accounts
-
-[**Account quality**](14-glossary.md#account-quality) is the area in Meta's tools that shows the health of your ad account and its assets, and any notices about problems. A [**disabled account**](14-glossary.md#disabled-account) is an ad account Meta has switched off so that it cannot run ads. [A] The module on policy and account quality (13) covers what disables accounts in depth; this section covers only what the billing pages say.
-
-What the platform's own pages in this module say:
-- Failed payments can lead to a disabled ad account. The current balance can then be paid with the Pay now button [M].
-- Advertisers who disagree with billing or spending options can request a review through support in Business Support Home [M].
-- Only budgets, spending limits and available funds pause ads; passing the payment threshold does not [M].
-- Advertisers with several ad accounts must complete Vietnam validation for each account they own [M].
-
-Because the pages read give no step-by-step appeal procedure, the appeal steps, review times and recovery rules in this area come from a Meta AI assistant and from practitioners. They are listed under Hypotheses and Evidence below, not as rules.
-
-Common mistake: appealing before fixing the cause. A Meta AI answer says to fix the root cause first (edit or delete violating ads, make sure the payment method is valid, complete any requested verification) [A]; practitioners say to clear any unpaid balance first (see Evidence).
-
-Sources: F59, F205, F404, F413, F414
-
-### 2.10 Turning ads on and off and delivery status
-
-#### Turning ads on and off
-
-1. In Meta Ads Manager click the toggle beside each campaign, ad set or ad you want to turn on or off [M].
-2. Turning an ad off tells the delivery system to stop delivering it, which can take a few minutes [M].
-3. Turning off a campaign also turns off every ad set and ad inside it [M].
-4. To remove ads rather than turn them off, use the separate article on deleting ads [M]. If an ad is not running although it was not turned off, the page points to a separate troubleshooting article [M].
-
-#### Statuses and billing
-
-| Situation | What happens to delivery | What happens to billing |
-|---|---|---|
-| Payment threshold reached | Ads keep running [M] | Charge to the payment method [M] |
-| Account or campaign spending limit reached | Ads pause; account stops spending [M] | No new spend |
-| Daily spending limit reached | Ads pause until reset (12:00 or 00:00 in the account time zone as the page words it) [M] | Resumes next day |
-| Prepaid funds run out | Ads pause [M] | No charge by threshold [M] |
-| Line of credit used up | Ads pause [M] | Invoice later [M] |
-| Failed payment | See 2.11 | |
-
-Resetting the amount spent to USD 0 lets ads run again [M]. After a limit is raised or removed, ads restart in about 15 minutes [M]. Ads targeting Russia are currently paused [M].
-
-#### Reading status by software
-
-One effective_status webhook subscription covers status changes at campaign, ad set and ad levels [M]. It arrives under the shared field_changed field, with the affected field listed in changed_fields [M]. The payload does not carry the new status value, so your system must poll the object to read it [M].
-
-Sources: F136, F140, F174, F205, F214, F230, F255, F410–F412, F434–F442
-
-### 2.11 Payment declines and failures
-
-A decline means the bank or provider refused a charge. The causes below mix official and practitioner statements; the tag in each row shows which.
-
-| Cause | Check | Fix |
-|---|---|---|
-| Card not verified or not authorised for recurring charges | Verification status [M] | Complete verification [M] |
-| India: bank does not support e-mandate | Bank support before adding the card [M] | Use a supported card [M] |
-| Repeated failures other than insufficient funds | Payment activity [M] | Change the default method or add a new one [M] |
-| Unpaid balance blocks adding a bank account | Unsettled charges [M] | Add a different method, then use Pay now [M] |
-| Account disabled after failed payments | Balance [M] | Pay now [M] |
-| Card used on too many ad accounts | Typically up to ten, country-dependent [P] | Use another card [P] |
-| Expired card | Expiry date [P] | Update the card [P] |
-| Card with a per-transaction limit | Card limit [P] | Lower the payment threshold to match [P] |
-| Foreign or currency fees | Bank statement [M] | Ask the bank or provider [M] |
-| No charge attempt reached the bank | Meta's message [P] | Wait, or remove and re-add the method [P] |
-
-Sources: F23, F43, F101, F107, F121, F125, F128, F234, F364, F365, F366, F413, F66
-
-### 2.12 Business tools tied to messaging accounts
-
-Only the parts that touch accounts, access or billing are covered; messaging behaviour belongs to modules 08 and 26.
-
-#### Meta Business Agent billing
-
-- A credit line used for Meta Business Agent must be owned by your business or shared within the same ultimate organization [M]. It supports the agent only if Meta Business Agent is listed as a supported product; ads-only or WhatsApp-only lines do not qualify [M].
-- A credit or debit card is the alternative if no eligible credit line exists [M]; Visa and Mastercard are supported [M]. An account already on a credit line cannot be switched to card payments [M].
-- For a shared credit line, the source Business Manager must accept the Meta Business Agent terms and set up monthly billing first [M].
-- Billing location and currency cannot be changed once set [M].
-- Messaging account billing is separate; adding a payment method there does not fund agent billing [M]. Creating the Messaging account attaches no payment method [M]. A zero balance does not prove payment setup [M].
-- The account needs permission to manage the business's WhatsApp assets and billing [M]. The business that owns the phone number must accept the agent terms in WhatsApp Manager [M]. Setup is available only for eligible phone numbers [M].
-- Completing account, terms and payment setup does not turn the agent on [M]. Before a payment method is attached it can be enabled for allow-listed consumers only; widening to everyone requires a payment method [M].
-
-Sources: F2–F7, F75–F82, F245, F246, F470–F472
-
-#### WhatsApp Business Tools MCP access
-
-The server is in beta, so its interface may change [M]. You need admin access (the MANAGE role) to each business and to the WhatsApp-enabled app [M]. The WhatsApp Business Cloud API terms must be accepted or messaging and phone registration stay blocked [M]. A payment method set up through the payment tool is needed to send billable messages [M]. Permissions can be reviewed and revoked under Settings, Your Activity, Business Integrations [M]. The system-user tool returns a link to System Users in Business Settings where you generate the token yourself [M].
-
-#### Seller tooling access
-
-The Commerce API is invite-only beta; access is through a Facebook representative [M]. Until App Review approval an app can only access test commerce accounts [M]; App Review needs a video walkthrough [M]. Managing orders in both Commerce Manager and the API can cause inconsistency, so limit permissions to trained staff [M].
-
-Sources: F74, F130, F452–F454, F456–F460, F463, F467
-
-### 2.7 Regional payment rules
-
-Meta sells ads from different company entities in different countries, so the tax and paperwork rules that apply to a purchase depend on where the buyer is located and whether the buyer is a business. In many countries the rule works the same way: if you enter your tax registration number in the ad account settings, Meta treats the purchase as a business purchase and does not add the local sales tax; if you do not, Meta treats you as an ordinary consumer and adds it. [M] Meta's help pages state the following country rules (as of December 2026).
-
-| Country or region | What the help page says | Where the number goes |
-|---|---|---|
-| Australia | GST-registered business buyers should give Meta their ABN (Australian Business Number) so GST (goods and services tax) is not added. [M] | Ad account settings |
-| Canada (federal) | GST or HST applies only when neither a GST ID nor an HST ID is on the ad account. [M] | Ad account settings |
-| Canada (Quebec) | QST is added to Quebec purchases only when no QST registration number is on the ad account. [M] | Ad account settings |
-| New Zealand | For purchases sold by Meta Platforms Ireland LTD, Meta applies no GST. [M] | Not applicable |
-| Singapore | GST is added only when no GST registration number is on the ad account. [M] | Ad account settings |
-| New Caledonia | GCT applies only when no RIDET number is on the ad account. [M] | Ad account settings |
-| Taiwan | From 1 March 2023 Meta collects the business ID (BAN) to tell domestic individuals from business buyers. Buyers purchasing for a business purpose or group must enter a correct BAN; buyers who give none are treated as domestic individuals buying for non-business purposes. [M] | Ad account settings |
-| Nepal | Buyers who give no business declaration are treated as purchasing for a non-business purpose. Business buyers should give Meta a declaration and their PAN. [M] | Ad account settings |
-| Laos | A taxpayer identification number is entered in the settings. [M] | Ad account settings |
-| Bhutan | GST applies when no taxpayer identification number (TIN) is on the ad account, and also when the services were not acquired for an economic activity carried on through a fixed place in Bhutan. GST-registered business buyers should give their TIN so GST is not added. [M] | Ad account settings |
-
-One restriction is not about tax: advertisers located in Russia are currently unable to create or run ads anywhere in the world. [M]
-
-Common mistake: assuming the tax is added to every invoice automatically and cannot be changed. The tables above show that, in these countries, a missing registration number on the account is the usual reason tax is charged. [I]
-
-Sources: F560–F576
-
-### 2.8 Business verification and organisation confirmation
 
 #### What the two checks are
 **[Business verification](14-glossary.md#business-verification)** is the process in which Meta checks that a business is a real, legally registered organisation. **[Organisation confirmation](14-glossary.md#organisation-confirmation)** is the confirmation of your link to that organisation, used here in the sequence of steps for advertisers who must prove who they are (for example, for disclaimers on political ads). [I] The help pages describe the same ordering of methods each time: an automatic attempt first, then documents.
@@ -593,6 +502,22 @@ Sources: F601, F608–F622
 
 ### 2.9 Account quality, restrictions and disabled accounts
 
+[**Account quality**](14-glossary.md#account-quality) is the area in Meta's tools that shows the health of your ad account and its assets, and any notices about problems. A [**disabled account**](14-glossary.md#disabled-account) is an ad account Meta has switched off so that it cannot run ads. [A] The module on policy and account quality (13) covers what disables accounts in depth; this section covers only what the billing pages say.
+
+What the platform's own pages in this module say:
+- Failed payments can lead to a disabled ad account. The current balance can then be paid with the Pay now button [M].
+- Advertisers who disagree with billing or spending options can request a review through support in Business Support Home [M].
+- Only budgets, spending limits and available funds pause ads; passing the payment threshold does not [M].
+- Advertisers with several ad accounts must complete Vietnam validation for each account they own [M].
+
+Because the pages read give no step-by-step appeal procedure, the appeal steps, review times and recovery rules in this area come from a Meta AI assistant and from practitioners. They are listed under Hypotheses and Evidence below, not as rules.
+
+Common mistake: appealing before fixing the cause. A Meta AI answer says to fix the root cause first (edit or delete violating ads, make sure the payment method is valid, complete any requested verification) [A]; practitioners say to clear any unpaid balance first (see Evidence).
+
+Sources: F59, F205, F404, F413, F414
+
+#### Triggers, responsibility and support
+
 **[Account quality](14-glossary.md#account-quality)** is Meta's overall view of how well an ad account follows its advertising rules and payment obligations. A **[disabled account](14-glossary.md#disabled-account)** is an ad account that Meta has switched off so it can no longer run ads. [I] The platform's pages read cover only a few triggers and responses; the rest is in the evidence section below.
 
 #### Facts the help pages give
@@ -606,6 +531,34 @@ Support is requested by clicking Contact support at the bottom of the relevant h
 Sources: F590, F591, F603, F623
 
 ### 2.10 Turning ads on and off and delivery status
+
+#### Turning ads on and off
+
+1. In Meta Ads Manager click the toggle beside each campaign, ad set or ad you want to turn on or off [M].
+2. Turning an ad off tells the delivery system to stop delivering it, which can take a few minutes [M].
+3. Turning off a campaign also turns off every ad set and ad inside it [M].
+4. To remove ads rather than turn them off, use the separate article on deleting ads [M]. If an ad is not running although it was not turned off, the page points to a separate troubleshooting article [M].
+
+#### Statuses and billing
+
+| Situation | What happens to delivery | What happens to billing |
+|---|---|---|
+| Payment threshold reached | Ads keep running [M] | Charge to the payment method [M] |
+| Account or campaign spending limit reached | Ads pause; account stops spending [M] | No new spend |
+| Daily spending limit reached | Ads pause until reset (12:00 or 00:00 in the account time zone as the page words it) [M] | Resumes next day |
+| Prepaid funds run out | Ads pause [M] | No charge by threshold [M] |
+| Line of credit used up | Ads pause [M] | Invoice later [M] |
+| Failed payment | See 2.11 | |
+
+Resetting the amount spent to USD 0 lets ads run again [M]. After a limit is raised or removed, ads restart in about 15 minutes [M]. Ads targeting Russia are currently paused [M].
+
+#### Reading status by software
+
+One effective_status webhook subscription covers status changes at campaign, ad set and ad levels [M]. It arrives under the shared field_changed field, with the affected field listed in changed_fields [M]. The payload does not carry the new status value, so your system must poll the object to read it [M].
+
+Sources: F136, F140, F174, F205, F214, F230, F255, F410–F412, F434–F442
+
+#### Levels, limits and what you pay
 
 Ads are controlled at three levels, and each has its own switch. To find the item to switch, select the Campaigns, Ad sets or Ads tab at the top of the screen. [M]
 
@@ -622,6 +575,23 @@ Payments for Meta ads cover ads on Facebook, Messenger, Instagram, WhatsApp and 
 Sources: F577, F578, F587, F593–F600, F602, F607
 
 ### 2.11 Payment declines and failures
+
+A decline means the bank or provider refused a charge. The causes below mix official and practitioner statements; the tag in each row shows which.
+
+| Cause | Check | Fix |
+|---|---|---|
+| Card not verified or not authorised for recurring charges | Verification status [M] | Complete verification [M] |
+| India: bank does not support e-mandate | Bank support before adding the card [M] | Use a supported card [M] |
+| Repeated failures other than insufficient funds | Payment activity [M] | Change the default method or add a new one [M] |
+| Unpaid balance blocks adding a bank account | Unsettled charges [M] | Add a different method, then use Pay now [M] |
+| Account disabled after failed payments | Balance [M] | Pay now [M] |
+| Card used on too many ad accounts | Typically up to ten, country-dependent [P] | Use another card [P] |
+| Expired card | Expiry date [P] | Update the card [P] |
+| Card with a per-transaction limit | Card limit [P] | Lower the payment threshold to match [P] |
+| Foreign or currency fees | Bank statement [M] | Ask the bank or provider [M] |
+| No charge attempt reached the bank | Meta's message [P] | Wait, or remove and re-add the method [P] |
+
+Sources: F23, F43, F101, F107, F121, F125, F128, F234, F364, F365, F366, F413, F66
 
 #### What happens when payment fails
 Ad delivery resumes once a payment has been processed. [M] If a payment is blocking your account, use the Pay now flow and enter the amount you want to pay. [M] After paying, new ads can be created and existing ads resume running. [M]
@@ -643,6 +613,32 @@ A recent small card charge from Meta is likely a temporary authorisation used to
 Sources: F579–F586, F588–F592, F604–F606
 
 ### 2.12 Business tools tied to messaging accounts
+
+Only the parts that touch accounts, access or billing are covered; messaging behaviour belongs to modules 08 and 26.
+
+#### Meta Business Agent billing
+
+- A credit line used for Meta Business Agent must be owned by your business or shared within the same ultimate organization [M]. It supports the agent only if Meta Business Agent is listed as a supported product; ads-only or WhatsApp-only lines do not qualify [M].
+- A credit or debit card is the alternative if no eligible credit line exists [M]; Visa and Mastercard are supported [M]. An account already on a credit line cannot be switched to card payments [M].
+- For a shared credit line, the source Business Manager must accept the Meta Business Agent terms and set up monthly billing first [M].
+- Billing location and currency cannot be changed once set [M].
+- Messaging account billing is separate; adding a payment method there does not fund agent billing [M]. Creating the Messaging account attaches no payment method [M]. A zero balance does not prove payment setup [M].
+- The account needs permission to manage the business's WhatsApp assets and billing [M]. The business that owns the phone number must accept the agent terms in WhatsApp Manager [M]. Setup is available only for eligible phone numbers [M].
+- Completing account, terms and payment setup does not turn the agent on [M]. Before a payment method is attached it can be enabled for allow-listed consumers only; widening to everyone requires a payment method [M].
+
+Sources: F2–F7, F75–F82, F245, F246, F470–F472
+
+#### WhatsApp Business Tools MCP access
+
+The server is in beta, so its interface may change [M]. You need admin access (the MANAGE role) to each business and to the WhatsApp-enabled app [M]. The WhatsApp Business Cloud API terms must be accepted or messaging and phone registration stay blocked [M]. A payment method set up through the payment tool is needed to send billable messages [M]. Permissions can be reviewed and revoked under Settings, Your Activity, Business Integrations [M]. The system-user tool returns a link to System Users in Business Settings where you generate the token yourself [M].
+
+#### Seller tooling access
+
+The Commerce API is invite-only beta; access is through a Facebook representative [M]. Until App Review approval an app can only access test commerce accounts [M]; App Review needs a video walkthrough [M]. Managing orders in both Commerce Manager and the API can cause inconsistency, so limit permissions to trained staff [M].
+
+Sources: F74, F130, F452–F454, F456–F460, F463, F467
+
+#### Setup, sending and message limits
 
 Two Meta tools connect ad and business accounts to messaging (as of December 2026). Both belong to developer and integrator workflows more than to billing, but they depend on the same business accounts and permissions.
 
@@ -862,3 +858,11 @@ Sources: F624, F625
 - [13 — Policy and privacy](13-policy-privacy.md): policy problems are the main route to restrictions and disabled accounts; this module covers the billing side only.
 - [24 — Reporting and brand measurement](24-reporting-brand-measurement.md): spend numbers differ between reports, receipts and statements, so reading them correctly matters.
 - [26 — AI tools and automation](26-ai-tools-automation.md): agents and automated tools need the same account access, permissions and payment setup.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Sub-sections 2.7 to 2.12 each appeared twice, with different text. Each pair is now one sub-section: the first copy, then the second. No statement, table or Sources line was added, removed or reworded; four sub-headings were added to mark where the second copy starts | 2.7–2.12 |
