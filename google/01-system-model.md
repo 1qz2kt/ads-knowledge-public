@@ -66,7 +66,7 @@ The same principle extends beyond Search keyword ads. When several campaigns cou
 #### What Ad Rank is
 [**Ad Rank**](14-glossary.md#ad-rank) is a set of values that decides two things: whether an ad is eligible to show at all and, if eligible, where on the page it appears [M]. It is calculated on every search and recalculated for each position on the results page [M]. Within one auction it is calculated twice: first to decide eligibility, then to order the eligible ads [M].
 
-The About Ad Rank page lists six factors [M]: your bid; the quality of your ads and landing page; the Ad Rank thresholds; the competitiveness of an auction; the context of the person's search; and the expected impact of your ad assets and other ad formats. The table groups what other pages add under those six [I]:
+The About Ad Rank page lists six factors [M]: your bid; the quality of your ads and landing page; the Ad Rank thresholds; the competitiveness of an auction; the context of the person's search; and the expected impact from your ad assets and other ad formats. The table groups what other pages add under those six [I]:
 
 | Element | What the help pages say |
 |---|---|
@@ -203,7 +203,7 @@ For ad inventory sold through Google Ad Manager, if Google Ads wins the auction,
 Google Ads does not charge for more than 2 clicks per ad impression [M]. Invalid clicks from robots or automated tools are filtered out and not charged [M]. If you suspect they are not filtered, you can exclude specific IP addresses, or report concerns through the Click Quality Form [M].
 
 #### The monthly charging limit
-Spend per day can vary, so the system also needs a ceiling on a whole month. The [**monthly charging limit**](14-glossary.md#monthly-charging-limit) for a campaign equals the average daily budget multiplied by 30.4, the average number of days in a month [M]. Daily spend can vary, but you will not pay more than this limit [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing aims at the full 30.4 times the daily budget however many days the campaign runs, so with 15 days or fewer it is the daily limit that holds spend down: in Google's example a $100 budget on 10 scheduled days paces toward $3,040 but can spend at most $2,000 [M].
+Spend per day can vary, so the system also needs a ceiling on a whole month. The [**monthly charging limit**](14-glossary.md#monthly-charging-limit) for a campaign equals the average daily budget multiplied by 30.4, the average number of days in a month [M]. Daily spend can vary, but you will not pay more than this limit [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing aims at the full 30.4 times the daily budget however many days the campaign runs, so with 15 days or fewer it is the daily limit that holds spend down: in Google's example a $100 budget on 10 scheduled days paces toward $3,040 but can spend at most $2,000 [M]. Google says campaigns scheduled for 15 days or fewer and limited by budget typically spend the maximum daily amount, though reaching it depends on inventory, competition and bid targets [M].
 
 **Worked example.** A $10 average daily budget all month gives a maximum monthly charge of $304 [M]. A $25 budget gives $25 × 30.4 = $760 [I].
 
@@ -224,7 +224,7 @@ Charging has two parts: when cost accrues (each click) and when your payment met
 - Comparing the first hours of "today" in reports: clicks and impressions upload at different rates, so the Today range can mislead [M].
 - Setting Target CPA or ROAS with no regard to history: adjusting targets to within 15% of actual historical performance is advised when they are too tight [M]. For Target CPA campaigns, cost per conversion is a better performance indicator than cost per click and impressions [M].
 
-Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824, F826, F827, F828, F830, F831
+Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824, F826, F827, F828, F830, F831, F834
 
 ### 2.4 Daily budget and overdelivery
 
@@ -659,7 +659,7 @@ What changed in this module after its first check, newest first.
 | Date | What changed | Where |
 |---|---|---|
 | 2026-12-17 | Said no single page lists the six Ad Rank factors. The About Ad Rank page does; the module now lists them | 2.1 |
-| 2026-12-17 | Said the price is set by the advertiser just below. Google adds that competitors further down also influence it | 2.3 |
+| 2026-12-17 | Added Google's statement that competitors below the next advertiser also influence the price | 2.3 |
 | 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.3 |
 | 2026-12-17 | Said no page defines impression share by formula. Google's page defines it as impressions divided by estimated eligible impressions | 2.6, 5 |
 | 2026-12-16 | Section 2.5 still gave the August 2026 bidding change as starting and said no further details were found. It now says what changed and when the rollout finished | 2.5 |

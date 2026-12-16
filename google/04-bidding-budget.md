@@ -1004,7 +1004,7 @@ Sources: F1780, F1788, F1791, F1793–F1795, F1814, F1815, F1850, F1858–F1860
 The number you type into the **Average daily budget** field is not a ceiling for any single day. Google's help pages describe two ceilings built from it [M]:
 
 - **Daily spending limit** = average daily budget × 2 for most campaigns. This is the most a campaign can be billed on one day [M].
-- **Monthly spending limit** = average daily budget × 30.4 for most campaigns. 30.4 is the average number of days in a month, so the average daily budget is also the monthly budget divided by 30.4 [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing aims at the full 30.4 times the daily budget however many days the campaign runs, so with 15 days or fewer it is the daily limit that holds spend down: in Google's example a $100 budget on 10 scheduled days paces toward $3,040 but can spend at most $2,000 [M].
+- **Monthly spending limit** = average daily budget × 30.4 for most campaigns. 30.4 is the average number of days in a month, so the average daily budget is also the monthly budget divided by 30.4 [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing aims at the full 30.4 times the daily budget however many days the campaign runs, so with 15 days or fewer it is the daily limit that holds spend down: in Google's example a $100 budget on 10 scheduled days paces toward $3,040 but can spend at most $2,000 [M]. Google says campaigns scheduled for 15 days or fewer and limited by budget typically spend the maximum daily amount, though reaching it depends on inventory, competition and bid targets [M].
 
 Worked example, from the platform's own illustration: an average daily budget of $100 gives a starting monthly budget of $3,040 ($100 × 30.4) [M]. Going the other way, a monthly budget of $1,000 is an average daily budget of about $32.89 ($1,000 ÷ 30.4), so the daily spending limit is about $65.79 [I].
 
@@ -1014,7 +1014,7 @@ What is billed when the limit bites: if served costs on a day would reach $23 an
 
 Exception: a campaign billed on the **pay for conversions** option (section 2.12) can spend more than 2 times its average daily budget on a day [M].
 
-Sources: F1787–F1792, F1825, F1827, F1860, F1870–F1874, F1881, F1901, F2068, F2286, F2287, F2288, F2289
+Sources: F1787–F1792, F1825, F1827, F1860, F1870–F1874, F1881, F1901, F2068, F2286, F2287, F2288, F2289, F2290, F2291
 
 #### Worked week: a $50 daily budget
 

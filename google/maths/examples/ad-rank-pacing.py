@@ -295,8 +295,8 @@ def ex_pacing():
         f"Inputs: {ILLUSTRATIVE}. Ten auctions, values v and prices d as listed, and a budget of {PACE_BUDGET}; all in the same made-up money unit.", "",
         table(["Auction", "Value v", "Price d if won", "v ÷ d", f"Bid v ÷ (1 + μ), μ = {f(mu, 2)}", "Result"], rows), "",
         f"- Without a budget, bidding v wins all {len(free)} auctions, spends {sum(d for _, d in free)} and gains {sum(v - d for v, d in free)} (the sum of v − d).",
-        f"- With the budget of {PACE_BUDGET}, the smallest μ that keeps spending within it is {f(mu, 2)}: the advertiser wins {len(wins)} auctions, spends {sum(d for _, d in wins)} and gains {sum(v - d for v, d in wins)}.",
-        f"- With the next lower breakpoint, μ = {f(lower[-1], 2)}, the spend would be {spend_at(lower[-1])}, above the budget. The auctions lost are those with v ÷ d below {f(1 + mu, 2)}.",
+        f"- With the budget of {PACE_BUDGET}, μ = {f(mu, 2)} is the largest multiplier that still wins the same auctions: any μ above {f(lower[-1], 2)} up to {f(mu, 2)} gives {len(wins)} wins, spend {sum(d for _, d in wins)} and gain {sum(v - d for v, d in wins)}.",
+        f"- At μ = {f(lower[-1], 2)} the tie at v ÷ d = {f(1 + lower[-1], 2)} is won (ties go to the advertiser, as in the paper) and the spend is {spend_at(lower[-1])}, above the budget. The auctions lost at μ = {f(mu, 2)} are those with v ÷ d below {f(1 + mu, 2)}.",
     ])
 
 

@@ -51,7 +51,7 @@ Sources: F2, F5, F8, F12, F13, F16, F20, F25, F48, F49, F53, F55
 3. the Ad Rank thresholds;
 4. the competitiveness of an auction;
 5. the context of the person's search;
-6. the expected impact of your ad assets and other ad formats.
+6. the expected impact from your ad assets and other ad formats.
 
 The same page says its assessment of ad quality is summarized in the Quality Score (F3), while two other Google pages say Quality Score is diagnostic and is not an input at auction time, and that the auction uses real-time evaluations of the three quality components (F14, F15). Read together, "quality" in factor 2 means the real-time components, and the Quality Score is a summary of them `[I]`.
 
@@ -157,7 +157,7 @@ Sources: F9, F16, F20, F23, F48, F49
 
 Section 4.3 used a price that depends on the advertiser directly below. Theory has a second rule, and Google's own wording leans toward it `[I]`.
 
-**Theory `[T]`.** In the position auction with next-bid pricing, equilibrium bids are not simply values: each bid lies between combinations of the next bid and values (equations 5 to 7), so bidding the true value is not automatically best (F51). In the Vickrey-Clarke-Groves (VCG) mechanism an advertiser pays the harm its presence does to the others, the difference between what they get with it present and absent. For position s − 1 the payment is the sum over the lower positions t of v_t × (x_(t−1) − x_t); truthful reporting is then a dominant strategy, and this payment equals the lowest symmetric equilibrium payment of the next-bid auction (equations 14 and 15) (F50).
+**Theory `[T]`.** In the position auction with next-bid pricing, equilibrium bids are not simply values: each bid lies between combinations of the next bid and values (equations 5 to 7), so bidding the true value is not automatically best (F51). In the Vickrey-Clarke-Groves (VCG) mechanism an advertiser pays the harm its presence does to the others, the difference between what they get with it present and absent. For position s − 1 the payment is the sum over the lower positions t of v_t × (x_(t−1) − x_t). This is the expected payment per impression; divide it by the click-through rate x_(t−1) of the position to get the price per click, as the example below does. Truthful reporting is then a dominant strategy, and this payment equals the lowest symmetric equilibrium payment of the next-bid auction, whose lower bound is equation 11 (equations 14 and 15) (F50).
 
 **Google states `[M]`.** The price is influenced not only by the competitor immediately below but also by the competitors below them, and this applies at every position down the page (F17). Google does not name the rule.
 
@@ -179,7 +179,7 @@ Inputs: illustrative input, not a benchmark. Four advertisers with values per cl
 - The harm-on-others price is never above the next-bid price in these inputs: position 1 $3.00 against $5.00, position 2 $2.00 against $3.00, position 3 $1.00 against $1.00.
 <!-- /example:gsp-vcg -->
 
-The click-through rates are made up and Google publishes no such table; the example only shows how the two rules react to a change far down the page `[I]`.
+The click-through rates are made up and Google publishes no such table; the example only shows how the two rules react to a change far down the page `[I]`. The next-bid column uses bids equal to values only so the two formulas can be compared on the same inputs; in equilibrium of the next-bid auction bids differ from values (equations 5 to 7), and Varian shows the VCG outcome is the lowest symmetric equilibrium, so the comparison is not a ranking of the two auctions by revenue `[T]` (F50, F51).
 
 Sources: F17, F50, F51
 
@@ -260,7 +260,7 @@ Sweep with a daily budget of $100:
 
 In Google's second example the new target (3,040) is out of reach because the daily limit stops spend at 2,000 `[M]` (F33). The page's wording "pacing aims at 30.4 times the budget" and "the month can cost at most 2 × D × n" are therefore both true at once for a short schedule, and the second is the one that binds `[I]`.
 
-Sources: F27, F33–F36, F38, F40, F55–F58
+Sources: F27, F33–F36, F38, F40, F55–F59
 
 ### 4.8 Pacing as a price on the budget (theory only)
 
@@ -289,8 +289,8 @@ Inputs: illustrative input, not a benchmark. Ten auctions, values v and prices d
 | 10 | 2 | 1 | 2.00 | 1.00 | win |
 
 - Without a budget, bidding v wins all 10 auctions, spends 30 and gains 37 (the sum of v − d).
-- With the budget of 18, the smallest μ that keeps spending within it is 1.00: the advertiser wins 7 auctions, spends 18 and gains 33.
-- With the next lower breakpoint, μ = 0.50, the spend would be 20, above the budget. The auctions lost are those with v ÷ d below 2.00.
+- With the budget of 18, μ = 1.00 is the largest multiplier that still wins the same auctions: any μ above 0.50 up to 1.00 gives 7 wins, spend 18 and gain 33.
+- At μ = 0.50 the tie at v ÷ d = 1.50 is won (ties go to the advertiser, as in the paper) and the spend is 20, above the budget. The auctions lost at μ = 1.00 are those with v ÷ d below 2.00.
 <!-- /example:pacing -->
 
 The example finds μ by trying breakpoints in hindsight, knowing every price. A real bidder does not know the prices in advance, which is why the paper updates μ from observed payments `[T]` (F53).
@@ -323,7 +323,7 @@ Where two Google pages seem to differ, this page says so: the About Ad Rank page
 
 Only where the sources support it:
 - A high bid does not guarantee a place: at the same bid, quality can substitute for bid, and Google says a larger gap in Ad Rank favours the higher one (F2, F22).
-- The max CPC is a ceiling, not the price (F16, F21). Judge price by the average actual CPC in the account, not by the bid.
+- The max CPC is a ceiling, not the price (F16, F21). Judge price by the average actual CPC in the account, not by the bid `[I]`.
 - If an ad schedule turns off days, check the maximum a month can cost before setting the daily budget: with 15 days or fewer the daily limit binds, and the budget needed for a goal is the goal divided by 2 × n (section 4.7, `[I]`; Google's own examples F33 to F35).
 - Reaching a spending limit is not guaranteed; it depends on inventory, competition and bid strategy targets (F36).
 
@@ -344,4 +344,4 @@ Theory read in full:
 - Varian, "Position auctions", International Journal of Industrial Organization 25 (2007) 1163 to 1178 (F48 to F51).
 - Balseiro, Lu and Mirrokni, "The Best of Many Worlds: Dual Mirror Descent for Online Allocation Problems", Operations Research 71(1), 2023, read as arXiv 2011.10124v3, section 6.2 (F52, F53).
 
-Sources: F1–F58
+Sources: F1–F59
