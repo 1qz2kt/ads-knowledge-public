@@ -1,6 +1,6 @@
 # 10 — Measurement and attribution
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (duplicate sub-sections merged, 3 statements corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (3 statements corrected from Google pages, G-08; earlier on 2026-12-16: duplicate sub-sections merged, 3 statements corrected; see section 8)
 
 **Where this sits:** This module comes after you can set up conversion tracking and choose bidding, and it asks the next question: which of the results you are counting did the ads actually cause. It feeds the diagnostic order in module 11 and the recipes in module 12.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -27,7 +27,7 @@ A beginner should care because every number you steer by, such as cost per resul
 
 - [**attribution**](14-glossary.md#attribution): deciding which earlier ad interactions get credit for a conversion. Precisely, it is the process of assigning that credit; it does not create or remove real purchases. [I]
 - [**attribution model**](14-glossary.md#attribution-model): the rule that splits the credit. It is set per conversion action and changes the Conversions columns and any bid strategy that uses them. [M]
-- [**data-driven attribution**](14-glossary.md#data-driven-attribution): a model that gives each contributing ad interaction a share of the credit based on the account's own data. Google does not publish how the shares are calculated. [M]
+- [**data-driven attribution**](14-glossary.md#data-driven-attribution): a model that gives each contributing ad interaction a share of the credit based on the account's own data. Google describes the method but publishes no formula or numeric weights. [M]
 - [**conversion**](14-glossary.md#conversion): the valuable action you want, such as a purchase or a lead. [M]
 - [**conversion window**](14-glossary.md#conversion-window): how many days after an ad interaction a conversion can still be credited to it. It is set per conversion action, from 1 to 90 days for clicks. [M]
 - [**view-through conversion**](14-glossary.md#view-through-conversion): a conversion by someone who saw an ad but did not click or engage, within the view-through window. Usually reporting only, not in the main Conversions column. [M]
@@ -42,7 +42,7 @@ A beginner should care because every number you steer by, such as cost per resul
 - [**geo experiment**](14-glossary.md#geo-experiment): a test split by geography instead of by person, where some locations see the ads and comparable locations do not. [I]
 - [**modeled conversion**](14-glossary.md#modeled-conversion): a conversion Google estimates statistically because it cannot be directly linked to an ad interaction, typically due to browser restrictions, consent choices or cross-device behavior. [M]
 - [**marketing mix model**](14-glossary.md#marketing-mix-model): a statistical model that estimates what each channel contributed to sales from aggregate historical data, without tracking individual people. [I]
-- [**Meridian**](14-glossary.md#meridian): Google's marketing mix modelling product. No page found describes how it works, so only that definition is given. [M]
+- [**Meridian**](14-glossary.md#meridian): Google's open-source marketing mix model; see section 2.10. [M]
 
 ## 2. Mechanics
 
@@ -75,7 +75,7 @@ A **last click conversion** is credited to the ad interaction that occurred dire
 Why it is a problem: ads that start a path but are rarely the last thing clicked, such as video, look weak. The platform's pages say last-click models can undervalue Video compared with Search and Shopping. [M] A trade-press author claims last click misses 60–85% of B2B revenue because B2B journeys have 8–14 touches, but names no source, so treat that as an opinion (see the evidence block). [P]
 
 #### Data-driven attribution
-**Data-driven attribution** (DDA) gives each contributing ad interaction a share of the credit, based on the account's own data rather than a fixed rule. [M] It analyzes all clicks and video engagements on Search, YouTube, Display and Demand Gen ads. [M] The platform's pages describe it as able to add conversions at the same cost per acquisition ([**CPA**](14-glossary.md#cpa), meaning cost divided by conversions). [M] Google does not publish the algorithm, so the explanation of how it assigns shares cannot go deeper than that (see "What is not known").
+**Data-driven attribution** (DDA) gives each contributing ad interaction a share of the credit, based on the account's own data rather than a fixed rule. [M] It analyzes all clicks and video engagements on Search, YouTube, Display and Demand Gen ads. [M] The platform's pages describe it as able to add conversions at the same cost per acquisition ([**CPA**](14-glossary.md#cpa), meaning cost divided by conversions). [M] Google describes the idea in words: the model compares the paths of customers who convert with the paths of customers who do not, and gives more credit to the interactions that prove valuable. [M] The Analytics Help page adds that the model is counterfactual, comparing users who saw an ad with similar users in a holdback group, and lists its inputs (time from the event, device, number of interactions, order of exposure, creative type). [M] Google's "Data-driven attribution methodology" PDF (linked from the Help article) adds that the model has two parts, conversion probability models from converting and non-converting paths and then an algorithm that assigns fractional credit; that it adapts survival analysis and trains on randomized-trial data with a holdback group; and that it uses time between the ads and the conversion, format type, device type and other query signals. [M] Google publishes no formula or numeric weights, so the shares themselves cannot be reproduced (see "What is not known" and the [attribution maths page](maths/attribution.md)).
 
 Channels credited depend on where the conversion is set up. In Google Ads, DDA credits interactions on Search (including Shopping), YouTube, Display and Demand Gen ads. For conversions set up in other Google products such as Google Analytics, creditable channels may include paid and organic channels. Both statements are true, each under its own condition. [M]
 
@@ -113,7 +113,7 @@ Common mistakes: judging the switch after a few days; leaving the old CPA target
 #### Why Google Ads totals differ from other tools (preview)
 The platform says differences of often up to 20% between Google Ads and third-party analytics are expected because of different attribution models. [M] A visitor who leaves before the page fully loads is still counted as a click in Google Ads but produces no Analytics session. [M] Google Ads cookies expire 90 days after a click while the Analytics cookie lasts up to 2 years. [M] Section 2.5 returns to this.
 
-Sources: F8–F13, F14, F16–F19, F25, F31, F32, F50–F52, F55–F58, F60–F66, F67–F70, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F86, F89–F93, F96, F108, F110, F155, F242, F257, F295, F400, F403
+Sources: F8–F13, F14, F16–F19, F25, F31, F32, F50–F52, F55–F58, F60–F66, F67–F70, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F86, F89–F93, F96, F108, F110, F155, F242, F257, F295, F400, F403, F919, F920, F921, F932, F933, F934
 
 ### 2.2 Conversion windows and view-through
 
@@ -131,7 +131,7 @@ Worked example: a shopper clicks an ad on 1 March and buys on 28 March. With a 3
 | Engaged-view-through | A video watched for more than 10 seconds (see below) | 1–30 days for Search, Shopping and Display campaigns. [M] YouTube follow-on views use 3 days. [M] |
 | View-through | An ad impression with no click | Typically 24 hours unless the advertiser sets another. [M] The recommended primary view-through window is 1 day. [M] App campaigns default to 24 hours. [M] |
 
-No platform page found states the default click-through window for ordinary web conversion actions; an AI assistant says 30 days (see the hypotheses block). YouTube follow-on views use a 30-day click-through and a 3-day engaged-view window. [M] To change a window, update it in Settings and save for each window changed. [M] Windows may not be editable in Google Ads for conversions imported from Google Analytics. [M]
+The conversion windows page states the defaults when a window is not customised: 30 days click-through, 3 days engaged-view and 1 day view-through. [M] YouTube follow-on views use a 30-day click-through and a 3-day engaged-view window. [M] To change a window, update it in Settings and save for each window changed. [M] Windows may not be editable in Google Ads for conversions imported from Google Analytics. [M]
 
 Other stated settings: the Demand Gen advice is to set the attribution window to more than 28 days. [M] The recommended window for target ROAS on ad revenue campaigns is 7 to 30 days. [M]
 
@@ -171,7 +171,7 @@ Common mistakes: counting the VTC column as extra sales; comparing a VTC-optimiz
 #### What counts as a video "view"
 The platform's pages give two answers under different conditions. A view counts after 30 seconds of an in-stream ad (or the full ad if shorter), 10 seconds of in-feed or Shorts autoplay, or a click. The skippable in-stream ads page says cost-per-view billing occurs at 30 seconds or an interaction. [M]
 
-Sources: F53, F55, F72, F85, F119, F124, F127–F130, F133, F139, F144, F145, F151, F156, F157, F158, F168, F178–F191, F194–F204, F208, F210–F214, F218–F221, F228, F230, F231, F233, F234, F244–F251, F253, F254, F263, F265–F268, F306, F337, F351, F390, F817
+Sources: F53, F55, F72, F85, F119, F124, F127–F130, F133, F139, F144, F145, F151, F156, F157, F158, F168, F178–F191, F194–F204, F208, F210–F214, F218–F221, F228, F230, F231, F233, F234, F244–F251, F253, F254, F263, F265–F268, F306, F337, F351, F390, F817, F922, F923, F924
 
 ### 2.3 Attribution reports
 
@@ -510,13 +510,13 @@ Not every conversion can be observed. When a browser blocks the cookie, a user d
 
 #### How it appears in reports
 
-- No page found says how modeled conversions are flagged in report columns. Treat a conversion column as observed plus estimated [I].
+- Google says modeled conversions appear in the Conversions column together with observed ones, and in Conversion value when values are tracked, and that they can take up to 5 days to finish processing and stabilize. [M] No page found says how to tell the two parts apart in a report, so treat a conversion column as observed plus estimated [I]. Google reports a modeled conversion only when it is highly confident, and for some users reports none. [M] The click threshold for consent mode modelling is worded two ways on two pages (700 ad clicks over 7 days, and 100 clicks per day for basic consent mode); both are in [02 section 2.13](02-signals.md#213-consent-mode), and the arithmetic is in the [attribution maths page](maths/attribution.md).
 - Conversions dated by ad impression (or click) date can keep arriving: conversion data can take up to 7 days to fully appear after significant changes or account linking [M], so do not pull reports covering the Days To Conversion period, because conversions are still arriving for that time [M].
 - Example [I]: a campaign reports 500 conversions for a week; if 60 are modeled, 12% of the total is estimated (60 / 500). A stable total can hide a falling observed share, so check tag health and consent settings, not only the total.
 
 Decisions it drives: whether to implement consent mode carefully (the advanced mode gives improved modeling) and whether to wait before judging a recent period [M, I].
 
-Sources: F573, F695, F698, F703–F705, F708–F709, F712
+Sources: F573, F695, F698, F703–F705, F708–F709, F712, F925, F926, F927, F928, F929, F930, F931
 
 ### 2.9 Metrics to track and ignore
 
@@ -594,7 +594,7 @@ Sources: F784, F785
 
 ### 2.10 Meridian and marketing mix modelling
 
-A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's marketing mix modelling product ([**Meridian**](14-glossary.md#meridian)); no help page found describes how it works, its inputs or its outputs, so those details are not covered here.
+A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's open-source marketing mix model ([**Meridian**](14-glossary.md#meridian)). Google's Meridian page says it takes campaign data from Google Ads and Display & Video 360 through Google's MMM Data Platform, offers reach and frequency modelling for video and search query volume for paid search, and that Meridian GeoX turns experiment results into priors so the model can be calibrated with incrementality tests. [M] How it is run and what it outputs in detail is not covered here.
 
 What the platform's pages do say:
 - Incrementality test results can be used to calibrate and validate a marketing mix model [M]. The mechanism [I]: an experiment gives a causal figure for one channel in one period; the model, which is based on correlations over time, can be adjusted until its estimate for that channel agrees with the experiment.
@@ -605,7 +605,7 @@ How they complement each other [I]: experiments are precise but cover one channe
 
 A practitioner point about break-even returns, which a mix model could be used to test, is under Evidence below [I].
 
-Sources: F729–F731
+Sources: F729–F731, F935, F936
 
 ## 3. Practitioner evidence
 
@@ -778,12 +778,12 @@ No video or AI-assistant claims were supplied for these sections.
 - What "attribution reports process only conversions within the last 7 days" means exactly is terse in the source.
 - Which models Model comparison offers now that only two remain is not stated.
 - Whether the 3-day engaged-view maximum on lead form actions generally applies is unconfirmed.
-- Meridian and marketing mix modelling: no Google Ads help page read describes the data Meridian needs, what it outputs or how to run it. The pages do say that incrementality test results can calibrate and validate a marketing mix model (section 2.10).
+- Meridian and marketing mix modelling: the Meridian page names its data sources and the GeoX calibration route (section 2.10); no page read gives its outputs in detail or a step-by-step run guide.
 - A platform page states that Google Ads reports conversions on the ad impression date, while other reporting tools use the conversion date, a difference called conversion delay [M] ([source](https://support.google.com/google-ads/answer/7457111?hl=en)); official pages still disagree on the average conversion-rate gain from deep linking (2.8 times on most pages, two times on one).
 - Pages differ at exactly 50% certainty of lift (shown at "50% or higher" versus "above 50%").
 - The exact thresholds for store visit reporting are not publicly disclosed.
 - No page found gives the statistical method, sample-size formula or significance test for Conversion Lift beyond the 80% two-sided intervals, the 150 and 65 conversion minimums and the feasibility labels.
-- No page found says how modeled conversions are shown separately from observed ones in report columns. The volume needed for consent mode modeling is stated: 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)).
+- No page found says how modeled conversions are shown separately from observed ones in report columns. The volume needed for consent mode modeling is stated two ways (700 ad clicks over 7 days; 100 clicks per day, basic consent mode only); both are given in section 2.8.
 - The official figures on how large the click-to-session gap between Google Ads and Analytics should be are not published.
 - The holdback range, recommended duration and recommended control-group size for Conversion Lift come only from an AI assistant and await verification.
 - Announced but unreleased features dated 21 May 2025 (reduced-threshold incrementality testing in the Google Ads interface, attributed branded searches, MMM Data Platform API) had no later status in the pages found.
@@ -830,6 +830,11 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Said Google does not publish how data-driven attribution divides credit. Google's methodology PDF (linked from the Help article) describes two parts, survival analysis, holdback training and the features used; only the formula and numeric weights are unpublished. Glossary and changelog wording changed to match | 1, 2.1 |
+| 2026-12-17 | Said no page describes Meridian. Google's Meridian page gives its data sources, reach and frequency modelling and GeoX calibration | 1, 2.10, 5 |
+| 2026-12-17 | Said Google does not publish how data-driven attribution works. Google describes the method in words (compare converting and non-converting paths; Analytics Help calls it counterfactual); only the formula is unpublished | 2.1 |
+| 2026-12-17 | Said no page states the default click-through window. The conversion windows page does: 30 days click-through, 3 engaged-view, 1 view-through | 2.2 |
+| 2026-12-17 | Said no page says how modeled conversions appear in reports. Google says they sit in the Conversions column with observed ones and take up to 5 days to stabilize. Added the second wording of the modelling threshold (100 clicks per day) and a link to the new attribution maths page | 2.8, 5 |
 | 2026-12-16 | Numbers 2.9 and 2.10 each appeared twice. 2.9 is now one sub-section: the first copy, then the second. 2.10 keeps the first copy; the second copy's statement that no source describes Meridian or its calibration contradicted it and is removed | 2.9, 2.10 |
 | 2026-12-16 | Gave the Demand Gen view-through optimisation default as off in one place and on in another. The two help pages disagree, and both readings are now stated in both places | 2.2, 2.9 |
 | 2026-12-16 | Two unknowns about Meridian are now one, matching what section 2.10 says | 5 |

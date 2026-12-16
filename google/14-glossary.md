@@ -558,7 +558,7 @@ Used in: [05 — Audiences](05-audiences.md), [13 — Policy and privacy](13-pol
 
 <a id="data-driven-attribution"></a>
 ### data-driven attribution
-A model that gives each contributing ad interaction a share of the credit based on the account's own data. Google does not publish how the shares are calculated. [M] *(from [10](10-measurement.md))*
+A model that gives each contributing ad interaction a share of the credit based on the account's own data. Google describes the method but publishes no formula or numeric weights. [M] *(from [10](10-measurement.md))*
 Used in: [10 — Measurement and attribution](10-measurement.md)
 
 <a id="deep-link"></a>

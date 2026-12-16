@@ -1,6 +1,6 @@
 # 02 — Signals and conversion tracking
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (two sub-sections moved, 2 statements corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (hashing rules, modelling threshold and store visits corrected from Google pages, G-08; earlier on 2026-12-16: two sub-sections moved, 2 statements corrected; see section 8)
 
 **Where this sits:** This module sits between understanding how Google decides who sees your ad and deciding how much to bid. Bidding can only learn from outcomes it can see, and this module is about making those outcomes visible and correct.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md)
@@ -734,20 +734,20 @@ The system matches strings exactly, so two copies of the same email only match i
 
 | Field | Preparation before hashing | Hashed? |
 |---|---|---|
-| Email | Trim leading and trailing whitespace; convert to lowercase [M]. For gmail.com and googlemail.com addresses, also remove periods before the domain name [M]. Must be in a normal format such as email@gmail.com [M]; no accented characters, no consecutive dots [M] | Yes |
+| Email | Trim leading and trailing whitespace; convert to lowercase [M]. For gmail.com and googlemail.com addresses, also remove periods from the part before the @ and delete the first plus sign and everything after it up to the @ [M]. Must be in a normal format such as email@gmail.com [M]; no accented characters, no consecutive dots [M] | Yes |
 | Phone | E.164 international format, which includes the country code (for example +14155550123) [M] | Yes |
-| First name, last name | The trim-and-lowercase rule is stated for email and address data; no page found states it for names [M] | Yes |
+| First name, last name | Trim leading and trailing whitespace and lowercase, as for street address [M] | Yes |
 | Street address | Same trim and lowercase rule [M] | Yes (in uploads) |
-| Country, zip or postal code | None | No: do not hash [M] |
+| Country, state, city, zip or postal code | None | No: do not hash [M] |
 | IP address, interaction timestamps | None | No: send as plain values [M] |
 
-Worked example. A customer types `  Jane.Doe@Gmail.com ` into a checkout form. Step 1: trim spaces and lowercase, giving `jane.doe@gmail.com`. Step 2: because it is a gmail.com address, remove the period before the domain name, giving `janedoe@gmail.com`. Step 3: SHA-256 hash it, giving `d6117306485ed0e50afab3ac871e98f81699151f30281527d63ff5f233656c69`. Skipping step 2 would produce a different hash and the match would fail. [I] For a phone number typed as (415) 555-0123 in the United States, the E.164 form is `+14155550123`, whose SHA-256 hash is `36a2cef4ff9bf7a1abd2a93359136b870393be4106e6c5d19b72ff564f9deca4`. [I]
+Worked example. A customer types `  Jane.Doe@Gmail.com ` into a checkout form. Step 1: trim spaces and lowercase, giving `jane.doe@gmail.com`. Step 2: because it is a gmail.com address, remove the period from the part before the @, giving `janedoe@gmail.com`. Step 3: SHA-256 hash it, giving `d6117306485ed0e50afab3ac871e98f81699151f30281527d63ff5f233656c69`. Skipping step 2 would produce a different hash and the match would fail. [I] For a phone number typed as (415) 555-0123 in the United States, the E.164 form is `+14155550123`, whose SHA-256 hash is `36a2cef4ff9bf7a1abd2a93359136b870393be4106e6c5d19b72ff564f9deca4`. [I]
 
 You have two choices on who hashes. You may send unhashed data, which Google normalises and hashes, or send data you have already normalised and hashed. [M] The platform's AI assistant says the website tag does this hashing in the browser before sending [A]. In an uploaded file, a one-time manual upload with "unhashed" selected needs no hashing because Google Ads does it, while scheduled uploads must be hashed before upload. [M] If you cannot hash yourself, the CSV template makes Google Ads hash the fields that need it. [M] Within Data Manager, "smart hashing" runs automatically with no menu selection needed. [M] In the website code snippet, values must be unhashed and variable names must match your page variables. [M] If you hash your own data, apply the normalisation steps first, then hash. [M]
 
 All enhanced conversions data passed through the API must be String types. [M] Hashing happens only on HTTPS pages, not HTTP pages. [M]
 
-Sources: F1336, F1092, F1093, F1104, F1105, F1115, F1126, F1127, F1135, F1162, F1163, F1167, F1178, F1189, F1190, F1191, F1192, F1193, F1202, F1203, F1204, F1205, F1207, F1254, F1255, F1284, F1302, F1315, F1316, F1317, F1318, F1323, F1324, F1326, F1327, F1330
+Sources: F1336, F1092, F1093, F1104, F1105, F1115, F1126, F1127, F1135, F1162, F1163, F1167, F1178, F1189, F1190, F1191, F1192, F1193, F1202, F1203, F1204, F1205, F1207, F1254, F1255, F1284, F1302, F1315, F1316, F1317, F1318, F1323, F1324, F1326, F1327, F1330, F2653, F2654, F2655
 
 #### What data is sent and which fields count
 - At least one of email, address or phone number must be provided. [M] Email is preferred. [M]
@@ -910,11 +910,11 @@ Sources: F1692, F1500, F1501, F1690, F1691, F1656, F1579, F1589, F1718, F1737, F
 
 #### What modeling does and does not cover
 
-Google fills gaps in measurement with conversion modeling (statistical estimates of conversions it cannot observe directly, used under specific conditions such as limited cookies, device IDs or consent). [M] Modeled conversions are reported at the same granularity as observed ones, including totals, attribution path and values, and Google builds separate models for each channel and for each interaction type (impressions or clicks). [M] Modeling requires 700 ad clicks over 7 days per domain-and-country grouping. [M] Offline conversion imports, and accounts with very few weekly conversions, may not receive some types of modeling. [M] Conversion values can also be raised retroactively for several days while modeling is finalized. [M]
+Google fills gaps in measurement with conversion modeling (statistical estimates of conversions it cannot observe directly, used under specific conditions such as limited cookies, device IDs or consent). [M] Modeled conversions are reported at the same granularity as observed ones, including totals, attribution path and values, and Google builds separate models for each channel and for each interaction type (impressions or clicks). [M] The consent mode modelling page states a threshold of 700 ad clicks over 7 days per country and domain grouping, and the "How to improve your modeling" page says 100 clicks per day per country and domain grouping, required for basic and not for advanced consent mode (section 2.13). [M] The modelled online conversions page gives no click figure. [M] Offline conversion imports, and accounts with very few weekly conversions, may not receive some types of modeling. [M] Conversion values can also be raised retroactively for several days while modeling is finalized. [M]
 
 Practical meaning: an imported offline conversion is counted as uploaded. It is not filled in by statistical estimation, so missing identifiers or late uploads become permanent gaps. [I]
 
-Sources: F1423, F1424, F1425, F1434, F1435, F1468, F1759
+Sources: F1423, F1424, F1425, F1434, F1435, F1468, F1759, F2656, F2657
 
 #### Goals and permissions
 
@@ -1066,7 +1066,7 @@ Sources: F1446, F1438, F1422, F1504, F1418, F1621, F1628, F1679, F1681, F1636, F
 
 ### 2.11 Store sales and store visits
 
-Online ads can lead to purchases in a physical shop. Google offers two ways to measure that. **Store sales** measurement counts in-store transactions linked to ad interactions. The advertiser either uploads its own transaction data, or, if eligible, receives counts or default-based values with no upload. Google's help pages also use the term "store visits" for the alternative measure of people who visited a shop; this knowledge base had no help-page fact describing store-visit eligibility or method, so the rest of this section covers store sales, and the gap is listed under unknown.
+Online ads can lead to purchases in a physical shop. Google offers two ways to measure that. **Store sales** measurement counts in-store transactions linked to ad interactions. The advertiser either uploads its own transaction data, or, if eligible, receives counts or default-based values with no upload. Google's help pages also use the term "store visits" for the alternative measure of people who visited a shop; Google's pages do describe store visits (see section 2.9 of [module 10](10-measurement.md)): visits within 30 days of a click, with reporting thresholds that are not disclosed. This section covers store sales only.
 
 #### Who can use it, and the three modes
 
@@ -1272,7 +1272,7 @@ Four layers exist, in order of how much data they use.
 
 1. Consented visitors: full measurement. When all consent options are granted, the full page URL, including GCLID or DCLID click information, is collected [M].
 2. Denied visitors in advanced mode: cookieless pings only, with ad-click information in the URL used just to approximate traffic [M]. In basic mode there is no data at all [M].
-3. Conversion modeling: Google fills in conversions it cannot observe. It does so for users who have not consented to cookies, using data about your consent rates [M]. It does this only if your tags meet a data collection threshold [M]. Modeling also applies when browsers block cookies or shorten their time windows [M]. Google does not use IDFA or other data covered by Apple's ATT policy, so conversions from ATT-affected traffic are modeled [M]. To get the best modeling, make sure the website accepts arbitrary URL parameters [M].
+3. Conversion modeling: Google fills in conversions it cannot observe. It does so for users who have not consented to cookies, using data about your consent rates [M]. It does this only if your tags meet a data collection threshold [M]: one page words it as 700 ad clicks over 7 days per country and domain grouping, another as 100 clicks per day per country and domain grouping, required for basic and not for advanced consent mode, and the pages do not say whether these are one condition [M]. See [10 section 2.8](10-measurement.md#28-conversion-modeling) for how modeled conversions are reported. Modeling also applies when browsers block cookies or shorten their time windows [M]. Google does not use IDFA or other data covered by Apple's ATT policy, so conversions from ATT-affected traffic are modeled [M]. To get the best modeling, make sure the website accepts arbitrary URL parameters [M].
 4. Reporting the effect: **consent mode impact** is the conversion uplift after consent mode is implemented, measured as modeled conversions divided by observed conversions [M]. It is calculated for each domain and country pair and refreshed every week [M].
 
 Worked example [I]: suppose a domain and country pair has 800 observed conversions in a week and Google adds 80 modeled conversions. The ratio is 80 / 800 = 0.10, a 10% uplift. For scale, Google reports that Air France saw a 9% conversion uplift after implementing consent mode in European markets [M]. That is one advertiser's reported result, not a benchmark.
@@ -1282,7 +1282,7 @@ Timing and gaps:
 - The active status can take 48 hours to appear in Google Ads, or up to 2 weeks in some cases [M].
 - Gaps in modeling can occur when consent mode is not detected on 100% of pages [M]. For full modeling benefit, implement it correctly on all pages [M].
 
-Sources: F1903, F1904, F1911, F1912, F1914–F1919, F1937, F1987, F1989, F1991, F1997, F2057, F2121, F2122, F2150
+Sources: F1903, F1904, F1911, F1912, F1914–F1919, F1937, F1987, F1989, F1991, F1997, F2057, F2121, F2122, F2150, F2656, F2657
 
 #### Where you see consent mode in the product
 - Conversion action page, Diagnostics tab (top page menu): consent mode impact results [M]. Its status and active status also appear in conversion diagnostics after implementation [M].
@@ -1752,7 +1752,7 @@ Sources: F1336, F1337, F1338
 | Google's AI advisor (undated) | Enhanced conversions for leads covers offline sales, closed deals or contracts recorded in a CRM after a web inquiry | Check the Goals > Summary action type and the Data Manager connection for a CRM source | Consistent with the help pages |
 | Same | The CRM must record milestone dates, time-zone timestamps and transaction amounts | Check that each exported row has a time zone and a value | Partly supported: the help pages require time zones and describe values but do not list this as a prerequisite |
 | Same | Lead forms' tags capture and hash user details, with phone numbers in international format | Inspect the upload results file for phone-format rejections | Consistent with the E.164 rule |
-| Same | Conversion modeling starts only after a domain or country grouping reaches 700 ad clicks in seven days | Compare click counts per country domain against modeled conversion reporting | Matches the help-page threshold |
+| Same | Conversion modeling starts only after a domain or country grouping reaches 700 ad clicks in seven days | Compare click counts per country domain against modeled conversion reporting | Matches one of the two help-page wordings (700 over 7 days; the other says 100 per day, basic mode only) |
 | Same | Smart Bidding uses modeled conversions in real time | Compare reported modeled share with bidding behavior; difficult to test directly | Not directly stated on the help pages found |
 | Same (marked unverified) | Legacy session attribute uploads and direct IP conversions are retired and offline imports must go through the Data Manager API | Attempt an upload through the legacy API and note the error | The Data Manager API change from 15 June 2026 is official; the claim about session attributes and IP conversions was not confirmed |
 
@@ -1799,7 +1799,6 @@ Sources: F1895, F1899, F2114, F2115
 - Whether a phone number can be sent alone: one platform page says it is valid only with an email or full name and address; another says it can be a standalone match key.
 - No page found gives a numeric match-rate benchmark or a typical uplift percentage for enhanced conversions for web.
 - Two pages describe some click paths: the "Method for measuring offline conversion" dropdown offers three options (user data on my website lead form via Google Tag Manager, Google click identifiers, or lead form user data) [M] ([source](https://support.google.com/google-ads/answer/9838158?hl=en)), and enhanced conversions for leads is turned on in Goals Settings by expanding the drop-down and checking the box, then choosing Google tag or Google Tag Manager [M] ([source](https://support.google.com/google-ads/answer/15479791?hl=en)). The exact menu names for each Tag Manager field are not fully described; no page in this material lists every screen.
-- Whether "name" fields are subject to the same lowercase-and-trim rule is not stated outright; the rule is stated for email and address data.
 - Whether the Customer Match API closure and the lead-form retention figures hold is unverified against platform pages here.
 - Google's help pages describe store visit conversions (section 2.11 here, and section 2.9 of [module 10](10-measurement.md)), but the click, impression and visit thresholds for reporting them are not publicly disclosed [M] ([source](https://support.google.com/google-ads/answer/18972558?hl=en)).
 - The exact list of date formats and column names for each template: pages refer to a table in the product but the text was not available.
@@ -1810,7 +1809,7 @@ Sources: F1895, F1899, F2114, F2115
 - Whether the $50,000 lifetime spend requirement for lead forms was lifted: reported only by a vendor.
 - Details of Data Manager API limits (rate, file size) are not given in the pages found.
 - One Google page states that in advanced consent mode the Google tags load with defaults set to denied, unless configured otherwise [M] ([source](https://support.google.com/google-ads/answer/10000067?hl=en)); another page describes the default as consented unless a choice is made, with regional differences, and the pages do not reconcile which applies when nothing is configured.
-- The threshold for consent mode conversion modeling is stated, 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)), but no page found gives the modeled-conversion share to expect.
+- The threshold for consent mode conversion modeling is stated two ways, 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)) and 100 clicks per day per country and domain grouping, for basic consent mode only [M] ([source](https://support.google.com/google-ads/answer/12445060)); the pages do not say whether these are one condition, and no page found gives the modeled-conversion share to expect.
 - No page found says how long it takes before modeled conversions stop being reported if consent mode is removed.
 - Whether the consent mode override and region defaults interact in every combination with Tag Manager templates is not stated.
 - A page states that imported Analytics key events are added to Google Ads as conversion actions through Conversions, Create conversion action, Import, Google Analytics properties, Web [M] ([source](https://support.google.com/google-ads/answer/14452452?hl=en)), and another says to set action optimization to Secondary for any conversions imported from Universal Analytics to avoid double counting [M] ([source](https://support.google.com/google-ads/answer/12495138?hl=en)). No step-by-step switching procedure between native tag conversions and imported Analytics key events was found, nor a rule for avoiding double counting when both exist.
@@ -1861,6 +1860,9 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Hashing rules were incomplete or called unknown: the developer documentation also removes the first plus sign and what follows for Gmail addresses, states that names are trimmed and lowercased, and says state and city are not hashed | 2.7, 5 |
+| 2026-12-17 | Gave one figure for the consent mode modelling threshold and stated it as the rule for modelling in general. Google words it two ways (700 ad clicks over 7 days; 100 clicks per day, basic consent mode only); both are now given, with a link to module 10 and the attribution maths page | 2.9, 2.13, 5 |
+| 2026-12-17 | Said this knowledge base had no help-page fact on store visits. Google's pages describe them (module 10, section 2.9); only the thresholds are undisclosed | 2.11 |
 | 2026-12-16 | Sub-sections 2.5 and 2.6 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.5, 2.6, 5 |
 | 2026-12-16 | Said no help page found describes store visits. Google's pages do; what is not disclosed is the reporting thresholds | 5 |
 | 2026-12-16 | Said no page found gives the data threshold for consent mode modelling. It is 700 ad clicks over 7 days per country and domain grouping | 5 |
