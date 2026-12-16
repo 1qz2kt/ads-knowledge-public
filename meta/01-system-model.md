@@ -1,6 +1,6 @@
 # 01 — The system model: how an ad is chosen, paced and learned
 
-Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.1, 2.5, 2.7, 2.10, 2.12, 2.14 to 2.16, 3.3, 3.7, 4, 5 and 6; what changed is in section 8) · Corrected on: 2026-12-16 (sections 2.8, 4.1 and 5.1: how GEM reaches serving, early-stage ranking and long memory search; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.1, 2.5, 2.7, 2.10, 2.12, 2.14 to 2.16, 3.3, 3.7, 4, 5 and 6; what changed is in section 8) · Corrected on: 2026-12-16 (sections 2.8, 4.1 and 5.1: how GEM reaches serving, early-stage ranking, long memory search and a caveat wrongly attributed to Meta; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This is the second module in the chain. It follows one ad opportunity from "a person opens the app" to "the ad set learns", so that every later module (signals, structure, bidding and budget, audiences, creative, diagnostics) can say which stage of this chain it changes.
 **Read first:** [00-foundations](00-foundations.md) (the campaign / ad set / ad hierarchy and what an objective is).
@@ -346,7 +346,7 @@ The names below are Meta's own labels. Each is explained in plain words first, t
 - *Plain words.* Not every ad request needs the biggest model, so the system sends each request to a model whose size suits it.
 - *Precisely.* Meta's engineering post dated 2026-03-31 describes routing each request to a model whose complexity matches the request, with request-oriented computation sharing (user signals are computed once per request and reused across candidates) `[E]`. It launched on Instagram in Q4 2025; the reported gains of +3% ad conversions and +5% click-through rate (CTR) apply to "targeted users", not to a platform average `[E]`.
 
-**Meta-reported gains.** Meta has published many figures about these systems. Read the next table with one warning, stated once: these are Meta-reported results, mostly published without a method or baseline, measured over different periods, surfaces and user groups, so they cannot be added together or compared with each other. Meta itself notes that the figures are the company's own results from its tests `[M]`.
+**Meta-reported gains.** Meta has published many figures about these systems. Read the next table with one warning, stated once: these are Meta-reported results, mostly published without a method or baseline, measured over different periods, surfaces and user groups, so they cannot be added together or compared with each other. The March 2025 announcement limits one of them in its own words: the sequence-learning gain is "based on testing within selected segments" `[M]`.
 
 | System | Figure as Meta gave it | Date of statement | Scope as stated | Tier |
 |---|---|---|---|---|
@@ -383,7 +383,7 @@ The names below are Meta's own labels. Each is explained in plain words first, t
 
 **Common mistakes.** Assigning the wrong job to a model (for example "GEM picks the final ad" or "Lattice makes the delivery decision"); presenting the 10-billion-per-second kernel figure as production throughput; adding the gain percentages together; treating the 14% ad-quality figure attributed to Andromeda by trade press as a Meta figure (it is not on any Meta page read; section 3).
 
-Sources: F122–F128, F10, F129–F138, F11, F139–F154; F155–F165, F12, F166, F167, F36, F168–F175; F13, F176, F14, F177; F178–F231 (Meta earnings-call transcripts Q2 2025 to Q3 2026, read 2026-12-01); F669–F676.
+Sources: F122–F128, F10, F129–F138, F11, F139–F154; F155–F165, F12, F166, F167, F36, F168–F175; F13, F176, F14, F177; F178–F231 (Meta earnings-call transcripts Q2 2025 to Q3 2026, read 2026-12-01); F669–F675.
 
 ### 2.9 Ad relevance diagnostics
 
@@ -840,7 +840,7 @@ Sources: F478, F479, F54, F480–F484; F485–F487, F483, F488–F491, F484, F49
 | Review and authorisation | How long ad review takes; which countries and which social issues need authorisation (the pages read do not list them) |
 | Dates of changes | When each change in 2.1, 2.7, 2.10 and 2.14 to 2.16 took effect: the pages state no date, except one that gives 2026-07-01 for the Meta Business Agent message category of WhatsApp pricing `[M]` |
 
-Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F299; F10, F136, F146, F150; F504, F244–F248, F300, F320, F301; F665–F668; F677.
+Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F299; F10, F136, F146, F150; F504, F244–F248, F300, F320, F301; F665–F668; F676.
 
 ### 5.2 Unresolved conflicts that matter to a learner
 
@@ -949,7 +949,9 @@ What changed in this module after its first check, newest first. A statement the
 
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
-| 2.8, 4.1 (claim-check table), 5.1 | GEM is not used directly at serving time | GEM still does not run inside a live request; one request's top candidates trigger background jobs that compute GEM embeddings for user–ad pairs a later request is likely to need | F669; the Q4 2025 call: F199, F676 |
+| 2.8, 4.1 (claim-check table), 5.1 | GEM is not used directly at serving time | GEM still does not run inside a live request; one request's top candidates trigger background jobs that compute GEM embeddings for user–ad pairs a later request is likely to need | F669; the Q4 2025 call: F146, F199 |
+| 2.8 (gains warning) | Meta itself notes that the figures are the company's own results from its tests | The March 2025 announcement states no such general caveat; its only related wording is on the sequence-learning gain, "based on testing within selected segments" | F160 (re-pointed to fact m06-20261216-35) |
+| 2.8, 5.1 (source only) | The Q4 2025 call was summarised without the CFO's word "typically" | "we don't typically use our larger model architectures like GEM for inference" (Motley Fool transcript) | F146 (re-pointed to fact m06-20261216-31) |
 
 **Added** (nothing earlier is replaced)
 
@@ -961,7 +963,7 @@ What changed in this module after its first check, newest first. A statement the
 | Read 2026-12-16 | How many ads pass from retrieval to each later ranking stage is not published in the sources read | 5.1 | `[I]` |
 | 2025 paper, read 2026-12-16 | Meta's Lattice paper says pairs are shown on its predictions "and other factors" | 5.1 | `[E]` |
 
-Sources: F168, F669–F677.
+Sources: F146, F160, F168, F669–F676.
 
 ### 2026-12-05: later platform pages
 
