@@ -1,6 +1,6 @@
 # 03 — Campaign structure
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (11 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (five sub-sections moved, priority rules, bidding update and ad-schedule pacing corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (11 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the 1 June 2026 pacing sentence made exact; see section 8); earlier on 2026-12-16 (five sub-sections moved, priority rules, bidding update and ad-schedule pacing corrected; see section 8)
 
 **Where this sits:** This module comes right after the one on how delivery works and before bidding, keywords, creative and feeds. It answers the first build decision: which kind of campaign to create, and how to arrange campaigns, asset groups and budgets so the system has something clear to work with.
 **Read first:** [01 — How delivery works](01-system-model.md)
@@ -270,7 +270,7 @@ The limits behind that (as of December 2026, for most campaigns):
 - Daily spending limit = 2 × average daily budget [M].
 - Monthly charges are capped at 30.4 × average daily budget (30.4 is the average number of days in a month) [M].
 - If you set different budgets for a day, the daily limit uses the highest average daily budget you chose for that day [M].
-- With ad scheduling, the monthly limit stays at 30.4 × the average daily budget [M]. If the schedule turns off whole days and leaves 15 or fewer, the daily cap means the month can cost at most daily budget × 2 × scheduled days. Since 1 June 2026 pacing tries to spend up to the monthly figure even on a reduced schedule [M].
+- With ad scheduling, the monthly limit stays at 30.4 × the average daily budget [M]. If the schedule turns off whole days and leaves 15 or fewer, the daily cap means the month can cost at most daily budget × 2 × scheduled days. Since 1 June 2026 pacing aims at the full 30.4 times the daily budget however many days the campaign runs, so with 15 days or fewer it is the daily limit that holds spend down: in Google's example a $100 budget on 10 scheduled days paces toward $3,040 but can spend at most $2,000 [M].
 - If you change the budget mid-month, the rest of the month paces to the new daily budget times the calendar days left in the month, and daily spend on active days still does not exceed twice the new daily budget [M].
 
 Worked example [I]: average daily budget $100. The daily limit is 2 × $100 = $200. The monthly cap is 30.4 × $100 = $3,040. On the 21st of a 30-day month you raise the budget to $120; 10 calendar days remain, so the rest of the month paces to 10 × $120 = $1,200, and no active day should exceed 2 × $120 = $240.
@@ -285,7 +285,7 @@ A **campaign total budget** is the alternative: you give one amount for a whole 
 
 Where it appears: the budget field in campaign settings; the budget health check note tells you to raise the budget to reach more people and get more conversions, or to raise the bid to use more of the budget, naming the bid that could maximize it [M]. Campaigns with a limited budget are more likely to have performance fluctuations [M].
 
-Sources: F257, F258, F259, F260, F261, F262, F263, F264, F265, F266, F267, F268, F275, F276, F296, F336, F359, F360, F361, F362, F363, F364, F459, F549, F550, F2221, F2222, F2223
+Sources: F257, F258, F259, F260, F261, F262, F263, F264, F265, F266, F267, F268, F275, F276, F296, F336, F359, F360, F361, F362, F363, F364, F459, F549, F550, F2221, F2222, F2223, F2224
 
 #### Channel prioritization and budget allocation
 **Channel prioritization** lets you mark each channel (for example Search, YouTube, Display) as High or Low priority. Help pages say Search, Shopping, Performance Max and Demand Gen campaigns (rolling out) allow this, and give Low-priority channels an optional best-effort daily budget allocation percentage; spend within those limits stays automated [M]. Limits as of December 2026:
@@ -1709,6 +1709,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.3 |
 | 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly cap | 2.3 |
 | 2026-12-16 | Sub-sections 2.6 and 2.11 to 2.14 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.6, 2.11–2.14, 5 |
 | 2026-12-16 | The rules for which ad group serves now follow the order on Google's page. This replaces a garbled line, sourced to an AI assistant, saying a broad or phrase keyword identical to the search term beats a non-identical query. Added that a spell-corrected search counts as identical, while plurals and synonyms do not | 2.4 |

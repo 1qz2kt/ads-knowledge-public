@@ -19,6 +19,8 @@ Read the modules in the order below. The teaching modules come to about 462,000 
 | 7. Diagnosis and action | Finding out why results changed; step-by-step recipes that combine the modules; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 53,000 |
 | Reference | Look things up; do not read end to end | [14-glossary](14-glossary.md), [15-sources-changelog](15-sources-changelog.md) for where the facts come from and what changed when, then [16-learning-resources](16-learning-resources.md) for what to read or watch next | — |
 
+Maths pages: [the maths behind Google advertising](maths/README.md) derives Ad Rank, price, budget and pacing, with every worked example computed by a script.
+
 Reference page: [limits and rules](reference/limits.md) lists the numbers Google sets (minimums, maximums, specs, time windows, account and policy limits), one row each with the date checked and the fact behind it.
 
 ### What each module is for
@@ -85,6 +87,7 @@ Tags on every claim:
 - `NN-*.md`: the modules.
 - `research/facts.jsonl`: every fact, one per line, with its fact ID (`fid`), source URL, claim, tier (tag) and the date it was checked.
 - `reference/`: look-up pages built from the facts; see [reference/README.md](reference/README.md).
+- `maths/`: derivations with scripts that recompute every worked example; see [maths/README.md](maths/README.md).
 - `research/source-maps/`: one file for each module that has `Sources:` lines (00 to 13, 20, 22, 24 and 25), turning their numbers (F1, F2, …) into fact IDs and source URLs.
 
 ### How to trace a claim

@@ -1,6 +1,6 @@
 # 11 — Diagnostics
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (August 2026 bidding change, June 2026 pacing and Enhanced CPC brought up to date; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the 1 June 2026 pacing sentence made exact; see section 8); earlier on 2026-12-16 (August 2026 bidding change, June 2026 pacing and Enhanced CPC brought up to date; see section 8)
 
 **Where this sits:** This module comes after you know how campaigns are built, bid and measured, and before the ready-made recipes. It teaches you to read the signals Google Ads gives you about your own account and to work through a performance drop in a fixed order.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md), [06 — Creative and assets](06-creative.md), [10 — Measurement and attribution](10-measurement.md)
@@ -208,14 +208,14 @@ Sources: F238, F239, F240, F241, F242, F279, F280
 Your average daily budget is what you are willing to spend per day on average, not a cap on any single day. The mechanism:
 - Delivery is spread through the day so that spend does not exceed the average daily budget by more than 2 times [M].
 - When budget is insufficient, Google Ads reduces how often ads appear so the budget lasts longer [M]. If the budget is below the recommended amount, ads can still show but not for every search [M].
-- A campaign is not billed more than its spending limits [M]. For a month, the limit is the daily budget times 30.4 [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing tries to spend up to that monthly figure even though the campaign runs on fewer days [M].
+- A campaign is not billed more than its spending limits [M]. For a month, the limit is the daily budget times 30.4 [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing aims at the full 30.4 times the daily budget however many days the campaign runs, so with 15 days or fewer it is the daily limit that holds spend down: in Google's example a $100 budget on 10 scheduled days paces toward $3,040 but can spend at most $2,000 [M].
 - Budgets can be changed at any time, as often as you want, and doing so changes spending limits and how often ads serve [M].
 
 Worked example: a $10 average daily budget gives a daily spending limit of $20 (2 times) and a monthly limit of $304 (10 x 30.4) [M]. Going the other way, a $50 monthly budget converts to $50 / 30.4 = about $1.64 per day [I], because the help pages say to divide a monthly budget by 30.4 [M].
 
 Smart campaigns (a simplified campaign type) work from a maximum monthly budget: an average daily budget is multiplied by 30.4, total monthly spend will not exceed it, and you pay only for clicks received, so fewer clicks than budgeted costs less [M]. You can choose the recommended amount or enter your own, and edit it from the Budget card at any time [M].
 
-Sources: F35, F258, F259, F260, F262, F272, F284, F285, F286, F287, F288, F289, F290, F291, F292, F297, F298, F358, F882, F883, F884
+Sources: F35, F258, F259, F260, F262, F272, F284, F285, F286, F287, F288, F289, F290, F291, F292, F297, F298, F358, F882, F883, F884, F886
 
 #### Where you can see the problem
 | Place | What it shows |
@@ -605,6 +605,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.4 |
 | 2026-12-16 | Enhanced CPC, named in two recommendation rows, is marked as ended for Search and Display campaigns | 2.2, 2.3 |
 | 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly limit | 2.4 |
 | 2026-12-16 | The 17 August 2026 change is now in the past tense with its completion date. The unknown is the size of the effect, not what the change does | 2.4, 5 |

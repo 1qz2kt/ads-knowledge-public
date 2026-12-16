@@ -782,7 +782,7 @@ Used in: [00 — Foundations](00-foundations.md), [20 — Awareness and reach](2
 
 <a id="impression-share"></a>
 ### impression share
-A report metric of how much of the available opportunity your ads captured; the plain reading of its formula is an interpretation. [I] *(from [01](01-system-model.md))*
+A report metric: impressions received divided by estimated eligible impressions [M]; the plain reading of the lost-share columns is an interpretation. [I] *(from [01](01-system-model.md))*
 - In [11](11-diagnostics.md): the share of the auctions you were eligible for in which your ad actually showed. [I]
 Used in: [01 — System model](01-system-model.md), [11 — Diagnostics](11-diagnostics.md)
 
