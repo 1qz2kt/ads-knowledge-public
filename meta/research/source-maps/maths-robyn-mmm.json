@@ -1,0 +1,524 @@
+{
+ "F1": {
+  "fid": "m09-20261216-01",
+  "url": "https://cran.r-project.org/web/packages/Robyn/index.html",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F2": {
+  "fid": "m09-20261216-02",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F3": {
+  "fid": "m09-20261216-66",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F4": {
+  "fid": "m09-20261216-41",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F5": {
+  "fid": "m09-20261216-42",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F6": {
+  "fid": "v1-T10-engineering-F11-S4",
+  "url": "https://facebookexperimental.github.io/Robyn/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F7": {
+  "fid": "v1-T10-engineering-F38-S10",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/welcome/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F8": {
+  "fid": "m09-20261216-22",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F9": {
+  "fid": "v1-T10-engineering-F39-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F10": {
+  "fid": "m09-20261216-36",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F11": {
+  "fid": "m09-20261216-53",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F12": {
+  "fid": "m09-20261216-49",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/allocator.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F13": {
+  "fid": "m09-20261216-34",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/checks.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F14": {
+  "fid": "m09-20261216-37",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F15": {
+  "fid": "m09-20261216-38",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F16": {
+  "fid": "m09-20261216-57",
+  "url": "https://arxiv.org/pdf/2403.14674",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F17": {
+  "fid": "m09-20261216-35",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/checks.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F18": {
+  "fid": "v1-T10-official-F61-S22",
+  "url": "https://www.facebook.com/business/news/insights/considerations-for-creating-modern-marketing-mix-models",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "v1-T10-engineering-F42-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F20": {
+  "fid": "v1-T10-engineering-F67-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F21": {
+  "fid": "m09-20261216-54",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F22": {
+  "fid": "m09-20261216-43",
+  "url": "https://github.com/facebookexperimental/Robyn/releases/tag/v3.12.0",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F23": {
+  "fid": "m09-20261216-44",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/inputs.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F24": {
+  "fid": "v1-T10-engineering-F65-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F25": {
+  "fid": "v1-T10-official-dev-F20-S5",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/marketing-mix-modeling",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F26": {
+  "fid": "v1-T10-engineering-F41-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F27": {
+  "fid": "m09-20261216-17",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F28": {
+  "fid": "m09-20261216-62",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2929880/",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F29": {
+  "fid": "m09-20261216-58",
+  "url": "https://arxiv.org/pdf/2403.14674",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F30": {
+  "fid": "m09-20261216-20",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F31": {
+  "fid": "m09-20261216-21",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F32": {
+  "fid": "m09-20261216-18",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F33": {
+  "fid": "m09-20261216-19",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/checks.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F34": {
+  "fid": "m09-20261216-26",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F35": {
+  "fid": "m09-20261216-03",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F36": {
+  "fid": "m09-20261216-11",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F37": {
+  "fid": "m09-20261216-04",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/inputs.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F38": {
+  "fid": "m09-20261216-08",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F39": {
+  "fid": "m09-20261216-16",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/demo/demo.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F40": {
+  "fid": "m09-20261216-68",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F41": {
+  "fid": "m09-20261216-67",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F42": {
+  "fid": "m09-20261216-05",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F43": {
+  "fid": "m09-20261216-06",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F44": {
+  "fid": "m09-20261216-07",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F45": {
+  "fid": "m09-20261216-09",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F46": {
+  "fid": "m09-20261216-10",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/demo/demo.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F47": {
+  "fid": "m09-20261216-12",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F48": {
+  "fid": "m09-20261216-14",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F49": {
+  "fid": "m09-20261216-15",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/demo/demo.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F50": {
+  "fid": "m09-20261216-13",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/transformation.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F51": {
+  "fid": "m09-20261216-33",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/inputs.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F52": {
+  "fid": "v1-T10-engineering-F66-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F53": {
+  "fid": "m09-20261216-72",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F54": {
+  "fid": "m09-20261216-69",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F55": {
+  "fid": "m09-20261216-23",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/checks.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F56": {
+  "fid": "m09-20261216-24",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F57": {
+  "fid": "m09-20261216-25",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F58": {
+  "fid": "m09-20261216-46",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/calibration.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F59": {
+  "fid": "m09-20261216-55",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F60": {
+  "fid": "m09-20261216-27",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/model.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F61": {
+  "fid": "m09-20261216-45",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/checks.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F62": {
+  "fid": "m09-20261216-47",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/demo/demo.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F63": {
+  "fid": "m09-20261216-48",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/demo/demo.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F64": {
+  "fid": "v1-T10-engineering-F40-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F65": {
+  "fid": "m09-20261216-70",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F66": {
+  "fid": "m09-20261216-56",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F67": {
+  "fid": "m09-20261216-71",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F68": {
+  "fid": "m09-20261216-28",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/pareto.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F69": {
+  "fid": "m09-20261216-29",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/pareto.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F70": {
+  "fid": "v1-T10-engineering-F62-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F71": {
+  "fid": "m09-20261216-30",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/clusters.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F72": {
+  "fid": "m09-20261216-31",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/features.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F73": {
+  "fid": "m09-20261216-64",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/plots.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F74": {
+  "fid": "m09-20261216-40",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F75": {
+  "fid": "m09-20261216-65",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/auxiliary.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F76": {
+  "fid": "m09-20261216-39",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F77": {
+  "fid": "m09-20261216-32",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/clusters.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F78": {
+  "fid": "m09-20261216-50",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/allocator.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F79": {
+  "fid": "m09-20261216-51",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/R/R/allocator.R",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F80": {
+  "fid": "v1-T10-engineering-F10-S4",
+  "url": "https://facebookexperimental.github.io/Robyn/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F81": {
+  "fid": "m09-20261216-52",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F82": {
+  "fid": "v1-T10-official-F42-S14",
+  "url": "https://github.com/facebookexperimental/Robyn",
+  "tier": "M",
+  "src": "official"
+ },
+ "F83": {
+  "fid": "v1-T10-official-F43-S14",
+  "url": "https://github.com/facebookexperimental/Robyn",
+  "tier": "M",
+  "src": "official"
+ },
+ "F84": {
+  "fid": "m09-20261216-59",
+  "url": "https://arxiv.org/pdf/2403.14674",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F85": {
+  "fid": "m09-20261216-60",
+  "url": "https://arxiv.org/pdf/2403.14674",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F86": {
+  "fid": "m09-20261216-61",
+  "url": "https://arxiv.org/pdf/2403.14674",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F87": {
+  "fid": "m09-20261216-63",
+  "url": "https://arxiv.org/html/2408.07678v1",
+  "tier": "P",
+  "src": "practitioner"
+ }
+}

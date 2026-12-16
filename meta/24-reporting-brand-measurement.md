@@ -1,6 +1,6 @@
 # 24 — Reporting and brand measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-05 · Corrected on: 2026-12-16 from Robyn's documents (sections 1, 2.12, 4 and 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module comes after the modules on signals, structure, bidding, measurement and diagnostics, and turns what those modules produce into reports you can read and share. It also covers the two bigger studies, Brand Lift and marketing mix modelling, that go beyond a normal report.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [10 — Measurement](10-measurement.md), [11 — Diagnostics](11-diagnostics.md)
@@ -38,7 +38,7 @@ A beginner should care because a wrong number does not announce itself. Knowing 
 - [**lift study**](14-glossary.md#lift-study): a comparison of people who could see your ads with a similar group who could not, to measure what the ads caused. [I]
 - [**Brand Lift**](14-glossary.md#brand-lift): the lift study that measures changes in brand attitudes by survey polls. [I]
 - [**marketing mix modelling**](14-glossary.md#marketing-mix-modelling): an estimate of how much each marketing input, such as ad spend by channel, contributed to a result such as sales, using historical totals over time rather than individual user tracking. [I]
-- [**Robyn**](14-glossary.md#robyn): Meta's open-source marketing mix modelling code. [A]
+- [**Robyn**](14-glossary.md#robyn): Meta's open-source marketing mix modelling code. [E]
 
 ## 2. Mechanics
 
@@ -397,13 +397,15 @@ Sources: F147, F148, F190, F191, F194–F196
 
 ### 2.12 Marketing mix modelling and Robyn
 
-[**Marketing mix modelling**](14-glossary.md#marketing-mix-modelling) (MMM) estimates how much each marketing input, such as ad spend by channel, contributed to a result such as sales, using historical totals over time rather than individual user tracking. [I] [**Robyn**](14-glossary.md#robyn) is Meta's open-source MMM code. [A]
+[**Marketing mix modelling**](14-glossary.md#marketing-mix-modelling) (MMM) estimates how much each marketing input, such as ad spend by channel, contributed to a result such as sales, using historical totals over time rather than individual user tracking. [I] [**Robyn**](14-glossary.md#robyn) is Meta's open-source MMM code. [E] Its formulas, defaults, inputs and outputs are described by its own documents and code, and the maths page [Media mix modelling with Robyn](maths/robyn-mmm.md) works through them. [I]
 
-What Meta's own pages say is limited. A Facebook MMM taskforce lead suggested a six to twelve month time frame for models; this is expert opinion from 2019, not a Meta rule. [M] Shorter time frames lose statistical power, so the methodology must be adjusted. [M] Paid impressions are recommended as inputs for digital channels. [M] In the Insights API, MMM breakdowns (breakdowns=mmm) work only through asynchronous jobs (see 2.5). [M]
+What Meta's Help and business pages say about mix modelling in general is limited. A Facebook MMM taskforce lead suggested a six to twelve month time frame for models; this is expert opinion from 2019, not a Meta rule. [M] Shorter time frames lose statistical power, so the methodology must be adjusted. [M] Paid impressions are recommended as inputs for digital channels. [M] In the Insights API, MMM breakdowns (breakdowns=mmm) work only through asynchronous jobs (see 2.5). [M]
+
+Robyn's own guide asks for at least two years of weekly data. [E] That is longer than the 2019 time frame above, which was not written about Robyn. [I]
 
 Further details from Meta's AI assistant and a trade source appear in the tables below. Why "impressions": spend can be a poor stand-in because price per impression varies; impressions capture exposure. [I]
 
-Sources: F32, F201–F203, F209, F264
+Sources: F32, F201–F203, F209, F264, F272, F273
 
 ### 2.13 Branded content and Instagram reporting notes
 
@@ -493,12 +495,12 @@ Sources: F164–F175, F197–F199
 #### Marketing mix modelling (2.12)
 | Who and when | Claim | How to test it | Relation to the platform's statements |
 |---|---|---|---|
-| Meta AI assistant, Dec 2026 [A] | Robyn automates much of the work but analysts must still tune parameters and interpret results | Run Robyn on a sample dataset and compare models | Not on platform pages found |
+| Meta AI assistant, Dec 2026 [A] | Robyn automates much of the work but analysts must still tune parameters and interpret results | Run Robyn on a sample dataset and compare models | Consistent with Robyn's guide: the user picks the final model [E] |
 | Same [A] | With a third-party MMM vendor, the vendor handles discovery, data collection, modelling and recommendations; semi-automated tools are point-and-click and need less statistical expertise | Compare vendor proposals | Not on platform pages found |
 | Same [A] | MMM needs time-series data on sales or the chosen KPI, media, non-media marketing and macroeconomic factors, collected, cleaned and reviewed | Audit your data | Consistent with impressions recommended as inputs |
-| Same [A] | Robyn expects weekly data: media spend and impressions by channel, sales, and external factors like seasonality, price and promotions | Prepare a weekly sheet | Weekly data fits the six to twelve month suggestion (26 to 52 weekly points) [I] |
+| Same [A] | Robyn expects weekly data: media spend and impressions by channel, sales, and external factors like seasonality, price and promotions | Prepare a weekly sheet | Weekly data is what Robyn's guide calls best practice [E], but it asks for at least two years of it, more than six to twelve months gives [I] |
 
-Sources: F203–F208
+Sources: F203–F208, F273–F275
 
 ## 5. What is not known
 
@@ -509,7 +511,7 @@ Sources: F203–F208
 - Minimum Brand Lift budgets for named countries: the platform's table figures were not captured; US, UK, Germany and Vietnam values come only from an AI assistant (2.10).
 - Duration, response counts (250 or 500), and report timing for Brand Lift: the practitioner source disagrees with itself and with the AI assistant; no platform page found settles them (2.10, 2.11).
 - How Brand Lift significance is shown and which metrics the results screen returns (2.11).
-- What Meta publishes on MMM beyond a 2019 article and the Insights API restriction; Robyn's methods and settings are not described by any platform page found (2.12).
+- What Meta publishes on MMM in general beyond a 2019 article and the Insights API restriction. Robyn is described by its own documents and code; no Meta Help page on its methods was found (2.12). [I]
 - Whether Tatvic's guidance (new campaign, audience exclusion, unchanged settings) comes from Meta documentation (2.10).
 
 ## 6. Check yourself
@@ -547,3 +549,19 @@ Sources: F203–F208
 - [23 — Creators and branded content](23-creators-branded-content.md): partner and branded content insights sit alongside the reports described here.
 - [25 — Admin and billing](25-admin-billing.md): refunds and charges, and who may open and request reports.
 - [26 — AI tools and automation](26-ai-tools-automation.md): the Ads CLI and other tools read the same insights.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. F numbers are resolved in `research/source-maps/24-reporting-brand-measurement.json`.
+
+### 2026-12-16: Robyn statements corrected
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 1, 2.12 | That Robyn is Meta's mix modelling code rested on an AI answer | Meta's Robyn documentation says so | [Robyn documentation](https://facebookexperimental.github.io/Robyn/docs/welcome/) |
+| 4 | Weekly data fits the six to twelve month suggestion | Robyn's guide asks for at least two years of weekly data | [analyst's guide](https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx) |
+| 5 | Robyn's methods and settings are not described by any platform page found | Robyn's own documents and code describe them | [maths page](maths/robyn-mmm.md) |
+
+Sources: F272–F275
