@@ -115,8 +115,8 @@ nodes:
           - ["Judge quality outside recording markets", "The AI qualification is limited to US or Canada calls", "Use a minimum duration and the CRM outcome [M] ([08, 2.8](08-leads.md))"]
           - ["Count on pay-per-lead for form leads", "The pages name phone calls and messages as paid leads (such as) and list submitted lead forms only as a biddable conversion action, so a paid form lead is not confirmed (our reading, [I])", "Keep forms in Search (our advice, [I]) [M] ([03, 2.5](03-campaign-structure.md))"]
           - ["Bid on messages as sales", "Messages are a communication lead; the sale is later", "Treat a message as a lead and upload the outcome [I] on [M] ([08, 2.2](08-leads.md): message leads are a biddable communication conversion)"]
-    sources: ""
-    facts: []
+    sources: "F220, F244, F338, F340, F348, F355–F360"
+    facts: ["official-abbd92-b61725", "official-10964c-7f0994", "official-bdd3a8-970a9e", "official-f31175-82e663", "official-ee0980-e72f3d", "official-7fc330-9108d8", "official-bd7938-a05609", "official-eb19d8-813a65", "official-4a7e64-0ec12b", "official-82fbad-acd8e6", "official-4cf1f9-9461bc"]
     facts_not_found: []
 revisit_if: ["more than 40% of leads arrive by phone and many calls are under 60 seconds (test 45 and 90 seconds against the CRM outcome in a 4-week comparison, [12, 2.9](12-playbooks.md));", "call recording becomes available or unavailable for the business's country or category;", "the call asset stops matching the number on the page (calls go unreported);", "shop phone orders pass 10% of orders, then reconsider C1 for the shop."]
 revisit_sources: "F220, F244, F338, F340, F348, F355–F360"

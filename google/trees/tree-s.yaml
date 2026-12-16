@@ -288,8 +288,8 @@ nodes:
           - ["4", "Conversion status", "Recording, one primary Purchase", "[M] ([02, 2.18](02-signals.md))"]
           - ["5", "Enhanced conversions diagnostics", "Clean after 72 hours (pages say 48 and 72; use the longer)", "[M] ([12, 2.1](12-playbooks.md))"]
           - ["6", "Week-1 reconciliation", "Platform purchases do not exceed store orders in the same dates", "Ad-attributed orders are a subset of all orders; more means double counting [I]"]
-    sources: ""
-    facts: []
+    sources: "F80, F159–F169"
+    facts: ["official-fae7c2-d54001", "official-9aba70-381dbb", "official-4daccc-449eb2", "official-134de0-3a2a15", "official-39928c-998418", "official-e41139-2e541f", "official-39928c-5c9c25", "official-d0d17d-985fbd", "official-ec7a03-b7e711", "official-dbc59d-64120b", "official-eac65f-103ce9", "official-841e49-45da0f"]
     facts_not_found: []
 revisit_if: ["observed cost per purchase passes $36 for 3 conversion cycles (S4, S7);", "purchases fall under 50 a week for a value-bid campaign (S6);", "the feed's clean share falls under 90% (S3);", "a second sales channel (store, marketplace) appears (S2);", "a purchaser list reaches 1,000 (S9);", "Google publishes a campaign count or consolidation rule (03, 2.14)."]
 revisit_sources: "F80, F159–F169"

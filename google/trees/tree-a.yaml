@@ -260,8 +260,8 @@ nodes:
           - ["4", "iOS schema", "Conversion value schema saved; the ATT prompt is shown before first_open", "[M] ([09, 2.7](09-app.md))"]
           - ["5", "Deep link (if used)", "Validated in the Deep link validator", "[M] ([12, 2.5](12-playbooks.md))"]
           - ["6", "Learning expectation", "No change before 100 conversions; allow 1 to 2 conversion cycles or 14 days before evaluating", "[M] ([09, 2.3](09-app.md), [12, 2.7](12-playbooks.md))"]
-    sources: ""
-    facts: []
+    sources: "F31, F263, F305, F318–F324"
+    facts: ["official-228666-9d192f", "official-0870db-38f398", "official-7e39f6-a094c1", "official-908cbd-5b143c", "official-59c4a0-4c7dea", "official-ad6bfd-27112f", "official-a413ff-7c6bc4", "official-da0e7c-12bf2a", "official-34b188-96e800", "official-0bbc50-c55b0e"]
     facts_not_found: []
 revisit_if: ["trials a day fall under 10 in either campaign (A3, A6);", "the 7-day delay is cut, or paid events pass 30 a day with a shorter delay (move toward value: A3);", "the app passes 50,000 installs (engagement campaigns: A2);", "iOS campaigns exceed 8 or on-device event data is not available (A4);", "the partner stops supporting Google Ads postbacks or Google changes SKAdNetwork support (09, 2.7);", "cost per trial passes $21 for 3 conversion cycles."]
 revisit_sources: "F31, F263, F305, F318–F324"

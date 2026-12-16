@@ -203,8 +203,8 @@ nodes:
           - ["2", "Fewer campaigns, ad groups or asset groups", "Less control and less reporting detail. Learning belongs to the campaign that collected it, so splitting gives each half less data and a fresh start; this is our inference, Google gives no consolidation rule (why: [03, 2.14](03-campaign-structure.md), [I])", "Always before option 3, because it costs nothing"]
           - ["3", "An event earlier in the funnel", "The event is a weaker proxy for the outcome. Counting form fills lets bidding chase leads that do not become customers (why: [02, 2.1](02-signals.md), [M])", "The late event has under 15 in 30 days or delays over 7 days (the 15 in 30 days is stated in [04, 2.5](04-bidding-budget.md) and the under-7-day delay is preferred in [04, 2.1](04-bidding-budget.md), [M]; using them as a switch point is our rule [I]). Then upload the later outcomes anyway as secondary data [I]"]
           - ["4", "Accept limited learning, knowingly", "Wider swings (up to 100% below about 30 conversions) and slower settling (up to 4 weeks of initial learning below 30 conversions; 3 weeks at a budget of 5 to 10 times the target CPA) (why: [04, 2.5](04-bidding-budget.md) and [2.3](04-bidding-budget.md), [M])", "Options 1 to 3 are used up. Write the decision down (the decision record in 2.8)"]
-    sources: ""
-    facts: []
+    sources: "F27, F35, F66, F76–F79"
+    facts: ["official-1886f2-3602f3", "official-3646e4-a0127a", "official-8303f7-05fb98", "official-35fce1-40adf0", "official-340ebf-cb6e24", "official-22ce5d-8354c3", "official-a9c38e-89cfa9"]
     facts_not_found: []
 revisit_if: ["the cost per event doubles or halves from the planned figure: recompute T0.3 (a shop at $60 per purchase sees 150 purchases, 34 a week, and no longer clears 50 a week [I]);", "the budget changes by more than 25% in either direction;", "Google's pages give a minimum per strategy and campaign type (module 04 says none exists today);", "the later event's delay falls under 7 days or its volume passes 30 in 30 days (then move down the ladder);", "the platform changes which campaign types a goal offers (03, 2.1)."]
 revisit_sources: "F27, F35, F66, F76–F79"

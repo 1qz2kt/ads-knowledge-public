@@ -278,8 +278,8 @@ nodes:
           - ["4", "Enhanced conversions for leads diagnostics", "No red items after 72 hours (pages say 48 and 72; use the longer; what counts as red is our check, [I])", "[M] ([12, 2.1](12-playbooks.md))"]
           - ["5", "Lead handling", "Email or webhook alert to sales within minutes, a phone owner named", "Speed matters because a lead is worth $72 only if contacted [I]"]
           - ["6", "Call tracking", "With call reporting on, test calls placed from a call asset or call-only ad on a Google forwarding number appear as Calls from ads (2.5); the pages give a minimum call length you set but no value (our reading of the silence, [I]), so the 3 calls of 90 seconds are our test design [I]", "[M] ([08, 2.7](08-leads.md))"]
-    sources: ""
-    facts: []
+    sources: "F166, F168, F179, F246–F255"
+    facts: ["official-ec7a03-b7e711", "official-eac65f-103ce9", "official-42cf55-5acf11", "official-9db054-8d38fa", "official-fc1a23-bf3381", "official-e79fad-890c6f", "official-7fe84a-2f549e", "official-f31175-0784da", "official-e79fad-5b23ae", "official-982f8a-7df74e", "official-eb19d8-5c794d", "official-f31175-98a8d8", "official-674f72-9eb521"]
     facts_not_found: []
 revisit_if: ["cost per lead passes $72 for 3 conversion cycles, or the qualify rate drifts under 35% (the break-even moves: 0.35 × 0.2 × $720 = $50.40);", "qualified leads exceed 150 a month, so a second stage or a second campaign can be considered (L4, L6);", "the sales cycle exceeds 90 days (L3);", "the business becomes eligible for pay-per-lead (L5);", "the lead form asset test beats the website form by more than the noise at 30+ leads each (2.8);", "Google publishes a lead-specific Performance Max setup or a Search minimum for Target CPA."]
 revisit_sources: "F166, F168, F179, F246–F255"

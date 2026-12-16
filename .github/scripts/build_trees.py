@@ -13,7 +13,8 @@ Platforms are the entries of PLATFORMS below. A platform differs only in how its
 "Revisit" lines and Sources lines, so a new platform is one more entry (and its trees/ folder is then checked too).
 Meta cites once per tree (cites="tree"); TikTok and Google cite under each node (cites="node").
 Optional per-platform keys (a platform without them behaves as before): "tree_id" (node ID -> tree ID), "ref_known" (keep only
-node references that name a node of this platform's trees), "bare_section" (a link labelled only "2.6" names section 2.6), "updated_label" (the header word before "on:").
+node references that name a node of this platform's trees), "bare_section" (a link labelled only "2.6" names section 2.6), "updated_label" (the header word before "on:"),
+"last_node_sources" (a Sources line after "Revisit this tree if" also counts as the Sources line of the tree's last node, which it covers).
 build_llms_txt.py needs no change for a new platform: it lists every <platform>/trees/ folder that exists.
 step3_extra-style wording is per platform on purpose; branch wording is derived from the branch nodes found.
 """
@@ -85,7 +86,9 @@ PLATFORMS = {
         "ref": re.compile(r"\b(T0\.\d+|[SLAC]\d+)\b"),
         "ref_known": True,
         "bare_section": True,
-        "updated_label": "Corrected",  # Google's header says "Corrected on", not "Updated on"
+        "last_node_sources": True,
+        "updated_label": "Corrected",
+        "dates_note": "; for Google \"updated\" is the date in the module's \"Corrected on\" header, which can name a correction outside section 2, so it is not the date the trees changed",  # Google's header says "Corrected on", not "Updated on"
         "tree_id": lambda first: "0" if first.startswith("T0.") else first[0],
         "anchors": "17-project-runbook.md",  # in-text "](#..." anchors point into the module; make them module-relative
         "tag": re.compile(r"\[([MEPSAKIT])(?:[\],]| rules)"),
@@ -95,10 +98,10 @@ PLATFORMS = {
         "legend": None,  # read from the table in google/README.md, so the two cannot drift apart
         "intro_title": "From the module: how to read a tree",
         "step1_extra": " (Google's module has no separate \"use it when\" line, so `use_when` is the opening text of the section; for tree 0 it includes the outline of its four nodes.)",
-        "step3_extra": " An ID that is not in this file belongs to the tree whose letter or `T0.` prefix it carries (T0.x is in tree-0.yaml, S1 to S10 in tree-s.yaml, L1 to L10 in tree-l.yaml, A1 to A10 in tree-a.yaml, C1 to C5 in tree-c.yaml). `refers_to` lists only nodes that exist in these files. The starting node of each tree is `start`.",
+        "step3_extra": " An ID that is not in this file belongs to the tree whose letter or `T0.` prefix it carries (T0.x is in tree-0.yaml, S1 to S10 in tree-s.yaml, L1 to L10 in tree-l.yaml, A1 to A10 in tree-a.yaml, C1 to C5 in tree-c.yaml). `refers_to` lists only nodes that exist in these files. The starting node of each tree is `start`. Tree 0's branches name whole trees (the outline in its `use_when`: Tree S, L, A, and section 2.5 for calls), not nodes, so `refers_to` does not link them: go to the `start` of the tree named (S1, L1, A1, and C1 for section 2.5).",
         "branch_word": False,
         "step7": ("To check a claim, look up its facts: each node's `sources` is its Sources line from the module, `facts` the fact IDs behind it "
-                  "and `facts_not_found` the numbers with no matching fact (a node with an empty `sources` has no Sources line in the module). "
+                  "and `facts_not_found` the numbers with no matching fact (an empty `sources` means the module has no Sources line for that node: only L1). In the module the Sources line of a tree's last node comes after \"Revisit this tree if...\" and covers the node and that line, so it is in the node's `sources` and also in the tree's `revisit_sources`. "
                   "The tree's `revisit_sources` and `revisit_facts` do the same for its \"Revisit this tree if...\" line, and the tree's own `facts` and "
                   "`facts_not_found` are all of them together. For example `python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --fid <fact ID>`, "
                   "or resolve one number with `--cite 17-project-runbook F12`."),
@@ -211,7 +214,7 @@ def parse(pid):
     intro_end = next(i for i in range(start + 1, end) if lines[i].startswith("### "))
     intro = "\n".join(lines[start + 1:intro_end]).strip()
     all_ids = fact_ids(P["facts"])
-    known = {h.id for b in blocks for x in b["lines"] for h in [match_node(cfg, x)] if h}
+    known = {h.id for b in blocks for x in b["lines"] for h in [match_node(cfg, x)] if h} if cfg.get("ref_known") else set()
     trees = []
     for b in blocks:
         if not any(match_node(cfg, x) for x in b["lines"]):
@@ -235,6 +238,8 @@ def parse(pid):
                     sources, mode = text, "done"
                 elif mode == "revisit":
                     revisit_sources, mode = text, "done"
+                    if cfg.get("last_node_sources") and not node["sources"]:
+                        node["sources"] = text
                 elif mode == "node":
                     node["sources"] = text
             elif mode == "use":
@@ -375,7 +380,7 @@ def readme(pid, intro, trees):
                      f"{len(t['facts'])} | {t['start']} |" for t in trees)
     return f"""# {cfg['name']} decision trees as data
 
-Generated from [17-project-runbook](../{MODULE}.md) section 2 by `.github/scripts/build_trees.py`; do not edit by hand. The module is the source: change it, then run `python3 -I .github/scripts/build_trees.py`. Checked {trees[0]['verified_on']}, updated {trees[0]['updated_on']} (the module's own dates).
+Generated from [17-project-runbook](../{MODULE}.md) section 2 by `.github/scripts/build_trees.py`; do not edit by hand. The module is the source: change it, then run `python3 -I .github/scripts/build_trees.py`. Checked {trees[0]['verified_on']}, updated {trees[0]['updated_on']} (the module's own dates{cfg.get('dates_note', '')}).
 
 | Tree | What it decides | Module section | Nodes | Facts cited | Start at |
 |---|---|---|---|---|---|
