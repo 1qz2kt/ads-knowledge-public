@@ -1,0 +1,4079 @@
+{
+ "F1": {
+  "fid": "official-3dc504-195657",
+  "url": "https://ads.tiktok.com/resources/help/article/about-optimization-location?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F2": {
+  "fid": "official-e27ec2-1efe10",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-an-ad-in-tiktok-ads-manager-for-new-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F3": {
+  "fid": "official-438961-dc2534",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F4": {
+  "fid": "official-488f16-347b86",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-all-products-setting-for-video-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F5": {
+  "fid": "official-d7786f-347b86",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-live-shopping-ads-creatives?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "official-f4aa91-429a49",
+  "url": "https://ads.tiktok.com/resources/help/article/about-bulk-import-and-export-for-smart-plus-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "official-68a808-bf7180",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F8": {
+  "fid": "official-b8936c-ca7b2e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-the-loan-approval-in-app-event?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F9": {
+  "fid": "official-0906f7-cbc1de",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-publish-ads-using-app-retargeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F10": {
+  "fid": "official-8c0ca3-f83be7",
+  "url": "https://ads.tiktok.com/resources/help/article/choose-right-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F11": {
+  "fid": "official-432985-9a5bb4",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-traffic-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "official-e27ec2-b4153e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-an-ad-in-tiktok-ads-manager-for-new-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "official-0b0417-931c0e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-custom-split-testing?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "official-fea034-a17d79",
+  "url": "https://ads.tiktok.com/resources/help/article/about-dynamic-daily-budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "official-3dc504-87919e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-optimization-location?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F16": {
+  "fid": "official-3ec8a9-730650",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-website-sales-destination?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "official-bf44d2-7eabdd",
+  "url": "https://ads.tiktok.com/resources/help/article/in-app-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "official-e41fcf-c21788",
+  "url": "https://ads.tiktok.com/resources/help/article/appendix-to-terms-and-conditions-of-new-advertiser-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "official-b8d64f-b60746",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-new-e-commerce-web-conversion-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "official-b8d64f-aaf8ec",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-new-e-commerce-web-conversion-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F21": {
+  "fid": "official-18f15c-58737b",
+  "url": "https://ads.tiktok.com/resources/help/article/faqs-for-new-e-commerce-web-conversion-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "official-2100f5-8041d6",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F23": {
+  "fid": "official-4718e6-63a952",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F24": {
+  "fid": "official-b0076c-e2d634",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-map-crm-events-to-standard-events-in-tiktok-events-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F25": {
+  "fid": "official-18f15c-b0a34c",
+  "url": "https://ads.tiktok.com/resources/help/article/faqs-for-new-e-commerce-web-conversion-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F26": {
+  "fid": "official-76ff3d-3883b6",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F27": {
+  "fid": "official-90832a-f4db2d",
+  "url": "https://ads.tiktok.com/resources/help/article/troubleshooting-auction-ad-delivery-solutions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F28": {
+  "fid": "official-75dd4c-b708d9",
+  "url": "https://ads.tiktok.com/resources/help/article/scaling-auction-ad-spend-solutions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F29": {
+  "fid": "official-ce4cb4-1f6eb2",
+  "url": "https://ads.tiktok.com/resources/help/article/smart-performance-campaign-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F30": {
+  "fid": "official-2988f2-9eb937",
+  "url": "https://ads.tiktok.com/resources/help/article/learning-phase?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F31": {
+  "fid": "official-b80c45-33e53f",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-setting-a-live-shopping-ads-budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F32": {
+  "fid": "official-197bc0-2a02b7",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-promotion-campaign-settings-toggle?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F33": {
+  "fid": "official-cfcdf8-840e14",
+  "url": "https://ads.tiktok.com/resources/help/article/considerations-for-product-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F34": {
+  "fid": "official-bdfdd1-635bdd",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-promote-a-website-using-value-based-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F35": {
+  "fid": "official-77b8dc-659e8f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-postback-for-lead-quality-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F36": {
+  "fid": "official-b0076c-285b64",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-map-crm-events-to-standard-events-in-tiktok-events-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F37": {
+  "fid": "official-2100f5-756368",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F38": {
+  "fid": "official-2efcaf-df0998",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F39": {
+  "fid": "official-916141-785f83",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-optimization-considerations-ios14?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F40": {
+  "fid": "official-cf60cf-7191ea",
+  "url": "https://ads.tiktok.com/resources/help/article/about-custom-event-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F41": {
+  "fid": "official-cf60cf-e5e7ff",
+  "url": "https://ads.tiktok.com/resources/help/article/about-custom-event-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F42": {
+  "fid": "official-cf60cf-38e51c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-custom-event-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F43": {
+  "fid": "official-b06f7f-b479a2",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F44": {
+  "fid": "official-b06f7f-580fe0",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F45": {
+  "fid": "official-b06f7f-cd506e",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F46": {
+  "fid": "official-b06f7f-8b3537",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F47": {
+  "fid": "official-578161-8cd743",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-custom-events-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F48": {
+  "fid": "official-3cb7ca-1301f6",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-add-an-app-profile-page-to-a-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F49": {
+  "fid": "official-b9292f-798803",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-budget-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F50": {
+  "fid": "official-b8d64f-2e0efd",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-new-e-commerce-web-conversion-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F51": {
+  "fid": "official-641405-5c794f",
+  "url": "https://ads.tiktok.com/resources/help/article/lead-generation-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F52": {
+  "fid": "official-197bc0-7dadf9",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-promotion-campaign-settings-toggle?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F53": {
+  "fid": "official-7d033c-b33633",
+  "url": "https://ads.tiktok.com/business/library/TikTok_Smart_Plus_Playbook.pdf",
+  "tier": "M",
+  "src": "own"
+ },
+ "F54": {
+  "fid": "official-ba99b0-12b288",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-value-based-optimization-for-tiktok-mini-games-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F55": {
+  "fid": "official-90832a-6b546f",
+  "url": "https://ads.tiktok.com/resources/help/article/troubleshooting-auction-ad-delivery-solutions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F56": {
+  "fid": "official-2988f2-fd95cb",
+  "url": "https://ads.tiktok.com/resources/help/article/learning-phase?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F57": {
+  "fid": "official-06b8c8-3b7937",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-streaming-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F58": {
+  "fid": "official-197bc0-015f41",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-promotion-campaign-settings-toggle?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F59": {
+  "fid": "official-b8983e-78be80",
+  "url": "https://ads.tiktok.com/resources/help/article/about-updates-to-smart-plus?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F60": {
+  "fid": "official-b47dec-b29b7b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F61": {
+  "fid": "official-b8983e-8ffefe",
+  "url": "https://ads.tiktok.com/resources/help/article/about-updates-to-smart-plus?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F62": {
+  "fid": "official-b47dec-2fd202",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F63": {
+  "fid": "official-68a808-02e7ac",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F64": {
+  "fid": "official-aed8dc-3b3dc8",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F65": {
+  "fid": "official-c9e8f9-c7ffea",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F66": {
+  "fid": "official-008a7c-0ac2f0",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F67": {
+  "fid": "official-07fce9-9e0ec7",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-switch-to-manual-settings-in-the-upgraded-smart-campaign-creation-flow?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F68": {
+  "fid": "official-73e866-0565a6",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-a-campaign-in-the-upgraded-smart-experience?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F69": {
+  "fid": "official-008a7c-e99a04",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F70": {
+  "fid": "official-aed8dc-193a54",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F71": {
+  "fid": "official-b8983e-af48d8",
+  "url": "https://ads.tiktok.com/resources/help/article/about-updates-to-smart-plus?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F72": {
+  "fid": "official-73e866-af48d8",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-a-campaign-in-the-upgraded-smart-experience?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F73": {
+  "fid": "official-56432b-e067bc",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-asset-groups-for-smart-plus-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F74": {
+  "fid": "official-d4800e-e067bc",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-manage-your-smart-plus-ad-level-creatives-in-the-campaign-list?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F75": {
+  "fid": "practitioner-895e67-a4a1c9",
+  "url": "https://xmp.mobvista.com/en-blog/docs/tiktok-smart-plus-campaign-guide-for-business-growth",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F76": {
+  "fid": "official-7d033c-f12991",
+  "url": "https://ads.tiktok.com/business/library/TikTok_Smart_Plus_Playbook.pdf",
+  "tier": "M",
+  "src": "own"
+ },
+ "F77": {
+  "fid": "official-7d033c-7ff8e8",
+  "url": "https://ads.tiktok.com/business/library/TikTok_Smart_Plus_Playbook.pdf",
+  "tier": "M",
+  "src": "own"
+ },
+ "F78": {
+  "fid": "official-25bbbd-1734b1",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-a-website-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F79": {
+  "fid": "official-a79ddd-598d35",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-catalog-ads-for-your-amazon-product-set?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F80": {
+  "fid": "t03-20261216-03",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F81": {
+  "fid": "official-07fce9-2da471",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-switch-to-manual-settings-in-the-upgraded-smart-campaign-creation-flow?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F82": {
+  "fid": "official-19dc22-a1fdce",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-a-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F83": {
+  "fid": "official-f8ad32-838ad7",
+  "url": "https://ads.tiktok.com/resources/help/article/gmv-max-migration-tiktok-shop-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F84": {
+  "fid": "official-a08191-1aea05",
+  "url": "https://ads.tiktok.com/resources/help/article/sales-advertising-objective-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F85": {
+  "fid": "official-68a9a7-b584ac",
+  "url": "https://ads.tiktok.com/resources/help/article/about-updates-to-deep-funnel-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F86": {
+  "fid": "official-08afce-209447",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F87": {
+  "fid": "official-08afce-8298ee",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F88": {
+  "fid": "official-08afce-84e4a2",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F89": {
+  "fid": "official-0dba84-a9e479",
+  "url": "https://ads.tiktok.com/resources/help/article/transition-to-san-for-existing-apps?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F90": {
+  "fid": "official-0dba84-1b01da",
+  "url": "https://ads.tiktok.com/resources/help/article/transition-to-san-for-existing-apps?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F91": {
+  "fid": "official-c9ac59-046c7f",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-adopt-tiktoks-updated-standard-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F92": {
+  "fid": "official-c9ac59-d97eba",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-adopt-tiktoks-updated-standard-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F93": {
+  "fid": "official-23633f-2587b2",
+  "url": "https://ads.tiktok.com/business/vi/inspiration/neonail-tiktok-success-story",
+  "tier": "M",
+  "src": "own"
+ },
+ "F94": {
+  "fid": "official-23633f-0c9829",
+  "url": "https://ads.tiktok.com/business/vi/inspiration/neonail-tiktok-success-story",
+  "tier": "M",
+  "src": "own"
+ },
+ "F95": {
+  "fid": "official-f8ad32-dc8ad2",
+  "url": "https://ads.tiktok.com/resources/help/article/gmv-max-migration-tiktok-shop-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F96": {
+  "fid": "official-008a7c-cb383b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F97": {
+  "fid": "official-916141-55f1ba",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-optimization-considerations-ios14?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F98": {
+  "fid": "official-be2e95-e4860a",
+  "url": "https://ads.tiktok.com/resources/help/article/about-split-testing-in-experiment-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F99": {
+  "fid": "official-d3b8e3-34db49",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-web-data-connections?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F100": {
+  "fid": "official-6c022f-f37fa8",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-and-access-tiktok-pixel-id?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F101": {
+  "fid": "official-52f41d-086a99",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F102": {
+  "fid": "official-791f47-deee1e",
+  "url": "https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F103": {
+  "fid": "t03-20261216-02",
+  "url": "https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F104": {
+  "fid": "t03-20261216-01",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-adobe-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F105": {
+  "fid": "official-333881-73084a",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-adobe-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F106": {
+  "fid": "official-791f47-705ae2",
+  "url": "https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F107": {
+  "fid": "official-63951a-ff4b6f",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-pixel-helper-2.0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F108": {
+  "fid": "official-bdfdd1-223a4e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-promote-a-website-using-value-based-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F109": {
+  "fid": "official-07070f-bd2840",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F110": {
+  "fid": "official-07070f-274e16",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F111": {
+  "fid": "official-60fcc2-e3c62f",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-increasing-catalog-event-match-rates?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F112": {
+  "fid": "official-d606c5-9cefd4",
+  "url": "https://ads.tiktok.com/resources/help/article/about-event-builder-2?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F113": {
+  "fid": "official-231fe0-a42483",
+  "url": "https://ads.tiktok.com/resources/help/article/create-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F114": {
+  "fid": "official-acb7ff-85a5d0",
+  "url": "https://ads.tiktok.com/resources/help/article/data-sharing-tiktok-app-shopify?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F115": {
+  "fid": "official-83c2ba-c2323c",
+  "url": "https://ads.tiktok.com/resources/help/article/data-sharing-tiktok-pixel-partners?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F116": {
+  "fid": "official-83c2ba-fe305f",
+  "url": "https://ads.tiktok.com/resources/help/article/data-sharing-tiktok-pixel-partners?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F117": {
+  "fid": "official-07070f-07f98a",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F118": {
+  "fid": "official-3ec8a9-cd50db",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-website-sales-destination?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F119": {
+  "fid": "official-05e51e-a05823",
+  "url": "https://ads.tiktok.com/resources/help/article/gmv-max-guidelines?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F120": {
+  "fid": "official-bae5b2-0646be",
+  "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F121": {
+  "fid": "official-acceef-4fe521",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-evaluate-the-performance-of-product-gmv-max?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F122": {
+  "fid": "official-acceef-038913",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-evaluate-the-performance-of-product-gmv-max?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F123": {
+  "fid": "official-a79ddd-fd0129",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-catalog-ads-for-your-amazon-product-set?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F124": {
+  "fid": "official-a79ddd-fbf1f4",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-catalog-ads-for-your-amazon-product-set?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F125": {
+  "fid": "official-a79ddd-27b2c3",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-catalog-ads-for-your-amazon-product-set?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F126": {
+  "fid": "official-07070f-7a090e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F127": {
+  "fid": "official-07070f-18a48d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F128": {
+  "fid": "official-d34909-fb3e89",
+  "url": "https://ads.tiktok.com/resources/help/article/about-catalog-event-match-rates?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F129": {
+  "fid": "official-60fcc2-e44ddd",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-increasing-catalog-event-match-rates?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F130": {
+  "fid": "official-07070f-0eb0ac",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F131": {
+  "fid": "official-a2d614-25532a",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-video-shopping-ads-with-tiktok-shop?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F132": {
+  "fid": "official-56b47e-543177",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-video-shopping-ads-catalog?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F133": {
+  "fid": "official-f49fb3-ca857d",
+  "url": "https://ads.tiktok.com/resources/help/article/temporay_slug?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F134": {
+  "fid": "official-9491c3-3dfbc0",
+  "url": "https://ads.tiktok.com/resources/help/article/value-based-optimization-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F135": {
+  "fid": "official-f49fb3-a567ee",
+  "url": "https://ads.tiktok.com/resources/help/article/temporay_slug?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F136": {
+  "fid": "official-e65f62-a97c06",
+  "url": "https://ads.tiktok.com/resources/help/article/about-high-cpa?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F137": {
+  "fid": "official-abdbf6-078567",
+  "url": "https://ads.tiktok.com/resources/help/article/available-value-based-optimization-bidding-strategies-compared?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F138": {
+  "fid": "official-197bc0-dca133",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-promotion-campaign-settings-toggle?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F139": {
+  "fid": "official-197bc0-c5d087",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-promotion-campaign-settings-toggle?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F140": {
+  "fid": "official-1afe34-2dc528",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F141": {
+  "fid": "official-aed8dc-39aa70",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F142": {
+  "fid": "official-faf5d4-b7c4c6",
+  "url": "https://ads.tiktok.com/resources/help/article/about-stabilized-cpa-delivery?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F143": {
+  "fid": "official-bf9ef2-ec98f4",
+  "url": "https://ads.tiktok.com/resources/help/article/hybrid-bidding-for-performance-auction?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F144": {
+  "fid": "official-52f41d-2235ef",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F145": {
+  "fid": "official-52f41d-d71b81",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F146": {
+  "fid": "official-06b8c8-720490",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-streaming-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F147": {
+  "fid": "official-a87d96-69f39b",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-app-retargeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F148": {
+  "fid": "official-ca56b4-ac906f",
+  "url": "https://ads.tiktok.com/resources/help/article/auction-ads-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F149": {
+  "fid": "official-b9292f-1b0716",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-budget-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F150": {
+  "fid": "official-d60655-6dcc11",
+  "url": "https://ads.tiktok.com/resources/help/article/about-daily-budgets?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F151": {
+  "fid": "official-438961-420890",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F152": {
+  "fid": "official-438961-407a9b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F153": {
+  "fid": "official-438961-1f7d2e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F154": {
+  "fid": "official-438961-68ae34",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F155": {
+  "fid": "official-40100d-63045e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-a-daily-budget-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F156": {
+  "fid": "official-fea034-cbb412",
+  "url": "https://ads.tiktok.com/resources/help/article/about-dynamic-daily-budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F157": {
+  "fid": "official-0eb208-f430ad",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-use-budget-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F158": {
+  "fid": "official-0eb208-bc48ca",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-use-budget-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F159": {
+  "fid": "official-ae127f-81b20f",
+  "url": "https://ads.tiktok.com/resources/help/article/budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F160": {
+  "fid": "official-ae127f-273c58",
+  "url": "https://ads.tiktok.com/resources/help/article/budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F161": {
+  "fid": "official-ae127f-04a4a3",
+  "url": "https://ads.tiktok.com/resources/help/article/budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F162": {
+  "fid": "official-52f41d-04bac1",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F163": {
+  "fid": "official-56b47e-fd0129",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-video-shopping-ads-catalog?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F164": {
+  "fid": "official-76ff3d-279d89",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F165": {
+  "fid": "official-79048f-9b867d",
+  "url": "https://ads.tiktok.com/business/en/blog/geo-multiple-language-test-1",
+  "tier": "M",
+  "src": "own"
+ },
+ "F166": {
+  "fid": "official-79048f-293f8b",
+  "url": "https://ads.tiktok.com/business/en/blog/geo-multiple-language-test-1",
+  "tier": "M",
+  "src": "own"
+ },
+ "F167": {
+  "fid": "official-090836-f079ff",
+  "url": "https://ads.tiktok.com/resources/help/article/manage-custom-audience?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F168": {
+  "fid": "official-7a5f11-1f3a3d",
+  "url": "https://ads.tiktok.com/resources/help/article/custom-audiences?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F169": {
+  "fid": "practitioner-c54812-f02748",
+  "url": "https://www.adcore.com/blog/tiktok-ads-targeting-broad-interest-lookalike/",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F170": {
+  "fid": "official-446b2d-ea9d80",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-pixel-activations-not-showing-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F171": {
+  "fid": "official-fda13f-18a3e4",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-pixel-signal-postback?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F172": {
+  "fid": "official-3e5768-199ff7",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-blotout-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F173": {
+  "fid": "official-498039-36b31c",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-events-and-parameters?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F174": {
+  "fid": "official-6553c0-c75f5f",
+  "url": "https://ads.tiktok.com/resources/help/article/web-diagnostics?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F175": {
+  "fid": "official-791f47-41f434",
+  "url": "https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F176": {
+  "fid": "official-3e5768-d24e2c",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-blotout-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F177": {
+  "fid": "official-ad6c11-8c4dbd",
+  "url": "https://ads.tiktok.com/resources/help/article/about-engaged-view-through-attribution?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F178": {
+  "fid": "official-7b24ce-2868e1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-attribution-windows-at-the-ad-group-level?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F179": {
+  "fid": "official-bfeb42-19a439",
+  "url": "https://ads.tiktok.com/resources/help/article/attribution-settings-at-the-ad-group-level?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F180": {
+  "fid": "official-bfeb42-d9cc74",
+  "url": "https://ads.tiktok.com/resources/help/article/attribution-settings-at-the-ad-group-level?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F181": {
+  "fid": "official-276ea3-5280d1",
+  "url": "https://ads.tiktok.com/resources/help/article/conversion-discrepancies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F182": {
+  "fid": "official-6d91e7-1c35e6",
+  "url": "https://ads.tiktok.com/resources/help/article/about-business-verification?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F183": {
+  "fid": "official-613f8c-71cdb4",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-a-product-gmv-max-campaign-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F184": {
+  "fid": "official-73fcdb-6d78c2",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-product-gmv-max-ads-in-seller-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F185": {
+  "fid": "official-613f8c-ad7e6c",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-a-product-gmv-max-campaign-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F186": {
+  "fid": "official-569e44-0e3423",
+  "url": "https://ads.tiktok.com/resources/help/article/troubleshoot-account-settings-for-gmv-max-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F187": {
+  "fid": "official-0d184b-afbda3",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-a-live-gmv-max-campaign-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F188": {
+  "fid": "official-05e51e-1d16ab",
+  "url": "https://ads.tiktok.com/resources/help/article/gmv-max-guidelines?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F189": {
+  "fid": "official-05e51e-d9a7b9",
+  "url": "https://ads.tiktok.com/resources/help/article/gmv-max-guidelines?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F190": {
+  "fid": "official-00f789-7710ea",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-a-shop-ads-campaign-with-maximize-net-sales?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F191": {
+  "fid": "official-c6a40c-7598a4",
+  "url": "https://ads.tiktok.com/resources/help/article/troubleshoot-your-live-gmv-max-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F192": {
+  "fid": "official-0ccd29-ae4e6b",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-product-gmv-max?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F193": {
+  "fid": "official-0ccd29-15f72d",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-product-gmv-max?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F194": {
+  "fid": "official-8c04a9-fbd7bd",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-max-delivery-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F195": {
+  "fid": "official-acceef-11f5ba",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-evaluate-the-performance-of-product-gmv-max?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F196": {
+  "fid": "official-ca3379-d39172",
+  "url": "https://ads.tiktok.com/resources/help/article/about-roi-protection-for-gmv-max-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F197": {
+  "fid": "official-ca3379-466496",
+  "url": "https://ads.tiktok.com/resources/help/article/about-roi-protection-for-gmv-max-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F198": {
+  "fid": "official-96ff3e-4e4310",
+  "url": "https://ads.tiktok.com/resources/help/article/about-business-registration?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F199": {
+  "fid": "official-96ff3e-0105ac",
+  "url": "https://ads.tiktok.com/resources/help/article/about-business-registration?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F200": {
+  "fid": "official-af4f55-26396d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-tiktok-account-entitlements?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F201": {
+  "fid": "official-c30c46-164923",
+  "url": "https://ads.tiktok.com/resources/help/article/navigate-auto-message-business-accounts?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F202": {
+  "fid": "official-6acd5a-c13897",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-auto-messages-for-business-accounts?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F203": {
+  "fid": "official-b671ff-5c7eeb",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-use-smart-lead-creation-for-business-accounts?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F204": {
+  "fid": "official-582b27-0b763e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-mandatory-business-verification-for-businesses?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F205": {
+  "fid": "official-582b27-e1c5bf",
+  "url": "https://ads.tiktok.com/resources/help/article/about-mandatory-business-verification-for-businesses?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F206": {
+  "fid": "official-6d91e7-776652",
+  "url": "https://ads.tiktok.com/resources/help/article/about-business-verification?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F207": {
+  "fid": "official-673e2e-f9c458",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-custom-disclaimer-in-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F208": {
+  "fid": "official-d389df-c1ff72",
+  "url": "https://ads.tiktok.com/resources/help/article/about-leads-data-security?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F209": {
+  "fid": "official-5c0a18-e20249",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-blank-form-template?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F210": {
+  "fid": "official-4b0118-861411",
+  "url": "https://ads.tiktok.com/resources/help/article/build-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F211": {
+  "fid": "official-d389df-d1924e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-leads-data-security?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F212": {
+  "fid": "official-d31cbc-c6a59e",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-ad-format-and-functionality?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F213": {
+  "fid": "official-641405-6d429a",
+  "url": "https://ads.tiktok.com/resources/help/article/lead-generation-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F214": {
+  "fid": "official-641405-3fb9fd",
+  "url": "https://ads.tiktok.com/resources/help/article/lead-generation-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F215": {
+  "fid": "official-e41fcf-b96d9b",
+  "url": "https://ads.tiktok.com/resources/help/article/appendix-to-terms-and-conditions-of-new-advertiser-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F216": {
+  "fid": "official-b85bca-581a33",
+  "url": "https://ads.tiktok.com/resources/help/article/access-leads-data-in-leads-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F217": {
+  "fid": "official-ff7299-c1404b",
+  "url": "https://ads.tiktok.com/resources/help/article/set-up-a-lead-generation-campaign-with-website-form-conversion?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F218": {
+  "fid": "official-073633-294932",
+  "url": "https://ads.tiktok.com/resources/help/article/about-multiple-location-selection?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F219": {
+  "fid": "official-c436be-263520",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-multiple-location-selection?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F220": {
+  "fid": "official-ff7299-3511f6",
+  "url": "https://ads.tiktok.com/resources/help/article/set-up-a-lead-generation-campaign-with-website-form-conversion?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F221": {
+  "fid": "official-4b0118-7dd052",
+  "url": "https://ads.tiktok.com/resources/help/article/build-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F222": {
+  "fid": "official-4b0118-c59f57",
+  "url": "https://ads.tiktok.com/resources/help/article/build-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F223": {
+  "fid": "official-7ea17e-358180",
+  "url": "https://ads.tiktok.com/resources/help/article/create-a-question-card?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F224": {
+  "fid": "official-85aae1-43907c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-instant-form-question-types-and-settings?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F225": {
+  "fid": "official-85aae1-98bea6",
+  "url": "https://ads.tiktok.com/resources/help/article/about-instant-form-question-types-and-settings?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F226": {
+  "fid": "official-85aae1-8f5884",
+  "url": "https://ads.tiktok.com/resources/help/article/about-instant-form-question-types-and-settings?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F227": {
+  "fid": "official-62c297-9a1ed3",
+  "url": "https://ads.tiktok.com/resources/help/article/about-phone-number-verification-for-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F228": {
+  "fid": "official-62c297-8f47fa",
+  "url": "https://ads.tiktok.com/resources/help/article/about-phone-number-verification-for-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F229": {
+  "fid": "official-62c297-e86c06",
+  "url": "https://ads.tiktok.com/resources/help/article/about-phone-number-verification-for-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F230": {
+  "fid": "official-62c297-272884",
+  "url": "https://ads.tiktok.com/resources/help/article/about-phone-number-verification-for-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F231": {
+  "fid": "official-62c297-fda5b1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-phone-number-verification-for-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F232": {
+  "fid": "official-0df144-ca5996",
+  "url": "https://www.tiktok.com/business/en-SG/inspiration/nurraysa",
+  "tier": "M",
+  "src": "own"
+ },
+ "F233": {
+  "fid": "official-0df144-a24462",
+  "url": "https://www.tiktok.com/business/en-SG/inspiration/nurraysa",
+  "tier": "M",
+  "src": "own"
+ },
+ "F234": {
+  "fid": "official-60bfc9-c178a3",
+  "url": "https://ads.tiktok.com/resources/help/article/update-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F235": {
+  "fid": "official-4b0118-a1270a",
+  "url": "https://ads.tiktok.com/resources/help/article/build-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F236": {
+  "fid": "official-bba72c-3c9dde",
+  "url": "https://ads.tiktok.com/resources/help/article/lead-generation-faq?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F237": {
+  "fid": "official-be2e95-b946f1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-split-testing-in-experiment-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F238": {
+  "fid": "official-5c8571-9534e6",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-lead-generation-with-constant-contact?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F239": {
+  "fid": "official-a53705-35df3d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-one-click-crm-integration-for-google-sheets?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F240": {
+  "fid": "official-77f443-c9bbad",
+  "url": "https://ads.tiktok.com/resources/help/article/manage-and-download-collected-leads-from-lead-generation?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F241": {
+  "fid": "official-77f443-6fe48c",
+  "url": "https://ads.tiktok.com/resources/help/article/manage-and-download-collected-leads-from-lead-generation?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F242": {
+  "fid": "official-7ea17e-b95ef5",
+  "url": "https://ads.tiktok.com/resources/help/article/create-a-question-card?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F243": {
+  "fid": "official-4b0118-c1ce79",
+  "url": "https://ads.tiktok.com/resources/help/article/build-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F244": {
+  "fid": "official-e63f6b-68b757",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F245": {
+  "fid": "official-2db1f2-e67f4b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization-and-crm-signal-postback?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F246": {
+  "fid": "official-e27ec2-15e7b7",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-an-ad-in-tiktok-ads-manager-for-new-advertisers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F247": {
+  "fid": "official-08afce-6e60c2",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F248": {
+  "fid": "official-08afce-a124c1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F249": {
+  "fid": "official-08afce-032f9c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F250": {
+  "fid": "official-08afce-88a99d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F251": {
+  "fid": "official-4718e6-66452f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F252": {
+  "fid": "official-587d71-e242ac",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-csv?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F253": {
+  "fid": "official-2db1f2-32a0b0",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization-and-crm-signal-postback?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F254": {
+  "fid": "official-2db1f2-61eaa7",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization-and-crm-signal-postback?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F255": {
+  "fid": "official-587d71-9e4f8a",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-csv?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F256": {
+  "fid": "official-2db1f2-200a1b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization-and-crm-signal-postback?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F257": {
+  "fid": "official-587d71-7f97fa",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-csv?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F258": {
+  "fid": "official-6afa89-e29a66",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-events-api?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F259": {
+  "fid": "official-2db1f2-63bc16",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization-and-crm-signal-postback?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F260": {
+  "fid": "official-587d71-b346ca",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-csv?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F261": {
+  "fid": "official-77b8dc-7296d2",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-postback-for-lead-quality-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F262": {
+  "fid": "official-77b8dc-ca2947",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-postback-for-lead-quality-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F263": {
+  "fid": "official-2db1f2-1d31ec",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lead-quality-optimization-and-crm-signal-postback?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F264": {
+  "fid": "official-b0076c-086c6f",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-map-crm-events-to-standard-events-in-tiktok-events-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F265": {
+  "fid": "official-08afce-3080cc",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F266": {
+  "fid": "official-68a808-af89d1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F267": {
+  "fid": "official-0c473b-d674d2",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F268": {
+  "fid": "official-0c473b-eb89b3",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F269": {
+  "fid": "official-0c473b-9d2968",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F270": {
+  "fid": "official-641405-5a5bbd",
+  "url": "https://ads.tiktok.com/resources/help/article/lead-generation-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F271": {
+  "fid": "official-0c473b-3cc7e4",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F272": {
+  "fid": "official-0c473b-c6fa82",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F273": {
+  "fid": "official-0c473b-641e42",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F274": {
+  "fid": "official-0c473b-10efde",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F275": {
+  "fid": "official-0c473b-3d1618",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F276": {
+  "fid": "official-641405-58538b",
+  "url": "https://ads.tiktok.com/resources/help/article/lead-generation-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F277": {
+  "fid": "official-0c473b-ac2db5",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F278": {
+  "fid": "official-a5f36c-0e280e",
+  "url": "https://ads.tiktok.com/resources/help/article/eea-ch-uk-market-audience-size-threshold-for-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F279": {
+  "fid": "official-a5f36c-9ad19e",
+  "url": "https://ads.tiktok.com/resources/help/article/eea-ch-uk-market-audience-size-threshold-for-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F280": {
+  "fid": "official-b85bca-d4d7e6",
+  "url": "https://ads.tiktok.com/resources/help/article/access-leads-data-in-leads-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F281": {
+  "fid": "official-d389df-aaa9e1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-leads-data-security?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F282": {
+  "fid": "official-2966d9-46ef36",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-edit-your-crm-integration-settings?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F283": {
+  "fid": "official-a53705-26d244",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-one-click-crm-integration-for-google-sheets?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F284": {
+  "fid": "official-99337d-7127f1",
+  "url": "https://ads.tiktok.com/resources/help/article/integrate-tiktok-lead-generation-leadsbridge?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F285": {
+  "fid": "official-f93139-709f36",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-lead-generation-with-make?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F286": {
+  "fid": "official-587d71-be2bdf",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-csv?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F287": {
+  "fid": "official-587d71-495957",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-csv?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F288": {
+  "fid": "official-587d71-cf2f3b",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-postback-signals-through-csv?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F289": {
+  "fid": "official-899152-ea0011",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-lead-optimization-goal?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F290": {
+  "fid": "official-673e2e-5dfdb7",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-custom-disclaimer-in-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F291": {
+  "fid": "official-4d936e-321c2a",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-lead-generation-with-klaviyo?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F292": {
+  "fid": "official-899152-12e28c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-lead-optimization-goal?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F293": {
+  "fid": "official-899152-735a86",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-lead-optimization-goal?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F294": {
+  "fid": "official-5c67e4-e5c92c",
+  "url": "https://ads.tiktok.com/resources/help/article/set-up-app-attribution-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F295": {
+  "fid": "official-144dee-2ad0e9",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F296": {
+  "fid": "official-144dee-c5b18a",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F297": {
+  "fid": "official-144dee-8e81eb",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F298": {
+  "fid": "official-361619-ef6652",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-switch-mmps-on-tiktok-events-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F299": {
+  "fid": "official-5c67e4-3d1f85",
+  "url": "https://ads.tiktok.com/resources/help/article/set-up-app-attribution-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F300": {
+  "fid": "official-560ecd-9f9008",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-turn-on-unattributed-events-in-adjust?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F301": {
+  "fid": "official-4895bd-f5a735",
+  "url": "https://ads.tiktok.com/resources/help/article/enable-unattributed-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F302": {
+  "fid": "official-4895bd-cef403",
+  "url": "https://ads.tiktok.com/resources/help/article/enable-unattributed-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F303": {
+  "fid": "official-4895bd-ef0756",
+  "url": "https://ads.tiktok.com/resources/help/article/enable-unattributed-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F304": {
+  "fid": "official-04c32f-e6044a",
+  "url": "https://ads.tiktok.com/resources/help/article/mobile-measurement-partner-mmp-tracking?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F305": {
+  "fid": "official-008a7c-6a0dba",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F306": {
+  "fid": "official-008a7c-a2713c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F307": {
+  "fid": "official-b8936c-9d37d6",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-the-loan-approval-in-app-event?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F308": {
+  "fid": "official-5a2d16-9c0c4a",
+  "url": "https://ads.tiktok.com/resources/help/article/about-campaign-objectives-for-ios-14-5?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F309": {
+  "fid": "official-008a55-9d4285",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-check-ios-14-dedicated-campaign-availability?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F310": {
+  "fid": "official-269a51-08172b",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-an-ios-14-5-dedicated-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F311": {
+  "fid": "official-269a51-f0a1a3",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-an-ios-14-5-dedicated-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F312": {
+  "fid": "official-5a2d16-ad15fb",
+  "url": "https://ads.tiktok.com/resources/help/article/about-campaign-objectives-for-ios-14-5?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F313": {
+  "fid": "official-916141-ff9c44",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-optimization-considerations-ios14?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F314": {
+  "fid": "official-5a2d16-a7376e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-campaign-objectives-for-ios-14-5?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F315": {
+  "fid": "official-0e742b-4fc192",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-measure-app-activity-for-non-app-promotion-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F316": {
+  "fid": "official-0e742b-82a0a5",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-measure-app-activity-for-non-app-promotion-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F317": {
+  "fid": "official-0e742b-bf38fd",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-measure-app-activity-for-non-app-promotion-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F318": {
+  "fid": "official-5a2d16-422f09",
+  "url": "https://ads.tiktok.com/resources/help/article/about-campaign-objectives-for-ios-14-5?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F319": {
+  "fid": "official-444dd2-208080",
+  "url": "https://ads.tiktok.com/resources/help/article/performance-reporting-considerations-ios14-dedicated-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F320": {
+  "fid": "official-444dd2-1cfce8",
+  "url": "https://ads.tiktok.com/resources/help/article/performance-reporting-considerations-ios14-dedicated-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F321": {
+  "fid": "official-2100f5-891acc",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F322": {
+  "fid": "official-a73d0a-bdee55",
+  "url": "https://ads.tiktok.com/resources/help/article/all-supported-in-app-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F323": {
+  "fid": "official-916141-6231da",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-optimization-considerations-ios14?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F324": {
+  "fid": "official-2100f5-a42a51",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F325": {
+  "fid": "official-62ddd3-5aefcb",
+  "url": "https://ads.tiktok.com/resources/help/article/revenue-currency-postback-for-purchase-event?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F326": {
+  "fid": "official-8d3f9f-600a76",
+  "url": "https://ads.tiktok.com/resources/help/article/available-optimization-objectives?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F327": {
+  "fid": "official-a14271-aeebec",
+  "url": "https://ads.tiktok.com/resources/help/article/value-based-optimization-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F328": {
+  "fid": "official-578161-bb48bd",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-custom-events-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F329": {
+  "fid": "official-cf60cf-433806",
+  "url": "https://ads.tiktok.com/resources/help/article/about-custom-event-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F330": {
+  "fid": "official-8c49ae-22dd3f",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-promote-an-app-using-value-based-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F331": {
+  "fid": "official-8c49ae-c4ed0a",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-promote-an-app-using-value-based-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F332": {
+  "fid": "official-2100f5-4bdea1",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F333": {
+  "fid": "official-f49fb3-e8f821",
+  "url": "https://ads.tiktok.com/resources/help/article/temporay_slug?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F334": {
+  "fid": "official-1b58f0-13d1e5",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F335": {
+  "fid": "official-1b58f0-3dff86",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F336": {
+  "fid": "official-916141-3a3df3",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-optimization-considerations-ios14?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F337": {
+  "fid": "official-1b58f0-827577",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F338": {
+  "fid": "official-1b58f0-8d5edd",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F339": {
+  "fid": "official-b9292f-178635",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-budget-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F340": {
+  "fid": "official-871d97-fe77b2",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-transition-to-skan-4-0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F341": {
+  "fid": "official-2100f5-8249ae",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F342": {
+  "fid": "official-b23d8b-36b829",
+  "url": "https://ads.tiktok.com/resources/help/article/available-recommendations?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F343": {
+  "fid": "official-562d27-93350c",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-playable-ads-on-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F344": {
+  "fid": "official-3e0219-803f8d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-deferred-deeplinks?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F345": {
+  "fid": "official-562d27-ed66b2",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-playable-ads-on-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F346": {
+  "fid": "official-233aa7-c5f70d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-activate-retargeting-in-events-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F347": {
+  "fid": "official-a87d96-b9c765",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-app-retargeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F348": {
+  "fid": "official-5c9b29-e62c68",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F349": {
+  "fid": "official-5c9b29-bdf9ff",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F350": {
+  "fid": "official-5c9b29-3a6fb7",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F351": {
+  "fid": "official-62ddd3-3b61b9",
+  "url": "https://ads.tiktok.com/resources/help/article/revenue-currency-postback-for-purchase-event?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F352": {
+  "fid": "official-331dbe-afe273",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-setting-up-appsflyer-and-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F353": {
+  "fid": "official-2fe820-08d289",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-tiktoks-self-attributing-network?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F354": {
+  "fid": "official-871d97-dedec1",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-transition-to-skan-4-0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F355": {
+  "fid": "official-871d97-88043f",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-transition-to-skan-4-0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F356": {
+  "fid": "official-871d97-ed5cbe",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-transition-to-skan-4-0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F357": {
+  "fid": "official-5c9b29-875ebb",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F358": {
+  "fid": "official-5c9b29-4597fd",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-app-events-sdk?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F359": {
+  "fid": "official-bfeb42-7bef7e",
+  "url": "https://ads.tiktok.com/resources/help/article/attribution-settings-at-the-ad-group-level?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F360": {
+  "fid": "official-6d367c-f709e6",
+  "url": "https://ads.tiktok.com/resources/help/article/view-manage-app-data-events-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F361": {
+  "fid": "official-331dbe-f0334a",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-setting-up-appsflyer-and-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F362": {
+  "fid": "official-331dbe-6105ea",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-setting-up-appsflyer-and-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F363": {
+  "fid": "official-0aaf41-adf669",
+  "url": "https://ads.tiktok.com/resources/help/article/commonly-asked-questions-in-app-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F364": {
+  "fid": "official-2100f5-f1f6bd",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F365": {
+  "fid": "official-916141-aa3e88",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-optimization-considerations-ios14?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F366": {
+  "fid": "official-39911d-29aa71",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-instant-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F367": {
+  "fid": "official-b93181-f9bf8e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-update-your-tiktok-direct-message-permission-for-tiktok-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F368": {
+  "fid": "official-c30c46-751503",
+  "url": "https://ads.tiktok.com/resources/help/article/navigate-auto-message-business-accounts?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F369": {
+  "fid": "official-0e6d29-2e342d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-tiktok-lead-genie?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F370": {
+  "fid": "official-14174c-60709c",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-direct-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F371": {
+  "fid": "official-14174c-996d9e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-direct-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F372": {
+  "fid": "official-c58456-c72a94",
+  "url": "https://ads.tiktok.com/resources/help/article/about-message-management-tools?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F373": {
+  "fid": "official-39911d-6a3245",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-instant-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F374": {
+  "fid": "official-39911d-4f0bf7",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-instant-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F375": {
+  "fid": "official-645aa9-0ed395",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-promote-for-other-messaging-apps?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F376": {
+  "fid": "official-39911d-d17ea3",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-instant-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F377": {
+  "fid": "official-5c17b7-6a1457",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-call-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F378": {
+  "fid": "official-5c17b7-b260da",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-call-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F379": {
+  "fid": "official-3dc504-cbba8b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-optimization-location?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F380": {
+  "fid": "official-14174c-0f4cfc",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-direct-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F381": {
+  "fid": "official-899152-edfd92",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-lead-optimization-goal?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F382": {
+  "fid": "official-899152-170b73",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-lead-optimization-goal?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F383": {
+  "fid": "official-073633-eed5df",
+  "url": "https://ads.tiktok.com/resources/help/article/about-multiple-location-selection?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F384": {
+  "fid": "official-39911d-cc45eb",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-instant-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F385": {
+  "fid": "official-39911d-91e12b",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-instant-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F386": {
+  "fid": "official-e63f6b-d691f8",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F387": {
+  "fid": "official-5c17b7-11ef0e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-call-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F388": {
+  "fid": "official-08afce-1429ef",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F389": {
+  "fid": "official-8bdf79-7ecbf1",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-hightouch-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F390": {
+  "fid": "official-24ee60-c9bc19",
+  "url": "https://ads.tiktok.com/resources/help/article/about-events-api-for-offline?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F391": {
+  "fid": "official-24ee60-ac6d95",
+  "url": "https://ads.tiktok.com/resources/help/article/about-events-api-for-offline?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F392": {
+  "fid": "official-24ee60-28dbe4",
+  "url": "https://ads.tiktok.com/resources/help/article/about-events-api-for-offline?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F393": {
+  "fid": "official-899152-69462f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-lead-optimization-goal?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F394": {
+  "fid": "official-5af1fa-9020da",
+  "url": "https://ads.tiktok.com/resources/help/article/about-tiktok-messaging-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F395": {
+  "fid": "official-96ff3e-f3896d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-business-registration?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F396": {
+  "fid": "official-ca56b4-64884d",
+  "url": "https://ads.tiktok.com/resources/help/article/auction-ads-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F397": {
+  "fid": "official-f863c9-6f5f95",
+  "url": "https://ads.tiktok.com/resources/help/article/about-dynamic-smart-plus-campaign-quota?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F398": {
+  "fid": "official-12806a-f2e76f",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-account-management-for-ios-14-5?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F399": {
+  "fid": "official-12806a-73acb2",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-account-management-for-ios-14-5?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F400": {
+  "fid": "official-a2d614-34dbf6",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-video-shopping-ads-with-tiktok-shop?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F401": {
+  "fid": "official-05e51e-df0d2a",
+  "url": "https://ads.tiktok.com/resources/help/article/gmv-max-guidelines?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F402": {
+  "fid": "official-73fcdb-7b17f5",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-product-gmv-max-ads-in-seller-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F403": {
+  "fid": "official-73fcdb-ad9fe4",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-product-gmv-max-ads-in-seller-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F404": {
+  "fid": "official-d66ea5-3b2ff7",
+  "url": "https://ads.tiktok.com/resources/help/article/account-structure-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F405": {
+  "fid": "official-d66ea5-1afa03",
+  "url": "https://ads.tiktok.com/resources/help/article/account-structure-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F406": {
+  "fid": "official-d66ea5-4fb5a8",
+  "url": "https://ads.tiktok.com/resources/help/article/account-structure-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F407": {
+  "fid": "official-d66ea5-1ea6e6",
+  "url": "https://ads.tiktok.com/resources/help/article/account-structure-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F408": {
+  "fid": "official-b9292f-cb0cb3",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-budget-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F409": {
+  "fid": "official-6c3c0b-576b51",
+  "url": "https://ads.tiktok.com/resources/help/article/audience-sharing-under-business-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F410": {
+  "fid": "official-d61252-945123",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-share-audiences-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F411": {
+  "fid": "official-73e866-9c7102",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-a-campaign-in-the-upgraded-smart-experience?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F412": {
+  "fid": "official-487005-f4a1f7",
+  "url": "https://ads.tiktok.com/resources/help/article/shared-audience?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F413": {
+  "fid": "official-b9292f-e1d1af",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-budget-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F414": {
+  "fid": "official-fea034-009b3d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-dynamic-daily-budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F415": {
+  "fid": "official-438961-5df643",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F416": {
+  "fid": "official-438961-2fd180",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F417": {
+  "fid": "official-438961-c36e5f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F418": {
+  "fid": "official-438961-e38374",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F419": {
+  "fid": "official-438961-7b5574",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-auto-budget-increase-cost-cap-minimum-roas-target-roas?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F420": {
+  "fid": "official-6b51e2-2cfdbd",
+  "url": "https://ads.tiktok.com/resources/help/article/about-safe-budget-boost?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F421": {
+  "fid": "official-7b5ddb-316744",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-safe-budget-boost?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F422": {
+  "fid": "official-6b51e2-9821eb",
+  "url": "https://ads.tiktok.com/resources/help/article/about-safe-budget-boost?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F423": {
+  "fid": "official-6922e2-1a626e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-bid-protection-for-maximum-results-safe-budget-boost?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F424": {
+  "fid": "official-6b51e2-24d21d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-safe-budget-boost?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F425": {
+  "fid": "official-a7c0c2-3264cc",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-lead-generation?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F426": {
+  "fid": "official-d7900b-3264cc",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F427": {
+  "fid": "official-c9e8f9-29bcdb",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F428": {
+  "fid": "official-c9e8f9-a397b1",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F429": {
+  "fid": "official-c9e8f9-5c1b40",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F430": {
+  "fid": "official-19dc22-13b5ab",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-a-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F431": {
+  "fid": "official-ad8d63-d154f4",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-copy-an-ad-group-from-an-ios-14-5-dedicated-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F432": {
+  "fid": "official-146e61-d7b860",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-set-up?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F433": {
+  "fid": "official-19dc22-bac3bd",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-a-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F434": {
+  "fid": "official-d811ce-dd0d3e",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-copy-an-ad-from-an-ios-14-5-dedicated-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F435": {
+  "fid": "official-8ef387-4e4887",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-ad?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F436": {
+  "fid": "official-c9e8f9-66b11d",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F437": {
+  "fid": "official-f863c9-00fbc9",
+  "url": "https://ads.tiktok.com/resources/help/article/about-dynamic-smart-plus-campaign-quota?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F438": {
+  "fid": "official-6c3658-a953b5",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F439": {
+  "fid": "official-6c3658-7cd929",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F440": {
+  "fid": "official-12806a-5c884f",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-account-management-for-ios-14-5?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F441": {
+  "fid": "official-f863c9-128eef",
+  "url": "https://ads.tiktok.com/resources/help/article/about-dynamic-smart-plus-campaign-quota?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F442": {
+  "fid": "official-1a1381-692f32",
+  "url": "https://ads.tiktok.com/resources/help/article/create-ad-group?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F443": {
+  "fid": "official-54508f-afc518",
+  "url": "https://ads.tiktok.com/resources/help/article/change-logs?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F444": {
+  "fid": "official-a396f9-62adc8",
+  "url": "https://ads.tiktok.com/business/en/blog/tiktok-works-does-attention-on-tiktok-translate-to-business-impact",
+  "tier": "M",
+  "src": "own"
+ },
+ "F445": {
+  "fid": "official-b06f7f-b9336c",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F446": {
+  "fid": "official-54508f-0acb27",
+  "url": "https://ads.tiktok.com/resources/help/article/change-logs?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F447": {
+  "fid": "official-5d0051-9b9c0d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-tiktok-on-wix?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F448": {
+  "fid": "official-86cb58-16f2cf",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-on-cafe24-faq?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F449": {
+  "fid": "official-581a77-51982c",
+  "url": "https://ads.tiktok.com/resources/help/article/setting-up-cost-postbacks?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F450": {
+  "fid": "official-5c8571-6406cb",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-lead-generation-with-constant-contact?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F451": {
+  "fid": "official-68998d-3dcca3",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-events-api-for-server-side-tagging-in-google-tag-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F452": {
+  "fid": "official-d2c216-b48d41",
+  "url": "https://ads.tiktok.com/resources/help/article/temp_slub_archive?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F453": {
+  "fid": "official-d60eff-0fa6e1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-tiktok-pixel-for-adobe-commerce?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F454": {
+  "fid": "official-2fa35f-1df128",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-and-view-catalog-match-rate?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F455": {
+  "fid": "official-144dee-b75bed",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-generate-a-tiktok-app-id?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F456": {
+  "fid": "official-544354-036f4e",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-tealium-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F457": {
+  "fid": "official-544354-476a96",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-tealium-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F458": {
+  "fid": "official-66d700-e0adfc",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-add-or-edit-events-event-builder-and-custom-code?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F459": {
+  "fid": "official-333881-f51a4b",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-adobe-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F460": {
+  "fid": "official-62c21d-87c2b8",
+  "url": "https://ads.tiktok.com/resources/help/article/about-data-connection-for-website-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F461": {
+  "fid": "official-446b2d-536d10",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-pixel-activations-not-showing-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F462": {
+  "fid": "official-63f211-6d4b2c",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-matching-events-with-events-api?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F463": {
+  "fid": "official-5a7a32-f77cb1",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-mparticle-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F464": {
+  "fid": "official-2fa35f-46e093",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-and-view-catalog-match-rate?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F465": {
+  "fid": "official-6ff4b2-709f36",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-integrate-tiktok-lead-generation-with-albato?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F466": {
+  "fid": "official-cf60cf-13ca16",
+  "url": "https://ads.tiktok.com/resources/help/article/about-custom-event-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F467": {
+  "fid": "official-6114fd-0d7816",
+  "url": "https://ads.tiktok.com/resources/help/article/auction-ad-campaigns-optimization-levers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F468": {
+  "fid": "official-9298f9-7501f3",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-resolve-notifications-of-potentially-prohibited-data-sharing-on-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F469": {
+  "fid": "official-9298f9-22f2ea",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-resolve-notifications-of-potentially-prohibited-data-sharing-on-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F470": {
+  "fid": "official-7685f0-291633",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-common-rejection-reasons-and-suggestions-for-verification-failures?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F471": {
+  "fid": "official-1b1775-fa1b50",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-register-a-business-account?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F472": {
+  "fid": "official-136656-245696",
+  "url": "https://ads.tiktok.com/resources/help/article/manual-payment?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F473": {
+  "fid": "official-d48584-3f443d",
+  "url": "https://ads.tiktok.com/resources/help/article/create-tiktok-ads-manager-account?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F474": {
+  "fid": "official-6d91e7-7590a0",
+  "url": "https://ads.tiktok.com/resources/help/article/about-business-verification?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F475": {
+  "fid": "official-7685f0-c1a8d4",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-common-rejection-reasons-and-suggestions-for-verification-failures?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F476": {
+  "fid": "official-2d9831-29b816",
+  "url": "https://ads.tiktok.com/resources/help/article/common-reasons-ads-fail-review?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F477": {
+  "fid": "official-2d9831-eea618",
+  "url": "https://ads.tiktok.com/resources/help/article/common-reasons-ads-fail-review?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F478": {
+  "fid": "official-2d9831-a621e4",
+  "url": "https://ads.tiktok.com/resources/help/article/common-reasons-ads-fail-review?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F479": {
+  "fid": "official-2d9831-93bc02",
+  "url": "https://ads.tiktok.com/resources/help/article/common-reasons-ads-fail-review?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F480": {
+  "fid": "official-fd2f6b-71b001",
+  "url": "https://ads.tiktok.com/resources/help/article/advertising-on-tiktok-first-things-to-note?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F481": {
+  "fid": "official-6fe0e2-325e65",
+  "url": "https://ads.tiktok.com/resources/help/article/about-budget-scheduling?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F482": {
+  "fid": "official-0c473b-82b3c6",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F483": {
+  "fid": "official-52f41d-701db6",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F484": {
+  "fid": "official-2c1906-5c8b8c",
+  "url": "https://ads.tiktok.com/resources/help/article/search-ads-reporting-and-learning-phase?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F485": {
+  "fid": "official-75dd4c-1cc6a9",
+  "url": "https://ads.tiktok.com/resources/help/article/scaling-auction-ad-spend-solutions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F486": {
+  "fid": "official-0c473b-b1b2bd",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F487": {
+  "fid": "official-a2d614-95ce9e",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-video-shopping-ads-with-tiktok-shop?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F488": {
+  "fid": "official-acf3f2-687331",
+  "url": "https://ads.tiktok.com/resources/help/article/about-spark-ads-code-error-notifications-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F489": {
+  "fid": "official-e17aa4-6f58e8",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F490": {
+  "fid": "official-df8f35-cf18e2",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-one-policies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F491": {
+  "fid": "official-1afe34-c65ec4",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F492": {
+  "fid": "official-1afe34-3df3b1",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F493": {
+  "fid": "official-b06f7f-61e38d",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F494": {
+  "fid": "official-cfcdf8-e65fc0",
+  "url": "https://ads.tiktok.com/resources/help/article/considerations-for-product-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F495": {
+  "fid": "official-43502c-4d4702",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F496": {
+  "fid": "official-43502c-66a2cd",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F497": {
+  "fid": "official-827dab-1be529",
+  "url": "https://ads.tiktok.com/resources/help/article/split-testing?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F498": {
+  "fid": "official-b714a3-4e2522",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-results?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F499": {
+  "fid": "official-7d033c-0bef1b",
+  "url": "https://ads.tiktok.com/business/library/TikTok_Smart_Plus_Playbook.pdf",
+  "tier": "M",
+  "src": "own"
+ },
+ "F500": {
+  "fid": "official-75f7f2-3389c6",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-brand-lift-studies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F501": {
+  "fid": "official-20d5ff-2ea81a",
+  "url": "https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F502": {
+  "fid": "official-827dab-c15da6",
+  "url": "https://ads.tiktok.com/resources/help/article/split-testing?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F503": {
+  "fid": "official-6fe0e2-47b77a",
+  "url": "https://ads.tiktok.com/resources/help/article/about-budget-scheduling?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F504": {
+  "fid": "official-6fe0e2-81b69b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-budget-scheduling?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F505": {
+  "fid": "official-31e5f5-c321e3",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-to-manage-your-ad-account-limit?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F506": {
+  "fid": "official-6c3658-f8d851",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F507": {
+  "fid": "official-55e6a1-597813",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F508": {
+  "fid": "official-1afe34-71f76c",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F509": {
+  "fid": "official-bdc712-a3a302",
+  "url": "https://ads.tiktok.com/resources/help/article/about-reporting-discrepancies-between-tiktok-ads-manager-and-mmps?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F510": {
+  "fid": "official-f63d75-b65201",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-optimization-checklist-troubleshooting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F511": {
+  "fid": "official-fea034-7a5ebd",
+  "url": "https://ads.tiktok.com/resources/help/article/about-dynamic-daily-budget?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F512": {
+  "fid": "official-3f80d5-787593",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-statuses-and-definitions-in-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F513": {
+  "fid": "official-3f80d5-a91024",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-statuses-and-definitions-in-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F514": {
+  "fid": "official-c2e860-cc7ee8",
+  "url": "https://ads.tiktok.com/resources/help/article/appeal-rejected-ad-with-one-click-appeal-for-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F515": {
+  "fid": "official-3f80d5-157519",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-statuses-and-definitions-in-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F516": {
+  "fid": "official-dbac50-737794",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-manually-adjust-the-balance-for-your-ad-accounts?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F517": {
+  "fid": "official-a7ceb6-2790c0",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-use-pixel-upload-with-catalogs?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F518": {
+  "fid": "official-6553c0-e23725",
+  "url": "https://ads.tiktok.com/resources/help/article/web-diagnostics?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F519": {
+  "fid": "official-6d4a21-b42950",
+  "url": "https://ads.tiktok.com/resources/help/article/about-ad-account-health-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F520": {
+  "fid": "official-6d4a21-1509a8",
+  "url": "https://ads.tiktok.com/resources/help/article/about-ad-account-health-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F521": {
+  "fid": "official-6d4a21-811796",
+  "url": "https://ads.tiktok.com/resources/help/article/about-ad-account-health-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F522": {
+  "fid": "official-e26cf7-06a278",
+  "url": "https://ads.tiktok.com/resources/help/article/create-manage-reports?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F523": {
+  "fid": "official-e26cf7-63ae7b",
+  "url": "https://ads.tiktok.com/resources/help/article/create-manage-reports?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F524": {
+  "fid": "official-f3ccdb-99e7eb",
+  "url": "https://ads.tiktok.com/resources/help/article/about-ad-assistant-diagnosis?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F525": {
+  "fid": "official-4832c2-4e6b5d",
+  "url": "https://ads.tiktok.com/resources/help/article/available-skan-4-0-features-for-your-apps-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F526": {
+  "fid": "official-0aaf41-a55c2f",
+  "url": "https://ads.tiktok.com/resources/help/article/commonly-asked-questions-in-app-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F527": {
+  "fid": "official-61a194-d40b4f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-the-attribution-window-on-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F528": {
+  "fid": "official-bdc712-5ff2d0",
+  "url": "https://ads.tiktok.com/resources/help/article/about-reporting-discrepancies-between-tiktok-ads-manager-and-mmps?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F529": {
+  "fid": "official-0aaf41-5c0534",
+  "url": "https://ads.tiktok.com/resources/help/article/commonly-asked-questions-in-app-events?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F530": {
+  "fid": "official-bdc712-a34430",
+  "url": "https://ads.tiktok.com/resources/help/article/about-reporting-discrepancies-between-tiktok-ads-manager-and-mmps?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F531": {
+  "fid": "official-e06956-69dbb2",
+  "url": "https://ads.tiktok.com/resources/help/article/account-optimization-recommendations?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F532": {
+  "fid": "official-e06956-5efa69",
+  "url": "https://ads.tiktok.com/resources/help/article/account-optimization-recommendations?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F533": {
+  "fid": "official-55e6a1-1aae01",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F534": {
+  "fid": "official-b8f2ce-374380",
+  "url": "https://ads.tiktok.com/resources/help/article/available-tiktok-billing-options?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F535": {
+  "fid": "official-c939c6-e2fbcf",
+  "url": "https://ads.tiktok.com/resources/help/article/manage-invoices-business-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F536": {
+  "fid": "official-0ce71e-c33eba",
+  "url": "https://ads.tiktok.com/resources/help/article/track-your-billing-threshold-and-bill-date-in-tiktok-business-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F537": {
+  "fid": "official-446b2d-b80f6d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-pixel-activations-not-showing-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F538": {
+  "fid": "official-1ae831-1ba8e4",
+  "url": "https://ads.tiktok.com/resources/help/article/get-started-pixel?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F539": {
+  "fid": "official-8bdf79-6b7986",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-hightouch-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F540": {
+  "fid": "official-86cb58-21d5fc",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-on-cafe24-faq?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F541": {
+  "fid": "official-d2c216-a5a841",
+  "url": "https://ads.tiktok.com/resources/help/article/temp_slub_archive?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F542": {
+  "fid": "official-3e5768-ea5499",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-blotout-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F543": {
+  "fid": "practitioner-8d5b18-68ceda",
+  "url": "https://usercentrics.com/docs/sst/tiktok/",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F544": {
+  "fid": "official-5a7a32-b7bf82",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-mparticle-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F545": {
+  "fid": "practitioner-8d5b18-28ba86",
+  "url": "https://usercentrics.com/docs/sst/tiktok/",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F546": {
+  "fid": "practitioner-d0eb70-14b227",
+  "url": "https://usercentrics.com/docs/sst/sgtm/use-cases/tiktok/",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F547": {
+  "fid": "official-55e6a1-8791d4",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F548": {
+  "fid": "official-55e6a1-f0a047",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F549": {
+  "fid": "official-55e6a1-6ff03c",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F550": {
+  "fid": "official-55e6a1-d5ce92",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F551": {
+  "fid": "official-55e6a1-22d4c3",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F552": {
+  "fid": "official-55e6a1-4c0fc9",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-catalog-product-issues-and-suggested-actions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F553": {
+  "fid": "official-1ebd3f-fd2773",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-a-high-quality-catalog?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F554": {
+  "fid": "official-07070f-ff102b",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F555": {
+  "fid": "official-d34909-873be8",
+  "url": "https://ads.tiktok.com/resources/help/article/about-catalog-event-match-rates?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F556": {
+  "fid": "official-38a14a-38f4b0",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-elevar-eapi-implementation-guide?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F557": {
+  "fid": "official-2fa35f-c01a29",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-and-view-catalog-match-rate?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F558": {
+  "fid": "official-99337d-2e2317",
+  "url": "https://ads.tiktok.com/resources/help/article/integrate-tiktok-lead-generation-leadsbridge?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F559": {
+  "fid": "official-4832c2-3503d1",
+  "url": "https://ads.tiktok.com/resources/help/article/available-skan-4-0-features-for-your-apps-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F560": {
+  "fid": "official-871d97-cd1ee8",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-transition-to-skan-4-0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F561": {
+  "fid": "official-4832c2-34fb50",
+  "url": "https://ads.tiktok.com/resources/help/article/available-skan-4-0-features-for-your-apps-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F562": {
+  "fid": "official-871d97-b97a89",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-transition-to-skan-4-0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F563": {
+  "fid": "official-4832c2-4aacef",
+  "url": "https://ads.tiktok.com/resources/help/article/available-skan-4-0-features-for-your-apps-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F564": {
+  "fid": "official-b493c6-bea259",
+  "url": "https://ads.tiktok.com/resources/help/article/view-campaign-ad-group-status?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F565": {
+  "fid": "official-b493c6-2e87d4",
+  "url": "https://ads.tiktok.com/resources/help/article/view-campaign-ad-group-status?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F566": {
+  "fid": "official-ab5599-f26c6f",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-quickly-fix-ads-with-policy-violations-after-ad-submission?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F567": {
+  "fid": "official-2d9831-c05277",
+  "url": "https://ads.tiktok.com/resources/help/article/common-reasons-ads-fail-review?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F568": {
+  "fid": "official-2d9831-68d83b",
+  "url": "https://ads.tiktok.com/resources/help/article/common-reasons-ads-fail-review?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F569": {
+  "fid": "official-42f054-eb0d24",
+  "url": "https://ads.tiktok.com/resources/help/article/protecting-minors-on-tiktok-advertising-initiatives?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F570": {
+  "fid": "official-ab5599-72f18c",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-quickly-fix-ads-with-policy-violations-after-ad-submission?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F571": {
+  "fid": "official-c2e860-98c132",
+  "url": "https://ads.tiktok.com/resources/help/article/appeal-rejected-ad-with-one-click-appeal-for-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F572": {
+  "fid": "official-c2e860-ef94f9",
+  "url": "https://ads.tiktok.com/resources/help/article/appeal-rejected-ad-with-one-click-appeal-for-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F573": {
+  "fid": "official-c2e860-17d8de",
+  "url": "https://ads.tiktok.com/resources/help/article/appeal-rejected-ad-with-one-click-appeal-for-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F574": {
+  "fid": "official-e95342-124b96",
+  "url": "https://ads.tiktok.com/resources/help/article/account-suspension-alerts?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F575": {
+  "fid": "official-3fb4dc-59808c",
+  "url": "https://ads.tiktok.com/resources/help/article/account-suspensions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F576": {
+  "fid": "official-fea6f2-b71c4f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-brand-check?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F577": {
+  "fid": "official-fb88c9-264f09",
+  "url": "https://ads.tiktok.com/resources/help/article/about-tax-id-verification?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F578": {
+  "fid": "official-cc7ad4-3f51c2",
+  "url": "https://ads.tiktok.com/resources/help/article/actor-policy?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F579": {
+  "fid": "official-3fb4dc-5f7c0c",
+  "url": "https://ads.tiktok.com/resources/help/article/account-suspensions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F580": {
+  "fid": "official-3fb4dc-b4dd4c",
+  "url": "https://ads.tiktok.com/resources/help/article/account-suspensions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F581": {
+  "fid": "official-14eda2-7a9f41",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-submit-an-account-appeal-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F582": {
+  "fid": "official-14eda2-d802d7",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-submit-an-account-appeal-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F583": {
+  "fid": "official-3fb4dc-6c9863",
+  "url": "https://ads.tiktok.com/resources/help/article/account-suspensions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F584": {
+  "fid": "official-aa8700-176d17",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-a-suspended-ad-account-on-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F585": {
+  "fid": "practitioner-d60394-93343d",
+  "url": "https://ecomdymedia.com/blog/why-your-tiktok-ad-account-gets-suspended-and-how-to-fix-it",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F586": {
+  "fid": "official-7685f0-2fd7d9",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-common-rejection-reasons-and-suggestions-for-verification-failures?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F587": {
+  "fid": "official-7685f0-584227",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-common-rejection-reasons-and-suggestions-for-verification-failures?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F588": {
+  "fid": "official-7685f0-8aade2",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-common-rejection-reasons-and-suggestions-for-verification-failures?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F589": {
+  "fid": "official-a5c3f9-dcda7d",
+  "url": "https://ads.tiktok.com/resources/help/article/troubleshooting-business-verification?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F590": {
+  "fid": "official-7685f0-e379a6",
+  "url": "https://ads.tiktok.com/resources/help/article/list-of-common-rejection-reasons-and-suggestions-for-verification-failures?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F591": {
+  "fid": "official-1b1775-fd9d1a",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-register-a-business-account?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F592": {
+  "fid": "official-582b27-11ef97",
+  "url": "https://ads.tiktok.com/resources/help/article/about-mandatory-business-verification-for-businesses?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F593": {
+  "fid": "official-36bee4-b6f696",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-unsupported-payment?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F594": {
+  "fid": "official-e80d81-a13068",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-payment-information-failure?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F595": {
+  "fid": "official-773f0d-62cec9",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-insufficient-funds?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F596": {
+  "fid": "official-773f0d-607a32",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-insufficient-funds?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F597": {
+  "fid": "official-36bee4-1dbd00",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-unsupported-payment?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F598": {
+  "fid": "official-1c979a-13946f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-transaction-related-appeals?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F599": {
+  "fid": "official-95b8a5-a99d35",
+  "url": "https://ads.tiktok.com/resources/help/article/check-for-failed-payments?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F600": {
+  "fid": "official-a396f9-40b7dd",
+  "url": "https://ads.tiktok.com/business/en/blog/tiktok-works-does-attention-on-tiktok-translate-to-business-impact",
+  "tier": "M",
+  "src": "own"
+ },
+ "F601": {
+  "fid": "official-cc4c8d-2b00ac",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-gross-revenue-optimization-for-tiktok-shop-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F602": {
+  "fid": "official-e3a93f-a04606",
+  "url": "https://ads.tiktok.com/resources/help/article/about-changes-coming-to-custom-identity?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F603": {
+  "fid": "t03-20261216-04",
+  "url": "https://ads.tiktok.com/resources/help/article/about-changes-coming-to-custom-identity?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F604": {
+  "fid": "official-acf3f2-41ce6b",
+  "url": "https://ads.tiktok.com/resources/help/article/about-spark-ads-code-error-notifications-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F605": {
+  "fid": "official-acf3f2-3018c1",
+  "url": "https://ads.tiktok.com/resources/help/article/about-spark-ads-code-error-notifications-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F606": {
+  "fid": "official-acf3f2-62266e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-spark-ads-code-error-notifications-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F607": {
+  "fid": "official-3f80d5-4b06a9",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-statuses-and-definitions-in-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F608": {
+  "fid": "official-63fcd9-e098fb",
+  "url": "https://ads.tiktok.com/resources/help/article/troubleshooting-your-commission-savings-eligibility?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F609": {
+  "fid": "official-f63d75-e15b08",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-optimization-checklist-troubleshooting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F610": {
+  "fid": "official-1a74fc-727002",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-assistant-diagnosis-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F611": {
+  "fid": "official-1a74fc-6a82ef",
+  "url": "https://ads.tiktok.com/resources/help/article/ad-assistant-diagnosis-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F612": {
+  "fid": "official-6114fd-e41aa6",
+  "url": "https://ads.tiktok.com/resources/help/article/auction-ad-campaigns-optimization-levers?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F613": {
+  "fid": "official-7b5ddb-a60b4d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-set-up-safe-budget-boost?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F614": {
+  "fid": "official-64972c-e9f203",
+  "url": "https://ads.tiktok.com/resources/help/article/about-gmv-max-auto-budget-increase?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F615": {
+  "fid": "official-717d44-9ea7ca",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-targeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F616": {
+  "fid": "official-d66ea5-fa2a9c",
+  "url": "https://ads.tiktok.com/resources/help/article/account-structure-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F617": {
+  "fid": "official-f1a839-657d9a",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F618": {
+  "fid": "official-d0b58e-f1b67c",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-events-manager-monitor-and-diagnose?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F619": {
+  "fid": "official-d95081-ae7057",
+  "url": "https://ads.tiktok.com/resources/help/article/smart-creative?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F620": {
+  "fid": "youtube-2c3bc2-d3f0e6",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F621": {
+  "fid": "practitioner-02fc75-66ece6",
+  "url": "https://agrowth.io/blogs/tiktok-ads/tiktok-learning-phase",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F622": {
+  "fid": "official-67878b-6002ec",
+  "url": "https://ads.tiktok.com/resources/help/article/avoid-suspicious-behaviors-auctions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F623": {
+  "fid": "official-be07e0-df3437",
+  "url": "https://ads.tiktok.com/resources/help/article/about-ads-metrics-in-seller-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F624": {
+  "fid": "practitioner-7b5fa6-8574fe",
+  "url": "https://tikadsuite.com/blog/tiktok-ad-placement-options.md",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F625": {
+  "fid": "official-4832c2-2df26c",
+  "url": "https://ads.tiktok.com/resources/help/article/available-skan-4-0-features-for-your-apps-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F626": {
+  "fid": "official-85d21b-a5b041",
+  "url": "https://ads.tiktok.com/resources/help/article/replace-an-attached-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F627": {
+  "fid": "official-2966d9-2642b8",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-edit-your-crm-integration-settings?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F628": {
+  "fid": "official-3e80e9-cb2a7b",
+  "url": "https://ads.tiktok.com/resources/help/article/leads-center-manage?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F629": {
+  "fid": "official-b85bca-d4355c",
+  "url": "https://ads.tiktok.com/resources/help/article/access-leads-data-in-leads-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F630": {
+  "fid": "official-62c297-525c51",
+  "url": "https://ads.tiktok.com/resources/help/article/about-phone-number-verification-for-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F631": {
+  "fid": "official-62c297-3f96df",
+  "url": "https://ads.tiktok.com/resources/help/article/about-phone-number-verification-for-instant-forms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F632": {
+  "fid": "official-d1530c-38bab3",
+  "url": "https://ads.tiktok.com/resources/help/article/edit-split-test?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F633": {
+  "fid": "official-16d838-497041",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-automotive-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F634": {
+  "fid": "official-85d21b-8557dc",
+  "url": "https://ads.tiktok.com/resources/help/article/replace-an-attached-instant-form?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F635": {
+  "fid": "official-2fd642-b137cf",
+  "url": "https://ads.tiktok.com/resources/help/article/branded-content-policy-market-specific-requirements-archive?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F636": {
+  "fid": "official-2fd642-9a7d4e",
+  "url": "https://ads.tiktok.com/resources/help/article/branded-content-policy-market-specific-requirements-archive?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F637": {
+  "fid": "official-080f5a-597d25",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-healthcare-pharmaceuticals?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F638": {
+  "fid": "official-77b8dc-f6cdbd",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-postback-for-lead-quality-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F639": {
+  "fid": "official-cfcdf8-6957a2",
+  "url": "https://ads.tiktok.com/resources/help/article/considerations-for-product-shopping-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F640": {
+  "fid": "official-b7c067-2ddba9",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-budget-scheduling?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F641": {
+  "fid": "official-cc4c8d-3df5ec",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-gross-revenue-optimization-for-tiktok-shop-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F642": {
+  "fid": "official-63951a-70d1b7",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-pixel-helper-2.0?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F643": {
+  "fid": "official-13d477-4cd6aa",
+  "url": "https://ads.tiktok.com/resources/help/article/pay-outstanding-balance-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F644": {
+  "fid": "official-8b55fd-c27da0",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-your-travel-ads-catalog?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F645": {
+  "fid": "official-08afce-392d10",
+  "url": "https://ads.tiktok.com/resources/help/article/about-signal-optimization-for-lead-generation-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F646": {
+  "fid": "official-2100f5-a12240",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-in-app-event-optimization-using-pangle-placement?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F647": {
+  "fid": "official-acf3f2-96be6c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-spark-ads-code-error-notifications-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F648": {
+  "fid": "official-d1530c-3aafc3",
+  "url": "https://ads.tiktok.com/resources/help/article/edit-split-test?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F649": {
+  "fid": "official-d1530c-e89933",
+  "url": "https://ads.tiktok.com/resources/help/article/edit-split-test?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F650": {
+  "fid": "official-d1530c-cbde1e",
+  "url": "https://ads.tiktok.com/resources/help/article/edit-split-test?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F651": {
+  "fid": "official-b7c067-485e5e",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-budget-scheduling?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F652": {
+  "fid": "practitioner-895e67-582400",
+  "url": "https://xmp.mobvista.com/en-blog/docs/tiktok-smart-plus-campaign-guide-for-business-growth",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F653": {
+  "fid": "practitioner-895e67-d143ca",
+  "url": "https://xmp.mobvista.com/en-blog/docs/tiktok-smart-plus-campaign-guide-for-business-growth",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F654": {
+  "fid": "practitioner-895e67-da4d37",
+  "url": "https://xmp.mobvista.com/en-blog/docs/tiktok-smart-plus-campaign-guide-for-business-growth",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F655": {
+  "fid": "official-b53f9d-9a6c45",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-and-bidding-faq?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F656": {
+  "fid": "practitioner-02fc75-9f1412",
+  "url": "https://agrowth.io/blogs/tiktok-ads/tiktok-learning-phase",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F657": {
+  "fid": "practitioner-253f23-12c91f",
+  "url": "https://ecomdymedia.com/blog/tiktok-learning-phase",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F658": {
+  "fid": "practitioner-02fc75-bb57f6",
+  "url": "https://agrowth.io/blogs/tiktok-ads/tiktok-learning-phase",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F659": {
+  "fid": "practitioner-02fc75-8e46f4",
+  "url": "https://agrowth.io/blogs/tiktok-ads/tiktok-learning-phase",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F660": {
+  "fid": "practitioner-253f23-a0884c",
+  "url": "https://ecomdymedia.com/blog/tiktok-learning-phase",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F661": {
+  "fid": "practitioner-02fc75-cb3592",
+  "url": "https://agrowth.io/blogs/tiktok-ads/tiktok-learning-phase",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F662": {
+  "fid": "practitioner-4fb234-a1288d",
+  "url": "https://www.pattern.com/blog/tiktok-gmv-max",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F663": {
+  "fid": "practitioner-c67944-2687eb",
+  "url": "https://twominutereports.com/tiktok-ads-benchmarks",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F664": {
+  "fid": "practitioner-7b5fa6-222049",
+  "url": "https://tikadsuite.com/blog/tiktok-ad-placement-options.md",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F665": {
+  "fid": "official-45d6ed-a9ca05",
+  "url": "https://ads.tiktok.com/resources/help/article/about-lemon8-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F666": {
+  "fid": "practitioner-a4f752-80a0fb",
+  "url": "https://www.triplewhale.com/blog/tiktok-benchmarks.md",
+  "tier": "P",
+  "src": "browser"
+ },
+ "F667": {
+  "fid": "practitioner-a4f752-1a116e",
+  "url": "https://www.triplewhale.com/blog/tiktok-benchmarks.md",
+  "tier": "P",
+  "src": "browser"
+ },
+ "F668": {
+  "fid": "practitioner-a4f752-e788a6",
+  "url": "https://www.triplewhale.com/blog/tiktok-benchmarks.md",
+  "tier": "P",
+  "src": "browser"
+ },
+ "F669": {
+  "fid": "practitioner-56b346-f7805e",
+  "url": "https://leadsbridge.com/blog/tiktok-lead-generation/",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F670": {
+  "fid": "practitioner-56b346-6d822c",
+  "url": "https://leadsbridge.com/blog/tiktok-lead-generation/",
+  "tier": "P",
+  "src": "prac-tp"
+ },
+ "F671": {
+  "fid": "youtube-df9083-9e1498",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F672": {
+  "fid": "youtube-22fb25-f0d73e",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F673": {
+  "fid": "youtube-22fb25-cf3bf7",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F674": {
+  "fid": "youtube-4a3caa-ee3de8",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F675": {
+  "fid": "youtube-2c3bc2-9a05ea",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F676": {
+  "fid": "youtube-4a3caa-f59497",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F677": {
+  "fid": "youtube-df9083-19c8e1",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F678": {
+  "fid": "youtube-df9083-96e67b",
+  "url": null,
+  "tier": "S",
+  "src": "youtube",
+  "source": "creator video, summarised with NotebookLM (no link kept)"
+ }
+}
