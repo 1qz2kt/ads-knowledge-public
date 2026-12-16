@@ -1,6 +1,6 @@
 # 20 — Awareness and reach
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (7 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (video frequency cap corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (7 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (G-09 Brand Lift formulas, response table and interval wording); earlier on 2026-12-16 (video frequency cap corrected; see section 8)
 
 **Where this sits:** This module covers the top of the funnel on Google: video campaigns on YouTube that aim to make people know a brand (awareness) or think about it (consideration), rather than click or buy right away. It builds on the campaign types, bidding and creative modules, and hands off to measurement and placement controls.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [06 — Creative](06-creative.md)
@@ -815,7 +815,7 @@ Clicks and views tell you who saw or touched an ad. They do not tell you whether
 
 Why the design works this way: if you only surveyed people who saw the ad, you could not tell whether they already liked the brand. The second group (the control group) shows what answers look like without the ad, so any gap between the groups can be credited to the ads [I].
 
-The report can show several figures, depending on how many survey responses came in: lifted users, cost per lifted user, absolute Brand Lift, headroom Brand Lift, relative Brand Lift, and the baseline and exposed positive response rates [M]. The baseline rate is the share of the unexposed group that gave the positive answer. The exposed rate is the same share among people who saw the ads. The help pages in hand list these figures but do not give formulas for lifted users, headroom or relative lift. The one figure that follows directly from the description of the result is absolute lift, the gap between the two rates [I].
+The report can show several figures, depending on how many survey responses came in: lifted users, cost per lifted user, absolute Brand Lift, headroom Brand Lift, relative Brand Lift, and the baseline and exposed positive response rates [M]. The baseline rate is the share of the unexposed group that gave the positive answer. The exposed rate is the same share among people who saw the ads. Google's metrics page defines them [M]: absolute lift is the exposed rate minus the baseline rate; relative lift is that difference as a share of the baseline; headroom lift is the difference as a share of the room left above the baseline; cost per lifted user is total campaign cost divided by lifted users, a sample estimate extended to the campaign's reach. Its example: a baseline of 20% and an exposed rate of 40% give an absolute lift of 20%, a headroom lift of 25% and a relative lift of 100%. The page does not print the headroom formula; the one that fits the example is absolute lift divided by 100% minus the baseline, 20 ÷ 80 = 25% [I].
 
 Worked example [I]: suppose 20% of the unexposed group picks your brand as the preferred answer (baseline) and 23% of the exposed group does (exposed). Absolute lift = 23% − 20% = 3 percentage points.
 
@@ -833,7 +833,7 @@ Where it works:
 
 Common mistake: planning a study and then discovering the account has not been enabled. Contact the account representative before you plan flights around a study [M].
 
-Sources: F1036, F1037, F1038, F1039, F1040, F1041, F973, F918, F974, F976, F931, F932, F1042, F1043, F963, F892
+Sources: F1036, F1037, F1038, F1039, F1040, F1041, F973, F918, F974, F976, F931, F932, F1042, F1043, F963, F892, F1348
 
 #### Search Lift and Conversion Lift
 
@@ -955,14 +955,14 @@ Sources: F1018, F1029, F903, F902, F1030, F1025, F1026, F1027, F1028, F1031, F10
 Thresholds, as the help pages state them [M]:
 - Lift results may first be viewed once surveys reach 2,000 responses.
 - For high-performing campaigns, lift can be expected to be detectable at about 2,000 responses per lift metric. At the recommended budget minimum, about 4,100 responses per metric. If a campaign shows no lift after 16,800 responses per metric, lift may not be detectable.
-- The smaller the absolute lift, the more responses are needed. Detecting a 0.75% absolute lift takes roughly 20,000 to 45,000 responses. Lift above 2% needs fewer responses before results are reported.
+- The smaller the absolute lift, the more responses are needed. Detecting a 0.75% absolute lift takes roughly 20,000 to 45,000 responses, which is also the range the page gives for a 1% lift; the page does not explain the match, and a smaller lift should need more responses [I]. The page's table of total responses runs from 1,200 to 2,800 for a lift above 4% to more than 180,000 for a lift below 0.5% [M]. Lift above 2% needs fewer responses before results are reported.
 
 Result labels:
 - At 100% study progress, lift is reported only if it is statistically significant and positive; otherwise "No lift detected" is shown [M].
 - Between 50% and 100% progress, the same condition applies, but otherwise "Not enough data" is shown [M].
 - Wait until the study is complete before using the final report, because results can change during the study [M].
 
-Confidence: Lift results use 80% two-sided confidence intervals, meaning an 80% chance the true lift lies between the lower and upper bounds [M]. This also means a 90% chance the lift is above the lower bound [M]. The separate help-page wording that relative lift estimates "usually" use a 90% interval describes that same one-sided reading [M]. Results at 50% or higher certainty of lift give valuable, directional insight [M].
+Confidence: Lift results use 80% two-sided confidence intervals, meaning an 80% chance the true lift lies between the lower and upper bounds [M]. This also means a 90% chance the lift is above the lower bound [M]. A passage on the same page says the confidence interval is "usually 90%"; the page does not reconcile the two statements, and reading both as the same one-sided idea is our inference [I]. Results at 50% or higher certainty of lift give valuable, directional insight [M]. Search Lift certainty of lift is 1 minus the p-value and is shown only to accounts that have it; others see only results with more than 90% certainty [M]. The arithmetic behind these figures is on the [lift tests maths page](maths/lift-tests.md).
 
 Worked example [I]: a result shows absolute lift between 1.0% and 5.0% at 80% confidence. There is an 80% chance the true lift is inside that range, a 10% chance it is below 1.0% and a 10% chance it is above 5.0%. So there is a 90% chance it is above 1.0%.
 
@@ -976,7 +976,7 @@ Setup choices that weaken results:
 
 Frequency and flight: Brand Lift can measure the impact frequency has in a campaign [M]. For brand safety, Limited Inventory is the recommended setting for ideal performance [M]. Run for at least 7 days; flights of 2 to 4 weeks work best [M].
 
-Sources: F900, F897, F898, F899, F908, F907, F904, F905, F906, F901, F913, F914, F915, F1023, F1024, F925, F910, F911, F1094, F1157, F916, F917, F1226
+Sources: F900, F897, F898, F899, F908, F907, F904, F905, F906, F901, F913, F914, F915, F1023, F1024, F925, F910, F911, F1094, F1157, F916, F917, F1226, F1349, F1350, F915, F907, F1351
 
 #### Platform case studies
 
@@ -1378,4 +1378,5 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-09: said the help pages give no formulas for lifted users, headroom or relative lift. Google's metrics page defines absolute, relative and headroom lift and cost per lifted user, with a 20% to 40% example (absolute 20%, headroom 25%, relative 100%). The sentence that the "usually 90%" wording describes the same one-sided reading as the 80% two-sided interval was Google's page stating both and our reading joining them; it is now tagged as our inference. The 0.75% response range is noted as identical to the 1% range, and the table of responses by lift is added | 2.9 |
 | 2026-12-16 | Said in-feed and Shorts impressions fall outside a video frequency cap. One page counts in-feed toward the cap, another limits the stop at the cap to in-stream and bumper ads in the auction, and neither mentions Shorts | 2.3, 6 |

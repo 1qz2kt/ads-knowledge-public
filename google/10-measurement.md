@@ -1,6 +1,6 @@
 # 10 — Measurement and attribution
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (3 statements corrected from Google pages, G-08; earlier on 2026-12-16: duplicate sub-sections merged, 3 statements corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (G-09 lift-test requirements and certainty definition; 3 statements corrected from Google pages, G-08; earlier on 2026-12-16: duplicate sub-sections merged, 3 statements corrected; see section 8)
 
 **Where this sits:** This module comes after you can set up conversion tracking and choose bidding, and it asks the next question: which of the results you are counting did the ads actually cause. It feeds the diagnostic order in module 11 and the recipes in module 12.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -378,13 +378,16 @@ Sources: F634, F681, F702
 | Feasibility | The set-up shows a feasibility status. High gives the best chance of significant results; Google does not recommend running a study at Low feasibility: raise the budget per the recommendation and check again [M] |
 | Budget | Geo-based studies typically need a higher budget than user-based ones [M] |
 | Holdback and go-dark studies | Available only in the Conversion Lift beta [M] |
+| Minimums, user-based | At least 1,000 observed conversions a month and a budget of at least $5,000 USD [M]. Quality minimum 150 treatment-group and 65 control-group conversions [M] |
+| Holdback | 1% to 50% of the audience; 30% when the study runs together with Brand Lift and Search Lift [M] |
+| Duration | As short as 7 days, with more than 14 recommended; a study under 14 days with a long conversion lag can lose up to 17% of the absolute lift; extendable up to 56 days; conversion actions should have fired for 7 to 14 days before the study [M] |
 | Demand Gen | Conversion Lift is supported in Demand Gen [M]; Brand Lift is not supported for the Google Display Network in Demand Gen [M] |
 | Demand Gen migration | Do not use the Display-to-Demand-Gen migration tool during a running lift study [M] |
 | Include all eligible campaigns | Otherwise control-group users may still see your ads, which dilutes the results [M]. Focus on conversion actions most directly influenced by your advertising [M] |
 
 The minimum detectable iROAS shown at set-up is the effect size the test needs to have a high chance of detecting significant lift [M]. For apps, user-based incrementality testing is available only on Android because of tracking limits on iOS, while geo-based testing (Geo-Lift) is available for Android and iOS app campaigns and does not need personally identifiable information [M].
 
-Sources: F571, F581–F588, F590, F600, F650–F652, F626, F673–F674, F697
+Sources: F571, F581–F588, F590, F600, F650–F652, F626, F673–F674, F697, F646, F937, F938, F939, F940, F941, F942, F943, F785
 
 #### Set-up steps
 
@@ -394,7 +397,7 @@ Sources: F571, F581–F588, F590, F600, F650–F652, F626, F673–F674, F697
 4. If feasibility is Low, change the budget as recommended and recheck [M].
 5. Launch and wait. Google recommends waiting until the end of the study for the most accurate results [M].
 
-An AI assistant gave additional set-up details (holdback range, duration, thresholds); these are listed as claims to test under Hypotheses below.
+Google's set-up page gives the holdback range, the duration limits and the minimum volume; they are in the requirements table above. Two details an AI assistant gave (a typical 10% to 20% control group and a duration of 2 to 4 weeks) are not stated by Google; see the Hypotheses below. For how conversions, holdback and days decide the smallest lift a study can find, see the [lift tests maths page](maths/lift-tests.md).
 
 Sources: F584, F586–F587, F589, F591, F599, F606
 
@@ -409,23 +412,23 @@ All formulas below follow Google's definitions where cited; the relative lift fo
 
 #### Worked lift calculation (our own reasoning)
 
-A retailer runs a geo test for four weeks in one country, spending $10,000 in the treatment regions. Treatment regions record 2,000 conversions. Control regions, scaled to the same size by their pre-test relationship, imply that 1,200 conversions would have happened without ads [I].
+Illustrative input, not a benchmark and not a real advertiser: a geo test runs for four weeks in one country, spending $10,000 in the treatment regions. Treatment regions record 2,000 conversions. Control regions, scaled to the same size by their pre-test relationship, imply that 1,200 conversions would have happened without ads [I].
 
 1. Incremental conversions = 2,000 - 1,200 = 800 [I].
 2. Relative lift = 800 / 1,200 = 66.7% [I].
 3. Incremental CPA = $10,000 / 800 = $12.50 [I], matching the format of Google's example.
 4. If each conversion is worth $25, incremental value = 800 x $25 = $20,000, so iROAS = $20,000 / $10,000 = 2.0 [I].
-5. Compare with ordinary reporting: if the platform attributed 1,900 of the 2,000 conversions to the ads, the attributed CPA would be $10,000 / 1,900 = $5.26 [I]. The gap between $5.26 and $12.50 is the share of "credited" conversions that would have happened anyway (here 1,200 of 2,000, or 60%) [I].
+5. Compare with ordinary reporting: if the platform attributed 1,900 of the 2,000 conversions to the ads, the attributed CPA would be $10,000 / 1,900 = $5.26 [I]. If all 800 incremental conversions are among the 1,900 credited ones (an assumption neither Google nor this module states) [I], 1,100 (about 58%) of the credited conversions would have happened anyway [I]; separately, 1,200 of the 2,000 conversions in the treatment regions (60%) would have happened anyway [I]. The first share is the one that explains the gap between $5.26 and $12.50; the earlier wording mixed the two bases [I]. The geo page divides by incremental cost and the user-based page by total spend; here they agree only because all $10,000 is incremental cost [I]. The script behind this example is on the [lift tests maths page](maths/lift-tests.md).
 
 The decision it drives: whether to scale spend, and which of the two CPAs your target should be compared with [I]. A common mistake is comparing incremental CPA with an attribution-based target set from attributed CPA [I].
 
-Sources: F592, F593, F594, F572, F602, F678
+Sources: F592, F593, F594, F572, F602, F678, F944, F594
 
 #### Reading results
 
 Results do not appear until the 4th reporting day of the study [M]. Geo-based study results appear during the study, but waiting until the end is recommended [M]. Projected conversions are included by default where available, and projected results appear in the report on the last day of the study [M]. Delayed incremental conversions, which are conversions that arrive late, after the ad was seen [I], are currently available only for Demand Gen only studies, where they are included by default [M]. View-through conversion (VTC) optimization is expected to have no effect on conversion lift tests [M]. The Platform Comparable column does not change Brand Lift, Search Lift, Experiments or Conversion Lift results [M].
 
-**Certainty of lift** is Google's measure of how likely the measured lift reflects a true effect of the ads rather than chance [I]. Reading it:
+**Certainty of lift** is 1 minus the p-value, and Google also calls it statistical significance or confidence [M]. For example, a 5% lift with a p-value of 0.35 means a 35% chance of seeing a 5% lift from random noise [M]. Under Google's Frequentist method certainty is 1 minus the p-value; under its Bayesian method Google reads it as the probability that the campaign increased conversions [M]. Which method an account sees depends on the transition to Bayesian [M]. Reading it:
 
 | Certainty of lift | Meaning |
 |---|---|
@@ -446,7 +449,7 @@ What to do with a result:
 - Shallow conversions may be easier to lift than deep ones, and busy conversion actions can be noisy [M]. For Brand Lift, lift below 2% is hard to detect with high certainty [M]. For Search Lift choose keywords closely related to the ad and avoid generic ones [M].
 - To see incremental conversions and relative lift for all biddable conversions in table view, use Campaigns, then Experiments, then Lift Studies; click a study under Lift measurement for the Details page [M].
 
-Sources: F572, F595–F599, F601, F603–F625, F627–F631, F642–F647, F593, F678, F618–F620
+Sources: F572, F595–F599, F601, F603–F625, F627–F631, F642–F647, F593, F678, F618–F620, F945, F946, F947
 
 #### Related incrementality tools for apps
 
@@ -588,7 +591,7 @@ View-through conversion (VTC) optimization applies to video assets only, on YouT
 Sources: F758, F772, F816, F817, F818, F819, F201
 
 #### Reading intervals and study length
-Two pages describe an experiment-style result format: the confidence interval is shown in brackets, for example from 1.3 to 3.5, and to increase study size you can extend the study duration up to 56 days. [M] The pages as found do not say which report or study type these lines belong to, so they are listed under "What is not known" rather than tied to a product.
+The 1.3 to 3.5 interval is Google's example on the geo-based Conversion Lift measurement page: an iROAS estimate of 2.2 with an interval from 1.3 to 3.5, which is not symmetric around the estimate [M]. The 56 days is the longest a Conversion Lift study can be extended to raise certainty [M]. Earlier versions of this module said the pages did not say which study type these lines belong to.
 
 Sources: F784, F785
 
@@ -754,14 +757,14 @@ Sources: F549, F550
 #### Conversion Lift
 | Who and when | Claim | How to test it | Relation to the platform's statements |
 |---|---|---|---|
-| AI assistant answer | Campaigns in a study must keep an aggregated budget of at least $5,000 USD over the study [A] | Check the feasibility panel for your study | Consistent with the official $5,000 directional-results figure |
+| AI assistant answer | Campaigns in a study must keep an aggregated budget of at least $5,000 USD over the study [A] | Check the feasibility panel for your study | Confirmed: the set-up page states the $5,000 minimum budget, and the Bayesian page the directional-results figure |
 | AI assistant answer | A study requires at least one compatible conversion action tracked with enhanced conversions turned on, for web or leads [A] | Check set-up eligibility messages | Partly: official pages require a compatible action |
 | AI assistant answer | Search, Performance Max, Display, Video, Demand Gen and Android App campaigns are supported; iOS App and travel ads are not [A] | Try to add each campaign type | Consistent with official pages for the supported list and with Android-only user-based app testing |
 | AI assistant answer | A campaign can be in only one lift study at a time across Brand Lift, Search Lift and Conversion Lift [A] | Try adding one campaign to two studies | Consistent |
-| AI assistant answer | The holdback percentage can be set from 1% to 50% [A] | Check the set-up form | Partly: official pages mention holdback only in the beta |
-| AI assistant answer | Standard tests typically use a 10% to 20% control group [A] | Compare power for two splits on historical data | Typical practice by the advisor's own words, not a fixed rule |
-| AI assistant answer | A study should run at least 14 days, typically 2 to 4 weeks, to gather conversions and account for lag [A] | Compare certainty at day 14 and day 28 | No official page found states a duration |
-| AI assistant answer | The account must record at least 1,000 observed conversions per month [A] | Check feasibility with fewer conversions | Consistent with official 1,000-conversion figure for directional results |
+| AI assistant answer | The holdback percentage can be set from 1% to 50% [A] | Check the set-up form | Confirmed: the set-up page gives a holdback of 1% to 50%, and 30% when run with Brand Lift and Search Lift [M] |
+| AI assistant answer | Standard tests typically use a 10% to 20% control group [A] | Compare power for two splits on historical data | Not stated by Google: the set-up page gives a range of 1% to 50% and the tool suggests a holdout size; the 10% to 20% remains the advisor's own figure |
+| AI assistant answer | A study should run at least 14 days, typically 2 to 4 weeks, to gather conversions and account for lag [A] | Compare certainty at day 14 and day 28 | Partly contradicted: Google says as short as 7 days, with more than 14 recommended, and up to 56 days; "2 to 4 weeks" is not stated |
+| AI assistant answer | The account must record at least 1,000 observed conversions per month [A] | Check feasibility with fewer conversions | Confirmed: the set-up page states at least 1,000 observed conversions a month |
 | AI assistant answer | Lift studies sit under Experiments, on the Lift studies tab, or on the insights page [A] | Open the menu | Partly consistent with official navigation |
 
 Sources: F660–F668, F694, F714
@@ -782,12 +785,11 @@ No video or AI-assistant claims were supplied for these sections.
 - A platform page states that Google Ads reports conversions on the ad impression date, while other reporting tools use the conversion date, a difference called conversion delay [M] ([source](https://support.google.com/google-ads/answer/7457111?hl=en)); official pages still disagree on the average conversion-rate gain from deep linking (2.8 times on most pages, two times on one).
 - Pages differ at exactly 50% certainty of lift (shown at "50% or higher" versus "above 50%").
 - The exact thresholds for store visit reporting are not publicly disclosed.
-- No page found gives the statistical method, sample-size formula or significance test for Conversion Lift beyond the 80% two-sided intervals, the 150 and 65 conversion minimums and the feasibility labels.
+- Google names its methods (Bayesian with priors for user-based Conversion Lift; Trimmed Match Design, time-based regression and TBR with matched markets for geo studies) and cites papers for the geo ones, but publishes no sample-size formula, power level or significance test for Conversion Lift beyond the 80% two-sided intervals, the minimums and the feasibility labels; see the [lift tests maths page](maths/lift-tests.md).
 - No page found says how modeled conversions are shown separately from observed ones in report columns. The volume needed for consent mode modeling is stated two ways (700 ad clicks over 7 days; 100 clicks per day, basic consent mode only); both are given in section 2.8.
 - The official figures on how large the click-to-session gap between Google Ads and Analytics should be are not published.
-- The holdback range, recommended duration and recommended control-group size for Conversion Lift come only from an AI assistant and await verification.
+- The recommended control-group size for Conversion Lift is not stated; Google gives the holdback range (1% to 50%) and the duration limits (7 days minimum, more than 14 recommended, up to 56 days).
 - Announced but unreleased features dated 21 May 2025 (reduced-threshold incrementality testing in the Google Ads interface, attributed branded searches, MMM Data Platform API) had no later status in the pages found.
-- The pages that mention a confidence interval shown in brackets (for example 1.3 to 3.5) and extending a study up to 56 days do not say which report or study type they describe, nor how Conversion Lift or experiments use them.
 - No platform page found sets a POAS target, LTV:CAC target, impression-share target or Quality Score cost multiplier; all such figures above are single-author claims.
 - The figures for cross-industry CPA, CPC, CTR, YouTube CPM and Performance Max ROAS come from an agency article that mostly does not name its source or period.
 - The Performance Max channel prioritization rollout covers Demand Gen "rolling out"; which accounts have it as of December 2026 is not stated.
@@ -830,6 +832,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-09: said the Conversion Lift holdback range, duration and 1,000-conversion minimum came only from an AI assistant. The set-up page states them (holdback 1% to 50%, 30% with Brand and Search Lift; as short as 7 days, more than 14 recommended; up to 56 days; 1,000 conversions a month; $5,000), so the requirements table now holds them and five hypotheses rows are marked confirmed, partly contradicted or not stated. Certainty of lift now carries Google's definition (1 minus the p-value). The 1.3 to 3.5 interval and the 56-day extension are tied to the geo and user-based pages. The retailer example is labelled illustrative and its closing share corrected (1,100 of 1,900 credited conversions, about 58%, not 1,200 of 2,000) | 2.6, 4, 5 |
 | 2026-12-17 | Said Google does not publish how data-driven attribution divides credit. Google's methodology PDF (linked from the Help article) describes two parts, survival analysis, holdback training and the features used; only the formula and numeric weights are unpublished. Glossary and changelog wording changed to match | 1, 2.1 |
 | 2026-12-17 | Said no page describes Meridian. Google's Meridian page gives its data sources, reach and frequency modelling and GeoX calibration | 1, 2.10, 5 |
 | 2026-12-17 | Said Google does not publish how data-driven attribution works. Google describes the method in words (compare converting and non-converting paths; Analytics Help calls it counterfactual); only the formula is unpublished | 2.1 |

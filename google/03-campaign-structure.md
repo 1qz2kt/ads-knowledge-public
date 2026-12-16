@@ -1,6 +1,6 @@
 # 03 — Campaign structure
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (11 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the 1 June 2026 pacing sentence made exact; the relevance step of the serving rules; see section 8); earlier on 2026-12-16 (five sub-sections moved, priority rules, bidding update and ad-schedule pacing corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (11 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (G-09 experiment and Conversion Lift minimums; the 1 June 2026 pacing sentence made exact; the relevance step of the serving rules; see section 8); earlier on 2026-12-16 (five sub-sections moved, priority rules, bidding update and ad-schedule pacing corrected; see section 8)
 
 **Where this sits:** This module comes right after the one on how delivery works and before bidding, keywords, creative and feeds. It answers the first build decision: which kind of campaign to create, and how to arrange campaigns, asset groups and budgets so the system has something clear to work with.
 **Read first:** [01 — How delivery works](01-system-model.md)
@@ -992,9 +992,9 @@ Sources: F1470, F1471, F1472, F1603
 | Ad format segment | Only formats on which your campaigns actually served appear in reports. [M] The segment values are Audio, Bumper, In-feed, Masthead, Non-skippable in-stream, Skippable in-stream, Shorts, Other (for example Organic), Pause, Text, Booking link and Travel promotion. [M] |
 | Search terms insights | Can be opened at account level or for one campaign. [M] Can be viewed for any custom time range after March 2023. [M] |
 | Web to App Acquisition (from September 5, 2025) | Reports app installs and first in-app conversions driven by web campaigns such as Search and Shopping. [M] The Google Ads homepage has a combined overview card comparing web and app performance. [M] |
-| Conversion Lift and Geo-experiments | Need minimum spend and conversion volume. [M] |
+| Conversion Lift and Geo-experiments | Need minimum spend and conversion volume: for user-based Conversion Lift, at least $5,000 USD and 1,000 observed conversions a month, with a quality minimum of 150 treatment-group and 65 control-group conversions; geo-based studies show a feasibility label and a minimum detectable iROAS with no number [M]. See module 10 (2.6) and the [lift tests maths page](maths/lift-tests.md). |
 
-Sources: F1437, F1464, F1591, F1846, F1770, F1463, F1585, F1475
+Sources: F1437, F1464, F1591, F1846, F1770, F1463, F1585, F1475, F2230, F2231, F2232, F2233
 
 #### AI labels, review summaries and generated creative
 - **AI labels**: Using the AI label setting does not by itself guarantee legal compliance. [M] Google may add AI labels itself, for example where law requires it, and labels applied by Google cannot be overwritten. [M] A label you apply yourself does not violate the policies on text overlays and watermarks; keep it away from image corners and edges so it is less likely to be trimmed. [M]
@@ -1366,11 +1366,11 @@ An experiment runs a changed copy of a campaign beside the original to compare r
 
 - A single multi-campaign experiment can include up to 100 original campaigns, each with its own sync rules; experiment sync (copying later edits from the original into the trial) will be on by default for new trials and can be turned off during creation [M].
 - The initial end date must be 2 to 12 weeks after the start; you can stop earlier with End now [M]. Currently the start date can only be today [M]. Choose one or two success metrics before starting [M].
-- **Experiment Power** is an estimate of how likely the test is to detect a real difference: 0 to 49% is Low, 50 to 79% Medium, 80 to 99% High [M]. It is an estimate, a longer duration raises it, and hovering shows the factors behind it [M].
+- **Experiment Power** is an estimate of how likely the test is to detect a real difference: 0 to 49% is Low, 50 to 79% Medium, 80 to 99% High [M]. It is an estimate, a longer duration raises it, and hovering shows the factors behind it [M]. Google's statistics page says experiments split eligible auctions before targeting, use 20 buckets per arm and test two-tailed at 95%; the FAQ recommends at least 4 to 6 weeks and the first 7 days of data are discarded [M]. The formula behind the power figure is not published; see the [lift tests maths page](maths/lift-tests.md).
 - Comparable campaigns cannot be added or removed after the experiment ends, and they are excluded from reporting by default [M].
 - If auto-apply is turned off, the treatment arm is paused [M].
 
-Sources: F1949, F1950, F1947, F1948, F2157, F2158, F2032, F2160, F2023, F2024, F2025, F2026, F2027, F2028, F1974, F1975, F2020
+Sources: F2234, F2235, F2236, F2237, F1290, F1949, F1950, F1947, F1948, F2157, F2158, F2032, F2160, F2023, F2024, F2025, F2026, F2027, F2028, F1974, F1975, F2020
 
 #### Shopping, TV and product-level reporting
 - Shoppable TV needs enough high-resolution product images; older TVs get no QR codes or Shoppable TV; the QR code position and display time cannot be changed [M].
@@ -1471,9 +1471,9 @@ Practitioner press reports that Google moved broad match testing into single-cam
 | PPC Land (trade press), 30 June 2025 | New broad match experiments report in the Experiments platform and on the Keywords page. [P] | Search campaigns; global | No official page in this section describes broad match experiment reporting; treat as unconfirmed beyond the article. |
 | PPC Land, 30 June 2025 | Custom broad match experiments report through Experiments, the Campaigns page, the report editor and the Keywords page. [P] | Search campaigns; global | Same: no official page here covers it. |
 | PPC Land, 30 June 2025 | The broad match experiment is available worldwide through the Recommendations and Experiments sections. [P] | Global | The official pages confirm that custom experiments exist for Search; they do not describe this broad match flow. |
-| PPC Land, 30 June 2025 (article dates the change to 25 May 2025) | Google reduced incrementality testing minimums to $5,000 using Bayesian methodology. [P] | Global | The official page says Conversion Lift and Geo-experiments need minimum spend and conversion volume but gives no number here. |
+| PPC Land, 30 June 2025 (article dates the change to 25 May 2025) | Google reduced incrementality testing minimums to $5,000 using Bayesian methodology. [P] | Global | Google's 11 November 2025 page confirms a $5,000 minimum spend for incrementality testing; the set-up page gives 1,000 observed conversions a month [M]. |
 
-Sources: F1496, F1497, F1498, F1838, F1475
+Sources: F1496, F1497, F1498, F1838, F1475, F2238, F2231
 
 #### Account benchmarks for context
 Optmyzr (a vendor that sells PPC tools) published a benchmark study of 21,425 Google Ads accounts. Benchmarks describe averages in other accounts, not what your plan will deliver, and region is not stated.
@@ -1624,11 +1624,11 @@ Sources: F1892, F1893
 - No help page found describes a learning period for Demand Gen; the 14-day instruction comes from trade press.
 - The four Maps ad formats are not listed together on any page found; Smart campaign controls beyond those listed (negative keywords, assets) are not documented in the pages found.
 - A platform page states that existing Search, Shopping and Performance Max campaigns are automatically eligible to show ads in AI Overviews and AI Mode, and that guardrails such as negative keywords and asset pinning still apply there [M] ([source](https://support.google.com/google-ads/answer/18826097?hl=en)); no platform page found explains how ads are selected for Lens or auto-complete searches beyond the statement that keywords may not be prioritized automatically.
-- The minimum run time for an experiment is described as depending on campaign volume and traffic; no number of days is published in the pages found.
+- The minimum run time for an experiment: the AI Max experiment page ties it to campaign volume and traffic and gives no number, while the experiments FAQ recommends at least 4 to 6 weeks; the two pages differ and neither says why.
 - No page found defines Search Term Matching in plain terms.
 - The exact dates of the hotel-to-Search-campaigns-for-travel migration are not given; the pages say to check account notifications and email. Only "starting Q3 2026" is stated for travel campaigns.
 - The date of the planned TPA logging update is not stated.
-- The minimum spend and conversion thresholds for Conversion Lift and Geo-experiments are not stated in the material found.
+- The minimum spend and conversion thresholds for user-based Conversion Lift are $5,000 USD and 1,000 observed conversions a month; geo-based studies state no number (a feasibility label and a minimum detectable iROAS only).
 - Whether the broad match experiment flow described by trade press is still the current flow is unconfirmed by any platform page found.
 
 **Hotel, travel and other specialist campaigns (2.11):**
@@ -1709,6 +1709,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-09 corrected experiment lines that called Google's figures unknown: user-based Conversion Lift needs $5,000 and 1,000 observed conversions a month (quality minimum 150 and 65); the trade-press $5,000 claim is confirmed by Google's page; the experiments FAQ gives at least 4 to 6 weeks while the AI Max page gives no number; the experiment statistics (20 buckets, jackknife, 95% two-tailed) added | 2.1, 5 |
 | 2026-12-17 | The rules for which ad group serves now say that relevance covers AI Max ad groups with keywords and what it is built from. Added that Google says searches on Lens, AI Mode, AI Overviews and auto-complete are not considered technically identical to a keyword, and that the rules do not apply to Shopping | 2.4 |
 | 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.3 |
 | 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly cap | 2.3 |
