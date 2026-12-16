@@ -643,11 +643,11 @@ The settings in this module sit on top of mathematics that Meta has partly publi
 
 This is the mechanism behind the statement in 2.8 that costs rise as you scale: more budget buys the next-best events `[I]`. Meta's own example shows a consequence that surprises people. In the example, ad set A gets two optimisation events for USD 5 each when budgets are split evenly, the campaign's average cost per optimisation is USD 2.50, and switching off the ad set that looks most expensive would reduce results, so Meta does not recommend it. With ad set A turned off, the average cost per optimisation rises to USD 2.73 `[M]`.
 
-Why switching off the dearest ad set can raise the average `[I]`: an ad set's average hides the cheap events it also buys first. Removing the ad set removes those cheap events along with the expensive ones, and the remaining budget is pushed onto the next, dearer events elsewhere. The page does not give enough figures to rebuild the USD 2.50 and USD 2.73 from scratch, so treat the mechanism as the point and the numbers as illustrations.
+Why switching off the dearest ad set can raise the average `[I]`: an ad set's average hides the cheap events it also buys first. Removing the ad set removes those cheap events along with the expensive ones, and the remaining budget is pushed onto the next, dearer events elsewhere. The page lists the price of all 15 opportunities and the three outcomes `[M]` F1136–F1139, and buying the cheapest first reproduces all three `[I]`; [bid-strategy-maths](maths/bid-strategy-maths.md) (Example 1) works it through with a script.
 
 What to do differently: judge an ad set by whether total results fall when you remove it, not by its average cost alone `[I]`.
 
-Sources: F230–F241; F242, F243; F26; F858; F1017–F1023, F1109–F1124
+Sources: F230–F241; F242, F243; F26; F858; F1017–F1023, F1109–F1124, F1136–F1139
 
 ### 2.10 Automated rules
 
@@ -1248,7 +1248,6 @@ Sources: F547–F559, F196, F221–F224, F560–F563, F116, F564–F576, F200, F
 - No page found gives a minimum or maximum bid or a default strategy for profile visit and multidestination ads; the developer pages list the allowed bid strategies (2.13) and say that `bid_strategy` is optional.
 - The Meta developer error reference (up to 5 ad sets per iOS 14 campaign) and the Help Centre (one ad set per Advantage+ app campaign) disagree or apply to different campaign types; neither says which.
 - Support for iOS 14 campaigns with a third-party measurement partner, and for the SUBSCRIBE and START_TRIAL events, is described as in progress or under consideration; no date is given.
-- Meta's example of switching off an ad set (average cost per optimisation USD 2.50 rising to USD 2.73) gives too few figures to rebuild.
 - It is not stated whether "the currency amount can be changed only while budget optimisation is off" covers every edit path or only one editing screen.
 - The editing and iOS 14 pages carry no dates, so when these rules took effect is unknown.
 - Audience-size floors (100,000; 50,000), pre-launch EMQ thresholds, warm-up spend, the Andromeda rollout date and learning-exit times come from practitioners only; no Meta page found states them.
@@ -1367,6 +1366,14 @@ What changed in this module after its first check, newest first. A statement the
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
 | 2.9, 5.1 | A Meta AI blog post on the Variance Reduction System states that total value is the product of bid, estimated action rate and ad quality, and the VRS controller alters one of those three | The post names three components of total value and gives no formula (it never says "product" or "multiplied"); it says the controller can change one of the values used to calculate total value. The only formula any Meta page gives is the 2020 additive one | F235 (re-pointed to fact m03-20261215-33; the old fact v1-T04-engineering-F11-S4 stays in the facts file and is no longer cited) |
+
+### 2026-12-15: correction to the switch-off example
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.9, 5.1 | Meta's example of switching off an ad set (average cost USD 2.50 rising to USD 2.73) gives too few figures to rebuild | The page lists the price of all 15 opportunities and the outcome of three cases. Buying the cheapest first reproduces all three: 12 events at USD 2.50 with all three ad sets, 11 at USD 2.73 with ad set A off, 11 at USD 2.73 with the budget split evenly | F1136–F1139 (new in the source map, pointing to facts m03-20261215-34 to -37); the check is in `meta/maths/examples/bid-strategy-maths.py` |
 
 ### 2026-12-05: later platform pages
 
