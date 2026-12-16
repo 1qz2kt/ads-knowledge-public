@@ -223,7 +223,7 @@ Sources: F21–F27, F81, F82; F83, F18–F20; F84, F35.
 **What is and is not confirmed.**
 
 - Meta's help pages state how to use it: a Sales, Engagement or Leads campaign, a website or website-and-app conversion location, and the goal of maximising the number or the value of conversions; bid controls cannot be used, and the attribution model cannot be changed after publishing `[M]`.
-- Incremental results can be viewed for campaigns that use another model, contain only the conversions judged incremental, and are not available for dates before 1 April 2025 `[M]`. Meta recommends comparing within the same attribution settings rather than across them `[M]`.
+- Incremental results can be viewed for campaigns that use another model, contain only the conversions judged incremental, and are not available for dates before 1 April 2025 `[M]`. Meta recommends comparing within the same attribution models rather than across different models `[M]` (the British English copy of the page says "settings" in the same sentence).
 - Whether it works better than standard is not established by any independent measurement read; a vendor's tests reverse between periods (section 3), which the sources leave unsettled.
 
 **Decision it drives.** Meta's tool for this decision is a comparison: run an ad set on the incremental model next to an ad set on a standard setting, and judge on business outcomes, not on in-platform numbers (a vendor's recommendation `[P]`; a creator also says Meta recommends a Conversion Lift test before expanding use of incremental attribution `[S]`).
@@ -814,7 +814,7 @@ Sources: F30, F31; F538–F545, F88–F91, F70, F546, F71, F72, F547, F203, F548
 - The start date of "Measure conversions on customer devices" (12 November 2026 is from trade press), whether it sends purchase value and currency, and which browsers and operating systems it covers.
 - Whether Apple's AdAttributionKit is used by Meta for app measurement: no Meta page read mentions it. The developer page for mobile measurement could not be retrieved.
 - Which campaign types lack which attribution settings: Meta's page says "some" without a list.
-- How custom attribution is reported next to standard results. Meta's help pages describe it as a model that optimises delivery on the advertiser's own credit for each ad touchpoint, for new campaigns `[M]`; its reporting side was not read.
+- How custom attribution is reported next to standard results. Meta's help page says it optimises delivery on the advertiser's own credit for each ad touchpoint, for new campaigns; that results and reporting in Ads Manager reflect the shared data, though they may differ from the external tool; that the shared credit is order-level click-through credit; and that the feature may not be available to everyone yet `[M]`. How large those differences are is not stated.
 
 **Incremental attribution**
 
@@ -934,7 +934,8 @@ What changed in this module after its first check, newest first. A statement the
 
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
-| 2.6, 5 | Eligibility, no change after publishing and the start of incremental data were not on any Meta page read; the help article returned an error | Meta Help pages state the campaign types, conversion locations and goals, that bid controls cannot be used, that the model cannot be changed after publishing, and that results are not available before 1 April 2025 | [set-up](https://www.facebook.com/business/help/644554008179419), [results](https://www.facebook.com/business/help/1271619100603114) |
+| 2.6, 4.2, 5 | Eligibility, no change after publishing and the start of incremental data were not on any Meta page read; the help article returned an error | Meta Help pages state the campaign types, conversion locations and goals, that bid controls cannot be used, that the model cannot be changed after publishing, and that results are not available before 1 April 2025 | [set-up](https://www.facebook.com/business/help/644554008179419), [results](https://www.facebook.com/business/help/1271619100603114) |
+| 2.6 | No measurement by Meta of incremental attribution is published | Meta's newsroom post of 28 January 2026 reports 24% more incremental conversions than the standard model (Meta's own figure, no method) | [Meta newsroom](https://about.fb.com/news/2026/01/2026-ai-drives-performance/) |
 | 2.4 | `is_conversion_id_modeled` marks conversions as modelled or observed | It marks SKAdNetwork conversion values only, with the `total_postbacks_detailed` field | [Developer page](https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/breakdowns) |
 | 5 | No Meta page read covered format or placement eligibility of engage-through | The set-up page gives a placement exception; formats are still not settled | [Meta Help page](https://www.facebook.com/business/help/1055388958765938) |
 | 2.4, 5 | How modelled conversions are produced was known only from an AI answer | A Meta Help page describes the method in outline, including validation against historical data and hold-out groups; formula and share are still not published | [Meta Help page](https://www.facebook.com/business/help/311705270326952) |

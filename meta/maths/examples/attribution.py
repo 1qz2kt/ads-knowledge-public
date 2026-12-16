@@ -9,7 +9,8 @@ typed (window names such as "7-day", day labels, clock times and fact numbers as
 
   python3 attribution.py --print          show every value and table
   python3 attribution.py --check [PAGE]   exit 1 if the page differs from what the script computes, if a worked
-                                          example holds a hand-typed number, or if the script's own checks fail
+                                          example holds a hand-typed number, or if the script's own checks fail (there is no
+                                          separate --selftest: they run here)
   python3 attribution.py --write [PAGE]   refill the marked values and tables in the page
 
 Inputs are either Meta's own examples (cited on the page) or plain round numbers labelled "illustrative input,
@@ -17,7 +18,9 @@ not a benchmark". Nothing here is a typical value.
 
 Two assumptions of this script, which no Meta page read states (the page says so):
   * an N-day window is N x 24 hours measured back from the conversion (no example sits near an edge);
-  * a contact that was clicked is recorded as a click only, so "view" means seen and not clicked.
+  * a person who clicked or otherwise interacted is recorded under that kind only, so "view" means seen, with
+    no click and no other interaction.
+A third is ours too: a copy received at exactly 48 hours is still discarded (Meta says "within 48 hours").
 """
 import argparse
 import os
@@ -100,13 +103,27 @@ def ad_status(ad, windows):
     return "yes" if any(in_window(ad + TWO_ADS_PURCHASE, w) for w in mine) else "no"
 
 
-def last_touch(windows):
-    """Meta's stated rule applied to the eligible contacts: the latest click, or if there is none the latest view."""
-    for kind in ("link", "view"):
-        group = [a for a in TWO_ADS if a[1] == kind and ad_status(a, windows) == "yes"]
+def latest_touch(contacts, windows):
+    """Meta's stated rule over the contacts inside a selected window (applying the windows first is our reading):
+    the latest click or other interaction, or if there is none the latest view. Contacts are in the PEOPLE format."""
+    for kinds in (("link", "save"), ("view",)):
+        group = [c for c in contacts if c[1] in kinds and credited(c, windows)]
         if group:
-            return max(group, key=lambda a: at(a[2], a[3]))[0]
-    return "no ad"
+            return max(group, key=lambda c: at(c[2], c[3]))
+    return None
+
+
+def last_touch(windows):
+    """Which of the two ads gets the purchase."""
+    won = latest_touch([ad + TWO_ADS_PURCHASE for ad in TWO_ADS], windows)
+    return won[0] if won else "no ad"
+
+
+def day_counts(counted):
+    """Days shown, and the purchases on each by purchase date and by ad date."""
+    days = sorted(set(SPEND) | {p[4] for p in counted})
+    return (days, {d: sum(p[4] == d for p in counted) for d in days},
+            {d: sum(p[2] == d for p in counted) for d in days})
 
 
 def dedup(sends, hours=DEDUP_HOURS):
@@ -206,16 +223,16 @@ def compute():
     # Example 5: the same purchases, two dating rules
     V["seen_date"], V["conv_date"] = SEEN_DATE, CONV_DATE
     counted = [p for p in PEOPLE if credited(p, DAY_SETTING)]
-    days = sorted(set(SPEND) | {p[4] for p in counted})
+    days, per_conv, per_imp = day_counts(counted)
     rows = []
     for d in days:
-        by_conv = sum(p[4] == d for p in counted)
-        by_imp = sum(p[2] == d for p in counted)
+        by_conv, by_imp = per_conv[d], per_imp[d]
         spend = SPEND.get(d, 0)
         rows.append((f"Day {d}", money(spend), by_conv, per(spend, by_conv) if spend else "–",
                      by_imp, per(spend, by_imp) if spend else "–"))
-    rows.append(("Total", money(total_spend), len(counted), per(total_spend, len(counted)),
-                 len(counted), per(total_spend, len(counted))))
+    sum_conv, sum_imp = sum(per_conv.values()), sum(per_imp.values())
+    rows.append(("Total", money(total_spend), sum_conv, per(total_spend, sum_conv),
+                 sum_imp, per(total_spend, sum_imp)))
     T["days"] = table(("Day", "Spend (USD)", "Purchases, by purchase date", "Spend per purchase",
                        "Purchases, by ad date", "Spend per purchase"), rows)
     rows = []
@@ -229,6 +246,9 @@ def compute():
     V["cpp_day1_conv"] = per(SPEND[1], sum(p[4] == 1 for p in counted))
     V["cpp_day1_imp"] = per(SPEND[1], sum(p[2] == 1 for p in counted))
     V["n_day_set"] = str(len(counted))
+
+    # Example 2: what the set-up page's Results rule (click plus view) would add up to
+    V["n_clickview"] = str(sum(credited(p, ("c7", "v1")) for p in PEOPLE))
 
     # Which of two ads is credited
     T["lasttouch"] = table(("Setting", "Ad X: link click inside its window?", "Ad Y: view inside its window?",
@@ -263,8 +283,17 @@ def selfcheck():
         if in_window(p, "c1") and not in_window(p, "c7") or in_window(p, "c7") and not in_window(p, "c28"):
             bad.append(f"click windows are not nested for person {p[0]}")
     counted = [p for p in PEOPLE if credited(p, DAY_SETTING)]
-    if sum(p[4] >= 1 for p in counted) != sum(p[2] >= 1 for p in counted):
-        bad.append("the two dating rules give different totals")
+    _, per_conv, per_imp = day_counts(counted)
+    if sum(per_conv.values()) != len(counted) or sum(per_imp.values()) != len(counted):
+        bad.append("the day rows do not add up to the purchases counted")
+    for p in PEOPLE:
+        for name, windows in SETTINGS:
+            if credited(p, windows) != (latest_touch([p], windows) is not None):
+                bad.append(f"person {p[0]} under '{name}': counted and credited to an ad disagree")
+    # the prose of example 2 names these three
+    by_name = {p[0]: [w for w in WINDOWS if in_window(p, w)] for p in PEOPLE}
+    if by_name["A"] != ["c1", "c7", "c28"] or by_name["E"] != ["c28"] or by_name["F"]:
+        bad.append("the sentences about A, E and F no longer match the data")
     if dedup([("Purchase", "1", 0), ("Purchase", "1", DEDUP_HOURS)]) != 1:
         bad.append("a copy at exactly the window edge should be discarded")
     if dedup([("Purchase", "1", 0), ("Lead", "1", 0)]) != 2:

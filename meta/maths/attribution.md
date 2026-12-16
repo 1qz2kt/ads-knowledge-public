@@ -21,12 +21,12 @@ A shop sells something on Tuesday. The buyer touched one of its ads on Monday. S
 
 - A purchase is sent to Meta as an **event**. Copies of one event are dropped if they carry the same name and ID and arrive within 48 hours `[M]`.
 - A conversion is credited if a qualifying contact falls inside the **window** for its kind: 1 or 7 days after a link click, 1 day after an impression, 1 day after another interaction `[M]`.
-- One Meta Help page says Ads Manager credits the last ad the person clicked or interacted with, or, if they clicked none, the last ad viewed `[M]`.
-- A website purchase is dated by the day it happened; a link click by the day the ad was shown `[M]`.
+- One Meta Help page, an older one that compares Commerce Manager with Ads Manager, says Ads Manager credits the last ad the person clicked or interacted with, or, if they clicked none, the last ad viewed `[M]`.
+- A website purchase is dated by the day it happened; a link click by the day the ad was shown `[M]`. An older Help page says impression date instead (Step 7).
 - Incremental attribution counts only conversions that a model judges the ad caused, and modelled conversions are estimates added where Meta cannot count `[M]`.
-- The gaps come from who can see what, which rule is used and which day is used. Meta names many causes; it gives no size for any of them.
+- The gaps come from who can see what, which rule is used and which day is used. Meta names many causes; on the pages read it gives no size for any of them `[I]`.
 
-Sources: F13, F2, F74, F30, F39, F49.
+Sources: F13, F2, F74, F30, F75, F39, F49.
 
 ## 2. The idea in plain words
 
@@ -40,6 +40,13 @@ Four things make the clerk's total differ from the till. Some purchase slips arr
 - **Contact**: something a person did with your ad. An **impression** is the ad appearing on their screen. A **link click** is a click that takes them to the destination. Other interactions are likes, shares, saves, comments, other clicks and video plays.
 - **Attribution**: deciding which conversions are credited to ads. The **attribution setting** of an ad set says which contacts count and for how many days; each number of days is a **window**.
 - **Pixel** and **Conversions API**: the two usual ways to send website events, from the visitor's browser and from your server ([module 02](../02-signals.md)).
+- **Events Manager**: Meta's tool that shows the events your sources send. **Commerce Manager**: Meta's tool for running a shop on Facebook and Instagram.
+- **Standard event**: an action with a name Meta has defined, such as Purchase. **Custom conversion**: your own rule, for example a page address, that picks which events count.
+- **API** (developer API, Insights API): the way for your own software to pull ad results from Meta.
+- **SKAdNetwork**: Apple's system that reports app installs from ads in bulk, without naming the person. **Mobile measurement partner**: an outside company that measures an app's installs across ad networks.
+- **Referrer**: the address of the page a visitor came from, passed on by the browser.
+- **Hold-out group**: people deliberately not shown the ads, kept for comparison.
+- **Out-of-sample R²**: how much of the difference between campaigns a prediction explains, tested on campaigns not used to build it. Higher is better.
 
 ## 3. Notation
 
@@ -78,7 +85,7 @@ If the browser and the server both report the same purchase, it must count once.
 
 > a later copy is dropped if its (event name, event ID) equals that of an earlier event sent to the same Pixel and it arrives within 48 hours of the first one received
 
-Meta states the 48 hours and the matching fields; when a server copy and a browser copy arrive within about 5 minutes of each other it favours the browser copy `[M]`. The ID is any string that is unique to the action; an order number is Meta's own suggestion for a purchase `[M]`.
+Meta states the 48 hours and the matching fields; when a server copy and a browser copy arrive within about 5 minutes of each other it favours the browser copy `[M]`. The ID is any string that is unique to the action; an order number is Meta's own suggestion for a purchase `[M]`. The script treats the 48th hour itself as still inside; Meta says only "within" `[I]`.
 
 Sources: F13, F14, F15, F16.
 
@@ -105,7 +112,7 @@ Sources: F18.
 
 ### Step 3. Which contacts count: the window rule
 
-An ad set's **attribution model** can be standard, incremental or custom; windows belong to the standard model `[M]`. Under the standard model, for website and in-store conversions, Meta lists these options `[M]`:
+An ad set's **attribution model** can be standard, incremental or custom (custom may not be available to you yet); windows belong to the standard model `[M]`. Under the standard model, for website and in-store conversions, Meta lists these options `[M]`:
 
 | Kind of contact | Window | What counts as the contact |
 |---|---|---|
@@ -113,7 +120,11 @@ An ad set's **attribution model** can be standard, incremental or custom; window
 | View-through | 1 day | An impression of the ad |
 | Engage-through | 1 day | A click other than a link click (share, like, save, comment and others), or a video played for 5 seconds, or 97% of a video shorter than 5 seconds |
 
-Sources: F1, F2, F3.
+Sources: F1, F2, F3, F12, F28.
+
+The attribution page says any non-link click counts; the engage-through set-up page says 1-day engagement is not shown in reporting for campaigns that use no video assets `[M]`. In example 2 we assume D's ad qualifies `[I]`.
+
+Sources: F3, F79.
 
 Written as a formula `[I]`, for a conversion *c*:
 
@@ -133,9 +144,9 @@ Sources: F11, F12, F4.
 
 Sources: F5, F57.
 
-**The default is stated in two ways.** The Help Centre's definition of Results says the default setting is 7-day click, 1-day view and 1-day engagement `[M]`. In the developer API, where you ask for windows when pulling numbers, the value called `default` means 7-day click and 1-day view `[M]`. The second is a reporting request, not necessarily what a new ad set is created with `[I]`.
+**The default is stated in more than one way.** The Help Centre's definition of Results says 7-day click, 1-day view and 1-day engagement `[M]`. An older Help page says the default for new ad sets was changed to 7-day click or 1-day view `[M]`. In the developer API, where you ask for windows when pulling numbers, the value called `default` means 7-day click and 1-day view `[M]`; the same reference page reverses the two numbers in its section on creating reports, apparently a slip `[I]`. None of these shows what a new ad set is pre-filled with today `[I]`.
 
-Sources: F6, F7.
+Sources: F6, F75, F7.
 
 The setting also steers delivery: Meta says standard attribution optimises delivery for the selected windows `[M]`. A developer page adds that the windows set for optimisation are separate from the windows used in reporting `[M]`. You can therefore view a result under another window without changing what the ad set aims for `[I]`.
 
@@ -189,9 +200,11 @@ Now add up by setting, with <!--c:spend_total-->200<!--/c--> dollars of spend ov
 | 28-day click (reporting comparison only) | 4 | 50 |
 <!--/table-->
 
-All <!--c:n_people-->7<!--/c--> people bought. The ads are credited with <!--c:n_c1-->2<!--/c--> of them under 1-day click and <!--c:n_all-->5<!--/c--> under the widest of the settings above, <!--c:ratio_c1_all-->2.5<!--/c--> times as many, at <!--c:cpp_c1-->100<!--/c--> and <!--c:cpp_all-->40<!--/c--> dollars each. No sale was added or removed. `[I]`
+All <!--c:n_people-->7<!--/c--> people bought. The ads are credited with <!--c:n_c1-->2<!--/c--> of them under 1-day click and <!--c:n_all-->5<!--/c--> under the setting with all three kinds, <!--c:ratio_c1_all-->2.5<!--/c--> times as many, at <!--c:cpp_c1-->100<!--/c--> and <!--c:cpp_all-->40<!--/c--> dollars each. No sale was added or removed. `[I]`
 
-F is not credited by any window here: seeing the ad is counted for one day only. E appears only in the 28-day click column. Ads Manager offers that window in its comparison view, for reporting only, and it is not among the windows you can choose for a website ad set `[M]`.
+The row with all three kinds applies our reading that any selected window counts the purchase once. Meta's set-up page says the Results column then adds click-through and view-through only (Step 5), which here could give <!--c:n_clickview-->4<!--/c--> `[I]`.
+
+F is not credited by any window here: seeing the ad is counted for one day only. E appears only in the 28-day click column. Ads Manager offers that window in its comparison view, for reporting only `[M]` `(UI)`, and it is not among the windows you can choose for a website ad set `[M]`.
 
 Sources: F2, F8, F9.
 <!-- /worked:windows -->
@@ -231,7 +244,9 @@ Sources: F74, F25.
 
 Combined with the window rule, our way of writing it is `[I]`:
 
-> winner(*c*) = the latest click among the eligible contacts; if there is none, the latest view among them
+> winner(*c*) = the latest link click or other interaction among the eligible contacts; if there is none, the latest view among them
+
+Two parts of that line are our reading, not Meta's words `[I]`: the windows are applied first and the last-touch rule then picks among what is left, and a link click and a later interaction are ranked by time alone.
 
 <!-- worked:lasttouch -->
 **Worked example 4 (illustrative input, not a benchmark).** One buyer clicks the link of Ad X on Day 1 10:00, sees Ad Y without clicking on Day 2 09:00, and buys on Day 2 12:00. The click is <!--c:lt_gap_x-->26 hours<!--/c--> before the purchase, the view <!--c:lt_gap_y-->3 hours<!--/c-->.
@@ -244,7 +259,7 @@ Combined with the window rule, our way of writing it is `[I]`:
 | 1-day click | no | not selected | no ad |
 <!--/table-->
 
-The purchase and the two contacts never change. Changing from a 7-day to a 1-day click window moves the sale from Ad X to Ad Y; leaving out view-through as well drops it altogether. `[I]`
+The purchase and the two contacts never change. Changing from a 7-day to a 1-day click window moves the sale from Ad X to Ad Y; leaving out view-through as well drops it altogether. This assumes the windows are applied first and the last-touch rule then picks among what is left; the Meta page does not say so. In the second row the buyer did click an ad, only too long ago, a case its wording does not cover. `[I]`
 
 Sources: F74, F2.
 <!-- /worked:lasttouch -->
@@ -258,6 +273,10 @@ One consequence: the ad credited is the one touched last, so a comparison betwee
 For a model that spreads credit over several clicks, Meta says the shares for one order should add up to 1 `[M]`.
 
 Sources: F28, F26, F27, F73.
+
+Meta says results and reporting in Ads Manager will then reflect your data, though they may differ from your own analytics tool; the credit you share is click-through credit, order by order; and the feature may not be available to you yet `[M]`.
+
+Sources: F28.
 
 <!-- worked:shares -->
 **Worked example 5 (illustrative input, not a benchmark).** An order worth <!--c:order_value-->100<!--/c--> dollars had two ad clicks. Your model gives them <!--c:share1-->0.75<!--/c--> and <!--c:share2-->0.25<!--/c-->. The values sent are <!--c:value1-->75<!--/c--> and <!--c:value2-->25<!--/c--> dollars; the shares add up to <!--c:share_sum-->1<!--/c--> and the values to <!--c:value_sum-->100<!--/c--> dollars. `[I]`
@@ -337,12 +356,16 @@ Sources: F35, F36, F42, F8.
 Sources: F37.
 
 <!-- worked:incremental -->
-**Worked example 7.** Meta's example: a campaign has <!--c:inc_total-->100<!--/c--> conversions, of which it judges <!--c:inc_inc-->70<!--/c--> incremental. Results shows <!--c:inc_total-->100<!--/c--> under standard attribution and <!--c:inc_inc-->70<!--/c--> under incremental; cost per result follows the count shown `[M]`. With a spend of <!--c:inc_spend-->1,000<!--/c--> dollars (illustrative input, not a benchmark), the cost per result is <!--c:inc_cpr_std-->10<!--/c--> dollars under the first and <!--c:inc_cpr_inc-->14.29<!--/c--> under the second, <!--c:inc_cpr_ratio-->1.43<!--/c--> times as high. The <!--c:inc_left-->30<!--/c--> left out are sales that happened; the model judges that the ad did not cause them. The incremental share is <!--c:inc_share-->70%<!--/c--> `[I]`.
+**Worked example 7.** Meta's example: a campaign has <!--c:inc_total-->100<!--/c--> conversions, of which it judges <!--c:inc_inc-->70<!--/c--> incremental. Results shows <!--c:inc_total-->100<!--/c--> under standard attribution and <!--c:inc_inc-->70<!--/c--> under incremental; cost per result follows the count shown `[M]`. With a spend of <!--c:inc_spend-->1,000<!--/c--> dollars (illustrative input, not a benchmark), the cost per result is <!--c:inc_cpr_std-->10<!--/c--> dollars under the first and <!--c:inc_cpr_inc-->14.29<!--/c--> under the second, <!--c:inc_cpr_ratio-->1.43<!--/c--> times as high. The <!--c:inc_left-->30<!--/c--> left out are sales that happened; the model does not count them as caused by the ad. The incremental share is <!--c:inc_share-->70%<!--/c--> `[I]`.
 
 Sources: F38.
 <!-- /worked:incremental -->
 
-Meta recommends comparing like with like, within the same attribution settings and not across them `[M]`.
+Meta calls these results modelled and says they are designed to help you understand the relative incrementality between Meta campaigns `[M]`. So read them as a way to compare campaigns, not as a measured share of sales caused `[I]`.
+
+Sources: F37.
+
+Meta recommends comparing within the same attribution models and not across them `[M]`; the British English copy of the page says "settings" in the same sentence.
 
 Sources: F38.
 
@@ -350,7 +373,7 @@ Sources: F38.
 
 Sources: F45, F43, F44, F46, F39.
 
-Meta also reports that its model update in late 2025 gave 24% more incremental conversions than the standard model `[M]`. It is Meta's claim about its own product, not an independent test.
+Meta also reports that its latest Q4 model rollout gave 24% more incremental conversions than the standard model (post of 28 January 2026) `[M]`. It is Meta's claim about its own product, not an independent test.
 
 Sources: F41.
 
@@ -360,7 +383,7 @@ Sources: F47.
 
 ### Step 9. Modelled conversions: estimates inside the count
 
-Meta cannot see every conversion. Some cannot be tied to an ad because data is partial or missing. Meta says that in such cases it may use **statistical modelling** to account for some conversions, for example because of changes in how actions can be measured on the web; its modelled metrics leave out the attributed conversions it can count directly, so the two parts do not overlap `[M]`. So, as we write it `[I]`:
+Meta cannot see every conversion. Some cannot be tied to an ad because data is partial or missing. Meta says that in such cases it may use **statistical modelling** to account for some conversions, for example because of changes in how actions can be measured on the web; its modelled metrics leave out the attributed conversions it can count directly `[M]`. We read this as: the counted and the modelled parts do not overlap `[I]`. So, as we write it `[I]`:
 
 > *N* reported = *N*_obs + *N*_mod
 
@@ -382,7 +405,7 @@ Sources: F49.
 
 Where modelling and privacy limits show up:
 
-- **Aggregated Event Measurement (AEM)** is Meta's protocol for people on iOS 14 and later. It removes identifiers, adds differential privacy (deliberate statistical noise) and combines data across people before measuring `[M]`. Meta says it helps recover limited measurement of website conversions; website events need no set-up, and the earlier rule of ranking eight events is gone `[M]`. Events sent by the Conversions API may also be processed under its limits `[M]`.
+- **Aggregated Event Measurement (AEM)** is Meta's protocol for people on iOS 14 and later. It removes identifiers, adds differential privacy (deliberate statistical noise) and combines data across people before measuring `[M]`. Meta says it helps recover limited measurement of website conversions from iOS 14.5 and later; website events need no set-up, and, for accounts that have the update, the earlier rule of ranking eight events is gone `[M]`. Events sent by the Conversions API may also be processed under its limits `[M]`.
 - **App campaigns** measured by AEM report in near real time, with modelling where event data is partial `[M]`.
 - **SKAdNetwork** reports to Meta at campaign level. Modelling may spread results down to ad sets and ads, but not when the campaign has a single ad or ad set `[M]`. The API flag `is_conversion_id_modeled` only says whether SKAdNetwork conversion values are modelled `[M]`, so it does not split website results into modelled and counted `[I]`.
 
@@ -402,7 +425,7 @@ The table lists causes that Meta's pages state. The last column is **our** readi
 | Discarded custom conversions | Events Manager custom conversion counts subtract discarded ones, so they are below standard event counts | Affects Events Manager itself | F62 |
 | Across devices | A tool that relies on cookies may not measure cross-device conversions well | Higher | F63 |
 | Views without clicks | Some third-party tools struggle to credit a conversion to an impression | Higher | F64 |
-| Link click against any click | Before March 2026 Meta counted every click type; many other tools count link clicks only | Was higher; meant to be closer now | F69, F11 |
+| Link click against any click | Before the change rolled out (from March 2026) Meta counted every click type; many other tools count link clicks only | Was higher; meant to be closer now | F69, F11 |
 | Ad blockers | The Pixel may not fire | Lower than your own records | F65 |
 | Referrer lost | Tools that credit by referrer can under-report, for example when the buyer returns in a new tab | Higher | F66 |
 | Different definitions | Platforms may calculate a metric differently | Either way | F67 |
