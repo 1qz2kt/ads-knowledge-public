@@ -1,6 +1,6 @@
 # Media mix modelling with Robyn: how weekly totals become channel effects
 
-Verified on: 2026-12-16 for the facts added for this page (ids starting `m09`); the older facts come from the library's earlier reading (30 November to 5 December 2026) · Robyn read: version 3.12.1 (CRAN, 2025-07-02), R package code at commit `5915aa9d` of the main branch (27 June 2025); the Python beta differs in places (Step 4) · Review: pending (the writer of this page is not its reviewer) · Every number in the worked examples is computed by [`examples/robyn-mmm.py`](examples/robyn-mmm.py), and its `--check` fails if the page and the script disagree.
+Verified on: 2026-12-16 for the facts added for this page and the lift-test page (ids starting `m09` and `m08`); the older facts come from the library's earlier reading (30 November to 5 December 2026) · Robyn read: version 3.12.1 (CRAN, 2025-07-02), R package code at commit `5915aa9d` of the main branch (27 June 2025); the Python beta differs in places (Step 4) · Review: pending (the writer of this page is not its reviewer) · Every number in the worked examples is computed by [`examples/robyn-mmm.py`](examples/robyn-mmm.py), and its `--check` fails if the page and the script disagree.
 
 This page explains **Robyn**, Meta's open-source tool for **media mix modelling**: which question it answers, what goes into it, what its model does step by step, and how to read what comes out. Formulas and defaults come from Robyn's own code and documents. They are tagged `[E]` because Robyn is Meta's open-source work. Robyn was not installed or run for this page, so nothing here is an observed result `[I]`. The page keeps apart what **Meta states** (`[M]`, `[E]`), what a peer-reviewed paper shows (`[T]`), what a preprint reports (`[P]`) and what **we infer or compute** (`[I]`). The tags are explained in [meta/README.md](../README.md#evidence-tags). Robyn changes between versions: its features page says it was updated in December 2024 on version 3.12.0, older than the code read here `[E]`. Check the version you run `[I]`.
 
@@ -385,13 +385,19 @@ An MMM can fit the history well and still give a channel's effect to another one
 - For each study, Robyn takes the model's effect for that channel over the study dates, scales it to the study's length and compares it with the measured lift. In "immediate" scope, what carried over from spend before the study is removed first. The demo script recommends "immediate" for lift experiments, and Weibull PDF adstock when calibrating.
 - The estimate must match the spend in the data. The demo's example: a channel usually spends USD 100K a week and the experimental holdout is 70%; enter the estimate for the USD 30K, not the USD 70K.
 
-Robyn's guide recommends calibrating with Meta Conversion Lift or [GeoLift](lift-tests.md#step-8-geolift-when-you-cannot-split-people), run regularly, and says Robyn takes only point estimates (one number, no range), since an experiment measures one period and not the whole window `[E]`. What Meta itself reports about how certain a lift result is can be read in [Step 4 of the lift-test page](lift-tests.md#step-4-what-meta-reports-about-certainty).
+Robyn's guide recommends calibrating with Meta Conversion Lift or [GeoLift](lift-tests.md#step-8-geolift-when-you-cannot-split-people), run regularly, and says Robyn takes only point estimates (one number, no range), since an experiment measures one period and not the whole window `[E]`.
 
 Sources: F71, F67, F72, F50, F73.
 
+**What `confidence` means.** The demo script explains it in one comment on its example: "Confidence: if frequentist experiment, you may use 1 - pvalue" `[E]`. A frequentist experiment is one analysed with a p-value, which says how unusual the result would be if the ads did nothing `[I]`. In the code, the value sets off the warning below 0.8 and does not weight the calibration error, which compares only the predicted and the measured lift `[E]`.
+
+Meta's lift results come from Bayesian models (ones that state how probable an effect is), and its reports carry both a probability of lift above zero (`conversions_confidence`) and a raw p-value (`conversions_raw_pValue`) `[M]`. Neither Robyn's files nor the Meta pages read say which to enter in Robyn `[I]`. The options are 1 minus the raw p-value, following the demo's wording, or the Bayesian probability itself; they measure different things, so record which one you used `[I]`. [Step 4 of the lift-test page](lift-tests.md#step-4-what-meta-reports-about-certainty) explains both.
+
+Sources: F74, F71, F67, F75, F76, F77.
+
 **Does calibration help?** The features page reports a simulation by winners of a 2022 Robyn hackathon in which calibrated models came closer to the true ROAS than uncalibrated ones; it points to an outside blog post, which was not read for this page `[E]`. The docs also cite research finding that a common MMM cannot reliably identify saturation parameters, and describe a beta **curve calibrator**, `robyn_calibrate()`, for the saturation curve `[E]`.
 
-Sources: F74, F75, F76.
+Sources: F78, F79, F80.
 
 <!-- worked:calibration -->
 **Example 7. The calibration error** `[I]` (the two measured lifts come from the example table in Robyn's demo script; the model's figures are illustrative, not a benchmark)
@@ -421,7 +427,7 @@ With calibration, the search optimises all three errors, but in the code read th
 
 **You choose.** The guide says statistical fit is only a tie-breaker `[E]`. Look at whether the shares and curves make sense and agree with what experiments showed `[I]`.
 
-Sources: F77, F78, F79, F80, F81, F73, F9.
+Sources: F81, F82, F83, F84, F85, F73, F9.
 
 <!-- worked:pareto -->
 **Example 8. Candidate models** (<!--c:cand_n-->7<!--/c--> of them) `[I]` (illustrative values, not a benchmark; no calibration, and the percentile filter is left out)
@@ -440,7 +446,7 @@ Sources: F77, F78, F79, F80, F81, F73, F9.
 
 The first front holds models <!--c:front1-->A, B, C, D<!--/c-->: none of them is beaten on both errors. A fits best and has the split furthest from spend; D is the reverse. Treating all <!--c:cand_n-->7<!--/c--> as one group, the model marked would be <!--c:winner-->C<!--/c-->, which has the smallest error score `[I]`.
 
-Sources: F77, F80.
+Sources: F81, F84.
 <!-- /worked:pareto -->
 
 ### Step 9. Reading the outputs
@@ -462,15 +468,15 @@ Sources: F11.
 
 **Return figures.** The one-pager's caption gives a total ROAS: the paid channels' response divided by their spend over the modelling window (total CPA is the reverse) `[E]`. The guide defines a channel's ROI as its incremental revenue divided by its spend `[E]`. R² is the share of the period-to-period ups and downs that the model reproduces `[I]`. The one Robyn prints is adjusted, that is, lowered for extra inputs `[E]`; the guide's rule of thumb is below 0.8 not ideal, 0.8 to 0.9 acceptable, above 0.9 ideal `[E]`. A high R² says the line follows the history. It does not say the split between channels is right `[I]`.
 
-Sources: F82, F83, F84, F85.
+Sources: F86, F87, F88, F89.
 
 **The interval.** For each cluster, the ROAS or CPA values of its models are resampled 1000 times; the interval drawn is the cluster mean plus or minus the 97.5% t value times the bootstrap standard error times the square root of the number of models `[E]`. Robyn titles it a bootstrapped 95% CI, and a lower end at or below zero is shown as zero `[E]`. The t value is the multiplier for a 95% two-sided interval, about two unless there are very few models, and the standard error here is the spread of the resampled means `[I]`. As written, the square root undoes the narrowing that more models would bring, so the interval mostly shows how much the models in the cluster disagree. It does not say how far any of them is from the truth `[I]`.
 
-Sources: F86, F87, F88.
+Sources: F90, F91, F92.
 
 **Response curves.** For one channel, the response is its coefficient times the Hill value of the spend per period plus the channel's average carry-over, using that model's half-way point. The **marginal** response is the response at spend plus 1 minus the response at spend `[E]`.
 
-Sources: F89.
+Sources: F93.
 
 <!-- worked:response-curve -->
 **Example 9. Reading a response curve** `[I]` (illustrative channel A, not a benchmark)
@@ -491,7 +497,7 @@ Coefficient <!--c:cha_coef-->1,000<!--/c-->, alpha <!--c:cha_alpha-->2<!--/c-->,
 - The marginal response rises at first and then falls: the S shape `[I]`.
 - The last column is the response gained over zero spend, divided by the spend. At the highest spend shown it is well above the marginal response. A decision about the next unit of money needs the marginal one `[I]`.
 
-Sources: F89, F52.
+Sources: F93, F52.
 <!-- /worked:response-curve -->
 
 ### Step 10. The budget allocator
@@ -505,11 +511,11 @@ The allocator takes one chosen model and searches for a better split `[E]`:
 
 At the best split, channels that no bound is holding have about the same marginal response: otherwise moving money from the lower one to the higher one would add response `[I]`.
 
-Sources: F12, F90, F91, F92.
+Sources: F12, F94, F95, F96.
 
 The allocator runs only after you have chosen a model. The paper warns that senior managers may push for a preferred channel, and says Robyn keeps the choice of model separate from the budget advice to reduce that risk, though the pressure may still be hard to resist `[E]`.
 
-Sources: F93.
+Sources: F97.
 
 <!-- worked:allocator -->
 **Example 10. Moving a budget between two channels** `[I]` (illustrative channels, not a benchmark; solved by trying splits in small steps, not with Robyn's solver)
@@ -530,7 +536,7 @@ Channel A is the one above. Channel B has coefficient <!--c:chb_coef-->800<!--/c
 
 These gains are what the model predicts, not what anyone measured. The curves come from past spend, so a split far from it is an extrapolation `[I]`.
 
-Sources: F12, F89, F92.
+Sources: F12, F93, F96.
 <!-- /worked:allocator -->
 
 ## 5. What Meta states, what is standard theory, and what is not stated
@@ -541,7 +547,7 @@ Sources: F12, F89, F92.
 - It is MIT licensed, installs from CRAN and needs the Python library Nevergrad. There is a native Python beta, translated from R version 3.11.1 with AI tools, which needs R and the glmnet package, and a separate Python wrapper that needs the Robyn R package `[E]`.
 - The model's parts, settings, defaults, outputs and data rules used on this page `[E]`.
 
-Sources: F94, F95, F96, F7.
+Sources: F98, F99, F100, F7.
 
 ### 5.2 Standard theory (`[T]`)
 
@@ -557,7 +563,7 @@ Sources: F30.
 - The docs say the model refresh feature is not yet thoroughly tested and may be unstable `[E]`.
 - A preprint finds that in marketing mix models, curved response and effectiveness that changes over time often cannot be told apart, that fit and prediction on held-back data need not reveal which is right, and that experiments which deliberately vary spend can separate them `[P]`.
 
-Sources: F97, F98, F99, F75, F100.
+Sources: F101, F102, F103, F79, F104.
 
 ### 5.4 What is not stated
 
@@ -595,3 +601,4 @@ Fact numbers resolve through [`../research/source-maps/maths-robyn-mmm.json`](..
 - Friedman, Hastie and Tibshirani, "Regularization Paths for Generalized Linear Models via Coordinate Descent", *Journal of Statistical Software* 33(1), 2010.
 - Dew, Padilla and Shchetkina, "Your MMM is Broken: Identification of Nonlinear and Time-varying Effects in Marketing Mix Models", arXiv 2408.07678v1 (preprint).
 - Meta developer documentation: the Insights API's marketing mix modelling breakdown; Meta for Business, "considerations for creating modern marketing mix models" (17 July 2019).
+- Meta Business Help Centre: the pages on lift results and the lift metrics glossary (facts reused from the lift-test page).
