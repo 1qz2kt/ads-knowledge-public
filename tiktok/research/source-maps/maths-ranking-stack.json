@@ -1,0 +1,650 @@
+{
+ "F1": {
+  "fid": "t13-20261217-01",
+  "url": "https://arxiv.org/html/2209.07663",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F2": {
+  "fid": "t13-20261217-02",
+  "url": "https://arxiv.org/html/2209.07663",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F3": {
+  "fid": "t13-20261217-03",
+  "url": "https://arxiv.org/html/2209.07663",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F4": {
+  "fid": "t13-20261217-04",
+  "url": "https://arxiv.org/html/2209.07663",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F5": {
+  "fid": "t13-20261217-05",
+  "url": "https://arxiv.org/html/2209.07663",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F6": {
+  "fid": "t13-20261217-06",
+  "url": "https://arxiv.org/html/2209.07663",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F7": {
+  "fid": "t13-20261217-07",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F8": {
+  "fid": "t13-20261217-08",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F9": {
+  "fid": "t13-20261217-09",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F10": {
+  "fid": "t13-20261217-10",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F11": {
+  "fid": "t13-20261217-11",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F12": {
+  "fid": "t13-20261217-12",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F13": {
+  "fid": "t13-20261217-13",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F14": {
+  "fid": "t13-20261217-14",
+  "url": "https://arxiv.org/html/2007.07203",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F15": {
+  "fid": "t13-20261217-15",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F16": {
+  "fid": "t13-20261217-16",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F17": {
+  "fid": "t13-20261217-17",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F18": {
+  "fid": "t13-20261217-18",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F19": {
+  "fid": "t13-20261217-19",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F20": {
+  "fid": "t13-20261217-20",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F21": {
+  "fid": "t13-20261217-21",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F22": {
+  "fid": "t13-20261217-22",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F23": {
+  "fid": "t13-20261217-23",
+  "url": "https://arxiv.org/html/2502.05523",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F24": {
+  "fid": "t13-20261217-24",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F25": {
+  "fid": "t13-20261217-25",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F26": {
+  "fid": "t13-20261217-26",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F27": {
+  "fid": "t13-20261217-27",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F28": {
+  "fid": "t13-20261217-28",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F29": {
+  "fid": "t13-20261217-29",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F30": {
+  "fid": "t13-20261217-30",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F31": {
+  "fid": "t13-20261217-31",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F32": {
+  "fid": "t13-20261217-32",
+  "url": "https://arxiv.org/html/2609.39327",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F33": {
+  "fid": "t13-20261217-33",
+  "url": "https://arxiv.org/html/2507.15551",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F34": {
+  "fid": "t13-20261217-34",
+  "url": "https://arxiv.org/html/2507.15551",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F35": {
+  "fid": "t13-20261217-35",
+  "url": "https://arxiv.org/html/2507.15551",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F36": {
+  "fid": "t13-20261217-36",
+  "url": "https://arxiv.org/html/2507.15551",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F37": {
+  "fid": "t13-20261217-37",
+  "url": "https://arxiv.org/html/2507.15551",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F38": {
+  "fid": "t13-20261217-38",
+  "url": "https://arxiv.org/html/2507.15551",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F39": {
+  "fid": "t13-20261217-39",
+  "url": "https://arxiv.org/html/2507.15551",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F40": {
+  "fid": "t13-20261217-40",
+  "url": "https://arxiv.org/html/2602.06563",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F41": {
+  "fid": "t13-20261217-41",
+  "url": "https://arxiv.org/html/2602.06563",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F42": {
+  "fid": "t13-20261217-42",
+  "url": "https://arxiv.org/html/2602.06563",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F43": {
+  "fid": "t13-20261217-43",
+  "url": "https://arxiv.org/html/2602.06563",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F44": {
+  "fid": "t13-20261217-44",
+  "url": "https://arxiv.org/html/2602.06563",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F45": {
+  "fid": "t13-20261217-45",
+  "url": "https://arxiv.org/html/2602.06563",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F46": {
+  "fid": "t13-20261217-46",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F47": {
+  "fid": "t13-20261217-47",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F48": {
+  "fid": "t13-20261217-48",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F49": {
+  "fid": "t13-20261217-49",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F50": {
+  "fid": "t13-20261217-50",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F51": {
+  "fid": "t13-20261217-51",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F52": {
+  "fid": "t13-20261217-52",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F53": {
+  "fid": "t13-20261217-53",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F54": {
+  "fid": "t13-20261217-54",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F55": {
+  "fid": "t13-20261217-55",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F56": {
+  "fid": "t13-20261217-56",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F57": {
+  "fid": "t13-20261217-57",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F58": {
+  "fid": "t13-20261217-58",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F59": {
+  "fid": "t13-20261217-59",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F60": {
+  "fid": "t13-20261217-60",
+  "url": "https://arxiv.org/html/2602.10455",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F61": {
+  "fid": "t13-20261217-61",
+  "url": "https://arxiv.org/html/2602.14110",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F62": {
+  "fid": "t13-20261217-62",
+  "url": "https://arxiv.org/html/2602.14110",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F63": {
+  "fid": "t13-20261217-63",
+  "url": "https://arxiv.org/html/2602.14110",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F64": {
+  "fid": "t13-20261217-64",
+  "url": "https://arxiv.org/html/2602.14110",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F65": {
+  "fid": "t13-20261217-65",
+  "url": "https://arxiv.org/html/2602.14110",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F66": {
+  "fid": "t13-20261217-66",
+  "url": "https://arxiv.org/html/2602.14110",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F67": {
+  "fid": "t13-20261217-67",
+  "url": "https://arxiv.org/html/2511.06077",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F68": {
+  "fid": "t13-20261217-68",
+  "url": "https://arxiv.org/html/2511.06077",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F69": {
+  "fid": "t13-20261217-69",
+  "url": "https://arxiv.org/html/2511.06077",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F70": {
+  "fid": "t13-20261217-70",
+  "url": "https://arxiv.org/html/2511.06077",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F71": {
+  "fid": "t13-20261217-71",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F72": {
+  "fid": "t13-20261217-72",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F73": {
+  "fid": "t13-20261217-73",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F74": {
+  "fid": "t13-20261217-74",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F75": {
+  "fid": "t13-20261217-75",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F76": {
+  "fid": "t13-20261217-76",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F77": {
+  "fid": "t13-20261217-77",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F78": {
+  "fid": "t13-20261217-78",
+  "url": "https://arxiv.org/html/2602.07520",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F79": {
+  "fid": "t13-20261217-79",
+  "url": "https://arxiv.org/html/2602.07520",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F80": {
+  "fid": "t13-20261217-80",
+  "url": "https://arxiv.org/html/2602.07520",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F81": {
+  "fid": "t13-20261217-81",
+  "url": "https://arxiv.org/html/2602.07520",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F82": {
+  "fid": "t13-20261217-82",
+  "url": "https://arxiv.org/html/2602.07520",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F83": {
+  "fid": "t13-20261217-83",
+  "url": "https://arxiv.org/html/2602.07520",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F84": {
+  "fid": "t13-20261217-84",
+  "url": "https://arxiv.org/html/2602.07520",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F85": {
+  "fid": "t13-20261217-85",
+  "url": "https://arxiv.org/html/2511.10962",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F86": {
+  "fid": "t13-20261217-86",
+  "url": "https://arxiv.org/html/2511.10962",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F87": {
+  "fid": "t13-20261217-87",
+  "url": "https://arxiv.org/html/2511.10962",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F88": {
+  "fid": "t13-20261217-88",
+  "url": "https://arxiv.org/html/2511.10962",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F89": {
+  "fid": "t13-20261217-89",
+  "url": "https://arxiv.org/html/2511.10962",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F90": {
+  "fid": "t13-20261217-90",
+  "url": "https://arxiv.org/html/2502.05558",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F91": {
+  "fid": "t13-20261217-91",
+  "url": "https://arxiv.org/html/2502.05558",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F92": {
+  "fid": "t13-20261217-92",
+  "url": "https://arxiv.org/html/2502.05558",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F93": {
+  "fid": "t13-20261217-93",
+  "url": "https://arxiv.org/html/2502.05558",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F94": {
+  "fid": "t13-20261217-94",
+  "url": "https://arxiv.org/html/2502.05558",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F95": {
+  "fid": "t13-20261217-95",
+  "url": "https://arxiv.org/html/2502.05558",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F96": {
+  "fid": "t13-20261217-96",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F97": {
+  "fid": "t13-20261217-97",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F98": {
+  "fid": "t13-20261217-98",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F99": {
+  "fid": "t13-20261217-99",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F100": {
+  "fid": "t13-20261217-100",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F101": {
+  "fid": "t13-20261217-101",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F102": {
+  "fid": "t13-20261217-102",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F103": {
+  "fid": "t13-20261217-103",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F104": {
+  "fid": "t13-20261217-104",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F105": {
+  "fid": "t13-20261217-105",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F106": {
+  "fid": "t13-20261217-106",
+  "url": "https://arxiv.org/html/2511.10962",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F107": {
+  "fid": "official-7771e8-0cd695",
+  "url": "https://ads.tiktok.com/resources/help/article/estimated-delivery-results?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F108": {
+  "fid": "official-3600d0-28a887",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-methods?lang=en",
+  "tier": "M",
+  "src": "official"
+ }
+}

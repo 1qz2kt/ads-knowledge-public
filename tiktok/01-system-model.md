@@ -424,7 +424,7 @@ Sources: F252, F349, F371, F250
 
 ## 5. What is not known
 
-- The scoring rule of the auction (how a bid and predicted outcomes combine, what the winner pays, how ad quality enters) is not on any platform page found.
+- The scoring rule of the auction (how a bid and predicted outcomes combine, what the winner pays, how ad quality enters) is not on any platform page found. ByteDance's research papers describe retrieval and ranking for Douyin, Douyin Ads and other ByteDance systems, not for TikTok's ad auction, so they do not fill this gap; see [the ranking-stack page](maths/ranking-stack.md). [I]
 - What the platform does when it flags suspicious auction behavior (reduced delivery, warning, account action) is not stated.
 - The definitions of "deep" and "shallow" conversion campaigns, and whether Maximum Delivery and Maximum Results are separate strategies, are not stated.
 - The Budget best practices page and the About Budget page disagree on post-learning budget increases (50% versus 30%); the two search learning-phase pages disagree on duration (3 to 7 days versus about 5 days).
@@ -463,6 +463,7 @@ Sources: F252, F349, F371, F250
 
 - [00 — Foundations](00-foundations.md): the account structure and core metrics that this module's settings sit inside.
 - [03 — Campaign structure](03-campaign-structure.md): the objective and campaign type decide which bid strategies and delivery options are available.
+- [Retrieval and ranking in ByteDance research](maths/ranking-stack.md): what ByteDance's papers report about retrieving and ranking ads and recommendations, each tagged with the system the paper names.
 - [04 — Bidding and budget](04-bidding-budget.md): the full detail on choosing a bid strategy, setting a budget and scaling safely.
 - [11 — Diagnostics](11-diagnostics.md): what to check when ads do not deliver or cost rises.
 - [13 — Policy and privacy](13-policy-privacy.md): which ads and products are allowed, and how ad review and account review work.
