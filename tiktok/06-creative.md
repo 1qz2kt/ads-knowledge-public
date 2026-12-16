@@ -1,6 +1,6 @@
 # 06 — Creative
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8)
 
 **Where this sits:** This module covers the part of an ad people actually see. It comes after the setup modules (how delivery works, how campaigns are built) and feeds the commerce, awareness and creator modules that depend on good ads.
 **Read first:** [01 — How delivery works](01-system-model.md) and [03 — Campaign structure](03-campaign-structure.md)
@@ -696,3 +696,23 @@ Sources: F42, F47, F312, F353, F354, F401
 - [07 — Catalog and commerce](07-catalog-commerce.md): catalog, travel and dynamic formats build on the formats and text rules here.
 - [20 — Awareness and reach](20-awareness-reach.md): TopView specifications are covered there.
 - [23 — Creators and branded content](23-creators-branded-content.md): creator posts become ads through Spark Ads and authorization codes.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 06: Managing comments on ads | 2.12 Further details from the platform's pages | Section 2.4, after "Managing comments on ads"; heading now "Managing comments on ads: actions in Ads Manager" | none: moved, text unchanged |
+| 06: Disclaimers: link title limit | 2.12 Further details from the platform's pages | Section 2.6, after "Translate and dub" | none: moved, text unchanged |
+| 06: Spark Ads: caption is locked | 2.12 Further details from the platform's pages | Section 2.3, after "Common errors and fixes" | none: moved, text unchanged |
+| 06: Symphony Creative Studio: content limits and tips | 2.12 Further details from the platform's pages | Section 2.5, after "Symphony Agent" | none: moved, text unchanged |
+| 06: BytePlus tokens and Dreamina Seedance | 2.12 Further details from the platform's pages | Section 2.6, after "Disclaimers: link title limit" | none: moved, text unchanged |
+| 06: Dedicated iOS 14.5+ campaigns | 2.12 Further details from the platform's pages | Section 2.10, after "How to read results" | none: moved, text unchanged |
+| 06: Smart Multi Ad Text preview | 2.12 Further details from the platform's pages | Section 2.7, after "Smart Multi Ad Text (Search campaigns)" | none: moved, text unchanged |
+| 06: Instant Pages speed | 2.12 Further details from the platform's pages | Section 2.8, after "Instant Pages" | none: moved, text unchanged |
+| 06: Case-study details not placed elsewhere | 2.12 Further details from the platform's pages | Section 2.11, after "Lead generation cases"; heading now "Other case-study details" | none: moved, text unchanged |

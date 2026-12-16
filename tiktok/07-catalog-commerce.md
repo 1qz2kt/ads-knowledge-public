@@ -1,6 +1,6 @@
 # 07 — Catalog and commerce
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module is where the campaign you built in the earlier modules gets something to sell. It sits after the modules on signals, campaign structure, bidding, audiences and creative, because catalog and shop ads reuse all of them, and it feeds the diagnostics module when numbers look wrong.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -1337,3 +1337,24 @@ Sources: F895
 - [05 — Audiences](05-audiences.md): Shop Activity audiences, retargeting and the 18+ and broad-audience advice for shop ads.
 - [06 — Creative](06-creative.md): Spark Ads, catalog videos and affiliate videos used as shop creative.
 - [11 — Diagnostics](11-diagnostics.md): match-rate checks and unmatched-event exports as a starting point when results fall short.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 07: Extending 2.2: general product fields and event parameters | 2.13 Supplementary field rules, limits and account details | Section 2.2, after "Common mistakes"; heading now "General product fields and event parameters: exact rules" | none: moved, text unchanged |
+| 07: Extending 2.2: GTIN | 2.13 Supplementary field rules, limits and account details | Section 2.2, after "General product fields and event parameters: exact rules"; heading now "GTIN" | none: moved, text unchanged |
+| 07: Extending 2.2 and 2.4: event parameters and the content_id spelling | 2.13 Supplementary field rules, limits and account details | Section 2.4, after "Common mistakes"; heading now "Event parameters and the content_id spelling" | none: moved, text unchanged |
+| 07: Extending 2.4: purchase counting in reports | 2.13 Supplementary field rules, limits and account details | Section 2.4, after "Event parameters and the content_id spelling"; heading now "Purchase counting in reports" | none: moved, text unchanged |
+| 07: Extending 2.5: Travel catalogs (flights, hotels, destinations) | 2.13 Supplementary field rules, limits and account details | Section 2.5, after "Common mistakes"; heading now "Travel catalogs: field rules (flights, hotels, destinations)" | none: moved, text unchanged |
+| 07: Extending 2.5: Automotive catalogs | 2.13 Supplementary field rules, limits and account details | Section 2.5, after "Travel catalogs: field rules (flights, hotels, destinations)"; heading now "Automotive catalogs: field rules" | none: moved, text unchanged |
+| 07: Extending 2.5: Streaming catalogs and Media Cards | 2.13 Supplementary field rules, limits and account details | Section 2.5, after "Automotive catalogs: field rules"; heading now "Streaming catalogs: field rules and Media Cards" | none: moved, text unchanged |
+| 07: Extending 2.7: Video Shopping Ads add-ons, Spark Ads and budgeting | 2.13 Supplementary field rules, limits and account details | Section 2.7, after "Common mistakes [I]"; heading now "Video Shopping Ads: add-ons, Spark Ads and budgeting (further rules)" | none: moved, text unchanged |
+| 07: Extending 2.8: accounts, linking and Business Pages | 2.13 Supplementary field rules, limits and account details | Section 2.8, after "Legacy: TikTok Storefront"; heading now "Accounts, linking and Business Pages (further rules)" | none: moved, text unchanged |
+| 07: Extending 2.9: Product GMV Max settings and ROI | 2.13 Supplementary field rules, limits and account details | Section 2.9, after "ROI target, budget and delivery"; heading now "Product GMV Max settings and ROI (further rules)" | none: moved, text unchanged |

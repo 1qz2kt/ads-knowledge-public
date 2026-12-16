@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** Module 01 explains how an ad wins an auction and gets delivered; this module covers the two numbers you control in that auction, the bid and the budget. It comes after campaign structure (module 03) and before the commerce, measurement and diagnostic modules that depend on those settings.
 **Read first:** [01 — How delivery works](01-system-model.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -740,3 +740,19 @@ Sources: F24, F25, F26, F79, F80, F81, F82, F83, F84, F85, F255, F256, F257, F25
 - [10 — Measurement](10-measurement.md): attribution windows and sources decide which results your bid strategy steers toward.
 - [11 — Diagnostics](11-diagnostics.md): when spend stops or cost rises, the checks here are the first items on the fix list.
 - [12 — Playbooks](12-playbooks.md): recipes reuse these strategy, budget and scaling steps.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 04: Why a budget may not be spent: the account balance | 2.11 Supplementary rules that affect budget and delivery | Section 2.5, after "Common mistakes" | none: moved, text unchanged |
+| 04: Protection and compensation programs need an uninterrupted campaign | 2.11 Supplementary rules that affect budget and delivery | Section 2.7, after "Common mistakes" | none: moved, text unchanged |
+| 04: Requirements before some goal types work | 2.11 Supplementary rules that affect budget and delivery | Section 2.4, after "Common mistakes" | none: moved, text unchanged |
+| 04: Smart+ outperforming criterion | 2.11 Supplementary rules that affect budget and delivery | Section 2.2, after "Common mistakes" | none: moved, text unchanged |
+| 04: Copying and editing campaigns when scaling in bulk | 2.11 Supplementary rules that affect budget and delivery | Section 2.5, after "Why a budget may not be spent: the account balance" | none: moved, text unchanged |

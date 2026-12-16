@@ -429,7 +429,7 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 ## 7. Changelog
 
-What changed in this module's own statements after its first check, newest first. Platform changes are in section 2.
+What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
 
 ### 2026-12-17: catch-all blocks folded into their topics (T-15)
 
@@ -487,6 +487,9 @@ Modules 04, 06, 07, 13, 21 and 25 had blocks appended late: a catch-all sub-sect
 | 25: 2.9 After Conversion Experience policy | Inside section 5 (What is not known), after its open-question list | Section 2.9, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
 | 25: Other account rules that arrived with this section | 2.9 After Conversion Experience policy | Section 2.6, after "Other account rules in the roles pages"; heading now "Other account rules and Seller Center roles" | none: moved, text unchanged |
 | 25: 2.10 Teen safety, catalog and micro-series publishing | Inside section 5 (What is not known), after its open-question list | Section 2.10, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
+| 25: Other items | 2.10 Teen safety, catalog and micro-series publishing | Section 2.11, after "Stage 8: rejections, security, support and exit" | none: moved, text unchanged |
+| 25: heading 2.10 | 2.10 Teen safety, catalog and micro-series publishing | Retitled "2.10 Teen safety and catalog best practice" (no micro-series text exists; it is only an open question in section 5); number unchanged | none: heading only |
+| 25: repeated headings | Brand Check (2.9), The three billing options, Payment methods by region (2.2), Payment Portfolio (2.3) | Now "Brand Check in ACE verification", "The three billing options (billing and invoices)", "Payment methods by region (billing and invoices)", "Payment Portfolio (Business Center)"; each repeated name was unique-ified | none: headings only |
 | 25: Value-added tax on ads | 2.10 Teen safety, catalog and micro-series publishing | Section 2.2, after "Tax on invoices" | none: moved, text unchanged |
 | 25: TikTok One creative services | 2.10 Teen safety, catalog and micro-series publishing | Section 2.1, after "TikTok One payments (creator collaborations)" | none: moved, text unchanged |
 

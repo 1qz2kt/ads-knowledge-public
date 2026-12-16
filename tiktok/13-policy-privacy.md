@@ -1,6 +1,6 @@
 # 13 — Policy and privacy
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (8 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** Every other module assumes your ad is allowed to run. This module sits upstream of them: it covers the checks that decide whether an account, an ad or a product gets to deliver at all, and what data you may send to TikTok.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -1458,3 +1458,27 @@ Sources: F1133, F1134, F1135, F956, F959
 - [08 — Leads](08-leads.md): Instant Forms and messaging ads must not ask for sensitive information.
 - [11 — Diagnostics](11-diagnostics.md): rejections, warnings and account health are the status checks you work through when ads do not deliver.
 - [25 — Admin and billing](25-admin-billing.md): account approval, credits, Promote payment terms and invoicing carry the account-side rules.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 13: Ad review: timing, checklist and account warnings (extends 2.2) | Supplementary rules and details | Section 2.2, after "Ad account health"; heading now "Ad review: timing, checklist and account warnings" | none: moved, text unchanged |
+| 13: Ad account health: customer feedback (extends 2.2) | Supplementary rules and details | Section 2.2, after "Ad review: timing, checklist and account warnings"; heading now "Ad account health: customer feedback" | none: moved, text unchanged |
+| 13: Intellectual property reports (extends 2.3) | Supplementary rules and details | Section 2.3, after "Intellectual property and misuse of identity"; heading now "Intellectual property reports" | none: moved, text unchanged |
+| 13: Alcohol, drugs and weight management (extends 2.4 and 2.5) | Supplementary rules and details | Section 2.4, after "Alcohol"; heading now "Alcohol, drugs and weight management: further rules" | none: moved, text unchanged |
+| 13: Financial services (extends 2.4) | Supplementary rules and details | Section 2.4, after "Financial services"; heading now "Financial services: disclosure, NFT and P2P rules" | none: moved, text unchanged |
+| 13: Healthcare and pharmaceuticals by country (extends 2.5) | Supplementary rules and details | Section 2.5, after "Other age-gated categories filed with this policy"; heading now "Healthcare and pharmaceuticals by country" | none: moved, text unchanged |
+| 13: Licence and certificate requirements in Asia (extends 2.5 and 2.10) | Supplementary rules and details | Section 2.8, after "Out of Phone ads"; heading now "Licence and certificate requirements in Asia" | none: moved, text unchanged |
+| 13: Minors and age targeting (extends 2.7 and 2.11) | Supplementary rules and details | Section 2.7, after "Age targeting"; heading now "Minors and age targeting: further rules" | none: moved, text unchanged |
+| 13: Destination, location and placement rules (extends 2.7) | Supplementary rules and details | Section 2.7, after "Out-of-phone creative and Instant Pages"; heading now "Destination, location and placement rules" | none: moved, text unchanged |
+| 13: Interactive add-ons: specifications (extends 2.7) | Supplementary rules and details | Section 2.7, after "Interactive add-ons"; heading now "Interactive add-ons: specifications" | none: moved, text unchanged |
+| 13: Messaging, Promote and shop terms (extends 2.8) | Supplementary rules and details | Section 2.8, after "Licence and certificate requirements in Asia"; heading now "Messaging, Promote and shop terms: further rules" | none: moved, text unchanged |
+| 13: Credits, coupons and payment methods (extends 2.9) | Supplementary rules and details | Section 2.9, after "Healthcare and legal services (market-specific terms)"; heading now "Credits, coupons and payment methods" | none: moved, text unchanged |
+| 13: Tracking and cookies: dated platform changes (extends 2.11) | Supplementary rules and details | Section 2.11, after "Sensitive subject matter and transparency"; heading now "Tracking and cookies: dated platform changes" | none: moved, text unchanged |

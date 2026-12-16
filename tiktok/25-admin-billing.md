@@ -1,6 +1,6 @@
 # 25 — Admin and billing
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the business side of advertising on TikTok: how you pay, who may touch the money, and what happens when TikTok stops or questions an account. It builds on the account structure in module 00, and it is the practical companion to the rules on policy (13), leads (08) and creators (23).
 **Read first:** [00 — Foundations](00-foundations.md), [13 — Policy and privacy](13-policy-privacy.md)
@@ -293,7 +293,7 @@ Sources: F1420–F1427, F1460, F1480–F1493
 
 Currency codes in this section are the standard three-letter codes [I]: USD US dollar, EUR euro, GBP pound sterling, CAD Canadian dollar, AUD Australian dollar, NZD New Zealand dollar, JPY yen, KRW won, IDR rupiah, MYR ringgit, PHP peso, SGD Singapore dollar, THB baht, VND dong, KHR riel, AED dirham (UAE), BHD Bahraini dinar, CZK Czech koruna, DKK Danish krone, EGP Egyptian pound, HUF forint, ILS shekel, KWD Kuwaiti dinar, MAD Moroccan dirham, NOK Norwegian krone, PLN zloty, QAR Qatari riyal, RON leu, SAR Saudi riyal, SEK Swedish krona, TRY lira, ZAR rand, BRL real. "Bankcards" is the term the help pages use for payment cards issued by banks, meaning credit and debit cards [I].
 
-#### The three billing options
+#### The three billing options (billing and invoices)
 A [**billing option**](14-glossary.md#billing-option) is the rule that decides when and how you pay for ads: before delivery, after delivery in automatic charges, or after delivery on a monthly invoice. TikTok lists three: manual payment, automatic payment and monthly invoicing [M]. A billing option has to be selected when the Ads Manager account is created, and manual payment is chosen as the option when the account is created in the manual case [M]. Self-serve customers can choose automatic payment at creation, but automatic payment is not available to all advertisers [M]. Once a billing option is selected, some later changes are not available [M].
 
 | | Manual payment (prepayment) | Automatic payment | Monthly invoicing |
@@ -404,7 +404,7 @@ For prepaying or autopaying invoices, one page says Finance Analyst can only vie
 
 Sources: F196, F197, F246–F252, F188–F194, F261–F268, F332–F337, F339, F348–F352, F354–F357, F180, F184, F185, F250, F251, F426, F427, F509–F511, F249
 
-#### Payment methods by region
+#### Payment methods by region (billing and invoices)
 A [**payment method**](14-glossary.md#payment-method) is the card, wallet or bank route used to pay. Which ones you can use depends on billing country or region, billing option and currency [M]. Without a Payment Portfolio, methods are added from Settings next to Available balance in Business Center Payment management [M]. The tables below list the entries found on TikTok's regional pages; countries absent from them were not found, not necessarily unsupported. "Pre-Pay" is manual payment; "Autopay" is automatic payment [M].
 
 ##### North America and Oceania
@@ -583,7 +583,7 @@ A **Bill-To** request is a different route to the same goal: a Business Center a
 
 Sources: F568, F569, F570, F571
 
-#### Payment Portfolio
+#### Payment Portfolio (Business Center)
 A **Payment Portfolio** is the advanced billing setup in which cash balance and credit line are shared across ad accounts under the same entity name. Spending caps for ad accounts can be set in Business Center with Budget Manager. [M] Only a Business Center admin, or a member with the Finance Manager role, can manage each ad account's budget. [M]
 
 The upgrade prompt appears in Business Center depending on the billing option. With fewer than 3 Business Centers, any Business Center Admin or Finance Manager can start the upgrade. With more than 3 Business Centers, only an Admin or Finance Manager with access to all of them can proceed. The upgrade takes longer the more ad accounts the Business Center owns. [M] A Payment Portfolio must be enabled on the recipient Business Center before an ad account can be transferred into it. [M]
@@ -1259,7 +1259,7 @@ The kinds of evidence (factory video, order screenshots, shipping lists) are lis
 
 Sources: F1351–F1356
 
-#### Brand Check
+#### Brand Check in ACE verification
 
 [**Brand Check**](14-glossary.md#brand-check) verifies that an advertiser is entitled to promote genuine branded products. It requires documentation or an explanation that proves the advertiser is entitled or authorised [M]. It fails if proof of purchase does not match the products in the ad or landing page [M]. After Brand Check is submitted, no additional materials can be submitted [M]. Missing the deadline suspends the account, and a failed check rejects the ad and may suspend the account (2.8).
 
@@ -1295,7 +1295,7 @@ After a conversion, TikTok sends review surveys to a random sample of customers,
 
 Sources: F1398–F1405, F1474, F1475
 
-### 2.10 Teen safety, catalog and micro-series publishing
+### 2.10 Teen safety and catalog best practice
 
 #### Teen safety restrictions
 
@@ -1330,12 +1330,6 @@ A catalog is the feed of products you sell, which TikTok uses to build product a
 8. Product appeals: see 2.8 (50 products a month) [M].
 
 Sources: F1444–F1448, F1458–F1463, F1216–F1218
-
-#### Other items
-
-The Overview tab shows the status of the TikTok Marketing account and gives access to the product catalog [M]. The Video Editor lets you create, edit, enhance and publish videos within the ad creation process [M]. Sign up for an acquisition promotion as soon as you see it [M].
-
-Sources: F1435–F1437
 
 ### 2.11 Getting started guide
 
@@ -1482,6 +1476,12 @@ Sources: F1512, F1513, F1514, F1515, F1550, F1551, F1552, F1553, F1555, F1556, F
 **If you use TikTok One or Creator Programs.** You must be at least 18 and live where the program is offered; Project Requirements are binding; Project Content must be your original work unless it uses provided or properly licensed materials; payouts already include taxes including VAT. [M] The licence renews automatically for further 2-year periods unless ended. [M] TikTok may end a Project after notice, may suspend access for material or repeated breach, and a withdrawal date may bar later exit. [M] Creative content is for TikTok and third-party sites in affiliated ad networks, and you are solely responsible for third-party sites it links to. [M] If you end a Project after work has started you may owe TikTok its incurred or committed amounts, and the cancellation and refund terms govern refunds. [M] With Pay-by-Order you pay all fees for each order. [M] Where these Terms conflict with the Commercial Terms, these prevail for TikTok One Creative Products. [M] Cross-border collaboration projects exist only in select countries. [M] If you log in to Drama Center with a TikTok account, link an email after first login; legacy-domain users must first use Continue with TikTok on the new domain. [M]
 
 Sources: F1516, F1523, F1526, F1527, F1529, F1530, F1541, F1542, F1559, F1560, F1561, F1562, F1563, F1564, F1565, F1567, F1568, F1569, F1570, F1642, F1651, F1655, F1656, F1657, F1736, F1737, F1738, F1739, F1740, F1741, F1742, F1751, F1687, F1537
+
+#### Other items
+
+The Overview tab shows the status of the TikTok Marketing account and gives access to the product catalog [M]. The Video Editor lets you create, edit, enhance and publish videos within the ad creation process [M]. Sign up for an acquisition promotion as soon as you see it [M].
+
+Sources: F1435–F1437
 
 ## 3. Practitioner evidence
 
@@ -1711,3 +1711,22 @@ Sources: F1434, F1383
 - [08 — Leads](08-leads.md): lead and messaging campaigns need approved, funded accounts and follow the same billing and appeal rules.
 - [13 — Policy and privacy](13-policy-privacy.md): the policies behind suspensions, Brand Check and ad rejection, and the account review that this module's appeals respond to.
 - [23 — Creators and branded content](23-creators-branded-content.md): TikTok One payments, creator program terms and Business Center security extend the rules here.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 25: 2.9 After Conversion Experience policy | Inside section 5 (What is not known), after its open-question list | Section 2.9, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
+| 25: Other account rules that arrived with this section | 2.9 After Conversion Experience policy | Section 2.6, after "Other account rules in the roles pages"; heading now "Other account rules and Seller Center roles" | none: moved, text unchanged |
+| 25: 2.10 Teen safety, catalog and micro-series publishing | Inside section 5 (What is not known), after its open-question list | Section 2.10, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
+| 25: Value-added tax on ads | 2.10 Teen safety, catalog and micro-series publishing | Section 2.2, after "Tax on invoices" | none: moved, text unchanged |
+| 25: TikTok One creative services | 2.10 Teen safety, catalog and micro-series publishing | Section 2.1, after "TikTok One payments (creator collaborations)" | none: moved, text unchanged |
+| 25: Other items | 2.10 Teen safety, catalog and micro-series publishing | Section 2.11, after "Stage 8: rejections, security, support and exit" | none: moved, text unchanged |
+| 25: heading 2.10 | 2.10 Teen safety, catalog and micro-series publishing | Retitled "2.10 Teen safety and catalog best practice" (no micro-series text exists; it is only an open question in section 5); number unchanged | none: heading only |
+| 25: repeated headings | Brand Check (2.9), The three billing options, Payment methods by region (2.2), Payment Portfolio (2.3) | Now "Brand Check in ACE verification", "The three billing options (billing and invoices)", "Payment methods by region (billing and invoices)", "Payment Portfolio (Business Center)"; each repeated name was unique-ified | none: headings only |

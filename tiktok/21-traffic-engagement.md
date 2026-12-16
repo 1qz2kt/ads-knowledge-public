@@ -1,6 +1,6 @@
 # 21 — Traffic and engagement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (1 statement that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the Consideration objectives, the middle of the funnel, where the goal is to get people to visit a page you own or to join your TikTok account, rather than to buy straight away. It builds on how campaigns and bids are set up and leads into creators, branded content and reporting.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -658,3 +658,24 @@ Sources: F437
 - [07 — Catalog and commerce](07-catalog-commerce.md): LIVE GMV Max and shop campaigns, which this module only points to, and how Traffic can run alongside Conversion campaigns.
 - [23 — Creators and branded content](23-creators-branded-content.md): using a creator's authorized post as a Spark Ad and Branded Effects.
 - [24 — Reporting and brand measurement](24-reporting-brand-measurement.md): reading the metrics, from engaged sessions to follower growth, in reports.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 21: Comments on ads and Blocked Words (next to 2.5 Community Interaction) | 2.11 Supplementary rules and settings that apply across this module | Section 2.5, after "Business Account Audience"; heading now "Comments on ads and Blocked Words" | none: moved, text unchanged |
+| 21: Cost per view and the budget types (next to 2.3 Bidding methods) | 2.11 Supplementary rules and settings that apply across this module | Section 2.3, after "Bid strategies (not the same as bidding methods)"; heading now "Cost per view and the budget types" | none: moved, text unchanged |
+| 21: Landing-page links, UTM and deeplinks (next to 2.4 Engaged Session and UTM tracking) | 2.11 Supplementary rules and settings that apply across this module | Section 2.4, after "UTM parameters"; heading now "Landing-page links, UTM and deeplinks" | none: moved, text unchanged |
+| 21: Converting to an Organization Account (next to 2.6) | 2.11 Supplementary rules and settings that apply across this module | Section 2.6, after "Upgrade process and the 15-day trial"; heading now "Converting to an Organization Account" | none: moved, text unchanged |
+| 21: Spark Ads eligibility (next to 2.7) | 2.11 Supplementary rules and settings that apply across this module | Section 2.7, after "Rules and limits"; heading now "Spark Ads eligibility" | none: moved, text unchanged |
+| 21: Publishing through an e-commerce partner platform (next to 2.8) | 2.11 Supplementary rules and settings that apply across this module | Section 2.8, after "What it is"; heading now "Publishing through an e-commerce partner platform" | none: moved, text unchanged |
+| 21: Lead delivery troubleshooting (applies to lead forms in 2.1) | 2.11 Supplementary rules and settings that apply across this module | Section 2.1, after "Features that are limited to some objectives"; heading now "Lead delivery troubleshooting" | none: moved, text unchanged |
+| 21: Placements and keyword quality (next to 2.2) | 2.11 Supplementary rules and settings that apply across this module | Section 2.2, after "Landing page rules and preloading"; heading now "Placements and keyword quality" | none: moved, text unchanged |
+| 21: LIVE GMV Max extras (next to 2.10) | 2.11 Supplementary rules and settings that apply across this module | Section 2.10, after "Pointer to module 07"; heading now "LIVE GMV Max extras" | none: moved, text unchanged |
+| 21: Content restrictions (next to 2.9) | 2.11 Supplementary rules and settings that apply across this module | Section 2.9, after "Adult content limits"; heading now "Content restrictions" | none: moved, text unchanged |
