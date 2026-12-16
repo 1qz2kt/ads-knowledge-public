@@ -1,6 +1,6 @@
 # 05 — Audiences
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (one link and one unknown corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (API availability, September 2026 upgrade, relevance step; see section 8); earlier on 2026-12-16 (one link and one unknown corrected)
 
 **Where this sits:** Modules 01 to 04 explain how an ad wins an auction, how conversions are measured, how campaigns are structured and how bids are set. This module covers the inputs you give the system about who and what to reach: keywords, negatives, search themes, audience signals and customer lists.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -67,11 +67,11 @@ Illustration of the difference (our own example, not a Google list; the system d
 Sources: F1, F2, F6, F56, F57, F89, F90, F91, F142
 
 #### Close variants: what "exact" really means
-All keyword match types match [**close variants**](14-glossary.md#close-variant) by default, and advertisers cannot opt out. [M] For an exact match keyword, the close variants can include misspellings, plurals, reordered words, changes to function words (small connecting words such as "in" or "for"), implied words, synonyms and searches with the same intent. [M] The language used for close-variant matching is detected from the language of the person's search. [M] Practical consequence: an exact match keyword is not a promise that only that exact string triggers your ad. Check the search terms report (section 2.4) to see what it actually matched. [I]
+All keyword match types match [**close variants**](14-glossary.md#close-variant) by default, and advertisers cannot opt out. [M] For an exact match keyword, the close variants can include misspellings, plurals, reordered words, changes to function words (small connecting words such as "in" or "for"), implied words, synonyms and searches with the same intent. [M] The language used for close-variant matching is detected from the language of the person's search. [M] Practical consequence: an exact match keyword is not a promise that only that exact string triggers your ad. Check the search terms report (section 2.4) to see what it actually matched. [I] Google limits implied words, synonyms and same-intent matching to a listed set of languages, and says phrase match can cover the same categories. [M] Pages disagree on phrase match: the close variants page lists reordered words, while the phrase match update page says word order still matters. [M] The whole selection order is on one page: [which searches your ads can enter](reference/search-matching.md). [I]
 
 Keywords that contain an ampersand (&) or an accent mark (á) count as different keywords from their plain versions, for example sidewalk cafe and sidewalk café. [M] One help page for broad match keywords advises adding both singular and plural forms (wine and wines); this sits uneasily with the close-variant rule above, and no page found reconciles the two (see "What is not known"). [M]
 
-Sources: F93, F107, F143, F144, F444
+Sources: F93, F107, F143, F144, F444, F1247, F1248, F1249
 
 #### Broad match is the default
 A keyword with no match option set is treated as broad match, so plain text typed into the keyword box becomes a broad match keyword. [M] The reason given is that broad match is the most comprehensive type. [M] To change one, edit its match type in the Match Type column and choose Broad Match, or bulk-convert through Change match types and Upgrade to broad match (if Upgrade is not offered, choose Change all match types and select broad match). [M] Each keyword can use one or more matching options. [M]
@@ -147,8 +147,9 @@ Google has a campaign-level setting called **Broad match keywords**. The facts b
 4. **Turning it off.** Choose Off: Use keyword match types in the dropdown. [M] Campaigns with all broad keywords but without the setting are not affected by it. [M]
 5. **After off or moving to AI Max.** Broad keywords are no longer treated as exact in prioritization. [M] To keep exact-match prioritization in AI Max (section 2.5), add copies of exact keywords; converting broad to exact removes historical keyword stats. [M]
 6. **Reporting.** With the setting on, broad keyword stats can be broken down by the narrowest match type that would have reached the traffic. [M]
+7. **Upgrade to AI Max.** Google's page, still written in the future tense when read on 17 December 2026, says that starting September 2026 Search campaigns using the setting are upgraded to AI Max automatically. [M] Check in your account whether the upgrade has already happened before relying on points 1 to 4.
 
-Sources: F38, F39, F40, F41, F42, F43, F44, F45, F46, F48, F49, F50, F51, F52, F53, F186, F35
+Sources: F38, F39, F40, F41, F42, F43, F44, F45, F46, F48, F49, F50, F51, F52, F53, F186, F35, F1250
 
 #### One keyword, several match types
 Using the same keyword in several match types splits the data Smart Bidding works with and can reduce performance; with Smart Bidding, using multiple match types gives no additional benefit. [M] Smart Bidding already accounts for device, so separate device campaigns add nothing. [M] Google also advises moving ad groups that hold a single keyword into themed ad groups so the account suits Google's AI. [M]
@@ -274,9 +275,9 @@ Sources: F81, F88, F288, F409, F418, F426, F427, F434, F435, F117, F118
 #### What AI Max changes
 A standard Search campaign shows your ad when a search matches a [**keyword**](14-glossary.md#keyword) you chose, according to its [**match type**](14-glossary.md#match-type). **AI Max for Search** (a package of AI features that you switch on inside an existing Search campaign) loosens that link in three separate places: which searches can trigger the ad, what the ad text says, and which page of your website the ad sends people to. The three features are called **search term matching**, **text customization** and **Final URL expansion**. Each one can be reviewed, limited or removed on its own, so AI Max is best read as three levers, not one switch.
 
-Two limits come first. AI Max search term matching does not work with manual CPC bidding (you set the maximum price per click yourself), so the campaign needs an automated bid strategy [M]. AI Max is also not yet available in the Google Ads API or in Google Ads Editor, so switching it on or off, or changing text customization and brand settings, through those tools may produce errors [M]. If you switch AI Max off, every AI Max feature stops in that campaign and performance may change; if you switch it back on, the settings return exactly as you left them [M].
+Two limits come first. AI Max search term matching does not work with manual CPC bidding (you set the maximum price per click yourself), so the campaign needs an automated bid strategy [M]. One Google help page says AI Max is not yet available in the Google Ads API or in Google Ads Editor, so switching it on or off, or changing text customization and brand settings, through those tools may produce errors [M]. Pages disagree: Google's developer page describes turning it on in the API with `Campaign.ai_max_setting.enable_ai_max` and refers to API versions 25 and 26 [M]. Editor support is not stated on either page. If you switch AI Max off, every AI Max feature stops in that campaign and performance may change; if you switch it back on, the settings return exactly as you left them [M].
 
-Sources: F489, F667, F669, F670
+Sources: F489, F667, F669, F670, F1251
 
 #### Lever 1: search term matching
 A **search term** is the exact words a person typed. With ordinary keywords, a search term reaches your ad only if a keyword matches it. With search term matching, the campaign can also serve for search terms that none of your keywords match under their match type [I]. The platform tags these clicks so you can find them: in the tracking parameters, a click where the keyword's match type value is `e` (exact), `p` (phrase) or `b` (broad) and the search term match type value is `a` came through AI Max expansion; the same keyword values with a search term match type that is not `a` came through standard keyword matching [M].
@@ -445,11 +446,11 @@ Sources: F500, F501, F631, F633, F642, F643, F657, F658, F680, F681, F689, F692,
 When one search could be served by a keyword in a Search campaign and by a Performance Max search theme, the system ranks them [M]:
 1. An exact match keyword identical to the search takes priority over search themes and other keywords.
 2. Phrase and broad match keywords, or search themes, that are identical to the search term share the next priority; Google's pages say search themes have the same serving priority as phrase and broad match keywords.
-3. When these tie, the ad or asset group with the highest Ad Rank is prioritized.
+3. If none is identical, AI relevance narrows the candidates first (set out in the campaign structure module). [M] When what is left ties, the ad or asset group with the highest Ad Rank is prioritized.
 
 Worked example [I]: you sell trail running shoes. A Search campaign has the exact keyword [trail running shoes]. Your Performance Max asset group has the search theme "trail running shoes". A person searches exactly "trail running shoes": the exact match keyword wins. If your Search campaign instead has the phrase match keyword "trail running shoes", the phrase keyword and the theme share priority, so the higher Ad Rank wins. Because Ad Rank depends on bid and quality, you cannot know ahead of time which wins; this is why the Search campaign's reporting should be checked after you add themes.
 
-Sources: F626, F632, F644, F645, F695, F696
+Sources: F626, F632, F644, F645, F695, F696, F1252
 
 #### Brand exclusions and brand inclusions
 A **brand** here means a brand name Google recognizes [I]. A [**brand exclusion**](14-glossary.md#brand-exclusion) stops a Search or Performance Max campaign from serving on queries associated with a brand you want to avoid [M]. A brand inclusion does the opposite: it limits a Search campaign to queries associated with the brands you select [M].
@@ -1035,5 +1036,6 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | AI Max and the API: one help page says not available, the developer page describes it. Both now stated. Added the September 2026 upgrade of the Broad match keywords setting, the language limit on close variants and the relevance step in the keyword-or-theme order. New page: [which searches your ads can enter](reference/search-matching.md) | 2.1, 2.2, 2.5, 2.7 |
 | 2026-12-16 | The pointer for Ad Rank named module 03; it now names and links module 01 | 2.5 |
 | 2026-12-16 | Said no page found describes ranks below the two identical-match tiers. Google gives relevance prioritisation, then Ad Rank | 5 |
