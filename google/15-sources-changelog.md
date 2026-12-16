@@ -370,10 +370,10 @@ Full list: [09, section 5](09-app.md#5-what-is-not-known).
 
 ### Measurement and attribution ([10](10-measurement.md))
 
-- The platform does not publish how data-driven attribution divides credit, and pages disagree on volume needs: all actions eligible, versus some needing 3,000 interactions and 300 conversions.
+- The platform describes how data-driven attribution divides credit (a methodology PDF and Analytics Help) but publishes no formula or numeric weights, and pages disagree on volume needs: all actions eligible, versus some needing 3,000 interactions and 300 conversions.
 - Google no longer supports first click, linear, time decay and position-based models [M] ([source](https://support.google.com/google-ads/answer/6259715?hl=en)); the retirement date comes only from trade press [P].
 - No page states the default click-through window for ordinary web actions, or the maximum view-through window.
-- No page says how modeled conversions are shown apart from observed ones. The volume consent mode modeling needs is stated: 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)).
+- No page says how modeled conversions are shown apart from observed ones. The volume consent mode modeling needs is stated two ways: 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)), and 100 clicks per day, for basic consent mode only [M] ([source](https://support.google.com/google-ads/answer/12445060)).
 - No page gives the statistical method for Conversion Lift; holdback range and duration come only from an assistant [A] and await verification.
 - Features announced on 21 May 2025 (reduced-threshold incrementality testing in the interface, attributed branded searches, an MMM data API) had no later status in the pages found.
 - No Google Ads help page read describes Meridian's inputs, outputs or how to run it. The pages do say experiment results can calibrate a marketing mix model ([module 10](10-measurement.md), section 2.10).

@@ -2061,7 +2061,7 @@ Sources: F777, F1168–F2067
 | Active View viewable display ad, minimum time in view | 1 second | Display ads, continuous in-view time | 2026-12-05 | F2077, F2080 |
 | Actual CPI or CPE, maximum times lower than target | 2 times | App Uplift Experiments, budget-constrained campaigns | 2026-12-05 | F2081 |
 | Actual ROAS landing band around new target | 15% | Smart Bidding Exploration; within this band over 1 to 2 conversion cycles | 2026-12-05 | F2082, F2083 |
-| Ad clicks needed for conversion modeling | 700 ad clicks | Conversion modeling, over 7 days per domain and country | 2026-12-05 | F2084 |
+| Ad clicks needed for conversion modeling | 700 ad clicks | Conversion modeling, over 7 days per domain and country; another page words it as 100 clicks per day (see the eligibility row) | 2026-12-05 | F2084 |
 | Ad CTR threshold indicating poor audience targeting | 1% | Ads on the Search Network | 2026-12-05 | F2085 |
 | Ad interactions to qualify for data-driven attribution | 3,000 ad interactions | Some conversion action types, over 30 days; entry eligibility, not ongoing | 2026-12-05 | F2086 |
 | Ad interactions to stay eligible for data-driven attribution | 2,000 ad interactions | Ongoing eligibility for data-driven attribution, every 30 days | 2026-12-05 | F2087 |
@@ -2146,7 +2146,7 @@ Sources: F777, F1168–F2067
 | Consent default region lists format | ISO 3166-2 | Consent default region settings in Google Tag Manager and Google tag; comma-separated codes | 2026-12-05 | F2173–F2177 |
 | Consent mode detection coverage across pages | 100% | Consent mode detection on pages, to avoid modeling gaps | 2026-12-05 | F2178 |
 | Consent mode eligibility, ad clicks per day | 100 clicks per day | Consent mode eligibility per country and domain grouping; required for basic, not advanced consent mode | 2026-12-05 | F2179, F2180 |
-| Consent mode modeling threshold, ad clicks | 700 ad clicks | Consent mode conversion modeling, per country and domain grouping, over a 7 day period | 2026-12-05 | F2181 |
+| Consent mode modeling threshold, ad clicks | 700 ad clicks | Consent mode conversion modeling, per country and domain grouping, over a 7 day period; **pages word it two ways**: the row "Consent mode eligibility, ad clicks per day" gives 100 clicks per day, basic consent mode only | 2026-12-05 | F2181 |
 | Continuous play stop time on Wi-Fi | 4 hours | GVP continuous play on Wi-Fi | 2026-12-05 | F2182 |
 | Continuous play stops after mobile inactivity | 30 minutes | Continuous play on a mobile network | 2026-12-05 | F2183 |
 | Continuous seconds in view for viewable video impression | 2 seconds | Viewable video impressions | 2026-12-05 | F2184 |

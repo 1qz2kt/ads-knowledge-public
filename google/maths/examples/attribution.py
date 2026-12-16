@@ -108,17 +108,20 @@ def ex_dates():
         rows.append([b[0], b[1], f"Day {b[2]}", f"Day {b[3]}", gap, WIN[b[1]], "yes" if counted(b) else "no"])
     ok = [b for b in BUYERS if counted(b)]
     days = sorted(set(SPEND_DAY) | {b[3] for b in ok})
-    by_click = {d: sum(b[2] == d for b in ok) for d in days}
-    by_conv = {d: sum(b[3] == d for b in ok) for d in days}
-    rows2 = [[f"Day {d}", usd(SPEND_DAY.get(d, 0), 0), by_click[d], by_conv[d]] for d in days]
-    rows2.append(["Total", usd(sum(SPEND_DAY.values()), 0), sum(by_click.values()), sum(by_conv.values())])
+    clicks_ok = [b for b in ok if b[1] == "click"]
+    views_ok = [b for b in ok if b[1] == "view"]
+    by_click = {d: sum(b[2] == d for b in clicks_ok) for d in days}
+    by_conv = {d: sum(b[3] == d for b in clicks_ok) for d in days}
+    by_view = {d: sum(b[3] == d for b in views_ok) for d in days}
+    rows2 = [[f"Day {d}", usd(SPEND_DAY.get(d, 0), 0), by_click[d], by_conv[d], by_view[d]] for d in days]
+    rows2.append(["Total", usd(sum(SPEND_DAY.values()), 0), sum(by_click.values()), sum(by_conv.values()), sum(by_view.values())])
     late = [b[0] for b in BUYERS if not counted(b)]
     return "\n".join([
         f"Inputs: window lengths are Google's defaults ({WIN['click']} days click-through, {WIN['engaged-view']} days engaged-view, {WIN['view']} day view-through); buyers, days and values are illustrative input, not a benchmark.", "",
         table(["Buyer", "Kind of interaction", "Interaction", "Purchase", "Days between", "Window (days)", "Counted"], rows), "",
         f"- Not counted: {', '.join(late)}. A view-through purchase after more than {WIN['view']} day, and a click purchase after more than {WIN['click']} days, fall outside the default windows.", "",
-        table(["Day", "Spend", "Conversions dated by the click", "Conversions dated by the conversion"], rows2), "",
-        f"- Both columns total {sum(by_click.values())}: the date rule moves conversions between days and adds none.",
+        table(["Day", "Spend", "Click conversions dated by the click", "Click conversions dated by the conversion", "View-through conversions (separate column, by conversion date)"], rows2), "",
+        f"- Both click columns total {sum(by_click.values())}: the date rule moves conversions between days and adds none. The {sum(by_view.values())} view-through conversion is kept in its own column because view-through conversions are reporting only in most campaign types, not in the main Conversions column.",
         f"- By click date Day 1 shows {by_click[1]} conversions and Day 3 shows {by_click[3]}; by conversion date Day 1 shows {by_conv[1]} and Day 3 shows {by_conv[3]}.",
     ])
 
@@ -150,9 +153,9 @@ def ex_threshold():
     return "\n".join([
         f"Inputs: the two thresholds are Google's wordings ({T_WEEK} clicks over {T_DAYS} days; {T_DAY} clicks per day). The daily clicks of each country and domain grouping are illustrative input, not a benchmark.", "",
         table(["Grouping", "Clicks on days 1 to 7 (space-separated)", "7-day total", f"Total of at least {T_WEEK}", "Average per day", f"Average of at least {T_DAY}", f"Every day at least {T_DAY}"], rows), "",
-        f"- {T_WEEK} ÷ {T_DAYS} = {f(T_WEEK / T_DAYS, 0)}: read as an average, the first wording and the second ask for the same {T_DAY} clicks a day. The pages do not say they mean the same thing, and the second names basic consent mode only.",
+        f"- {T_WEEK} ÷ {T_DAYS} = {f(T_WEEK / T_DAYS, 0)}: the arithmetic is equal. Nothing on the pages says the two conditions are the same, and the second names basic consent mode only.",
         f"- Group 3 passes the total test and fails the every-day test; Group 5 passes the total and the average tests and fails the every-day test: the wording decides the answer.",
-        f"- Google's own consent-mode example: {EX_LOST} of {EX_TOTAL} conversions lost is {pct(EX_LOST / EX_TOTAL, 0)}.",
+        f"- Not a threshold: Google's consent mode page gives an example of {EX_LOST} of {EX_TOTAL} conversions lost, which is {pct(EX_LOST / EX_TOTAL, 0)} (F27).",
     ])
 
 
