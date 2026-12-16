@@ -1,6 +1,6 @@
 # 01 — System model
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected, and the learning durations table completed; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the simulators section completed by card G-05; earlier that day: the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected, and the learning durations table completed; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
 
 **Where this sits:** This is the second module in the chain. It builds on the account basics in module 00 and explains the machinery (auction, quality, price, budget, learning) that the structure, bidding, audience, creative and diagnostics modules all rely on.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -359,6 +359,9 @@ A [**simulator**](14-glossary.md#simulator) is a what-if calculator inside Googl
 #### How Google builds the estimate
 The bid simulators estimate results from the last 7 days of data. [M] They analyze ad auction data, including Quality Score, keyword traffic and competition. [M] In plain words: the tool looks at the auctions your ads took part in during the past week and asks, for each one, what would have happened at a different bid. Because the input is recent history, the output is a replay of last week under new settings, not a forecast of next week. [I] If competitors change their bids, or your Quality Score moves, the result will differ from the estimate. [I]
 
+#### Bid simulators and Smart Bidding simulators
+Google Ads has two kinds: Manual CPC bid simulators, and Smart Bidding simulators. [M] The Smart Bidding ones forecast cost, conversions, conversion value, impressions and clicks if different CPA or ROAS targets, or different budgets, had been set. [M] Google tells you to use the Target CPA and Target ROAS simulators to help set targets. [M] Active bid adjustments on the campaign or ad groups are taken into account in a bid simulation. [M] The [bid strategy maths page](maths/bid-strategies.md) shows, on a toy week, why to read the added columns and not the averages.
+
 #### Where you find each simulator
 | Where | What you see |
 |---|---|
@@ -380,6 +383,7 @@ A campaign has a max CPC (the highest price you allow per click) of $1.50 on a k
 | Shopping product groups using the Item ID attribute | The Bid Simulator is not available. [M] |
 | Campaigns using shared budgets | The campaign bid simulator is not available. [M] |
 | Campaigns with a running experiment, or one that ended in the last 8 days | Simulators do not work. [M] |
+| Campaign reached or nearly reached its average daily budget at least once in the last 7 days | The simulators may not be able to provide estimates. [M] |
 | Campaign has Limited by budget status | A pop-up on the Campaigns page shows budget ideas instead of the Campaign Bid Simulator. [M] |
 | Search Network campaign with Display Select | The simulator covers only the search portion of the traffic. [M] |
 | App, Demand Gen and Performance Max | Each has its own Bid Simulator, usable only for that campaign type. [M] |
@@ -396,7 +400,7 @@ Conversion columns appear only if the account received a minimum number of conve
 - Making large changes at once. Google advises changing bids in small increments and checking clicks and conversions before editing again. [M]
 - Forgetting that settings changes can change performance in ways the simulator does not model. Google notes that editing bid strategy, bids, budget or keywords can change performance. [M] Google may also run experiments that change how your ads look or how a campaign performs, and help text may not apply during them. [M]
 
-Sources: F511, F518, F527–F551, F561, F564, F697, F770
+Sources: F511, F518, F527–F551, F561, F564, F697, F770, F841, F842, F843, F844, F845
 
 ### 2.8 Why an ad does not show
 
@@ -659,6 +663,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-05: the simulators section covered only the bid simulators and listed the conditions where they do not work without one Google gives: a campaign that reached or nearly reached its average daily budget in the last 7 days may get no estimate. Added the Smart Bidding simulators (targets and budgets), Google's advice to use the Target CPA and Target ROAS simulators, and that active bid adjustments are taken into account | 2.7 |
 | 2026-12-17 | Card G-04: the table of learning durations listed the 7-day Learning label, convergence, evaluation and experiment times but not the initial learning period that Google gives by conversion volume (up to 4 weeks below 30 conversions, down to 2 weeks at 100 and 500). Added as a row, and the G-04 maths page explains the statistics | 2.5 |
 | 2026-12-17 | Said no single page lists the six Ad Rank factors. The About Ad Rank page does; the module now lists them | 2.1 |
 | 2026-12-17 | Added Google's statement that competitors below the next advertiser also influence the price | 2.3 |
