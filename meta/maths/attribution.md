@@ -377,7 +377,7 @@ Meta also reports that its latest Q4 model rollout gave 24% more incremental con
 
 Sources: F41.
 
-An attribution model is still a prediction. To measure what ads caused, Meta calls incrementality experiments such as Conversion Lift the best way `[M]`; their statistics belong to the lift-test card (M-08), and the tool is described in [module 10, section 2.7](../10-measurement.md#27-experiments-conversion-lift-ab-tests-brand-lift-and-holdouts). Media mix modelling is the other route (card M-09, [module 10, section 2.9](../10-measurement.md#29-marketing-mix-modelling-mmm)).
+An attribution model is still a prediction. To measure what ads caused, Meta calls incrementality experiments such as Conversion Lift the best way `[M]`; their statistics belong to the [lift-test card (M-08)](lift-tests.md), and the tool is described in [module 10, section 2.7](../10-measurement.md#27-experiments-conversion-lift-ab-tests-brand-lift-and-holdouts). Media mix modelling is the other route (card M-09, [module 10, section 2.9](../10-measurement.md#29-marketing-mix-modelling-mmm)).
 
 Sources: F47.
 
@@ -461,7 +461,7 @@ Sources: F1, F2, F6, F7, F13, F30, F32, F33, F35, F37, F50, F74, F76.
 
 ### 5.2 Standard theory (`[T]`)
 
-None is needed. The formulas are bookkeeping: membership of a time interval, sums and ratios `[I]`. The statistics of experiments, which would need textbook theory, belong to M-08.
+None is needed. The formulas are bookkeeping: membership of a time interval, sums and ratios `[I]`. The statistics of experiments, which would need textbook theory, belong to [M-08](lift-tests.md).
 
 ### 5.3 What is not stated
 
@@ -484,7 +484,7 @@ Each point follows from a step above. `[I]` marks our inference.
 4. **Wait before judging recent days** (Step 7) `[I]`.
 5. **Do not mix standard and incremental counts in one total or one ranking** (Step 8); Meta says results across models cannot be compared in the overview table `[M]`.
 6. **Expect a gap with your shop or analytics tool, and explain it cause by cause** (Step 10) before changing anything `[I]`.
-7. **Do not read an attributed count as proof that the ads caused the sales** `[I]`. Meta calls experiments the best way to test it `[M]` (card M-08).
+7. **Do not read an attributed count as proof that the ads caused the sales** `[I]`. Meta calls experiments the best way to test it `[M]` ([card M-08](lift-tests.md)).
 
 Sources: F13, F34, F47.
 
@@ -494,7 +494,7 @@ Sources: F13, F34, F47.
 - [02 Signals](../02-signals.md): Pixel, Conversions API, matching and de-duplication set-up.
 - [01 System model](../01-system-model.md) and [04 Bidding and budget](../04-bidding-budget.md): how the counted conversions feed learning and bidding.
 - [Statistics of the learning phase](learning-phase-stats.md): why the number of counted results matters.
-- Lift-test statistics (card M-08) and media mix modelling (card M-09): measuring what ads caused.
+- [Lift-test statistics](lift-tests.md) (card M-08) and media mix modelling (card M-09): measuring what ads caused.
 
 ## 8. Sources
 

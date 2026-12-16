@@ -1366,7 +1366,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 <a id="geo-test"></a>
 ### Geo test
 **In plain words:** A test that changes advertising in some regions and compares them with regions where nothing changed.
-**Precisely:** An experiment that changes advertising in some geographic areas and compares them with areas where nothing changed; GeoLift is Meta's open-source tool for this, based on synthetic-control methods `[P]`.
+**Precisely:** An experiment that changes advertising in some geographic areas and compares them with areas where nothing changed; GeoLift is Meta's open-source tool for this, based on synthetic-control methods `[E]`.
 **Home:** [10-measurement](10-measurement.md)
 
 <a id="gross-margin"></a>
