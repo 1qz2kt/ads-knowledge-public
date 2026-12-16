@@ -456,7 +456,7 @@ def compute():
 
 # ---- page filling and checking -------------------------------------------------------------------------------
 INLINE = re.compile(r"<!--c:([a-z0-9_]+)-->(.*?)<!--/c-->", re.S)
-BLOCK = re.compile(r"(<!--table:([a-z0-9_]+)-->\n)(.*?)(\n<!--/table-->)", re.S)
+BLOCK = re.compile(r"(<!--table:([a-z0-9_]+)-->\n)((?:(?!<!--/?table).)*?)(\n<!--/table-->)", re.S)
 # numbers that may stand in a worked-example sentence without a marker: Meta's constants and the conventions
 ALLOWED = {"50", "7", "28%", "95%"}
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
