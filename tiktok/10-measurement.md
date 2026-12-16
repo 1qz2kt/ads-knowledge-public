@@ -1,6 +1,6 @@
 # 10 — Measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
 
 **Where this sits:** Signals (module 02) feed conversions into TikTok, and bidding and delivery (modules 01 and 04) act on them. This module asks the next question: how much of what the reports show did your ads actually cause, and why do different reports disagree?
 **Read first:** [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -462,7 +462,7 @@ Sources: F61, F64, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F
 
 #### What each measures
 
-Conversion lift asks whether the ad increased conversions, by comparing exposed people with a holdout that did not see the ad (definitions in 2.1). [I] Brand lift asks whether the ad moved a brand perception such as awareness or consideration, measured with a survey. [I] The platform help pages found contain no standalone Conversion Lift page; only Brand Lift Studies and consideration reporting are covered. See "What is not known".
+Conversion lift asks whether the ad increased conversions, by comparing exposed people with a holdout that did not see the ad (definitions in 2.1). [I] Brand lift asks whether the ad moved a brand perception such as awareness or consideration, measured with a survey. [I] A TikTok help page, About Conversion Lift Study (last updated April 2025), does exist. It says a Conversion Lift Study compares test and control groups to calculate the additional conversions the ads drove [M], that it is an exclusive managed service for eligible accounts [M], and that eligibility needs a minimum ad spend based on objectives and study scope, with no fixed amount [M]. It gives no minimum conversion count and no duration in days [M]. The statistics (confidence, power, size, duration) are in [split-test and lift-study statistics](maths/lift-tests.md). See "What is not known".
 
 #### Brand Lift Studies
 
@@ -480,7 +480,7 @@ How to read a result (illustrative). [I] Compare the exposed group's survey answ
 - Add the columns by choosing Brand consideration under Performance in the Custom table dropdown. [M]
 - Market Scope consideration reports are created from the Post campaign report tab; choose Consideration ads report as the report type. [M]
 
-Sources: F71, F209, F210, F214, F215, F216, F217, F226, F272, F318
+Sources: F71, F209, F210, F214, F215, F216, F217, F226, F272, F318, F339, F340, F341, F342
 
 ### 2.9 Post-purchase surveys
 

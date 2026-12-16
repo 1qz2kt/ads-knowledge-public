@@ -108,6 +108,8 @@ How to answer from this library:
 - [23-creators-branded-content](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/23-creators-branded-content.md): Use TikTok One, run Branded Mission campaigns, follow disclosure and creator program terms, and secure a Business Center
 - [24-reporting-brand-measurement](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/24-reporting-brand-measurement.md): Build and schedule custom reports, read breakdowns and insights, and use Audience Insights, Creative Insights and media mix data
 - [25-admin-billing](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/25-admin-billing.md): Set up payment and billing, use credits and incentives, transfer accounts, handle account approval and appeals, and verify the business
+- [maths/README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/maths/README.md): Statistics for TikTok's testing tools, written for a reader who starts with no maths beyond school arithmetic, and checked by a script that the repository's checks re-run.
+- [maths/lift-tests](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/maths/lift-tests.md): This page is about two TikTok tools that ask which of two things did better, or what the ads **caused**: the **split test** (two ad groups compared in Ads Manager) and the **Conversion Lift Study** (people who may see the ads against people who may not).
 
 ## Meta decision trees (data)
 

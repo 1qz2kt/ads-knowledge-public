@@ -1,0 +1,194 @@
+{
+ "F1": {
+  "fid": "official-b714a3-4e2522",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-results?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F2": {
+  "fid": "official-43502c-4d4702",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F3": {
+  "fid": "official-43502c-c94235",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F4": {
+  "fid": "official-43502c-66a2cd",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F5": {
+  "fid": "t12-20261217-01",
+  "url": "https://ads.tiktok.com/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "t12-20261217-02",
+  "url": "https://ads.tiktok.com/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "t12-20261217-03",
+  "url": "https://ads.tiktok.com/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F8": {
+  "fid": "t12-20261217-04",
+  "url": "https://ads.tiktok.com/help/article/split-test-results?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F9": {
+  "fid": "t12-20261217-05",
+  "url": "https://ads.tiktok.com/help/article/split-test-results?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F10": {
+  "fid": "t12-20261217-06",
+  "url": "https://ads.tiktok.com/help/article/create-split-test?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F11": {
+  "fid": "t12-20261217-07",
+  "url": "https://ads.tiktok.com/resources/help/article/about-split-testing-in-experiment-manager",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "t12-20261217-08",
+  "url": "https://ads.tiktok.com/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "t12-20261217-09",
+  "url": "https://ads.tiktok.com/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "t12-20261217-10",
+  "url": "https://ads.tiktok.com/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "official-20d5ff-2ea81a",
+  "url": "https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F16": {
+  "fid": "official-20d5ff-d2098a",
+  "url": "https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "official-20d5ff-04e092",
+  "url": "https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "official-20d5ff-438eca",
+  "url": "https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "official-20d5ff-5581da",
+  "url": "https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "official-20d5ff-1362b8",
+  "url": "https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F21": {
+  "fid": "official-d1530c-cbde1e",
+  "url": "https://ads.tiktok.com/resources/help/article/edit-split-test?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "official-43502c-dec15e",
+  "url": "https://ads.tiktok.com/resources/help/article/split-test-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F23": {
+  "fid": "official-f00159-a8dcd6",
+  "url": "https://ads.tiktok.com/resources/help/article/split-testing-variables?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F24": {
+  "fid": "official-3cf9a3-6c554a",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-budget-optimization-faq?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F25": {
+  "fid": "official-ca44d2-75c659",
+  "url": "https://ads.tiktok.com/resources/help/article/about-custom-conversion?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F26": {
+  "fid": "m08-20261216-30",
+  "url": "https://stats.libretexts.org/Bookshelves/Introductory_Statistics/OpenIntro_Statistics_(Diez_et_al)./06:_Inference_for_Categorical_Data/6.02:_Difference_of_Two_Proportions",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F27": {
+  "fid": "m08-20261216-31",
+  "url": "https://stats.libretexts.org/Bookshelves/Introductory_Statistics/Introduction_to_Statistics_4e_(Diez_et_al.)/07%3A_Inference_for_Categorical_Data/7.04%3A_Power_calculations_for_a_difference_of_means",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F28": {
+  "fid": "m08-20261216-32",
+  "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/Using-Randomization-in-Development-Economics.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F29": {
+  "fid": "m08-20261216-33",
+  "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/Using-Randomization-in-Development-Economics.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F30": {
+  "fid": "m08-20261216-34",
+  "url": "https://exp-platform.com/Documents/controlledExperimentDMKD.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F31": {
+  "fid": "m08-20261216-35",
+  "url": "https://exp-platform.com/Documents/controlledExperimentDMKD.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F32": {
+  "fid": "m08-20261216-40",
+  "url": "https://exp-platform.com/Documents/controlledExperimentDMKD.pdf",
+  "tier": "T",
+  "src": "reference"
+ }
+}
