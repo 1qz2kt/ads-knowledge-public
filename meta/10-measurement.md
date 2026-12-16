@@ -1,6 +1,6 @@
 # 10 — Measurement: attribution, incrementality and why the numbers disagree
 
-Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2, 2.6, 2.7, 2.12, 2.14, 3.1 to 3.3, 4.1, 4.2, 5, 6 and 7; what changed is in section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.2, 2.6, 2.7, 2.12, 2.14, 3.1 to 3.3, 4.1, 4.2, 5, 6 and 7; what changed is in section 8) · Corrected on: 2026-12-16 from Meta Help and developer pages (sections 2.3, 2.4, 2.6, 4.2 and 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This module follows [02-signals](02-signals.md). Signals decide which conversions Meta can see; this module decides which of those conversions are credited to the ads, how the credit is reported, and how to find out whether the ads actually caused anything. Every later decision about budget, structure and creative rests on the numbers it explains.
 **Read first:** [00-foundations](00-foundations.md) (metrics such as results, cost per result, ROAS), [01-system-model](01-system-model.md) (the learning phase and why the system optimises towards a goal), [02-signals](02-signals.md) (Pixel, Conversions API, Event Match Quality, deduplication).
@@ -154,13 +154,14 @@ Reading the table `[I]`:
 
 - Under 1-day click, one purchase is credited (A). Under 7-day click, two (A and B). The 28-day click column, which can be shown only through the comparison view, credits three (A, B and E).
 - If the ad set is set to 7-day click plus 1-day view plus 1-day engage-through, the credited purchases are A, B, C and D: four. E and F are not credited by any option Meta offers for optimisation, and F would have been credited only under the 7-day view window that has returned no data since 12 January 2026 `[M]`.
+- One Meta page reads differently from the line above. Its set-up page for engage-through says that when all three settings are selected, the Results column includes click-through and view-through conversions, and its example shows 5, 15 and 3 conversions as 20 `[M]`. Read that way, D is not in Results under this setting. The page still uses the old name "engaged-view" in its example, and no page read reconciles it with the definition of Results, which includes 1-day engagement conversions `[I]`.
 - The same six sales therefore show as 1, 2, 3 or 4 attributed purchases depending on the setting. If the ad spend was USD 400, the cost per purchase reads USD 400, 200, 133 or 100. No sale was added or removed.
 - A purchase can sit in more than one column. A who clicked and bought on Monday satisfies 1-day click, 7-day click and 28-day click. Adding the columns together counts A three times. One practitioner's single-account review found that adding 7-day click and 1-day view numbers double-counted EUR 313 of a EUR 17,706 total `[P]`; a combined setting counts a sale once `[I]`, but adding separate comparison columns does not.
 - Whether C and D were persuaded by the ad is unknown. C may have been about to buy; D clicked "save" on an ad for something already in the basket. The attribution rule cannot tell. That is the question of 2.1.
 
 **Decision it drives.** When you compare accounts, reports, agencies or time periods, ask first "under which setting?" A difference in setting can produce a difference of 2x or more in reported purchases `[I]` (an agency account reported 2023 revenue of USD 357M on 1-day click, USD 485M on 7-day click and USD 621M on 7-day click plus 1-day view, which is 1.4x and 1.7x the 1-day click figure; the sample is one unnamed set of accounts `[S]`).
 
-Sources: F15–F17; F38, F39; F40, F41.
+Sources: F15–F17; F38, F39; F40, F41; F907, F908.
 
 ### 2.4 How and when conversions are counted and reported
 
@@ -176,7 +177,7 @@ Worked example `[I]`. An ad set spends USD 100 on Monday and USD 100 on Tuesday,
 
 **First conversion or every conversion.** A Meta AI assistant answer describes "first conversion" as counting only the first time each Meta account converts and "all conversions" as counting each one `[A]`. A named practitioner's screen shows an observed default of "All conversions" `[P]`. No Meta page read defines the two. Check which one your report uses before comparing it with order counts: with repeat buyers the two can differ greatly `[I]`.
 
-**Modelled (estimated) conversions.** Meta says that estimated metrics are derived by statistical sampling or modelling; sampling is used for metrics that count accounts (such as reach), and modelling estimates activity that is hard to count `[M]`. Modelled metrics do not include attributed conversions that Meta can count directly; the modelling can still account for conversions where direct measurement is impossible because data is partial or missing, using several data sources `[M]`. Meta says estimated metrics can be used as directional guidance `[M]`, and that metrics marked "in development" may be used for direction but not for historical comparison, strategic planning or important business decisions `[M]`. In the Insights API, the breakdown `is_conversion_id_modeled` marks conversions that were modelled (1) or observed (0) `[M]`. The reason this exists: browsers, devices and consent choices mean that some conversions cannot be tied to an ad directly (see [02-signals](02-signals.md)). A Meta AI assistant answer adds that Meta groups people with measurable data and models the rest, that models are validated against ground truth, and that the modelled conversions are fed back to delivery `[A]`; and another AI answer claims Meta models whether a conversion came from a click or an impression `[A]`. No Meta page read describes either detail, so treat them as unverified. Meta publishes no method for how its modelling is calibrated.
+**Modelled (estimated) conversions.** Meta says that estimated metrics are derived by statistical sampling or modelling; sampling is used for metrics that count accounts (such as reach), and modelling estimates activity that is hard to count `[M]`. Modelled metrics do not include attributed conversions that Meta can count directly; the modelling can still account for conversions where direct measurement is impossible because data is partial or missing, using several data sources `[M]`. Meta says estimated metrics can be used as directional guidance `[M]`, and that metrics marked "in development" may be used for direction but not for historical comparison, strategic planning or important business decisions `[M]`. In the Insights API, the breakdown `is_conversion_id_modeled` says whether SKAdNetwork conversion values (`conversion_bits`) are modelled (1) or not (0), and works only with the `total_postbacks_detailed` field `[M]`; it does not split website results into modelled and observed `[I]`. The reason this exists: browsers, devices and consent choices mean that some conversions cannot be tied to an ad directly (see [02-signals](02-signals.md)). A Meta AI assistant answer adds that Meta groups people with measurable data and models the rest, that models are validated against ground truth, and that the modelled conversions are fed back to delivery `[A]`; and another AI answer claims Meta models whether a conversion came from a click or an impression `[A]`. No Meta page read describes either detail, so treat them as unverified. Meta publishes no method for how its modelling is calibrated.
 
 **On-device measurement of the Pixel.** Meta's setting "Measure conversions on customer devices" in Events Manager (Data sources, the Pixel, Settings) is turned on by default and is not active for people in the EU and UK `[M]`. In Meta's own example, someone sees an ad on Instagram, visits the site two days later and buys; Meta may hold a record of the ad view and receive the purchase event yet fail to connect them. With the setting on, the match is done on the person's device, where both the ad view and the purchase are present, using information the customer already shared with the business (the page's example is an email address) and temporary, non-identifying device information. Meta says it receives no identifying customer information, only confirmation that a purchase happened and which campaign gets the credit `[M]`. It works alongside the Pixel and Conversions API and does not replace them. The attribution window and attribution model do not change: the setting affects which conversions can be measured, not how they are credited `[M]`. Prerequisites in Meta's set-up article: the Pixel installed directly on the page and a website that requires login with email or mobile number `[M]`. Meta's stated benefits are more conversions in campaign reporting and better performance "with a stronger signal" `[M]`; the second implies that the recovered conversions also feed optimisation, which Meta does not spell out `[I]`.
 
@@ -192,7 +193,7 @@ The start date, 12 November 2026, comes from trade press quoting a notice in Eve
 
 **Common mistakes.** Judging a day's cost per purchase on the same day; adding up numbers from different attribution settings; reading Events Manager totals as "the ads' purchases"; treating a jump in reported conversions on or after 12 November 2026 as a performance gain without checking order data.
 
-Sources: F42–F60; F61–F66; F67–F69; F70–F74; F75–F77; F78–F80.
+Sources: F42–F60; F61–F66; F67–F69; F70–F74; F75–F77; F78–F80; F909.
 
 ### 2.5 Comparing attribution settings in Ads Manager
 
@@ -212,17 +213,17 @@ Sources: F21–F27, F81, F82; F83, F18–F20; F84, F35.
 
 ### 2.6 Incremental attribution
 
-**What it is.** An attribution model, selectable at ad set level alongside "standard" and "custom", that optimises delivery for incremental conversions, using machine-learning models that predict whether a conversion was caused by an ad `[M]`. Meta says it focuses campaigns on outcomes more likely to be directly driven by an ad and "potentially" drives more incremental conversions than existing campaigns `[M]`; that is Meta's claim, and no measurement by Meta is published. In Ads Manager the tooltip reads that it enables optimisation and reporting based on incremental conversions, and that the prediction sets how much value conversions get `(UI)`. It is shown in Columns, Compare attribution settings, Advanced option, Incremental attribution `(UI)`. Meta says it is starting partner work with Northbeam and Triple Whale so that their attribution includes clicks and views; Meta gives no method `[M]`.
+**What it is.** An attribution model, selectable at ad set level alongside "standard" and "custom", that optimises delivery for incremental conversions, using machine-learning models that predict whether a conversion was caused by an ad `[M]`. Meta says it focuses campaigns on outcomes more likely to be directly driven by an ad and "potentially" drives more incremental conversions than existing campaigns `[M]`; that is Meta's claim. In a newsroom post of 28 January 2026 Meta reports 24% more incremental conversions than the standard model after a model update; it is Meta's own figure, given without a method `[M]`. In Ads Manager the tooltip reads that it enables optimisation and reporting based on incremental conversions, and that the prediction sets how much value conversions get `(UI)`. It is shown in Columns, Compare attribution settings, Advanced option, Incremental attribution `(UI)`. Meta says it is starting partner work with Northbeam and Triple Whale so that their attribution includes clicks and views; Meta gives no method `[M]`.
 
 **Why it exists.** Standard attribution credits every conversion that follows contact (2.1). If the delivery system optimises on credited conversions, it learns to find people who would buy anyway, because they produce the most credited conversions. An incremental model tries to change what the system learns from, by crediting conversions in proportion to the predicted effect of the ad `[I]`. Meta does not publish how the prediction is calibrated.
 
-**How the numbers differ `[I]`.** Under a standard setting, Results counts every conversion within the windows. Under incremental attribution, Results counts only conversions the model predicts the ad caused. Example: 100 conversions in the windows, of which the model judges 70 incremental, give 100 in a standard column and 70 in the incremental one `[A]` (the Meta AI assistant's example). Because the two columns do not measure the same thing, results cannot be compared across ad sets that use different attribution models, and Ads Manager's overview table cannot compare them `[M]`.
+**How the numbers differ `[I]`.** Under a standard setting, Results counts every conversion within the windows. Under incremental attribution, Results counts only conversions the model predicts the ad caused. Example: 100 conversions in the windows, of which the model judges 70 incremental, give 100 in a standard column and 70 in the incremental one `[M]` (the example on Meta's help page). Because the two columns do not measure the same thing, results cannot be compared across ad sets that use different attribution models, and Ads Manager's overview table cannot compare them `[M]`.
 
 **What is and is not confirmed.**
 
-- Eligibility (which objectives and conversion locations), that it cannot be changed after publishing, and the start of incremental data are not on any Meta page read. A Meta AI assistant answer says Sales, Engagement or Leads objectives with a website or website-plus-app conversion location, no bid controls, no change after publishing `[A]`; a creator quoting Meta says it works with sales, engagement, leads, web, web plus app and value optimisation `[S]`. A date of 1 April 2025 for the first available data comes from an AI answer and an author `[A]` `[S]`; another author says the data starts in the month it was switched on `[S]`; Meta's page gives no date.
-- Whether it works better than standard is not established by any Meta fact; a vendor's tests reverse between periods (section 3), which the sources leave unsettled.
-- Meta's help article on incremental results returned an error when read, so only the one page on the model was used.
+- Meta's help pages state how to use it: a Sales, Engagement or Leads campaign, a website or website-and-app conversion location, and the goal of maximising the number or the value of conversions; bid controls cannot be used, and the attribution model cannot be changed after publishing `[M]`.
+- Incremental results can be viewed for campaigns that use another model, contain only the conversions judged incremental, and are not available for dates before 1 April 2025 `[M]`. Meta recommends comparing within the same attribution settings rather than across them `[M]`.
+- Whether it works better than standard is not established by any independent measurement read; a vendor's tests reverse between periods (section 3), which the sources leave unsettled.
 
 **Decision it drives.** Meta's tool for this decision is a comparison: run an ad set on the incremental model next to an ad set on a standard setting, and judge on business outcomes, not on in-platform numbers (a vendor's recommendation `[P]`; a creator also says Meta recommends a Conversion Lift test before expanding use of incremental attribution `[S]`).
 
@@ -243,7 +244,7 @@ Meta stresses that the cost per incremental conversion is an estimate, because i
 
 **Meta's research claims about last-click under-valuation.** Two figures circulate, and they come from different studies, so both are given with their source. A later Meta white paper, as reported by the trade site PPC Land, puts the under-valuation at 31% at the median `[P]`. A November 2026 agency article repeats the 31% as "last-click" under-valuation; section 2.12 records the white paper's baseline as rules-based attribution. That wording matches the original report, so treat the agency's label as a loose paraphrase until the paper itself is read `[P]`.
 
-The same agency article says Meta reported a 46% average lift in performance across 37 Conversion Lift studies run in 2024 for campaigns using Incremental Attribution, again as reported by PPC Land `[P]`. This conflicts with the statement that no Meta measurement of incremental attribution is published. It is second-hand, the meaning of "46% lift in performance" is not defined and no Meta page was read that shows it, so do not use it as evidence that the model works.
+The same agency article says Meta reported a 46% average lift in performance across 37 Conversion Lift studies run in 2024 for campaigns using Incremental Attribution, again as reported by PPC Land `[P]`. It is second-hand, the meaning of "46% lift in performance" is not defined and no Meta page was read that shows it, so do not use it as evidence that the model works.
 
 **Break-even arithmetic for incrementality.** Break-even ROAS is 1 divided by gross margin (2.7, 2.11). A practitioner extends this to the share of reported conversions that must be incremental for a campaign to break even `[P]`:
 
@@ -251,7 +252,7 @@ required incremental share = 1 ÷ (reported ROAS × gross margin) `[I]`
 
 (the source words it as one divided by reported ROAS, times gross margin; its own figures fit the formula above). Worked example at a 50% margin, the margin the source uses: reported ROAS 3 gives 1 ÷ (3 × 0.5) = 0.67, so two thirds of the credited sales must be incremental; ROAS 4 gives one half; ROAS 6 gives one third `[P]`. For incremental ROAS the source adds that anything above 1 ÷ gross margin is profitable on first purchase, which is 2 at a 50% margin `[P]`. These are the author's rules, not Meta's. They match the worked lift example in 2.7 (incremental ROAS 1.60 against break-even 2.22 at 45% margin).
 
-Sources: F85–F87, F19, F20; F26; F88–F91; F92, F93; F94, F95; F96–F98; F577–F587, F592–F595, F633, F634, F650, F843
+Sources: F85–F87, F19, F20; F26; F88–F91; F92, F93; F94, F95; F96–F98; F412; F577–F587, F592–F595, F633, F634, F650, F843; F910–F913
 
 ### 2.7 Experiments: Conversion Lift, A/B tests, Brand Lift and holdouts
 
@@ -783,7 +784,7 @@ These are answers from Meta's business assistant or another AI tool. None is con
 | Meta AI assistant (answers collected November 2026) | Default attribution is the legacy "28-day click or 1-day view"; 28-day click counted in Results and as the standard window | Read the ad set setting | Contradicts Meta's current options; the AI answer contradicts itself |
 | Meta AI assistant | Engage-through was introduced during 2025 and is not available for campaigns without video | Check the Compare dialog | Meta says renamed on 3 March 2026 and counts non-link clicks for website conversions |
 | Meta AI assistant | Ads Manager reports on the impression or click date, last-touch | Compare the date of purchases with order dates | Meta's API page uses mixed basis; last-touch is not in any Meta page read |
-| Meta AI assistant | Incremental attribution: eligible for Sales, Engagement, Leads with website conversion location, no bid controls, locked after publishing; data from 1 April 2025 | Try to set it on a new ad set | Not on a Meta page read |
+| Meta AI assistant | Incremental attribution: eligible for Sales, Engagement, Leads with website conversion location, no bid controls, locked after publishing; data from 1 April 2025 | Try to set it on a new ad set | Since confirmed by Meta help pages (2.6) |
 | Meta AI assistant | Conversion Lift: USD 5,000 and 500 conversions is a hard rule; at least 28 days recommended; "Get started" is disabled below the requirement | Open Experiments | Meta calls the figures "as a guide"; no duration is given on Meta pages |
 | Meta AI assistant | Modelled conversions: Meta models whether a conversion came from a click or an impression and validates models against ground truth; data changes for up to 28 days, mostly within 24 to 72 hours | Compare reports day by day | The 28-day figure matches Meta's API page; the rest is not on a Meta page read |
 | Meta AI assistant | First conversion counts only the first time each account converts; all conversions counts each | Compare the two in a report | No Meta page read defines them |
@@ -803,7 +804,7 @@ Sources: F30, F31; F538–F545, F88–F91, F70, F546, F71, F72, F547, F203, F548
 - Whether every new ad set is pre-filled with the documented default. Meta's definition of the Results metric names the default as 7-day click, 1-day view and 1-day engagement `[M]`, and a practitioner reports the same for a new website-conversion ad set `[P]`; but the account observed showed "28-day click or 1-day view" in a table cell, the creation flow could not be observed, and no page read says whether the default differs by objective or conversion location.
 - Whether 28-day click is a settable option. Meta's page lists click-through 1-day and 7-day only; the comparison dialog lists 28-day click as reporting only; Meta's pages do not reconcile the table cell with this.
 - Exact history of the attribution settings before March 2026: dates for the 1-day engaged-view and 1-day engagement options (an AI answer says 2025; a social post says a comparison option appeared on 17 March 2026; Meta's page says the redefinition was announced on 3 March 2026), and what changed on 19 January 2021. A trade article says Meta's post was dated 3 February; the Meta post date used here is 3 March.
-- Whether engage-through applies to every format and placement. A practitioner reports 1-day engaged view for image ads removed; Meta's UI tooltip says non-link ad clicks and video views count for website conversions. No Meta page read covers format or placement eligibility.
+- Which ad formats engage-through applies to. Meta's set-up page says it is available for all placements except non-skippable Facebook in-stream video, and that 1-day engagement is not seen in reporting for campaigns without video assets `[M]`; a practitioner reports 1-day engaged view removed for image ads; no Meta page read settles formats.
 - A full definition of "link click" (a practitioner says it includes click-to-call, click-to-message and lead-form clicks).
 - Which date basis Ads Manager uses on screen for conversions. Only the API's "mixed" basis is documented.
 - The definition of first conversion versus all conversions (no Meta page read), when Ads Manager numbers become final, and when Conversion Lift results are final.
@@ -812,11 +813,11 @@ Sources: F30, F31; F538–F545, F88–F91, F70, F546, F71, F72, F547, F203, F548
 - The start date of "Measure conversions on customer devices" (12 November 2026 is from trade press), whether it sends purchase value and currency, and which browsers and operating systems it covers.
 - Whether Apple's AdAttributionKit is used by Meta for app measurement: no Meta page read mentions it. The developer page for mobile measurement could not be retrieved.
 - Which campaign types lack which attribution settings: Meta's page says "some" without a list.
-- Whether the custom model is an ad-set setting or a reporting-only choice; the Help page names only standard and incremental.
+- How custom attribution is reported next to standard results. Meta's help pages describe it as a model that optimises delivery on the advertiser's own credit for each ad touchpoint, for new campaigns `[M]`; its reporting side was not read.
 
 **Incremental attribution**
 
-- Method, calibration and accuracy; eligibility (objectives, conversion locations, Advantage+, value optimisation, custom attribution); the start of its data (1 April 2025 is from an AI answer and an author); whether it can be changed after publishing; whether it performs better than standard (Meta's older help text says "potentially", its newsroom post of 28 January 2026 claims 24% with no method; the one vendor's results reverse between periods). The Meta help article on incremental results returned an error.
+- Method, calibration and accuracy of the incremental model; whether Advantage+ campaigns differ; whether it performs better than standard (Meta's older help text says "potentially", its newsroom post of 28 January 2026 claims 24% with no method; the one vendor's results reverse between periods).
 - Whether Meta's reported 46% figure for Incremental Attribution studies exists in a Meta document, and what it measures.
 - Whether the 31% median is against last-click or rules-based attribution.
 - Two creator figures for SKAdNetwork under-reporting (40% or more, and 10% to 20%) are not reconciled.
@@ -925,6 +926,24 @@ Sources: F30, F31; F538–F545, F88–F91, F70, F546, F71, F72, F547, F203, F548
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/10-measurement.json`).
+
+### 2026-12-16: corrected from Meta Help and developer pages
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.6, 5 | Eligibility, no change after publishing and the start of incremental data were not on any Meta page read; the help article returned an error | Meta Help pages state the campaign types, conversion locations and goals, that bid controls cannot be used, that the model cannot be changed after publishing, and that results are not available before 1 April 2025 | [set-up](https://www.facebook.com/business/help/644554008179419), [results](https://www.facebook.com/business/help/1271619100603114) |
+| 2.4 | `is_conversion_id_modeled` marks conversions as modelled or observed | It marks SKAdNetwork conversion values only, with the `total_postbacks_detailed` field | [Developer page](https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/breakdowns) |
+| 5 | No Meta page read covered format or placement eligibility of engage-through | The set-up page gives a placement exception; formats are still not settled | [Meta Help page](https://www.facebook.com/business/help/1055388958765938) |
+| 5 | The Help page names only standard and incremental models | Meta Help pages also describe custom attribution | [Meta Help page](https://www.facebook.com/business/help/1521407946215030) |
+
+**Added**
+
+- 2.3: the engage-through set-up page leaves engagement conversions out of the Results column when view-through is also selected; it does not agree with the Results definition.
+- The calculations behind windows, dates, de-duplication and modelled conversions are on the new maths page, [Attribution and modelled conversions](maths/attribution.md).
+
+Sources: F907–F915
 
 ### 2026-12-05: later platform pages
 
