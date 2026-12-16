@@ -83,6 +83,8 @@ How to answer from this library:
 - [25-admin-billing](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/25-admin-billing.md): Set up billing and payments, read invoices and taxes, avoid and fix suspensions, and manage budgets, limits and partner status
 - [reference/README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/reference/README.md): Look-up pages built from the recorded facts.
 - [reference/limits](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/reference/limits.md): The numbers Google sets, in one place: minimums, maximums, thresholds, file and text specs, time windows, account limits and policy limits, one row each.
+- [maths/README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/maths/README.md): Statistics and auction maths for Google Ads, written for a reader who starts with no maths beyond school arithmetic, and checked by a script that the repository's checks re-run.
+- [maths/ad-rank-pacing](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/maths/ad-rank-pacing.md): This page writes down, step by step, how Google's search auction decides who shows and who pays (Ad Rank, thresholds and price), and how a daily budget, the monthly limit and the 1 June 2026 schedule pacing turn a budget into spend.
 
 ## TikTok Ads
 

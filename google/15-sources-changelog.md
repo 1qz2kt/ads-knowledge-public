@@ -466,6 +466,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-03 corrected module sentences that did not match Google's pages: the six Ad Rank factors are listed on one page, Google adds that competitors below the next advertiser also influence the price, impression share has a formula, and the June 2026 pacing sentence in 01, 03, 04 and 11 now says pacing aims at 30.4 times the budget while the daily limit holds a 15-day-or-fewer schedule lower | 2 |
 | 2026-12-16 | The June 2026 budget pacing change was marked not confirmed. Google's page confirms it for ad schedules that turn off days; added to the official timeline | 2, 3 |
 | 2026-12-16 | A creator row on the 17 August 2026 change is now confirmed for campaigns that were beating their target | 3 |
 | 2026-12-16 | Said every listed date is after 6 December 2026. The Travel migration's Q3 2026 start had already passed | 5 |

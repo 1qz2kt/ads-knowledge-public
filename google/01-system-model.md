@@ -1,6 +1,6 @@
 # 01 — System model
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC brought up to date; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
 
 **Where this sits:** This is the second module in the chain. It builds on the account basics in module 00 and explains the machinery (auction, quality, price, budget, learning) that the structure, bidding, audience, creative and diagnostics modules all rely on.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -40,7 +40,7 @@ When something looks wrong, you do not have to guess. There are tools that repla
 - [**monthly charging limit**](14-glossary.md#monthly-charging-limit): the average daily budget multiplied by 30.4; you will not pay more than this in a month. [M]
 - [**auction-time bidding**](14-glossary.md#auction-time-bidding): setting the bid separately for each auction from the user's search context, instead of one fixed number you typed in. [M]
 - [**learning period**](14-glossary.md#learning-period): the time after a significant change when bidding models adjust to new data; shown as the Learning status, never longer than 7 days. [M]
-- [**impression share**](14-glossary.md#impression-share): a report metric of how much of the available opportunity your ads captured; the plain reading of its formula is an interpretation. [I]
+- [**impression share**](14-glossary.md#impression-share): a report metric: impressions received divided by estimated eligible impressions [M]; the plain reading of the lost-share columns is an interpretation. [I]
 - [**simulator**](14-glossary.md#simulator): a what-if calculator in Google Ads that estimates how clicks, cost and conversions might have changed under a different bid, using the last 7 days of data. [M]
 - [**keyword status**](14-glossary.md#keyword-status): a label in the Status column of the Keywords view saying whether a keyword can currently be matched to searches. [M]
 - [**first page bid estimate**](14-glossary.md#first-page-bid-estimate): the bid likely needed for your ad to reach the first page of results; not a guarantee. [M]
@@ -66,7 +66,7 @@ The same principle extends beyond Search keyword ads. When several campaigns cou
 #### What Ad Rank is
 [**Ad Rank**](14-glossary.md#ad-rank) is a set of values that decides two things: whether an ad is eligible to show at all and, if eligible, where on the page it appears [M]. It is calculated on every search and recalculated for each position on the results page [M]. Within one auction it is calculated twice: first to decide eligibility, then to order the eligible ads [M].
 
-The help pages say Ad Rank is based on six factors [M]. No single page found lists all six in one numbered list, so the grouping below is reassembled from several pages [I]:
+The About Ad Rank page lists six factors [M]: your bid; the quality of your ads and landing page; the Ad Rank thresholds; the competitiveness of an auction; the context of the person's search; and the expected impact from your ad assets and other ad formats. The table groups what other pages add under those six [I]:
 
 | Element | What the help pages say |
 |---|---|
@@ -112,7 +112,7 @@ B wins the top location despite bidding half as much, because its score is highe
 - Mistake: raising bids when the real problem is quality. A low Ad Rank can come from quality, bids or targeting, so check which one it is first [M].
 - A help page about a top/bottom auction change states that the unfair advantage policy still applies within a single ad location and that the change does not loosen query matching or change how many top ads are shown [M].
 
-Sources: F5, F8–F10, F14, F15, F20–F24, F26–F28, F32–F34, F41–F51, F55, F74–F76, F78, F79, F82–F88, F93, F95, F96, F98, F149, F175, F196, F201, F209, F280, F298, F362
+Sources: F829, F5, F8–F10, F14, F15, F20–F24, F26–F28, F32–F34, F41–F51, F55, F74–F76, F78, F79, F82–F88, F93, F95, F96, F98, F149, F175, F196, F201, F209, F280, F298, F362
 
 ### 2.2 Quality Score and ad quality
 
@@ -176,7 +176,7 @@ Sources: F72, F73, F94, F145, F146, F149, F150–F154, F158, F160–F163, F165, 
 - The [**max CPC**](14-glossary.md#max-cpc) (maximum cost-per-click bid): the most you will pay for one click. You may pay less [M]. With manual bidding you set one max CPC per ad group and can set different bids per keyword [M]; the ad group bid applies to both the Search and Display Networks by default, with an optional separate cap per network [M].
 - The [**actual CPC**](14-glossary.md#actual-cpc): what you really pay for a click. It is often less than the max CPC, because you pay only the minimum needed to hold your Ad Rank [M].
 
-Why the system works this way: the auction (2.1) charges each winner the least needed to clear the thresholds and beat the advertiser just below, so the bid works as a ceiling, not a price [M] [I]. Three consequences follow:
+Why the system works this way: the auction (2.1) charges each winner the least needed to clear the thresholds and beat the advertiser just below, so the bid works as a ceiling, not a price [M] [I]. Google adds that the price is influenced not only by the competitor immediately below you but also by the competitors below them, and that the same dynamic applies down the page [M]; its simplified examples do not show how. Three consequences follow:
 - If no competitor below you clears the thresholds, you pay the reserve price, the threshold rounded up to the minimum billable unit in your country [M]. The same page says that when your ad is the only eligible ad you pay the reserve price [M].
 - Actual CPC is rounded up to the nearest billable unit, which is $0.01 in the U.S. [M]
 - Higher-quality ads can often pay less per click (2.2) [M].
@@ -203,7 +203,7 @@ For ad inventory sold through Google Ad Manager, if Google Ads wins the auction,
 Google Ads does not charge for more than 2 clicks per ad impression [M]. Invalid clicks from robots or automated tools are filtered out and not charged [M]. If you suspect they are not filtered, you can exclude specific IP addresses, or report concerns through the Click Quality Form [M].
 
 #### The monthly charging limit
-Spend per day can vary, so the system also needs a ceiling on a whole month. The [**monthly charging limit**](14-glossary.md#monthly-charging-limit) for a campaign equals the average daily budget multiplied by 30.4, the average number of days in a month [M]. Daily spend can vary, but you will not pay more than this limit [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing tries to spend up to that monthly figure even though the campaign runs on fewer days [M].
+Spend per day can vary, so the system also needs a ceiling on a whole month. The [**monthly charging limit**](14-glossary.md#monthly-charging-limit) for a campaign equals the average daily budget multiplied by 30.4, the average number of days in a month [M]. Daily spend can vary, but you will not pay more than this limit [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing aims at the full 30.4 times the daily budget however many days the campaign runs, so with 15 days or fewer it is the daily limit that holds spend down: in Google's example a $100 budget on 10 scheduled days paces toward $3,040 but can spend at most $2,000 [M]. Google says campaigns scheduled for 15 days or fewer and limited by budget typically spend the maximum daily amount, though reaching it depends on inventory, competition and bid targets [M].
 
 **Worked example.** A $10 average daily budget all month gives a maximum monthly charge of $304 [M]. A $25 budget gives $25 × 30.4 = $760 [I].
 
@@ -224,7 +224,7 @@ Charging has two parts: when cost accrues (each click) and when your payment met
 - Comparing the first hours of "today" in reports: clicks and impressions upload at different rates, so the Today range can mislead [M].
 - Setting Target CPA or ROAS with no regard to history: adjusting targets to within 15% of actual historical performance is advised when they are too tight [M]. For Target CPA campaigns, cost per conversion is a better performance indicator than cost per click and impressions [M].
 
-Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824, F826, F827, F828
+Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824, F826, F827, F828, F830, F831, F834
 
 ### 2.4 Daily budget and overdelivery
 
@@ -323,7 +323,7 @@ Sources: F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F
 ### 2.6 Impression share and auction insights
 
 #### Impression share
-[**Impression share**](14-glossary.md#impression-share) is a report metric about how much of the available opportunity your ads captured. No platform page found in the sources defines its formula in words. From the metric names, the plain reading is that impression share compares the impressions you received with the impressions you were eligible to receive, and that "Lost IS (budget)" and "Lost IS (rank)" are the shares you missed because the budget ran out or because Ad Rank was too low [I]. Treat that reading as an interpretation, not an official definition.
+[**Impression share**](14-glossary.md#impression-share) is a report metric about how much of the available opportunity your ads captured. Google's Impression share page defines it as impressions divided by total eligible impressions, where eligible impressions are estimated [M]. The estimate counts auctions where the ad showed and auctions where it was competitive enough to show, for example where it could show at twice its current bid, but not auctions that would need a bid increase of about 1,000% [M]. That page does not define Lost IS (budget) or Lost IS (rank); the plain reading is that they are the shares you missed because the budget ran out or because Ad Rank was too low [I]. Treat that second reading as an interpretation, not an official definition.
 
 What the help pages do state:
 - Impression share metrics are reported separately per campaign type and not combined across the account [M]. They update within 1 to 2 days [M].
@@ -348,7 +348,7 @@ What decision it drives: a high lost-to-budget share points to budget or bid-to-
 
 The page found does not define overlap rate, outranking share or position above rate in words, so this part gives only their names (see Unknown).
 
-Sources: F466–F468, F470–F485, F488–F499, F68, F69
+Sources: F466–F468, F470–F485, F488–F499, F68, F69, F832, F833
 
 ### 2.7 Simulators
 
@@ -599,7 +599,7 @@ Sources: F564, F574, F683
 - One older page ties Ad Rank to Quality Score and max CPC, and one page says a low Quality Score can stop ads from showing; the pages on Quality Score say it is not an auction input. This part follows the latter and treats the others as shorthand for ad quality.
 - No page found gives the exact formula for the price paid per click, only the principle (least needed to clear the thresholds and beat the advertiser below).
 - No page read gives a figure for how far spend or cost per result moves for a given campaign under the 17 August 2026 bidding change.
-- Impression share, Lost IS (budget) and Lost IS (rank) are not defined by formula in the pages found; overlap rate, outranking share, position above rate, top of page rate and absolute top of page rate are not defined either.
+- Lost IS (budget) and Lost IS (rank) are not defined by formula in the pages found (impression share itself is: impressions divided by estimated eligible impressions); overlap rate, outranking share, position above rate, top of page rate and absolute top of page rate are not defined either.
 - The platform's pages disagree on whether Performance Max auction insights exist at account and campaign level or at campaign level only.
 - iCVR, mentioned in a beta test guide with a 5-week schedule, is not explained in the pages found.
 - The $50 per day AI Max budget floor and Google's reported view on merging campaigns come from press reports, not from a help page found.
@@ -658,6 +658,10 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Said no single page lists the six Ad Rank factors. The About Ad Rank page does; the module now lists them | 2.1 |
+| 2026-12-17 | Added Google's statement that competitors below the next advertiser also influence the price | 2.3 |
+| 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.3 |
+| 2026-12-17 | Said no page defines impression share by formula. Google's page defines it as impressions divided by estimated eligible impressions | 2.6, 5 |
 | 2026-12-16 | Section 2.5 still gave the August 2026 bidding change as starting and said no further details were found. It now says what changed and when the rollout finished | 2.5 |
 | 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly charging limit | 2.3, 6 |
 | 2026-12-16 | Said no page found explains the monthly limit after a mid-month budget change. Google's pages do: what is already spent plus the new daily budget times the calendar days left | 2.4, 4, 5 |
