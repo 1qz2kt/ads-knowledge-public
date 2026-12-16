@@ -10,7 +10,7 @@ These pages sit beside the modules, not in the reading order. A module tells you
 |---|---|---|
 | M-03 | [Auction value, pacing and budget allocation](auction-pacing.md) | How bid, estimated action rate and ad quality combine into total value; what the pricing rule would be and what Meta states about it; how pacing spends a budget over a day and a week; how Advantage+ campaign budget moves money between ad sets |
 | M-04 | [Statistics of the learning phase](learning-phase-stats.md) | What a threshold of about 50 results in 7 days means statistically (Meta gives no reason for 50); how precise a count, a rate and a cost per result are at small sizes; forecasting the week's count from its first days; what "Learning limited" can and cannot mean; the trade-off when an edit restarts learning |
-| M-05 | Maths of each bid strategy (not yet written) | The objective and constraint each bid strategy optimises, and the trade-off |
+| M-05 | [Maths of each bid strategy](bid-strategy-maths.md) | What each of highest volume, cost per result goal, bid cap, highest value and ROAS goal maximises and what limits it, as formulas with the bid each implies; what is traded for what; where Meta's pages differ |
 | M-06 | The ranking stack from Meta's engineering work (not yet written) | Andromeda, GEM, Lattice and sequence learning, and what each changes for an advertiser |
 | M-07 | Attribution and modelled conversions (not yet written) | How credit is assigned and why reported and real conversions differ |
 | M-08 | Lift-test statistics (not yet written) | Power, minimum detectable effect, sample size and duration for lift studies |

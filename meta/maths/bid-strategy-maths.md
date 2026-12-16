@@ -1,15 +1,17 @@
 # Maths of each bid strategy: what each one maximises, what limits it, and what it trades away
 
-Verified on: 2026-12-15 (Meta pages and the papers cited were read on that date) · Roadmap card M-05
+Verified on: 2026-12-15 (Meta pages and the papers cited were read on that date) · Card M-05 · Tags: `[M]` Meta's pages, `[E]` Meta engineering and research, `[T]` cited textbook or peer-reviewed theory, `[I]` our own inference or arithmetic (full list in the [evidence tags](../README.md#evidence-tags)).
 
-This page is for a reader who already knows the five bid strategies by name (see [04-bidding-budget](../04-bidding-budget.md), section 2.2) and wants the mathematics under them: for each strategy, the thing it tries to **maximise**, the **limit** it works within, and what you **give up** to get it.
+This page writes down as formulas what each of Meta's five bid strategies (highest volume, cost per result goal, bid cap, highest value and ROAS goal) maximises, what limits it, which bid each implies and what it trades away, using only what Meta's pages, Meta's research and standard theory support, and says where Meta's pages differ.
 
-Two neighbouring topics are written on other pages of this folder and are only named here, never re-derived: how the auction turns bid, estimated action rate and ad quality into one score and how a budget is spread over time (the page on auction value and pacing, roadmap card M-03), and why an ad set needs a minimum amount of data to learn (the page on the statistics of the learning phase, roadmap card M-04).
+It is for a reader who already knows the five bid strategies by name (see [04-bidding-budget](../04-bidding-budget.md), section 2.2) and wants the mathematics under them: for each strategy, the thing it tries to **maximise**, the **limit** it works within, and what you **give up** to get it.
+
+Two neighbouring topics are written on other pages of this folder and are only named here, never re-derived: how the auction turns bid, estimated action rate and ad quality into one score and how a budget is spread over time ([Auction value, pacing and budget allocation](auction-pacing.md), roadmap card M-03), and why an ad set needs a minimum amount of data to learn (the page on the statistics of the learning phase, roadmap card M-04).
 
 **A model, not Meta's code.** Meta publishes no formula for what any bid strategy optimises. This page therefore keeps three kinds of statement apart, and every step says which kind it is:
 
 - `[M]` and `[E]`: what Meta's own pages and papers say. Section 6.1 lists them.
-- `[K]`: standard constrained-optimisation and auction theory, taken from the papers and textbook chapters named in section 9 and checked against them. (In this folder `[K]` means theory that was read and checked, not memory.)
+- `[T]`: standard constrained-optimisation and auction theory, from a cited textbook, lecture or paper (section 9), read and checked against. True as maths; it says nothing about how Meta applies it.
 - `[I]`: our own inference, which joins the two. Where an inference is arithmetic, the script `examples/bid-strategy-maths.py` computes it.
 
 ## 1. The question this page answers
@@ -48,7 +50,7 @@ All amounts are in one currency. "Result" means the optimisation event you chose
 | `c_t` | Price paid if the ad wins opportunity `t` | currency per impression | `[M]` F12 (what it is is only partly stated) |
 | `a` | Bid per estimated action: the number a bid strategy turns your amount into | currency per result | `[M]` F23 |
 | `b_t = a · p_t` | Bid per impression | currency per impression | `[M]` F23 |
-| `x_t` | 1 if the ad is shown in opportunity `t`, 0 if not (a fraction from 0 to 1 in the relaxed problem of Step 3) | none | `[K]` F40 |
+| `x_t` | 1 if the ad is shown in opportunity `t`, 0 if not (a fraction from 0 to 1 in the relaxed problem of Step 3) | none | `[T]` F40 |
 | `u_t = c_t / p_t` | Price per expected result of opportunity `t` ("unit price") | currency per result | `[I]` |
 | `N = Σ x_t p_t` | Expected results | results | `[I]` |
 | `S = Σ x_t c_t` | Spend | currency | `[I]` |
@@ -57,7 +59,7 @@ All amounts are in one currency. "Result" means the optimisation event you chose
 | `G` | Cost per result goal | currency per result | `[M]` F16 |
 | `R` | ROAS goal: value per unit of spend | ratio | `[M]` F26 |
 | `C` | Bid cap: a ceiling on `a` | currency per result | `[M]` F23 |
-| `λ`, `μ` | Multipliers ("shadow prices") of the budget limit (`λ`) and of the goal limit (`μ`) | `λ`: results per currency (volume) or value per currency (value). `μ`: results per currency (cost goal); none (ROAS goal) | `[K]` F48, F50 |
+| `λ`, `μ` | Multipliers ("shadow prices") of the budget limit (`λ`) and of the goal limit (`μ`) | `λ`: results per currency (volume) or value per currency (value). `μ`: results per currency (cost goal); none (ROAS goal) | `[T]` F48, F50 |
 | `r` | Calibration ratio over the opportunities won: estimated results divided by results that really happen | none | `[E]` F52 |
 
 Sums run over every opportunity. The estimated action rate and the expected value are predictions, never certainties `[M]` F24.
@@ -70,14 +72,14 @@ Sums run over every opportunity. The estimated action rate and the expected valu
 
 **Step 2: what the bid means.** Meta states that the bid per impression is the bid per estimated action multiplied by the estimated action rate, `b_t = a · p_t` `[M]` F23. The developer documentation adds that the system computes an *effective bid* from the strategy, the amount you enter and the probability of the result, so that ads win only when a result is likely within limits such as cost per result `[M]` F11. A 2026 Meta post says an ad competes for every impression where Meta predicts the cost per outcome will be lower than the advertiser's willingness to pay `[M]` F10. In our symbols, that is: the ad wins opportunity `t` when `c_t / p_t ≤ a`, that is when `u_t ≤ a` `[I]`. A bid strategy is therefore a rule for choosing `a`.
 
-**Step 3: how theory chooses `a`.** Suppose, for the moment, that all prices were known in advance. Choosing which opportunities to win is then a selection problem: maximise an objective subject to limits. Allow a fraction of an opportunity to be won (a good approximation when each opportunity is small next to the budget `[I]`; with whole items the threshold below is only bracketed, as Example 5 shows). The problem is then a linear program, and its dual variables give a bidding formula: bid in proportion to the value of the opportunity, with a constant that depends on the multipliers `[K]` F42. If the auction is *truthful* (the winner's price does not depend on its own bid, as in a second-price auction), bidding by that formula gives the same outcome as the best possible selection `[K]` F42 F51. If the auction is not truthful, as with a first-price auction, the best bid is a more complex function of value and the simple proportional rule is no longer optimal `[K]` F45. Every bid formula in sections 4.2 to 4.7 therefore means *the bid that reaches the best selection if the price paid does not depend on your own bid* `[I]`.
+**Step 3: how theory chooses `a`.** Suppose, for the moment, that all prices were known in advance. Choosing which opportunities to win is then a selection problem: maximise an objective subject to limits. Allow a fraction of an opportunity to be won (a good approximation when each opportunity is small next to the budget `[I]`; with whole items the threshold below is only bracketed, as Example 5 shows). The problem is then a linear program, and its dual variables give a bidding formula: bid in proportion to the value of the opportunity, with a constant that depends on the multipliers `[T]` F42. If the auction is *truthful* (the winner's price does not depend on its own bid, as in a second-price auction), bidding by that formula gives the same outcome as the best possible selection `[T]` F42 F51. If the auction is not truthful, as with a first-price auction, the best bid is a more complex function of value and the simple proportional rule is no longer optimal `[T]` F45. Every bid formula in sections 4.2 to 4.7 therefore means *the bid that reaches the best selection if the price paid does not depend on your own bid* `[I]`.
 
 **Step 4: what a multiplier is.** Each limit gets a multiplier, a number of zero or more that is the *price of bending that limit*. It has two properties, both standard:
 
-- It measures the limit's worth: if the limit is loosened a little, the best achievable objective rises by about the multiplier times the loosening, where the best value changes smoothly `[K]` F50. This is why a multiplier is called a shadow price `[K]` F48.
-- A limit that is not tight at the best choice has a multiplier of zero `[K]` F49 (complementary slackness). So at the best choice, only the limits that bite carry a price. This is what decides *which* limit, the budget or the goal, controls the behaviour.
+- It measures the limit's worth: if the limit is loosened a little, the best achievable objective rises by about the multiplier times the loosening, where the best value changes smoothly `[T]` F50. This is why a multiplier is called a shadow price `[T]` F48.
+- A limit that is not tight at the best choice has a multiplier of zero `[T]` F49 (complementary slackness). So at the best choice, only the limits that bite carry a price. This is what decides *which* limit, the budget or the goal, controls the behaviour.
 
-**Step 5: the multipliers must be learned.** The formula needs the best multipliers, which depend on prices not yet seen. In practice they are estimated from past data and nudged by a feedback loop: raise the multiplier when spend runs ahead of plan, lower it when it runs behind `[K]` F44; the same family of online methods is used for budget-limited bidding generally `[K]` F47. Meta's pages say that the system raises or lowers the bid auction by auction, adjusted to the budget and time left `[M]` F60 F37, and that it aims to keep a **weekly** average near the goal `[M]` F16. Meta's own research uses dual multipliers for a related problem: a 2021 Meta post on allocating a campaign across platforms describes a primal-dual method whose optimum gives a bid multiplier for each platform `[E]` F39. That is consistent with such a loop, but no Help Centre or developer page says that bid strategies are built this way `[I]`.
+**Step 5: the multipliers must be learned.** The formula needs the best multipliers, which depend on prices not yet seen. In practice they are estimated from past data and nudged by a feedback loop that keeps the spend per auction close to the budget divided by the number of auctions `[T]` F44. Since a higher multiplier lowers the bid, the nudge that does this is to raise the multiplier when spend runs ahead of plan and lower it when it runs behind `[I]` (the survey's printed update has the opposite sign to its own description, so this page relies on the description, not on the printed sign); the same family of online methods is used for budget-limited bidding generally `[T]` F47. Meta's pages say that the system raises or lowers the bid auction by auction, adjusted to the budget and time left `[M]` F60 F37, and that it aims to keep a **weekly** average near the goal `[M]` F16. Meta's own research uses dual multipliers for a related problem: a 2021 Meta post on allocating a campaign across platforms describes a primal-dual method whose optimum gives a bid multiplier for each platform `[E]` F39. That is consistent with such a loop, but no Help Centre or developer page says that bid strategies are built this way `[I]`.
 
 **Step 6: the bid is built from estimates.** `p_t` is a prediction. If the predictions run high or low on average, what you see in reports will differ from what the system aimed at. The ratio of expected results to results that actually happen is called calibration; a Facebook paper calls well-calibrated prediction essential to bidding and auctions `[E]` F52. Meta states that the actions estimated in the auction may not match reporting exactly `[M]` F24.
 
@@ -94,17 +96,17 @@ maximise   N = Σ x_t p_t          (expected results)
 subject to S = Σ x_t c_t ≤ B      (the budget)
 ```
 
-**Derivation `[K]` applied to `[I]`.** Give the budget limit the multiplier `λ ≥ 0`. For each opportunity compare what winning adds, `p_t`, with what it costs in budget terms, `λ · c_t`. Win when `p_t − λ c_t ≥ 0`, which rearranges to
+**Derivation `[T]` applied to `[I]`.** Give the budget limit the multiplier `λ ≥ 0`. For each opportunity compare what winning adds, `p_t`, with what it costs in budget terms, `λ · c_t`. Win when `p_t − λ c_t ≥ 0`, which rearranges to
 
 ```
 c_t / p_t ≤ 1 / λ        that is        u_t ≤ a   with   a = 1 / λ
 ```
 
-**Reading it.** The bid per estimated action is one number, `a = 1/λ`, the *price of the marginal result*: the unit price of the last result the budget can afford. It is the bid that reaches this selection if the price paid does not depend on your own bid (Step 3) `[K]` F42. Every opportunity with a unit price at or below `a` is won, so the system buys **cheapest first** `[I]`. If the budget is large enough to buy everything, `λ = 0` and every opportunity is won; otherwise the budget limit bites and `λ > 0` `[K]` F49.
+**Reading it.** The bid per estimated action is one number, `a = 1/λ`, the *price of the marginal result*: the unit price of the last result the budget can afford. It is the bid that reaches this selection if the price paid does not depend on your own bid (Step 3) `[T]` F42. Every opportunity with a unit price at or below `a` is won, so the system buys **cheapest first** `[I]`. If the budget is large enough to buy everything, `λ = 0` and every opportunity is won; otherwise the budget limit bites and `λ > 0` `[T]` F49.
 
 **What Meta says.** Highest volume aims for the most results from the budget and does not optimise cost per result `[M]` F4. It goes after the lowest-cost events and, as they are used up, spends on dearer ones `[M]` F5. The developer table says costs can rise as the least expensive opportunities are exhausted or the budget rises, and that there is no cost control `[M]` F13. The developer page calls the same strategy "lowest cost": Meta bids automatically for lowest cost `[M]` F15. The developer page for Advantage+ shopping campaigns adds that the system increases the effective bid as needed `[M]` F58. "Most results for a fixed budget" and "lowest spend for a fixed number of results" are the same buying order seen from two sides `[I]`; Example 1 checks it.
 
-**Sensitivity `[K]` F50.** `λ` is the extra expected results one more unit of budget buys at the margin. Since `λ = 1/a`, an extra unit of budget buys `1/a` results, no more than the average results per unit, because the marginal price `a` is at or above the average price. Doubling the budget at most doubles the results, and gives strictly fewer once dearer results are bought `[I]`.
+**Sensitivity `[T]` F50.** `λ` is the extra expected results one more unit of budget buys at the margin. Since `λ = 1/a`, an extra unit of budget buys `1/a` results, no more than the average results per unit, because the marginal price `a` is at or above the average price. Doubling the budget at most doubles the results, and gives strictly fewer once dearer results are bought `[I]`.
 
 **What is traded.** Nothing is given up in volume or spend; cost control is given up. The strategy accepts any price up to the marginal price, so the cost per result is whatever the market charges `[M]` F4 `[I]`.
 
@@ -122,15 +124,15 @@ subject to S ≤ B               (the budget)
 
 The second line is a limit on the *average*: total spend divided by total expected results is at most `G`.
 
-**Derivation.** Give the budget multiplier `λ` and the goal multiplier `μ`. Winning opportunity `t` adds `p_t` to the objective, costs `λ c_t` in budget terms and uses up `μ (c_t − G p_t)` of the goal limit. Win when `p_t − λ c_t − μ (c_t − G p_t) ≥ 0`, which rearranges to `[K]` `[I]`
+**Derivation.** Give the budget multiplier `λ` and the goal multiplier `μ`. Winning opportunity `t` adds `p_t` to the objective, costs `λ c_t` in budget terms and uses up `μ (c_t − G p_t)` of the goal limit. Win when `p_t − λ c_t − μ (c_t − G p_t) ≥ 0`, which rearranges to `[T]` `[I]`
 
 ```
 u_t ≤ a    with    a = (1 + μ·G) / (λ + μ)
 ```
 
-This is the survey's formula for a value maximiser with a return-on-spend limit and a budget limit, with `τ = G` and the expected result as the "value" (every result worth 1) `[K]` F41 F43.
+This is the survey's formula for a value maximiser with a return-on-spend limit and a budget limit, with `τ = G` and the expected result as the "value" (every result worth 1) `[T]` F41 F43.
 
-**The three cases (complementary slackness, `[K]` F49).**
+**The three cases (complementary slackness, `[T]` F49).**
 
 1. **The goal does not bite** (`μ = 0`). Then `a = 1/λ`, exactly highest volume. The goal does nothing, because `G` is at or above the average cost that highest volume reaches on the same budget `[I]`.
 2. **The goal bites and the budget does not** (`λ = 0`), which happens when `G` is below the average cost that highest volume reaches on the same budget. Then `a = G + 1/μ`, which is **above** `G`. The system is willing to pay more than `G` for the last results it buys, because the cheaper ones bought before them pull the average down to `G`. Spend ends **below** the budget `[I]`.
@@ -138,7 +140,7 @@ This is the survey's formula for a value maximiser with a return-on-spend limit 
 
 **What Meta says.** You set a target average cost per result; the system raises or lowers bids per auction to maximise conversions while aiming to keep the weekly average near the goal over the campaign's life `[M]` F16. The actual weekly average may vary from the goal `[M]` F17. It may spend less than the full budget when the market is competitive `[M]` F18, and the developer table says it "may not spend full budget" once the cap is hit `[M]` F13. Meta's starting advice is a goal 10 to 20% above the recent average cost, which Meta says gives the system enough room to optimise `[M]` F19 F53.
 
-**What is traded.** A tighter `G` gives up the **dearest** results first. The multiplier `μ` prices this: allowing one more unit of spend beyond the goal's limit buys about `μ` more results, where the best value changes smoothly `[K]` F50. Raising `G` by 1 adds `N` to the allowed spend `G·N`, so it buys about `μ·N` more results `[I]`. In case 2, `μ = 1/(a − G)`.
+**What is traded.** A tighter `G` gives up the **dearest** results first. The multiplier `μ` prices this: allowing one more unit of spend beyond the goal's limit buys about `μ` more results, where the best value changes smoothly `[T]` F50. Raising `G` by 1 adds `N` to the allowed spend `G·N`, so it buys about `μ·N` more results `[I]`. In case 2, `μ = 1/(a − G)`.
 
 How fast volume falls follows from the buying order `[I]`. Each extra result costs the marginal price `a`, so `dS = a·dN`. With the goal binding, `S = G·N`, so `dS = N·dG + G·dN`. Together, `dN = N·dG / (a − G)`: tightening the goal by 1% removes `G/(a − G)`% of the results. That is less than 1%, so the average improves faster than volume falls, only when `a` is more than twice `G`; with a lower marginal price, volume falls faster than the average improves. Each result removed saves the marginal price `a`, which is at or above the average `[I]` (Example 2, where `a` is more than twice `G`).
 
@@ -159,7 +161,7 @@ a = min(a*, C)
 - If `C ≥ a*` the cap does not bite: the strategy behaves as highest volume.
 - If `C < a*` the system skips every opportunity with `u_t > C`. Spend falls below the budget. Meta says delivery may stall if the bid is too low (status "Bid limited") `[M]` F38 and that the strategy may not spend the full budget `[M]` F13.
 
-**What the cap bounds.** In both a first-price and a second-price auction, a winner never pays more than its own bid `[K]` F51 (by the definitions of the two rules; Meta states no current pricing rule, section 6.4). So for every opportunity won, `c_t ≤ a · p_t ≤ C · p_t`. Adding up over the opportunities won gives `S ≤ C · N`, where `N` is the *estimated* number of results `[I]`.
+**What the cap bounds.** In both a first-price and a second-price auction, a winner never pays more than its own bid `[T]` F51 (by the definitions of the two rules; Meta states no current pricing rule, section 6.4). So for every opportunity won, `c_t ≤ a · p_t ≤ C · p_t`. Adding up over the opportunities won gives `S ≤ C · N`, where `N` is the *estimated* number of results `[I]`.
 
 **The calibration step.** Let `N_true` be the results that really happen from the opportunities won (what reports show is itself a measurement, see [10-measurement](../10-measurement.md)), and `r = N / N_true` the calibration ratio over those opportunities. Calibration as the ratio of estimated to observed rates is Meta's own measure `[E]` F52, taken there over all predictions. Then
 
@@ -184,7 +186,7 @@ maximise   V = Σ x_t p_t v_t       (expected total value)
 subject to S ≤ B
 ```
 
-**Derivation.** The same steps as 4.2 with value in place of count. Win when `p_t v_t − λ c_t ≥ 0`, that is when `c_t ≤ k · p_t v_t` with `k = 1/λ`. The bid per impression is proportional to the expected value of the impression, `b_t = k · p_t · v_t` `[K]` F42 F43. Counting every result as worth 1 (`v_t = 1`) gives back highest volume, so volume optimisation is value optimisation with all results valued alike `[I]`.
+**Derivation.** The same steps as 4.2 with value in place of count. Win when `p_t v_t − λ c_t ≥ 0`, that is when `c_t ≤ k · p_t v_t` with `k = 1/λ`. The bid per impression is proportional to the expected value of the impression, `b_t = k · p_t · v_t` `[T]` F42 F43. Counting every result as worth 1 (`v_t = 1`) gives back highest volume, so volume optimisation is value optimisation with all results valued alike `[I]`.
 
 **What Meta says.** Maximise value of conversions aims for the highest total conversion value from the budget, instead of the most conversions at the lowest cost, by prioritising people more likely to convert with higher value `[M]` F34. Highest value spends the budget while bidding for the highest possible purchase values `[M]` F32. Meta's own example: with a budget of USD 200, optimising for the number of purchases gives four purchases worth USD 250 and optimising for value gives three purchases worth USD 500 `[M]` F35. Meta also warns that value optimisation can show a higher cost per result and fewer total conversions `[M]` F36.
 
@@ -208,14 +210,14 @@ subject to S ≤ B                    (the budget)
 c_t ≤ k · p_t · v_t    with    k = (1 + μ) / (λ + μ·R)
 ```
 
-This is equivalent to the survey's formula for a value maximiser with a return limit and a budget limit `[K]` F43, after rescaling the multiplier: the survey writes the limit as spend at most `τ` times value, with `τ = 1/R`, and its multiplier is `μ·R`. `k` is the amount the system will pay per unit of expected value. The "break-even" level for the goal alone is `1/R`.
+This is equivalent to the survey's formula for a value maximiser with a return limit and a budget limit `[T]` F43, after rescaling the multiplier: the survey writes the limit as spend at most `τ` times value, with `τ = 1/R`, and its multiplier is `μ·R`. `k` is the amount the system will pay per unit of expected value. The "break-even" level for the goal alone is `1/R`.
 
-**The cases `[K]` F49.**
+**The cases `[T]` F49.**
 
 1. `μ = 0`: `k = 1/λ`. The goal does nothing; the strategy is highest value. This is the case when `R` is at or below the average return that highest value reaches on the same budget `[I]`.
 2. Return limit bites, budget does not (`λ = 0`), which happens when `R` is above the average return that highest value reaches on the same budget: `k = (1/R)(1 + 1/μ)`, which is **above** `1/R`. The system pays more per unit of value than the goal alone would allow for some opportunities, because the better ones bought earlier lift the average. The average return ends at exactly `R`, and spend ends below the budget `[I]`.
 
-**In the model, a cost goal and a ROAS goal are one rule.** A cost per result goal `G` is a ROAS goal `R = 1/G` in which every result is worth 1 `[K]` F41 (the survey lists target CPA as an equivalent form of the return-on-spend limit); Example 2 checks it on numbers `[I]`. Meta presents them as two strategies and does not say they are one rule.
+**In the model, a cost goal and a ROAS goal are one rule.** A cost per result goal `G` is a ROAS goal `R = 1/G` in which every result is worth 1 `[T]` F41 (the survey lists target CPA as an equivalent form of the return-on-spend limit); Example 2 checks it on numbers `[I]`. Meta presents them as two strategies and does not say they are one rule.
 
 **What Meta says.** The ROAS goal aims to keep the weekly average ROAS near the goal over the campaign `[M]` F26. It is less likely than highest value to spend the full budget, because Meta may not be able to hold the goal `[M]` F33. The developer table warns that a benchmark set too high may under-deliver `[M]` F31, and the developer field is a floor on total value divided by total spend `[M]` F30. Meta's starting advice is a goal 10 to 20% below the account's recent average ROAS `[M]` F29 F53.
 
@@ -225,7 +227,7 @@ Sources: F26, F29–F31, F33, F41, F43, F49, F53.
 
 ### 4.7 The five strategies as one family
 
-The page's model (`[K]` applied as `[I]`); Meta states none of these formulas. Each bid is the bid that reaches the best selection if the price paid does not depend on your own bid (Step 3).
+The page's model (`[T]` applied as `[I]`); Meta states none of these formulas. Each bid is the bid that reaches the best selection if the price paid does not depend on your own bid (Step 3).
 
 | Strategy | Maximises | Limits | Bid per result (or per unit of value) | Which limit usually bites | What it trades away `[I]` |
 |---|---|---|---|---|---|
@@ -235,7 +237,7 @@ The page's model (`[K]` applied as `[I]`); Meta states none of these formulas. E
 | ROAS goal | Expected value `V` | `S ≤ B`; `V ≥ R·S` | `k = (1 + μ)/(λ + μR)` | The goal, when set above the average return that highest value gets on the same budget | Spend and value, for an average return |
 | Bid cap | The base strategy's aim | The base strategy's limits; `a ≤ C` | `a = min(a*, C)` | The cap, when set below the base strategy's marginal price | Averaging, so volume; and it relies on calibrated estimates |
 
-All five rows have the same shape: win an opportunity when its price is below a threshold that is proportional to its expected result or value. They differ in which limits are present and so in what the threshold depends on `[K]` F42 `[I]`.
+All five rows have the same shape: win an opportunity when its price is below a threshold that is proportional to its expected result or value. They differ in which limits are present and so in what the threshold depends on `[T]` F42 `[I]`.
 
 Sources: F41–F43.
 
@@ -415,14 +417,14 @@ The cap sits USD 10 above the loss line, so the cap alone does not keep the cost
 
 Sources: F2, F4, F13–F18, F21–F23, F26, F27, F30.
 
-### 6.3 What is standard theory `[K]`
+### 6.3 What is standard theory `[T]`
 
-- Choosing which auctions to win under a budget limit and a return-on-spend limit is a linear program (allowing fractions of an auction), and its dual multipliers give a bid proportional to value with a constant set by the multipliers `[K]` F40–F43.
-- That bidding formula is optimal for truthful auctions; for non-truthful auctions the best bid is a non-linear function of value `[K]` F42 F45.
-- A cost-per-action limit is an equivalent form of the return-on-spend limit `[K]` F41.
-- Multipliers are shadow prices; slack limits have zero multipliers `[K]` F48 F49; a multiplier is the sensitivity of the best value to its limit `[K]` F50.
-- In practice multipliers are learned online from feedback, and budget pacing and return-on-spend pacing are not always one coordinated system `[K]` F44 F46 F47.
-- In a second-price auction the winner pays the second-highest bid; in a first-price auction the winner pays its own bid; in neither does the winner pay more than its bid `[K]` F51.
+- Choosing which auctions to win under a budget limit and a return-on-spend limit is a linear program (allowing fractions of an auction), and its dual multipliers give a bid proportional to value with a constant set by the multipliers `[T]` F40–F43.
+- That bidding formula is optimal for truthful auctions; for non-truthful auctions the best bid is a non-linear function of value `[T]` F42 F45.
+- A cost-per-action limit is an equivalent form of the return-on-spend limit `[T]` F41.
+- Multipliers are shadow prices; slack limits have zero multipliers `[T]` F48 F49; a multiplier is the sensitivity of the best value to its limit `[T]` F50.
+- In practice multipliers are learned online from feedback, and budget pacing and return-on-spend pacing are not always one coordinated system `[T]` F44 F46 F47.
+- In a second-price auction the winner pays the second-highest bid; in a first-price auction the winner pays its own bid; in neither does the winner pay more than its bid `[T]` F51.
 
 ### 6.4 What is not stated
 
@@ -449,7 +451,7 @@ Only what the sources above support.
 - [04-bidding-budget](../04-bidding-budget.md): the strategies as Meta's pages describe them, starting values, delivery problems and Meta's fixes (sections 2.1 to 2.5 and 2.9).
 - [01-system-model](../01-system-model.md): the auction, total value and what is known about the price (sections 2.2 and 2.5).
 - [10-measurement](../10-measurement.md): the attribution setting, which defines what counts as a result and so what `N`, `V`, `G` and `R` measure.
-- The page on auction value and pacing (card M-03) for total value and pacing, and the page on the statistics of the learning phase (card M-04) for why a strategy needs data; both are in this folder once merged.
+- [Auction value, pacing and budget allocation](auction-pacing.md) (card M-03) for total value, the pricing rule and pacing; the page on the statistics of the learning phase (card M-04) for why a strategy needs data, which is written in parallel and is not linked until it is merged.
 - [14-glossary](../14-glossary.md): bid strategy, estimated action rate, total value.
 
 ## 9. Sources
@@ -475,7 +477,7 @@ Only what the sources above support.
 
 **Meta engineering `[E]`:** He et al. (Facebook), ["Practical Lessons from Predicting Clicks on Ads at Facebook"](https://www.herbrich.me/papers/adclicksfacebook.pdf), ADKDD 2014 (F52); [auto placement of ad campaigns using multi-armed bandits](https://arxiv.org/abs/2103.10246), where Meta describes a primal-dual method that outputs a bid multiplier for each platform (F39).
 
-**Standard theory `[K]`:**
+**Standard theory `[T]`:**
 Aggarwal et al. (Google), [Auto-bidding and Auctions in Online Advertising: A Survey](https://arxiv.org/abs/2408.07685), arXiv 2408.07685, 2024, sections 2.1, 3.1 to 3.3, which extend Aggarwal, Badanidiyuru and Mehta, "Autobidding with Constraints", WINE 2019 (F40–F45);
 Balseiro et al., [A Field Guide for Pacing Budget and ROS Constraints](https://arxiv.org/abs/2302.08530), arXiv 2302.08530, 2023 (F46);
 Balseiro, Lu and Mirrokni, [The Best of Many Worlds: Dual Mirror Descent for Online Allocation Problems](https://arxiv.org/abs/2011.10124), arXiv 2011.10124 (F47);

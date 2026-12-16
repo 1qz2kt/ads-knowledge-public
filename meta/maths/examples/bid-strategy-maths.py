@@ -2,7 +2,9 @@
 """Worked examples for meta/maths/bid-strategy-maths.md. Python standard library only.
 
   python3 -I meta/maths/examples/bid-strategy-maths.py            print every worked-example number
-  python3 -I meta/maths/examples/bid-strategy-maths.py --check    read the page; exit 1 if a number differs
+  python3 -I meta/maths/examples/bid-strategy-maths.py --check [page]   read the page (default: this script's own
+                                                                        page, or the path given); exit 1 if a
+                                                                        number differs
   python3 -I meta/maths/examples/bid-strategy-maths.py --selftest change numbers on a temporary copy of the page and
                                                                   confirm that --check fails each time
 
@@ -375,7 +377,9 @@ def selftest(r):
 if __name__ == "__main__":
     res = compute()
     if "--check" in sys.argv:
-        sys.exit(check(res)[0])
+        i = sys.argv.index("--check")
+        page_arg = sys.argv[i + 1] if i + 1 < len(sys.argv) and not sys.argv[i + 1].startswith("--") else PAGE
+        sys.exit(check(res, page_arg)[0])
     if "--selftest" in sys.argv:
         sys.exit(selftest(res))
     report(res)
