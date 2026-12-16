@@ -4,7 +4,7 @@ Verified on: 2026-12-15 for the standard statistics, the developer reference, th
 
 This page asks one question about Meta's learning phase: what does the statistics of counting a few events say about the numbers Meta publishes? It keeps three things apart at every step: what **Meta states** (`[M]`, `[E]`), what is **standard statistics** from textbooks, handbooks and papers (`[T]`), and what **we infer or compute ourselves** (`[I]`). Meta's pages give the rule but not its derivation, so most of the reasoning below is `[T]` and `[I]`, and none of it is presented as Meta's own explanation. The tags are explained in [meta/README.md](../README.md#evidence-tags). On this page `[T]` means a standard statistics result whose source is named in section 9 and was read for this page; it is true as maths and says nothing about how Meta applies it. `[P]` marks one source, F41: a named author's arXiv preprint that was read for this page and has not been peer reviewed. No claim on this page is unchecked background knowledge (the K tag).
 
-Total value, bidding and pacing are not re-derived here: they belong to the [auction value, pacing and budget allocation page](auction-pacing.md). The formulas of the bid strategies belong to the bid-strategy maths page (not yet published).
+Total value, bidding and pacing are not re-derived here: they belong to the [auction value, pacing and budget allocation page](auction-pacing.md). The formulas of the bid strategies belong to the [bid-strategy maths page](bid-strategy-maths.md).
 
 ## 1. The question this page answers
 
@@ -408,7 +408,7 @@ Only where a source supports the action; the statistical reading is marked `[I]`
 ## 8. Connects to
 
 - [01-system-model](../01-system-model.md) §2.7: the learning phase, the budget rule of thumb and the full list of significant edits. This page adds the statistics behind them.
-- [03-campaign-structure](../03-campaign-structure.md) and [04-bidding-budget](../04-bidding-budget.md): how many ad sets a budget can support, and the bid strategies. The formulas of each bid strategy will be on the bid-strategy maths page (not yet published), and total value and pacing on the [auction value, pacing and budget allocation page](auction-pacing.md).
+- [03-campaign-structure](../03-campaign-structure.md) and [04-bidding-budget](../04-bidding-budget.md): how many ad sets a budget can support, and the bid strategies. The formulas of each bid strategy are on the [bid-strategy maths page](bid-strategy-maths.md), and total value and pacing on the [auction value, pacing and budget allocation page](auction-pacing.md).
 - [10-measurement](../10-measurement.md): attribution windows decide which results are counted, and experiments are the way to test a cause.
 - [11-diagnostics](../11-diagnostics.md): splitting a change in cost per result into its parts; the spread in Example 3 is one more reason a single week's change may be noise.
 - [14-glossary](../14-glossary.md): learning phase, learning limited, significant edit.

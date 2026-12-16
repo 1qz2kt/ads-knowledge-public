@@ -6,7 +6,7 @@ This page writes down as formulas what each of Meta's five bid strategies (highe
 
 It is for a reader who already knows the five bid strategies by name (see [04-bidding-budget](../04-bidding-budget.md), section 2.2) and wants the mathematics under them: for each strategy, the thing it tries to **maximise**, the **limit** it works within, and what you **give up** to get it.
 
-Two neighbouring topics are written on other pages of this folder and are only named here, never re-derived: how the auction turns bid, estimated action rate and ad quality into one score and how a budget is spread over time ([Auction value, pacing and budget allocation](auction-pacing.md), roadmap card M-03), and why an ad set needs a minimum amount of data to learn (the page on the statistics of the learning phase, roadmap card M-04).
+Two neighbouring topics are written on other pages of this folder and are only named here, never re-derived: how the auction turns bid, estimated action rate and ad quality into one score and how a budget is spread over time ([Auction value, pacing and budget allocation](auction-pacing.md), roadmap card M-03), and why an ad set needs a minimum amount of data to learn ([Statistics of the learning phase](learning-phase-stats.md), roadmap card M-04).
 
 **A model, not Meta's code.** Meta publishes no formula for what any bid strategy optimises. This page therefore keeps three kinds of statement apart, and every step says which kind it is:
 
@@ -452,7 +452,7 @@ Only what the sources above support.
 - [04-bidding-budget](../04-bidding-budget.md): the strategies as Meta's pages describe them, starting values, delivery problems and Meta's fixes (sections 2.1 to 2.5 and 2.9).
 - [01-system-model](../01-system-model.md): the auction, total value and what is known about the price (sections 2.2 and 2.5).
 - [10-measurement](../10-measurement.md): the attribution setting, which defines what counts as a result and so what `N`, `V`, `G` and `R` measure.
-- [Auction value, pacing and budget allocation](auction-pacing.md) (card M-03) for total value, the pricing rule and pacing; the page on the statistics of the learning phase (card M-04) for why a strategy needs data, which is written in parallel and is not linked until it is merged.
+- [Auction value, pacing and budget allocation](auction-pacing.md) (card M-03) for total value, the pricing rule and pacing; [Statistics of the learning phase](learning-phase-stats.md) (card M-04) for why a strategy needs data.
 - [14-glossary](../14-glossary.md): bid strategy, estimated action rate, total value.
 
 ## 9. Sources
