@@ -1,0 +1,452 @@
+{
+ "F1": {
+  "fid": "v1-T10-official-F92-S32",
+  "url": "https://www.facebook.com/business/help/460276478298895",
+  "tier": "M",
+  "src": "official"
+ },
+ "F2": {
+  "fid": "v1-T10-official-F88-S32",
+  "url": "https://www.facebook.com/business/help/460276478298895",
+  "tier": "M",
+  "src": "official"
+ },
+ "F3": {
+  "fid": "v1-T10-official-F89-S32",
+  "url": "https://www.facebook.com/business/help/460276478298895",
+  "tier": "M",
+  "src": "official"
+ },
+ "F4": {
+  "fid": "v1-T10-official-F90-S32",
+  "url": "https://www.facebook.com/business/help/460276478298895",
+  "tier": "M",
+  "src": "official"
+ },
+ "F5": {
+  "fid": "v1-T10-official-F91-S32",
+  "url": "https://www.facebook.com/business/help/460276478298895",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "v1-T00-official-F127-S22",
+  "url": "https://www.facebook.com/business/help/611432918970668",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "m07-20261216-18",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/graph-api/reference/adgroup/insights.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F8": {
+  "fid": "m07-20261216-19",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign-group.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F9": {
+  "fid": "v1-T15-ui-UI5-F8-UI5-S2",
+  "url": "",
+  "tier": "M",
+  "src": "ui"
+ },
+ "F11": {
+  "fid": "v1-T10-official-F33-S11",
+  "url": "https://www.facebook.com/business/news/click-attribution",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "v1-T10-official-F34-S11",
+  "url": "https://www.facebook.com/business/news/click-attribution",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "v1-T02-official-F73-S8",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "v1-T02-official-F17-S2",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "v1-T02-official-F18-S2",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events",
+  "tier": "M",
+  "src": "official"
+ },
+ "F16": {
+  "fid": "v1-T02-official-F79-S8",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "v1-T14-official-F34-S22",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event ; .../parameters/customer-information-parameters",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "v1-T02-official-F21-S2",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "v1-T02-official-F75-S8",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "v1-T02-official-F150-S19",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "v1-T02-official-F60-S6",
+  "url": "https://www.facebook.com/business/help/765081237991954",
+  "tier": "M",
+  "src": "official"
+ },
+ "F23": {
+  "fid": "m07-20261216-02",
+  "url": "https://www.facebook.com/business/help/1055388958765938",
+  "tier": "M",
+  "src": "official"
+ },
+ "F24": {
+  "fid": "m07-20261216-03",
+  "url": "https://www.facebook.com/business/help/1055388958765938",
+  "tier": "M",
+  "src": "official"
+ },
+ "F25": {
+  "fid": "m07-20261216-25",
+  "url": "https://www.biddyco.com/blog-posts/meta-attribution",
+  "tier": "P",
+  "src": "practitioner"
+ },
+ "F26": {
+  "fid": "v1-T02-official-dev-capi-F162-S30",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/append-attribution.md",
+  "tier": "M",
+  "src": "official-dev-capi"
+ },
+ "F27": {
+  "fid": "v1-T02-official-dev-capi-F199-S42",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/append-attribution/reference.md",
+  "tier": "M",
+  "src": "official-dev-capi"
+ },
+ "F28": {
+  "fid": "m07-20261216-16",
+  "url": "https://www.facebook.com/business/help/1521407946215030",
+  "tier": "M",
+  "src": "official"
+ },
+ "F30": {
+  "fid": "v1-T10-official-dev-F18-S3",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/best-practices",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F31": {
+  "fid": "m07-20261216-17",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/graph-api/reference/adgroup/insights.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F32": {
+  "fid": "v1-T10-official-F56-S21",
+  "url": "https://www.facebook.com/business/help/584603712214119",
+  "tier": "M",
+  "src": "official"
+ },
+ "F33": {
+  "fid": "v1-T10-official-dev-F14-S3",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/best-practices",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F34": {
+  "fid": "v1-T10-official-F93-S32",
+  "url": "https://www.facebook.com/business/help/460276478298895",
+  "tier": "M",
+  "src": "official"
+ },
+ "F35": {
+  "fid": "m07-20261216-14",
+  "url": "https://www.facebook.com/business/help/644554008179419",
+  "tier": "M",
+  "src": "official"
+ },
+ "F36": {
+  "fid": "m07-20261216-15",
+  "url": "https://www.facebook.com/business/help/644554008179419",
+  "tier": "M",
+  "src": "official"
+ },
+ "F37": {
+  "fid": "m07-20261216-12",
+  "url": "https://www.facebook.com/business/help/1271619100603114",
+  "tier": "M",
+  "src": "official"
+ },
+ "F38": {
+  "fid": "m07-20261216-13",
+  "url": "https://www.facebook.com/business/help/1271619100603114",
+  "tier": "M",
+  "src": "official"
+ },
+ "F39": {
+  "fid": "v1-T10-official-F15-S5",
+  "url": "https://www.facebook.com/business/help/2366718460372682",
+  "tier": "M",
+  "src": "official"
+ },
+ "F41": {
+  "fid": "v1-T01-official-F86-S15",
+  "url": "https://about.fb.com/news/2026/01/2026-ai-drives-performance/",
+  "tier": "M",
+  "src": "official"
+ },
+ "F42": {
+  "fid": "m07-20261216-20",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F43": {
+  "fid": "m07-20261216-23",
+  "url": "https://arxiv.org/html/2304.06828v2",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F44": {
+  "fid": "m07-20261216-24",
+  "url": "https://arxiv.org/html/2304.06828v2",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F45": {
+  "fid": "v1-T10-engineering-F25-S9",
+  "url": "https://arxiv.org/html/2304.06828v2",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F46": {
+  "fid": "v1-T10-engineering-F28-S9",
+  "url": "https://arxiv.org/html/2304.06828v2",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F47": {
+  "fid": "v1-T10-official-F38-S11",
+  "url": "https://www.facebook.com/business/news/click-attribution",
+  "tier": "M",
+  "src": "official"
+ },
+ "F48": {
+  "fid": "v1-T10-official-F20-S6",
+  "url": "https://en-gb.facebook.com/business/help/181058782494426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F49": {
+  "fid": "v1-T10-official-F22-S6",
+  "url": "https://en-gb.facebook.com/business/help/181058782494426",
+  "tier": "M",
+  "src": "official"
+ },
+ "F50": {
+  "fid": "m07-20261216-04",
+  "url": "https://www.facebook.com/business/help/1329822420714248",
+  "tier": "M",
+  "src": "official"
+ },
+ "F51": {
+  "fid": "m07-20261216-21",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/breakdowns.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F52": {
+  "fid": "v1-T10-official-F57-S21",
+  "url": "https://www.facebook.com/business/help/584603712214119",
+  "tier": "M",
+  "src": "official"
+ },
+ "F53": {
+  "fid": "v1-T02-official-F55-S5",
+  "url": "https://en-gb.facebook.com/business/help/721422165168355 (requested help/126789292407737, redirected here)",
+  "tier": "M",
+  "src": "official"
+ },
+ "F54": {
+  "fid": "v1-T02-official-F57-S5",
+  "url": "https://en-gb.facebook.com/business/help/721422165168355 (requested help/126789292407737, redirected here)",
+  "tier": "M",
+  "src": "official"
+ },
+ "F55": {
+  "fid": "v1-T02-official-F199-S5",
+  "url": "https://en-gb.facebook.com/business/help/721422165168355 (requested help/126789292407737, redirected here)",
+  "tier": "M",
+  "src": "official"
+ },
+ "F56": {
+  "fid": "m07-20261216-26",
+  "url": "https://www.facebook.com/business/help/721422165168355",
+  "tier": "M",
+  "src": "official"
+ },
+ "F57": {
+  "fid": "m07-20261216-05",
+  "url": "https://www.facebook.com/business/help/3499572073626051",
+  "tier": "M",
+  "src": "official"
+ },
+ "F58": {
+  "fid": "v1-T02-official-F296-S79",
+  "url": "https://www.facebook.com/business/help/4237575203200036",
+  "tier": "M",
+  "src": "official"
+ },
+ "F59": {
+  "fid": "v1-T02-official-F292-S79",
+  "url": "https://www.facebook.com/business/help/4237575203200036",
+  "tier": "M",
+  "src": "official"
+ },
+ "F60": {
+  "fid": "v1-T02-official-F291-S79",
+  "url": "https://www.facebook.com/business/help/4237575203200036",
+  "tier": "M",
+  "src": "official"
+ },
+ "F61": {
+  "fid": "v1-T10-official-F26-S7",
+  "url": "https://www.facebook.com/business/help/337196340694086",
+  "tier": "M",
+  "src": "official"
+ },
+ "F62": {
+  "fid": "v1-T10-official-F27-S7",
+  "url": "https://www.facebook.com/business/help/337196340694086",
+  "tier": "M",
+  "src": "official"
+ },
+ "F63": {
+  "fid": "m07-20261216-06",
+  "url": "https://www.facebook.com/business/help/147965221941551",
+  "tier": "M",
+  "src": "official"
+ },
+ "F64": {
+  "fid": "m07-20261216-07",
+  "url": "https://www.facebook.com/business/help/147965221941551",
+  "tier": "M",
+  "src": "official"
+ },
+ "F65": {
+  "fid": "m07-20261216-08",
+  "url": "https://www.facebook.com/business/help/147965221941551",
+  "tier": "M",
+  "src": "official"
+ },
+ "F66": {
+  "fid": "m07-20261216-09",
+  "url": "https://www.facebook.com/business/help/147965221941551",
+  "tier": "M",
+  "src": "official"
+ },
+ "F67": {
+  "fid": "m07-20261216-10",
+  "url": "https://www.facebook.com/business/help/147965221941551",
+  "tier": "M",
+  "src": "official"
+ },
+ "F68": {
+  "fid": "m07-20261216-11",
+  "url": "https://www.facebook.com/business/help/147965221941551",
+  "tier": "M",
+  "src": "official"
+ },
+ "F69": {
+  "fid": "v1-T10-official-F36-S11",
+  "url": "https://www.facebook.com/business/news/click-attribution",
+  "tier": "M",
+  "src": "official"
+ },
+ "F70": {
+  "fid": "m07-20261216-22",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/app-event-api.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F71": {
+  "fid": "v1-T02-official-F293-S79",
+  "url": "https://www.facebook.com/business/help/4237575203200036",
+  "tier": "M",
+  "src": "official"
+ },
+ "F72": {
+  "fid": "m07-20261216-27",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F73": {
+  "fid": "m07-20261216-28",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/append-attribution",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F74": {
+  "fid": "m07-20261216-29",
+  "url": "https://www.facebook.com/business/help/1997130013754737",
+  "tier": "M",
+  "src": "official"
+ },
+ "F75": {
+  "fid": "m07-20261216-30",
+  "url": "https://www.facebook.com/business/help/1997130013754737",
+  "tier": "M",
+  "src": "official"
+ },
+ "F76": {
+  "fid": "m07-20261216-31",
+  "url": "https://www.facebook.com/business/help/311705270326952",
+  "tier": "M",
+  "src": "official"
+ },
+ "F77": {
+  "fid": "m07-20261216-32",
+  "url": "https://www.facebook.com/business/help/311705270326952",
+  "tier": "M",
+  "src": "official"
+ },
+ "F78": {
+  "fid": "m07-20261216-33",
+  "url": "https://www.facebook.com/business/help/311705270326952",
+  "tier": "M",
+  "src": "official"
+ },
+ "F79": {
+  "fid": "m07-20261216-01",
+  "url": "https://www.facebook.com/business/help/1055388958765938",
+  "tier": "M",
+  "src": "official"
+ }
+}
