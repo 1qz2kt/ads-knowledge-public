@@ -10,6 +10,8 @@ It is written for a reader who starts with no knowledge of the subject. Every te
 
 Read the modules in the order below. In all, the teaching modules in stages 1 to 6 come to about 460,000 words, so expect to work through them over many sittings. The order follows dependency: each module uses only words and ideas explained in the modules before it.
 
+Have a work question? Start at the [task index](task-index.md).
+
 | Stage | What you learn | Modules, in order | Words |
 |---|---|---|---|
 | 1. Vocabulary | What an account, campaign, ad set and ad are; every core number in Ads Manager; the arithmetic of a target | [00-foundations](00-foundations.md) | 45,000 |
@@ -85,11 +87,11 @@ Reference page: [settings](reference/settings.md) lists the settings in Ads Mana
 
 Task index: [task-index](task-index.md) lists work questions by stage, each linked to the part of the library that answers it.
 
-Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction and pacing, the learning phase, bid strategies, the ranking stack, attribution, lift tests and media mix modelling), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
+Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction and pacing, the learning phase, bid strategies, the ranking stack, attribution, lift tests and marketing (media) mix modelling), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
 
 ## 2. How every module is laid out
 
-Each module from 00 to 13 has the same seven sections, so you always know where to look.
+Each module from 00 to 13 has the same seven sections, so you always know where to look. Modules 00–11 and 13 add an eighth, a changelog.
 
 1. **The idea in plain words.** A short story with no jargon, then "Key terms used in this module": each term first in plain words, then precisely.
 2. **Mechanics.** What Meta itself documents. Each idea is built in the same order: what it is, why the system behaves that way, the formula with a worked example, where the setting lives in Ads Manager, what decision it drives, common mistakes.
@@ -163,7 +165,7 @@ In total about 1,800 distinct pages, videos and posts were read and about 7,860 
 - Every module was then checked by a reviewer that had not written it: numbers, dates, limits and option names in section 2 were looked up again in the recorded sources (1,189 items in all, of which 1,158 matched at once), every worked example was recomputed, and every statement tagged `[M]` or `[E]` was checked for a non-Meta origin. The items that did not match were corrected, removed, or traced to a Meta page recorded under another topic.
 - A final check compared the modules with each other: every sentence saying that Meta does not document something was searched against the Meta evidence for all topics. It found 19 such statements that a Meta page in fact covers (for example the default attribution setting and the requirements for lead value optimisation); all were corrected.
 - **December 2026 extension:** every non-Meta fact was checked against the Meta facts (1,970 items) and every conflict between two numbers was judged (494 pairs); 68 hard cases were ruled on separately. After drafting, every number in a module was matched against the facts its `Sources:` line cites: 30 lines held a number found in no fact; a reviewer tagged 5 as our own examples, removed 5 unsupported claims and found the other 19 to be misread section numbers or dates. No wrong number was found.
-- **"Not known" check (5 December 2026):** every statement in modules 00–13, 17, 19 and 20–27 and in the update supplements (now folded into the modules) that said something is not known, not stated or not documented (998 statements) was searched against all Meta facts, old and new. A first reviewer kept 190; a second re-read each one against the facts. 108 are answered fully or in part by a Meta page: 55 statements in modules 12, 17, 19, 20–27 and the supplements were corrected where they stand (each such module says so beside its "Verified on" date), and the 53 answers for modules 00–13, which stay as verified on 1 December, were added to each supplement under "Open questions from the module, now answered".
+- **"Not known" check (5 December 2026):** every statement in modules 00–13, 17, 19 and 20–27 and in the update supplements (now folded into the modules) that said something is not known, not stated or not documented (998 statements) was searched against all Meta facts, old and new. A first reviewer kept 190; a second re-read each one against the facts. 108 are answered fully or in part by a Meta page: 55 statements in modules 12, 17, 19, 20–27 and the supplements were corrected where they stand (each such module says so beside its "Verified on" date), and the 53 answers for modules 00–13 went into each module's December supplement, since folded into the module.
 - The highest-risk statements were re-read on Meta's own pages directly: the learning-phase threshold, daily budget flexibility, deduplication, attribution windows and the 2026 redefinition, on-device measurement, placement controls, and the conditions for the Advantage+ label.
 
 ### What you should know about its limits

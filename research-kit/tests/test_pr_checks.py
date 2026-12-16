@@ -184,6 +184,60 @@ class MathsCitationsTest(unittest.TestCase):
 KB_TOOL = os.path.join(HERE, "..", "tools", "check_kb.py")
 
 
+class AnchorTest(unittest.TestCase):
+    """A '#section' link must name a heading or anchor of its target."""
+
+    PAGE = ('# Title\n\n## 2.1 The `budget` rule, explained\n\n## Repeat\n\n## Repeat\n\n<a id="q8"></a>\n\n'
+            '```\n## not a heading\n```\n')
+
+    def setUp(self):
+        pc.fails.clear()
+        pc.warns.clear()
+        self.tmp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        pc.fails.clear()
+        pc.warns.clear()
+        self.tmp.cleanup()
+
+    def run_check(self, changed, index, base=lambda path: None):
+        files = {"meta/page.md": self.PAGE, "meta/index.md": index}
+        for rel, text in files.items():
+            full = os.path.join(self.tmp.name, rel)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        pc.check_anchors(changed, list(files), root=self.tmp.name, base=base)
+        return pc.fails
+
+    def test_headings_repeats_and_ids_resolve(self):
+        good = ("[a](page.md#21-the-budget-rule-explained) [b](page.md#repeat) [c](page.md#repeat-1) [d](page.md#q8) "
+                "[e](page.md#L3) [f](https://example.org/x#nothing)")
+        self.assertEqual(self.run_check(["meta/index.md"], good), [])
+
+    def test_a_missing_anchor_blocks_and_is_named(self):
+        got = self.run_check(["meta/index.md"], "[a](page.md#not-a-heading) [b](page.md#repeat-2)")
+        self.assertEqual(len(got), 2)
+        self.assertIn("meta/index.md:1", got[0])
+
+    def test_a_renamed_heading_is_caught_in_an_unchanged_file(self):
+        self.assertEqual(len(self.run_check(["meta/page.md"], "[a](page.md#old-name)")), 1)
+
+    def test_a_link_broken_before_the_change_is_only_a_note(self):
+        index = "[a](page.md#old-name)"
+        base = {"meta/index.md": [index], "meta/page.md": self.PAGE.splitlines()}.get
+        self.assertEqual(self.run_check(["meta/page.md"], index, base), [])
+        self.assertEqual(len(pc.warns), 1)
+
+    def test_a_heading_this_change_removed_still_blocks(self):
+        index = "[a](page.md#old-name)"
+        base = {"meta/index.md": [index], "meta/page.md": ["## Old name"]}.get
+        self.assertEqual(len(self.run_check(["meta/page.md"], index, base)), 1)
+
+    def test_untouched_files_do_not_block(self):
+        self.assertEqual(self.run_check(["meta/other.md"], "[a](page.md#old-name)"), [])
+
+
 class CheckKbMathsTest(unittest.TestCase):
     """check_kb.py reads meta/maths/*.md: links, 'Verified on', tag counts (including T)."""
 

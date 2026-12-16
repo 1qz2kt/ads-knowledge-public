@@ -9,6 +9,9 @@ new contribution. Python 3.9+, standard library only, no AI.
 Blocking (exit 1):
   structure   research-kit/tools/check_kb.py on each platform folder touched must report problems: 0
   links       relative links in changed Markdown files must point to files that exist
+  anchors     a "#section" link must name a heading or <a id> of its Markdown target: checked on links in changed files
+              and on links from any Markdown file into a changed one, so a renamed heading is caught. A link that was already
+              broken at --base is only a note, so old text does not block
   citations   on added "Sources:" lines, every F number must be in the module's source map, every source-map
               entry's fact must be in research/facts.jsonl, and every "T01-A official#F5" reference must match a
               fact ID v1-T01-official-F5-...
@@ -31,6 +34,7 @@ import os
 import re
 import subprocess
 import sys
+from urllib.parse import unquote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PLATFORMS = ("meta", "google", "tiktok")
@@ -132,6 +136,77 @@ def check_links(path):
         if not os.path.exists(os.path.normpath(os.path.join(base, target))):
             line = text.count("\n", 0, m.start()) + 1
             fails.append(f"links: {path}:{line}: '{m.group(1)}' does not exist")
+
+
+def anchors_in(lines):
+    """The '#...' names Markdown offers: GitHub's heading slugs (repeats get -1, -2) and <a id="..."> names."""
+    names, seen, fence = set(), {}, None
+    for line in lines:
+        mark = re.match(r"\s{0,3}(```|~~~)", line)
+        if mark:
+            fence = None if fence == mark.group(1) else fence or mark.group(1)
+            continue
+        if fence:
+            continue
+        names.update(re.findall(r'<a\s+(?:id|name)="([^"]+)"', line))
+        head = re.match(r"#{1,6}\s+(.*?)(?:\s+#+)?\s*$", line)
+        if not head:
+            continue
+        text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", head.group(1))
+        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+        # HTML tags go, but what sits in a code span is text
+        text = "".join(part if i % 2 else re.sub(r"<[^>]+>|\*", "", part) for i, part in enumerate(text.split("`")))
+        slug = first = re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
+        while slug in seen:
+            seen[first] += 1
+            slug = f"{first}-{seen[first]}"
+        seen[slug] = 0
+        names.add(slug)
+    return names
+
+
+def anchors_of(full, cache={}):
+    if full not in cache:
+        cache[full] = anchors_in(open(full, encoding="utf-8").read().splitlines())
+    return cache[full]
+
+
+def check_anchors(changed, markdown, root=ROOT, base=lambda path: None):
+    """changed: the files this change touches; markdown: every Markdown file in the repository (paths from the top);
+    base(path): the lines of a file at the merge base, or None."""
+    changed = {f for f in changed if f.endswith(".md")}
+    if not changed:
+        return
+    for path in markdown:
+        try:
+            lines = open(os.path.join(root, path), encoding="utf-8").read().splitlines()
+        except (UnicodeDecodeError, OSError):
+            continue
+        fence = None
+        for n, line in enumerate(lines, 1):
+            mark = re.match(r"\s{0,3}(```|~~~)", line)
+            if mark:
+                fence = None if fence == mark.group(1) else fence or mark.group(1)
+                continue
+            if fence:
+                continue
+            for m in LINK.finditer(line):
+                link = m.group(1)
+                target, _, name = link.partition("#")
+                if not name or re.match(r"[a-z]+:", link) or target.startswith("/") or re.match(r"L\d+(-L\d+)?$", name):
+                    continue
+                full = os.path.normpath(os.path.join(root, os.path.dirname(path), target) if target
+                                        else os.path.join(root, path))
+                rel = os.path.relpath(full, root).replace(os.sep, "/")
+                if not full.endswith(".md") or not os.path.isfile(full) or not (path in changed or rel in changed):
+                    continue
+                if unquote(name) in anchors_of(full):
+                    continue
+                was, there = base(path), base(rel)
+                old = (was is not None and there is not None and any(f"]({link})" in x for x in was)
+                       and unquote(name) not in anchors_in(there))
+                (warns if old else fails).append(f"anchors: {path}:{n}: '{link}' names no heading or anchor in {rel}"
+                                                 + (" (already so at --base)" if old else ""))
 
 
 def fnums(text):
@@ -430,6 +505,8 @@ def main():
         warns.append("private: KB_BAN_WORDS is not set, so only the generic patterns were checked")
     check_structure(touched)
     check_maths_examples()
+    check_anchors(files, git("ls-files", "-co", "--exclude-standard", "--", "*.md").splitlines(),
+                  base=lambda p: git("show", f"{mb}:{p}").splitlines() if mb and p in base_files(mb) else None)
     for f in files:
         full = os.path.join(ROOT, f)
         try:

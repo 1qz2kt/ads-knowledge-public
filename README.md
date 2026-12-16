@@ -21,7 +21,7 @@ All three knowledge bases were researched and verified between 1 and 5 December 
 
 Have a work question about Meta? Start at the [task index](meta/task-index.md): questions grouped by stage of work, each linked to the part of the library that answers it.
 
-Each module has the same seven sections: the idea in plain words; mechanics (how the platform works, from its own pages); practitioner evidence; field hypotheses (untested); what is not known; check yourself (a quiz); and connects to (related modules).
+Each module has the same seven sections: the idea in plain words; mechanics (how the platform works, from its own pages); practitioner evidence; field hypotheses (untested); what is not known; check yourself (a quiz); and connects to (related modules). Meta modules 00–11 and 13 end with one more, a changelog.
 
 ## How to read the evidence tags
 
