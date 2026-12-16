@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the 1 June 2026 pacing sentence made exact; see section 8); earlier on 2026-12-16 (one sub-section moved; Enhanced CPC, the August 2026 change, ad-schedule pacing and stale unknowns corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the 1 June 2026 pacing sentence made exact, and the conversion-volume table, a 40-conversion example and the Learning status wording corrected; see section 8); earlier on 2026-12-16 (one sub-section moved; Enhanced CPC, the August 2026 change, ad-schedule pacing and stale unknowns corrected; see section 8)
 
 **Where this sits:** This module comes after the machinery (01), the signals (02) and the campaign structure (03). It turns them into decisions: how much to pay, how much to spend, and how to protect what the system has learned.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -156,7 +156,7 @@ Sources: F51, F38, F221, F220, F218, F219, F217, F216, F131, F96, F53, F132, F95
 #### Learning: what happens after a change
 When you create a campaign or change its bid strategy, the system needs data to calibrate. The platform describes this as follows.
 - A temporary Learning status can show for up to 7 days after major structural changes such as a new campaign or bid strategy; ads keep running [M]. The Learning status never lasts more than 7 days [M].
-- Smart Bidding has an initial ramp-up of about 2 weeks before little management is needed [M]. When first testing it, let the campaign run at least 2 weeks before judging [M].
+- Smart Bidding has an initial ramp-up of about 2 weeks before little management is needed [M]. When first testing it, let the campaign run at least 2 weeks before judging [M]. The initial learning period depends on conversion volume: up to 4 weeks with fewer than 30 conversions, up to 3 weeks at 50, and up to 2 weeks at 100 or 500 (section 2.5, step 4) [M].
 - Smart Bidding starts optimizing toward a new target within minutes of the change [M], but it needs about 1 to 2 conversion cycles to adapt to new goals or actions [M]. A conversion cycle is the usual time between a click and the conversion; the pages do not define it [I].
 - Evaluate over 2 conversion cycles or 2 weeks, whichever is longer [M]. Wait until all conversions are reported before judging, because a conversion is reported at the time of the click, so late conversions are credited back to earlier days [M].
 - Target ROAS: give a strategy at least 15 days before evaluating, and aim for at least 50 conversions per week at campaign level per strategy [M].
@@ -170,7 +170,7 @@ When you create a campaign or change its bid strategy, the system needs data to 
 
 Worked example [I]: a lead form campaign has a 5-day delay between click and lead. The 2-conversion-cycle rule gives 10 days; the 2-week rule gives 14 days; the longer, 14 days, is the earliest you should judge. For Target ROAS the 15-day minimum would be later still, so you wait 15 days.
 
-Sources: F123, F87, F169, F75, F11, F228, F23, F62, F65, F68, F81, F104, F124, F125, F199, F207, F59, F60, F14, F92, F93, F97, F12, F120, F69, F66, F44, F46, F13
+Sources: F123, F87, F169, F75, F11, F228, F23, F62, F65, F68, F81, F104, F124, F125, F199, F207, F59, F60, F14, F92, F93, F97, F12, F120, F69, F66, F44, F46, F13, F2292, F2293
 
 #### Common practices the platform recommends
 - Smart Bidding works best when the budget is not limited by spend [M]. Automated bidding does not require a maximum-bid limit, because the budget controls spend [M].
@@ -557,30 +557,30 @@ Sources: F1031, F989, F952, F967, F983, F950
 
 The platform publishes how results behave at different conversion volumes:
 
-| Conversions | How far CPA or ROAS may fluctuate | Reaction speed | Initial learning period |
+| Conversions in ad group or time period | How far CPA or ROAS may fluctuate | Reaction time to changes | Initial learning period |
 |---|---|---|---|
-| Fewer than 30 | Up to 100% | Slow, up to 2 weeks | Up to 4 weeks |
-| 50 | Up to 50% | not stated | Up to 3 weeks |
-| 100 | Up to 20% | not stated | Up to 2 weeks |
-| 500 | Less than 20% | As fast as 6 hours | Up to 2 weeks |
+| Fewer than 30 | Medium to high (up to 100%) | Slow, up to 2 weeks | Up to 4 weeks |
+| 50 | Medium (up to 50%) | Medium | Up to 3 weeks |
+| 100 | Low (up to 20%) | Fast | Up to 2 weeks |
+| 500 | Very low (less than 20%) | Very fast, as few as 6 hours | Up to 2 weeks |
 
-[M] The page does not state the period over which the conversions are counted, and the table does not apply to all-time or multi-month periods. [M] The related statement is that Smart Bidding performs closer to your Target CPA or ROAS when you evaluate periods with more conversions. [M] Campaigns with lower daily conversion volume also show more day-to-day variation purely by chance. [M] Frequent bid changes are only suggested for ad groups with more than 100 conversions per day. [M]
+[M] The table counts conversions "in ad group or time period", so it is not tied to a month or a week, and it does not apply to all-time or multi-month periods. [M] The page does not say what "fluctuation" measures or how the percentages were found. [M] The related statement is that Smart Bidding performs closer to your Target CPA or ROAS when you evaluate periods with more conversions. [M] Campaigns with lower daily conversion volume also show more day-to-day variation purely by chance. [M] Frequent bid changes are only suggested for ad groups with more than 100 conversions per day. [M]
 
-Reading the table with an example [I]: a campaign with 40 conversions a month sits between the "fewer than 30" and "50" rows. A CPA target of $50 could therefore be missed by a wide margin in either direction (the table's upper bound for the first row is a 100% fluctuation, which on a $50 target is $50) without anything being broken. That is why a single bad day is not evidence of a bad strategy.
+Reading the table with an example [I]: a campaign with 40 conversions in a month falls between the "fewer than 30" and "50" rows, and the table has no row for it, so it gives no figure for 40. As a reference only, the count alone, with nothing else changing, is uncertain by about ±31% at 40 conversions, so a $50 cost per conversion target could read anywhere from about $37 to about $70 on a $2,000 spend without anything being broken ([G-04 maths page](maths/learning-data-volume.md), Example 6b, computed by script and not Google's method [I]). That is why a single bad day is not evidence of a bad strategy.
 
-Sources: F917–F920, F914, F913, F976, F912
+Sources: F917–F920, F914, F913, F976, F912, F2292, F2293
 
 #### Step 5: change targets and judge results
 
 - Google says you can change CPA and ROAS targets as often and by as much as you like. [M] Yet it also says a major change in targets can have a similarly sized impact on spend or volume. [M] The two statements are consistent: changes are allowed, but the size of the change passes through to the result. One AI-assistant answer adds that targets apply immediately, so gradual changes avoid sudden auction swings [A] (see hypotheses below). The platform's pages that give direct guidance on volume say to lower the target ROAS gradually to increase conversion volume. [M]
 - To see the effect of a target before you set it, use Bid Simulator to see how different ROAS targets affect performance. [M] The Recommendations page also uses simulation data to flag CPA target changes that could bring more conversions. [M]
-- Allow 1 to 2 weeks, or up to 6 weeks for complex setups or low conversion volume, to exit the learning phase before major changes. [M] Another page says to run a campaign for at least 3 weeks before judging its data. [M] The status label Learning shows until the algorithm has enough data. [M]
+- Allow 1 to 2 weeks, or up to 6 weeks for complex setups or low conversion volume, to exit the learning phase before major changes. [M] Another page says to run a campaign for at least 3 weeks before judging its data. [M] The Demand Gen best-practices page says the campaign status shows Learning until the algorithm has gathered enough data [M], while the bid strategy status page says the Learning status never lasts more than 7 days [M]; the pages differ, and the 7-day cap is the more specific.
 - To compare actual ROAS with the target in the Bid Strategy Report, wait 1 to 2 full conversion cycles and use a time frame of at least 2 full conversion cycles. [M] A conversion cycle is the typical time between an ad interaction and the conversion [I].
 - Wait at least 5 days before backfilling conversion data that arrives late. [M] Send conversion data to Google as soon as it is available. [M]
 - After starting or changing conversion value reporting on Search or Shopping, wait 1 to 2 conversion cycles before adopting it for bidding. [M]
 - Average CPA or ROAS for individual segments inside a campaign can be misleading, so judge at the level at which the strategy optimizes. [M]
 
-Sources: F934, F923, F1035, F949, F1010, F1011, F1033, F961, F922, F942, F936, F957, F1224, F1293, F1185, F911, F991, F1020, F939
+Sources: F169, F934, F923, F1035, F949, F1010, F1011, F1033, F961, F922, F942, F936, F957, F1224, F1293, F1185, F911, F991, F1020, F939
 
 #### Step 6: switch strategies in a controlled way
 
@@ -1558,6 +1558,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-04: the conversion-volume table now carries Google's own column header ("conversions in ad group or time period") and the reaction-time labels Medium and Fast, which were marked not stated. The page does state the unit, so the line saying it does not is removed. The 40-conversions example mixed two rows of the table; it now says the table has no row for 40 and gives the count-noise figures computed by script. The line that the Learning label shows until the algorithm has enough data now says it comes from the Demand Gen page and that the bid strategy page caps it at 7 days. The initial ramp-up line now gives the volume-dependent learning period | 2.1, 2.5 |
 | 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.11 |
 | 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the 30.4 monthly limit | 2.11, 2.12, 6 |
 | 2026-12-16 | Sub-section 2.12 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.12, 5 |

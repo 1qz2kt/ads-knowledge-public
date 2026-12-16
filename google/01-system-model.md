@@ -1,6 +1,6 @@
 # 01 — System model
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected, and the learning durations table completed; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
 
 **Where this sits:** This is the second module in the chain. It builds on the account basics in module 00 and explains the machinery (auction, quality, price, budget, learning) that the structure, bidding, audience, creative and diagnostics modules all rely on.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -298,6 +298,7 @@ The pages use several durations for different things. They are not contradictory
 | Process | Duration | Source of the figure |
 |---|---|---|
 | Learning status label | Up to 7 days, never more [M] | Bid strategy help |
+| Initial learning period | Depends on conversions in the ad group or period: up to 4 weeks with fewer than 30, up to 3 weeks at 50, up to 2 weeks at 100 and at 500 [M] | Smart Bidding help, conversion volume table |
 | Performance converging to a new goal | Typically 1 to 2 conversion cycles [M] | Bid strategy help |
 | Evaluating after convergence | 2 conversion cycles or a 2-week window, whichever is longer, allowing for conversion delay [M] | Bid strategy help |
 | Experiment arms completing the learning phase | Typically 7–14 days; avoid reactive changes in the first 2 weeks because altering variables can restart learning [M] | Experiment help |
@@ -318,7 +319,7 @@ Another help page describes a beta test of a feature it calls iCVR as 5 weeks, w
 - Expecting a budget or target change to reset learning: the pages say they do not (the differing practitioner view is in Hypotheses) [M].
 - Judging results in the first days: performance can take up to 1 to 2 conversion cycles to stabilize [M].
 
-Sources: F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420, F822, F825
+Sources: F835, F836, F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420, F822, F825
 
 ### 2.6 Impression share and auction insights
 
@@ -658,6 +659,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-04: the table of learning durations listed the 7-day Learning label, convergence, evaluation and experiment times but not the initial learning period that Google gives by conversion volume (up to 4 weeks below 30 conversions, down to 2 weeks at 100 and 500). Added as a row, and the G-04 maths page explains the statistics | 2.5 |
 | 2026-12-17 | Said no single page lists the six Ad Rank factors. The About Ad Rank page does; the module now lists them | 2.1 |
 | 2026-12-17 | Added Google's statement that competitors below the next advertiser also influence the price | 2.3 |
 | 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.3 |
