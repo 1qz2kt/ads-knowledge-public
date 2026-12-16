@@ -621,7 +621,7 @@ Sources: F9, F47, F71, F8.
 - [24 Reporting and brand measurement](../24-reporting-brand-measurement.md): Brand Lift.
 - [Attribution and modelled conversions](attribution.md): how credited conversions are counted, which is not the same as caused ones.
 - [Statistics of the learning phase](learning-phase-stats.md): why small counts are noisy.
-- Media mix modelling with Robyn (card M-09 in the [maths index](README.md)): a different method, which Meta's Robyn guide recommends calibrating with experiments such as Conversion Lift and GeoLift `[E]` F73.
+- [Media mix modelling with Robyn](robyn-mmm.md) (card M-09 in the [maths index](README.md)): a different method, which Meta's Robyn guide recommends calibrating with experiments such as Conversion Lift and GeoLift `[E]` F73.
 
 ## 8. Sources
 

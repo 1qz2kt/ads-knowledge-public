@@ -2269,7 +2269,7 @@ A–Z index: [0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e
 <a id="robyn"></a>
 ### Robyn
 **In plain words:** Meta's open-source marketing mix modelling code.
-**Precisely:** [A]
+**Precisely:** Meta Marketing Science's package, written in R, with a Python version in beta `[E]`. Its formulas are on the maths page [Media mix modelling with Robyn](maths/robyn-mmm.md).
 **Home:** [24-reporting-brand-measurement](24-reporting-brand-measurement.md)
 
 <a id="role"></a>

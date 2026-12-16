@@ -54,6 +54,7 @@ How to answer from this library:
 - [maths/learning-phase-stats](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/maths/learning-phase-stats.md): This page asks one question about Meta's learning phase: what does the statistics of counting a few events say about the numbers Meta publishes? It keeps three things apart at every step: what **Meta states** ([M], [E]), what is **standard statistics** from textbooks, handbooks and papers ([T]), and what **we infer or compute ourselves** ([I]).
 - [maths/lift-tests](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/maths/lift-tests.md): This page is about experiments that ask what ads **caused**: Meta's Conversion Lift (people split into two groups) and GeoLift (regions compared).
 - [maths/ranking-stack](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/maths/ranking-stack.md): This page follows one chance to show an ad from the whole pool of ads to the single ad that is shown, using Meta's engineering posts, Meta researchers' papers and Meta's own pages: what each stage does, what each model predicts, and where those predictions go in the auction.
+- [maths/robyn-mmm](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/maths/robyn-mmm.md): This page explains **Robyn**, Meta's open-source tool for **media mix modelling**: which question it answers, what goes into it, what its model does step by step, and how to read what comes out.
 
 ## Google Ads
 

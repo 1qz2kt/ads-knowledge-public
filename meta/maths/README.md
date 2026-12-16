@@ -14,7 +14,7 @@ These pages sit beside the modules, not in the reading order. A module tells you
 | M-06 | [The ranking stack from Meta's engineering work](ranking-stack.md) | How one request goes from the whole pool of ads to one winner: retrieval (Andromeda), early and final ranking, what GEM, Lattice and sequence learning each predict, where that enters total value, and what Meta says it changes for an advertiser |
 | M-07 | [Attribution and modelled conversions](attribution.md) | How credit is assigned and why reported and real conversions differ |
 | M-08 | [Lift-test statistics](lift-tests.md) | Power, minimum detectable effect, sample size and duration for lift studies |
-| M-09 | Media mix modelling with Robyn (not yet written) | What Robyn's model does, its inputs and how to read it |
+| M-09 | [Media mix modelling with Robyn](robyn-mmm.md) | What Robyn's model does, its inputs and how to read it |
 
 A page is linked here only when it exists. The card names and order come from [ROADMAP.md](../../ROADMAP.md).
 
