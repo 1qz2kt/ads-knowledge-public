@@ -1,6 +1,6 @@
 # 06 — Creative and assets
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (13 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (13 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (three sub-sections moved; see section 8)
 
 **Where this sits:** This module covers what you hand to Google Ads for people to see: the text, images, videos and extra links. The earlier modules explain how the auction and bidding decide whether an ad shows. This one is about the material that ad is made from.
 **Read first:** [01 — Auction and delivery](01-system-model.md), [03 — Campaign types and structure](03-campaign-structure.md)
@@ -1759,3 +1759,11 @@ Sources: F2283, F2284, F2074
 - [09 — App campaigns](09-app.md): app assets, image and video requirements and App campaign creative behaviour.
 - [11 — Diagnostics](11-diagnostics.md): recommendations and troubleshooting for assets that do not show or perform.
 - [20 — Awareness and reach](20-awareness-reach.md): video formats, creative principles and measures of watching carry over to reach campaigns.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Sub-sections 2.4, 2.10 and 2.11 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.4, 2.10, 2.11, 5 |

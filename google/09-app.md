@@ -1,6 +1,6 @@
 # 09 — App campaigns
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (5 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (5 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (two sub-sections moved; see section 8)
 
 **Where this sits:** This module applies the signals, structure and bidding ideas from the earlier modules to one campaign type, the one built to promote a mobile app. It adds what is special about apps: measurement that lives inside the phone, Apple's privacy limits, and links that open a page inside the app.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign types and structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -1237,3 +1237,11 @@ Sources: F1126
 - [06 — Creative and assets](06-creative.md): the asset-based approach and asset ratings carry over; App campaigns have their own limits, Video Testing and top combinations report.
 - [10 — Measurement](10-measurement.md): conversion windows, modeled conversions, attribution reports and experiments are the same ideas applied to app installs and in-app actions.
 - [13 — Policy and privacy](13-policy-privacy.md): EU user consent, consent mode and restricted data processing decide what app measurement and engagement audiences can use.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Sub-sections 2.11 and 2.12 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.11, 2.12, 5 |

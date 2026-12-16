@@ -1,5 +1,5 @@
 # 16 — Learning resources
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-16 (one video note updated; see the changelog at the end)
 
 Start with Google's own training and help pages, because they set the rules that every other source describes. Then work through each topic's official pages, videos and reading. Three tags are used here. [M] is Google's own material, including its official YouTube channel. [P] is practitioners and trade press. [S] is creator videos, which are hypotheses to test, not facts. Every item was used to build this knowledge base, and items are dated where the source gives a date.
 
@@ -427,7 +427,7 @@ None used for this topic.
 |---|---|---|---|---|---|
 | 1 | GCS High Touch Billing Policy: Monthly Invoicing Transition Guide | Google Ads | [M] | Moving an account to monthly invoicing | https://www.youtube.com/watch?v=iRBWkJR1gkQ |
 | 2 | Google Ads Billing Explained | Clicks Geek | [S] | General explainer of billing settings | https://www.youtube.com/watch?v=62573d3Znmo |
-| 3 | Google Ads New Budget Pacing Update - Here's the Fix (2026) | Max Conversion | [S] | Budget pacing change; claim not confirmed officially | https://www.youtube.com/watch?v=bZLETU7TkP4 |
+| 3 | Google Ads New Budget Pacing Update - Here's the Fix (2026) | Max Conversion | [S] | Budget pacing change from 1 June 2026. Google confirms a change for ad schedules that turn off days [M] ([source](https://support.google.com/google-ads/answer/16913225?hl=en)); the video's wording differs | https://www.youtube.com/watch?v=bZLETU7TkP4 |
 | 4 | HOW TO SET UP GOOGLE ADS BILLING (STEP-BY-STEP GUIDE 2026) | Learn Mode Lab | [S] | Step-by-step billing and payment setup | https://www.youtube.com/watch?v=eu7Zd9funic |
 | 5 | Google Ads Billing Guide: Automatic vs. Manual vs. Invoiced #googleads #googleadstips | Google Ads | [M] | Short comparison of three billing modes | https://www.youtube.com/shorts/8tGA60jApi0 |
 
@@ -468,3 +468,11 @@ None used for this topic.
 - Several topics have few or no practitioner pages (commerce, diagnostics, policy and privacy, placements, reporting).
 - Items can date quickly, and creator videos are hypotheses to test, not proof.
 - The official pages win on any conflict with a video or practitioner page.
+
+## Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | The June 2026 budget pacing video was marked "not confirmed officially". Google's page confirms the change | By topic |

@@ -64,9 +64,11 @@ Tags on every claim:
 | Tag | Meaning |
 |---|---|
 | [M] | TikTok's own help pages, policies, developer docs or announcements |
+| [E] | TikTok's own engineering or research work: engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see |
 | [P] | Practitioners: agencies, tool makers, trade press (with sample and method where given) |
 | [S] | Creator videos (read through NotebookLM): a hypothesis to test, not a rule |
 | [A] | An answer from the platform's AI advisor: a lead, checked against [M] where possible |
+| [T] | A standard textbook or peer-reviewed paper that was actually read, with the venue named in the claim. True as theory; it says nothing about how TikTok applies it |
 | [I] | Our own explanation, illustration or arithmetic |
 
 ## 3. How it was made and how far to trust it

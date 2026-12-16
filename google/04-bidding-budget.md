@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (one sub-section moved; Enhanced CPC, the August 2026 change and stale unknowns corrected; see section 8)
 
 **Where this sits:** This module comes after the machinery (01), the signals (02) and the campaign structure (03). It turns them into decisions: how much to pay, how much to spend, and how to protect what the system has learned.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -62,13 +62,13 @@ A bid strategy can apply to one campaign (a standard strategy) or to several cam
 Sources: F145, F146, F147, F31, F188
 
 #### What Smart Bidding is
-[**Smart Bidding**](14-glossary.md#smart-bidding) is the group of bid strategies in which Google's machine learning sets the bid for each individual auction, aiming at conversions or conversion value. Google trains it on hundreds of billions of search queries and combinations of signals, and it uses those signals at auction time to set the bid [M]. It is one of several bidding methods in Google Ads [M]. Strategies named in the help pages include Target ROAS and Maximize conversion value (both optimize for value), and enhanced CPC (ECPC) [M]. The other strategies (Maximize conversions, Target CPA) are defined in the next sections.
+[**Smart Bidding**](14-glossary.md#smart-bidding) is the group of bid strategies in which Google's machine learning sets the bid for each individual auction, aiming at conversions or conversion value. Google trains it on hundreds of billions of search queries and combinations of signals, and it uses those signals at auction time to set the bid [M]. It is one of several bidding methods in Google Ads [M]. Strategies named in the help pages include Target ROAS and Maximize conversion value (both optimize for value), and enhanced CPC (ECPC), which has since ended for Search and Display campaigns (section 2.6) [M]. The other strategies (Maximize conversions, Target CPA) are defined in the next sections.
 
 Why it works this way: the system decides at the moment of each auction. A human cannot set a different bid for every combination of device, place, time and person. The algorithm can, so you give it a goal (a target or a "get the most" instruction) rather than a bid [I].
 
 Smart Bidding is not the only way to bid. [**Manual CPC**](14-glossary.md#manual-cpc) means you set the maximum cost per click yourself; it is covered in section 2.6.
 
-Sources: F161, F182, F27, F83, F208, F249
+Sources: F161, F182, F27, F83, F208, F249, F1129
 
 #### What you must have in place first
 - **Conversion tracking.** Smart Bidding requires conversion tracking to be set up and enabled [M]. Without it, automated bidding is still available, and the option the help pages name is Maximize clicks [M]. A [**conversion**](14-glossary.md#conversion) is a valuable action a person takes after an ad interaction, such as a purchase or a form submission; tracking records it.
@@ -338,7 +338,7 @@ Where it appears: in the campaign settings, under Bidding, you select "Automatic
 Sources: F536, F572, F661, F679, F552, F553, F554, F636, F670, F683, F602, F668, F669, F672, F673, F652
 
 #### Which conversions the target counts
-Smart Bidding, including Target CPA, optimizes only toward the actions reported in the Conversions column [M]. Under Target CPA (and Maximize conversions and Enhanced CPC) on Search and Demand Gen, every counted conversion action is weighted equally, so any conversion values you report are not used for bidding [M]. This has four consequences.
+Smart Bidding, including Target CPA, optimizes only toward the actions reported in the Conversions column [M]. Under Target CPA (and Maximize conversions and Enhanced CPC) on Search and Demand Gen, every counted conversion action is weighted equally, so any conversion values you report are not used for bidding [M]. The page still names Enhanced CPC, which has since ended for Search campaigns (section 2.6) [M]. This has four consequences.
 - If some conversions are worth much more than others and you do not report values, the help pages suggest Target CPA with ad groups segmented by the more valuable conversions [M].
 - Early-funnel actions you only want to watch should be tracked in conversion goals that are not used for optimization, so they stay secondary; adding them there changes "All conversions" but not "Conversions" [M].
 - Bidding toward several funnel stages inside one Target CPA strategy can be duplicative and perform poorly [M].
@@ -348,7 +348,7 @@ Changes to conversion settings apply going forward only, not to past data [M]. T
 
 If you add store visits to the conversions used for bidding, spend can rise under Target CPA and Target ROAS [M]. The recommended CPA target shown by Google is cost divided by all biddable conversions plus store visits [M].
 
-Sources: F688, F701, F546, F630, F631, F577, F663, F697, F537, F538, F700, F541, F699, F698
+Sources: F688, F701, F546, F630, F631, F577, F663, F697, F537, F538, F700, F541, F699, F698, F1129
 
 #### Setting the first target from your own numbers
 1. Pick the conversion action that matters most. For lead generation the help pages say to pick the most valuable conversion goal and set Target CPA close to the maximum acceptable cost per lead [M].
@@ -621,7 +621,7 @@ Sources: F1099, F1092, F1093, F1094, F1170, F1102, F1129, F1130, F1161
 
 #### What a bid adjustment is
 
-A **[bid adjustment](14-glossary.md#bid-adjustment)** is a percentage by which you raise or lower your bid when a specific condition is true, such as a device, a place, an hour or an audience. [I] The platform's page defines the rules as follows. Bid adjustments can be set only when using Enhanced CPC, Manual CPC or Viewable CPM bidding. [M] With ECPC retired, that leaves Manual CPC and viewable CPM [I].
+A **[bid adjustment](14-glossary.md#bid-adjustment)** is a percentage by which you raise or lower your bid when a specific condition is true, such as a device, a place, an hour or an audience. [I] The platform's page defines the rules as follows. Bid adjustments can be set only when using Enhanced CPC, Manual CPC or Viewable CPM bidding. [M] With Enhanced CPC ended for Search and Display campaigns, that leaves Manual CPC and viewable CPM there [I]; hotel campaigns still have Enhanced CPC [M].
 
 Adjustment types, ranges and levels as of December 2026:
 
@@ -640,7 +640,7 @@ Adjustment types, ranges and levels as of December 2026:
 
 Where to see them: bid adjustments are viewed from the page menu on the left of the account, and a Bid adjustments column appears in the table of each relevant report page. [M] A bulk upload can edit the audience bid adjustment but not other audience attributes such as name or targeting setting. [M] A radius location is entered as distance, unit (mi or km), location, then an optional bid adjustment. [M]
 
-Sources: F1096, F1103, F1104, F1105, F1106, F1107, F1119, F1125, F1108, F1109, F1110, F1111, F1112, F1113, F1114, F1127, F1128, F1057, F1058, F1059
+Sources: F1096, F1103, F1104, F1105, F1106, F1107, F1119, F1125, F1108, F1109, F1110, F1111, F1112, F1113, F1114, F1127, F1128, F1057, F1058, F1059, F1129, F2284
 
 #### How adjustments combine
 
@@ -752,7 +752,7 @@ Sources: F1275, F1301, F1189, F1190, F1191, F1226, F1227, F1228, F1229, F1284, F
 #### Budgets: how a daily budget works
 
 - A campaign's average daily budget limits total spend. [M] Spend varies day to day, but you never pay more than the daily and monthly spending limits listed; billed cost never exceeds the limits, though in rare cases served cost can. [M] With Promotion Mode, standard spending limits still apply, so billing never exceeds twice the daily budget in one day. [M]
-- A same-day budget change that lowers the budget stops ads serving for that day, and they resume the next day at the new budget. [M]
+- Under pay for conversions in Display campaigns, a same-day budget change that lowers the budget stops ads serving for that day, and they resume the next day at the new budget. [M]
 - Campaigns with limited budgets are more likely to see performance fluctuations. [M] Resolve any Limited by Budget status. [M]
 - A campaign needs at least $5 per day to run, and is blocked from serving below that or with missing or paused ads, a shared budget error or missing conversion tracking. [M] Budget suggestions have a $15 per day floor. [M]
 - For Maximize strategies, the panel's suggested daily budget should be at least 5 times the target baseline. [M] Worked example [I]: with a baseline CPA of $20, the suggested daily budget is at least 5 x $20 = $100, which leaves room for about five conversions a day at that CPA. The page does not say what the "baseline" is beyond the target baseline wording.
@@ -1368,7 +1368,7 @@ These came from creator videos via a notebook tool; the figures are claims to te
 |---|---|---|---|
 | Creator video on broad match [S] | Campaigns should have at least 30 conversions per month before enabling Smart Bidding. | Compare a campaign above and below that volume in an experiment. | Help pages cite 50 conversions for foundational learning and 50 per week for Target ROAS; they say it can be turned on without prior data. |
 | Creator video on match types [S] | Google states Smart Bidding is critical whenever broad match keywords are used. | Run broad match with Smart Bidding versus manual bids in an experiment. | A help page states it is critical to use Smart Bidding with broad match [M] ([source](https://support.google.com/google-ads/answer/12159290?hl=en)). |
-| Creator video on the "August 17 bidding change" [S] | Adjusted campaigns are held for a default 14-day evaluation window before further automated target changes. | Check change history on an adjusted campaign for 14 days. | No help page found gives this 14-day hold. The "August 17 change" itself is unverified. |
+| Creator video on the "August 17 bidding change" [S] | Adjusted campaigns are held for a default 14-day evaluation window before further automated target changes. | Check change history on an adjusted campaign for 14 days. | No help page found gives this 14-day hold. The August 17 change itself is documented (section 2.3). |
 
 Sources: F266, F267, F268
 
@@ -1418,14 +1418,14 @@ Creator-video claims ([S]) and one AI-assistant answer ([A]), to be tested, not 
 | Who and when | Claim | How to test it | Relation to the platform's statements |
 |---|---|---|---|
 | Creator video "Google Ads Smart Bidding Strategies Explained (2026): Maximise Conversions vs Target CPA" [S] | Maximize conversions is best for new campaigns or low data because it targets the highest conversion volume within budget. | Run a new campaign on Maximize conversions for at least 3 weeks, record CPA, then compare with a Target CPA campaign in an experiment with experiment sync on. | Partly supported: the platform says to start with a Max strategy when the baseline is unknown, and warns CPA may be higher and less efficient. |
-| Creator video "How to Protect Your CPA and ROAS From Google's August 17 Bidding Change" [S] | From August 17, budget-limited campaigns that beat their targets will drift back toward the set targets unless the targets are reset. | Compare a budget-limited campaign's actual CPA or ROAS against its target for the weeks before and after the date, using the Bid Strategy Report over at least 2 conversion cycles. | The year is not stated in the source and no platform page found here describes this change; treat as unverified. |
+| Creator video "How to Protect Your CPA and ROAS From Google's August 17 Bidding Change" [S] | From August 17, budget-limited campaigns that beat their targets will drift back toward the set targets unless the targets are reset. | Compare a budget-limited campaign's actual CPA or ROAS against its target for the weeks before and after the date, using the Bid Strategy Report over at least 2 conversion cycles. | The source states no year. Google's pages describe a change of this kind from 17 August 2026 [M] (section 2.3); the creator's account of it stays a claim to test. |
 
 | Who and when | Claim | How to test it | Relation to the platform's statements |
 |---|---|---|---|
 | Google advisor assistant answer [A] | Smart Bidding applies new targets immediately, so changing them gradually avoids sudden auction swings. | Change a target in two steps of equal size on a comparable campaign and compare day-to-day volatility with a single large step. | Consistent with the platform saying targets may be changed freely but large changes have similarly large effects, and that target ROAS should be lowered gradually for volume. |
 | Google advisor assistant answer [A] | Use the conversions by conversion time columns to judge day-to-day volume without waiting for backfill. | Compare daily totals in both column types for a week and see how much they differ. | No platform page found here describes these columns; the platform says only to wait at least 5 days before backfilling. |
 
-Sources: F1042, F1043, F1035, F1036, F915, F911, F990
+Sources: F1042, F1043, F1035, F1036, F915, F911, F990, F2283
 
 #### Manual bidding
 | Who and when | Claim | How to test it | Relation to the platform's statements |
@@ -1466,14 +1466,14 @@ Sources: F2281
 
 ## 5. What is not known
 
-- No platform page found gives one canonical table of all Smart Bidding strategies with their data requirements; the table above is assembled from names on separate pages. Definitions and eligibility of Maximize conversions and Target CPA are for the next sections.
+- No platform page found gives one canonical table of all Smart Bidding strategies with their data requirements; the table above is assembled from names on separate pages.
 - The platform's pages disagree on strategy availability: one says availability depends on the campaign type or ad group, another says all bidding strategies are compatible with all campaign types. Section 2.1 follows the first.
 - The platform's pages do not state the minimum conversion volume for each strategy and campaign type; they say only that it varies. They give 50 conversions for foundational learning, and 50 per week and 15 days for Target ROAS.
 - No help page defines "conversion cycle" precisely; the pages say 1 to 2 cycles without giving a length.
 - The four causes of a Limited bid strategy status are named as "4 factors"; the pages found list inventory, bid limits, budget and strategy type as remedies. The exact link between each cause and remedy is partly inferred.
 - Whether the Learning status clears in 3 to 4 days (AI assistant answer) is unconfirmed by any help page.
 - Whether seasonality adjustments are excluded after 7 days (help pages) or 14 days (AI assistant answer) is a disagreement; a help page states that seasonality adjustments should only be used for events shorter than 14 days [M] ([source](https://support.google.com/google-ads/answer/13505586?hl=en)), while the other help pages' 7 days is used here and the difference is not resolved.
-- The "August 17" bidding change and the 14-day evaluation hold from a creator video are unverified.
+- The 14-day evaluation hold that a creator video ties to the August 17 change is unverified; Google's page says to wait 1 to 2 conversion cycles before judging [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)).
 - Whether conversion tracking is strictly required for Maximize conversions: the platform's help pages disagree (some say it must be set up first, others say it is not required but encouraged).
 - Which campaign types the "$100 daily budget" minimum applies to is not stated on the pages found, and no page found gives a minimum for Maximize conversion value alone.
 - A platform page states that if a Target CPA is too low or a Target ROAS too high, targets should be adjusted to within 15% of actual historical performance [M] ([source](https://support.google.com/google-ads/answer/13826584?hl=en)); no platform page found gives a numerical threshold at which a target is "too low" or "too high", nor a deviation after which a strategy should be changed.
@@ -1493,15 +1493,14 @@ Sources: F2281
 - The period over which the conversion-volume accuracy table counts conversions, and the reaction speed for the 50 and 100 conversion rows: not stated.
 - Which learning-reset rule applies to a given Search campaign when budgets change: the Smart Bidding status page, the Demand Gen troubleshooting page (72 hours, 5 to 7 days or 50 conversions), the experiment guide (over 20%) and the Learning Phase page (7 to 14 days) give different statements for different contexts.
 - The ad schedule bid adjustment range and its exact behavior under manual bidding: not found in the pages used.
-- Whether the "August 17" bidding change claimed in a creator video exists, and its year: unverified.
 - Seasonality adjustments: a platform page states that all Maximize conversions bid strategies are compatible with them [M] ([source](https://support.google.com/google-ads/answer/16550675?hl=en)), and another that they are currently available for Search, Standard Shopping and Display campaigns using Target ROAS or Target CPA, and for Performance Max and App (beta) campaigns with any bid strategy [M] ([source](https://support.google.com/google-ads/answer/9352512?hl=en)); how large an adjustment is allowed beyond the +50% example is not stated in the pages found.
 - No platform page found says how a seasonality adjustment and Promotion Mode interact when both cover the same days.
 - Data exclusions: the pages give both "catch it within one week" and "not older than 14 days (Search and Display) or 60 days (Shopping)"; no page reconciles them. "A few days" to stabilize is stated with no number.
 - Value-based bidding wait time: the platform's pages disagree (3 weeks or 1-2 cycles versus 4 weeks or 3 cycles); the longer one is the safe choice.
 - Value rules: pages disagree on supported campaign types (Hotel listed on some; Travel both listed and excluded).
-- Exploration: the pages do not state whether the tolerance is a relative or point reduction of the target (examples above assume relative); the 15-20% and 30% target-step guidance is not reconciled; one page calls it a beta and another calls it generally available.
+- Exploration: the 15-20% and 30% target-step guidance is not reconciled, and one page calls the feature a beta while another calls it generally available.
 - Promotion Mode: open beta; reporting is rolling out; effects on learning are not described.
-- Which campaign types support a campaign total budget: no page found here gives the full list.
+- Which campaign types support a campaign total budget differs by page. One lists Demand Gen, Search, Standard Shopping, Performance Max and YouTube, with a longest duration of 90 days for Search, Standard Shopping and Performance Max and one year for Demand Gen and YouTube [M] ([source](https://support.google.com/google-ads/answer/15137812?hl=en)). Another says the feature is designed for Search, Shopping and Performance Max, for 3 to 90 days [M] ([source](https://support.google.com/google-ads/answer/10487143?hl=en)).
 - Why help pages disagree on step sizes for changes (20% with a week gap; 5–10% and no more than 15% a week; once per 1–2 weeks): no page found says which governs when they conflict.
 - Whether the 80% healthy-spend rule and the 30% headroom rule describe the same threshold for all campaign types: they come from different pages with different contexts.
 - The June 2026 bidding label change is said to require no action in your account; the pages found here do not say what was relabelled.
@@ -1552,3 +1551,16 @@ Sources: F2281
 - [03 — Campaign structure](03-campaign-structure.md): campaign type decides which strategies, portfolios and shared budgets you can use, and fewer, larger campaigns give the bidder more data.
 - [10 — Measurement](10-measurement.md): conversion tracking, primary and secondary actions, values and conversion delay decide what the bidder learns from.
 - [11 — Diagnostics](11-diagnostics.md): bid strategy status, Limited by budget and simulators are the tools for finding out why a campaign is not performing.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Sub-section 2.12 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.12, 5 |
+| 2026-12-16 | Lines that named Enhanced CPC as current now say it ended for Search and Display in March 2025; hotel campaigns still have it | 2.1, 2.3, 2.6 |
+| 2026-12-16 | The rule that lowering a budget stops ads for the rest of that day comes from the pay-for-conversions page, so it is now limited to Display pay for conversions | 2.7 |
+| 2026-12-16 | The 17 August 2026 change was called unverified in places; Google's pages document it. The 14-day hold that a creator ties to it is still unverified | 4, 5 |
+| 2026-12-16 | Removed two stale unknowns: Google's example shows the exploration tolerance is relative, and two pages list which campaigns take a total budget, not identically | 5 |
+| 2026-12-16 | Removed a writer's note about "the next sections" | 5 |

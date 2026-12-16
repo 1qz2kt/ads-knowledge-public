@@ -1,6 +1,6 @@
 # 01 — System model
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (3 statements updated from Google pages; see section 8)
 
 **Where this sits:** This is the second module in the chain. It builds on the account basics in module 00 and explains the machinery (auction, quality, price, budget, learning) that the structure, bidding, audience, creative and diagnostics modules all rely on.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -183,7 +183,7 @@ Why the system works this way: the auction (2.1) charges each winner the least n
 
 **Worked example of rounding and averaging** [I]. If the auction's computed requirement for a click were $1.231 (an invented number), the charge would round up to $1.24 [M] [I]. Average CPC is total cost divided by clicks: two clicks costing $0.20 and $0.40 give an average CPC of $0.30 [M]. Suppose a keyword has a $2.00 max CPC. Each click then costs $2.00 or less, never more [M].
 
-**When the ceiling can be exceeded.** Without automated bidding, a click is never charged above your max CPC, regardless of ad quality, unless you use automated bidding tools [M]. Actual bids can exceed the max CPC when using Enhanced CPC (an automated adjustment), manual bidding for Search Partners, or bid adjustments [M]. Actual CPC on the Display Network can differ from the general auction description [M].
+**When the ceiling can be exceeded.** Without automated bidding, a click is never charged above your max CPC, regardless of ad quality, unless you use automated bidding tools [M]. Actual bids can exceed the max CPC when using Enhanced CPC (an automated adjustment), manual bidding for Search Partners, or bid adjustments [M]. Enhanced CPC ended for Search and Display campaigns in the week of 31 March 2025 [M]; hotel campaigns still have it [M]. Actual CPC on the Display Network can differ from the general auction description [M].
 
 **Where a lower bid leads.** The help pages give one example: an 18% bid decrease cut average CPC by 50% but clicks by only 10% [M]. This shows the relationship between bid, price and volume is not proportional, but the page's own numbers are one example, not a rule [I].
 
@@ -224,7 +224,7 @@ Charging has two parts: when cost accrues (each click) and when your payment met
 - Comparing the first hours of "today" in reports: clicks and impressions upload at different rates, so the Today range can mislead [M].
 - Setting Target CPA or ROAS with no regard to history: adjusting targets to within 15% of actual historical performance is advised when they are too tight [M]. For Target CPA campaigns, cost per conversion is a better performance indicator than cost per click and impressions [M].
 
-Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266
+Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824
 
 ### 2.4 Daily budget and overdelivery
 
@@ -248,7 +248,7 @@ Exceptions and variations:
 - A campaign with a total budget (a fixed amount over a set duration) is spent evenly over the campaign's duration, adjusted for higher and lower traffic days [M].
 - Smart campaigns are more likely to fluctuate when their budget is limited [M].
 
-No page found says how the monthly limit is computed when the budget is changed during the month; the AI-advisor answer addresses it only for an unchanged budget (see hypotheses).
+If you change the daily budget during the month, the rest of the month cannot cost more than the new daily budget times the calendar days left, so the new limit is what you have already spent plus that amount [M]. Google's example: $103 already spent, then $10 a day for the 7 remaining days, gives a monthly limit of $173 [M].
 
 #### Choosing a first budget
 There is no universal published budget for Search. The facts the help pages give:
@@ -258,14 +258,14 @@ There is no universal published budget for Search. The facts the help pages give
 4. **Reality check from vendor data** (see Evidence): average search CPC of $2–4 implies that a $20/day budget buys roughly 5 to 10 clicks a day (20 ÷ 4 and 20 ÷ 2) [I].
 5. **Moving money:** when moving budget between Performance Max campaigns yourself, 20% weekly increments are recommended [M]. Raising spend to boost volume may mean a higher CPA or lower ROAS [M].
 
-**From August 17, 2026**, Google updates its bidding systems for campaigns limited by budget [M]; the pages found do not describe what changes.
+**Since 17 August 2026**, a campaign that is limited by budget and uses a target-based bid strategy (such as Target CPA or Target ROAS) stays closer to its target, including after you change the budget; the rollout finished on 27 August 2026 [M]. Google did not change your budgets or targets for you [M]. [Module 04](04-bidding-budget.md) covers what to review.
 
 Common mistakes:
 - Reading a $20 day on a $10 budget as an error [M].
 - Judging performance of a budget-limited campaign by single-day swings [M].
 - Making large budget changes and expecting nothing to change: the help page says a budget change takes effect in the next auction and does not trigger Learning status (see 2.5), but significant budget changes may adjust the learning period for Maximize conversions [M].
 
-Sources: F168, F312, F314, F315, F316, F317–F319, F322, F327–F331, F334, F337–F347, F350–F355, F362, F363, F366–F369, F372, F377–F379, F391, F397, F200, F230, F340, F428, F339, F409, F407, F320
+Sources: F168, F312, F314, F315, F316, F317–F319, F322, F327–F331, F334, F337–F347, F350–F355, F362, F363, F366–F369, F372, F377–F379, F391, F397, F200, F230, F340, F428, F339, F409, F407, F320, F819, F820, F821, F822, F825
 
 ### 2.5 Smart Bidding learning
 
@@ -575,7 +575,7 @@ These are answers from Google's own AI advisor in the account, quoted as claims 
 | Same | Auction competitiveness is the gap between competing ads, affecting position eligibility and price sensitivity | Compare Auction insights over time | Not found as a named factor in the pages beyond the statement about gap size |
 | Same | Context (location, device, time, exact terms, other results) and higher relevance lowering effective cost | Segment CPC by device and location | Matches the help pages |
 | Same | Quality Score is not a direct input or multiplier in the real-time auction; Quality Score and Ad Rank both evaluate expected CTR, ad relevance and landing page experience | Compare Quality Score and Ad Rank statements | Matches |
-| Google AI advisor answer on charging | Monthly charging limit is average daily budget times 30.4; the charge should never exceed it, if the budget is unchanged all month | Change budget mid-month in a test account and compare billed cost with the limit | Matches the help pages; the unchanged-budget condition is not stated on any page found |
+| Google AI advisor answer on charging | Monthly charging limit is average daily budget times 30.4; the charge should never exceed it, if the budget is unchanged all month | Change budget mid-month in a test account and compare billed cost with the limit | Matches the help pages for an unchanged budget; after a mid-month change the limit is what was already spent plus the new daily budget times the days left [M] (section 2.4) |
 | Same | If delivery exceeds the limit, an overdelivery credit covers the difference; billed cost is the net amount after adjustments; credits can be monitored in the billing summary; a campaign can spend twice its daily budget on one day | Compare served cost and billed cost in the Report editor | Matches |
 
 Sources: F110–F117, F120, F221, F222, F306–F309, F381, F382, F386, F456–F459, F506
@@ -598,8 +598,7 @@ Sources: F564, F574, F683
 - No page found says how Quality Score's three components are weighted into the 1–10 number, or what values separate each rating.
 - One older page ties Ad Rank to Quality Score and max CPC, and one page says a low Quality Score can stop ads from showing; the pages on Quality Score say it is not an auction input. This part follows the latter and treats the others as shorthand for ad quality.
 - No page found gives the exact formula for the price paid per click, only the principle (least needed to clear the thresholds and beat the advertiser below).
-- No page found says how the monthly charging limit is computed when the daily budget changes during the month.
-- What changes from August 17, 2026 in bidding for budget-limited campaigns is not described in the pages found.
+- No page read gives a figure for how far spend or cost per result moves for a given campaign under the 17 August 2026 bidding change.
 - Impression share, Lost IS (budget) and Lost IS (rank) are not defined by formula in the pages found; overlap rate, outranking share, position above rate, top of page rate and absolute top of page rate are not defined either.
 - The platform's pages disagree on whether Performance Max auction insights exist at account and campaign level or at campaign level only.
 - iCVR, mentioned in a beta test guide with a 5-week schedule, is not explained in the pages found.
@@ -624,7 +623,7 @@ Sources: F564, F574, F683
    **Answer:** Expected CTR (improve ad text and calls to action), ad relevance (make the ad match the keyword better) and landing page experience (improve the landing page).
 
 4. A keyword has a max CPC of $2.00. Can a click cost more than that, and what usually decides what you pay?
-   **Answer:** Without automated bidding tools a click is never charged above your max CPC. You usually pay less, the least needed to clear the thresholds and beat the advertiser just below, rounded up to the nearest billable unit. Enhanced CPC, search-partner manual bidding and bid adjustments are the listed exceptions.
+   **Answer:** Without automated bidding tools a click is never charged above your max CPC. You usually pay less, the least needed to clear the thresholds and beat the advertiser just below, rounded up to the nearest billable unit. The listed exceptions are Enhanced CPC (ended for Search and Display in March 2025; hotel campaigns still have it), search-partner manual bidding and bid adjustments.
 
 5. A campaign has a $10 average daily budget and spends $20 on one day. Is that an error? What is the most you can be charged in a 30.4-day month?
    **Answer:** It is not an error, because the daily budget is an average and a day may reach 2 times the budget (overdelivery). The monthly limit is $10 x 30.4 = $304; any served cost above it is credited, not billed.
@@ -652,3 +651,13 @@ Sources: F564, F574, F683
 - [05 — Audiences](05-audiences.md): targeting and audience choices feed eligibility and the competition the auction sees.
 - [06 — Creative](06-creative.md): ad quality, assets and landing pages are what the auction rewards and what Quality Score diagnoses.
 - [11 — Diagnostics](11-diagnostics.md): the checks for an ad that is not showing, impression share and auction insights are the start of a performance investigation.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Said no page found explains the monthly limit after a mid-month budget change. Google's pages do: what is already spent plus the new daily budget times the calendar days left | 2.4, 4, 5 |
+| 2026-12-16 | Said the pages found did not describe the 17 August 2026 bidding change. Budget-limited campaigns with target strategies now stay closer to their target; the rollout finished on 27 August 2026 | 2.4, 5 |
+| 2026-12-16 | Added that Enhanced CPC, named as a way a bid can exceed the maximum, ended for Search and Display in March 2025 and remains for hotel campaigns | 2.3, 6 |

@@ -1,6 +1,6 @@
 # 11 — Diagnostics
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (the August 2026 bidding change brought up to date; see section 8)
 
 **Where this sits:** This module comes after you know how campaigns are built, bid and measured, and before the ready-made recipes. It teaches you to read the signals Google Ads gives you about your own account and to work through a performance drop in a fixed order.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md), [06 — Creative and assets](06-creative.md), [10 — Measurement and attribution](10-measurement.md)
@@ -253,9 +253,9 @@ Example from the help pages: a campaign with a US$100 daily budget may need US$1
 Sources: F235, F236, F251, F223, F261, F265, F266, F268, F269, F270, F271, F353
 
 #### The August 17, 2026 change for budget-limited campaigns
-Starting August 17, 2026, Google changes its bidding systems for campaigns that are limited by budget [M]. The platform's help pages say the update covers budget-limited campaigns using Target CPA, Target ROAS or Target CPC (Demand Gen only) across Search, Shopping, Performance Max, Demand Gen and Travel, and that you should review especially those beating their targets [M]. Google does not automatically change daily budgets or bid targets because of this update [M]. The change also applies to Demand Gen campaigns managed in Display & Video 360 and Search Ads 360 [M]. The practical consequence for diagnosis is that spend and traffic patterns in budget-limited campaigns can differ from before that date [I]; compare periods on either side of it with care.
+On August 17, 2026, Google changed its bidding systems for campaigns that are limited by budget, and the rollout finished on August 27, 2026 [M]. The platform's help pages say the update covers budget-limited campaigns using Target CPA, Target ROAS or Target CPC (Demand Gen only) across Search, Shopping, Performance Max, Demand Gen and Travel, and that you should review especially those beating their targets [M]. Google does not automatically change daily budgets or bid targets because of this update [M]. The change also applies to Demand Gen campaigns managed in Display & Video 360 and Search Ads 360 [M]. The practical consequence for diagnosis is that spend and traffic patterns in budget-limited campaigns can differ from before that date [I]; compare periods on either side of it with care.
 
-Sources: F207, F237, F267, F352
+Sources: F207, F237, F267, F352, F881
 
 #### After you change a budget
 Wait before judging. Google advises giving Smart Bidding 1 to 2 conversion cycles (the usual time from click to conversion) after target or other significant changes before assessing performance; App campaigns: 1 to 2 cycles or 14 days; Demand Gen after a learning reset: 5 to 7 days or 50 conversions [M]. An AI assistant gave a single figure of about 14 days; see Hypotheses.
@@ -557,7 +557,7 @@ Sources: F540, F770, F880
 - The formula the score uses to turn recommendation uplifts into a total is not published; only inputs are named.
 - Dismissed recommendations hide for "30 or 60 days" depending on the reason; which reasons give which period is not stated. Re-appearance periods are "recommendation-specific" and not listed.
 - No page found gives a complete checklist per campaign type for campaigns that are not serving; the Performance Max page lists nine areas but the pages used here do not name them.
-- The platform pages used here do not say how the August 17, 2026 bidding change alters bids or spend, only which campaigns it covers and that budgets and targets are not changed automatically.
+- Google's pages say the August 17, 2026 bidding change keeps budget-limited campaigns closer to their targets and does not directly increase spend [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)); they give no figure for how far a given campaign's results will move.
 - Whether the Ended status can be reversed, and how, is not stated.
 - The current status of Chrome's third-party cookie plan after the May 2023 statement is not in the pages used here.
 - The statement that certification applications are limited to one quarter per year and the September 1 to November 30 window are both given; the pages do not explain how they combine.
@@ -598,3 +598,11 @@ Sources: F540, F770, F880
 - [06 — Creative and assets](06-creative.md): disapprovals, ad strength and policy limits decide whether ads can show at all.
 - [10 — Measurement and attribution](10-measurement.md): conversion lag and attribution explain why recent days look worse than they are.
 - [12 — Playbooks](12-playbooks.md): the ready-made recipes use these checks, for example in the first weeks of a new campaign.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | The 17 August 2026 change is now in the past tense with its completion date. The unknown is the size of the effect, not what the change does | 2.4, 5 |

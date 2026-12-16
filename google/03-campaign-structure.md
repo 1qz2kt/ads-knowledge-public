@@ -1,6 +1,6 @@
 # 03 — Campaign structure
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (11 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (11 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (five sub-sections moved, priority rules and bidding update corrected; see section 8)
 
 **Where this sits:** This module comes right after the one on how delivery works and before bidding, keywords, creative and feeds. It answers the first build decision: which kind of campaign to create, and how to arrange campaigns, asset groups and budgets so the system has something clear to work with.
 **Read first:** [01 — How delivery works](01-system-model.md)
@@ -103,7 +103,7 @@ A budget is the amount you allow the campaign to spend. Four statements from the
 - With demand-led budgeting, you can set higher daily budgets, but they will not be spent in full every day. [M]
 - Once the start date of a copied campaign is selected (the default is today), its budget type cannot be changed. [M]
 
-A help page describing a bidding update says it changes only bidding, not the Google Ads auction mechanisms, and that the effect is the same across campaign types, although spend allocation across channels may change. [M] The page does not state a date in the material available here.
+Google's help page on the bidding update of 17 August 2026 (section 2.7) says it changes only bidding, not the Google Ads auction mechanisms, and that the effect is the same across campaign types, although spend allocation across channels may change. [M]
 
 For portfolio bid strategies (one strategy shared by several campaigns), every campaign in the portfolio must be linked to a shared budget that includes every campaign using that strategy; portfolio campaigns that are not linked this way are ineligible. [M] To appear in the conversion goal drop-down in the forecasting tool, conversion actions under a goal must be set to primary and added to forecastable campaigns. [M]
 
@@ -111,7 +111,7 @@ Target ROAS (return on ad spend, the revenue you want per unit of cost) aims to 
 
 After major changes such as creating a new campaign or bid strategy, the status can show Learning for up to 7 days. [M] Campaign changes are saved automatically as a draft while you create the campaign. [M]
 
-Sources: F3, F4, F44, F45, F48, F72–F74, F112–F114, F117
+Sources: F3, F4, F44, F45, F48, F72–F74, F112–F114, F117, F2219
 
 #### Location and language settings
 - Very small locations or radius targets may cause ads to show only intermittently or not at all, because small targets may not meet targeting criteria. [M]
@@ -316,7 +316,7 @@ Controls and warnings:
 
 **Text customization** (Google AI writing ad text from your landing page) sits under Asset Optimization in campaign settings (reached from the gear icon on the Campaigns page) [M] and is currently served only on Search inventory [M]. **Landing page images** lets the AI extract visuals from your landing page when it predicts better performance; it can be switched per campaign, in the Images tile under text customization when creating or in the Asset optimization menu of an existing campaign [M].
 
-From the September 2026 change, the Performance Max campaign-level language setting will no longer apply to Google Search Network ads; language settings still apply to YouTube, Display, Discover and Gmail, and Shopping ads are not affected [M]. On the Search Network, ad candidates are prioritized by AI in the most relevant languages for the user [M]. With several language targets, the first language entered is used for automatic text assets [M]. Starting from the older setting, negative location targets can no longer be PRESENCE_OR_INTEREST for Search, Display, Performance Max or Shopping; the default is PRESENCE, and using the removed value returns a SettingError [M].
+Google's help page, still worded as upcoming when read on 16 December 2026, says that from September 2026 the Performance Max campaign-level language setting no longer applies to Google Search Network ads. Language settings still apply to YouTube, Display, Discover and Gmail, and Shopping ads are not affected [M]. On the Search Network, ad candidates are prioritized by AI in the most relevant languages for the user [M]. With several language targets, the first language entered is used for automatic text assets [M]. Starting from the older setting, negative location targets can no longer be PRESENCE_OR_INTEREST for Search, Display, Performance Max or Shopping; the default is PRESENCE, and using the removed value returns a SettingError [M].
 
 Sources: F281, F282, F303, F304, F310, F318, F319, F320, F418, F419, F420, F421, F422, F423, F435, F450, F451, F463, F464, F465, F466, F467, F592, F593, F598, F600, F601, F602, F603, F624, F646, F647, F652, F653, F660
 
@@ -452,10 +452,11 @@ Sources: F513, F594, F595, F596, F597, F614, F616, F617, F618, F632, F633, F634,
 When more than one ad group or asset group could show for a search, the help pages describe these rules [M]:
 
 1. Disapproved: an ad group whose creatives or landing pages are all disapproved cannot match; a keyword cannot serve outside the ad group's targeted location.
-2. Identical match: a broad or phrase keyword identical to the search term beats a non-identical query [A].
-3. When keywords are not identical to the search term, AI prioritization picks only the most relevant ad groups; this applies to keyword-based Search campaigns and to Performance Max asset groups with search themes.
-4. Ties: when several keywords or themes have equal priority, the highest Ad Rank wins.
-5. Dynamic Search Ads, AI Max ad groups without keywords and asset groups without search themes are selected on highest Ad Rank against other ads in the account.
+2. First tier: an exact match keyword identical to the search term comes before broad or phrase keywords and before Performance Max campaigns. "Identical" includes a spell-corrected search, but not a plural or a synonym.
+3. Second tier: phrase and broad match keywords (including AI Max) or search themes that are identical to the search term.
+4. If nothing is identical, AI prioritization by relevance picks only the most relevant ad groups; this applies to keyword-based Search campaigns and to Performance Max asset groups with search themes.
+5. Ties: when several have equal priority, the highest Ad Rank wins.
+6. Dynamic Search Ads, AI Max ad groups without keywords and asset groups without search themes are selected on highest Ad Rank against other ads in the account.
 
 The Ad preview and diagnosis tool shows whether AI prioritization rejected your ad group [M]. In a budget-restricted campaign a keyword may not trigger an ad even if it would otherwise be preferred [M].
 
@@ -463,7 +464,7 @@ Worked example [I], illustrative: Search campaign A has the phrase keyword "runn
 
 For bids across campaigns: the auction selects the campaign with the highest effective bid when several target the same traffic [M]. Combined bid adjustments may raise a base bid by up to 10x [M]. Bid adjustments apply unless their campaign or ad group is paused; campaign-level ones apply to every ad group; an ad group device adjustment overrides the campaign one [M].
 
-Sources: F551, F672, F673, F674, F675, F676, F677, F678, F697, F698, F699, F700, F701, F717
+Sources: F551, F672, F673, F674, F675, F676, F677, F678, F697, F698, F699, F700, F701, F717, F219, F220, F2220
 
 #### Campaign priority in Standard Shopping
 **[Standard Shopping](14-glossary.md#standard-shopping)** campaigns (product ads from a Merchant Center feed, with product groups and manual bids) have a setting called campaign priority: Low, Medium or High [M]. It matters only when several Shopping campaigns promote the same product [M]:
@@ -1383,9 +1384,9 @@ Sources: F1949, F1950, F1947, F1948, F2157, F2158, F2032, F2160, F2023, F2024, F
 Sources: F1919, F2065, F2064, F1922, F1923, F1921, F1925, F1920, F2066, F2067, F1936, F2070, F1932, F1933, F1897, F1894, F1930, F1928, F1938, F1895
 
 #### Bidding update and suggested changes
-One help page describes a bidding update (the pages found do not name it). It states that Google does not change your bid targets or budgets automatically, that you must review and adjust them yourself, that manual CPC and Target Impression Share strategies are not affected, and that the change does not directly increase spend [M]. Separately, applying suggested changes (recommendations) updates live campaigns immediately; you can monitor and undo them in the Bulk actions UI [M].
+Google's help pages on the bidding update of 17 August 2026 (section 2.7) state that Google does not change your bid targets or budgets automatically, that you must review and adjust them yourself, that manual CPC and Target Impression Share strategies are not affected, and that the change does not directly increase spend [M]. Separately, applying suggested changes (recommendations) updates live campaigns immediately; you can monitor and undo them in the Bulk actions UI [M].
 
-Sources: F2071, F2078, F2079, F2080, F1937
+Sources: F2071, F2078, F2079, F2080, F1937, F2219
 
 ## 3. Practitioner evidence
 
@@ -1591,7 +1592,7 @@ Sources: F1892, F1893
 ## 5. What is not known
 
 - No platform page found in the material gives a complete table of every campaign type, where its ads show and what each needs; the table above is built only from separate statements.
-- The date of the bidding update with demand-led budgeting is not given.
+- No page read says when demand-led budgeting (section 2.1) was introduced.
 - With average daily budgets, a page states that you are never charged more than the daily spending limit on any one day, which is 2 times the average daily budget for most campaigns [M] ([source](https://support.google.com/google-ads/answer/10486938?hl=en)).
 - Why Optmyzr's Search CTR of 12.15% differs so much from its overall CTR of 2.22% is not explained, and its period and region are not stated.
 - The assistant's claims about negative keyword list sizes are marked as agreeing with an official page, but that page was not among the material used here.
@@ -1620,7 +1621,6 @@ Sources: F1892, F1893
 - The pages say the 100-user minimum seed no longer applies, yet mention a failed seed requirement and a "Seed list too small" status; the current threshold is not published.
 - Uploaded video assets must be at least 10 seconds long [M] ([source](https://support.google.com/google-ads/answer/15624794?hl=en)); a separate Demand Gen video trim feature lets an uploaded video be set to any length from 5 to 300 seconds [M] ([source](https://support.google.com/google-ads/answer/16098228?hl=en)). Which campaign types the 10-second minimum covers is not stated.
 - One page lists engaged-view default lookback by type: 1 day for Video Action, Demand Gen, Performance Max and in-app actions through App Connect, and 3 days for web conversions and offline conversion import [M] ([source](https://support.google.com/google-ads/answer/10048752?hl=en)); how they combine when both a campaign type and a conversion type apply is not stated.
-- The exact change made by the August 2026 bidding update is not described, only how to respond to it.
 - No help page found describes a learning period for Demand Gen; the 14-day instruction comes from trade press.
 - The four Maps ad formats are not listed together on any page found; Smart campaign controls beyond those listed (negative keywords, assets) are not documented in the pages found.
 - A platform page states that existing Search, Shopping and Performance Max campaigns are automatically eligible to show ads in AI Overviews and AI Mode, and that guardrails such as negative keywords and asset pinning still apply there [M] ([source](https://support.google.com/google-ads/answer/18826097?hl=en)); no platform page found explains how ads are selected for Lens or auto-complete searches beyond the statement that keywords may not be prioritized automatically.
@@ -1660,7 +1660,6 @@ Sources: F1892, F1893
 - A platform page states that the budget-constrained change covers Target CPA and Target ROAS in most campaign types, and Target CPC for Demand Gen campaigns [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)); the effective date and other details are not in the material found.
 - No platform page found in this research lists the Google Marketing Live 2025 announcements or the 2025 highlights with dates, so a dated announcement list and its effect on campaign choice cannot be given.
 - Most help pages above carry no effective date; when each tool launched, and in which countries, is not stated here.
-- The bidding update in "Bidding update and suggested changes" is not named on the page found; which strategies it changes is unknown beyond the exclusions listed.
 - Final URL expansion: one page says it needs a Target ROAS strategy; other pages do not mention this condition. Unresolved.
 - The 2026 account study does not name its publisher, regions or the period for some figures, and does not say whether the CVR change is in points or percent.
 
@@ -1703,3 +1702,14 @@ Sources: F1892, F1893
 - [05 — Audiences](05-audiences.md): keyword matching, negatives and AI Max for Search, which this module places inside campaign choice.
 - [07 — Catalog and commerce](07-catalog-commerce.md): the Merchant Center feed behind Standard Shopping, listing groups and Performance Max with a feed.
 - [20 — Awareness and reach](20-awareness-reach.md): awareness-focused video, which this module leaves out in favor of conversion video.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Sub-sections 2.6 and 2.11 to 2.14 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.6, 2.11–2.14, 5 |
+| 2026-12-16 | The rules for which ad group serves now follow the order on Google's page. This replaces a garbled line, sourced to an AI assistant, saying a broad or phrase keyword identical to the search term beats a non-identical query. Added that a spell-corrected search counts as identical, while plurals and synonyms do not | 2.4 |
+| 2026-12-16 | Said in places that a bidding update was unnamed, undated or undescribed. It is the 17 August 2026 change (section 2.7). What stays unknown is when demand-led budgeting started | 2.1, 2.15, 5 |
+| 2026-12-16 | The September 2026 language-setting change is now marked as Google's wording, still written as upcoming when read on 16 December 2026 | 2.3 |

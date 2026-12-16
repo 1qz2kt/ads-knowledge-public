@@ -1,6 +1,6 @@
 # 02 — Signals and conversion tracking
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (two sub-sections moved, 2 statements corrected; see section 8)
 
 **Where this sits:** This module sits between understanding how Google decides who sees your ad and deciding how much to bid. Bidding can only learn from outcomes it can see, and this module is about making those outcomes visible and correct.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md)
@@ -1801,7 +1801,7 @@ Sources: F1895, F1899, F2114, F2115
 - Two pages describe some click paths: the "Method for measuring offline conversion" dropdown offers three options (user data on my website lead form via Google Tag Manager, Google click identifiers, or lead form user data) [M] ([source](https://support.google.com/google-ads/answer/9838158?hl=en)), and enhanced conversions for leads is turned on in Goals Settings by expanding the drop-down and checking the box, then choosing Google tag or Google Tag Manager [M] ([source](https://support.google.com/google-ads/answer/15479791?hl=en)). The exact menu names for each Tag Manager field are not fully described; no page in this material lists every screen.
 - Whether "name" fields are subject to the same lowercase-and-trim rule is not stated outright; the rule is stated for email and address data.
 - Whether the Customer Match API closure and the lead-form retention figures hold is unverified against platform pages here.
-- Whether a store-visits method exists and what its eligibility thresholds are: no help page found here describes store visits.
+- Google's help pages describe store visit conversions (section 2.11 here, and section 2.9 of [module 10](10-measurement.md)), but the click, impression and visit thresholds for reporting them are not publicly disclosed [M] ([source](https://support.google.com/google-ads/answer/18972558?hl=en)).
 - The exact list of date formats and column names for each template: pages refer to a table in the product but the text was not available.
 - The number of conversion cycles to wait before switching from offline import to enhanced conversions for leads: one help page says 1–2 cycles or 4 weeks, another says 3 cycles or 4 weeks; the pages disagree.
 - A help page states that when using scheduled upload, you should wait 6 hours before re-uploading a conversion whose click is still being processed [M] ([source](https://support.google.com/google-ads/answer/10029210?hl=en)); the 12-hour wait on the other help page is not explained by the facts shown, and no page reconciles them.
@@ -1810,7 +1810,7 @@ Sources: F1895, F1899, F2114, F2115
 - Whether the $50,000 lifetime spend requirement for lead forms was lifted: reported only by a vendor.
 - Details of Data Manager API limits (rate, file size) are not given in the pages found.
 - One Google page states that in advanced consent mode the Google tags load with defaults set to denied, unless configured otherwise [M] ([source](https://support.google.com/google-ads/answer/10000067?hl=en)); another page describes the default as consented unless a choice is made, with regional differences, and the pages do not reconcile which applies when nothing is configured.
-- No page found gives the data collection threshold for modeling, or the modeled-conversion share to expect.
+- The threshold for consent mode conversion modeling is stated, 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)), but no page found gives the modeled-conversion share to expect.
 - No page found says how long it takes before modeled conversions stop being reported if consent mode is removed.
 - Whether the consent mode override and region defaults interact in every combination with Tag Manager templates is not stated.
 - A page states that imported Analytics key events are added to Google Ads as conversion actions through Conversions, Create conversion action, Import, Google Analytics properties, Web [M] ([source](https://support.google.com/google-ads/answer/14452452?hl=en)), and another says to set action optimization to Secondary for any conversions imported from Universal Analytics to avoid double counting [M] ([source](https://support.google.com/google-ads/answer/12495138?hl=en)). No step-by-step switching procedure between native tag conversions and imported Analytics key events was found, nor a rule for avoiding double counting when both exist.
@@ -1854,3 +1854,13 @@ Sources: F1895, F1899, F2114, F2115
 - [09 — App](09-app.md): app conversion sources and their separation from web actions.
 - [10 — Measurement](10-measurement.md): attribution, comparison with Google Analytics and modeled conversions build on these signals.
 - [13 — Policy and privacy](13-policy-privacy.md): consent, personal data and customer data rules that limit what you may send.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Sub-sections 2.5 and 2.6 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.5, 2.6, 5 |
+| 2026-12-16 | Said no help page found describes store visits. Google's pages do; what is not disclosed is the reporting thresholds | 5 |
+| 2026-12-16 | Said no page found gives the data threshold for consent mode modelling. It is 700 ad clicks over 7 days per country and domain grouping | 5 |

@@ -1,6 +1,6 @@
 # 05 — Audiences
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (one link and one unknown corrected; see section 8)
 
 **Where this sits:** Modules 01 to 04 explain how an ad wins an auction, how conversions are measured, how campaigns are structured and how bids are set. This module covers the inputs you give the system about who and what to reach: keywords, negatives, search themes, audience signals and customer lists.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -333,7 +333,7 @@ Brand inclusions and brand exclusions (explained fully in section 2.7) are appli
 Sources: F675, F676
 
 #### Competition with Performance Max
-If one query could match both an AI Max for Search campaign and a Performance Max campaign, the one with the highest Ad Rank serves [M]. (Ad Rank is the score the auction uses to order ads; see module 03.)
+If one query could match both an AI Max for Search campaign and a Performance Max campaign, the one with the highest Ad Rank serves [M]. (Ad Rank is the score the auction uses to order ads; see [module 01](01-system-model.md).)
 
 Sources: F485
 
@@ -969,7 +969,7 @@ Sources: F1081–F1087
 - Whether Google's 62% broad match figure, the Smart Bidding Exploration figures (18% and 19%) and the case-study results apply to your account type: no sample, period or conditions given.
 - No thresholds from Google on when to use phrase/exact versus broad match by spend or conversion volume; video thresholds are unverified.
 - Whether the negative keyword prediction tool will reach Search campaigns: Google says it may roll out later.
-- Performance Max priority: the pages state ranks 1 and 2 and a tie-break by Ad Rank; no page found here describes what ranks beyond them contain.
+- Performance Max priority: beyond the two identical-match tiers, Google's page gives AI relevance prioritization and then Ad Rank [M] ([source](https://support.google.com/google-ads/answer/2756257?hl=en)); it does not say how the relevance score is computed.
 - How Final URL expansion and URL scope controls behave in AI Max versus Performance Max: the pages describing the choices mostly address Performance Max, and the AI Max page confirms only the URL inclusion rule.
 - Which bid strategies AI Max requires beyond "not manual CPC", and what "locations of interest" means exactly.
 - Whether the AI Max text guidelines beta is visible to every advertiser as of December 2026.
@@ -1028,3 +1028,12 @@ Sources: F1081–F1087
 - [06 — Creative](06-creative.md): text customization, pinned assets and asset quality interact with the AI targeting choices here.
 - [13 — Policy and privacy](13-policy-privacy.md): Customer Match policy, consent rules for the European Economic Area and sensitive-content limits apply to every list you upload.
 - [22 — Placements and brand safety](22-placements-brand-safety.md): brand exclusions, content exclusions and negatives are the firm boundaries on where AI-driven campaigns appear.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | The pointer for Ad Rank named module 03; it now names and links module 01 | 2.5 |
+| 2026-12-16 | Said no page found describes ranks below the two identical-match tiers. Google gives relevance prioritisation, then Ad Rank | 5 |

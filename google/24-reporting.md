@@ -1,6 +1,6 @@
 # 24 — Reporting
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (duplicate sub-sections merged; legacy and dated lines marked; see section 8)
 
 **Where this sits:** This module comes after you know how Google Ads is built, how tracking sends data back, and how conversions are measured. It turns that data into tables, reports and dashboards you can read, and shows what to do when a number is missing or two numbers disagree.
 **Read first:** [00 — Foundations](00-foundations.md), [02 — Signals](02-signals.md), [10 — Measurement](10-measurement.md)
@@ -623,7 +623,7 @@ Common mistake: comparing this week's partial conversions with last month's fini
 | App migration comparison | Migrate only campaigns whose conversion discrepancies have passed your acceptable threshold; after changes, wait another 7 days before checking membership changes [M] |
 
 #### Question 4. Is the tracking itself incomplete?
-- Google Analytics imports: pages not tagged for Analytics leave gaps, so imported data will be incomplete; data collected before May 2016 is not available in Google Ads (as of October 2019); data can be imported from only one view per property and a maximum of 10 properties. [M]
+- Google Analytics imports: pages not tagged for Analytics leave gaps, so imported data will be incomplete; data collected before May 2016 is not available in Google Ads (as of October 2019); data can be imported from only one view per property and a maximum of 10 properties. [M] A "view" is a Universal Analytics term, so read the view rule as legacy [I]: standard Universal Analytics properties stopped processing data on 1 July 2023, and 360 properties with the one-time extension on 1 July 2024. [M]
 - Custom variable data containing private customer data such as email addresses or phone numbers triggers a Private data found warning and must be removed. [M]
 - App ad destination data on iOS appears only if app_open_source is correct; if it is missing or wrong, iOS app deep link data will not appear. [M]
 - Data lists created in Google Analytics can be edited only in Google Analytics. [M]
@@ -633,7 +633,7 @@ Common mistake: comparing this week's partial conversions with last month's fini
 #### Upload errors
 After a bulk upload, find errors by clicking Download results on the report row. [M] If an upload reports conflicting changes, make sure no one else is editing the account and retry. [M] After a timeout, download the results, remove completed rows, and start a new upload with the unfinished rows. [M] No Undo button means the bulk action cannot be reverted or an undo was already performed. [M] For failed offline conversions, the reason each conversion failed is listed in the Results column of the downloaded error spreadsheet. [M]
 
-Sources: F472–F473, F496, F516, F529–F530, F608, F620, F634, F686, F688–F689, F691, F693, F695, F697–F699, F700–F702, F705–F710, F712, F716, F718, F720, F722–F723, F765, F784, F788, F839–F840, F843, F856–F857, F864, F870–F872, F901, F918, F920–F921, F924–F927, F628, F701, F709, F783, F859, F939
+Sources: F472–F473, F496, F516, F529–F530, F608, F620, F634, F686, F688–F689, F691, F693, F695, F697–F699, F700–F702, F705–F710, F712, F716, F718, F720, F722–F723, F765, F784, F788, F839–F840, F843, F856–F857, F864, F870–F872, F901, F918, F920–F921, F924–F927, F628, F701, F709, F783, F859, F939, F1270
 
 #### The same problem, sorted by cause
 
@@ -657,9 +657,9 @@ Two numbers that should match often do not. Almost every case falls into one of 
 
 #### Cause 3: another system counts differently
 - **Ad attribution platforms (AAPs).** AAPs typically credit a single ad for each conversion, so Google and AAP reported numbers can differ [M].
-- **Imported Google Analytics metrics.** Each relevant Analytics property must be linked to Google Ads; four websites need four linked properties [M]. Mobile app property metrics cannot be imported from Analytics into Google Ads [M]. Imported Analytics metrics are visible to everyone who uses the Google Ads account [M]. Unlinking or editing an existing Universal Analytics link needs only administrative access to the Google Ads account [M]; after unlinking, Analytics goals or transactions are no longer imported into Google Ads [M]. Universal Analytics was the default property type for websites before October 14, 2020 [M].
+- **Imported Google Analytics metrics.** Each relevant Analytics property must be linked to Google Ads; four websites need four linked properties [M]. Mobile app property metrics cannot be imported from Analytics into Google Ads [M]. Imported Analytics metrics are visible to everyone who uses the Google Ads account [M]. Unlinking or editing an existing Universal Analytics link needs only administrative access to the Google Ads account [M]; after unlinking, Analytics goals or transactions are no longer imported into Google Ads [M]. Universal Analytics was the default property type for websites before October 14, 2020 [M]. Google Analytics 4 has since replaced it: standard Universal Analytics properties stopped processing data on 1 July 2023, and 360 properties with the one-time extension on 1 July 2024 [M].
 - **Mixed-level conversion tracking is not supported** [M]. Do not combine tracking set at different levels and expect the totals to reconcile.
-- **Analytics goal values.** Goal templates are only available after an Industry Category is selected in the account property [M]. Every goal type except Smart Goals can be given a monetary value during setup [M]. An Event goal has an empty goal value if no Event value was defined [M]; to use the Event value as the goal value, set the goal value option to YES [M]. For Ecommerce goals the goal value comes from the transaction value in the Ecommerce tracking code [M], so leave the goal value blank when the goal is also tracked as an Ecommerce transaction or purchase [M]. Mistake to avoid: filling in a goal value for an Ecommerce goal can count the same revenue twice [I].
+- **Analytics goal values (legacy).** Goals are how Universal Analytics defined results, so read the next four rules as history [I]; the help page behind two of them no longer loaded on 16 December 2026. Goal templates are only available after an Industry Category is selected in the account property [M]. Every goal type except Smart Goals can be given a monetary value during setup [M]. An Event goal has an empty goal value if no Event value was defined [M]; to use the Event value as the goal value, set the goal value option to YES [M]. For Ecommerce goals the goal value comes from the transaction value in the Ecommerce tracking code [M], so leave the goal value blank when the goal is also tracked as an Ecommerce transaction or purchase [M]. Mistake to avoid: filling in a goal value for an Ecommerce goal can count the same revenue twice [I].
 - **Call reports.** The caller phone number is shown for most calls longer than 15 seconds, except in India and Japan [M]. Call recordings stay available for 30 days after the call date [M]; MCC and direct users with Admin or Standard access can play them once recording is enabled [M]. Recording currently works only for ads using US-based phone numbers [M], and call ads and assets with an unverified domain cannot be played back even when recording is on [M]. Reported calls appear in the Smart campaigns dashboard only when the campaign's phone number has a Google forwarding number assigned [M], do not work for ads on Google Maps [M], and do not change how often an ad is shown or its position [M]. A missing caller number or recording is usually one of these limits, not lost data [I].
 
 #### Cause 4: tracking never delivered the data
@@ -696,7 +696,7 @@ Work from the top; an ad can fail at several levels at once [I].
 
 Customer list thresholds depend on upload date. The requirement of 100 active users applies only to lists uploaded or refreshed after February 1, 2024; lists uploaded before that date must still have at least 1,000 matched users [M]. Conversion-based customer lists appear only after the Turn on conversion-based lists box is checked [M].
 
-Sources: F1191, F1240, F1241, F1238, F1239, F1245, F1246, F1247, F1159, F1153, F1181, F1154, F1155, F982, F1120, F1046, F1047, F1048, F1049, F1211, F1212, F1167, F1203, F1096, F1040, F1149, F1150, F1148, F1056, F1057, F1058, F1025, F954, F957, F958, F959, F960, F961, F1222, F1265, F1266, F1267, F1268, F1250, F1251, F1252, F1147, F1269, F1041, F1042, F1043, F1054, F1067, F1052, F1053, F1055, F1232, F1233, F1234, F1235, F1168, F1169, F1170, F1171, F1172, F1173, F1174, F1175, F1176, F1026, F994, F995, F996, F997, F1110, F1099, F1123, F1124, F1130, F1126, F1127, F1004, F1098, F1102, F1101, F1100, F1105, F1103, F1104, F1108, F1117, F1119, F1146, F1106, F1201, F1144, F1221, F1121, F1224, F1225, F1198, F1199, F1202
+Sources: F1191, F1240, F1241, F1238, F1239, F1245, F1246, F1247, F1159, F1153, F1181, F1154, F1155, F982, F1120, F1046, F1047, F1048, F1049, F1211, F1212, F1167, F1203, F1096, F1040, F1149, F1150, F1148, F1056, F1057, F1058, F1025, F954, F957, F958, F959, F960, F961, F1222, F1265, F1266, F1267, F1268, F1250, F1251, F1252, F1147, F1269, F1041, F1042, F1043, F1054, F1067, F1052, F1053, F1055, F1232, F1233, F1234, F1235, F1168, F1169, F1170, F1171, F1172, F1173, F1174, F1175, F1176, F1026, F994, F995, F996, F997, F1110, F1099, F1123, F1124, F1130, F1126, F1127, F1004, F1098, F1102, F1101, F1100, F1105, F1103, F1104, F1108, F1117, F1119, F1146, F1106, F1201, F1144, F1221, F1121, F1224, F1225, F1198, F1199, F1202, F1270
 
 ### 2.9 Other reports
 
@@ -745,7 +745,7 @@ Reported calls show the caller's full number only for calls longer than 15 secon
 Each variable in the conversion event snippet appears as a row on the custom variables page. Only core conversion metrics can be segmented by custom variables; ratio metrics such as conv. rate or Cost/conv. cannot. A custom column can still show cost per conversion for one action as Cost divided by Conversions filtered to that action. [M] Example [I]: cost $300, Booking-action conversions 12, so $300 ÷ 12 = $25 per booking. Conversion value rule reporting covers all conversions, not only those in the Conversions column. [M]
 
 #### Search campaigns for Travel and Hotel
-Travel campaigns are scheduled to migrate to new Search campaigns for Travel from Q3 2026 and Hotel campaigns from Q4 2026; both can be switched manually earlier. Impressions can be split by ad format (Text, Travel Promotion Ads, Booking Links); standard impression share uses eligible impressions capped at 1 per auction; Search top impression share is unavailable for Travel Promotion Ads and Booking Links; impression share is not shown below 10%. Price bucket and Hotel price difference % remain for Booking Links only. Bid adjustments run from -100% to +900%; the CPC bid is no longer multiplied by nights booked. [M]
+Google's pages, as read on 16 December 2026, still give Travel campaigns as migrating to new Search campaigns for Travel from Q3 2026 and Hotel campaigns from Q4 2026, with a manual switch possible earlier; no page read says the Q3 step has happened. Impressions can be split by ad format (Text, Travel Promotion Ads, Booking Links); standard impression share uses eligible impressions capped at 1 per auction; Search top impression share is unavailable for Travel Promotion Ads and Booking Links; impression share is not shown below 10%. Price bucket and Hotel price difference % remain for Booking Links only. Bid adjustments run from -100% to +900%; the CPC bid is no longer multiplied by nights booked. [M]
 
 #### App and creator reports
 SKAN install and in-app event reporting is the SKAdNetwork conversions custom report, opened under Reports > Goals and conversions > SKAdNetwork conversions. [M] View-through conversions (VTC) are counted when a conversion request matches a view within 24 hours; optimization is currently available only for Android app campaigns; VTCs for targeted conversions on eligible inventory are reported in the Conversions column, while the VTC column keeps ineligible inventory and non-targeted events. [M] Ad destination reporting requires connector pings to Google, with app conversions set as primary for most metrics. [M] YouTube Creator Partnerships Analytics shows one combined view of linked creator videos, with a Linked videos performance tab and a Creators with sponsored content tab; Unique Reach uses YouTube Analytics' method. [M]
@@ -910,3 +910,13 @@ Sources: F678–F679, F724–F725, F942–F943
 - [02 — Signals](02-signals.md): tags, auto-tagging and consent set-up decide whether data arrives at all, which is cause four of missing data.
 - [10 — Measurement](10-measurement.md): conversion actions, windows and attribution decide which conversion numbers the columns and reports can show.
 - [11 — Diagnostics](11-diagnostics.md): the reporting habits here, such as checking conversion lag, change history and serving status, feed into diagnosing why performance changed.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Numbers 2.7, 2.8 and 2.9 each appeared twice with different text. Each pair is now one sub-section: the first copy, then the second, with a sub-heading between | 2.7–2.9 |
+| 2026-12-16 | Rules about Universal Analytics views, links and goals were shown as current. They are now marked as legacy, with the dates processing stopped | 2.8 |
+| 2026-12-16 | The Travel and Hotel campaign migration is now marked as still written as upcoming on Google's pages on 16 December 2026 | 2.9 |
