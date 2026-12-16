@@ -1,0 +1,20 @@
+# The maths behind TikTok advertising
+
+Statistics for TikTok's testing tools, written for a reader who starts with no maths beyond school arithmetic, and checked by a script that the repository's checks re-run. Index last updated: 2026-12-17.
+
+These pages sit beside the modules, not in the reading order. A module says what a setting does; a maths page asks how to write it as a formula and what follows. The same layout and checks as [Meta's maths pages](../../meta/maths/README.md) apply.
+
+## The pages
+
+| Card | Page | What it derives |
+|---|---|---|
+| T-12 | [Split-test and lift-study statistics](lift-tests.md) | Confidence, power, smallest detectable effect, sample size and duration for TikTok split tests and Conversion Lift Studies, from TikTok's stated 90% confidence, 80% power and 7 to 60 days; states that no minimum spend figure or conversion count was found |
+
+A page is linked here only when it exists.
+
+## How the numbers are checked
+
+- Each page has a script in [`examples/`](examples/), named after the page, using only the Python standard library. Run it with no arguments to see its options.
+- No number in a worked example is typed by hand. Inputs are either published (the TikTok page is named) or plain round numbers labelled illustrative, never TikTok data and never typical values.
+- `python3 -I tiktok/maths/examples/<page>.py --check [page]` exits with an error if any worked-example number differs from what the script computes. The repository's pull request checks run it, and `research-kit/tests/test_maths_mutation.py` changes marked numbers one at a time and expects it to fail.
+- Facts behind a page are in `tiktok/research/facts.jsonl`; its `F` numbers resolve through `tiktok/research/source-maps/maths-<page>.json`. Textbook facts (`[T]`) keep the ids they have in Meta's maths pages.
