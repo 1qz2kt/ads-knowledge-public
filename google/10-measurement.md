@@ -561,7 +561,7 @@ Counting goes wrong when one sale is recorded twice, for example when the same p
 Sources: F877, F878, F734
 
 #### New customers: what the column counts and what it does not
-The **[New Customers](14-glossary.md#new-customers)** column counts distinct new customers, and it does so regardless of how often they buy again. [M] "Distinct" means a person who buys five times is one new customer, not five. [I]
+The **[New Customers](14-glossary.md#new-customer-acquisition)** column counts distinct new customers, and it does so regardless of how often they buy again. [M] "Distinct" means a person who buys five times is one new customer, not five. [I]
 
 Why this matters for decisions: the **[customer acquisition cost](14-glossary.md#customer-acquisition-cost-cac)** (CAC, ad cost divided by customers won) is usually higher for new customers than for returning ones, so the help pages say to consider lifetime value (what a customer is worth over their whole relationship with the business) when judging performance. [M] Worked example, with made-up figures: $2,000 of spend that wins 25 new customers gives a CAC of $80 [I]. If those customers are each expected to bring $240 over their lifetime, the lifetime value is three times the CAC [I]. Judging that spend only by a first-purchase return would hide this.
 

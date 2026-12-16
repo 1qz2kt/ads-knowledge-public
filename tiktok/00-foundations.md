@@ -179,7 +179,7 @@ Sources: F3, F47, F48, F49, F60, F92, F135, F139, F140, F141, F183, F185, F202, 
 
 #### Security settings
 
-[**2-Step Verification**](14-glossary.md#2-step-verification) means a second proof of identity (a code) in addition to the password. For a Business Center it is optional and turned on when prompted [M]. Only admins can turn it on or off [M]. After it is on, admins or all members (your choice) must use it to access the center [M]. In an Enterprise center you choose one of three options: no one, all members, or only admins of the Standard center; turning it on at Enterprise level applies it to every center beneath [M]. To turn it off, select "No one" under Security [M].
+[**2-Step Verification**](#security-and-sign-in-settings) means a second proof of identity (a code) in addition to the password. For a Business Center it is optional and turned on when prompted [M]. Only admins can turn it on or off [M]. After it is on, admins or all members (your choice) must use it to access the center [M]. In an Enterprise center you choose one of three options: no one, all members, or only admins of the Standard center; turning it on at Enterprise level applies it to every center beneath [M]. To turn it off, select "No one" under Security [M].
 
 With Data Security Verification on, a verification code is also needed to see advertising data in Ads Manager [M]. Changing your email or phone number requires a code sent to the current one [M]. If you lose access to the email or phone used to create the center, you cannot reset its password [M].
 
@@ -872,7 +872,7 @@ Sources: F756, F1003, F1019, F1020, F1021, F1022, F1023, F1024, F1045, F1046, F1
 
 ### 2.10 Bulk tools, rules and change history
 
-Once an account holds dozens of campaigns, changing them one at a time is slow and error-prone. TikTok Ads Manager offers four families of tools for working at volume: **bulk** tools (act on many ads or ad groups at once), [**automated rules**](14-glossary.md#automated-rule) (conditions the platform checks for you), **change logs** (a record of who changed what), and the discipline of how much to change at once. This section covers each, with the limits as published by the platform's help pages as of December 2026.
+Once an account holds dozens of campaigns, changing them one at a time is slow and error-prone. TikTok Ads Manager offers four families of tools for working at volume: **bulk** tools (act on many ads or ad groups at once), [**automated rules**](#automated-rules) (conditions the platform checks for you), **change logs** (a record of who changed what), and the discipline of how much to change at once. This section covers each, with the limits as published by the platform's help pages as of December 2026.
 
 #### Bulk import: creating many ads from one file
 A **bulk import** is a way to create many ads by filling in a spreadsheet and uploading it, instead of building each ad in the creation screens. The spreadsheet is a template that the platform generates for your account.
