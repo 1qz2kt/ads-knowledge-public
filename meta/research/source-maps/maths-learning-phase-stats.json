@@ -1,0 +1,278 @@
+{
+ "F1": {
+  "fid": "v1-T01-official-F21-S7",
+  "url": "https://en-gb.facebook.com/business/help/112167992830700",
+  "tier": "M",
+  "src": "official"
+ },
+ "F2": {
+  "fid": "v1-T01-official-F19-S7",
+  "url": "https://en-gb.facebook.com/business/help/112167992830700",
+  "tier": "M",
+  "src": "official"
+ },
+ "F3": {
+  "fid": "v1-T01-official-F20-S7, S8",
+  "url": "https://en-gb.facebook.com/business/help/112167992830700; https://en-gb.facebook.com/business/help/316478108955072",
+  "tier": "M",
+  "src": "official"
+ },
+ "F4": {
+  "fid": "v1-T01-official-F22-S2",
+  "url": "https://en-gb.facebook.com/business/help/269269737396981",
+  "tier": "M",
+  "src": "official"
+ },
+ "F5": {
+  "fid": "v1-T01-official-F23-S2",
+  "url": "https://en-gb.facebook.com/business/help/269269737396981",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "v1-T01-official-F24-S2",
+  "url": "https://en-gb.facebook.com/business/help/269269737396981",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "v1-T01-official-F26-S2",
+  "url": "https://en-gb.facebook.com/business/help/269269737396981",
+  "tier": "M",
+  "src": "official"
+ },
+ "F8": {
+  "fid": "v1-T01-official-F25-S2",
+  "url": "https://en-gb.facebook.com/business/help/269269737396981",
+  "tier": "M",
+  "src": "official"
+ },
+ "F9": {
+  "fid": "official-e92e21-846f16",
+  "url": "https://www.facebook.com/business/help/269269737396981",
+  "tier": "M",
+  "src": "official"
+ },
+ "F10": {
+  "fid": "v1-T01-official-F29-S8",
+  "url": "https://en-gb.facebook.com/business/help/316478108955072",
+  "tier": "M",
+  "src": "official"
+ },
+ "F11": {
+  "fid": "v1-T01-official-F30-S8",
+  "url": "https://en-gb.facebook.com/business/help/316478108955072",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "official-851ff0-124244",
+  "url": "https://www.facebook.com/business/help/316478108955072",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "official-851ff0-0ac712",
+  "url": "https://www.facebook.com/business/help/316478108955072",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "v1-T01-official-F41-S3",
+  "url": "https://www.facebook.com/business/help/942374239243867",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "official-ba1760-16d10d",
+  "url": "https://www.facebook.com/business/help/942374239243867",
+  "tier": "M",
+  "src": "official"
+ },
+ "F16": {
+  "fid": "v1-T01-official-F169-S37",
+  "url": "https://www.facebook.com/business/news/you-dont-beat-the-auction-you-brief-it",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "v1-T01-official-F172-S37",
+  "url": "https://www.facebook.com/business/news/you-dont-beat-the-auction-you-brief-it",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "v1-T01-official-F28-S2, S7",
+  "url": "https://en-gb.facebook.com/business/help/269269737396981; https://en-gb.facebook.com/business/help/112167992830700",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "v1-T01-official-F67-S12",
+  "url": "https://en-gb.facebook.com/business/help/1000688343301256",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "official-afc4cb-fb2b22",
+  "url": "https://www.facebook.com/business/help/112167992830700",
+  "tier": "M",
+  "src": "official"
+ },
+ "F21": {
+  "fid": "v1-T01-official-F35-S7",
+  "url": "https://en-gb.facebook.com/business/help/112167992830700",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "m04-20261215-01",
+  "url": "https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-learning-stage-info/",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F23": {
+  "fid": "m04-20261215-02",
+  "url": "https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-learning-stage-info/",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F24": {
+  "fid": "m04-20261215-03",
+  "url": "https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-learning-stage-info/",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F25": {
+  "fid": "m04-20261215-04",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F26": {
+  "fid": "m04-20261215-05",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F27": {
+  "fid": "m04-20261215-06",
+  "url": "https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F28": {
+  "fid": "v1-T01-engineering-F129-S20",
+  "url": "https://ai.meta.com/blog/ai-ads-performance-efficiency-meta-lattice/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F29": {
+  "fid": "v1-T01-engineering-F47-S6",
+  "url": "https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F30": {
+  "fid": "m04-20261215-07",
+  "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm; https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F31": {
+  "fid": "m04-20261215-08",
+  "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm; https://en.wikipedia.org/wiki/Poisson_distribution",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F32": {
+  "fid": "m04-20261215-09",
+  "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F33": {
+  "fid": "m04-20261215-10",
+  "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc25.htm",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F34": {
+  "fid": "m04-20261215-11",
+  "url": "https://wonder.cdc.gov/wonder/help/ucd.html",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F35": {
+  "fid": "m04-20261215-12",
+  "url": "https://www.cdc.gov/nchs/data/series/sr_02/sr02-198.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F36": {
+  "fid": "m04-20261215-13",
+  "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm; https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F37": {
+  "fid": "m04-20261215-14",
+  "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F38": {
+  "fid": "m04-20261215-15",
+  "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm; https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F39": {
+  "fid": "m04-20261215-16",
+  "url": "https://www.cdc.gov/nchs/data/series/sr_02/sr02-198.pdf; https://en.wikipedia.org/wiki/Poisson_distribution",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F40": {
+  "fid": "m04-20261215-17",
+  "url": "https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm; https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc553.htm; https://en.wikipedia.org/wiki/Taylor_expansions_for_the_moments_of_functions_of_random_variables",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F41": {
+  "fid": "m04-20261215-18",
+  "url": "https://arxiv.org/abs/0710.2024",
+  "tier": "P",
+  "src": "practitioner"
+ },
+ "F42": {
+  "fid": "m04-20261215-19",
+  "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F43": {
+  "fid": "m04-20261215-20",
+  "url": "https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F44": {
+  "fid": "m04-20261215-21",
+  "url": "https://bookdown.org/roback/bookdown-BeyondMLR/ch-poissonreg.html",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F45": {
+  "fid": "v1-T01-official-F170-S37",
+  "url": "https://www.facebook.com/business/news/you-dont-beat-the-auction-you-brief-it",
+  "tier": "M",
+  "src": "official"
+ },
+ "F46": {
+  "fid": "v1-T00-official-F75-S14",
+  "url": "https://en-gb.facebook.com/business/help/762109693832964",
+  "tier": "M",
+  "src": "official"
+ }
+}

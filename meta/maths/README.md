@@ -1,6 +1,6 @@
 # The maths behind Meta's ad delivery
 
-The maths behind Meta's ad delivery, derived step by step from Meta's own pages, engineering posts and papers, with every worked example computed by a script that the checks re-run. Index last updated: 2026-12-15.
+The maths behind Meta's ad delivery, derived step by step from Meta's own pages, engineering posts and papers, with every worked example computed by a script that the checks re-run. Index last updated: 2026-12-16.
 
 These pages sit beside the modules, not in the reading order. A module tells you what a setting does; a maths page asks "how would you write that down as a formula, and what follows from it?". Each one is written for a reader who starts with no maths beyond school arithmetic: symbols are defined in a table before they are used, and every step is shown.
 
@@ -9,7 +9,7 @@ These pages sit beside the modules, not in the reading order. A module tells you
 | Card | Page | What it derives |
 |---|---|---|
 | M-03 | [Auction value, pacing and budget allocation](auction-pacing.md) | How bid, estimated action rate and ad quality combine into total value; what the pricing rule would be and what Meta states about it; how pacing spends a budget over a day and a week; how Advantage+ campaign budget moves money between ad sets |
-| M-04 | Statistics of the learning phase (not yet written) | Why about 50 results in 7 days; what "learning limited" means statistically |
+| M-04 | [Statistics of the learning phase](learning-phase-stats.md) | What a threshold of about 50 results in 7 days means statistically (Meta gives no reason for 50); how precise a count, a rate and a cost per result are at small sizes; forecasting the week's count from its first days; what "Learning limited" can and cannot mean; the trade-off when an edit restarts learning |
 | M-05 | Maths of each bid strategy (not yet written) | The objective and constraint each bid strategy optimises, and the trade-off |
 | M-06 | The ranking stack from Meta's engineering work (not yet written) | Andromeda, GEM, Lattice and sequence learning, and what each changes for an advertiser |
 | M-07 | Attribution and modelled conversions (not yet written) | How credit is assigned and why reported and real conversions differ |
