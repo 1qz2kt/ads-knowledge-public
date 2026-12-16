@@ -494,7 +494,7 @@ Sources: F13, F34, F47.
 - [02 Signals](../02-signals.md): Pixel, Conversions API, matching and de-duplication set-up.
 - [01 System model](../01-system-model.md) and [04 Bidding and budget](../04-bidding-budget.md): how the counted conversions feed learning and bidding.
 - [Statistics of the learning phase](learning-phase-stats.md): why the number of counted results matters.
-- [Lift-test statistics](lift-tests.md) (card M-08) and media mix modelling (card M-09): measuring what ads caused.
+- [Lift-test statistics](lift-tests.md) (card M-08) and [media mix modelling with Robyn](robyn-mmm.md) (card M-09): measuring what ads caused.
 
 ## 8. Sources
 

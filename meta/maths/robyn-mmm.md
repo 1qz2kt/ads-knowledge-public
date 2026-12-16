@@ -1,6 +1,6 @@
 # Media mix modelling with Robyn: how weekly totals become channel effects
 
-Verified on: 2026-12-16 for the facts added for this page (ids starting `m09`); the older facts come from the library's earlier reading (30 November to 5 December 2026) · Robyn read: version 3.12.1 (CRAN, 2025-07-02), code at commit `5915aa9d` of the main branch (27 June 2025) · Review: pending (the writer of this page is not its reviewer) · Every number in the worked examples is computed by [`examples/robyn-mmm.py`](examples/robyn-mmm.py), and its `--check` fails if the page and the script disagree.
+Verified on: 2026-12-16 for the facts added for this page (ids starting `m09`); the older facts come from the library's earlier reading (30 November to 5 December 2026) · Robyn read: version 3.12.1 (CRAN, 2025-07-02), R package code at commit `5915aa9d` of the main branch (27 June 2025); the Python beta differs in places (Step 4) · Review: pending (the writer of this page is not its reviewer) · Every number in the worked examples is computed by [`examples/robyn-mmm.py`](examples/robyn-mmm.py), and its `--check` fails if the page and the script disagree.
 
 This page explains **Robyn**, Meta's open-source tool for **media mix modelling**: which question it answers, what goes into it, what its model does step by step, and how to read what comes out. Formulas and defaults come from Robyn's own code and documents. They are tagged `[E]` because Robyn is Meta's open-source work. Robyn was not installed or run for this page, so nothing here is an observed result `[I]`. The page keeps apart what **Meta states** (`[M]`, `[E]`), what a peer-reviewed paper shows (`[T]`), what a preprint reports (`[P]`) and what **we infer or compute** (`[I]`). The tags are explained in [meta/README.md](../README.md#evidence-tags). Robyn changes between versions: its features page says it was updated in December 2024 on version 3.12.0, older than the code read here `[E]`. Check the version you run `[I]`.
 
@@ -18,7 +18,7 @@ Three kinds of tool answer three different questions `[I]`:
 | Lift test | Did this campaign cause extra results? | A random comparison with a group held back | `lift-tests.md` (card M-08) |
 | Media mix model (MMM) | How much of total sales does each channel explain, and how does each respond to more money? | Totals over time, channel by channel | this page |
 
-Robyn's guide says an MMM uses aggregated data, covers online and offline channels together with price, promotion and season, and can answer questions such as sales and return per channel, how to split a budget and where the next money should go. It contrasts this with multi-touch attribution, which relies on online signals, and says that for some questions an incrementality study or attribution fits better `[E]`. An MMM needs no personal data, cookies or Meta Pixel `[E]`. It reads patterns in totals and never observes who saw which ad, so on its own it shows association, not proof of cause `[I]`.
+Robyn's guide says an MMM uses aggregated data, covers online and offline channels together with price, promotion and season, and can answer questions such as sales and return per channel, how to split a budget and where the next money should go. It contrasts this with multi-touch attribution, which relies on online signals, and says that for some questions an incrementality study or attribution fits better `[E]`. Robyn's homepage says it needs no personal data, cookies or Meta Pixel `[E]`. It reads patterns in totals and never observes who saw which ad, so on its own it shows association, not proof of cause `[I]`.
 
 Sources: F4, F5, F6.
 
@@ -45,7 +45,7 @@ Robyn first reshapes each channel's spend series to allow for both, then fits on
 **Words used on this page.**
 
 - **Channel**: one medium you pay for, such as TV or Meta ads. **Organic** activity: your own unpaid activity, such as a newsletter.
-- **Spend** is money; **exposure** is what it bought: impressions, clicks or gross rating points (GRPs, a measure of TV audience).
+- **Spend** is money; **exposure** is what it bought: impressions, gross rating points (GRPs, a measure of TV audience) or clicks (which Robyn's guide advises against, Step 1).
 - **Dependent variable**: the result the model explains (revenue or conversions). **Independent variable**: anything used to explain it.
 - **Regression**: choosing weights (**coefficients**) so that the weighted inputs add up to the result. **Ridge**: a regression that pulls the weights towards zero to keep them steady.
 - **Adstock**: the carry-over of an ad's effect. **Saturation**: shrinking returns.
@@ -72,7 +72,7 @@ Robyn first reshapes each channel's spend series to allow for both, then fits on
 | *s_t* | Saturated value | 0 to 1 | `[E]` Step 4 |
 | *β* | Coefficient of a variable | result per unit of input | `[E]` Step 2 |
 | *λ* | Ridge penalty | none | `[E]` Step 2 |
-| NRMSE, DECOMP.RSSD, MAPE.LIFT | The three errors | none | `[E]` Step 6 |
+| NRMSE (normalised root mean squared error), DECOMP.RSSD (decomposition root sum of squared distance), MAPE.LIFT (mean absolute percentage error against lift results) | The three errors | none | `[E]` Step 6 |
 
 ## 4. The derivation, step by step
 
@@ -93,30 +93,34 @@ Sources: F16, F17, F18.
 **What goes in** `[E]`:
 
 - the date and the result (revenue or conversions);
-- for paid media, exposure such as impressions, clicks or GRPs where possible, with spend as a last resort, using delivered figures and not planned ones;
+- for paid media, exposure where possible, such as impressions or GRPs, using delivered figures and not planned ones; where no exposure figure exists, spend, as a last resort;
 - organic activity, in its own group;
 - other drivers, such as price and promotions.
 
-The guide also says to allow at least 4 weeks for data collection (time to gather the data, not a length of history `[I]`), to build separate models where brands or units set budgets separately, and to check the data against the media plan and for inputs that move together: "rubbish in, rubbish out" `[E]`.
+On clicks the sources differ. The guide's data collection section says to avoid clicks for digital channels, because they miss view-through conversions (a person sees the ad, does not click and still converts). Its modelling section lists clicks among the exposure metrics, and the features page uses search clicks as an example `[E]`.
 
 Sources: F19, F20, F21.
 
-**Exposure and spend.** Robyn's release notes for version 3.12.0 (19 December 2024) say that exposure measures are now preferred for fitting and converted to money with a **cost per exposure**: total spend divided by total exposure in the modelling window `[E]`. The analyst's guide still describes the older method, a fitted curve between spend and exposure (Michaelis-Menten); the release notes say that fit was deprecated `[E]`. Follow the code and the release notes `[I]`.
+The guide also says to allow at least 4 weeks for data collection (time to gather the data, not a length of history `[I]`), to build separate models where brands or units set budgets separately, and to check the data against the media plan and for inputs that move together: "rubbish in, rubbish out" `[E]`.
 
 Sources: F22, F23, F24.
 
+**Exposure and spend.** Robyn's release notes for version 3.12.0 (19 December 2024) say that exposure measures are now preferred for fitting and converted to money with a **cost per exposure**: total spend divided by total exposure in the modelling window `[E]`. The analyst's guide still describes the older method, a fitted curve between spend and exposure (Michaelis-Menten); the release notes say that fit was deprecated `[E]`. Follow the code and the release notes `[I]`.
+
+Sources: F25, F26, F20.
+
 **Meta's own figures.** The Insights API has an MMM breakdown. It works at ad set level only and cannot be combined with other breakdowns `[M]`.
 
-Sources: F25.
+Sources: F27.
 
 **The modelling window** can be a part of the data (the guide's example: 100 of 208 weeks), while trend, season and holiday terms are worked out from all of it `[E]`.
 
-Sources: F26.
+Sources: F28.
 
 <!-- worked:data-size -->
 **Example 1. How many variables the data can carry** `[I]` (arithmetic on the guide's ratio; the half-year window is an illustrative input, not a benchmark)
 
-A window of half a year is <!--c:win_weeks-->26<!--/c--> weekly rows, or <!--c:win_days-->182<!--/c--> daily rows `[I]`. At one variable per ten rows, weekly data carry about <!--c:vars_weekly-->2.6<!--/c--> variables and daily data about <!--c:vars_daily-->18.2<!--/c--> `[I]`. The other way round, <!--c:media_n-->10<!--/c--> media variables call for at least <!--c:rows_needed-->100<!--/c--> rows, about two years of weekly data, before counting anything else `[I]`.
+A window of half a year is <!--c:win_weeks-->26<!--/c--> weekly rows, or <!--c:win_days-->182<!--/c--> daily rows `[I]`. At one variable per <!--c:rows_per_var-->10<!--/c--> rows, weekly data carry about <!--c:vars_weekly-->2.6<!--/c--> variables and daily data about <!--c:vars_daily-->18.2<!--/c--> `[I]`. The other way round, <!--c:media_n-->10<!--/c--> media variables call for at least <!--c:rows_needed-->100<!--/c--> rows, or <!--c:rows_years-->1.9<!--/c--> years of weekly data, before counting anything else `[I]`.
 
 Sources: F14, F17, F10.
 <!-- /worked:data-size -->
@@ -131,15 +135,15 @@ y_t = β_0 + Σ_media β · s_t + Σ_other β · z_t + error
 
 Here `s_t` is a media channel's value (paid or organic) after adstock and saturation (Steps 3 and 4), and `z_t` is any other driver: trend, season, holiday, price and so on `[I]`.
 
-The fit is a **ridge regression**, made with the glmnet library with its `alpha` set to 0 `[E]`. For that setting, glmnet's authors define the quantity being minimised as `[T]` (Friedman, Hastie and Tibshirani, *Journal of Statistical Software*, 2010):
+The fit is a **ridge regression**, made with the glmnet library with its `alpha` set to 0 `[E]`. (glmnet's `alpha`, the mix between ridge and lasso, is not the saturation alpha of Step 4.) For that setting, glmnet's authors define the quantity being minimised as `[T]` (Friedman, Hastie and Tibshirani, *Journal of Statistical Software*, 2010):
 
 ```
 (1 / 2N) · Σ_t (y_t − β_0 − Σ β · x_t)²  +  (λ / 2) · Σ β²
 ```
 
-The first part rewards a close fit to the *N* periods; the second charges for large coefficients. Ridge shrinks the coefficients of correlated predictors towards each other `[T]`. Media spends often rise and fall together, which is why a penalty helps `[I]`. The Robyn paper says ridge was preferred to lasso (another penalised regression) because ridge does not drop variables, on the premise that every media activity has some effect `[E]`.
+Here `x_t` stands for any input after reshaping (the `s_t` and `z_t` above), not raw spend `[I]`. The first part rewards a close fit to the *N* periods; the second charges for large coefficients. Ridge shrinks the coefficients of correlated predictors towards each other `[T]`. Media spends often rise and fall together, which is why a penalty helps `[I]`. The Robyn paper says ridge was preferred to lasso (another penalised regression) because ridge does not drop variables, on the premise that every media activity has some effect `[E]`.
 
-Sources: F27, F28, F29.
+Sources: F29, F30, F31.
 
 **The penalty λ is searched too.** Robyn maps a number between 0 and 1 onto a range whose top is 0.1 times the top of a glmnet-style sequence of penalties and whose bottom is 0.0001 times that `[E]`. The analyst's guide still says Robyn takes `lambda.1se` and lets you adjust `lambda_control`; the code says that input was deprecated in version 3.6.0 `[E]`.
 
@@ -147,7 +151,7 @@ Sources: F27, F28, F29.
 
 **Shares.** Each variable's contribution is its coefficient times its reshaped value. A paid channel's **effect share** is its part of the paid channels' total `[E]`.
 
-Sources: F27, F30, F31, F32, F33, F34.
+Sources: F29, F32, F33, F34, F35, F36.
 
 <!-- worked:ridge-twins -->
 **Example 2. Two channels that always move together** `[I]` (illustrative input, not a benchmark)
@@ -164,7 +168,7 @@ Suppose two channels are spent identically every period, so the data cannot tell
 
 The first row is the value approached as the penalty goes to zero: then any split that adds up to the slope fits equally well. The penalty picks the even split and shrinks it `[I]`. Ridge gives a steady answer here, not a true one: if one channel did all the work, these data could not show it `[I]`. That is what experiments are for (Step 7). The penalty values are for the illustration, not values Robyn would use `[I]`.
 
-Sources: F28.
+Sources: F30.
 <!-- /worked:ridge-twins -->
 
 ### Step 3. Carry-over: adstock
@@ -182,10 +186,12 @@ Robyn's features page writes it as the raw media of a period plus a rate times t
 
 The code allows theta from 0 to below 1 `[E]`. The docs give ranges they call anecdotal for weekly data: TV 0.3 to 0.8; out-of-home, print and radio 0.1 to 0.4; digital 0.0 to 0.3 `[E]`. Robyn's demo script uses these ranges for its channels `[E]`.
 
-Sources: F7, F35, F36, F37, F38, F39.
+Those ranges are weekly. The demo script converts between weekly and daily rates with a power of 1/7 `[E]`: daily theta is roughly weekly theta to that power, so a weekly theta of <!--c:theta_w-->0.3<!--/c--> corresponds to a daily theta of <!--c:theta_d-->0.84<!--/c--> `[I]`. The script's own sentence names the direction of its example the other way round `[I]`.
+
+Sources: F7, F37, F38, F39, F40, F41, F42.
 
 <!-- worked:geometric -->
-**Example 3. Geometric carry-over** `[I]` (inputs from Robyn's own code documentation: one pulse of <!--c:pulse_in-->100<!--/c--> with theta <!--c:pulse_theta-->0.7<!--/c-->, and five steady periods with theta <!--c:ser_theta-->0.5<!--/c-->)
+**Example 3. Geometric carry-over** `[I]` (inputs from Robyn's own code documentation: one pulse of <!--c:pulse_in-->100<!--/c--> with theta <!--c:pulse_theta-->0.7<!--/c-->, and <!--c:ser_n-->5<!--/c--> steady periods with theta <!--c:ser_theta-->0.5<!--/c-->)
 
 <!--table:geo-->
 | Period | 1 | 2 | 3 | 4 | 5 |
@@ -206,10 +212,10 @@ The steady series adds up to <!--c:ser_sum_out-->806.25<!--/c--> from <!--c:ser_
 | Digital | 0.0 to 0.3 | 1.00 to 1.43 | 0.00 to 0.58 |
 <!--/table-->
 
-Sources: F40, F41, F35, F38.
+Sources: F43, F44, F37, F40.
 <!-- /worked:geometric -->
 
-**Weibull** has two settings, shape and scale, and comes in two versions `[E]`:
+**Weibull** is a family of curves set by a shape and a scale; Robyn uses it only to draw how an effect fades or builds `[I]`. It has two settings, shape and scale, and comes in two versions `[E]`:
 
 - The scale setting is first turned into a number of periods, *λ_w*: the point that far, as a fraction, between the first and last period of the data series, rounded. If shape or scale is 0, there is no carry-over `[E]`.
 - **CDF version**: the share kept at each later step is one minus the Weibull cumulative distribution at that step, and the weight is the running product of those shares, starting at 1 `[E]`.
@@ -227,12 +233,14 @@ a_t = Σ_{j = 0 … t−1} x_{t−j} · w_j
 
 The first line is our reading of R's default quantile rule `[I]`.
 
-The docs recommend: CDF shape 0.0001 to 2; PDF shape 0.0001 to 10 (2.0001 to 10 if only a strong delayed peak is wanted); scale 0 to 0.1 for both. For the PDF version, a shape above 1 puts the peak after the first period, shape 1 is plain exponential decay, and a shape below 1 peaks at once; it needs more search iterations. The code itself allows shape 0 to below 20 and scale 0 to 1. A comment in the demo script labels the CDF version as to be deprecated `[E]`.
+The docs recommend: CDF shape 0.0001 to 2; PDF shape 0.0001 to 10 (2.0001 to 10 if only a strong delayed peak is wanted); scale 0 to 0.1 for both. For the PDF curve the docs say a shape above 1 puts the peak after x = 0, shape 1 is plain exponential decay and a shape below 1 peaks at x = 0; it needs more search iterations. The code itself allows shape 0 to below 20 and scale 0 to 1. A comment in the demo script labels the CDF version as to be deprecated `[E]`. The demo script strongly recommends the PDF version when calibrating, and the features page recommends it for products with a longer conversion window `[E]`.
 
-Sources: F42, F43, F44, F45, F37, F46.
+Robyn reads the PDF curve only at periods 1, 2 and so on, so the first weight is the density at 1. A shape above 1 therefore *can* put the peak after the first period; whether it does also depends on the scale. For example, shape <!--c:pk_shape-->1.5<!--/c--> with scale <!--c:pk_scale-->0.01<!--/c--> on <!--c:len_a-->104<!--/c--> weeks of data (a scale of <!--c:pk_lam-->2<!--/c--> periods) still peaks in period <!--c:pk_peak_week-->1<!--/c--> `[I]`.
+
+Sources: F45, F46, F47, F48, F39, F49, F50, F51.
 
 <!-- worked:weibull -->
-**Example 4. The two Weibull versions** `[I]` (inputs from Robyn's code documentation: five periods of <!--c:pulse_in-->100<!--/c--> with shape <!--c:wb_shape-->0.5<!--/c--> and scale <!--c:wb_scale-->0.5<!--/c-->, which here is <!--c:wb_periods-->3<!--/c--> periods)
+**Example 4. The two Weibull versions** `[I]` (inputs from Robyn's code documentation: <!--c:ser_n-->5<!--/c--> periods of <!--c:ser_in-->100<!--/c--> with shape <!--c:wb_shape-->0.5<!--/c--> and scale <!--c:wb_scale-->0.5<!--/c-->, which here is <!--c:wb_periods-->3<!--/c--> periods)
 
 <!--table:weibull-->
 | Period (lag) | 1 (0) | 2 (1) | 3 (2) | 4 (3) | 5 (4) |
@@ -246,7 +254,7 @@ Sources: F42, F43, F44, F45, F37, F46.
 
 With a shape below one, both fade from the start. The PDF version's last weight is zero because the rescaling sets the smallest weight in the series to zero, so on a short series the tail is cut off `[I]`.
 
-A delayed effect: one pulse, PDF version with shape <!--c:lag_shape-->3<!--/c--> and scale <!--c:lag_scale-->0.5<!--/c--> (illustrative input, not a benchmark):
+A delayed effect: one pulse, PDF version with shape <!--c:lag_shape-->3<!--/c--> and scale <!--c:lag_scale-->0.5<!--/c--> (illustrative input, not a benchmark). Scale <!--c:lag_scale-->0.5<!--/c--> is <!--c:scale_times-->5<!--/c--> times the docs' upper bound of <!--c:scale_max-->0.1<!--/c-->; it is used so that a table of <!--c:ser_n-->5<!--/c--> periods can show the delay `[I]`:
 
 <!--table:lag-->
 | Period | 1 | 2 | 3 | 4 | 5 |
@@ -259,7 +267,7 @@ The effect is strongest in period <!--c:lag_peak_week-->3<!--/c-->, not in the p
 
 The same scale setting means a different number of periods on a longer data set: scale <!--c:scale_frac-->0.1<!--/c--> is <!--c:lam_a-->11<!--/c--> periods on <!--c:len_a-->104<!--/c--> weeks of data and <!--c:lam_b-->22<!--/c--> periods on <!--c:len_b-->208<!--/c--> weeks `[I]`.
 
-Sources: F40, F42, F43, F44.
+Sources: F43, F45, F46, F47, F48.
 <!-- /worked:weibull -->
 
 ### Step 4. Shrinking returns: the Hill curve
@@ -271,13 +279,17 @@ I = γ · max(a over the modelling window)
 s = a^α / (a^α + I^α)
 ```
 
+Up to R version 3.11.1 the half-way point was instead `min + γ · (max − min)`, and the Python beta still computes it that way `[E]`. The two rules agree only when the smallest adstocked value is zero `[I]`.
+
+Sources: F52, F53, F54.
+
 When the value *a* equals *I*, the result is one half. **Alpha** sets the shape: larger values give an S shape (slow, then steep, then flat), smaller values a C shape that flattens from the start. **Gamma** sets where the half-way point sits, as a share of the largest adstocked value `[E]`.
 
 The features page recommends alpha 0.5 to 3 and gamma 0.3 to 1; a comment in the demo script gives gamma 0.01 to 1, so two Robyn sources differ. The code allows alpha above 0 and below 10, and gamma above 0 up to 1 `[E]`.
 
 Adstock is computed on the whole data series; saturation uses the modelling window only `[E]`. Robyn also splits the saturated value in two: the Hill value of the carried-over amount alone (same half-way point), and the rest, counted as the immediate effect `[E]`.
 
-Sources: F47, F48, F49, F37, F50.
+Sources: F52, F55, F56, F39, F57.
 
 <!-- worked:saturation -->
 **Example 5. Saturation at given points** `[I]`
@@ -301,26 +313,26 @@ The same half-way point with other alphas (illustrative spend points, not a benc
 | 3 | 0.015 | 0.111 | 0.500 | 0.889 |
 <!--/table-->
 
-Gamma is a share of the largest value in the window, so one unusually large week moves the curve `[I]`. If that largest value doubles from <!--c:a_max-->200<!--/c--> to <!--c:a_max2-->400<!--/c--> at the same gamma, the half-way point moves from <!--c:a_infl-->100<!--/c--> to <!--c:a_infl2-->200<!--/c-->, and (with alpha two) the saturated value at the old half-way point falls from <!--c:a_before-->0.500<!--/c--> to <!--c:a_after-->0.200<!--/c--> `[I]`.
+Gamma is a share of the largest value in the window, so one unusually large week moves the curve `[I]`. If that largest value doubles from <!--c:a_max-->200<!--/c--> to <!--c:a_max2-->400<!--/c--> at the same gamma, the half-way point moves from <!--c:a_infl-->100<!--/c--> to <!--c:a_infl2-->200<!--/c-->, and (with alpha <!--c:alpha_ex-->2<!--/c-->) the saturated value at the old half-way point falls from <!--c:a_before-->0.500<!--/c--> to <!--c:a_after-->0.200<!--/c--> `[I]`.
 
-Sources: F40, F47, F48.
+Sources: F43, F52, F55.
 <!-- /worked:saturation -->
 
 ### Step 5. Trend, season and holidays
 
-Robyn uses **Prophet**, a time-series tool also from Meta, to split out the parts of sales that follow the calendar. The parts you list (trend, season, monthly, weekday, holiday) join the regression as extra inputs `[E]`. The optional monthly term repeats every 30.5 days with Fourier order 5 (a setting for how wiggly the repeating shape may be), daily seasonality is off, and text-like context variables enter as extra inputs `[E]`. Holidays are those of one country you choose `[E]`.
+Robyn uses **Prophet**, a time-series tool also from Meta, to split out the parts of sales that follow the calendar. The parts you list (trend, season, monthly, weekday, holiday) join the regression as extra inputs `[E]`. The weekday part is usable only with daily data `[E]`. The optional monthly term repeats every 30.5 days with Fourier order 5 (a setting for how wiggly the repeating shape may be) and daily seasonality is off `[E]`. A text-like (factor) variable is split into one yes/no column per value, those columns are fitted inside Prophet, and their effects are added back into one numeric input `[E]`. Holidays are those of one country you choose `[E]`.
 
 The docs call the **baseline** the variables you cannot steer: trend, season, holidays, outside variables and the base level. Paid, organic, price and promotion variables count as steerable `[E]`.
 
-Sources: F51, F52, F53, F21.
+Sources: F58, F59, F60, F61, F62, F24.
 
 ### Step 6. Searching the settings and measuring error
 
 With geometric adstock each media channel has three settings (theta, alpha, gamma); with Weibull it has four (shape, scale, alpha, gamma). On top come the ridge penalty and train_size (the share of the data used for training in time-series validation). With <!--c:media_n-->10<!--/c--> media variables the docs count <!--c:hyp_geo-->32<!--/c--> settings with geometric adstock and <!--c:hyp_wb-->42<!--/c--> with Weibull `[E]`.
 
-Nobody knows these in advance. Robyn lets **Nevergrad**, a search library, try them: it proposes values inside the bounds you give, the ridge model is fitted, the errors are measured, and the next proposals are informed by the results `[E]` `[I]`. The defaults of `robyn_run` are the `TwoPointsDE` optimiser, 2000 iterations, 5 trials (independent repeats), seed 123, equal weights on the errors and no time-series validation `[E]`. The code warns below 2000 iterations or 5 trials, and with calibration data below 2000 iterations or 10 trials `[E]`.
+Nobody knows these in advance. Robyn lets **Nevergrad**, a search library, try them: it proposes values inside the bounds you give, the ridge model is fitted and the errors are measured `[E]`. The next proposals are informed by those results `[I]`. The defaults of `robyn_run` are the `TwoPointsDE` optimiser, 2000 iterations, 5 trials (independent repeats), seed 123, equal weights on the errors and no time-series validation `[E]`. The code warns below 2000 iterations or 5 trials, and with calibration data below 2000 iterations or 10 trials `[E]`.
 
-Sources: F54, F8, F55.
+Sources: F63, F8, F64.
 
 The errors it trades off:
 
@@ -332,9 +344,9 @@ The errors it trades off:
 
 DECOMP.RSSD is unusual: it favours models that give channels effects roughly in line with their spend. Robyn's docs call it the business error, note that it is controversial, and give this example: with two channels taking 90% and 10% of spend, a model that gives them 10% and 90% of the contribution is implausible, and 70% and 30% more plausible `[E]`. It is a choice about which models to believe, not a measurement: a channel that really is far stronger than its spend share suggests is marked down `[I]`.
 
-With time-series validation on, the data are split in time into train, validation and test parts and the validation error is the objective; otherwise it is the training error on all the data `[E]`.
+With time-series validation on, the data are split in time into train, validation and test parts and the validation error is the objective; otherwise it is the training error on all the data `[E]`. When an existing model is refreshed with new data (`robyn_refresh`), NRMSE covers only the new period, and DECOMP.RSSD changes meaning: it pulls effect shares towards the new period's spend shares and also compares the old and new baselines `[E]`.
 
-Sources: F56, F57, F58, F59, F60.
+Sources: F65, F66, F67, F68, F69, F70.
 
 <!-- worked:errors -->
 **Example 6. The two errors by hand** `[I]` (illustrative inputs, not a benchmark)
@@ -361,7 +373,7 @@ DECOMP.RSSD for the docs' spend split and three possible answers (the third is o
 
 Even after the penalty, the model that writes off the small channel scores better here than the middle one, because that channel had little spend to begin with `[I]`. A low DECOMP.RSSD is therefore not proof that a split is right `[I]`.
 
-Sources: F56, F57, F59.
+Sources: F65, F66, F68.
 <!-- /worked:errors -->
 
 ### Step 7. Calibration with experiment results
@@ -370,16 +382,16 @@ An MMM can fit the history well and still give a channel's effect to another one
 
 - Each study is a row with `channel`, `liftStartDate`, `liftEndDate`, `liftAbs` (the extra result the test measured), `spend`, `confidence`, `metric` and `calibration_scope` (immediate or total).
 - A study must lie inside the modelling window and measure the dependent variable. Robyn warns if its spend differs from the data by more than 10% or its confidence is below 0.8.
-- For each study, Robyn takes the model's effect for that channel over the study dates, scales it to the study's length and compares it with the measured lift. In "immediate" scope, what carried over from spend before the study is removed first. The demo script recommends "immediate" for lift experiments.
+- For each study, Robyn takes the model's effect for that channel over the study dates, scales it to the study's length and compares it with the measured lift. In "immediate" scope, what carried over from spend before the study is removed first. The demo script recommends "immediate" for lift experiments, and Weibull PDF adstock when calibrating.
 - The estimate must match the spend in the data. The demo's example: a channel usually spends USD 100K a week and the experimental holdout is 70%; enter the estimate for the USD 30K, not the USD 70K.
 
-Robyn's guide recommends calibrating with Meta Conversion Lift or GeoLift, run regularly, and says Robyn takes only point estimates, since an experiment measures one period and not the whole window `[E]`.
+Robyn's guide recommends calibrating with Meta Conversion Lift or GeoLift, run regularly, and says Robyn takes only point estimates (one number, no range), since an experiment measures one period and not the whole window `[E]`.
 
-Sources: F61, F58, F62, F63, F64.
+Sources: F71, F67, F72, F50, F73.
 
 **Does calibration help?** The features page reports a simulation by winners of a 2022 Robyn hackathon in which calibrated models came closer to the true ROAS than uncalibrated ones; it points to an outside blog post, which was not read for this page `[E]`. The docs also cite research finding that a common MMM cannot reliably identify saturation parameters, and describe a beta **curve calibrator**, `robyn_calibrate()`, for the saturation curve `[E]`.
 
-Sources: F65, F66, F67.
+Sources: F74, F75, F76.
 
 <!-- worked:calibration -->
 **Example 7. The calibration error** `[I]` (the two measured lifts come from the example table in Robyn's demo script; the model's figures are illustrative, not a benchmark)
@@ -393,14 +405,14 @@ Sources: F65, F66, F67.
 
 MAPE.LIFT is the average of the two errors: <!--c:mape-->17.5%<!--/c--> `[I]`.
 
-Sources: F62, F58.
+Sources: F72, F67.
 <!-- /worked:calibration -->
 
 ### Step 8. The Pareto front and choosing a model
 
 No single model is usually best on every error. Robyn narrows thousands of trial models down like this `[E]`:
 
-1. **Candidates.** It keeps models whose NRMSE and DECOMP.RSSD are at or below their 90th percentiles and, when calibrating, whose calibration error is at or below the `calibration_constraint` quantile (default 0.1).
+1. **Candidates.** It keeps models whose NRMSE and DECOMP.RSSD are at or below their 90th percentiles and, when calibrating, whose calibration error is at or below the `calibration_constraint` quantile (default 0.1). The 90th percentile is the value that 90% of models are at or below; the 0.1 quantile keeps the 10% of models closest to the experiments `[I]`.
 2. **Fronts.** The first front holds the models that no other candidate beats on both NRMSE and DECOMP.RSSD. Remove it, and the best of the rest form the second front, and so on.
 3. **How many.** With `pareto_fronts = "auto"`, fronts are taken until they hold at least 100 models. The guide says the default output is three fronts; the code says "auto".
 4. **Groups.** The kept models are grouped by how similar their settings are (k-means), into 3 to 10 groups. In each group the model with the smallest **error score** (a weighted length of the errors, each rescaled to 0 to 1, equal weights) is marked. The features page says 1 to 20 groups and a 5% cut-off; the code uses 3 to 10 and a `wss_var` of 0.06.
@@ -409,10 +421,10 @@ With calibration, the search optimises all three errors, but in the code read th
 
 **You choose.** The guide says statistical fit is only a tie-breaker `[E]`. Look at whether the shares and curves make sense and agree with what experiments showed `[I]`.
 
-Sources: F68, F69, F70, F71, F72, F64, F9.
+Sources: F77, F78, F79, F80, F81, F73, F9.
 
 <!-- worked:pareto -->
-**Example 8. Seven candidate models** `[I]` (illustrative values, not a benchmark; no calibration, and the percentile filter is left out)
+**Example 8. Candidate models** (<!--c:cand_n-->7<!--/c--> of them) `[I]` (illustrative values, not a benchmark; no calibration, and the percentile filter is left out)
 
 <!--table:pareto-->
 | Model | NRMSE | DECOMP.RSSD | Front | Error score |
@@ -426,9 +438,9 @@ Sources: F68, F69, F70, F71, F72, F64, F9.
 | G | 0.22 | 0.25 | 3 | 0.414 |
 <!--/table-->
 
-The first front holds models <!--c:front1-->A, B, C, D<!--/c-->: none of them is beaten on both errors. A fits best and has the split furthest from spend; D is the reverse. Treating all seven as one group, the model marked would be <!--c:winner-->C<!--/c-->, which has the smallest error score `[I]`.
+The first front holds models <!--c:front1-->A, B, C, D<!--/c-->: none of them is beaten on both errors. A fits best and has the split furthest from spend; D is the reverse. Treating all <!--c:cand_n-->7<!--/c--> as one group, the model marked would be <!--c:winner-->C<!--/c-->, which has the smallest error score `[I]`.
 
-Sources: F68, F71.
+Sources: F77, F80.
 <!-- /worked:pareto -->
 
 ### Step 9. Reading the outputs
@@ -448,17 +460,17 @@ Sources: F68, F71.
 
 Sources: F11.
 
-**Return figures.** The one-pager's caption gives a total ROAS: the paid channels' response divided by their spend over the modelling window (total CPA is the reverse) `[E]`. The guide defines a channel's ROI as its incremental revenue divided by its spend `[E]`. The R² that Robyn prints is the adjusted one `[E]`; the guide's rule of thumb is below 0.8 not ideal, 0.8 to 0.9 acceptable, above 0.9 ideal `[E]`. A high R² says the line follows the history. It does not say the split between channels is right `[I]`.
+**Return figures.** The one-pager's caption gives a total ROAS: the paid channels' response divided by their spend over the modelling window (total CPA is the reverse) `[E]`. The guide defines a channel's ROI as its incremental revenue divided by its spend `[E]`. R² is the share of the period-to-period ups and downs that the model reproduces `[I]`. The one Robyn prints is adjusted, that is, lowered for extra inputs `[E]`; the guide's rule of thumb is below 0.8 not ideal, 0.8 to 0.9 acceptable, above 0.9 ideal `[E]`. A high R² says the line follows the history. It does not say the split between channels is right `[I]`.
 
-Sources: F73, F74, F75, F76.
+Sources: F82, F83, F84, F85.
 
-**The interval.** For each cluster, the ROAS or CPA values of its models are resampled 1000 times; the interval drawn is the cluster mean plus or minus the 97.5% t value times the bootstrap standard error times the square root of the number of models `[E]`. As written, the square root undoes the narrowing that more models would bring, so the interval mostly shows how much the models in the cluster disagree. It does not say how far any of them is from the truth `[I]`.
+**The interval.** For each cluster, the ROAS or CPA values of its models are resampled 1000 times; the interval drawn is the cluster mean plus or minus the 97.5% t value times the bootstrap standard error times the square root of the number of models `[E]`. Robyn titles it a bootstrapped 95% CI, and a lower end at or below zero is shown as zero `[E]`. The t value is the multiplier for a 95% two-sided interval, about two unless there are very few models, and the standard error here is the spread of the resampled means `[I]`. As written, the square root undoes the narrowing that more models would bring, so the interval mostly shows how much the models in the cluster disagree. It does not say how far any of them is from the truth `[I]`.
 
-Sources: F77.
+Sources: F86, F87, F88.
 
 **Response curves.** For one channel, the response is its coefficient times the Hill value of the spend per period plus the channel's average carry-over, using that model's half-way point. The **marginal** response is the response at spend plus 1 minus the response at spend `[E]`.
 
-Sources: F78.
+Sources: F89.
 
 <!-- worked:response-curve -->
 **Example 9. Reading a response curve** `[I]` (illustrative channel A, not a benchmark)
@@ -479,7 +491,7 @@ Coefficient <!--c:cha_coef-->1,000<!--/c-->, alpha <!--c:cha_alpha-->2<!--/c-->,
 - The marginal response rises at first and then falls: the S shape `[I]`.
 - The last column is the response gained over zero spend, divided by the spend. At the highest spend shown it is well above the marginal response. A decision about the next unit of money needs the marginal one `[I]`.
 
-Sources: F78, F47.
+Sources: F89, F52.
 <!-- /worked:response-curve -->
 
 ### Step 10. The budget allocator
@@ -493,7 +505,11 @@ The allocator takes one chosen model and searches for a better split `[E]`:
 
 At the best split, channels that no bound is holding have about the same marginal response: otherwise moving money from the lower one to the higher one would add response `[I]`.
 
-Sources: F12, F79, F80, F81.
+Sources: F12, F90, F91, F92.
+
+The allocator runs only after you have chosen a model. The paper warns that senior managers may push for a preferred channel, and says Robyn keeps the choice of model separate from the budget advice to reduce that risk, though the pressure may still be hard to resist `[E]`.
+
+Sources: F93.
 
 <!-- worked:allocator -->
 **Example 10. Moving a budget between two channels** `[I]` (illustrative channels, not a benchmark; solved by trying splits in small steps, not with Robyn's solver)
@@ -514,34 +530,34 @@ Channel A is the one above. Channel B has coefficient <!--c:chb_coef-->800<!--/c
 
 These gains are what the model predicts, not what anyone measured. The curves come from past spend, so a split far from it is an extrapolation `[I]`.
 
-Sources: F12, F78, F81.
+Sources: F12, F89, F92.
 <!-- /worked:allocator -->
 
 ## 5. What Meta states, what is standard theory, and what is not stated
 
 ### 5.1 What Meta states (`[M]`, `[E]`)
 
-- Robyn's README describes it as an experimental, semi-automated, open-source package from Meta Marketing Science, built for granular data with many inputs and suited to digital and direct-response advertisers with rich data `[M]`.
-- It is MIT licensed, installs from CRAN and needs the Python library Nevergrad; a Python interface is in beta and needs the R package `[M]`.
+- Robyn's README describes it as an experimental, semi-automated, open-source package from Meta Marketing Science, built for granular data with many inputs and suited to digital and direct-response advertisers with rich data `[E]`.
+- It is MIT licensed, installs from CRAN and needs the Python library Nevergrad. There is a native Python beta, translated from R version 3.11.1 with AI tools, which needs R and the glmnet package, and a separate Python wrapper that needs the Robyn R package `[E]`.
 - The model's parts, settings, defaults, outputs and data rules used on this page `[E]`.
 
-Sources: F82, F83, F7.
+Sources: F94, F95, F96, F7.
 
 ### 5.2 Standard theory (`[T]`)
 
 The ridge objective and its effect on correlated predictors. The adstock and saturation formulas are quoted from Robyn's code, not derived from a textbook `[I]`.
 
-Sources: F28.
+Sources: F30.
 
 ### 5.3 Limits stated by Robyn's authors, and one preprint
 
 - The paper says observational estimates can often mislead: activity bias (people who are online more both see more ads and buy more `[I]`), activities that move together, missing drivers and ads timed to demand can distort effects, and identification remains a major challenge `[E]`.
-- It says relying on calibration is itself a limitation; Robyn does not yet support instrumental variables, difference-in-differences or synthetic control (other ways of isolating cause `[I]`), does not use panel data, and models media rather than the whole marketing mix; managers may press for particular results `[E]`.
+- It says relying on calibration is itself a limitation; Robyn does not yet support instrumental variables, difference-in-differences or synthetic control (other ways of isolating cause `[I]`), does not use panel data, and models media rather than the whole marketing mix `[E]`.
 - It reports company stories but no accuracy benchmark of Robyn against experiments or simulations `[E]`.
 - The docs say the model refresh feature is not yet thoroughly tested and may be unstable `[E]`.
 - A preprint finds that in marketing mix models, curved response and effectiveness that changes over time often cannot be told apart, that fit and prediction on held-back data need not reveal which is right, and that experiments which deliberately vary spend can separate them `[P]`.
 
-Sources: F84, F85, F86, F66, F87.
+Sources: F97, F98, F99, F75, F100.
 
 ### 5.4 What is not stated
 
@@ -573,7 +589,7 @@ We also found no Meta business or Help page that adds method detail; that search
 
 Fact numbers resolve through [`../research/source-maps/maths-robyn-mmm.json`](../research/source-maps/maths-robyn-mmm.json) to `meta/research/facts.jsonl`.
 
-- Robyn repository `facebookexperimental/Robyn`, main branch at commit `5915aa9d` (27 June 2025): the R code (transformation, model, inputs, checks, pareto, clusters, calibration, allocator, plots, auxiliary), the demo script, and the source files of the features page and analyst's guide; the README.
+- Robyn repository `facebookexperimental/Robyn`, main branch at commit `5915aa9d` (27 June 2025): the R code (transformation, model, inputs, checks, pareto, clusters, calibration, allocator, plots, auxiliary), the demo script, and the source files of the features page and analyst's guide; the README; the Python beta's saturation code; and, for one comparison, the R transformation code at version 3.11.1.
 - Robyn release notes v3.12.0 (19 December 2024) and the CRAN package page (version 3.12.1, 2025-07-02).
 - Runge, Skokan, Zhou and Pauwels, "Packaging Up Media Mix Modeling: An Introduction to Robyn's Open-Source Approach", arXiv 2403.14674 (version of 23 January 2025).
 - Friedman, Hastie and Tibshirani, "Regularization Paths for Generalized Linear Models via Coordinate Descent", *Journal of Statistical Software* 33(1), 2010.

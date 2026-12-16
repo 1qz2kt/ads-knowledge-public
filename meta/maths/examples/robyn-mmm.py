@@ -41,9 +41,11 @@ RSQ_ROWS_PER_VAR = 10                  # checks.R: check_datadim(rel = 10)
 # ---- inputs: illustrative (not benchmarks) -------------------------------------------------------------------
 PULSE = [100, 0, 0, 0, 0]
 LAG_SHAPE, LAG_SCALE = 3, 0.5
+PEAK_SHAPE, PEAK_SCALE = 1.5, 0.01       # inside the documented ranges; used to test where the PDF peak falls
 SCALE_FRACTION, LENGTHS = 0.1, (104, 208)   # two data lengths in weeks; 208 is Robyn's sample data set
 HILL_POINTS = [25, 50, 100, 200]
 HILL_GAMMA, HILL_MAX = 0.5, 200
+HILL_ALPHA_EX = 2
 TWIN_LAMBDAS = [0, 0.5, 2]
 TWIN_SLOPE = 2
 ACTUAL = [100, 120, 140, 160]
@@ -60,6 +62,8 @@ CURVE_SPEND = [0, 40, 80, 120, 160]
 BOUNDS_DEFAULT = (0.5, 2.0)            # allocator.R: max_response channel_constr_low and _up
 CONSTR_MULTIPLIER = 3                  # allocator.R: channel_constr_multiplier
 MEDIA_EXAMPLE = 10                     # features.mdx: 10 media variables
+DOC_SCALE_MAX = 0.1                    # features.mdx: recommended upper bound of the Weibull scale setting
+DOC_DIGITAL_THETA = 0.3                # features.mdx: upper end of the digital theta range (weekly data)
 WINDOW_WEEKS = 26                      # half a year
 
 
@@ -104,6 +108,12 @@ def weibull_weights(n, shape, scale, kind):
     if hi == lo:
         return [1.0] + [0.0] * (n - 1)
     return [(v - lo) / (hi - lo) for v in d]
+
+
+def peak_lag(n, shape, scale):
+    """The lag (0 = the period of the spend) with the largest Weibull PDF weight."""
+    w = weibull_weights(n, shape, scale, "pdf")
+    return w.index(max(w))
 
 
 def convolve(x, w):
@@ -211,6 +221,9 @@ def compute():
     series = adstock_geometric(DOC_SERIES, DOC_SERIES_THETA)
     V["pulse_in"], V["pulse_theta"] = f(PULSE[0]), f(DOC_PULSE_THETA, 1)
     V["ser_theta"] = f(DOC_SERIES_THETA, 1)
+    V["ser_in"], V["ser_n"] = f(DOC_SERIES[0]), str(len(DOC_SERIES))
+    V["theta_w"] = f(DOC_DIGITAL_THETA, 1)
+    V["theta_d"] = f(DOC_DIGITAL_THETA ** (1 / 7), 2)
     T["geo"] = table(["Period", "1", "2", "3", "4", "5"], [
         ["One pulse of spend"] + [f(v) for v in PULSE],
         [f"Carried with theta {DOC_PULSE_THETA}"] + [f(v, 1) for v in pulse],
@@ -248,6 +261,10 @@ def compute():
         ["One pulse of spend"] + [f(v) for v in PULSE],
         [f"PDF adstocked, shape {LAG_SHAPE}, scale {LAG_SCALE}"] + [f(v, 1) for v in convolve(PULSE, lag_w)],
     ])
+    V["scale_max"], V["scale_times"] = f(DOC_SCALE_MAX, 1), f(LAG_SCALE / DOC_SCALE_MAX)
+    V["pk_shape"], V["pk_scale"] = f(PEAK_SHAPE, 1), f(PEAK_SCALE, 2)
+    V["pk_lam"] = f(scale_periods(LENGTHS[0], PEAK_SCALE))
+    V["pk_peak_week"] = str(peak_lag(LENGTHS[0], PEAK_SHAPE, PEAK_SCALE) + 1)
     V["scale_frac"] = f(SCALE_FRACTION, 1)
     V["len_a"], V["len_b"] = f(LENGTHS[0]), f(LENGTHS[1])
     V["lam_a"] = f(scale_periods(LENGTHS[0], SCALE_FRACTION))
@@ -261,13 +278,14 @@ def compute():
     T["hill_doc"] = table(["Adstocked spend"] + [f(x) for x in DOC_HILL_X], [
         ["Saturated value"] + [f(hill(x, alpha, infl), 3) for x in DOC_HILL_X]])
     infl2 = inflexion(HILL_MAX, HILL_GAMMA)
-    V["a_gamma"], V["a_max"], V["a_infl"] = f(HILL_GAMMA, 1), f(HILL_MAX), f(infl2)
+    V["a_max"], V["a_infl"] = f(HILL_MAX), f(infl2)
     T["hill_alpha"] = table(["alpha"] + [f"at {x}" for x in HILL_POINTS],
                             [[str(a)] + [f(hill(x, a, infl2), 3) for x in HILL_POINTS] for a in ALPHAS])
     half_max = inflexion(HILL_MAX * 2, HILL_GAMMA)
     V["a_max2"], V["a_infl2"] = f(HILL_MAX * 2), f(half_max)
-    V["a_before"] = f(hill(100, 2, infl2), 3)
-    V["a_after"] = f(hill(100, 2, half_max), 3)
+    V["alpha_ex"] = f(HILL_ALPHA_EX)
+    V["a_before"] = f(hill(infl2, HILL_ALPHA_EX, infl2), 3)
+    V["a_after"] = f(hill(infl2, HILL_ALPHA_EX, half_max), 3)
 
     # ridge with two identical inputs
     V["twin_slope"] = f(TWIN_SLOPE)
@@ -307,7 +325,8 @@ def compute():
     T["pareto"] = table(["Model", "NRMSE", "DECOMP.RSSD", "Front", "Error score"], [
         [p[0], f(p[1], 2), f(p[2], 2), str(which[p[0]]), f(scores[p[0]], 3)] for p in CANDIDATES])
     V["front1"] = ", ".join(p[0] for p in fronts[0])
-    V["winner"] = min((p[0] for p in fronts[0]), key=lambda k: scores[k])
+    V["winner"] = min(scores, key=scores.get)
+    V["cand_n"] = str(len(CANDIDATES))
 
     # response curve
     ia, ib = inflexion(CH_A["x_max"], CH_A["gamma"]), inflexion(CH_B["x_max"], CH_B["gamma"])
@@ -352,6 +371,8 @@ def compute():
     V["hyp_geo"] = str(3 * MEDIA_EXAMPLE + 2)
     V["hyp_wb"] = str(4 * MEDIA_EXAMPLE + 2)
     V["rows_needed"] = str(RSQ_ROWS_PER_VAR * MEDIA_EXAMPLE)
+    V["rows_per_var"] = str(RSQ_ROWS_PER_VAR)
+    V["rows_years"] = f(RSQ_ROWS_PER_VAR * MEDIA_EXAMPLE / 52, 1)
     V["win_weeks"], V["win_days"] = str(WINDOW_WEEKS), str(WINDOW_WEEKS * 7)
     V["vars_weekly"] = f(WINDOW_WEEKS / RSQ_ROWS_PER_VAR, 1)
     V["vars_daily"] = f(WINDOW_WEEKS * 7 / RSQ_ROWS_PER_VAR, 1)
@@ -370,6 +391,9 @@ def selfcheck():
     need(scale_periods(5, 0.5) == 3, "scale 0.5 of 1:5 is period 3")
     need(abs(weibull_weights(5, 0.5, 0.5, "cdf")[1] - math.exp(-((1 / 3) ** 0.5))) < 1e-12, "CDF weight at lag 1")
     need(abs(sum((TWIN_SLOPE - 2 * twin_ridge(0, TWIN_SLOPE),))) < 1e-12, "no penalty reproduces the slope")
+    need(peak_lag(LENGTHS[0], PEAK_SHAPE, PEAK_SCALE) == 0 and peak_lag(5, LAG_SHAPE, LAG_SCALE) > 0,
+         "a shape above 1 peaks at once with a small scale and later with a large one")
+    need(abs((DOC_DIGITAL_THETA ** (1 / 7)) ** 7 - DOC_DIGITAL_THETA) < 1e-12, "seven daily steps give the weekly rate")
     lo, hi = widen(*BOUNDS_DEFAULT)
     a, b = best_split(sum(NOW), NOW[0] * lo, NOW[0] * hi, NOW[1] * lo, NOW[1] * hi)
     need(NOW[0] * lo < a < NOW[0] * hi and abs(marginal(a, CH_A) - marginal(b, CH_B)) < 0.01,

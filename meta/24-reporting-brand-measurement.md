@@ -38,7 +38,7 @@ A beginner should care because a wrong number does not announce itself. Knowing 
 - [**lift study**](14-glossary.md#lift-study): a comparison of people who could see your ads with a similar group who could not, to measure what the ads caused. [I]
 - [**Brand Lift**](14-glossary.md#brand-lift): the lift study that measures changes in brand attitudes by survey polls. [I]
 - [**marketing mix modelling**](14-glossary.md#marketing-mix-modelling): an estimate of how much each marketing input, such as ad spend by channel, contributed to a result such as sales, using historical totals over time rather than individual user tracking. [I]
-- [**Robyn**](14-glossary.md#robyn): Meta's open-source marketing mix modelling code. [E]
+- [**Robyn**](14-glossary.md#robyn): Meta's open-source marketing mix modelling code. Meta Marketing Science's package, written in R, with a Python version in beta. [E]
 
 ## 2. Mechanics
 
@@ -498,7 +498,7 @@ Sources: F164–F175, F197–F199
 | Meta AI assistant, Dec 2026 [A] | Robyn automates much of the work but analysts must still tune parameters and interpret results | Run Robyn on a sample dataset and compare models | Consistent with Robyn's guide: the user picks the final model [E] |
 | Same [A] | With a third-party MMM vendor, the vendor handles discovery, data collection, modelling and recommendations; semi-automated tools are point-and-click and need less statistical expertise | Compare vendor proposals | Not on platform pages found |
 | Same [A] | MMM needs time-series data on sales or the chosen KPI, media, non-media marketing and macroeconomic factors, collected, cleaned and reviewed | Audit your data | Consistent with impressions recommended as inputs |
-| Same [A] | Robyn expects weekly data: media spend and impressions by channel, sales, and external factors like seasonality, price and promotions | Prepare a weekly sheet | Weekly data is what Robyn's guide calls best practice [E], but it asks for at least two years of it, more than six to twelve months gives [I] |
+| Same [A] | Robyn expects weekly data: media spend and impressions by channel, sales, and external factors like seasonality, price and promotions | Prepare a weekly sheet | Weekly data is what Robyn's guide calls best practice [E], but it asks for at least two years of it (about 104 weekly rows), far more than a six to twelve month window gives (26 to 52 rows) [I] |
 
 Sources: F203–F208, F273–F275
 
@@ -563,5 +563,9 @@ What changed in this module after its first check, newest first. F numbers are r
 | 1, 2.12 | That Robyn is Meta's mix modelling code rested on an AI answer | Meta's Robyn documentation says so | [Robyn documentation](https://facebookexperimental.github.io/Robyn/docs/welcome/) |
 | 4 | Weekly data fits the six to twelve month suggestion | Robyn's guide asks for at least two years of weekly data | [analyst's guide](https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx) |
 | 5 | Robyn's methods and settings are not described by any platform page found | Robyn's own documents and code describe them | [maths page](maths/robyn-mmm.md) |
+
+**Added**
+
+- §2.12: that Robyn's guide asks for at least two years of weekly data, and a pointer to the maths page, [Media mix modelling with Robyn](maths/robyn-mmm.md).
 
 Sources: F272–F275
