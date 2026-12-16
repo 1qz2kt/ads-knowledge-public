@@ -2,9 +2,9 @@
 
 Verified on: 2026-12-15 for the standard statistics, the developer reference, the 21 Oct 2026 blog post, the 2014 paper and the script; the Help Centre statements in 6.1 come from knowledge-base facts last read 2026-11-30 to 2026-12-05 and were not re-read on 2026-12-15 · Review: pending (the writer of this page is not its reviewer) · Every number in the worked examples is computed by [`examples/learning-phase-stats.py`](examples/learning-phase-stats.py), and its `--check` fails if the page and the script disagree.
 
-This page asks one question about Meta's learning phase: what does the statistics of counting a few events say about the numbers Meta publishes? It keeps three things apart at every step: what **Meta states** (`[M]`, `[E]`), what is **standard statistics** from textbooks, handbooks and papers (`[K]`), and what **we infer or compute ourselves** (`[I]`). Meta's pages give the rule but not its derivation, so most of the reasoning below is `[K]` and `[I]`, and none of it is presented as Meta's own explanation. The tags are explained in [meta/README.md](../README.md#evidence-tags). On this page `[K]` means standard statistics whose source is named in section 9 and was read for this page, not unchecked background knowledge.
+This page asks one question about Meta's learning phase: what does the statistics of counting a few events say about the numbers Meta publishes? It keeps three things apart at every step: what **Meta states** (`[M]`, `[E]`), what is **standard statistics** from textbooks, handbooks and papers (`[T]`), and what **we infer or compute ourselves** (`[I]`). Meta's pages give the rule but not its derivation, so most of the reasoning below is `[T]` and `[I]`, and none of it is presented as Meta's own explanation. The tags are explained in [meta/README.md](../README.md#evidence-tags). On this page `[T]` means a standard statistics result whose source is named in section 9 and was read for this page; it is true as maths and says nothing about how Meta applies it. `[T]` (unchecked background knowledge) is not used.
 
-Total value, bidding and pacing are not re-derived here: they belong to the auction and pacing page (`auction-pacing`, in this `meta/maths/` folder, written alongside this one). The formulas of the bid strategies belong to the bid-strategy maths page (`bid-strategy-maths`, also written alongside).
+Total value, bidding and pacing are not re-derived here: they belong to the [auction value, pacing and budget allocation page](auction-pacing.md). The formulas of the bid strategies belong to the bid-strategy maths page (not yet published).
 
 ## 1. The question this page answers
 
@@ -18,7 +18,7 @@ Three questions follow, and a beginner can fairly ask all three:
 2. **What kind of statement is "Learning limited"?** A count, a forecast, or a verdict?
 3. **Why does a significant edit restart the clock?** Why not keep the events already collected?
 
-**The short answers (all `[K]` or `[I]`; none is a Meta statement):**
+**The short answers (all `[T]` or `[I]`; none is a Meta statement):**
 
 - A count of results has a natural wobble. With *n* results the wobble is about 1 part in √*n*, so with <!--c:meta_n-->50<!--/c--> results it is about <!--c:rse50-->14.1%<!--/c--> of the count, and a 95% range runs from <!--c:g50lo_rel-->−26%<!--/c--> to <!--c:g50hi_rel-->+32%<!--/c--> around what you saw. About <!--c:meta_n-->50<!--/c--> is a point on a smooth curve, not a cliff: 10 results is far noisier, 100 is better, 1,000 better still. Meta does not say it chose <!--c:meta_n-->50<!--/c--> for this reason.
 - "Learning limited" is, by Meta's wording, a prediction about a future count ("unlikely to get about 50"). A prediction made from a few early events carries its own wobble.
@@ -40,15 +40,15 @@ Sources: F2, F3, F19.
 |---|---|---|---|
 | *N* | The number of results in the window, before you have seen it (random) | count | `[I]` |
 | *n* | The number of results actually seen | count | `[I]` |
-| *λ* (lambda) | The expected number of results in the window: the average you would get if you could run the same week many times | count | `[K]` F30 |
+| *λ* (lambda) | The expected number of results in the window: the average you would get if you could run the same week many times | count | `[T]` F30 |
 | *T* | The window: the week after the last significant edit | 7 days | `[M]` F1 |
 | *k*, *t* | *k* = results in a sample used to estimate a rate; *t* = the trials that sample came from (impressions, clicks or whatever the rate is "per") | count | `[I]` |
 | *p*, *p̂* | The true rate of results per trial, and its estimate *k* ÷ *t* | share | `[I]` |
 | *S* | Spend over the window | currency | `[I]` |
 | *c*, *ĉ* | True cost per result *S* ÷ *λ*; observed cost per result *S* ÷ *n* | currency per result | `[I]` |
-| *z* | Normal-curve multiplier for a confidence level, taken at the 1 − α/2 point of the standard normal curve: <!--c:z95-->1.96<!--/c--> for <!--c:conf-->95%<!--/c--> | none | `[K]` F36 |
-| relative spread | Standard deviation ÷ mean (the coefficient of variation) | share | `[K]` F30 |
-| *φ* (phi) | Dispersion: variance ÷ mean. It is 1 for a pure Poisson count | none | `[K]` F44 |
+| *z* | Normal-curve multiplier for a confidence level, taken at the 1 − α/2 point of the standard normal curve: <!--c:z95-->1.96<!--/c--> for <!--c:conf-->95%<!--/c--> | none | `[T]` F36 |
+| relative spread | Standard deviation ÷ mean (the coefficient of variation) | share | `[T]` F30 |
+| *φ* (phi) | Dispersion: variance ÷ mean. It is 1 for a pure Poisson count | none | `[T]` F44 |
 
 Meta's pages use "results" and "optimisation events" for the count that matters in these rules; this page treats them as the same count `[I]`. Cost per result is spend divided by results, as in Ads Manager, which may model results it cannot count directly `[M]` F46.
 
@@ -56,7 +56,7 @@ Meta's pages use "results" and "optimisation events" for the count that matters 
 
 ### Step 1. A count of rare results behaves like a Poisson count
 
-If each time the ad is shown there is a small, fixed chance *p* of a result, and the shows are independent, the number of results out of a very large number of shows follows the Poisson distribution to a close approximation (the "law of rare events", or Poisson limit of the binomial) `[K]`. Its mean is *λ*, its variance is also *λ*, and so its standard deviation is √*λ* `[K]`.
+If each time the ad is shown there is a small, fixed chance *p* of a result, and the shows are independent, the number of results out of a very large number of shows follows the Poisson distribution to a close approximation (the "law of rare events", or Poisson limit of the binomial) `[T]`. Its mean is *λ*, its variance is also *λ*, and so its standard deviation is √*λ* `[T]`.
 
 Sources: F30, F31.
 
@@ -70,29 +70,29 @@ This is a model, and a simple one: results arrive independently, each at some av
 
 If the variance equals the mean, then
 
-> relative spread = √*λ* ÷ *λ* = 1 ÷ √*λ*  `[K]`
+> relative spread = √*λ* ÷ *λ* = 1 ÷ √*λ*  `[T]`
 
-NIST's handbook prints the coefficient of variation of a Poisson count as 1 divided by the square root of its mean `[K]` F30. Seen from the other side, with *n* results observed, the best single guess for *λ* is *n*, and the relative spread of that guess is about 1 ÷ √*n*. Quadrupling the results (<!--c:quad-->4<!--/c--> times as many) halves the relative spread. With *n* = <!--c:meta_n-->50<!--/c--> the relative spread is <!--c:rse50-->14.1%<!--/c-->; with 10 results it is <!--c:rse10-->31.6%<!--/c-->; with 100, <!--c:rse100-->10.0%<!--/c-->; with 1,000, <!--c:rse1000-->3.2%<!--/c--> `[I]`. Example 1 shows the exact intervals.
+NIST's handbook prints the coefficient of variation of a Poisson count as 1 divided by the square root of its mean `[T]` F30. Seen from the other side, with *n* results observed, the best single guess for *λ* is *n*, and the relative spread of that guess is about 1 ÷ √*n*. Quadrupling the results (<!--c:quad-->4<!--/c--> times as many) halves the relative spread. With *n* = <!--c:meta_n-->50<!--/c--> the relative spread is <!--c:rse50-->14.1%<!--/c-->; with 10 results it is <!--c:rse10-->31.6%<!--/c-->; with 100, <!--c:rse100-->10.0%<!--/c-->; with 1,000, <!--c:rse1000-->3.2%<!--/c--> `[I]`. Example 1 shows the exact intervals.
 
-**What range does a count of *n* leave open?** The usual shortcut, ±1.96 ÷ √*n*, gives ±<!--c:wald50-->28%<!--/c--> at *n* = <!--c:meta_n-->50<!--/c-->. It is a normal-curve approximation, which NIST calls reasonable when the expected count is above 10 and good above 20 `[K]` F33. Because small counts are lopsided (a count cannot go below zero but can run far above its mean), the exact interval is lopsided too: for <!--c:meta_n-->50<!--/c--> results at <!--c:conf-->95%<!--/c--> confidence it runs from <!--c:g50lo-->37.1<!--/c--> to <!--c:g50hi-->65.9<!--/c-->. The exact (Garwood) interval is the 0.025 and 0.975 points of two gamma curves, or half of the matching points of chi-square curves with 2*n* and 2*n* + 2 degrees of freedom `[K]` F39. The script solves the same two Poisson-tail equations directly, so it needs no tables.
+**What range does a count of *n* leave open?** The usual shortcut, ±1.96 ÷ √*n*, gives ±<!--c:wald50-->28%<!--/c--> at *n* = <!--c:meta_n-->50<!--/c-->. It is a normal-curve approximation, which NIST calls reasonable when the expected count is above 10 and good above 20 `[T]` F33. Because small counts are lopsided (a count cannot go below zero but can run far above its mean), the exact interval is lopsided too: for <!--c:meta_n-->50<!--/c--> results at <!--c:conf-->95%<!--/c--> confidence it runs from <!--c:g50lo-->37.1<!--/c--> to <!--c:g50hi-->65.9<!--/c-->. The exact (Garwood) interval is the 0.025 and 0.975 points of two gamma curves, or half of the matching points of chi-square curves with 2*n* and 2*n* + 2 degrees of freedom `[T]` F39. The script solves the same two Poisson-tail equations directly, so it needs no tables.
 
-**Count thresholds set this way elsewhere.** Public statistics follow the same logic. The US National Center for Health Statistics used to publish a rate only when it rested on at least 20 events, which corresponds to a relative standard error of about 23% if the count is Poisson; under its current standard, which limits the width of the exact interval to 160% of the rate, a count of 10 already passes the width test `[K]` F35. CDC WONDER gives the relative standard error of a rate from D deaths as 100 × √(1/D) and marks rates from fewer than 20 deaths unreliable `[K]` F34. These are health agencies' rules for their own data. They show only that picking a minimum event count from the 1 ÷ √*n* curve is ordinary practice, and not that Meta did so.
+**Count thresholds set this way elsewhere.** Public statistics follow the same logic. The US National Center for Health Statistics used to publish a rate only when it rested on at least 20 events, which corresponds to a relative standard error of about 23% if the count is Poisson; under its current standard, which limits the width of the exact interval to 160% of the rate, a count of 10 already passes the width test `[T]` F35. CDC WONDER gives the relative standard error of a rate from D deaths as 100 × √(1/D) and marks rates from fewer than 20 deaths unreliable `[T]` F34. These are health agencies' rules for their own data. They show only that picking a minimum event count from the 1 ÷ √*n* curve is ordinary practice, and not that Meta did so.
 
 Sources: F30, F33, F34, F35, F39.
 
 ### Step 3. Confidence intervals for a conversion rate
 
-A **confidence interval** is a range built by a rule that, over many repeated samples, contains the true value a stated share of the time (95% for a 95% interval). It is not a statement that the true value is inside this particular range with 95% probability. A rate is estimated as *p̂* = *k* ÷ *t*. Three standard intervals, in rising order of care `[K]`:
+A **confidence interval** is a range built by a rule that, over many repeated samples, contains the true value a stated share of the time (95% for a 95% interval). It is not a statement that the true value is inside this particular range with 95% probability. A rate is estimated as *p̂* = *k* ÷ *t*. Three standard intervals, in rising order of care `[T]`:
 
-- **Wald** (the textbook shortcut): *p̂* ± *z* √(*p̂*(1 − *p̂*) ÷ *t*). It can give an impossible negative lower limit, and is unreliable for small counts or for rates near 0 or 1 `[K]` F36.
-- **Wilson**: centre = (*p̂* + *z*²/(2*t*)) ÷ (1 + *z*²/*t*), half-width = *z* √(*p̂*(1 − *p̂*)/*t* + *z*²/(4*t*²)) ÷ (1 + *z*²/*t*), the form NIST prints `[K]` F37. It stays inside 0 to 1 and behaves well at small counts.
-- **Exact (Clopper–Pearson)**: the upper limit is the rate at which seeing *k* or fewer results has chance α/2, and the lower limit the rate at which seeing *k* or more has chance α/2. It never falls below its stated coverage and is usually conservative, meaning wider than needed `[K]` F38.
+- **Wald** (the textbook shortcut): *p̂* ± *z* √(*p̂*(1 − *p̂*) ÷ *t*). It can give an impossible negative lower limit, and is unreliable for small counts or for rates near 0 or 1 `[T]` F36.
+- **Wilson**: centre = (*p̂* + *z*²/(2*t*)) ÷ (1 + *z*²/*t*), half-width = *z* √(*p̂*(1 − *p̂*)/*t* + *z*²/(4*t*²)) ÷ (1 + *z*²/*t*), the form NIST prints `[T]` F37. It stays inside 0 to 1 and behaves well at small counts.
+- **Exact (Clopper–Pearson)**: the upper limit is the rate at which seeing *k* or fewer results has chance α/2, and the lower limit the rate at which seeing *k* or more has chance α/2. It never falls below its stated coverage and is usually conservative, meaning wider than needed `[T]` F38.
 
 Sources: F36, F37, F38.
 
-**The key point for the learning phase** is how the precision of *p̂* depends on its inputs. For a count with a small chance per trial, the binomial coefficient of variation is √((1 − *p*) ÷ (*p* *t*)) `[K]` F32. Since *p* is small, (1 − *p*) is close to 1, and *p* *t* is the expected number of results, so
+**The key point for the learning phase** is how the precision of *p̂* depends on its inputs. For a count with a small chance per trial, the binomial coefficient of variation is √((1 − *p*) ÷ (*p* *t*)) `[T]` F32. Since *p* is small, (1 − *p*) is close to 1, and *p* *t* is the expected number of results, so
 
-> relative spread of *p̂* ≈ 1 ÷ √*k*  `[I]` (binomial coefficient of variation `[K]` F32)
+> relative spread of *p̂* ≈ 1 ÷ √*k*  `[I]` (binomial coefficient of variation `[T]` F32)
 
 The precision of a rate is set by the **count of results**, and not by the number of impressions. Two samples with the same number of results have about the same relative precision, even if one needed many times as many trials because its rate was lower, as long as the rate is small. Example 2 puts numbers on this.
 
@@ -102,17 +102,17 @@ Sources: F32.
 
 ### Step 4. Cost per result is a ratio, and it wobbles like 1 ÷ √*n* too
 
-Spend over the week is a number you set (a budget); the results are the random part. (That holds for an ad set that spends its budget. Under a cost cap or bid cap, a cause of Learning limited `[M]` F6, spend is itself random and tied to results.) Then observed cost per result is *ĉ* = *S* ÷ *n*. A ratio with a random denominator has two properties `[K]`:
+Spend over the week is a number you set (a budget); the results are the random part. (That holds for an ad set that spends its budget. Under a cost cap or bid cap, a cause of Learning limited `[M]` F6, spend is itself random and tied to results.) Then observed cost per result is *ĉ* = *S* ÷ *n*. A ratio with a random denominator has two properties `[T]`:
 
-- **Its spread.** The delta method (first-order propagation of error) says that the spread of a function of a random variable is about the function's slope times the spread of the variable `[K]` F40. Here the function is *S* ÷ *N*, its slope at *λ* is −*S* ÷ *λ*², and the variance of *N* is *λ*, so the variance of *ĉ* is about *S*² ÷ *λ*³, and
+- **Its spread.** The delta method (first-order propagation of error) says that the spread of a function of a random variable is about the function's slope times the spread of the variable `[T]` F40. Here the function is *S* ÷ *N*, its slope at *λ* is −*S* ÷ *λ*², and the variance of *N* is *λ*, so the variance of *ĉ* is about *S*² ÷ *λ*³, and
 
-> relative spread of the cost per result ≈ 1 ÷ √*λ*  `[I]` (delta method `[K]` F40, Poisson variance `[K]` F30)
+> relative spread of the cost per result ≈ 1 ÷ √*λ*  `[I]` (delta method `[T]` F40, Poisson variance `[T]` F30)
 
-  This is the same 1 ÷ √*n* as for the count itself. The approximation is good when the denominator has a small coefficient of variation, which is the case when *λ* is not small `[K]` F41.
+  This is the same 1 ÷ √*n* as for the count itself. The approximation is good when the denominator has a small coefficient of variation, which is the case when *λ* is not small `[T]` F41.
 
-- **Its bias.** Jensen's inequality says that for a convex function the average of the function is at least the function of the average `[K]` F42. The function 1 ÷ *x* is convex for positive *x*, so the average observed cost per result is a little above the true one. Franz (2007) says a ratio estimator is biased, and that the problem shrinks as the denominator's coefficient of variation shrinks `[K]` F41. The second-order delta approximation puts the average at about *c* × (1 + 1 ÷ *λ*) `[I]`. It understates at small *λ*: at *λ* = <!--c:lam_ten-->10<!--/c--> it gives <!--c:bias10_approx-->+10.0%<!--/c--> against the exact <!--c:bias10-->+13.0%<!--/c--> (Example 3).
+- **Its bias.** Jensen's inequality says that for a convex function the average of the function is at least the function of the average `[T]` F42. The function 1 ÷ *x* is convex for positive *x*, so the average observed cost per result is a little above the true one. Franz (2007) says a ratio estimator is biased, and that the problem shrinks as the denominator's coefficient of variation shrinks `[T]` F41. The second-order delta approximation puts the average at about *c* × (1 + 1 ÷ *λ*) `[I]`. It understates at small *λ*: at *λ* = <!--c:lam_ten-->10<!--/c--> it gives <!--c:bias10_approx-->+10.0%<!--/c--> against the exact <!--c:bias10-->+13.0%<!--/c--> (Example 3).
 
-Two corollaries `[I]`. If a week produces no results, cost per result is undefined: *S* ÷ 0 (Franz says that strictly a ratio estimator then has neither an expected value nor a variance `[K]` F41). And the cost per result you read on a week with few results is both noisy and, on average, slightly too high. Example 3 gives the exact figures.
+Two corollaries `[I]`. If a week produces no results, cost per result is undefined: *S* ÷ 0 (Franz says that strictly a ratio estimator then has neither an expected value nor a variance `[T]` F41). And the cost per result you read on a week with few results is both noisy and, on average, slightly too high. Example 3 gives the exact figures.
 
 Sources: F30, F40, F41, F42.
 
@@ -142,7 +142,7 @@ Sources: F18.
 
 ### Step 7. Real counts can be noisier than Poisson
 
-Counts that vary more than a Poisson count allows are called overdispersed: the variance is larger than the mean. A negative binomial model, a gamma mixture of Poisson counts with one extra parameter, is the usual remedy `[K]` F44. There are two ways to put numbers on it, both ours `[I]`:
+Counts that vary more than a Poisson count allows are called overdispersed: the variance is larger than the mean. A negative binomial model, a gamma mixture of Poisson counts with one extra parameter, is the usual remedy `[T]` F44. There are two ways to put numbers on it, both ours `[I]`:
 
 - **Constant dispersion *φ*** (variance = *φ* × mean; the quasi-Poisson model). The relative spread becomes √(*φ* ÷ *λ*), and the same precision needs *φ* times as many results. Example 1 uses this form because it is the simplest.
 - **A rate that itself moves.** If the rate behind the week's count is random with a gamma spread (mean *λ*, variance *λ*² ÷ *r*), the count is negative binomial with variance *λ* + *λ*² ÷ *r*, and its relative spread is √(1 ÷ *λ* + 1 ÷ *r*). That cannot fall below 1 ÷ √*r* however many results you collect: if the underlying rate wobbles from week to week, more results never remove that part of the spread. Where the extra spread comes from a moving rate, "*φ* times as many results" therefore understates what is needed.
@@ -153,7 +153,7 @@ Sources: F44.
 
 ### Step 8. What "about 50" buys when two ad sets are compared
 
-Two ad sets with the same spend and *n*₁ and *n*₂ results have a cost-per-result ratio *ĉ*₁ ÷ *ĉ*₂ = *n*₂ ÷ *n*₁. Applying the first-order formula to a quotient of two independent counts, each with variance equal to its mean, gives a relative variance of the ratio of 1 ÷ *n*₁ + 1 ÷ *n*₂ `[K]` F40, F30. With equal counts *n* the standard error of the log ratio is therefore √(2 ÷ *n*) `[I]`. Meta publishes no statement on comparing ad sets by cost per result. Example 6 shows the gaps that <!--c:meta_n-->50<!--/c--> results per ad set can and cannot show.
+Two ad sets with the same spend and *n*₁ and *n*₂ results have a cost-per-result ratio *ĉ*₁ ÷ *ĉ*₂ = *n*₂ ÷ *n*₁. Applying the first-order formula to a quotient of two independent counts, each with variance equal to its mean, gives a relative variance of the ratio of 1 ÷ *n*₁ + 1 ÷ *n*₂ `[T]` F40, F30. With equal counts *n* the standard error of the log ratio is therefore √(2 ÷ *n*) `[I]`. Meta publishes no statement on comparing ad sets by cost per result. Example 6 shows the gaps that <!--c:meta_n-->50<!--/c--> results per ad set can and cannot show.
 
 Sources: F30, F40.
 
@@ -166,7 +166,7 @@ Sources: F10, F11, F12, F13, F14, F17, F21, F22, F23.
 Meta does not give a statistical reason for any of this. Here is the statistical reading, marked `[I]`:
 
 - **The old events measure the old set-up.** If an edit changes who sees the ad (targeting), what they see (creative), what counts as success (optimisation event) or how the system is told to bid (bid strategy), the true rate of results *p* after the edit is not the rate before. Results counted before the edit are draws from a different distribution.
-- **Pooling old and new data trades bias for noise.** The error of an estimate has two parts: mean squared error = variance + bias² `[K]` F43. New data alone is unbiased but noisy; pooled data is steadier but biased towards the old rate. Which wins depends on how big the change is compared with the noise. For a small change, pooling wins; for a large one, discarding wins. Example 7 shows both. Under its inputs the break-even is a rise of about <!--c:pool_breakeven-->+59%<!--/c--> or a fall of about <!--c:pool_breakeven_fall-->−36%<!--/c--> in the rate. It moves closer to zero as post-edit data accumulate, and a weighted mix of old and new data beats both extremes.
+- **Pooling old and new data trades bias for noise.** The error of an estimate has two parts: mean squared error = variance + bias² `[T]` F43. New data alone is unbiased but noisy; pooled data is steadier but biased towards the old rate. Which wins depends on how big the change is compared with the noise. For a small change, pooling wins; for a large one, discarding wins. Example 7 shows both. Under its inputs the break-even is a rise of about <!--c:pool_breakeven-->+59%<!--/c--> or a fall of about <!--c:pool_breakeven_fall-->−36%<!--/c--> in the rate. It moves closer to zero as post-edit data accumulate, and a weighted mix of old and new data beats both extremes.
 - **So "significant by size" is statistically coherent, on an assumption.** Meta's size examples are budget changes, and in this page's model a budget change alters how many trials the ad set gets, not the rate per trial. If a large budget change also moves the rate per show (for example by reaching people less likely to buy), the trade-off in the last point applies; a small change leaves the rate nearly the same. A rule that restarts for big changes and not for small ones would then match that trade-off. This is a reading of Meta's size-dependent budget examples, not Meta's stated reason.
 - **The count since the edit is what the exit rule uses.** Meta counts results in the week after the last significant edit `[M]` F1, so an edit on day 5 moves the window and the earlier results no longer count.
 
@@ -180,7 +180,7 @@ All inputs marked "illustrative input" are round numbers chosen by us to show th
 
 ### Example 1. How noisy is a count of results?
 
-Input: a count *n* of results, from <!--c:five-->5<!--/c--> up to <!--c:thousand-->1,000<!--/c--> (the rows below). The table gives the relative spread `1 ÷ √n` and the exact <!--c:conf-->95%<!--/c--> interval for the true mean count `[K]` F39, `[I]`.
+Input: a count *n* of results, from <!--c:five-->5<!--/c--> up to <!--c:thousand-->1,000<!--/c--> (the rows below). The table gives the relative spread `1 ÷ √n` and the exact <!--c:conf-->95%<!--/c--> interval for the true mean count `[T]` F39, `[I]`.
 
 <!--table:count-->
 | Results seen, n | Relative spread, 1/√n | 95% interval for the true mean count | Same interval relative to n |
@@ -201,7 +201,7 @@ Input: a count *n* of results, from <!--c:five-->5<!--/c--> up to <!--c:thousand
 
 ### Example 2. A conversion rate from few results
 
-Input (illustrative): the same rate in every row, <!--c:rate-->2.5%<!--/c--> results per trial, observed with more and more trials *t*. The trials could be impressions, clicks or sessions; the arithmetic is the same. Wald, Wilson and exact intervals at <!--c:conf-->95%<!--/c--> `[K]` F36–F38, `[I]`.
+Input (illustrative): the same rate in every row, <!--c:rate-->2.5%<!--/c--> results per trial, observed with more and more trials *t*. The trials could be impressions, clicks or sessions; the arithmetic is the same. Wald, Wilson and exact intervals at <!--c:conf-->95%<!--/c--> `[T]` F36–F38, `[I]`.
 
 <!--table:rate-->
 | Results k | Trials t | Estimate k/t | Wald 95% | Wilson 95% | Exact (Clopper–Pearson) 95% | Wilson half-width ÷ estimate |
@@ -221,7 +221,7 @@ Input (illustrative): the same rate in every row, <!--c:rate-->2.5%<!--/c--> res
 
 ### Example 3. Cost per result for a fixed spend
 
-Inputs (illustrative): spend of <!--c:spend-->1,000<!--/c--> over the week; the expected number of results *λ* in each row. The true cost per result is spend ÷ *λ*. "Middle 95%" means between the <!--c:pct_lo-->2.5th<!--/c--> and <!--c:pct_hi-->97.5th<!--/c--> percentile of a Poisson count with mean *λ*, and the cost-per-result range is spend ÷ those counts `[K]` F30, F41, `[I]`.
+Inputs (illustrative): spend of <!--c:spend-->1,000<!--/c--> over the week; the expected number of results *λ* in each row. The true cost per result is spend ÷ *λ*. "Middle 95%" means between the <!--c:pct_lo-->2.5th<!--/c--> and <!--c:pct_hi-->97.5th<!--/c--> percentile of a Poisson count with mean *λ*, and the cost-per-result range is spend ÷ those counts `[T]` F30, F41, `[I]`.
 
 <!--table:cpr-->
 | Expected results λ | True cost per result | Middle 95% of results seen | Middle 95% of cost per result seen | Same range relative to the true cost | Exact spread (SD ÷ true cost) | 1/√λ | Average of cost per result seen vs true |
@@ -237,7 +237,7 @@ Inputs (illustrative): spend of <!--c:spend-->1,000<!--/c--> over the week; the 
 
 ### Example 4. Will an ad set reach 50 in 7 days?
 
-Input: the expected number of results in the 7 days, *λ* (illustrative values in the first column). The daily budget that produces *λ* results at a constant cost per result is *λ* ÷ 7 × cost per result (the same arithmetic as the formula in [01-system-model](../01-system-model.md) §2.7). The chance of at least <!--c:meta_n-->50<!--/c--> results comes from the Poisson distribution `[K]` F30, `[I]`.
+Input: the expected number of results in the 7 days, *λ* (illustrative values in the first column). The daily budget that produces *λ* results at a constant cost per result is *λ* ÷ 7 × cost per result (the same arithmetic as the formula in [01-system-model](../01-system-model.md) §2.7). The chance of at least <!--c:meta_n-->50<!--/c--> results comes from the Poisson distribution `[T]` F30, `[I]`.
 
 <!--table:reach-->
 | Expected results in the 7 days | Daily budget needed (λ ÷ 7 × cost per result) | Chance of at least 50 results |
@@ -256,7 +256,7 @@ Input: the expected number of results in the 7 days, *λ* (illustrative values i
 
 ### Example 5. Forecasting the week from the first days
 
-Input (illustrative): results arrive at <!--c:fc_rate-->5<!--/c--> per day, so the week should hold <!--c:fc_week-->35<!--/c-->. The forecast after *d* days is the count so far × 7 ÷ *d*. The 95% interval is the exact interval for the count so far, scaled by 7 ÷ *d*: an interval for the weekly *rate*, not for the final count `[K]` F39. The final count is the results already seen plus the results still to come, and only the second part is uncertain. The last two columns give the chance that the week ends with 50 or more. They treat the daily rate as unknown, with a gamma posterior (a Jeffreys prior adds half a result, a flat prior adds one), so that the results still to come are negative binomial, the gamma mixture of Poisson counts of F44 `[I]`.
+Input (illustrative): results arrive at <!--c:fc_rate-->5<!--/c--> per day, so the week should hold <!--c:fc_week-->35<!--/c-->. The forecast after *d* days is the count so far × 7 ÷ *d*. The 95% interval is the exact interval for the count so far, scaled by 7 ÷ *d*: an interval for the weekly *rate*, not for the final count `[T]` F39. The final count is the results already seen plus the results still to come, and only the second part is uncertain. The last two columns give the chance that the week ends with 50 or more. They treat the daily rate as unknown, with a gamma posterior (a Jeffreys prior adds half a result, a flat prior adds one), so that the results still to come are negative binomial, the gamma mixture of Poisson counts of F44 `[I]`.
 
 <!--table:forecast-->
 | Days seen, d | Results so far, k | Weekly forecast k × 7/d | 95% interval for the weekly rate (not for the final count) | Chance the week ends with 50 or more (Jeffreys prior) | Chance the week ends with 50 or more (flat prior) |
@@ -273,7 +273,7 @@ Input (illustrative): results arrive at <!--c:fc_rate-->5<!--/c--> per day, so t
 
 ### Example 6. How big a gap can 50 results hide?
 
-Input: two ad sets with the same spend, each with *n* results (the first column). The standard error of the log of the cost-per-result ratio is `√(2 ÷ n)` (Step 8). "Clearly bigger than noise" means beyond the 95% range `[K]` F30, F40, `[I]`.
+Input: two ad sets with the same spend, each with *n* results (the first column). The standard error of the log of the cost-per-result ratio is `√(2 ÷ n)` (Step 8). "Clearly bigger than noise" means beyond the 95% range `[T]` F30, F40, `[I]`.
 
 <!--table:compare-->
 | Results in each of two ad sets | Spread of the cost-per-result ratio (log scale) | Smallest gap clearly bigger than noise at 95% |
@@ -299,7 +299,7 @@ For a <!--c:gap-->20%<!--/c--> gap that is <!--c:n_need-->473<!--/c--> results p
 
 ### Example 7. Restart or pool?
 
-Inputs (illustrative): before an edit, <!--c:pool_n1-->2,000<!--/c--> trials at a rate of <!--c:rate-->2.5%<!--/c--> (that is <!--c:pool_k1-->50<!--/c--> results); after the edit, <!--c:pool_m-->200<!--/c--> trials at the new rate. Two estimates of the new rate: A uses only the new trials; B pools old and new. The two edits changed the true rate by the amounts in the first column `[K]` F43, `[I]`. Errors are in percentage points of rate.
+Inputs (illustrative): before an edit, <!--c:pool_n1-->2,000<!--/c--> trials at a rate of <!--c:rate-->2.5%<!--/c--> (that is <!--c:pool_k1-->50<!--/c--> results); after the edit, <!--c:pool_m-->200<!--/c--> trials at the new rate. Two estimates of the new rate: A uses only the new trials; B pools old and new. The two edits changed the true rate by the amounts in the first column `[T]` F43, `[I]`. Errors are in percentage points of rate.
 
 <!--table:pool-->
 | Edit changes the true rate by | New true rate | A: new data only, error (no bias) | B: pooled, bias | B: pooled, spread | B: pooled, total error | Smaller total error |
@@ -361,7 +361,7 @@ For identical ad sets that all expect <!--c:meta_n-->50<!--/c--> results, the gr
 
 The 2014 paper concerns click prediction on an earlier system. It does not describe today's delivery of conversion goals, the learning-phase status or the 50-result rule `[I]`. We cite it only as an example of Meta building uncertainty into its models.
 
-### 6.2 What is standard statistics `[K]`
+### 6.2 What is standard statistics `[T]`
 
 - A count of rare independent events is approximately Poisson; its mean equals its variance; its relative spread is 1 ÷ √*λ* (F30, F31); the binomial coefficient of variation (F32); when the normal approximation is adequate (F33).
 - How public-statistics agencies set minimum event counts from that relative spread (F34, F35).
@@ -408,7 +408,7 @@ Only where a source supports the action; the statistical reading is marked `[I]`
 ## 8. Connects to
 
 - [01-system-model](../01-system-model.md) §2.7: the learning phase, the budget rule of thumb and the full list of significant edits. This page adds the statistics behind them.
-- [03-campaign-structure](../03-campaign-structure.md) and [04-bidding-budget](../04-bidding-budget.md): how many ad sets a budget can support, and the bid strategies. The formulas of each bid strategy are on the bid-strategy maths page, and total value and pacing on the auction and pacing page (both written alongside this one).
+- [03-campaign-structure](../03-campaign-structure.md) and [04-bidding-budget](../04-bidding-budget.md): how many ad sets a budget can support, and the bid strategies. The formulas of each bid strategy will be on the bid-strategy maths page (not yet published), and total value and pacing on the [auction value, pacing and budget allocation page](auction-pacing.md).
 - [10-measurement](../10-measurement.md): attribution windows decide which results are counted, and experiments are the way to test a cause.
 - [11-diagnostics](../11-diagnostics.md): splitting a change in cost per result into its parts; the spread in Example 3 is one more reason a single week's change may be noise.
 - [14-glossary](../14-glossary.md): learning phase, learning limited, significant edit.
@@ -423,13 +423,15 @@ The numbers F1 to F46 belong to this page. Look one up with `python3 research-ki
 | F22–F24 | Learning-stage object of the Marketing API (v27.0) | `[M]` | [developers.facebook.com, Ad Campaign Learning Stage Info](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-learning-stage-info/) |
 | F25–F27 | Facebook click-prediction paper, 2014 | `[E]` | [research.facebook.com, Practical Lessons from Predicting Clicks on Ads at Facebook](https://research.facebook.com/publications/practical-lessons-from-predicting-clicks-on-ads-at-facebook/) |
 | F28–F29 | Meta's Lattice post (2023) and ads-ranking post (5 August 2026) | `[E]` | ai.meta.com and engineering.fb.com |
-| F30–F33 | Poisson and binomial counts, Poisson approximation, normal approximation | `[K]` | NIST/SEMATECH e-Handbook of Statistical Methods: [Poisson](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm), [counts charts](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm), [binomial](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm), [Poisson tests](https://www.itl.nist.gov/div898/handbook/prc/section2/prc25.htm) |
-| F34–F35 | Relative standard error of an event count in official statistics | `[K]` | [CDC WONDER help](https://wonder.cdc.gov/wonder/help/ucd.html); [NCHS Vital and Health Statistics Series 2 No. 198 (2023)](https://www.cdc.gov/nchs/data/series/sr_02/sr02-198.pdf) |
-| F36–F38 | Wald, Wilson and exact intervals for a proportion | `[K]` | [NIST handbook 7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm); Brown, Cai and DasGupta (2001), *Statistical Science* 16(2), via [Wikipedia](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval) |
-| F39 | Exact (Garwood) interval for a Poisson mean | `[K]` | NCHS Series 2 No. 198, Table B; [Wikipedia, Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution); Garwood (1936), *Biometrika* 28 |
-| F40–F42 | Delta method, ratio estimators and their bias, Jensen's inequality | `[K]` | NIST handbook [2.5.5](https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm) and [2.5.5.3](https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc553.htm); [Franz (2007), arXiv 0710.2024](https://arxiv.org/abs/0710.2024); [Wikipedia, Jensen's inequality](https://en.wikipedia.org/wiki/Jensen%27s_inequality); [Wikipedia, Taylor expansions for the moments of functions of random variables](https://en.wikipedia.org/wiki/Taylor_expansions_for_the_moments_of_functions_of_random_variables) |
-| F43–F44 | Mean squared error; overdispersion | `[K]` | Wikipedia, [Mean squared error](https://en.wikipedia.org/wiki/Mean_squared_error) and [Overdispersion](https://en.wikipedia.org/wiki/Overdispersion) |
+| F30–F33 | Poisson and binomial counts, Poisson approximation, normal approximation | `[T]` | NIST/SEMATECH e-Handbook of Statistical Methods: [Poisson](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm), [counts charts](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm), [binomial](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm), [Poisson tests](https://www.itl.nist.gov/div898/handbook/prc/section2/prc25.htm) |
+| F34–F35 | Relative standard error of an event count in official statistics | `[T]` | [CDC WONDER help](https://wonder.cdc.gov/wonder/help/ucd.html); [NCHS Vital and Health Statistics Series 2 No. 198 (2023)](https://www.cdc.gov/nchs/data/series/sr_02/sr02-198.pdf) |
+| F36–F38 | Wald, Wilson and exact intervals for a proportion | `[T]` | [NIST handbook 7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm); Brown, Cai and DasGupta (2001), *Statistical Science* 16(2), via [Wikipedia](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval) |
+| F39 | Exact (Garwood) interval for a Poisson mean | `[T]` | NCHS Series 2 No. 198, Table B; [Wikipedia, Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution); Garwood (1936), *Biometrika* 28 |
+| F40–F42 | Delta method, ratio estimators and their bias, Jensen's inequality | `[T]` | NIST handbook [2.5.5](https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm) and [2.5.5.3](https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc553.htm); [Franz (2007), arXiv 0710.2024](https://arxiv.org/abs/0710.2024); [Wikipedia, Jensen's inequality](https://en.wikipedia.org/wiki/Jensen%27s_inequality); [Wikipedia, Taylor expansions for the moments of functions of random variables](https://en.wikipedia.org/wiki/Taylor_expansions_for_the_moments_of_functions_of_random_variables) |
+| F43–F44 | Mean squared error; overdispersion | `[T]` | Wikipedia, [Mean squared error](https://en.wikipedia.org/wiki/Mean_squared_error) and [Overdispersion](https://en.wikipedia.org/wiki/Overdispersion) |
 | F45 | Meta's formula for how many ad sets a weekly budget supports | `[M]` | Meta for Business post "You don't beat the auction, you brief it" |
 | F46 | Cost per result: amount spent divided by results; results may be modelled | `[M]` | Meta Help Centre page 762109693832964 |
+
+F42, F43 and F44 point to Wikipedia articles only. They state results found in standard textbooks, but no textbook was read for them, so they are the weakest `[T]` facts on this page.
 
 Sources: F1–F46.

@@ -176,91 +176,91 @@
  "F30": {
   "fid": "m04-20261215-07",
   "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm; https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F31": {
   "fid": "m04-20261215-08",
   "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm; https://en.wikipedia.org/wiki/Poisson_distribution",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F32": {
   "fid": "m04-20261215-09",
   "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F33": {
   "fid": "m04-20261215-10",
   "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc25.htm",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F34": {
   "fid": "m04-20261215-11",
   "url": "https://wonder.cdc.gov/wonder/help/ucd.html",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F35": {
   "fid": "m04-20261215-12",
   "url": "https://www.cdc.gov/nchs/data/series/sr_02/sr02-198.pdf",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F36": {
   "fid": "m04-20261215-13",
   "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm; https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F37": {
   "fid": "m04-20261215-14",
   "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F38": {
   "fid": "m04-20261215-15",
   "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm; https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F39": {
   "fid": "m04-20261215-16",
   "url": "https://www.cdc.gov/nchs/data/series/sr_02/sr02-198.pdf; https://en.wikipedia.org/wiki/Poisson_distribution",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F40": {
   "fid": "m04-20261215-17",
   "url": "https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm; https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc553.htm; https://en.wikipedia.org/wiki/Taylor_expansions_for_the_moments_of_functions_of_random_variables",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F41": {
   "fid": "m04-20261215-18",
   "url": "https://arxiv.org/abs/0710.2024",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F42": {
   "fid": "m04-20261215-19",
   "url": "https://en.wikipedia.org/wiki/Jensen%27s_inequality",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F43": {
   "fid": "m04-20261215-20",
   "url": "https://en.wikipedia.org/wiki/Mean_squared_error",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F44": {
   "fid": "m04-20261215-21",
   "url": "https://en.wikipedia.org/wiki/Overdispersion; https://en.wikipedia.org/wiki/Poisson_distribution",
-  "tier": "K",
+  "tier": "T",
   "src": "reference"
  },
  "F45": {
