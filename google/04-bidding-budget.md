@@ -1128,6 +1128,115 @@ Sources: F1835, F1852, F2202
 
 Sources: F1789, F1826, F1829, F2172
 
+### 2.12 Bidding for Demand Gen and Display
+
+Two campaign types sit outside Search and Shopping and have their own bidding behaviour. **Demand Gen** is Google's campaign type for reaching people on entertainment surfaces (YouTube, Discover, Gmail and Display inventory) with video, image and carousel ads. **Display** campaigns show ads on the Google Display Network, a collection of more than 3 million websites, videos and apps [M]. This section covers which bid options each supports, what is specific to each, and how to set budgets and targets for them.
+
+Terms used here. **Impression** is one showing of an ad. **CPM** (cost per mille) is a price per 1,000 impressions. **vCPM** is a price per 1,000 *viewable* impressions (an impression counts as viewable when the ad had a chance to be seen, by the platform's definition). **CPV** (cost per view) is a price per video view. **CPC** is a price per click.
+
+#### Demand Gen at a glance
+
+| | Demand Gen | Video action campaign (old) |
+|---|---|---|
+| Inventory | YouTube, Google video partners (with opt-out), Discover, Gmail, Google Display Network; the guidance panel can also show Maps [M] | YouTube and Google video partners only [M] |
+| Ad formats | Video, image, carousel [M] | Video only [M] |
+| Devices | Mobile, desktop, tablet, connected TVs [M] | Not stated in the pages found |
+| Reporting by format | In-Feed, Skippable In-Stream, Shorts [M] | Not stated in the pages found |
+
+Video action campaigns were upgraded to Demand Gen: campaigns that took no action were upgraded automatically in Q2 2025; as of September 2025 accounts that spent on Video action in 2025 had all those campaigns upgraded; as of May 2026 all Video action campaigns were upgraded [M]. Since March 2025, channel controls cover all available ad surfaces [M].
+
+Sources: F1892, F1953–F1957, F1962, F1972, F1975, F2006
+
+#### Which bid goals Demand Gen uses
+
+Demand Gen bids on a goal you choose [M]:
+
+- **Conversion-based bidding** on a biddable conversion goal: the account default goals, or campaign-specific goals; the account default is ideal for simplicity [M]. When optimizing for a deep action such as a purchase, map shallow actions such as page views or add-to-carts as non-biddable at account level [M].
+- **Maximize conversion value** suits campaigns where the priority is spending the budget, conversions have different values and there is no specific ROI target [M].
+- **Maximize clicks** or **Target CPC** (a manual-style click bid) when the goal is clicks; Max clicks suits advertisers who run Demand Gen without conversion goals set up [M]. Target CPC can be set at campaign or ad group level [M]. Do not use click-based bidding to pursue conversion efficiency [M].
+- Not available: the new customer acquisition bidding goal [M]; store sales bidding (currently unavailable for Video and Display campaigns, so store sales do not influence their bids) [M].
+
+Mechanism: click-based bidding buys clicks whatever they do afterwards, so it can raise click volume while cost per conversion worsens; conversion-based bidding values each auction by the chance it ends in your counted action [I].
+
+Video views as conversions: a view of at least 10 seconds counts as leading to a website conversion only if the conversion happens within 3 days of the engagement; if a user both clicks and views, only the click counts as the engagement [M].
+
+Sources: F1812, F1917, F1923, F1932, F1934, F1959, F1965, F1994, F2013, F2022, F2046, F2047, F1876
+
+#### Billing units across Demand Gen, Display and video
+
+| Option | What you pay for |
+|---|---|
+| Demand Gen | A mix of CPM and CPC depending on surface and format; Gmail is billed on the teaser click (the first click that expands the ad); on Discover video an engaged view means a watch of 5 seconds or more plus a click to play or a link click [M] |
+| Target CPV / CPV (video) | Per TrueView view; with CPV you also pay for other video interactions such as call-to-action overlay clicks, cards and companion banner clicks [M] |
+| CPM / vCPM | Per 1,000 impressions / per 1,000 viewable impressions [M] |
+| Manual vCPM (Display) | You set the highest amount per 1,000 viewable impressions on the Display Network [M] |
+| Pay for conversions (eligible Display campaigns) | You are billed per conversion at your Target CPA, not per click, interaction or impression [M] |
+
+Worked examples [I]: a vCPM of $8 means 2,500 viewable impressions cost $20 ($8 × 2.5). Under pay for conversions with a Target CPA of $25, 40 conversions bill $1,000 ($25 × 40) whatever the number of clicks.
+
+Sources: F1864, F1987–F1989, F2010, F2019, F2059–F2061, F2012, F2021
+
+#### Pay for conversions (Display)
+
+Pay for conversions is only for eligible Display campaigns using Target CPA [M]. Charges are based on the CPA at the time of the impression [M]. Eligibility, as of December 2026 per the help page: more than 100 conversions in the last 30 days; at least 90% of conversions within less than 7 days after the click (the conversion delay cannot exceed 7 days); Target CPA on campaigns and ad groups below $200 or the local-currency equivalent; the Store visits conversion action excluded from reporting; and not used with shared budgets [M]. Meeting the listed fixes does not guarantee eligibility, which can change daily [M]. Daily spend may go more than 2 times the average daily budget, and the monthly budget (starting average daily budget × 30.4) is respected but pacing can be uneven, so a monthly budget can rarely run out before month end [M]. Choose it to reduce fluctuations in the target [M]. To use it, select Conversions under Pay for in campaign setup [M].
+
+Sources: F1897, F1899, F2059–F2072, F2071
+
+#### Setting targets and budgets for Demand Gen
+
+| Question | What the help pages say |
+|---|---|
+| Target level | Google suggests Demand Gen targets about 30% looser than Search or Performance Max benchmarks [M] |
+| Why campaigns under-deliver | Budget constraints are the main cause of low delivery in over 80% of Demand Gen campaigns, per Google [M] |
+| Budget size | Daily budget at least 10 times the target CPA (Demand Gen troubleshooting page) [M] |
+| When to judge | Not before 50 conversions [M]; let a campaign ramp at least 2 weeks or 50 conversions before changes [M]; test for a minimum of 4–6 weeks [M] |
+| Pace of change | Change bids and budgets by 5–10% and no more than 15% per week [M] |
+| Learning | When the guidance panel shows the campaign on track to exit learning, avoid unnecessary edits [M] |
+
+Worked example [I]: if Search runs at a $40 target CPA, a "30% looser" Demand Gen target is $52 ($40 × 1.3, a higher CPA allowed). At 10 times that target, the daily budget should be at least $520. For a ROAS target, looser means a lower target.
+
+Structure and creative [M]: merge an ad group generating fewer than 30 conversions in 30 days into another; run across all channels unless there is a specific reason not to (do not restrict channels); add new creative assets before removing old ones and pause low performers only after 14 days of ramp-up. Frequency caps can be counterproductive in a performance-optimized campaign like Demand Gen; Video Frequency Groups (alpha) are an alternative [M]. Use at least one ad per campaign with the benchmark image and video formats [M]. A Demand Gen campaign using a Merchant Center feed needs at least 4 approved, distinct, in-stock products from at least 4 different Group IDs (Google recommends at least 50 products) [M]. A campaign is not ready to run if it lacks a required budget, target bid, ad or ad group, verified conversion goal, linked YouTube channel or feed account [M]. To compare with social platforms, use the Conversions (Platform Comparable) metric [M].
+
+Experiments [M]: in the multi-campaign experiments beta, split base and trial arms 50/50 (by cookie or by traffic) and let the experiment run uninterrupted for at least 30 days after ramp-up; the beta is not supported for Shopping campaigns.
+
+Sources: F1809, F1811, F1935–F1941, F1943–F1946, F1963, F1964, F1990, F1991, F1993, F2005, F2009, F2147, F2148, F2151, F2152
+
+#### Optimized targeting
+
+**Optimized targeting** lets Google show ads beyond your chosen audience segments to people likely to convert. It is available for Demand Gen, Video action and Display campaigns; it is always on for App and Performance Max [M]. Even when on, ads stay within the countries, regions or radiuses you specified, to users who speak your targeted languages, and on manually selected placements [M]. Turn it on or off in the ad group's Settings tab under Optimized targeting [M]. To turn it off (to avoid finding new customers and use only your data segments): add targeting signals first, expand the Optimized targeting section and deselect the checkbox [M]. Google advises it on all prospecting campaigns combined with first-party seed lists [M]. Wait at least 2 weeks before evaluating it on existing campaigns [M]. For strict age or gender compliance, use the optimized targeting setting to only show within specifications rather than manual exclusions [M].
+
+Sources: F1902–F1908, F1913, F1914, F1936, F1947, F1948
+
+#### Migrating a Video action campaign and ramping budget
+
+A migrated campaign inherits most settings; ads are treated as new and need approval; new features are off by default; spend already made is not recognized by the new campaign; the original must be deleted before the new one is unpaused; removed campaigns are not upgraded; upgraded campaigns are named "[Original name] #2" [M]. If a campaign cannot upgrade, the new Demand Gen campaign is paused for review before it spends [M]. For daily-budget campaigns, partial-day spend during migration can slightly disturb pacing [M].
+
+Budget ramp: lower the Video action budget while raising the Demand Gen budget proportionally [M]. Most advertisers with shallow conversions ramp Demand Gen to 100% of the old budget; those with past ramp issues or deep conversions first go to 10% for 1–2 weeks, then 50% for 1–2 weeks [M]. Worked example [I]: a $200 daily Video action budget goes to Demand Gen at $20, then $100, then $200 per day.
+
+Sources: F1818–F1824, F1950, F1969–F1971, F1974–F1979
+
+#### Display campaigns and Display Expansion
+
+Standard display campaign is the subtype when creating Display [M]. Display-specific points [M]:
+- Maximum monthly charge = daily budget × 30.4; reporting can take up to 72 hours to appear.
+- Web placement is a bidding signal available only for Display.
+- Display campaigns use conservative auto-targeting by default.
+- Store visits Smart Bidding in Display is limited to select advertisers.
+- Responsive display ads: consider at least 5 images, 2 logos, 5 headlines, 5 descriptions and a video; ads are typically approved within one business day.
+
+**Display Expansion** lets a Search campaign also serve on the Display Network. Google says Search campaigns with spare budget and Display Expansion can deliver up to 15% more conversions at similar CPA (a stated outcome, not a guarantee) [M]. It serves on Display only when Google predicts unused Search budget and no other Display or Universal campaign of yours competes for the same impressions [M]. It stays within the overall budget; the Display share is a best-effort percentage of average daily budget, set by account-level defaults or campaign overrides in Channel Prioritization [M]. To keep an existing configuration, set the Display Network to Low priority with a 50% daily budget allocation [M]. Google expects cost per conversion on Display to be similar to Search on average (an expectation, not a guarantee) and recommends Responsive Display Ads [M]. In setup: Networks section, View network settings, Include Google Display Network [M].
+
+Sources: F1808, F1878–F1880, F1912, F1915, F1916, F1927–F1931, F2020, F2048, F2052–F2058, F2081, F1866, F1804
+
+#### Common mistakes
+
+- Setting a Demand Gen target at the Search benchmark and then calling it under-delivering: Google says targets should be about 30% looser [M].
+- Evaluating before 50 conversions or 2 weeks [M].
+- Using click-based bidding while expecting conversion efficiency [M].
+- Restricting channels, which blocks full optimization [M].
+
+Sources: F1935, F1946, F1991, F1993, F1994
+
 ## 3. Practitioner evidence
 
 #### Starting Smart Bidding: data needs, targets and learning
@@ -1397,114 +1506,7 @@ Sources: F2281
 - Whether the 80% healthy-spend rule and the 30% headroom rule describe the same threshold for all campaign types: they come from different pages with different contexts.
 - The June 2026 bidding label change is said to require no action in your account; the pages found here do not say what was relabelled.
 
-### 2.12 Bidding for Demand Gen and Display
-
-Two campaign types sit outside Search and Shopping and have their own bidding behaviour. **Demand Gen** is Google's campaign type for reaching people on entertainment surfaces (YouTube, Discover, Gmail and Display inventory) with video, image and carousel ads. **Display** campaigns show ads on the Google Display Network, a collection of more than 3 million websites, videos and apps [M]. This section covers which bid options each supports, what is specific to each, and how to set budgets and targets for them.
-
-Terms used here. **Impression** is one showing of an ad. **CPM** (cost per mille) is a price per 1,000 impressions. **vCPM** is a price per 1,000 *viewable* impressions (an impression counts as viewable when the ad had a chance to be seen, by the platform's definition). **CPV** (cost per view) is a price per video view. **CPC** is a price per click.
-
-#### Demand Gen at a glance
-
-| | Demand Gen | Video action campaign (old) |
-|---|---|---|
-| Inventory | YouTube, Google video partners (with opt-out), Discover, Gmail, Google Display Network; the guidance panel can also show Maps [M] | YouTube and Google video partners only [M] |
-| Ad formats | Video, image, carousel [M] | Video only [M] |
-| Devices | Mobile, desktop, tablet, connected TVs [M] | Not stated in the pages found |
-| Reporting by format | In-Feed, Skippable In-Stream, Shorts [M] | Not stated in the pages found |
-
-Video action campaigns were upgraded to Demand Gen: campaigns that took no action were upgraded automatically in Q2 2025; as of September 2025 accounts that spent on Video action in 2025 had all those campaigns upgraded; as of May 2026 all Video action campaigns were upgraded [M]. Since March 2025, channel controls cover all available ad surfaces [M].
-
-Sources: F1892, F1953–F1957, F1962, F1972, F1975, F2006
-
-#### Which bid goals Demand Gen uses
-
-Demand Gen bids on a goal you choose [M]:
-
-- **Conversion-based bidding** on a biddable conversion goal: the account default goals, or campaign-specific goals; the account default is ideal for simplicity [M]. When optimizing for a deep action such as a purchase, map shallow actions such as page views or add-to-carts as non-biddable at account level [M].
-- **Maximize conversion value** suits campaigns where the priority is spending the budget, conversions have different values and there is no specific ROI target [M].
-- **Maximize clicks** or **Target CPC** (a manual-style click bid) when the goal is clicks; Max clicks suits advertisers who run Demand Gen without conversion goals set up [M]. Target CPC can be set at campaign or ad group level [M]. Do not use click-based bidding to pursue conversion efficiency [M].
-- Not available: the new customer acquisition bidding goal [M]; store sales bidding (currently unavailable for Video and Display campaigns, so store sales do not influence their bids) [M].
-
-Mechanism: click-based bidding buys clicks whatever they do afterwards, so it can raise click volume while cost per conversion worsens; conversion-based bidding values each auction by the chance it ends in your counted action [I].
-
-Video views as conversions: a view of at least 10 seconds counts as leading to a website conversion only if the conversion happens within 3 days of the engagement; if a user both clicks and views, only the click counts as the engagement [M].
-
-Sources: F1812, F1917, F1923, F1932, F1934, F1959, F1965, F1994, F2013, F2022, F2046, F2047, F1876
-
-#### Billing units across Demand Gen, Display and video
-
-| Option | What you pay for |
-|---|---|
-| Demand Gen | A mix of CPM and CPC depending on surface and format; Gmail is billed on the teaser click (the first click that expands the ad); on Discover video an engaged view means a watch of 5 seconds or more plus a click to play or a link click [M] |
-| Target CPV / CPV (video) | Per TrueView view; with CPV you also pay for other video interactions such as call-to-action overlay clicks, cards and companion banner clicks [M] |
-| CPM / vCPM | Per 1,000 impressions / per 1,000 viewable impressions [M] |
-| Manual vCPM (Display) | You set the highest amount per 1,000 viewable impressions on the Display Network [M] |
-| Pay for conversions (eligible Display campaigns) | You are billed per conversion at your Target CPA, not per click, interaction or impression [M] |
-
-Worked examples [I]: a vCPM of $8 means 2,500 viewable impressions cost $20 ($8 × 2.5). Under pay for conversions with a Target CPA of $25, 40 conversions bill $1,000 ($25 × 40) whatever the number of clicks.
-
-Sources: F1864, F1987–F1989, F2010, F2019, F2059–F2061, F2012, F2021
-
-#### Pay for conversions (Display)
-
-Pay for conversions is only for eligible Display campaigns using Target CPA [M]. Charges are based on the CPA at the time of the impression [M]. Eligibility, as of December 2026 per the help page: more than 100 conversions in the last 30 days; at least 90% of conversions within less than 7 days after the click (the conversion delay cannot exceed 7 days); Target CPA on campaigns and ad groups below $200 or the local-currency equivalent; the Store visits conversion action excluded from reporting; and not used with shared budgets [M]. Meeting the listed fixes does not guarantee eligibility, which can change daily [M]. Daily spend may go more than 2 times the average daily budget, and the monthly budget (starting average daily budget × 30.4) is respected but pacing can be uneven, so a monthly budget can rarely run out before month end [M]. Choose it to reduce fluctuations in the target [M]. To use it, select Conversions under Pay for in campaign setup [M].
-
-Sources: F1897, F1899, F2059–F2072, F2071
-
-#### Setting targets and budgets for Demand Gen
-
-| Question | What the help pages say |
-|---|---|
-| Target level | Google suggests Demand Gen targets about 30% looser than Search or Performance Max benchmarks [M] |
-| Why campaigns under-deliver | Budget constraints are the main cause of low delivery in over 80% of Demand Gen campaigns, per Google [M] |
-| Budget size | Daily budget at least 10 times the target CPA (Demand Gen troubleshooting page) [M] |
-| When to judge | Not before 50 conversions [M]; let a campaign ramp at least 2 weeks or 50 conversions before changes [M]; test for a minimum of 4–6 weeks [M] |
-| Pace of change | Change bids and budgets by 5–10% and no more than 15% per week [M] |
-| Learning | When the guidance panel shows the campaign on track to exit learning, avoid unnecessary edits [M] |
-
-Worked example [I]: if Search runs at a $40 target CPA, a "30% looser" Demand Gen target is $52 ($40 × 1.3, a higher CPA allowed). At 10 times that target, the daily budget should be at least $520. For a ROAS target, looser means a lower target.
-
-Structure and creative [M]: merge an ad group generating fewer than 30 conversions in 30 days into another; run across all channels unless there is a specific reason not to (do not restrict channels); add new creative assets before removing old ones and pause low performers only after 14 days of ramp-up. Frequency caps can be counterproductive in a performance-optimized campaign like Demand Gen; Video Frequency Groups (alpha) are an alternative [M]. Use at least one ad per campaign with the benchmark image and video formats [M]. A Demand Gen campaign using a Merchant Center feed needs at least 4 approved, distinct, in-stock products from at least 4 different Group IDs (Google recommends at least 50 products) [M]. A campaign is not ready to run if it lacks a required budget, target bid, ad or ad group, verified conversion goal, linked YouTube channel or feed account [M]. To compare with social platforms, use the Conversions (Platform Comparable) metric [M].
-
-Experiments [M]: in the multi-campaign experiments beta, split base and trial arms 50/50 (by cookie or by traffic) and let the experiment run uninterrupted for at least 30 days after ramp-up; the beta is not supported for Shopping campaigns.
-
-Sources: F1809, F1811, F1935–F1941, F1943–F1946, F1963, F1964, F1990, F1991, F1993, F2005, F2009, F2147, F2148, F2151, F2152
-
-#### Optimized targeting
-
-**Optimized targeting** lets Google show ads beyond your chosen audience segments to people likely to convert. It is available for Demand Gen, Video action and Display campaigns; it is always on for App and Performance Max [M]. Even when on, ads stay within the countries, regions or radiuses you specified, to users who speak your targeted languages, and on manually selected placements [M]. Turn it on or off in the ad group's Settings tab under Optimized targeting [M]. To turn it off (to avoid finding new customers and use only your data segments): add targeting signals first, expand the Optimized targeting section and deselect the checkbox [M]. Google advises it on all prospecting campaigns combined with first-party seed lists [M]. Wait at least 2 weeks before evaluating it on existing campaigns [M]. For strict age or gender compliance, use the optimized targeting setting to only show within specifications rather than manual exclusions [M].
-
-Sources: F1902–F1908, F1913, F1914, F1936, F1947, F1948
-
-#### Migrating a Video action campaign and ramping budget
-
-A migrated campaign inherits most settings; ads are treated as new and need approval; new features are off by default; spend already made is not recognized by the new campaign; the original must be deleted before the new one is unpaused; removed campaigns are not upgraded; upgraded campaigns are named "[Original name] #2" [M]. If a campaign cannot upgrade, the new Demand Gen campaign is paused for review before it spends [M]. For daily-budget campaigns, partial-day spend during migration can slightly disturb pacing [M].
-
-Budget ramp: lower the Video action budget while raising the Demand Gen budget proportionally [M]. Most advertisers with shallow conversions ramp Demand Gen to 100% of the old budget; those with past ramp issues or deep conversions first go to 10% for 1–2 weeks, then 50% for 1–2 weeks [M]. Worked example [I]: a $200 daily Video action budget goes to Demand Gen at $20, then $100, then $200 per day.
-
-Sources: F1818–F1824, F1950, F1969–F1971, F1974–F1979
-
-#### Display campaigns and Display Expansion
-
-Standard display campaign is the subtype when creating Display [M]. Display-specific points [M]:
-- Maximum monthly charge = daily budget × 30.4; reporting can take up to 72 hours to appear.
-- Web placement is a bidding signal available only for Display.
-- Display campaigns use conservative auto-targeting by default.
-- Store visits Smart Bidding in Display is limited to select advertisers.
-- Responsive display ads: consider at least 5 images, 2 logos, 5 headlines, 5 descriptions and a video; ads are typically approved within one business day.
-
-**Display Expansion** lets a Search campaign also serve on the Display Network. Google says Search campaigns with spare budget and Display Expansion can deliver up to 15% more conversions at similar CPA (a stated outcome, not a guarantee) [M]. It serves on Display only when Google predicts unused Search budget and no other Display or Universal campaign of yours competes for the same impressions [M]. It stays within the overall budget; the Display share is a best-effort percentage of average daily budget, set by account-level defaults or campaign overrides in Channel Prioritization [M]. To keep an existing configuration, set the Display Network to Low priority with a 50% daily budget allocation [M]. Google expects cost per conversion on Display to be similar to Search on average (an expectation, not a guarantee) and recommends Responsive Display Ads [M]. In setup: Networks section, View network settings, Include Google Display Network [M].
-
-Sources: F1808, F1878–F1880, F1912, F1915, F1916, F1927–F1931, F2020, F2048, F2052–F2058, F2081, F1866, F1804
-
-#### Common mistakes
-
-- Setting a Demand Gen target at the Search benchmark and then calling it under-delivering: Google says targets should be about 30% looser [M].
-- Evaluating before 50 conversions or 2 weeks [M].
-- Using click-based bidding while expecting conversion efficiency [M].
-- Restricting channels, which blocks full optimization [M].
-
-Sources: F1935, F1946, F1991, F1993, F1994
+**Bidding for Demand Gen and Display (2.12):**
 
 - Platform pages state that Demand Gen bid strategy choices are Maximize conversion value, Target ROAS, Maximize Conversions, Target CPA and Maximize Clicks [M] ([source](https://support.google.com/google-ads/answer/13695389?hl=en)), and another page also lists Target CPC and value-based bidding [M] ([source](https://support.google.com/google-ads/answer/14509385?hl=en)); the minimums for these strategies are not given in these pages.
 - A page lists thresholds for "Demand Gen eligibility" (at least 50 conversions with value in the past 35 days, including 10 in the past 7 days, or at least 100 across all Demand Gen campaigns in 35 days); a platform page states these thresholds apply to Target ROAS for a Demand Gen campaign [M] ([source](https://support.google.com/google-ads/answer/6268637?hl=en)).

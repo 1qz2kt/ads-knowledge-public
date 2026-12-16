@@ -446,6 +446,78 @@ Decision it drives: Ad Strength tells you which assets to add next. It should no
 
 Sources: F540, F596, F636, F595, F598, F473, F506, F509, F599, F610, F607, F512, F513, F500, F620, F475, F544, F546, F547, F548, F555, F549, F550, F551, F597
 
+### 2.4 Extension-style assets
+
+#### What they are
+Extension-style assets are assets that attach to an ad to add information beside its main text. Sitelinks, callouts and structured snippets are the most common. Precisely: a [**sitelink**](14-glossary.md#sitelink) is a link to a specific page of your site shown under the ad with its own short text; a [**callout**](14-glossary.md#callout) is a short text phrase that highlights something about the business; a [**structured snippet**](14-glossary.md#structured-snippet) is a list of values (such as types or services) shown under a heading [I]. A platform page states that callout assets are short snippets of 25 characters or fewer, and advises at least 4 snippets for each structured snippet header [M] ([source](https://support.google.com/google-ads/answer/12073962?hl=en)), but it does not define the two in full, so treat those two plain-words definitions as my explanation.
+
+Rules that apply to all of them:
+- An asset shows with the ad only when it, or a combination of assets, is predicted to improve the ad's performance, so adding one does not guarantee it appears [M].
+- Removing an asset from one campaign does not remove it from other campaigns [M].
+- The asset report shows policy violation or limitation information for an asset when one applies, and turning on the Policy details column shows why an asset is disapproved or limited [M].
+- Asset-level scope matters: by default an ad group or asset group uses the sitelinks of its campaign and account [M]; campaign-level promotion assets override account-level ones [M].
+- The preview panel shows how ads appear in eligible formats and devices [M].
+
+Sources: F785, F608, F657, F735, F711, F652, F654
+
+#### Table of assets, limits and when they show
+
+| Asset | Limits and requirements | When it shows | Cost to you | Type |
+|---|---|---|---|---|
+| Sitelink | Text up to 25 characters (12 in double-width languages such as Chinese, Japanese, Korean). Needs at least 2 sitelinks on desktop and 2 on mobile to show. Up to 6 show on desktop, up to 8 on mobile (Search and Performance Max). Can have start and end dates | Search and Performance Max ads; Demand Gen sitelinks with the same or similar text do not serve together | Free to add; you pay for clicks, no more than 2 clicks charged per ad impression | [M] |
+| Dynamic sitelink | Google-generated; a removed one cannot be re-enabled in ads | Search and Performance Max | Not stated | [M] |
+| Callout | Optional text phrases; bulk edit and upload supported. Character limits not found | With eligible ads when predicted to help | Not stated | [M] |
+| Dynamic callout | Google-generated; removing one deletes it so it cannot serve again; pausing or removing individual ones is available only after callouts are upgraded | As above | Not stated | [M] |
+| Structured snippet (dynamic) | Pausing stops serving but keeps it available; removing deletes it permanently; pause or remove of individual ones is available only after the upgrade. Usually does not stop other assets showing | With eligible ads | Showing is free; normal charges apply to clicks on the ad | [M] |
+| Call asset | Optional; 1 recommended, maximum 1 per goal (Performance Max). Phone number field has no character limit. Business hours can be set so calls arrive only in business hours | Devices that can make phone calls; ad must win the auction. Google reports call assets can increase click-through rate by 4-5% | Not stated | [M] |
+| Message asset | Serves on Android and iOS. Tapping the message button starts a conversation; tapping the headline goes to the website | With eligible ads | Not stated | [M] |
+| Price asset | Needs at least 3 items. Available in English, Dutch, French, German, Italian, Japanese, Polish, Portuguese, Spanish and Swedish (not every language and currency). Prices may be shortened on mobile (for example $12,345.67 may show as $12.4K). Header types: event (relates to a specific event), location, neighborhood (a sub-region or district), product tier (levels or sizes), service (types of services), service tier (levels of services) | With eligible ads | A click costs the same as a click on the ad's title or display URL; no more than 2 price asset clicks charged per impression; clicks on the mobile drop-down that expands the carousel are not charged | [M] |
+| Promotion asset | Shows either a monetary or a percentage discount; up to 2 lines of detail text. Occasion-specific ones must be created or edited within 6 months of the occasion start date; ones not modified for 6 months are paused automatically. Occasion assets are preferred over non-occasion ones at the same level | Search, Performance Max; for Performance Max for Store Goals, can also appear in Maps on mobile | Free to add; a click costs the same as a headline click; at most 2 promotion clicks charged per impression | [M] |
+| Location asset | Needs a correctly linked Google Business Profile and approved locations; one location asset type per account; data comes from Google Maps and Google Business Profile | Any Search, Display or Video ad in the account once verified; on Display only in Local Campaigns or Performance Max with store goals; on video ads by default unless you opt out | Local clicks (location details, directions, mobile click-to-call, website) each charged a standard cost-per-click | [M] |
+| Store rating (automated) | Needs 3.5 or higher to display on text ads; most merchants need about 100 or more eligible reviews; rating shows only if the ad's visible URL domain matches the rated domain | Text ads; unpaid listings can show ratings below 3.5 | No extra charge; usual price for clicks | [M] |
+| Lead form asset | Optional creative option; the facts do not give limits | Not stated | Not stated | [M] |
+| App asset | Choose the Android or iOS version; enter the call-to-action link text | If the goal is downloads, app promotion ads may fit better | Not stated | [M] |
+
+Worked example [I] (price asset cost): if a click on the ad title costs $1.50 for your auction, a click on a price asset costs the same $1.50; because no more than two price asset clicks are charged per impression, one impression can cost at most $3.00 in price asset clicks. Sitelinks follow the same "no more than 2 clicks" rule (up to 2 clicks charged per ad impression) with prices set by the auction.
+
+Sources: F569, F570, F571, F572, F573, F710, F713, F712, F740, F741, F796, F757, F758, F743, F744, F745, F746, F748, F662, F765, F687, F700, F762, F763, F783, F690, F691, F769, F770, F771, F772, F773, F774, F775, F776, F777, F778, F779, F780, F781, F786, F787, F788, F789, F790, F791, F793, F794, F609, F646, F717, F718, F719, F730, F731, F738, F575, F576, F577, F579, F714, F643, F587, F715, F716, F692
+
+#### Store ratings in more detail
+A store rating is a star rating for your store, calculated by weighting data from several sources, including Google Customer Reviews and third-party aggregators [M]. Google does not change existing ratings, but calibrates them and filters out untrustworthy or questionable reviews [M]. Reviews count only in the country where the customers are [M]. Once a store has a rating in a country, it shows on ads and listings there by default; but having a rating for your domain does not guarantee it shows, because serving depends on auction dynamics [M]. Performance reporting is only available for text ads, in the Account-level automated assets report [M]. You can edit the country code in the rating lookup URL to view ratings for other countries [M].
+
+Sources: F585, F584, F578, F583, F580, F581, F582, F586
+
+#### Location assets in detail
+Location data comes straight from Google Maps and Google Business Profile, so address or phone errors must be fixed in Google Maps [M]. An account can use only one type of location asset [M]. Declaring the wrong location type (Our locations or Affiliate locations) can cause disapproval, and linked Google Maps locations must belong to the advertiser or they may be disapproved [M]. Global Location Groups work by applying location groups over affiliate location assets [M]. Phone numbers used with location assets go through verification [M]. Temporarily or permanently closed locations stop showing, and a location that is not Active in Google Business Profile stops location assets from syncing [M]. Chain location changes can take up to 1 day to appear in Google Ads [M]. Linking Google Ads and Google Business Profile automatically makes store locations eligible [M]. If you add no locations, Google Ads may match your business to known locations and create location assets automatically [M]. Merchant photos from Business Profile can be opted out of through Location Manager [M]. Removing all location assets stops business-location targeting, bidding and store visit conversion tracking, and Google does not recommend it [M]. Enabling call reporting is recommended, and viewing it needs account-level reporting turned on [M]. To get calls for a local business, use location assets instead of call assets [M].
+
+Troubleshooting steps: check that location assets are turned on under Campaigns then Assets and look for filters; check the location is Active in Business Profile [M].
+
+Sources: F719, F717, F728, F729, F647, F724, F720, F694, F721, F726, F782, F727, F732, F722, F723, F737, F695
+
+#### Call assets and the call-only ad retirement
+Call-only ads (ads made only of a phone number, shown on devices that can make calls) and call ads are being retired. As of December 2026, the options to create new call-only or call ads were removed in February 2026, and existing ones stop receiving impressions in February 2027 [M]. Google strongly recommends replacing them now with responsive search ads that have call assets [M].
+
+Setup steps for call assets in an RSA:
+1. Add all relevant phone numbers as call assets, in compliance with policy [M].
+2. Set the conversion action linked to the call asset to Primary. The "call from ads" conversion action is included by default under the Phone call lead conversion goal; if it is Secondary, open it, select Edit settings and set action optimization to Primary [M].
+3. To get only phone-call leads, remove all other goals from campaign settings [M].
+4. Add business hours to the call assets so calls come only during business hours [M].
+
+Where calls come from: call-only ads and call assets show against the keyword set you give the campaign, so a general keyword can bring unqualified, unwanted calls; the asset can be disabled to stop them [M]. Call ads are set at campaign level, so you can switch campaigns between call assets and call ads to test which works best (until the retirement date), and call campaigns may need different language, budget and time-of-day settings [M]. If you are unsure of the value of calls and already have a mobile website, start with call assets; if you prioritize site clicks, call assets let users call while the headline stays the main call to action [M]. If ad text says to call, the landing page must show the business phone number [M].
+
+Sources: F679, F680, F681, F682, F683, F759, F760, F761, F684, F685, F686, F687, F688, F689, F804, F805, F806, F752, F753, F755, F756, F817
+
+#### Sitelink, callout, snippet and promotion tasks
+Sitelinks: editing a sitelink does not reset its performance statistics [M]. Bulk work: editing and uploading many callout assets in bulk saves time, the preview shows how they will look before saving, and removal starts by completing steps 1 to 4 of the bulk edit path [M]. For structured snippet assets, bulk editing starts from Edit in the blue bar above the table, and removal uses the Associations view, then Remove from the Edit drop-down [M]. Performance and pause or remove controls for dynamic structured snippets are on the structured snippet summary card header on the Assets page [M].
+
+Promotions: for local store-goal promotions, Google recommends including the expiration date, redemption method and conditions [M]. Promotion text should not run longer than about 6 months; use a short headline for always-on text [M]. Automated promotions show only on eligible Search and Performance Max campaigns that have location assets attached and no manual promotions running; each can serve for less than 24 hours, and may be re-enabled afterward only while Google can verify it is still visibly available on the website [M]. Broader campaign performance may improve even when direct clicks on a promotion look low [M]. To measure how customers interact with promotions, segment campaign reports by click type [M]. The ad preview shows a fixed countdown, not a live one [M].
+
+Call to action: Performance Max needs one call to action per asset group, automated by default or chosen from a list [M]. For Search ads the call to action is automated and optional [M]. Google's guidance is to add an intentional call to action tied to a specific objective [M]. In Demand Gen, call-to-action button text is system-generated and cannot be customized, and ad content may be cropped or modified [M].
+
+Common mistakes: expecting a sitelink to show with fewer than 2 on a device; letting a promotion lapse past 6 months without editing it; linking a Business Profile that is not Active; setting a call conversion as Secondary and wondering why bidding ignores it (the page says to set Primary) [M][I].
+
+Sources: F574, F796, F797, F798, F799, F800, F801, F747, F795, F766, F705, F706, F707, F709, F566, F751, F645, F659, F661, F698, F664, F802, F571, F790, F694, F685, F689
+
 ### 2.5 Image assets and display specs
 
 Every image you give Google Ads has a shape and a size. The shape is its [**aspect ratio**](14-glossary.md#aspect-ratio): the width divided by the height, written as two numbers with a colon. A 1:1 image is a square; 1.91:1 is a wide rectangle (landscape); 4:5 and 9:16 are taller than they are wide (vertical, or portrait). The size is the pixel count, plus a file-size limit in kilobytes (KB) or megabytes (MB). Each campaign type accepts different shapes and sizes, and an image that misses a minimum or breaks a content rule is rejected at upload or disapproved after review. This section lists the numbers, then the rules that cause most rejections. The reasoning behind how many images to supply, and how the system picks among them, is in the sections on Performance Max (2.8) and Demand Gen (2.10).
@@ -1062,6 +1134,239 @@ Google recommends opting into full asset optimization for the most real-time ben
 
 Sources: F1546, F1547, F1642, F1572, F1639, F1640, F1620, F1573, F1576, F1857, F1577, F1574, F1578
 
+### 2.10 Demand Gen creative
+
+#### What a Demand Gen ad is built from
+
+A Demand Gen campaign is a campaign type for image and video ads that can serve across several Google surfaces from one campaign. Google AI decides where each creative runs. Depending on the goal and settings, ads can appear on YouTube, Gmail, Maps, Discover or the Google Display Network. [M]
+
+Campaign goals are Sales, Leads, Website Traffic, YouTube reach, views and engagements, or no goal guidance. Image and Video creative types are selected by default in a Demand Gen ad; leaving both unselected makes a product-only ad. Google recommends one creative theme per ad (for example one offer or one product story), so that each asset in the ad supports the same message. [M]
+
+Sources: F1519, F1677, F1681, F1682, F1684, F1683
+
+#### Required and optional assets
+
+| Asset | Rule | Required? |
+|---|---|---|
+| Business name | 1 name, maximum 25 characters; must exactly match your domain name or legally verified business name | Required |
+| Call to action | 1, set automatically | Required |
+| Final URL | 1 URL, maximum 2,048 characters | Required |
+| Horizontal 1.91:1 image | 1 to 20; 3 recommended | Required |
+| Square 1:1 image | 1 to 20; 3 recommended | Required |
+| Vertical 4:5 image | 1 to 20; 3 recommended | Not required |
+| Videos (16:9, vertical 9:16 or 4:5, square 1:1) | 3 videos recommended per format, recommended length 10 to 60 seconds | Not required |
+
+[M] The logo rules for Demand Gen are in 2.5. Demand Gen ads show up to 4 sitelinks. [M] Watch-While Ads, which run on the YouTube Watch Page in Demand Gen, Performance Max and App campaigns for installs, can be closed at any time and disappear after 30 seconds of inactivity. [M]
+
+Sources: F1711, F1712, F1880, F1664, F1713–F1718, F1737, F1720, F1883
+
+#### Image and video specifications
+
+An image must meet the campaign's minimum size (for a square Demand Gen image, at least 300 x 300 pixels). Recommended sizes give the system more detail when it crops. [M]
+
+| Format | Aspect ratio | Recommended | Minimum |
+|---|---|---|---|
+| Horizontal image | 1.91:1 | 1200 x 628 | 600 x 314 |
+| Square image | 1:1 | 1200 x 1200 | 300 x 300 |
+| Vertical image | 4:5 | 960 x 1200 | 480 x 600 |
+| Horizontal video | 16:9 | 1920 x 1080 (HD) | not stated |
+| Square video | 1:1 | 1080 x 1080 (HD) | not stated |
+| Vertical video | 4:5 | 1080 x 1350 (HD) | not stated |
+
+Video rules: the video must be MPG (MPEG-2 or MPEG-4) and at least 5 seconds long; videos under 10 seconds cannot serve on YouTube In-stream. Demand Gen video ads can run without sound. Square videos are still recommended for App, Demand Gen and Performance Max campaigns. [M]
+
+Worked check of the arithmetic: 1200 / 628 = 1.91, a 1.91:1 image; 960 / 1200 = 0.8 = 4:5; 1080 / 1350 = 0.8 = 4:5. A 1000 x 1000 file has the right 1:1 shape and exceeds the 300 x 300 minimum, but is below the recommended 1200 x 1200 pixels. [I]
+
+Sources: F1713–F1715, F1719, F1723–F1731, F1535, F1744, F1726
+
+#### Video format preferences
+
+By default a Demand Gen video ad serves on all formats when you have not changed creative preferences, and a video ad with only one video serves that video on all formats. A video that does not meet a format's requirements cannot be selected for that format. Editing ads that carry format preferences in Google Ads Editor or the API removes the preferences and resets all videos to all formats, so re-check them after a bulk edit. To see how the ad looks per format, switch the preview from By Property to By Format with the toggle at the top right. [M]
+
+Sources: F1692, F1693, F1538, F1539, F1786
+
+#### Creative principles and feedback tools
+
+- Branding: introduce the brand or product from the start and keep that presence; audio brand mentions improve the performance of on-screen brand visuals. [M]
+- Add new creative assets before removing or replacing existing ones, for better coverage and asset diversity. [M] Google also recommends accurate tracking, clear business goals, diverse creative assets and time to learn. [M]
+- Creative guidance: Google AI assesses all video ads against creative best practices and flags missing ones; a running video ad is assessed within 72 hours. [M]
+- Use the in-platform preview, because the mock-ups in help pages are only examples. Live preview on Shorts ads is currently unavailable for Demand Gen and Performance Max. [M]
+- Carousel formats cannot be used with a Merchant Center product feed in Demand Gen. [M]
+
+Sources: F1695, F1696, F1709, F1612, F1520, F1521, F1618, F1722, F1671, F1721
+
+#### Enhancements and automatically generated video
+
+Video enhancements are on by default for new Demand Gen campaigns and can be turned off in ad settings; one bundled control switches off all video enhancements at once. The creative optimizations ticked by default are shorter videos, resized videos, landing page previews and generated text. [M]
+
+| Enhancement | Rule |
+|---|---|
+| Auto-generated video | Extra video ads in horizontal, square and vertical orientations when eligible; on by default for new campaigns |
+| Pre-generated videos | Created only when minimum assets exist (at least 2 generic texts, including 1 headline and 1 description); all 3 suggestions are selected by default; you can edit colour and font before accepting |
+| Video enhancement length | With enhancements enabled, each video should be longer than 5 seconds |
+| Image enhancements | Adaptive layouts and animated images checkboxes are checked by default; images are not always enhanced; new assets only show on the selected channels of that ad group |
+| Landing page previews | Screenshots are manually reviewed and serve automatically once approved; only approved previews are used; turn off by unchecking the box in the Final URL card |
+
+[M] Why a video may not be created: blurred images, too much text, text or logos close to the border, and duplicate or very similar images can each prevent an auto-generated video. [M] To opt out of an auto-generated video, upload your own video during campaign construction or at launch; Google still recommends uploading at least one video yourself. [M]
+
+Sources: F1699, F1697, F1698, F1553, F1554, F1700, F1552, F1550, F1551, F1689, F1555, F1557, F1789, F1560, F1788, F1643–F1645, F1562, F1780
+
+#### Brand guidelines and brand controls
+
+Business names and logos for Performance Max are managed through brand guidelines. Brand logos and business information are set once per campaign, so keep them grouped consistently across the campaign's asset groups. [M]
+
+A Brand list in the account can be applied to a Performance Max campaign to stop its ads showing for brand searches, including misspellings. Brand inclusions can be set at campaign and ad group level (the ad group setting overrides the campaign for that ad group only), while brand exclusions can be set only at campaign level. One page says campaign-level brand exclusions or inclusions are available for Search campaigns only. Start with minimal brand-safety exclusions and read performance over 2 conversion cycles or 2 weeks, whichever is longer. [M]
+
+Sources: F1663, F1702, F1701, F1703–F1706, F1735, F1736
+
+#### Budget, bidding and targeting
+
+| Setting | Rule |
+|---|---|
+| Minimum budget | $5 USD average daily; below it you cannot publish a new draft or save budget updates |
+| Total budget | Spread evenly across the campaign duration and not exceeded |
+| Bid strategies | Maximize conversion value, Target ROAS, Maximize Conversions, Target CPA, Maximize Clicks |
+| Scaling | If the campaign spends its full budget, Google suggests raising it |
+| Targeting | Device targeting at campaign level; once published, language and location targeting cannot return to ad group level |
+| Optimized targeting | Google recommends keeping it on; it also turns on demographic expansion (sensitive content must still follow age restrictions) |
+
+[M] Worked example: a $5 daily budget over a 30-day campaign allows up to 5 x 30 = $150 of spend in a month at the minimum. [I]
+
+Sources: F1672–F1676, F1678–F1680, F1773, F1774
+
+#### Reporting and testing
+
+- Channel reporting is available for every Demand Gen campaign; split reports with the segment by network option. [M]
+- Summed asset clicks for an ad may be higher than the ad's actual clicks. A multi-campaign asset report exists only if you have one or more Demand Gen ads, and assets from dynamic product ads are not in asset reports. [M]
+- The Viewable rate column shows "--" in the unsegmented view for Demand Gen and most Video campaigns; apply the Ad Format segmentation to see it. [M]
+- Video experiments: conversion metrics need at least 100 conversions before differences between arms are calculated (Absolute Brand Lift excepted); click and view metrics have no minimum. Directional results can be seen from 70% confidence. [M]
+- Uploading a video asset needs Editor, Editor (Limited), Manager or Owner rights on the YouTube channel, which must be connected to a Brand Account. [M]
+
+Sources: F1685–F1688, F1775, F1741, F1742, F1661, F1662, F1501, F1540, F1694
+
+#### Common mistakes
+
+1. Supplying only one aspect ratio, so the system crops, when 1.91:1, 1:1 and 4:5 are all specified. [I]
+2. Uploading a video under 10 seconds and expecting In-stream delivery. [M]
+3. Editing in Editor or the API and unknowingly resetting format preferences. [M]
+4. Stacking several themes in one ad against the one-theme recommendation. [M]
+5. Treating summed asset clicks as ad clicks. [M]
+
+Sources: F1713–F1715, F1727, F1539, F1683, F1687
+
+### 2.11 Text customization and URL expansion
+
+#### What text customization does
+
+**Text customization** (formerly called Automatically created assets) is a setting that lets Google AI write extra headlines and descriptions for your ads. It builds them from the ad's own context: content from your domain, landing pages, existing ads, keywords and assets. Google customized text assets are generated from the ad-level final URL. They are checked and refreshed at least every 48 hours and can serve once generated. [M]
+
+Why it behaves this way: the system can only rewrite what it can read. A landing page with limited content yields fewer generated assets, and a keyword-level final URL can still have the setting on but generation may be limited. A keyword-level final URL takes priority over the final URL set on the ad. [M]
+
+It is not available for Shopping ads; shopping assets are created automatically only when a Merchant Center feed is attached. [M]
+
+Sources: F1797, F1752, F1866, F1507, F1584, F1581, F1867, F1895, F1961, F1795
+
+#### Where it is switched on and off
+
+| Surface | How it is controlled |
+|---|---|
+| Search | Part of AI Max: text customization requires opting in to AI Max, and sits under the Asset optimization panel. It is enabled by default when AI Max asset optimization is opted in [M] |
+| Performance Max | With text customization on, Performance Max may auto-generate assets when Google AI predicts better performance [M] |
+| Legacy "automatically created assets" | A separate older setting; once disabled it cannot be turned back on and you must opt in again through AI Max [M] |
+
+To turn it on or off in an existing Search campaign: [M]
+1. Turn on the "Optimize your campaigns with AI Max" toggle in the AI Max panel (needed for an existing campaign).
+2. Under Asset optimization, select the Text customization checkbox to enable it, or deselect it to turn it off.
+3. Select Save.
+
+It can be turned on or off during campaign creation or after, and you can view asset previews without opting in. [M] Previews are available in English, Spanish, Portuguese, Italian, French, German, Japanese and Dutch; most previews generate in under 30 seconds. [M] For the legacy setting on an existing campaign, use Edit, then Change automatically created assets settings, and select Off to use only assets you provide. [M]
+
+Google recommends keeping text customization on in Search and Performance Max. [M]
+
+Sources: F1757, F1859–F1862, F1798, F1561, F1749, F1753, F1783, F1869, F1870, F1873, F1872, F1761, F1762, F1760, F1508
+
+#### What switching it off does
+
+Turning off text customization automatically turns off Final URL expansion. Affected assets show as Removed and stop serving. Turning off the legacy feature also stops any assets it generated. [M] If you want fewer generated assets but not none, there are finer controls (below). [M]
+
+Sources: F1801, F1805, F1871, F1579
+
+#### Controls short of switching it off
+
+- Text guidelines (a feature in a pilot) let you exclude terms, set a tone of voice and avoid concepts. If the guidelines block all potential assets, the preview prompts you to adjust or remove rules. [M]
+- Remove customized assets in bulk from Assets in the Campaigns menu, filtered by Added by: Google AI. Customized assets carry a Google AI designation in Added by. Individual text assets can be paused, deleted or edited with the pencil icon in the asset report. One page says removal is possible only from asset group reporting; the pages differ by campaign type. [M]
+- Combination reports show whether a combination contains Google customized text assets. [M]
+- In custom experiments, remove these assets in the base campaign (removals sync to the treatment campaign if Sync is on); you cannot remove them directly in the treatment. In AI Max Experiments they can be removed directly. [M]
+
+Sources: F1579, F1666, F1667, F1580, F1582, F1750, F1776, F1787, F1868, F1863–F1865
+
+#### Final URL expansion
+
+A **final URL** is the landing page people reach after a click. [**Final URL expansion**](14-glossary.md#final-url-expansion) is a setting that lets Google send the click to a different page on your domain, if the system judges that page more relevant to the search, and generate matching headlines and descriptions. [M]
+
+Rules:
+
+- It is an opt-in setting per campaign, available through AI Max for Search, and is on by default when you opt in to AI Max. [M]
+- It needs text customization: it can only be used if text customization is on. [M]
+- It needs a conversion-based Smart Bidding strategy (a bidding strategy that sets bids by predicted conversions) to work effectively, as do search term matching and text customization. [M]
+- It is not supported when the only goals are store goals (store visits, contacts, direction clicks). [M]
+- If AI Max is already on but expansion is off, tick the Final URL expansion checkbox under Asset optimization. [M]
+- For Travel, the landing page is still the one in the feed. [M]
+
+Tracking: before turning on AI Max, check that a dynamic landing page works with your tracking template. Use the plain lpurl tag when the URL has no tracking parameters so AI Max can use the dynamic page; a static tracking URL with no lpurl tag can send users to that static URL instead. [M] With a product feed attached, the campaign Final URL should match the Merchant Center account URL. [M]
+
+Sources: F1751, F1755, F1785, F1794, F1837, F1833, F1832, F1763, F1800, F1796, F1790, F1793, F1835, F1846, F1820–F1822, F1874
+
+#### URL inclusions and exclusions
+
+| Control | What it does | Needs |
+|---|---|---|
+| URL exclusions | Block landing pages that expansion selects automatically (Campaigns, Settings, AI Max) | AI Max on, text customization and Final URL expansion on |
+| URL inclusions | Add URLs that expansion did not capture; with inclusions alone the ad group uses only the specified URLs as dynamic landing pages | Search term matching, text customization and Final URL expansion on |
+| Both on | The chosen URLs plus URLs Google expects to perform best can be used | As above |
+
+[M] "URL Contains" rules in AI Max match exact words, not partial strings. If AI Max is turned off, existing inclusions and exclusions are ignored. After upgrading to AI Max, legacy page title and page content URL rules become read-only. [M] Custom labels in a page feed select feed URLs: with expansion off, use them for ad-group inclusions; with expansion on, for campaign-level exclusions or ad-group inclusions. Page feeds require text customization to be on. [M]
+
+Sources: F1826, F1806, F1807, F1840–F1843, F1803, F1804, F1808, F1809, F1810, F1811, F1814, F1844, F1845, F1791, F1503
+
+#### Pinning conflict
+
+Pinned assets (assets locked to a position in a responsive search ad) are not used when expansion picks a more relevant URL, and not used when URL inclusions are enabled. To always use pinned assets, turn off both Final URL expansion and URL inclusions. [M]
+
+Worked example: an ad pins headline 1 to "Official Store". With expansion on and a query that sends a click to another page, that pin is ignored; with expansion and inclusions both off, headline 1 always shows. [I]
+
+Sources: F1802, F1818, F1838, F1839
+
+#### Account-level automated assets
+
+Separately, Google creates assets such as dynamic sitelinks, dynamic callouts, dynamic structured snippets and automated promotions only when predicted to improve results. [M]
+
+| Asset | Behaviour | How to turn off |
+|---|---|---|
+| Dynamic sitelinks | Show only when expected to boost performance, alongside or instead of manual sitelinks; not charged when shown, only on click-through | Account-level automated assets, Advanced settings, Dynamic sitelinks card, Off, Save. This turns off all dynamic sitelinks in the account; a paused one can be re-enabled |
+| Dynamic callouts | Created automatically, no setup, shown when expected to help | Advanced settings |
+| Dynamic structured snippets | Appear only if the ad is eligible and the landing page has a matching category | Opt out is possible, not recommended |
+| Automated promotions | Sourced from active website deals; labeled Google AI in Added by | Set the Automated promotions dropdown to Off |
+
+[M] Exclusions in Dynamic App Links do not stop sitelinks or Final URL expansion traffic; those are managed separately in Google Ads. Adding assets often costs less per extra click than moving up an ad position. [M]
+
+Sources: F1936, F1938, F1572, F1898, F1897, F1900, F1901, F1899, F1916, F1917, F1909–F1911, F1886–F1888, F1611, F1856, F1940
+
+#### Ad customizers and keyword insertion (text you control)
+
+Customizers change any part of ad text except the URL, and automatic customizer text updates do not reset performance data. They cannot be used in the Final URL field. An account can create at most 40 ad customizer attributes. Files must be correctly formatted (CSV or UTF-8) with all required fields. To add dynamic text type a brace { and choose a type. Keyword insertion can correct misspellings or show default text; a landing page URL must support dynamic text or keyword insertion must be left out. [M]
+
+Sources: F1902, F1903, F1927, F1764, F1739, F1913, F1929, F1930
+
+#### Common mistakes
+
+1. Switching text customization off to remove a few bad assets, which also disables Final URL expansion; use text guidelines or remove assets individually. [M]
+2. Expecting pins to hold while expansion or inclusions are on. [M]
+3. Using a static tracking URL with no lpurl tag. [M]
+4. Not checking Added by after launch. [I]
+
+Sources: F1801, F1579, F1802, F1818, F1838, F1822, F1582
+
 ### 2.12 Further creative rules and limits from related help pages
 
 The help pages used for the earlier sections of this module also state a number of smaller rules that fit no single section: text limits for some ad formats, video length definitions, customizer and countdown mechanics, promotion dates, lead forms and assistant tools. They are collected here so nothing a learner needs is lost. Where a rule belongs to a topic covered earlier (video, text customization, extension-style assets, generative tools), the topic is named so you can read it alongside that section.
@@ -1368,77 +1673,7 @@ Sources: F2283, F2284, F2074
 - Video length for Performance Max: one page says longer than 10 seconds is required, another says 10 to 60 seconds; the 3-minute figure belongs to the page on image and video ad strength.
 - Which ad types the image and video ladder page covers is not stated in the facts available.
 
-### 2.4 Extension-style assets
-
-#### What they are
-Extension-style assets are assets that attach to an ad to add information beside its main text. Sitelinks, callouts and structured snippets are the most common. Precisely: a [**sitelink**](14-glossary.md#sitelink) is a link to a specific page of your site shown under the ad with its own short text; a [**callout**](14-glossary.md#callout) is a short text phrase that highlights something about the business; a [**structured snippet**](14-glossary.md#structured-snippet) is a list of values (such as types or services) shown under a heading [I]. A platform page states that callout assets are short snippets of 25 characters or fewer, and advises at least 4 snippets for each structured snippet header [M] ([source](https://support.google.com/google-ads/answer/12073962?hl=en)), but it does not define the two in full, so treat those two plain-words definitions as my explanation.
-
-Rules that apply to all of them:
-- An asset shows with the ad only when it, or a combination of assets, is predicted to improve the ad's performance, so adding one does not guarantee it appears [M].
-- Removing an asset from one campaign does not remove it from other campaigns [M].
-- The asset report shows policy violation or limitation information for an asset when one applies, and turning on the Policy details column shows why an asset is disapproved or limited [M].
-- Asset-level scope matters: by default an ad group or asset group uses the sitelinks of its campaign and account [M]; campaign-level promotion assets override account-level ones [M].
-- The preview panel shows how ads appear in eligible formats and devices [M].
-
-Sources: F785, F608, F657, F735, F711, F652, F654
-
-#### Table of assets, limits and when they show
-
-| Asset | Limits and requirements | When it shows | Cost to you | Type |
-|---|---|---|---|---|
-| Sitelink | Text up to 25 characters (12 in double-width languages such as Chinese, Japanese, Korean). Needs at least 2 sitelinks on desktop and 2 on mobile to show. Up to 6 show on desktop, up to 8 on mobile (Search and Performance Max). Can have start and end dates | Search and Performance Max ads; Demand Gen sitelinks with the same or similar text do not serve together | Free to add; you pay for clicks, no more than 2 clicks charged per ad impression | [M] |
-| Dynamic sitelink | Google-generated; a removed one cannot be re-enabled in ads | Search and Performance Max | Not stated | [M] |
-| Callout | Optional text phrases; bulk edit and upload supported. Character limits not found | With eligible ads when predicted to help | Not stated | [M] |
-| Dynamic callout | Google-generated; removing one deletes it so it cannot serve again; pausing or removing individual ones is available only after callouts are upgraded | As above | Not stated | [M] |
-| Structured snippet (dynamic) | Pausing stops serving but keeps it available; removing deletes it permanently; pause or remove of individual ones is available only after the upgrade. Usually does not stop other assets showing | With eligible ads | Showing is free; normal charges apply to clicks on the ad | [M] |
-| Call asset | Optional; 1 recommended, maximum 1 per goal (Performance Max). Phone number field has no character limit. Business hours can be set so calls arrive only in business hours | Devices that can make phone calls; ad must win the auction. Google reports call assets can increase click-through rate by 4-5% | Not stated | [M] |
-| Message asset | Serves on Android and iOS. Tapping the message button starts a conversation; tapping the headline goes to the website | With eligible ads | Not stated | [M] |
-| Price asset | Needs at least 3 items. Available in English, Dutch, French, German, Italian, Japanese, Polish, Portuguese, Spanish and Swedish (not every language and currency). Prices may be shortened on mobile (for example $12,345.67 may show as $12.4K). Header types: event (relates to a specific event), location, neighborhood (a sub-region or district), product tier (levels or sizes), service (types of services), service tier (levels of services) | With eligible ads | A click costs the same as a click on the ad's title or display URL; no more than 2 price asset clicks charged per impression; clicks on the mobile drop-down that expands the carousel are not charged | [M] |
-| Promotion asset | Shows either a monetary or a percentage discount; up to 2 lines of detail text. Occasion-specific ones must be created or edited within 6 months of the occasion start date; ones not modified for 6 months are paused automatically. Occasion assets are preferred over non-occasion ones at the same level | Search, Performance Max; for Performance Max for Store Goals, can also appear in Maps on mobile | Free to add; a click costs the same as a headline click; at most 2 promotion clicks charged per impression | [M] |
-| Location asset | Needs a correctly linked Google Business Profile and approved locations; one location asset type per account; data comes from Google Maps and Google Business Profile | Any Search, Display or Video ad in the account once verified; on Display only in Local Campaigns or Performance Max with store goals; on video ads by default unless you opt out | Local clicks (location details, directions, mobile click-to-call, website) each charged a standard cost-per-click | [M] |
-| Store rating (automated) | Needs 3.5 or higher to display on text ads; most merchants need about 100 or more eligible reviews; rating shows only if the ad's visible URL domain matches the rated domain | Text ads; unpaid listings can show ratings below 3.5 | No extra charge; usual price for clicks | [M] |
-| Lead form asset | Optional creative option; the facts do not give limits | Not stated | Not stated | [M] |
-| App asset | Choose the Android or iOS version; enter the call-to-action link text | If the goal is downloads, app promotion ads may fit better | Not stated | [M] |
-
-Worked example [I] (price asset cost): if a click on the ad title costs $1.50 for your auction, a click on a price asset costs the same $1.50; because no more than two price asset clicks are charged per impression, one impression can cost at most $3.00 in price asset clicks. Sitelinks follow the same "no more than 2 clicks" rule (up to 2 clicks charged per ad impression) with prices set by the auction.
-
-Sources: F569, F570, F571, F572, F573, F710, F713, F712, F740, F741, F796, F757, F758, F743, F744, F745, F746, F748, F662, F765, F687, F700, F762, F763, F783, F690, F691, F769, F770, F771, F772, F773, F774, F775, F776, F777, F778, F779, F780, F781, F786, F787, F788, F789, F790, F791, F793, F794, F609, F646, F717, F718, F719, F730, F731, F738, F575, F576, F577, F579, F714, F643, F587, F715, F716, F692
-
-#### Store ratings in more detail
-A store rating is a star rating for your store, calculated by weighting data from several sources, including Google Customer Reviews and third-party aggregators [M]. Google does not change existing ratings, but calibrates them and filters out untrustworthy or questionable reviews [M]. Reviews count only in the country where the customers are [M]. Once a store has a rating in a country, it shows on ads and listings there by default; but having a rating for your domain does not guarantee it shows, because serving depends on auction dynamics [M]. Performance reporting is only available for text ads, in the Account-level automated assets report [M]. You can edit the country code in the rating lookup URL to view ratings for other countries [M].
-
-Sources: F585, F584, F578, F583, F580, F581, F582, F586
-
-#### Location assets in detail
-Location data comes straight from Google Maps and Google Business Profile, so address or phone errors must be fixed in Google Maps [M]. An account can use only one type of location asset [M]. Declaring the wrong location type (Our locations or Affiliate locations) can cause disapproval, and linked Google Maps locations must belong to the advertiser or they may be disapproved [M]. Global Location Groups work by applying location groups over affiliate location assets [M]. Phone numbers used with location assets go through verification [M]. Temporarily or permanently closed locations stop showing, and a location that is not Active in Google Business Profile stops location assets from syncing [M]. Chain location changes can take up to 1 day to appear in Google Ads [M]. Linking Google Ads and Google Business Profile automatically makes store locations eligible [M]. If you add no locations, Google Ads may match your business to known locations and create location assets automatically [M]. Merchant photos from Business Profile can be opted out of through Location Manager [M]. Removing all location assets stops business-location targeting, bidding and store visit conversion tracking, and Google does not recommend it [M]. Enabling call reporting is recommended, and viewing it needs account-level reporting turned on [M]. To get calls for a local business, use location assets instead of call assets [M].
-
-Troubleshooting steps: check that location assets are turned on under Campaigns then Assets and look for filters; check the location is Active in Business Profile [M].
-
-Sources: F719, F717, F728, F729, F647, F724, F720, F694, F721, F726, F782, F727, F732, F722, F723, F737, F695
-
-#### Call assets and the call-only ad retirement
-Call-only ads (ads made only of a phone number, shown on devices that can make calls) and call ads are being retired. As of December 2026, the options to create new call-only or call ads were removed in February 2026, and existing ones stop receiving impressions in February 2027 [M]. Google strongly recommends replacing them now with responsive search ads that have call assets [M].
-
-Setup steps for call assets in an RSA:
-1. Add all relevant phone numbers as call assets, in compliance with policy [M].
-2. Set the conversion action linked to the call asset to Primary. The "call from ads" conversion action is included by default under the Phone call lead conversion goal; if it is Secondary, open it, select Edit settings and set action optimization to Primary [M].
-3. To get only phone-call leads, remove all other goals from campaign settings [M].
-4. Add business hours to the call assets so calls come only during business hours [M].
-
-Where calls come from: call-only ads and call assets show against the keyword set you give the campaign, so a general keyword can bring unqualified, unwanted calls; the asset can be disabled to stop them [M]. Call ads are set at campaign level, so you can switch campaigns between call assets and call ads to test which works best (until the retirement date), and call campaigns may need different language, budget and time-of-day settings [M]. If you are unsure of the value of calls and already have a mobile website, start with call assets; if you prioritize site clicks, call assets let users call while the headline stays the main call to action [M]. If ad text says to call, the landing page must show the business phone number [M].
-
-Sources: F679, F680, F681, F682, F683, F759, F760, F761, F684, F685, F686, F687, F688, F689, F804, F805, F806, F752, F753, F755, F756, F817
-
-#### Sitelink, callout, snippet and promotion tasks
-Sitelinks: editing a sitelink does not reset its performance statistics [M]. Bulk work: editing and uploading many callout assets in bulk saves time, the preview shows how they will look before saving, and removal starts by completing steps 1 to 4 of the bulk edit path [M]. For structured snippet assets, bulk editing starts from Edit in the blue bar above the table, and removal uses the Associations view, then Remove from the Edit drop-down [M]. Performance and pause or remove controls for dynamic structured snippets are on the structured snippet summary card header on the Assets page [M].
-
-Promotions: for local store-goal promotions, Google recommends including the expiration date, redemption method and conditions [M]. Promotion text should not run longer than about 6 months; use a short headline for always-on text [M]. Automated promotions show only on eligible Search and Performance Max campaigns that have location assets attached and no manual promotions running; each can serve for less than 24 hours, and may be re-enabled afterward only while Google can verify it is still visibly available on the website [M]. Broader campaign performance may improve even when direct clicks on a promotion look low [M]. To measure how customers interact with promotions, segment campaign reports by click type [M]. The ad preview shows a fixed countdown, not a live one [M].
-
-Call to action: Performance Max needs one call to action per asset group, automated by default or chosen from a list [M]. For Search ads the call to action is automated and optional [M]. Google's guidance is to add an intentional call to action tied to a specific objective [M]. In Demand Gen, call-to-action button text is system-generated and cannot be customized, and ad content may be cropped or modified [M].
-
-Common mistakes: expecting a sitelink to show with fewer than 2 on a device; letting a promotion lapse past 6 months without editing it; linking a Business Profile that is not Active; setting a call conversion as Secondary and wondering why bidding ignores it (the page says to set Primary) [M][I].
-
-Sources: F574, F796, F797, F798, F799, F800, F801, F747, F795, F766, F705, F706, F707, F709, F566, F751, F645, F659, F661, F698, F664, F802, F571, F790, F694, F685, F689
+**Extension-style assets (2.4):**
 
 - No page found gives character limits for callouts or the list of structured snippet headers.
 - No page found says which asset types are charged beyond the sitelink, price, promotion, local click and structured snippet statements above (call, message and callout cost wording not found).
@@ -1467,241 +1702,12 @@ Sources: F574, F796, F797, F798, F799, F800, F801, F747, F795, F766, F705, F706,
 - No page found says which campaign types accept Image-to-Animation clips.
 - The conversational assistant's accuracy is not quantified.
 
-### 2.10 Demand Gen creative
-
-#### What a Demand Gen ad is built from
-
-A Demand Gen campaign is a campaign type for image and video ads that can serve across several Google surfaces from one campaign. Google AI decides where each creative runs. Depending on the goal and settings, ads can appear on YouTube, Gmail, Maps, Discover or the Google Display Network. [M]
-
-Campaign goals are Sales, Leads, Website Traffic, YouTube reach, views and engagements, or no goal guidance. Image and Video creative types are selected by default in a Demand Gen ad; leaving both unselected makes a product-only ad. Google recommends one creative theme per ad (for example one offer or one product story), so that each asset in the ad supports the same message. [M]
-
-Sources: F1519, F1677, F1681, F1682, F1684, F1683
-
-#### Required and optional assets
-
-| Asset | Rule | Required? |
-|---|---|---|
-| Business name | 1 name, maximum 25 characters; must exactly match your domain name or legally verified business name | Required |
-| Call to action | 1, set automatically | Required |
-| Final URL | 1 URL, maximum 2,048 characters | Required |
-| Horizontal 1.91:1 image | 1 to 20; 3 recommended | Required |
-| Square 1:1 image | 1 to 20; 3 recommended | Required |
-| Vertical 4:5 image | 1 to 20; 3 recommended | Not required |
-| Videos (16:9, vertical 9:16 or 4:5, square 1:1) | 3 videos recommended per format, recommended length 10 to 60 seconds | Not required |
-
-[M] The logo rules for Demand Gen are in 2.5. Demand Gen ads show up to 4 sitelinks. [M] Watch-While Ads, which run on the YouTube Watch Page in Demand Gen, Performance Max and App campaigns for installs, can be closed at any time and disappear after 30 seconds of inactivity. [M]
-
-Sources: F1711, F1712, F1880, F1664, F1713–F1718, F1737, F1720, F1883
-
-#### Image and video specifications
-
-An image must meet the campaign's minimum size (for a square Demand Gen image, at least 300 x 300 pixels). Recommended sizes give the system more detail when it crops. [M]
-
-| Format | Aspect ratio | Recommended | Minimum |
-|---|---|---|---|
-| Horizontal image | 1.91:1 | 1200 x 628 | 600 x 314 |
-| Square image | 1:1 | 1200 x 1200 | 300 x 300 |
-| Vertical image | 4:5 | 960 x 1200 | 480 x 600 |
-| Horizontal video | 16:9 | 1920 x 1080 (HD) | not stated |
-| Square video | 1:1 | 1080 x 1080 (HD) | not stated |
-| Vertical video | 4:5 | 1080 x 1350 (HD) | not stated |
-
-Video rules: the video must be MPG (MPEG-2 or MPEG-4) and at least 5 seconds long; videos under 10 seconds cannot serve on YouTube In-stream. Demand Gen video ads can run without sound. Square videos are still recommended for App, Demand Gen and Performance Max campaigns. [M]
-
-Worked check of the arithmetic: 1200 / 628 = 1.91, a 1.91:1 image; 960 / 1200 = 0.8 = 4:5; 1080 / 1350 = 0.8 = 4:5. A 1000 x 1000 file has the right 1:1 shape and exceeds the 300 x 300 minimum, but is below the recommended 1200 x 1200 pixels. [I]
-
-Sources: F1713–F1715, F1719, F1723–F1731, F1535, F1744, F1726
-
-#### Video format preferences
-
-By default a Demand Gen video ad serves on all formats when you have not changed creative preferences, and a video ad with only one video serves that video on all formats. A video that does not meet a format's requirements cannot be selected for that format. Editing ads that carry format preferences in Google Ads Editor or the API removes the preferences and resets all videos to all formats, so re-check them after a bulk edit. To see how the ad looks per format, switch the preview from By Property to By Format with the toggle at the top right. [M]
-
-Sources: F1692, F1693, F1538, F1539, F1786
-
-#### Creative principles and feedback tools
-
-- Branding: introduce the brand or product from the start and keep that presence; audio brand mentions improve the performance of on-screen brand visuals. [M]
-- Add new creative assets before removing or replacing existing ones, for better coverage and asset diversity. [M] Google also recommends accurate tracking, clear business goals, diverse creative assets and time to learn. [M]
-- Creative guidance: Google AI assesses all video ads against creative best practices and flags missing ones; a running video ad is assessed within 72 hours. [M]
-- Use the in-platform preview, because the mock-ups in help pages are only examples. Live preview on Shorts ads is currently unavailable for Demand Gen and Performance Max. [M]
-- Carousel formats cannot be used with a Merchant Center product feed in Demand Gen. [M]
-
-Sources: F1695, F1696, F1709, F1612, F1520, F1521, F1618, F1722, F1671, F1721
-
-#### Enhancements and automatically generated video
-
-Video enhancements are on by default for new Demand Gen campaigns and can be turned off in ad settings; one bundled control switches off all video enhancements at once. The creative optimizations ticked by default are shorter videos, resized videos, landing page previews and generated text. [M]
-
-| Enhancement | Rule |
-|---|---|
-| Auto-generated video | Extra video ads in horizontal, square and vertical orientations when eligible; on by default for new campaigns |
-| Pre-generated videos | Created only when minimum assets exist (at least 2 generic texts, including 1 headline and 1 description); all 3 suggestions are selected by default; you can edit colour and font before accepting |
-| Video enhancement length | With enhancements enabled, each video should be longer than 5 seconds |
-| Image enhancements | Adaptive layouts and animated images checkboxes are checked by default; images are not always enhanced; new assets only show on the selected channels of that ad group |
-| Landing page previews | Screenshots are manually reviewed and serve automatically once approved; only approved previews are used; turn off by unchecking the box in the Final URL card |
-
-[M] Why a video may not be created: blurred images, too much text, text or logos close to the border, and duplicate or very similar images can each prevent an auto-generated video. [M] To opt out of an auto-generated video, upload your own video during campaign construction or at launch; Google still recommends uploading at least one video yourself. [M]
-
-Sources: F1699, F1697, F1698, F1553, F1554, F1700, F1552, F1550, F1551, F1689, F1555, F1557, F1789, F1560, F1788, F1643–F1645, F1562, F1780
-
-#### Brand guidelines and brand controls
-
-Business names and logos for Performance Max are managed through brand guidelines. Brand logos and business information are set once per campaign, so keep them grouped consistently across the campaign's asset groups. [M]
-
-A Brand list in the account can be applied to a Performance Max campaign to stop its ads showing for brand searches, including misspellings. Brand inclusions can be set at campaign and ad group level (the ad group setting overrides the campaign for that ad group only), while brand exclusions can be set only at campaign level. One page says campaign-level brand exclusions or inclusions are available for Search campaigns only. Start with minimal brand-safety exclusions and read performance over 2 conversion cycles or 2 weeks, whichever is longer. [M]
-
-Sources: F1663, F1702, F1701, F1703–F1706, F1735, F1736
-
-#### Budget, bidding and targeting
-
-| Setting | Rule |
-|---|---|
-| Minimum budget | $5 USD average daily; below it you cannot publish a new draft or save budget updates |
-| Total budget | Spread evenly across the campaign duration and not exceeded |
-| Bid strategies | Maximize conversion value, Target ROAS, Maximize Conversions, Target CPA, Maximize Clicks |
-| Scaling | If the campaign spends its full budget, Google suggests raising it |
-| Targeting | Device targeting at campaign level; once published, language and location targeting cannot return to ad group level |
-| Optimized targeting | Google recommends keeping it on; it also turns on demographic expansion (sensitive content must still follow age restrictions) |
-
-[M] Worked example: a $5 daily budget over a 30-day campaign allows up to 5 x 30 = $150 of spend in a month at the minimum. [I]
-
-Sources: F1672–F1676, F1678–F1680, F1773, F1774
-
-#### Reporting and testing
-
-- Channel reporting is available for every Demand Gen campaign; split reports with the segment by network option. [M]
-- Summed asset clicks for an ad may be higher than the ad's actual clicks. A multi-campaign asset report exists only if you have one or more Demand Gen ads, and assets from dynamic product ads are not in asset reports. [M]
-- The Viewable rate column shows "--" in the unsegmented view for Demand Gen and most Video campaigns; apply the Ad Format segmentation to see it. [M]
-- Video experiments: conversion metrics need at least 100 conversions before differences between arms are calculated (Absolute Brand Lift excepted); click and view metrics have no minimum. Directional results can be seen from 70% confidence. [M]
-- Uploading a video asset needs Editor, Editor (Limited), Manager or Owner rights on the YouTube channel, which must be connected to a Brand Account. [M]
-
-Sources: F1685–F1688, F1775, F1741, F1742, F1661, F1662, F1501, F1540, F1694
-
-#### Common mistakes
-
-1. Supplying only one aspect ratio, so the system crops, when 1.91:1, 1:1 and 4:5 are all specified. [I]
-2. Uploading a video under 10 seconds and expecting In-stream delivery. [M]
-3. Editing in Editor or the API and unknowingly resetting format preferences. [M]
-4. Stacking several themes in one ad against the one-theme recommendation. [M]
-5. Treating summed asset clicks as ad clicks. [M]
-
-Sources: F1713–F1715, F1727, F1539, F1683, F1687
+**Demand Gen creative (2.10):**
 
 - No platform page found gives a minimum video resolution for Demand Gen, only recommended sizes.
 - A help page states the available brand controls differ between Performance Max and AI Max for Search because different campaign types have different scopes [M] ([source](https://support.google.com/google-ads/answer/18176902?hl=en)).
 
-### 2.11 Text customization and URL expansion
-
-#### What text customization does
-
-**Text customization** (formerly called Automatically created assets) is a setting that lets Google AI write extra headlines and descriptions for your ads. It builds them from the ad's own context: content from your domain, landing pages, existing ads, keywords and assets. Google customized text assets are generated from the ad-level final URL. They are checked and refreshed at least every 48 hours and can serve once generated. [M]
-
-Why it behaves this way: the system can only rewrite what it can read. A landing page with limited content yields fewer generated assets, and a keyword-level final URL can still have the setting on but generation may be limited. A keyword-level final URL takes priority over the final URL set on the ad. [M]
-
-It is not available for Shopping ads; shopping assets are created automatically only when a Merchant Center feed is attached. [M]
-
-Sources: F1797, F1752, F1866, F1507, F1584, F1581, F1867, F1895, F1961, F1795
-
-#### Where it is switched on and off
-
-| Surface | How it is controlled |
-|---|---|
-| Search | Part of AI Max: text customization requires opting in to AI Max, and sits under the Asset optimization panel. It is enabled by default when AI Max asset optimization is opted in [M] |
-| Performance Max | With text customization on, Performance Max may auto-generate assets when Google AI predicts better performance [M] |
-| Legacy "automatically created assets" | A separate older setting; once disabled it cannot be turned back on and you must opt in again through AI Max [M] |
-
-To turn it on or off in an existing Search campaign: [M]
-1. Turn on the "Optimize your campaigns with AI Max" toggle in the AI Max panel (needed for an existing campaign).
-2. Under Asset optimization, select the Text customization checkbox to enable it, or deselect it to turn it off.
-3. Select Save.
-
-It can be turned on or off during campaign creation or after, and you can view asset previews without opting in. [M] Previews are available in English, Spanish, Portuguese, Italian, French, German, Japanese and Dutch; most previews generate in under 30 seconds. [M] For the legacy setting on an existing campaign, use Edit, then Change automatically created assets settings, and select Off to use only assets you provide. [M]
-
-Google recommends keeping text customization on in Search and Performance Max. [M]
-
-Sources: F1757, F1859–F1862, F1798, F1561, F1749, F1753, F1783, F1869, F1870, F1873, F1872, F1761, F1762, F1760, F1508
-
-#### What switching it off does
-
-Turning off text customization automatically turns off Final URL expansion. Affected assets show as Removed and stop serving. Turning off the legacy feature also stops any assets it generated. [M] If you want fewer generated assets but not none, there are finer controls (below). [M]
-
-Sources: F1801, F1805, F1871, F1579
-
-#### Controls short of switching it off
-
-- Text guidelines (a feature in a pilot) let you exclude terms, set a tone of voice and avoid concepts. If the guidelines block all potential assets, the preview prompts you to adjust or remove rules. [M]
-- Remove customized assets in bulk from Assets in the Campaigns menu, filtered by Added by: Google AI. Customized assets carry a Google AI designation in Added by. Individual text assets can be paused, deleted or edited with the pencil icon in the asset report. One page says removal is possible only from asset group reporting; the pages differ by campaign type. [M]
-- Combination reports show whether a combination contains Google customized text assets. [M]
-- In custom experiments, remove these assets in the base campaign (removals sync to the treatment campaign if Sync is on); you cannot remove them directly in the treatment. In AI Max Experiments they can be removed directly. [M]
-
-Sources: F1579, F1666, F1667, F1580, F1582, F1750, F1776, F1787, F1868, F1863–F1865
-
-#### Final URL expansion
-
-A **final URL** is the landing page people reach after a click. [**Final URL expansion**](14-glossary.md#final-url-expansion) is a setting that lets Google send the click to a different page on your domain, if the system judges that page more relevant to the search, and generate matching headlines and descriptions. [M]
-
-Rules:
-
-- It is an opt-in setting per campaign, available through AI Max for Search, and is on by default when you opt in to AI Max. [M]
-- It needs text customization: it can only be used if text customization is on. [M]
-- It needs a conversion-based Smart Bidding strategy (a bidding strategy that sets bids by predicted conversions) to work effectively, as do search term matching and text customization. [M]
-- It is not supported when the only goals are store goals (store visits, contacts, direction clicks). [M]
-- If AI Max is already on but expansion is off, tick the Final URL expansion checkbox under Asset optimization. [M]
-- For Travel, the landing page is still the one in the feed. [M]
-
-Tracking: before turning on AI Max, check that a dynamic landing page works with your tracking template. Use the plain lpurl tag when the URL has no tracking parameters so AI Max can use the dynamic page; a static tracking URL with no lpurl tag can send users to that static URL instead. [M] With a product feed attached, the campaign Final URL should match the Merchant Center account URL. [M]
-
-Sources: F1751, F1755, F1785, F1794, F1837, F1833, F1832, F1763, F1800, F1796, F1790, F1793, F1835, F1846, F1820–F1822, F1874
-
-#### URL inclusions and exclusions
-
-| Control | What it does | Needs |
-|---|---|---|
-| URL exclusions | Block landing pages that expansion selects automatically (Campaigns, Settings, AI Max) | AI Max on, text customization and Final URL expansion on |
-| URL inclusions | Add URLs that expansion did not capture; with inclusions alone the ad group uses only the specified URLs as dynamic landing pages | Search term matching, text customization and Final URL expansion on |
-| Both on | The chosen URLs plus URLs Google expects to perform best can be used | As above |
-
-[M] "URL Contains" rules in AI Max match exact words, not partial strings. If AI Max is turned off, existing inclusions and exclusions are ignored. After upgrading to AI Max, legacy page title and page content URL rules become read-only. [M] Custom labels in a page feed select feed URLs: with expansion off, use them for ad-group inclusions; with expansion on, for campaign-level exclusions or ad-group inclusions. Page feeds require text customization to be on. [M]
-
-Sources: F1826, F1806, F1807, F1840–F1843, F1803, F1804, F1808, F1809, F1810, F1811, F1814, F1844, F1845, F1791, F1503
-
-#### Pinning conflict
-
-Pinned assets (assets locked to a position in a responsive search ad) are not used when expansion picks a more relevant URL, and not used when URL inclusions are enabled. To always use pinned assets, turn off both Final URL expansion and URL inclusions. [M]
-
-Worked example: an ad pins headline 1 to "Official Store". With expansion on and a query that sends a click to another page, that pin is ignored; with expansion and inclusions both off, headline 1 always shows. [I]
-
-Sources: F1802, F1818, F1838, F1839
-
-#### Account-level automated assets
-
-Separately, Google creates assets such as dynamic sitelinks, dynamic callouts, dynamic structured snippets and automated promotions only when predicted to improve results. [M]
-
-| Asset | Behaviour | How to turn off |
-|---|---|---|
-| Dynamic sitelinks | Show only when expected to boost performance, alongside or instead of manual sitelinks; not charged when shown, only on click-through | Account-level automated assets, Advanced settings, Dynamic sitelinks card, Off, Save. This turns off all dynamic sitelinks in the account; a paused one can be re-enabled |
-| Dynamic callouts | Created automatically, no setup, shown when expected to help | Advanced settings |
-| Dynamic structured snippets | Appear only if the ad is eligible and the landing page has a matching category | Opt out is possible, not recommended |
-| Automated promotions | Sourced from active website deals; labeled Google AI in Added by | Set the Automated promotions dropdown to Off |
-
-[M] Exclusions in Dynamic App Links do not stop sitelinks or Final URL expansion traffic; those are managed separately in Google Ads. Adding assets often costs less per extra click than moving up an ad position. [M]
-
-Sources: F1936, F1938, F1572, F1898, F1897, F1900, F1901, F1899, F1916, F1917, F1909–F1911, F1886–F1888, F1611, F1856, F1940
-
-#### Ad customizers and keyword insertion (text you control)
-
-Customizers change any part of ad text except the URL, and automatic customizer text updates do not reset performance data. They cannot be used in the Final URL field. An account can create at most 40 ad customizer attributes. Files must be correctly formatted (CSV or UTF-8) with all required fields. To add dynamic text type a brace { and choose a type. Keyword insertion can correct misspellings or show default text; a landing page URL must support dynamic text or keyword insertion must be left out. [M]
-
-Sources: F1902, F1903, F1927, F1764, F1739, F1913, F1929, F1930
-
-#### Common mistakes
-
-1. Switching text customization off to remove a few bad assets, which also disables Final URL expansion; use text guidelines or remove assets individually. [M]
-2. Expecting pins to hold while expansion or inclusions are on. [M]
-3. Using a static tracking URL with no lpurl tag. [M]
-4. Not checking Added by after launch. [I]
-
-Sources: F1801, F1579, F1802, F1818, F1838, F1822, F1582
+**Text customization and URL expansion (2.11):**
 
 - Pages disagree in scope on where customized assets can be removed (Assets menu filtered by Added by, the asset report, asset group reporting only); the pages do not say which applies to each campaign type.
 - For Search ads, a help page states the final URL is optional for responsive search ads, with a limit of 2,048 characters [M] ([source](https://support.google.com/google-ads/answer/17092074?hl=en)).

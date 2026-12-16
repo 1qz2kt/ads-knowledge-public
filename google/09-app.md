@@ -961,6 +961,73 @@ Budget note: with more than about 50 existing video assets in the base campaign,
 
 Sources: F942–F949, F951–F964, F966–F972, F973–F983, F985, F986–F996, F998–F1000, F1003–F1005, F1031, F1042, F1043, F1075, F1089–F1091, F1101, F1122, F1124
 
+### 2.11 App experiments
+
+An **experiment** splits a campaign into two copies and compares them, so a change is judged against a control rather than against last week. **Uplift** is the extra result (for example installs or in-app conversions) caused by the change, measured as the difference between the treatment copy and the base copy. [I]
+
+#### App Uplift Experiments
+
+Setup guidance from the help pages: [M]
+
+| Setting | Recommendation |
+|---|---|
+| Conversion volume | At least 100 conversions per day, ideally 150 or more. [M] |
+| Split | 50/50 traffic and budget in most situations. [M] |
+| Confidence level | 80% recommended. Results can be monitored at 80%, 85% or 95%. [M] |
+| Duration | 30 days if possible. [M] |
+| Platform | iOS apps are currently not supported; the Health Check shows this as a severe issue. [M] |
+
+Confidence level is how sure you want to be that a difference is not noise. A higher level (95%) needs a bigger gap or more data to call a winner; 80% accepts more risk of a false win. [I]
+
+Running it:
+
+1. Do not change budget or performance targets in the first 7 days. [M]
+2. Exclude the first 5 to 10 days from the results so the campaign learning period does not distort the numbers. [M]
+3. Fix policy violations, since they can stop the experiment campaign or delay results. [M]
+4. If a statistically significant result appears early, you can end the experiment early. [M]
+5. If results are not significant, you may change the asset and run another experiment. [M]
+6. After an app asset experiment you either apply it or end it. [M]
+
+Worked example [I]: a 30-day test with the first 7 days excluded leaves 23 days of usable data. At 120 conversions per day split 50/50, each arm collects about 60 per day, about 1,380 over those 23 days.
+
+The default scorecard for an app asset experiment shows Clicks, CTR, Impressions, Cost and All conversions. [M]
+
+#### Video Testing as an experiment
+Video Testing is a second experiment type with its own rules (App Installs only, one attribute per test, default 14 days). They are listed under 2.10 because they concern the videos themselves.
+
+#### Measurement caveats
+- To check the web-to-app parameter, click an ad inside a Google app that opens a website and see whether the website URL carries ?wbraid=. [M]
+- Web to App Acquisition Measurement is available for Search, Performance Max, Shopping, Hotel, Video and Demand Gen campaigns. [M]
+
+Sources: F950, F1011–F1025
+
+### 2.12 Store listings
+
+A **custom store listing** is a variant of an app's store page, with its own text and images, shown to a chosen audience. [I] The aim in this section is to link ads to the right listing. The platform pages in the evidence say very little about this directly, so this section covers what they do say about destinations, listing-dependent delivery and store testing.
+
+#### What links an ad to the app
+
+- App campaigns must have a Universal Link (iOS), an App Link (Android) or a custom scheme (both platforms). [M]
+- For iOS Universal Links the app needs an Associated Domains Entitlement that claims the website domains. [M]
+- During the learning period before 100 conversions, do not change the campaign focus, targeted events, or targeted install or in-app event settings. [M]
+
+#### The listing as an input to delivery
+- App campaigns for engagement (ACe) delivery relies on audience targeting and the Play Store listing information. [M]
+- Text-only campaigns still deliver on AdMob, because automatic ads are built from the text and the store listing. [P]
+- A 2023 vendor guide said App campaigns did not support Apple Custom Product Pages or Google custom store listings "for now". [P] A platform page states that ads-targeted Custom Store Listings are currently available only for App campaign for installs (ACi) promoting Android apps [M] ([source](https://support.google.com/google-ads/answer/16742242?hl=en)); no current platform page found says whether Apple Custom Product Pages are supported.
+
+#### Open testing
+- To set up open testing ads, do not set a maximum number of users. [M]
+- Choose the countries that match the markets where you plan to launch. [M]
+
+#### Location setting
+Switch the detailed location setting from the default ("people who've shown interest in your targeted location") to "people in your targeted locations" to limit ads showing outside chosen places. [P]
+
+#### Do not confuse with store visits
+"Store visits" means visits to physical shops, not app store pages. They are modelled from aggregated, anonymised data of users with Location history on. Store visit columns are added via Modify columns under Conversions. They are included in All conversions automatically but enter the standard Conversions column (used for bidding) only after you enable and configure bidding for store visits. [M] In-store purchases can be measured with conversion import, store sales conversions or Search Ads 360. [M]
+
+Sources: F1002, F1034, F1037–F1041, F1044, F1047–F1050, F938, F1055–F1057
+
 ## 3. Practitioner evidence
 
 #### Overview and market context
@@ -1127,76 +1194,13 @@ Sources: F1126
 - The help pages found do not explain "ICM" or "AAP Probabilistic Reporting", or which reporting option has the fixed redownload definition.
 - No official page found states whether videos must be hosted on YouTube.
 
-### 2.11 App experiments
-
-An **experiment** splits a campaign into two copies and compares them, so a change is judged against a control rather than against last week. **Uplift** is the extra result (for example installs or in-app conversions) caused by the change, measured as the difference between the treatment copy and the base copy. [I]
-
-#### App Uplift Experiments
-
-Setup guidance from the help pages: [M]
-
-| Setting | Recommendation |
-|---|---|
-| Conversion volume | At least 100 conversions per day, ideally 150 or more. [M] |
-| Split | 50/50 traffic and budget in most situations. [M] |
-| Confidence level | 80% recommended. Results can be monitored at 80%, 85% or 95%. [M] |
-| Duration | 30 days if possible. [M] |
-| Platform | iOS apps are currently not supported; the Health Check shows this as a severe issue. [M] |
-
-Confidence level is how sure you want to be that a difference is not noise. A higher level (95%) needs a bigger gap or more data to call a winner; 80% accepts more risk of a false win. [I]
-
-Running it:
-
-1. Do not change budget or performance targets in the first 7 days. [M]
-2. Exclude the first 5 to 10 days from the results so the campaign learning period does not distort the numbers. [M]
-3. Fix policy violations, since they can stop the experiment campaign or delay results. [M]
-4. If a statistically significant result appears early, you can end the experiment early. [M]
-5. If results are not significant, you may change the asset and run another experiment. [M]
-6. After an app asset experiment you either apply it or end it. [M]
-
-Worked example [I]: a 30-day test with the first 7 days excluded leaves 23 days of usable data. At 120 conversions per day split 50/50, each arm collects about 60 per day, about 1,380 over those 23 days.
-
-The default scorecard for an app asset experiment shows Clicks, CTR, Impressions, Cost and All conversions. [M]
-
-#### Video Testing as an experiment
-Video Testing is a second experiment type with its own rules (App Installs only, one attribute per test, default 14 days). They are listed under 2.10 because they concern the videos themselves.
-
-#### Measurement caveats
-- To check the web-to-app parameter, click an ad inside a Google app that opens a website and see whether the website URL carries ?wbraid=. [M]
-- Web to App Acquisition Measurement is available for Search, Performance Max, Shopping, Hotel, Video and Demand Gen campaigns. [M]
-
-Sources: F950, F1011–F1025
+**App experiments (2.11):**
 
 - No platform page found explains how uplift is calculated or what statistical test is used.
 - No page found states whether the 80% recommendation and the 95% option are chosen before or after the test starts.
 - Help pages also mention a "phone call conversion action" status (Unverified or Inactive until a first conversion or test event); this does not relate clearly to app experiments and is left out.
 
-### 2.12 Store listings
-
-A **custom store listing** is a variant of an app's store page, with its own text and images, shown to a chosen audience. [I] The aim in this section is to link ads to the right listing. The platform pages in the evidence say very little about this directly, so this section covers what they do say about destinations, listing-dependent delivery and store testing.
-
-#### What links an ad to the app
-
-- App campaigns must have a Universal Link (iOS), an App Link (Android) or a custom scheme (both platforms). [M]
-- For iOS Universal Links the app needs an Associated Domains Entitlement that claims the website domains. [M]
-- During the learning period before 100 conversions, do not change the campaign focus, targeted events, or targeted install or in-app event settings. [M]
-
-#### The listing as an input to delivery
-- App campaigns for engagement (ACe) delivery relies on audience targeting and the Play Store listing information. [M]
-- Text-only campaigns still deliver on AdMob, because automatic ads are built from the text and the store listing. [P]
-- A 2023 vendor guide said App campaigns did not support Apple Custom Product Pages or Google custom store listings "for now". [P] A platform page states that ads-targeted Custom Store Listings are currently available only for App campaign for installs (ACi) promoting Android apps [M] ([source](https://support.google.com/google-ads/answer/16742242?hl=en)); no current platform page found says whether Apple Custom Product Pages are supported.
-
-#### Open testing
-- To set up open testing ads, do not set a maximum number of users. [M]
-- Choose the countries that match the markets where you plan to launch. [M]
-
-#### Location setting
-Switch the detailed location setting from the default ("people who've shown interest in your targeted location") to "people in your targeted locations" to limit ads showing outside chosen places. [P]
-
-#### Do not confuse with store visits
-"Store visits" means visits to physical shops, not app store pages. They are modelled from aggregated, anonymised data of users with Location history on. Store visit columns are added via Modify columns under Conversions. They are included in All conversions automatically but enter the standard Conversions column (used for bidding) only after you enable and configure bidding for store visits. [M] In-store purchases can be measured with conversion import, store sales conversions or Search Ads 360. [M]
-
-Sources: F1002, F1034, F1037–F1041, F1044, F1047–F1050, F938, F1055–F1057
+**Store listings (2.12):**
 
 - No platform page found describes how to point an App campaign at a specific custom store listing.
 - No platform page found says whether App campaigns support Apple Custom Product Pages as of December 2026.

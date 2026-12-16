@@ -552,6 +552,31 @@ Common mistakes: reading the 7-day and 28-day views as the same thing; expecting
 
 Sources: F575–F591, F592, F595–F599, F609–F618, F627, F633, F654, F661, F675, F680, F685–F686, F743–F747, F598, F602, F811
 
+#### How the comparisons are made
+
+The [**Insights page**](14-glossary.md#insights-page) is a screen in Google Ads that shows automatically generated observations about your account, such as which metrics moved and which products or services people are starting to search for. You do not build it; the system fills it. This part covers only what the platform's help pages say about how the comparisons are made.
+
+#### Insight types appear and disappear
+An insight type may not appear for every account or campaign at every moment [M]. The reason is not published; a plausible reading is that each type needs a certain pattern in your data before it can be shown [I]. Decision it drives: an empty or missing insight is not an error and is not proof that nothing changed; check the standard tables instead.
+
+#### Trend comparison windows
+Trend insights compare two fixed windows of 28 days each [M].
+
+| Trend type | Current window | Compared with |
+|---|---|---|
+| Month over month | The last 28 days | The previous 28 days [M] |
+| Year over year | The last 28 days | The same 28 days one year earlier [M] |
+
+Worked example [I]: if the last 28 days produced 2,800 clicks and the previous 28 days produced 2,500 clicks, the month-over-month change is (2,800 − 2,500) ÷ 2,500 = +12%. A "month" here is 28 days, not a calendar month, so a trend never lines up exactly with a calendar-month report. Common mistake: setting your own date range to a calendar month and expecting the same percentages as the Insights page.
+
+#### Upcoming trends
+The upcoming trends section lists products and services where demand is forecast to rise significantly within the next 180 days [M]. It looks forward; the month-over-month and year-over-year trends look backward.
+
+#### Unclassified queries
+Some search queries cannot be assigned to a category and stay unclassified [M]. Any report that groups queries by category will therefore have a remainder that belongs to no group [I].
+
+Sources: F951, F952, F953, F973, F1007
+
 ### 2.8 Missing data and discrepancies
 
 When a number is missing or two numbers disagree, work through four questions in this order. Each question has a different cause and a different fix. [I]
@@ -610,86 +635,7 @@ After a bulk upload, find errors by clicking Download results on the report row.
 
 Sources: F472–F473, F496, F516, F529–F530, F608, F620, F634, F686, F688–F689, F691, F693, F695, F697–F699, F700–F702, F705–F710, F712, F716, F718, F720, F722–F723, F765, F784, F788, F839–F840, F843, F856–F857, F864, F870–F872, F901, F918, F920–F921, F924–F927, F628, F701, F709, F783, F859, F939
 
-### 2.9 Other reports
-
-This section covers the specialist reports. For each, the points are what it measures, where it is, and what limits it.
-
-#### Where the common reports are
-- Ad schedule, Devices and Locations reports: Insights and reports > When and where ads showed. [M] That page lists all placements, including automatic targeting such as keywords, topics, remarketing and audiences; long or private placement URLs may be shortened and partly stripped, so they can lead to a different page. [M]
-- Cross-campaign columns: filter by campaign type with the Views bar at the top of the Campaigns page. There are 3 cross-campaign reporting columns, including Interactions and Interaction rate; Interactions counts clicks for text ads. [M]
-- Removed campaigns: a removed campaign cannot be edited or resumed, but its history can be viewed; show it from the filter menu > Attributes > Status. [M]
-- A manager account's Performance page shows account-level data for all client accounts; spend totals are hidden for client accounts in a different currency unless the Converted Currency layer is applied. Date range, page size, home page and some table settings sync across accounts in a manager account, and column preferences sync by table and campaign type. [M]
-- Legacy assets: after migration, upgraded asset reporting stays in the assets table; historical stats for legacy assets are viewable only in Reports under Assets (legacy). [M]
-- Call recordings can be played only in the Google Ads interface and cannot be downloaded. [M]
-
-#### Location and distance reports
-The Targeted locations view shows performance by the locations you targeted; the Matched locations view shows performance by where your ads appeared (open it from Campaigns > Insights & reports > When and where your ads showed). Location reports show only location target types within the country you target; when targeting the United States they can break data down to postal code, university, airport or congressional district. [M] Distance reports require location assets, and the distance can exceed the targeting radius because it is measured to the store shown in the ad. [M]
-
-Worked example [I]: you target a 10 km radius around Store A, but the ad shows Store B, 14 km from the user. The distance report records 14 km, which is larger than the radius, because it measures to the store in the ad.
-
-#### Demographics
-Demographic tabs are Age, Gender, Household Income, Parental Status and Combination. The Demographics module can be set to Campaign view, Ad Group view or Account view; "Show table" displays conversions, impressions and cost per segment, charts can show clicks, conversions or impressions, and extra metrics can be added through Columns. To change demographic targeting, select the relevant tab and edit it. [M]
-
-#### Paid and organic
-This report needs a Search Console account for your website linked to Google Ads, and is opened from Insights and reports within the Campaigns menu. It counts only text ads (not Shopping or click-to-download ads). Organic data starts from the date you began importing it, and is based on all domains linked to the account with no way to filter to a subset. Ads are limited to the languages and locations you target, but organic listings are not limited by targeting, and paid spend does not change organic ranking. [M]
-
-#### Store visits
-A **store visit** is a counted visit to a physical store after an ad interaction such as a text ad click or video ad view; a view-through store visit follows a view without an interaction. [M]
-- Eligibility: the conversion action is created automatically once the account meets the requirements, Google cannot guarantee eligibility, locations must be verified in the Business Profile, location assets must be enabled for all campaigns, and each sub-account must meet requirements on its own, not the manager account. [M]
-- Where counted: by default under All conversions; to appear in Conversions the goal must be an account-default goal. Store visit columns exist only in campaign, ad, ad group and keyword reports and are not available for some campaign types, including Video. Segmenting by Conversion source shows a Store visits segment. [M]
-- Timing: reported on the date of the ad interaction; the past 5 days may show 0; recent values keep changing, so check only after the conversion window has passed. [M]
-- Cost per store visit includes only interactions that could lead to store visits, so interactions without conversion tracking or through search partners are excluded from the value-divided-by-cost figure. [M]
-- Diagnostics: a store visits conversion action must exist before you can open the Diagnostics page; its Data thresholds check shows whether privacy thresholds are met and the Conversion value check shows whether a custom value was added. [M]
-- Store report: shows in-person visits per location, with local actions and store visits by default; counts all conversions for the location, not only the Conversions column; can include conversions from ads for nearby locations; local actions use last-click attribution; call clicks do not show whether calls connected or their length; removed or outdated locations appear only through the 3-dot menu. [M]
-
-#### Store sales
-**Store sales** are in-store purchases that follow ad interactions, measured from uploaded transaction data. Reporting is offered on invitation; check eligibility with a Google representative first. [M]
-- Reporting covers Search, Shopping, Video, Display, Demand Gen and Performance Max; the default conversion window matches store visits (30 days), and changing it changes both. Conversions can take 2 to 7 days to appear after allowlisting, and up to 7 days after an approved upload. [M]
-- Columns appear automatically at campaign or ad group level once allowlisted; for a custom column tick Store sales under Filter conversions by. Store sales conversions and value flow into All conv. and All conv. value automatically; the account-level report exists only at the account where the file was uploaded. [M]
-- Uses: omnichannel measurement, customer list integration and Smart Bidding; the data can also create Customer Match lists. A third-party data partner can submit hashed data for you. [M]
-- Upload format: parameters and headers in English (data in any language); columns separated by commas and values by single semicolons; required columns Conversion Name, Time, Value and Currency; at least one user identifier; Parameters row without quotation marks; split files that time out. For SFTP "File not found", check the URL, name and password. [M]
-- Upload status is shown in the Status column of the Uploads page under Conversions (direct uploads only, not the API); errors are downloaded with Download errors in the Actions column. An upload can fail if average transaction value differs strongly from the 90-day average, the currency code mismatches history, there are too few transactions, or too few are matched to customers. [M]
-
-#### Call reporting
-Reported calls show the caller's full number only for calls longer than 15 seconds, when possible. In countries without Google forwarding number support, reported calls are unavailable and call metrics show as call clicks. Reported calls currently exclude Google Maps, search terms with low volume may not receive a forwarding number, and the forwarding number appears only on ads shown on mobile or desktop Google search. Showing ads to callers requires 1,000 calls in the last 30 days at account level; previous callers' numbers cannot be viewed or targeted. [M]
-
-#### Custom variables and custom columns for conversions
-Each variable in the conversion event snippet appears as a row on the custom variables page. Only core conversion metrics can be segmented by custom variables; ratio metrics such as conv. rate or Cost/conv. cannot. A custom column can still show cost per conversion for one action as Cost divided by Conversions filtered to that action. [M] Example [I]: cost $300, Booking-action conversions 12, so $300 ÷ 12 = $25 per booking. Conversion value rule reporting covers all conversions, not only those in the Conversions column. [M]
-
-#### Search campaigns for Travel and Hotel
-Travel campaigns are scheduled to migrate to new Search campaigns for Travel from Q3 2026 and Hotel campaigns from Q4 2026; both can be switched manually earlier. Impressions can be split by ad format (Text, Travel Promotion Ads, Booking Links); standard impression share uses eligible impressions capped at 1 per auction; Search top impression share is unavailable for Travel Promotion Ads and Booking Links; impression share is not shown below 10%. Price bucket and Hotel price difference % remain for Booking Links only. Bid adjustments run from -100% to +900%; the CPC bid is no longer multiplied by nights booked. [M]
-
-#### App and creator reports
-SKAN install and in-app event reporting is the SKAdNetwork conversions custom report, opened under Reports > Goals and conversions > SKAdNetwork conversions. [M] View-through conversions (VTC) are counted when a conversion request matches a view within 24 hours; optimization is currently available only for Android app campaigns; VTCs for targeted conversions on eligible inventory are reported in the Conversions column, while the VTC column keeps ineligible inventory and non-targeted events. [M] Ad destination reporting requires connector pings to Google, with app conversions set as primary for most metrics. [M] YouTube Creator Partnerships Analytics shows one combined view of linked creator videos, with a Linked videos performance tab and a Creators with sponsored content tab; Unique Reach uses YouTube Analytics' method. [M]
-
-Sources: F489, F496, F521–F523, F525, F539, F558, F540, F592, F666–F674, F685, F702–F703, F729–F742, F752–F753, F776–F787, F789–F790, F793–F806, F812–F818, F821–F822, F823–F830, F834–F854, F862–F867, F881–F894, F911–F918, F928–F935, F936–F938, F941, F948, F475–F476, F524, F528, F553, F629–F630, F713, F882–F883
-
-### 2.7 Insights page
-
-The [**Insights page**](14-glossary.md#insights-page) is a screen in Google Ads that shows automatically generated observations about your account, such as which metrics moved and which products or services people are starting to search for. You do not build it; the system fills it. This section covers only what the platform's help pages say about how the comparisons are made.
-
-#### Insight types appear and disappear
-An insight type may not appear for every account or campaign at every moment [M]. The reason is not published; a plausible reading is that each type needs a certain pattern in your data before it can be shown [I]. Decision it drives: an empty or missing insight is not an error and is not proof that nothing changed; check the standard tables instead.
-
-#### Trend comparison windows
-Trend insights compare two fixed windows of 28 days each [M].
-
-| Trend type | Current window | Compared with |
-|---|---|---|
-| Month over month | The last 28 days | The previous 28 days [M] |
-| Year over year | The last 28 days | The same 28 days one year earlier [M] |
-
-Worked example [I]: if the last 28 days produced 2,800 clicks and the previous 28 days produced 2,500 clicks, the month-over-month change is (2,800 − 2,500) ÷ 2,500 = +12%. A "month" here is 28 days, not a calendar month, so a trend never lines up exactly with a calendar-month report. Common mistake: setting your own date range to a calendar month and expecting the same percentages as the Insights page.
-
-#### Upcoming trends
-The upcoming trends section lists products and services where demand is forecast to rise significantly within the next 180 days [M]. It looks forward; the month-over-month and year-over-year trends look backward.
-
-#### Unclassified queries
-Some search queries cannot be assigned to a category and stay unclassified [M]. Any report that groups queries by category will therefore have a remainder that belongs to no group [I].
-
-Sources: F951, F952, F953, F973, F1007
-
-### 2.8 Missing data and discrepancies
+#### The same problem, sorted by cause
 
 Two numbers that should match often do not. Almost every case falls into one of five causes: the screens use different scopes or date ranges, the data was changed after it was first counted, another system counts differently, the data never arrived because tracking is broken, or the ad never served. This section goes through each cause with the facts the platform publishes.
 
@@ -753,6 +699,60 @@ Customer list thresholds depend on upload date. The requirement of 100 active us
 Sources: F1191, F1240, F1241, F1238, F1239, F1245, F1246, F1247, F1159, F1153, F1181, F1154, F1155, F982, F1120, F1046, F1047, F1048, F1049, F1211, F1212, F1167, F1203, F1096, F1040, F1149, F1150, F1148, F1056, F1057, F1058, F1025, F954, F957, F958, F959, F960, F961, F1222, F1265, F1266, F1267, F1268, F1250, F1251, F1252, F1147, F1269, F1041, F1042, F1043, F1054, F1067, F1052, F1053, F1055, F1232, F1233, F1234, F1235, F1168, F1169, F1170, F1171, F1172, F1173, F1174, F1175, F1176, F1026, F994, F995, F996, F997, F1110, F1099, F1123, F1124, F1130, F1126, F1127, F1004, F1098, F1102, F1101, F1100, F1105, F1103, F1104, F1108, F1117, F1119, F1146, F1106, F1201, F1144, F1221, F1121, F1224, F1225, F1198, F1199, F1202
 
 ### 2.9 Other reports
+
+This section covers the specialist reports. For each, the points are what it measures, where it is, and what limits it.
+
+#### Where the common reports are
+- Ad schedule, Devices and Locations reports: Insights and reports > When and where ads showed. [M] That page lists all placements, including automatic targeting such as keywords, topics, remarketing and audiences; long or private placement URLs may be shortened and partly stripped, so they can lead to a different page. [M]
+- Cross-campaign columns: filter by campaign type with the Views bar at the top of the Campaigns page. There are 3 cross-campaign reporting columns, including Interactions and Interaction rate; Interactions counts clicks for text ads. [M]
+- Removed campaigns: a removed campaign cannot be edited or resumed, but its history can be viewed; show it from the filter menu > Attributes > Status. [M]
+- A manager account's Performance page shows account-level data for all client accounts; spend totals are hidden for client accounts in a different currency unless the Converted Currency layer is applied. Date range, page size, home page and some table settings sync across accounts in a manager account, and column preferences sync by table and campaign type. [M]
+- Legacy assets: after migration, upgraded asset reporting stays in the assets table; historical stats for legacy assets are viewable only in Reports under Assets (legacy). [M]
+- Call recordings can be played only in the Google Ads interface and cannot be downloaded. [M]
+
+#### Location and distance reports
+The Targeted locations view shows performance by the locations you targeted; the Matched locations view shows performance by where your ads appeared (open it from Campaigns > Insights & reports > When and where your ads showed). Location reports show only location target types within the country you target; when targeting the United States they can break data down to postal code, university, airport or congressional district. [M] Distance reports require location assets, and the distance can exceed the targeting radius because it is measured to the store shown in the ad. [M]
+
+Worked example [I]: you target a 10 km radius around Store A, but the ad shows Store B, 14 km from the user. The distance report records 14 km, which is larger than the radius, because it measures to the store in the ad.
+
+#### Demographics
+Demographic tabs are Age, Gender, Household Income, Parental Status and Combination. The Demographics module can be set to Campaign view, Ad Group view or Account view; "Show table" displays conversions, impressions and cost per segment, charts can show clicks, conversions or impressions, and extra metrics can be added through Columns. To change demographic targeting, select the relevant tab and edit it. [M]
+
+#### Paid and organic
+This report needs a Search Console account for your website linked to Google Ads, and is opened from Insights and reports within the Campaigns menu. It counts only text ads (not Shopping or click-to-download ads). Organic data starts from the date you began importing it, and is based on all domains linked to the account with no way to filter to a subset. Ads are limited to the languages and locations you target, but organic listings are not limited by targeting, and paid spend does not change organic ranking. [M]
+
+#### Store visits
+A **store visit** is a counted visit to a physical store after an ad interaction such as a text ad click or video ad view; a view-through store visit follows a view without an interaction. [M]
+- Eligibility: the conversion action is created automatically once the account meets the requirements, Google cannot guarantee eligibility, locations must be verified in the Business Profile, location assets must be enabled for all campaigns, and each sub-account must meet requirements on its own, not the manager account. [M]
+- Where counted: by default under All conversions; to appear in Conversions the goal must be an account-default goal. Store visit columns exist only in campaign, ad, ad group and keyword reports and are not available for some campaign types, including Video. Segmenting by Conversion source shows a Store visits segment. [M]
+- Timing: reported on the date of the ad interaction; the past 5 days may show 0; recent values keep changing, so check only after the conversion window has passed. [M]
+- Cost per store visit includes only interactions that could lead to store visits, so interactions without conversion tracking or through search partners are excluded from the value-divided-by-cost figure. [M]
+- Diagnostics: a store visits conversion action must exist before you can open the Diagnostics page; its Data thresholds check shows whether privacy thresholds are met and the Conversion value check shows whether a custom value was added. [M]
+- Store report: shows in-person visits per location, with local actions and store visits by default; counts all conversions for the location, not only the Conversions column; can include conversions from ads for nearby locations; local actions use last-click attribution; call clicks do not show whether calls connected or their length; removed or outdated locations appear only through the 3-dot menu. [M]
+
+#### Store sales
+**Store sales** are in-store purchases that follow ad interactions, measured from uploaded transaction data. Reporting is offered on invitation; check eligibility with a Google representative first. [M]
+- Reporting covers Search, Shopping, Video, Display, Demand Gen and Performance Max; the default conversion window matches store visits (30 days), and changing it changes both. Conversions can take 2 to 7 days to appear after allowlisting, and up to 7 days after an approved upload. [M]
+- Columns appear automatically at campaign or ad group level once allowlisted; for a custom column tick Store sales under Filter conversions by. Store sales conversions and value flow into All conv. and All conv. value automatically; the account-level report exists only at the account where the file was uploaded. [M]
+- Uses: omnichannel measurement, customer list integration and Smart Bidding; the data can also create Customer Match lists. A third-party data partner can submit hashed data for you. [M]
+- Upload format: parameters and headers in English (data in any language); columns separated by commas and values by single semicolons; required columns Conversion Name, Time, Value and Currency; at least one user identifier; Parameters row without quotation marks; split files that time out. For SFTP "File not found", check the URL, name and password. [M]
+- Upload status is shown in the Status column of the Uploads page under Conversions (direct uploads only, not the API); errors are downloaded with Download errors in the Actions column. An upload can fail if average transaction value differs strongly from the 90-day average, the currency code mismatches history, there are too few transactions, or too few are matched to customers. [M]
+
+#### Call reporting
+Reported calls show the caller's full number only for calls longer than 15 seconds, when possible. In countries without Google forwarding number support, reported calls are unavailable and call metrics show as call clicks. Reported calls currently exclude Google Maps, search terms with low volume may not receive a forwarding number, and the forwarding number appears only on ads shown on mobile or desktop Google search. Showing ads to callers requires 1,000 calls in the last 30 days at account level; previous callers' numbers cannot be viewed or targeted. [M]
+
+#### Custom variables and custom columns for conversions
+Each variable in the conversion event snippet appears as a row on the custom variables page. Only core conversion metrics can be segmented by custom variables; ratio metrics such as conv. rate or Cost/conv. cannot. A custom column can still show cost per conversion for one action as Cost divided by Conversions filtered to that action. [M] Example [I]: cost $300, Booking-action conversions 12, so $300 ÷ 12 = $25 per booking. Conversion value rule reporting covers all conversions, not only those in the Conversions column. [M]
+
+#### Search campaigns for Travel and Hotel
+Travel campaigns are scheduled to migrate to new Search campaigns for Travel from Q3 2026 and Hotel campaigns from Q4 2026; both can be switched manually earlier. Impressions can be split by ad format (Text, Travel Promotion Ads, Booking Links); standard impression share uses eligible impressions capped at 1 per auction; Search top impression share is unavailable for Travel Promotion Ads and Booking Links; impression share is not shown below 10%. Price bucket and Hotel price difference % remain for Booking Links only. Bid adjustments run from -100% to +900%; the CPC bid is no longer multiplied by nights booked. [M]
+
+#### App and creator reports
+SKAN install and in-app event reporting is the SKAdNetwork conversions custom report, opened under Reports > Goals and conversions > SKAdNetwork conversions. [M] View-through conversions (VTC) are counted when a conversion request matches a view within 24 hours; optimization is currently available only for Android app campaigns; VTCs for targeted conversions on eligible inventory are reported in the Conversions column, while the VTC column keeps ineligible inventory and non-targeted events. [M] Ad destination reporting requires connector pings to Google, with app conversions set as primary for most metrics. [M] YouTube Creator Partnerships Analytics shows one combined view of linked creator videos, with a Linked videos performance tab and a Creators with sponsored content tab; Unique Reach uses YouTube Analytics' method. [M]
+
+Sources: F489, F496, F521–F523, F525, F539, F558, F540, F592, F666–F674, F685, F702–F703, F729–F742, F752–F753, F776–F787, F789–F790, F793–F806, F812–F818, F821–F822, F823–F830, F834–F854, F862–F867, F881–F894, F911–F918, F928–F935, F936–F938, F941, F948, F475–F476, F524, F528, F553, F629–F630, F713, F882–F883
+
+#### Change history, explanations and other screens
 
 Besides the statistics table and the Report Editor, Google Ads has several special-purpose screens. Each answers one narrow question.
 

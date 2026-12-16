@@ -530,6 +530,184 @@ Sources: F708, F754, F755, F759, F807, F885, F886
 
 Sources: F687, F689, F690, F719, F737, F741, F748, F770, F792, F795, F796, F797, F803, F820, F821, F822, F823, F824
 
+### 2.5 Tag diagnostics and coverage
+
+#### Where the diagnostics live
+Google Ads checks your tagging in several places, each with a different job.
+
+| Tool | What it shows | Where |
+|---|---|---|
+| Tag diagnostics (Tag quality, Diagnostics tab) | Real-time monitoring of tag activity across the top domain and subdomains where the Google tag or a Google Tag Manager (GTM) snippet is installed. [M] | Goals > Conversions > Summary, Diagnostics tab. [M] |
+| Tag coverage summary | A list of pages and whether each is tagged. [M] | Inside Tag diagnostics. |
+| Enhanced conversions diagnostics | Account-level view of enhanced conversions status, match status and alerts. [M] | Diagnostics tab at the top of the Summary page in the Goals menu. [M] |
+| Offline conversion diagnostics | Problems with imported offline data. [M] | Conversion summary page of the account. [M] |
+| Tag Assistant | Real-time check of one page: use it to verify the tag implementation and debug. [M] | Start it, then visit the page. [M] |
+
+Sources: F861, F862, F870, F882, F888, F896
+
+#### Reading the numbers: timing, thresholds, volume
+- **Delay.** After tag corrections or after data is received, the status can take up to 48 hours to update. [M]
+- **Window.** Diagnostic report alerts use the past one day of data; if that day has too little data, the past 7 days are used. [M]
+- **Minimum volume.** Alerts are not displayed when there are fewer than 20 conversions in the past 7 days, because the volume is too low to judge. [M] Example [I]: an account with 14 conversions in the past 7 days sees no alerts even if its tag is broken, so a silent screen is not proof that tracking is healthy. Google also notes that with very low traffic or few conversions, tracking alerts can be false positives. [M]
+- **Coverage rate.** It defaults to the last 7 days and can be switched to the last 30 days. [M]
+- **Match status.** Best practice is to send as many match keys (email, address, phone number) as possible to improve match status. [M] (Match keys are explained in sections 2.7 and 2.8.)
+- **Real-time versus traffic-based status.** Tag status needs enough traffic volume to show that a page is tagged. To see a real-time status for one page, start Tag Assistant and visit it. [M]
+
+Sources: F848, F849, F850, F851, F852, F853, F854, F855, F856, F860, F861, F879, F881, F895, F898
+
+#### The Tag coverage summary
+1. **Capacity.** The summary can include up to 10,000 pages. [M]
+2. **Automatic removal.** Pages with no tagging signals for 60 days are removed automatically. [M]
+3. **New pages.** Pages you add may take up to 24 hours to update their status if you rely only on live traffic. [M]
+4. **Adding URLs.** Enter them one per line and click Add. Uploading a CSV with the Overwrite option replaces all URLs in the summary with the contents of the file. [M]
+5. **Filtering.** The Filter options are Show all, Included, Suggestions, Added by you, and Ignored. [M]
+6. **Other tags.** Pages where other tags are found are listed too. [M]
+7. **Ignoring a page.** Hover over its row and click Ignore on the right. Ignored pages do not appear in the Tag diagnostics tool. [M]
+8. **A test site** can be included in the log scan by tagging it with the same Google Ads customer ID used for personalized advertising. [M]
+
+Sources: F857, F858, F859, F863, F864, F865, F866, F867, F868, F893
+
+#### Common alerts and what Google says to do
+| What you see | What it means | What Google's pages say to do |
+|---|---|---|
+| Google tag is missing transaction ID | The tag is sending data but its transaction ID is missing or invalid. [M] | Pass your own advertiser-assigned transaction IDs; the temporary IDs Google generates (starting GG_) cannot clear the alert. [M] See 2.6. |
+| Tag data restricted | A supported CDN such as Cloudflare is used without the gateway for advertisers enabled. [M] | Enable the gateway and load all tags through your first-party domain. [M] |
+| Redirects losing click data | A redirect strips the click identifier ([**GCLID**](14-glossary.md#gclid), Google click ID) from the landing URL. [M] | Fix server-side redirect code so it passes a GCLID; website or server-side redirects must not strip the GCLID parameter. [M] |
+| Tag found too low on page (critical issue) | The tag is installed too low in the page code. [M] | The name implies moving it higher in the page. [I] |
+| Event sent without its destination tag | An event is sent to a Google product without first firing the matching destination tag or Google tag. [M] Tag Assistant and Tag Diagnostics both warn. [M] | Make the Google tag or destination tag fire first. [I] |
+| No relevant events on the Summary tab | The tag may not be connected to the destination. [M] | Check the connection between the tag and its destination. [M] |
+| em parameter shows tv.1 and is empty | Enhanced conversions coverage is missing or the setup is wrong. [M] | Review the enhanced conversions setup (section 2.8). [M] |
+
+Sources: F731, F732, F730, F841, F869, F878, F880, F883, F943, F945, F1031
+
+#### Dismissing and recovering alerts
+- You choose which domains you receive alerts for; you can stop monitoring irrelevant domains and re-enable them later. [M]
+- Some alerts cannot be dismissed. [M]
+- Dismissed issues no longer affect the overall tag quality. Dismissed items stay visible for 90 days until the issues are no longer detected. [M]
+- To recover a dismissed alert, open the Diagnostics tab, scroll to the dismissed items at the bottom of Tag quality, and click Recover from the 3-dot menu. [M]
+- Some diagnostics and recommendations roll out gradually and may not yet appear in an account. [M]
+
+Sources: F872, F873, F874, F875, F876, F877
+
+#### Basics that diagnostics assume
+- **Auto-tagging** attaches the GCLID parameter to the URL customers click, which identifies the ad clicked for each visit. It must be on for accurate conversion measurement and must stay on at all times. [M]
+- **Tag type.** Use the full JavaScript sitewide tag rather than a pixel-only image tag, which may affect tracking in some browsers; the JavaScript version is recommended because it leads to fewer implementation errors. [M]
+- **Where to get snippets.** Sitewide conversion tag snippets can only be obtained from Google Ads. [M]
+- **Phone snippet.** It must be added to every page where the tracked phone number appears. [M]
+
+Sources: F889, F892, F894, F897, F899, F900, F901, F1048
+
+### 2.6 Counting, values and duplicates
+
+#### The Count setting: Every or One
+Each [**conversion action**](14-glossary.md#conversion-action) has a Count setting. Several conversions of the same type for one ad click are recorded separately only if they have different times and the setting is **Every**. [M] With **One**, only one conversion is counted per ad click, even when several purchases result from that click. [M]
+
+Worked example [I]: a customer clicks one ad and buys three times in a week at $50 each. With Every, Google Ads shows 3 conversions and $150 of conversion value. With One, it shows 1 conversion and $50.
+
+Google's guidance is that adding a transaction ID, not changing the Count setting, is the recommended way to avoid double-counting purchases. [M] When you use BRAIDs (the privacy-safe click identifiers for iOS traffic, see section 2.10), the conversion count setting must be Every; otherwise the upload may fail with an error. [M]
+
+Sources: F953, F962, F963, F1026, F1027
+
+#### Transaction IDs: preventing double counts
+A [**transaction ID**](14-glossary.md#transaction-id) (also called an order ID) is a unique label for one purchase or lead, such as the order number. Google Ads uses it to recognise that two reports describe the same event. If two conversions for the same conversion action share a transaction ID, Google Ads treats the second as a duplicate and does not count it. It may process only the first instance. [M]
+
+Worked double-count example [I]: a customer places order 10432 for $80 after clicking an ad. The thank-you page loads, then the customer refreshes it, so the tag fires twice. Count is Every.
+- *Without a transaction ID:* two hits at different times, so 2 conversions and $160 recorded for an $80 sale.
+- *With transaction_id = 10432 on both hits:* the second hit is a duplicate of the first, so 1 conversion and $80.
+
+The same mechanism lets the tag and an uploaded data source describe one event instead of two: offline uploads and tag events with the same transaction ID are recognised as one event. [M] A third double count comes from double tagging: when a third-party CMS plugin manages tags, make sure the site is not double-tagged, because that causes duplicate reporting. [M] When two Google tags are combined, the ignore-duplicate on-page configuration option is turned on automatically. [M]
+
+**Rules for a good transaction ID**
+
+| Rule | Detail |
+|---|---|
+| Unique per transaction | Generated dynamically by the website backend or e-commerce platform for each purchase. [M] |
+| Allowed characters and length | Numbers, letters, dashes and spaces, up to 64 characters. [M] |
+| No personal data | It must not contain information that could identify individual customers. Email addresses, URLs, domain names and custom domains must not be used. [M] |
+| Not generic or static | Values such as button-confirm, congrats, thank_you, not set, buy, Page View, 1234 and Google must not be used. Hardcoding the same ID or failing to keep IDs unique leads to significant undercounting. [M] |
+| If it is in a URL | When the ID sits after a question mark as key=value, only the value is the transaction ID. [M] |
+
+**Where it appears in setup.** With the Google tag event snippet, add a transaction_id parameter that uses the variable holding the unique ID. [M] In Google Tag Manager the ID must be entered as a variable, not a static string; the Data Layer Variable Name field gets transaction_id, and the name must exactly match the key in the dataLayer.push() code. [M] Code-based setup is required for transaction IDs, button clicks and dynamic values. [M] In Chrome Developer Tools, the parameter in the Google Ads conversion request is typically named oid; in a test purchase it should not be a static value or appear as undefined. [M]
+
+**What GG_ means.** An ID starting with GG_ is a temporary Google-generated ID, added automatically only when the tag does not send its own. It means your page is not assigning an ID, so treat it as blank; it cannot be used for conversion adjustments and cannot clear the "missing transaction ID" diagnostic. [M]
+
+**Invalid IDs.** Problems include duplicates, invalid characters, IDs that are too short or too long, and email addresses used as IDs. The fix is to make each ID unique and correctly formatted. [M] Placeholder values such as undefined or order_id being passed are a common error, and server-side variables that do not resolve (for example {{ order_number }} appearing literally) cause errors. [M] Sending transaction_id on every Google tag ping avoids low overlap with uploaded data. [M]
+
+**Limits to know.** Transaction IDs are not shown in Google Ads reports. Adding one does not remove duplicate view-through conversions (conversions after seeing but not clicking an ad). [M] When importing from ad clicks, a unique ID (or order ID) can optionally be added in its own column; IDs can track both online and offline conversions. [M] Alert conversion counts deduplicate by order ID, so multiple Ads API pings with the same order ID count as one. [M] External attribution is not compatible with order IDs for deduplication or adjustments. [M]
+
+Sources: F914, F923, F933, F953, F986, F995, F1007, F1008, F1009, F1010, F1011, F1012, F1013, F1014, F1015, F1016, F1017, F1019, F1022, F1023, F1024, F1025, F1028, F1029, F1030, F1031, F1033, F1034, F1035, F1038, F944, F945, F973, F974, F837, F985
+
+#### Matching tag events to uploaded data
+When you add a second data source to supplement website conversions, a transaction ID is required. [M] Within one conversion action Google matches additional-source events to tag events by transaction_id. [M] A supported coded website conversion must actively pass a transaction ID to be used with an additional source. [M]
+
+1. The ID from the added source must exactly match the one captured by the tag. Prefixes, suffixes or extra spaces stop deduplication and accurate reporting. [M]
+2. Your system must reliably generate, capture and send the same ID for both the tag and the offline data. [M]
+3. Each upload needs a transaction ID and conversion date and time, plus at least one attribution identifier such as hashed user data or a click ID. [M]
+4. A tag without a transaction ID triggers a diagnostic alert because website events cannot be matched to the server-side upload. [M]
+5. For side-by-side comparisons, allow a 28-day warm-up period and use the All conv. (by conv. time) metric. [M] During a trial of a new offline source, its data is used only for reporting and diagnostics. [M]
+
+What happens on a match: a matched offline upload with a new value updates the existing conversion instead of creating a new one. [M] The uploaded value permanently overwrites the value the tag recorded. [M] Updated values for transactions already recorded by the tag are processed only for conversions up to 55 days old. [M]
+
+Worked example [I]: the tag recorded order 5521 at $80. After a discount the system uploads order 5521 at $72. Google Ads then shows one conversion worth $72 (not two conversions, $152). If the upload is made 60 days after the original conversion, the page says the update is not processed.
+
+Plain duplicate uploads are handled too: the same conversion is imported only once; a conversion with the same GCLID, conversion name and time as one already received is deduplicated; re-uploading earlier events does not double count; duplicates are not counted and an error message identifies them. [M]
+
+Sources: F818, F819, F887, F909, F952, F954, F976, F982, F983, F993, F994, F995, F996, F997, F1018, F1020, F1021, F1036, F975
+
+#### Conversion values
+A conversion value is the money (or other worth) assigned to a conversion so bidding can optimize on it. Google's pages say to implement at least one value measurement option based on business objectives. [M]
+
+| Option | How it works |
+|---|---|
+| Same value for every conversion | Available for some conversion actions. If you sell only one item at one price, enter that price instead of the default value of 1. [M] |
+| Different values per conversion | The tag must be edited to track transaction-specific values. [M] Dynamic values can be captured only if the value is on the page where the tag fires. [M] |
+| Default value as fallback | If the tag or an added source supplies no value, the default conversion value applies. [M] A blank value in an offline upload also uses the default set when the action was created. [M] |
+| Conversion value rules | Adjust values by specific rules so bidding optimizes in real time to those values. [M] The Multiply adjustment accepts a multiplier from 0.5 to 10; the Add adjustment must be a positive amount greater than 0. [M] |
+| Conversion value calculator | For lead measurement, estimates the average value of conversion actions for value-based bidding. [M] |
+
+You can change the value of an existing conversion action as often as you like; a change applies only to later conversions and usually takes effect within a few hours. [M] Setting up methods: the URL method tracks a page load when no transaction-specific values are needed; the code method measures clicks or adds value tracking, transaction IDs or custom parameters. [M] Optional settings (value, count, windows, attribution) are under Conversion settings. [M]
+
+Bidding rules tied to values:
+- Campaigns using Maximize conversion value or Target ROAS (target return on ad spend, conversion value divided by cost) must send a conversion value for accurate measurement and bidding. [M] To use Target CPA, Target ROAS or Maximize conversion value with offline conversions, upload all conversions and assign values. [M]
+- Conversions with a 0 value are generally not recommended for value-based bidding; do not upload 0-value conversions and restate later unless you use conversion adjustments. [M]
+- When adopting Target ROAS, include the new values in the Conversions column and wait 6 weeks for the campaign to receive values at a similar rate. [M] Allow a ramp-up of at least 2 weeks or 3 conversion cycles before judging value-based bidding. [M] Feed values back consistently, aiming for daily uploads. [M]
+- Avoid extra constraints such as CPC limits with value-based bidding; they can hinder results. [M]
+
+**Upload format mistakes.** Apart from 0 for a full refund, every uploaded value must be numeric, greater than 0 and correctly formatted. [M] Units are not converted automatically: uploading integer cents causes severe value inflation. [M] Worked example [I]: an order of $72.50 sent as 7250 is recorded as 7,250 in account currency, 100 times too high, and Target ROAS bidding would chase an inflated return. Use NULL when you do not want an upload to update a record. [M] Use the currency column when values come in more than one currency; adjusted-value currency is a 3-character ISO 4217 code such as USD or JPY, and the conversion's own currency is used if none is given. [M] If allow_ad_personalisation_signals and ad_personalisation hold conflicting values, personalisation is disabled. [M]
+
+**Dynamic values from Merchant Center data.** If an account fails the conversion value data thresholds, the default conversion action value is used. [M] Another page says uploads need transactions from the last 30 days to receive dynamic conversion value reporting. [M]
+
+**New customer value.** You can raise the value of a new customer's first purchase by adding a fraction of the average order value to it. [M]
+
+**Hotel campaigns.** Conversion transaction values apply only to hotel campaigns, and the hotel value is numeric with up to 2 decimals. [M] Bookings not marked canceled or reconciled are billed as completed stays at the originally booked value. [M] The cost of a booking equals the reconciled value times the commission rate. [M] Worked example [I]: a booking reconciled at $400 with a 15% commission costs $400 × 0.15 = $60. Commission (per stay) bidding starts after the partner sets the commission rate as a percent of booking value in Bid Settings. Only device bid adjustments of -100% currently work with it. [M] Reconciliation uses the booking value at checkout when it differs from the value at conversion. [M]
+
+**Shared Floodlight data.** In Search Ads 360, shared Floodlight conversions appear in the All conversions and Conversions columns of every campaign in the account, even those not managed by a Search Ads 360 bid strategy. [M]
+
+Sources: F906, F907, F926, F927, F928, F929, F930, F931, F735, F921, F948, F949, F950, F951, F977, F978, F979, F980, F981, F990, F1006, F1037, F1039, F1040, F1058, F1059, F1078, F1079, F984, F985, F987, F988, F989, F905, F965, F966, F964, F969, F970, F1081, F1082, F1083, F1084, F1085, F1086, F1087
+
+#### Modeled conversions in the count
+The Conversions column includes both modeled and observed conversions. [M] Modeled conversions can take up to 5 days to finish processing and stabilize. [M] Google-modeled conversions may have no associated webpage, and page location is available only on devices with JavaScript enabled. [M] Uploaded conversions usually appear in reporting within 12 hours, or up to 72 hours for GBRAID and WBRAID-keyed conversions. [M]
+
+Sources: F685, F686, F910, F911, F935, F959, F960
+
+#### Adjusting or retracting conversions
+A [**conversion adjustment**](14-glossary.md#conversion-adjustment) corrects a conversion that was already recorded. Two types exist: **RESTATE** changes the value but not the count, and **RETRACT** withdraws it completely. [M] Value columns and ROAS bid strategies are the only things a restatement changes. [M] A retraction sets value to 0.00 and removes the conversion from the conversion count. [M]
+
+Worked example [I]: an order recorded as 1 conversion worth $120 is partly refunded. RESTATE to $90: still 1 conversion, now $90. RETRACT after a full refund: 0 conversions, $0.
+
+Rules and limits from the help pages:
+1. You must already track conversions with an order ID (transaction ID) before you can adjust them; online conversions can be adjusted only if a transaction ID was used. [M] If you set an Order ID at import, use the same one for later adjustments. [M]
+2. If a manager account tracks your conversions, upload adjustments from the manager account. New conversions and adjustments must go in separate files. [M]
+3. Upload adjustments at least 24 hours after the original conversion; adjustments within one day of the ad click may be ignored. [M]
+4. Setting the adjusted value to 0 withdraws the conversion automatically; withdrawn conversions need no adjusted value. [M]
+5. A retracted conversion, or one restated to 0, is removed from reports; later adjustments are ignored and adjusting it shows no error. It cannot be undone directly. [M]
+6. Duplicate adjustments are ignored, identified by order ID, conversion name and adjustment time. Several adjustments to one conversion are processed in order of earliest adjustment time. [M]
+7. To undo a retraction, re-upload the conversion as a new event. With an Order ID, use a new unique Order ID and a slightly adjusted timestamp; the same Order ID is rejected even if the timestamp changes. Without an Order ID, use a slightly different timestamp. [M]
+8. Time limits: for autobidding readability, retractions and restatements can be made up to 7 days after the conversion is first recorded. [M] Outside that window adjustments can generally be made within 54 days on one page and up to 55 days on others. [M]
+9. Hotel Ads: adjustments count for autobidding only within 7 days after first recording; later ones are ignored by autobidding but can be made within 55 days overall. [M]
+
+Sources: F908, F913, F1049, F1050, F1051, F1052, F1053, F1054, F1055, F1056, F1057, F1060, F1061, F1062, F1063, F1064, F1065, F1066, F1067, F1068, F1069, F1070, F1071, F1072, F1073, F1074, F1075, F1076, F1077, F997
+
 ### 2.7 Enhanced conversions for web
 
 #### What it is and why it exists
@@ -1605,187 +1783,13 @@ Sources: F1895, F1899, F2114, F2115
 - Whether Amazon CloudFront has a documented setup is not stated on any help page found.
 - Fastly is in beta as of December 2026; the pages found give no end date for the beta.
 
-### 2.5 Tag diagnostics and coverage
-
-#### Where the diagnostics live
-Google Ads checks your tagging in several places, each with a different job.
-
-| Tool | What it shows | Where |
-|---|---|---|
-| Tag diagnostics (Tag quality, Diagnostics tab) | Real-time monitoring of tag activity across the top domain and subdomains where the Google tag or a Google Tag Manager (GTM) snippet is installed. [M] | Goals > Conversions > Summary, Diagnostics tab. [M] |
-| Tag coverage summary | A list of pages and whether each is tagged. [M] | Inside Tag diagnostics. |
-| Enhanced conversions diagnostics | Account-level view of enhanced conversions status, match status and alerts. [M] | Diagnostics tab at the top of the Summary page in the Goals menu. [M] |
-| Offline conversion diagnostics | Problems with imported offline data. [M] | Conversion summary page of the account. [M] |
-| Tag Assistant | Real-time check of one page: use it to verify the tag implementation and debug. [M] | Start it, then visit the page. [M] |
-
-Sources: F861, F862, F870, F882, F888, F896
-
-#### Reading the numbers: timing, thresholds, volume
-- **Delay.** After tag corrections or after data is received, the status can take up to 48 hours to update. [M]
-- **Window.** Diagnostic report alerts use the past one day of data; if that day has too little data, the past 7 days are used. [M]
-- **Minimum volume.** Alerts are not displayed when there are fewer than 20 conversions in the past 7 days, because the volume is too low to judge. [M] Example [I]: an account with 14 conversions in the past 7 days sees no alerts even if its tag is broken, so a silent screen is not proof that tracking is healthy. Google also notes that with very low traffic or few conversions, tracking alerts can be false positives. [M]
-- **Coverage rate.** It defaults to the last 7 days and can be switched to the last 30 days. [M]
-- **Match status.** Best practice is to send as many match keys (email, address, phone number) as possible to improve match status. [M] (Match keys are explained in sections 2.7 and 2.8.)
-- **Real-time versus traffic-based status.** Tag status needs enough traffic volume to show that a page is tagged. To see a real-time status for one page, start Tag Assistant and visit it. [M]
-
-Sources: F848, F849, F850, F851, F852, F853, F854, F855, F856, F860, F861, F879, F881, F895, F898
-
-#### The Tag coverage summary
-1. **Capacity.** The summary can include up to 10,000 pages. [M]
-2. **Automatic removal.** Pages with no tagging signals for 60 days are removed automatically. [M]
-3. **New pages.** Pages you add may take up to 24 hours to update their status if you rely only on live traffic. [M]
-4. **Adding URLs.** Enter them one per line and click Add. Uploading a CSV with the Overwrite option replaces all URLs in the summary with the contents of the file. [M]
-5. **Filtering.** The Filter options are Show all, Included, Suggestions, Added by you, and Ignored. [M]
-6. **Other tags.** Pages where other tags are found are listed too. [M]
-7. **Ignoring a page.** Hover over its row and click Ignore on the right. Ignored pages do not appear in the Tag diagnostics tool. [M]
-8. **A test site** can be included in the log scan by tagging it with the same Google Ads customer ID used for personalized advertising. [M]
-
-Sources: F857, F858, F859, F863, F864, F865, F866, F867, F868, F893
-
-#### Common alerts and what Google says to do
-| What you see | What it means | What Google's pages say to do |
-|---|---|---|
-| Google tag is missing transaction ID | The tag is sending data but its transaction ID is missing or invalid. [M] | Pass your own advertiser-assigned transaction IDs; the temporary IDs Google generates (starting GG_) cannot clear the alert. [M] See 2.6. |
-| Tag data restricted | A supported CDN such as Cloudflare is used without the gateway for advertisers enabled. [M] | Enable the gateway and load all tags through your first-party domain. [M] |
-| Redirects losing click data | A redirect strips the click identifier ([**GCLID**](14-glossary.md#gclid), Google click ID) from the landing URL. [M] | Fix server-side redirect code so it passes a GCLID; website or server-side redirects must not strip the GCLID parameter. [M] |
-| Tag found too low on page (critical issue) | The tag is installed too low in the page code. [M] | The name implies moving it higher in the page. [I] |
-| Event sent without its destination tag | An event is sent to a Google product without first firing the matching destination tag or Google tag. [M] Tag Assistant and Tag Diagnostics both warn. [M] | Make the Google tag or destination tag fire first. [I] |
-| No relevant events on the Summary tab | The tag may not be connected to the destination. [M] | Check the connection between the tag and its destination. [M] |
-| em parameter shows tv.1 and is empty | Enhanced conversions coverage is missing or the setup is wrong. [M] | Review the enhanced conversions setup (section 2.8). [M] |
-
-Sources: F731, F732, F730, F841, F869, F878, F880, F883, F943, F945, F1031
-
-#### Dismissing and recovering alerts
-- You choose which domains you receive alerts for; you can stop monitoring irrelevant domains and re-enable them later. [M]
-- Some alerts cannot be dismissed. [M]
-- Dismissed issues no longer affect the overall tag quality. Dismissed items stay visible for 90 days until the issues are no longer detected. [M]
-- To recover a dismissed alert, open the Diagnostics tab, scroll to the dismissed items at the bottom of Tag quality, and click Recover from the 3-dot menu. [M]
-- Some diagnostics and recommendations roll out gradually and may not yet appear in an account. [M]
-
-Sources: F872, F873, F874, F875, F876, F877
-
-#### Basics that diagnostics assume
-- **Auto-tagging** attaches the GCLID parameter to the URL customers click, which identifies the ad clicked for each visit. It must be on for accurate conversion measurement and must stay on at all times. [M]
-- **Tag type.** Use the full JavaScript sitewide tag rather than a pixel-only image tag, which may affect tracking in some browsers; the JavaScript version is recommended because it leads to fewer implementation errors. [M]
-- **Where to get snippets.** Sitewide conversion tag snippets can only be obtained from Google Ads. [M]
-- **Phone snippet.** It must be added to every page where the tracked phone number appears. [M]
-
-Sources: F889, F892, F894, F897, F899, F900, F901, F1048
+**Tag diagnostics and coverage (2.5):**
 
 - The pages found do not list every tag-status label shown in the Tag coverage summary, only the filter names.
 - The pages found do not say how low on the page a tag must sit before "Tag found too low on page" is raised, and give no explicit fix.
 - Which alerts cannot be dismissed is not listed.
 
-### 2.6 Counting, values and duplicates
-
-#### The Count setting: Every or One
-Each [**conversion action**](14-glossary.md#conversion-action) has a Count setting. Several conversions of the same type for one ad click are recorded separately only if they have different times and the setting is **Every**. [M] With **One**, only one conversion is counted per ad click, even when several purchases result from that click. [M]
-
-Worked example [I]: a customer clicks one ad and buys three times in a week at $50 each. With Every, Google Ads shows 3 conversions and $150 of conversion value. With One, it shows 1 conversion and $50.
-
-Google's guidance is that adding a transaction ID, not changing the Count setting, is the recommended way to avoid double-counting purchases. [M] When you use BRAIDs (the privacy-safe click identifiers for iOS traffic, see section 2.10), the conversion count setting must be Every; otherwise the upload may fail with an error. [M]
-
-Sources: F953, F962, F963, F1026, F1027
-
-#### Transaction IDs: preventing double counts
-A [**transaction ID**](14-glossary.md#transaction-id) (also called an order ID) is a unique label for one purchase or lead, such as the order number. Google Ads uses it to recognise that two reports describe the same event. If two conversions for the same conversion action share a transaction ID, Google Ads treats the second as a duplicate and does not count it. It may process only the first instance. [M]
-
-Worked double-count example [I]: a customer places order 10432 for $80 after clicking an ad. The thank-you page loads, then the customer refreshes it, so the tag fires twice. Count is Every.
-- *Without a transaction ID:* two hits at different times, so 2 conversions and $160 recorded for an $80 sale.
-- *With transaction_id = 10432 on both hits:* the second hit is a duplicate of the first, so 1 conversion and $80.
-
-The same mechanism lets the tag and an uploaded data source describe one event instead of two: offline uploads and tag events with the same transaction ID are recognised as one event. [M] A third double count comes from double tagging: when a third-party CMS plugin manages tags, make sure the site is not double-tagged, because that causes duplicate reporting. [M] When two Google tags are combined, the ignore-duplicate on-page configuration option is turned on automatically. [M]
-
-**Rules for a good transaction ID**
-
-| Rule | Detail |
-|---|---|
-| Unique per transaction | Generated dynamically by the website backend or e-commerce platform for each purchase. [M] |
-| Allowed characters and length | Numbers, letters, dashes and spaces, up to 64 characters. [M] |
-| No personal data | It must not contain information that could identify individual customers. Email addresses, URLs, domain names and custom domains must not be used. [M] |
-| Not generic or static | Values such as button-confirm, congrats, thank_you, not set, buy, Page View, 1234 and Google must not be used. Hardcoding the same ID or failing to keep IDs unique leads to significant undercounting. [M] |
-| If it is in a URL | When the ID sits after a question mark as key=value, only the value is the transaction ID. [M] |
-
-**Where it appears in setup.** With the Google tag event snippet, add a transaction_id parameter that uses the variable holding the unique ID. [M] In Google Tag Manager the ID must be entered as a variable, not a static string; the Data Layer Variable Name field gets transaction_id, and the name must exactly match the key in the dataLayer.push() code. [M] Code-based setup is required for transaction IDs, button clicks and dynamic values. [M] In Chrome Developer Tools, the parameter in the Google Ads conversion request is typically named oid; in a test purchase it should not be a static value or appear as undefined. [M]
-
-**What GG_ means.** An ID starting with GG_ is a temporary Google-generated ID, added automatically only when the tag does not send its own. It means your page is not assigning an ID, so treat it as blank; it cannot be used for conversion adjustments and cannot clear the "missing transaction ID" diagnostic. [M]
-
-**Invalid IDs.** Problems include duplicates, invalid characters, IDs that are too short or too long, and email addresses used as IDs. The fix is to make each ID unique and correctly formatted. [M] Placeholder values such as undefined or order_id being passed are a common error, and server-side variables that do not resolve (for example {{ order_number }} appearing literally) cause errors. [M] Sending transaction_id on every Google tag ping avoids low overlap with uploaded data. [M]
-
-**Limits to know.** Transaction IDs are not shown in Google Ads reports. Adding one does not remove duplicate view-through conversions (conversions after seeing but not clicking an ad). [M] When importing from ad clicks, a unique ID (or order ID) can optionally be added in its own column; IDs can track both online and offline conversions. [M] Alert conversion counts deduplicate by order ID, so multiple Ads API pings with the same order ID count as one. [M] External attribution is not compatible with order IDs for deduplication or adjustments. [M]
-
-Sources: F914, F923, F933, F953, F986, F995, F1007, F1008, F1009, F1010, F1011, F1012, F1013, F1014, F1015, F1016, F1017, F1019, F1022, F1023, F1024, F1025, F1028, F1029, F1030, F1031, F1033, F1034, F1035, F1038, F944, F945, F973, F974, F837, F985
-
-#### Matching tag events to uploaded data
-When you add a second data source to supplement website conversions, a transaction ID is required. [M] Within one conversion action Google matches additional-source events to tag events by transaction_id. [M] A supported coded website conversion must actively pass a transaction ID to be used with an additional source. [M]
-
-1. The ID from the added source must exactly match the one captured by the tag. Prefixes, suffixes or extra spaces stop deduplication and accurate reporting. [M]
-2. Your system must reliably generate, capture and send the same ID for both the tag and the offline data. [M]
-3. Each upload needs a transaction ID and conversion date and time, plus at least one attribution identifier such as hashed user data or a click ID. [M]
-4. A tag without a transaction ID triggers a diagnostic alert because website events cannot be matched to the server-side upload. [M]
-5. For side-by-side comparisons, allow a 28-day warm-up period and use the All conv. (by conv. time) metric. [M] During a trial of a new offline source, its data is used only for reporting and diagnostics. [M]
-
-What happens on a match: a matched offline upload with a new value updates the existing conversion instead of creating a new one. [M] The uploaded value permanently overwrites the value the tag recorded. [M] Updated values for transactions already recorded by the tag are processed only for conversions up to 55 days old. [M]
-
-Worked example [I]: the tag recorded order 5521 at $80. After a discount the system uploads order 5521 at $72. Google Ads then shows one conversion worth $72 (not two conversions, $152). If the upload is made 60 days after the original conversion, the page says the update is not processed.
-
-Plain duplicate uploads are handled too: the same conversion is imported only once; a conversion with the same GCLID, conversion name and time as one already received is deduplicated; re-uploading earlier events does not double count; duplicates are not counted and an error message identifies them. [M]
-
-Sources: F818, F819, F887, F909, F952, F954, F976, F982, F983, F993, F994, F995, F996, F997, F1018, F1020, F1021, F1036, F975
-
-#### Conversion values
-A conversion value is the money (or other worth) assigned to a conversion so bidding can optimize on it. Google's pages say to implement at least one value measurement option based on business objectives. [M]
-
-| Option | How it works |
-|---|---|
-| Same value for every conversion | Available for some conversion actions. If you sell only one item at one price, enter that price instead of the default value of 1. [M] |
-| Different values per conversion | The tag must be edited to track transaction-specific values. [M] Dynamic values can be captured only if the value is on the page where the tag fires. [M] |
-| Default value as fallback | If the tag or an added source supplies no value, the default conversion value applies. [M] A blank value in an offline upload also uses the default set when the action was created. [M] |
-| Conversion value rules | Adjust values by specific rules so bidding optimizes in real time to those values. [M] The Multiply adjustment accepts a multiplier from 0.5 to 10; the Add adjustment must be a positive amount greater than 0. [M] |
-| Conversion value calculator | For lead measurement, estimates the average value of conversion actions for value-based bidding. [M] |
-
-You can change the value of an existing conversion action as often as you like; a change applies only to later conversions and usually takes effect within a few hours. [M] Setting up methods: the URL method tracks a page load when no transaction-specific values are needed; the code method measures clicks or adds value tracking, transaction IDs or custom parameters. [M] Optional settings (value, count, windows, attribution) are under Conversion settings. [M]
-
-Bidding rules tied to values:
-- Campaigns using Maximize conversion value or Target ROAS (target return on ad spend, conversion value divided by cost) must send a conversion value for accurate measurement and bidding. [M] To use Target CPA, Target ROAS or Maximize conversion value with offline conversions, upload all conversions and assign values. [M]
-- Conversions with a 0 value are generally not recommended for value-based bidding; do not upload 0-value conversions and restate later unless you use conversion adjustments. [M]
-- When adopting Target ROAS, include the new values in the Conversions column and wait 6 weeks for the campaign to receive values at a similar rate. [M] Allow a ramp-up of at least 2 weeks or 3 conversion cycles before judging value-based bidding. [M] Feed values back consistently, aiming for daily uploads. [M]
-- Avoid extra constraints such as CPC limits with value-based bidding; they can hinder results. [M]
-
-**Upload format mistakes.** Apart from 0 for a full refund, every uploaded value must be numeric, greater than 0 and correctly formatted. [M] Units are not converted automatically: uploading integer cents causes severe value inflation. [M] Worked example [I]: an order of $72.50 sent as 7250 is recorded as 7,250 in account currency, 100 times too high, and Target ROAS bidding would chase an inflated return. Use NULL when you do not want an upload to update a record. [M] Use the currency column when values come in more than one currency; adjusted-value currency is a 3-character ISO 4217 code such as USD or JPY, and the conversion's own currency is used if none is given. [M] If allow_ad_personalisation_signals and ad_personalisation hold conflicting values, personalisation is disabled. [M]
-
-**Dynamic values from Merchant Center data.** If an account fails the conversion value data thresholds, the default conversion action value is used. [M] Another page says uploads need transactions from the last 30 days to receive dynamic conversion value reporting. [M]
-
-**New customer value.** You can raise the value of a new customer's first purchase by adding a fraction of the average order value to it. [M]
-
-**Hotel campaigns.** Conversion transaction values apply only to hotel campaigns, and the hotel value is numeric with up to 2 decimals. [M] Bookings not marked canceled or reconciled are billed as completed stays at the originally booked value. [M] The cost of a booking equals the reconciled value times the commission rate. [M] Worked example [I]: a booking reconciled at $400 with a 15% commission costs $400 × 0.15 = $60. Commission (per stay) bidding starts after the partner sets the commission rate as a percent of booking value in Bid Settings. Only device bid adjustments of -100% currently work with it. [M] Reconciliation uses the booking value at checkout when it differs from the value at conversion. [M]
-
-**Shared Floodlight data.** In Search Ads 360, shared Floodlight conversions appear in the All conversions and Conversions columns of every campaign in the account, even those not managed by a Search Ads 360 bid strategy. [M]
-
-Sources: F906, F907, F926, F927, F928, F929, F930, F931, F735, F921, F948, F949, F950, F951, F977, F978, F979, F980, F981, F990, F1006, F1037, F1039, F1040, F1058, F1059, F1078, F1079, F984, F985, F987, F988, F989, F905, F965, F966, F964, F969, F970, F1081, F1082, F1083, F1084, F1085, F1086, F1087
-
-#### Modeled conversions in the count
-The Conversions column includes both modeled and observed conversions. [M] Modeled conversions can take up to 5 days to finish processing and stabilize. [M] Google-modeled conversions may have no associated webpage, and page location is available only on devices with JavaScript enabled. [M] Uploaded conversions usually appear in reporting within 12 hours, or up to 72 hours for GBRAID and WBRAID-keyed conversions. [M]
-
-Sources: F685, F686, F910, F911, F935, F959, F960
-
-#### Adjusting or retracting conversions
-A [**conversion adjustment**](14-glossary.md#conversion-adjustment) corrects a conversion that was already recorded. Two types exist: **RESTATE** changes the value but not the count, and **RETRACT** withdraws it completely. [M] Value columns and ROAS bid strategies are the only things a restatement changes. [M] A retraction sets value to 0.00 and removes the conversion from the conversion count. [M]
-
-Worked example [I]: an order recorded as 1 conversion worth $120 is partly refunded. RESTATE to $90: still 1 conversion, now $90. RETRACT after a full refund: 0 conversions, $0.
-
-Rules and limits from the help pages:
-1. You must already track conversions with an order ID (transaction ID) before you can adjust them; online conversions can be adjusted only if a transaction ID was used. [M] If you set an Order ID at import, use the same one for later adjustments. [M]
-2. If a manager account tracks your conversions, upload adjustments from the manager account. New conversions and adjustments must go in separate files. [M]
-3. Upload adjustments at least 24 hours after the original conversion; adjustments within one day of the ad click may be ignored. [M]
-4. Setting the adjusted value to 0 withdraws the conversion automatically; withdrawn conversions need no adjusted value. [M]
-5. A retracted conversion, or one restated to 0, is removed from reports; later adjustments are ignored and adjusting it shows no error. It cannot be undone directly. [M]
-6. Duplicate adjustments are ignored, identified by order ID, conversion name and adjustment time. Several adjustments to one conversion are processed in order of earliest adjustment time. [M]
-7. To undo a retraction, re-upload the conversion as a new event. With an Order ID, use a new unique Order ID and a slightly adjusted timestamp; the same Order ID is rejected even if the timestamp changes. Without an Order ID, use a slightly different timestamp. [M]
-8. Time limits: for autobidding readability, retractions and restatements can be made up to 7 days after the conversion is first recorded. [M] Outside that window adjustments can generally be made within 54 days on one page and up to 55 days on others. [M]
-9. Hotel Ads: adjustments count for autobidding only within 7 days after first recording; later ones are ignored by autobidding but can be made within 55 days overall. [M]
-
-Sources: F908, F913, F1049, F1050, F1051, F1052, F1053, F1054, F1055, F1056, F1057, F1060, F1061, F1062, F1063, F1064, F1065, F1066, F1067, F1068, F1069, F1070, F1071, F1072, F1073, F1074, F1075, F1076, F1077, F997
+**Counting, values and duplicates (2.6):**
 
 - Time limit for adjustments: pages say 54 days on one page and 55 days on others, without explaining the difference. Treat 54 days as the safe limit.
 - No page found says how Google decides which duplicate is "first" when two hits with the same transaction ID arrive almost simultaneously.

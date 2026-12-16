@@ -545,6 +545,104 @@ Sources: F773, F774, F776, F781, F784, F789, F790, F792, F794, F795, F796, F797,
 
 Sources: F776, F775, F780, F787, F788, F804
 
+### 2.6 Standard Shopping campaigns
+
+#### What it is
+A [**Standard Shopping**](14-glossary.md#standard-shopping) campaign shows product ads built from a product feed (a file of product data uploaded to Google Merchant Center, covered in module 07), instead of from text written by the advertiser. A Merchant Center account and a product feed upload are required before creating a Shopping campaign. [M] The advertiser chooses which products to bid on and how much, and the system matches products to searches. Performance Max with a feed (section 2.3) also shows these products, but with automation across more of Google's surfaces. The differences are in the table below.
+
+Why Shopping works this way: in a Shopping auction, the impression opportunity goes to the advertiser's highest-ranked Shopping ad. [M] An advertiser therefore competes with their own products as well as with other advertisers, and structure decides which of the advertiser's own products and bids are used. [I]
+
+| Topic | Standard Shopping | Performance Max with a feed |
+|---|---|---|
+| Control | Product groups, bids and campaign priority are set directly [M] | Asset groups and the automated system (sections 2.3 and 2.4) |
+| Number of products | No minimum or maximum number of SKUs [M] | See section 2.3 |
+| Keyword rules | Keyword preference rules do not apply to Shopping campaigns [M] | A page states that the preference rules do not apply to any Shopping campaign or other parts of Google inventory [M] ([source](https://support.google.com/google-ads/answer/2756257?hl=en)) |
+| Reporting | Product information at account level is available only for Standard Shopping and Performance Max campaigns [M] | Same |
+
+Sources: F835, F952, F889, F916, F958
+
+#### Creating a campaign and its structure
+A Shopping campaign must be set up before any ad group can be created. [M] A **product group** (also called a [**listing group**](14-glossary.md#listing-group): a set of products from the feed that share a bid) lives inside an ad group. [M] [I] A new subdivision of a product group starts with one item that covers everything else. [M] Type, Status and, where allowed, Max. CPC and URL Options can be edited for a subdivision, and Max. CPC and URL Options apply to Shopping campaigns only. [M]
+
+Rule for bids: if a product is in several ad groups of one Shopping campaign, only the highest bid set across the campaign is used. [M] Example [I]: product X sits in ad group A at a $0.40 maximum CPC and in ad group B at $0.65. The system uses $0.65 for product X, so the $0.40 setting has no effect. Splitting one product across ad groups therefore does not give separate bids to test.
+
+Settings that matter at creation:
+- **Country.** Ads show only to people in the country selected as where products are sold and shipped. [M]
+- **Budget type.** A campaign's budget type cannot be changed after it is created. [M]
+- **Priority.** Shopping campaigns default to Low priority and can be changed to Medium or High. [M] A higher-priority campaign can be limited to a product subset with an inventory filter in campaign settings. [M] The help pages found do not describe in detail how priority orders campaigns that contain the same product.
+- **Overlap.** Reduce campaign and product feed overlap between campaigns where possible. [M]
+- **Promotions.** Add promotions to all product feeds targeted by promotional campaigns. [M]
+- **Negative keywords.** You generally do not need negative keywords in the Shopping campaign for terms you already target in Search. [M]
+- **Brand exclusions.** Checking "Allow Shopping ads" keeps Shopping ads showing on searches for brands excluded in a Search campaign. [M] The same option exists in bulk editing for selected campaigns. [M]
+
+Sources: F831, F832, F833, F873, F874, F880, F881, F926, F961, F962, F963, F964, F980
+
+#### Budgets, bidding and delivery
+- Average daily budgets cap the daily charge at 2 times the average daily budget for most campaigns. [M] If served costs exceed a daily or monthly limit, Google covers the difference, so billed cost stays within the limit. [M]
+- A campaign created mid-month paces to the remaining calendar days in the month, whatever its ad schedule. [M]
+- **Campaign total budgets** (one budget for a whole date range with set start and end dates) are available for Standard Shopping, Search, Performance Max, Demand Gen and YouTube campaigns. [M] They have no daily spending limit and never charge more than the total. [M] They cannot use accelerated delivery and instead spread spend over the campaign. [M] The recommended minimum is 3 days and the maximum is 90 days for Search, Standard Shopping and Performance Max. [M] If the budget is changed mid-campaign, overdelivery is calculated on spend within the original budget first, and then on the new budget. [M] Example [I]: a $3,000 total budget over 30 days averages $100 a day, but the spread need not be even.
+- For Standard Shopping, Google recommends consolidating sales campaigns by including all inventory with sale pricing. [M]
+- Campaigns that are limited by budget and use a target-based bid strategy now aim more consistently at the bid target, even when the budget changes. [M]
+- To change a bid strategy, open Bidding in the campaign's Settings and select Change bid strategy. [M] "Save as experiment" compares new settings with the original campaign before applying them. [M]
+- Bid simulator estimates do not account for bid changes other advertisers might make. [M] Over-limit bids produce no error message, so stay within the limit. [M]
+
+Sources: F723, F829, F830, F885, F886, F887, F888, F890, F923, F974, F975, F999, F822, F724
+
+#### Bulk changes
+Bulk editing needs an existing campaign. [M]
+1. Open Bulk actions from the section menu and upload the file. [M]
+2. Save the spreadsheet as .xlsx, .tsv or .csv. [M]
+3. Check upload errors by downloading them or by viewing the Details screen from the bulk actions table. [M]
+
+Cautions:
+- A submitted bulk upload cannot be cancelled or reversed automatically. [M] Keep a copy of the original.
+- Tracking templates and custom parameters can be bulk-edited only on product groups that are not subdivided, and not on those marked Excluded. [M]
+- Product group reports segmented by device, click type or day of week cannot be used for bulk editing. [M]
+- Campaign ID is editable in the bulk report only if the campaign name is also changed. [M]
+- You can keep up to 5 incomplete bulk editing sessions, and unsaved sessions are stored for 14 days. [M]
+- Bulk domain update changes URLs with a find-and-replace rule, for example from example.com/en to example.com/fr. [M]
+
+Sources: F901, F902, F932, F965, F966, F967, F968, F969, F970, F971, F972
+
+#### Tracking
+Tracking templates can be set at account, campaign, ad group and product group level. [M] For Shopping campaigns, tracking templates and custom parameters are added under Campaign URL options in additional settings. [M] Custom parameters can be defined only at campaign and ad group level. [M] For local inventory ads, only a small group of approved click measurement providers can measure ad interactions. [M] The provider limit applies to Product Shopping ads, local inventory ads and Model Automotive ads. [M] Merchants using unapproved providers for local inventory ads are automatically opted out of all local inventory campaigns, and must re-enable Local Shopping in campaign settings to restore them. [M] Previously created impacted ads are paused unless the account has been authorized to keep running them. [M] Clicks to Final URLs remain trackable by third-party trackers. [M]
+
+Sources: F811, F826, F953, F954, F956, F957, F988, F989, F990
+
+#### Local inventory in Shopping campaigns
+Advertisers with physical stores who want to promote in-store or local pickup products should use local inventory ads or free local listings. [M] The help page said local inventory ads would soon run by default in Shopping campaigns, and advised advertisers who want separate online and local budgets to review settings and update inventory filters before August 2026. [M] No later page was found, so check current settings. Product groups can split inventory by channel, and selecting local stores targets only local offers. [M] Campaigns can be segmented by click type to separate local inventory ad and Shopping ad performance. [M] An "All products" campaign is suggested to surface all active products in the local feed. [M]
+
+Sources: F976, F977, F978, F979, F981, F982
+
+#### Moving from Standard Shopping to Performance Max
+Google offers an experiment to measure the incremental uplift of moving from Standard Shopping to Performance Max for online sales. [M] Rules for the Shopping vs Performance Max experiment:
+- The chosen Shopping campaign must not already be in another experiment. [M]
+- Automatic creation of the Performance Max campaign may be unavailable if the Shopping campaign has more than 100 ad groups or an ad group with more than 1000 product groups. [M]
+- When optimizing for conversion value, the Target ROAS (target return on ad spend) in the new campaign should match the one in the Shopping campaign. [M] If you create the campaign manually, the recommended budget derives from the Shopping budget and the chosen traffic split, and the recommended target ROAS equals the Shopping one. [M]
+
+Example [I]: Shopping campaign at $200/day with a 50% traffic split gives a recommended Performance Max budget of about $100/day. The exact formula is not given.
+
+If both campaign types target the same products, Ad Rank decides which serves, and Google advises avoiding overlapping Shopping campaigns alongside Performance Max. [M] (A practitioner's tactical use of both is in the hypotheses below.)
+
+General experiment mechanics:
+- Experiment sync copies changes only from the base campaign to the trial, one direction; changes made directly in the trial are ignored. [M]
+- Sync is on by default for a new custom experiment. [M] If sync is off at creation, later base changes must be applied to the trial by hand. [M]
+- A bulk upload of ads changes both trial and base even when sync is off. [M]
+- After evaluating, apply the settings to the base campaign or run the trial as a new independent campaign. [M]
+
+Sources: F836, F837, F838, F839, F840, F843, F866, F867, F869, F870, F871, F960, F1001, F1003
+
+#### Reading the results
+- From June 2026 product reporting expanded. Before that, cost and conversions were only shown for products in Performance Max ads on Search and Standard Shopping campaigns. [M]
+- Product-level cost and conversions are only the share from ads that served products from the Merchant Center feed, so they can be lower than campaign totals. [M]
+- To find top revenue products, sort the Products tab by Conversion Value. [M]
+- Clicks high but conversions low: check that feed price and availability match the website and that the page is mobile-friendly. [M]
+- Low impressions on high-margin products: check feed disapprovals first, then consider raising bid or budget if the feed is healthy. [M]
+- Wait 1 to 2 conversion cycles after regular setting changes before judging performance. [M] Frequent changes can hurt performance because the system must relearn. [M]
+- Conversion lag can make CPA look inflated and ROAS look deflated in reported numbers. [M] Some reports are computed once a day on Pacific Standard Time, so today's data shows the next day. [M] Small click share fluctuations do not necessarily need a change, since click share is an estimate. [M]
+
+Sources: F915, F919, F920, F921, F922, F894, F950, F993, F998, F973
+
 ### 2.7 Demand Gen
 
 #### What Demand Gen is and where it runs
@@ -933,6 +1031,268 @@ Impression counting for **Travel Promotion Ads (TPA)**: before the planned loggi
 
 Sources: F1478, F1479, F1476, F1619, F1440, F1441, F1438, F1655, F1561, F1560, F1562, F1559, F1449, F1450, F1448, F1451, F1477, F1613, F1614, F1615, F1616, F1617, F1618, F1612, F1621, F1492, F1494, F1620, F1482, F1483, F1484, F1485
 
+### 2.11 Hotel, travel and other specialist campaigns
+
+This is a specialist area. It matters only if you advertise hotels, vacation stays or bookable activities, and it depends on product feeds that most advertisers never build. The sections below give an overview of what the help pages say, not a full set-up guide.
+
+#### Hotel campaigns: what they need
+A **hotel campaign** advertises specific hotels with live prices in the Google Hotel ads booking results. Requirements:
+- Room prices and availability must reach Google through a price feed, supplied directly or through an integration partner. [M] The prices must give pricing and availability for a room for a chosen itinerary (dates and guests). [M]
+- You need a landing page where customers can book the property online. [M]
+- Hotel ads need separate Google Ads and **Hotel Center** accounts (Hotel Center is the Google tool that holds the hotel list and rates), linked before you create campaigns. [M] New advertisers must set up a hotel list and rates in Hotel Center, or link a Hotel Center account made by an integration partner. [M]
+- When creating the campaign, choose the rate source "I have a hotel center" and pick the linked account. [M]
+- Hotel campaigns run only on the Google Search Network. [M]
+- Hotel campaigns can use only Presence location targeting, and cannot use radius targeting. [M]
+- Advertisers wanting direct integration with Google must check eligibility in the Hotels onboarding guide. [M]
+- One Hotel Center account can link up to 200 Google Ads accounts. [M] A single Google Ads account can hold up to 5 million hotel group level bids. [M]
+
+Sources: F1531, F1643, F1644, F1532, F1525, F1646, F1527, F1602, F1604, F1645, F1662, F1663
+
+#### Hotel groups: how bids are organized
+A **hotel group** is a set of hotels that share one bid, the hotel counterpart of a Shopping product group. The default group, **All hotels**, targets every hotel you can advertise from the linked Hotel Center account. [M] You can subdivide a group by country, region, state, city, hotel ID, or the Everything else group. [M] If you save a subdivision without editing bids, the parent group's bid applies. [M] No pencil icon beside a subdivision means it cannot be edited directly; edit the subdivision above it. [M]
+
+Hotel status in a group:
+| Status | Meaning |
+|---|---|
+| Excluded | The hotel is shown only after you set a bid in the group's Max. bid column. [M] |
+| Rate source pending (short wait) | Usually goes live 2-4 weeks after campaign creation, once rates are available. [M] |
+| Campaign removed | The campaign is not serving; a removed campaign cannot be resumed. [M] |
+
+Bulk uploads of hotel groups can subdivide by hotel ID only, and the All hotels (root) group must already be subdivided by hotel ID. [M] Hotel Ads honors up to 100 bids per hotel across all Google Ads accounts linked to one Hotel Center account, and this limit applies to Hotel campaigns only. [M] Bids above the limit may not be evaluated in the auction, and no error message is shown, so a silent loss of eligibility is possible. [M]
+
+Sources: F1526, F1660, F1661, F1834, F1528, F1529, F1530, F1656, F1657, F1665, F1666, F1667
+
+#### Hotel bidding: fixed CPC, CPC% and adjustments
+Hotel campaigns use either **Manual CPC (fixed)** or **CPC%** (a bid set as a percentage of the booking price, so the commission model), chosen at campaign level. [M] A group-level CPC bid can be set only under these two strategies. [M] The **base bid** is the auction bid before any adjustments. [M]
+
+Two multiplication rules differ between campaign types: Hotel campaigns multiply the base bid by the itinerary length automatically, but Search campaigns for travel do not, so they need length-of-booking adjustments. [M]
+
+Worked example, fixed CPC (illustrative numbers): a base bid of $1.00 per night on a 3-night itinerary gives a maximum bid of $3.00 before other adjustments. [I]
+
+Worked example, CPC%: the help pages give a 1.4% bid on nights priced $100, $90 and $80, costing at most $3.78 before bid multipliers. [M] Check: the stay total is $270, and 1.4% of $270 is $3.78. [I]
+
+Adjustments available:
+| Adjustment | Rule |
+|---|---|
+| Ad group level | Applies to every hotel group in that ad group. [M] |
+| Advance booking window | Covers up to 330 days, maximum 10 adjustments. [M] |
+| Excluding traffic | Enhanced CPC can be combined with -100% adjustments to exclude traffic from a Hotel campaign. [M] |
+| Audience lists | -90% to +200%; the list must be owned by the Google account linked to Hotel Center, and you need administrative access to accept the link. [M] If a customer is on several targeted lists, the highest adjustment applies. [M] Setting one lets you vary the landing page for that list. [M] |
+| Maximum effective bid | If you set a limit, base bid plus adjustments cannot exceed it. [M] |
+
+Raising a group's bid can bring enough traffic to reach the campaign budget limit, so you may need a larger budget. [M] The **bid simulator** estimates the effect of bid changes using the previous 7 days of hotel ad auction data; a hotel group needs at least 100 impressions first; it opens from the simulator graph icon beside the bid in the Max. CPC or Max. CPC% column. [M] CPC bid simulation is also available through the Google Ads API at hotel group level. [M]
+
+Sources: F1658, F1659, F1833, F1650, F1832, F1647, F1648, F1649, F1653, F1651, F1652, F1764, F1654, F1831, F1766, F1680, F1681, F1683, F1682
+
+#### Itinerary conversion value rules
+**Itinerary conversion value rules** change the value recorded for a booking depending on its itinerary, so bidding can favor more valuable stays. They can optimize Google Hotel Ads and Performance Max for Travel goals campaigns. [M] For hotel campaigns: the advance booking window rule ranges from 0 to 1095 days (3 years) before arrival; the length of travel rule takes up to 360 travel days; the travel start day rule uses the weekday the guest arrives and allows several selections. [M] For Search campaigns for travel, the advance booking rule has the same 0 to 1095 day range, and timeframe rules apply to Travel Promotion Ads and Booking Modules but not to text ads. [M] A rule set at campaign level applies only to that campaign; an account or manager-account level rule applies to all campaigns under it. [M]
+
+Sources: F1575, F1576, F1577, F1578, F1453, F1579, F1853
+
+#### Booking links, tracking and reporting for hotels
+Only hotel advertisers (through Hotel campaigns or Search campaigns for travel) can bid on **booking links**, paid links that send travelers to your booking page. [M] Paid booking links can be bought through Hotel campaigns or through the Booking Links format in AI Max for Search. [M] Travelers can filter prices by nightly price, nightly total or stay total. [M] Hotel price lists can be set to change prices based on what the traveler searches. [M]
+
+Tracking details: if an LPURL (landing page URL) is set in Hotel Center, it is always the base final URL instead of the URL element. [M] To use the new ValueTrack features, define a new LPURL tag in the point of sale feed. [M] Custom parameters are not supported at hotel group level. [M] The ValueTrack parameters feeditemid, matchtype, devicemodel, placement and adposition are not supported for hotel campaigns; hotel_id, hotel_partition_id, hotel_adtype and hotelcenter_id are. [M] Parallel tracking can be switched on or off in account settings and applies only to Hotel campaigns. [M]
+
+Reporting: **click share** (the estimated share of all achievable clicks you may have received) is available only for Performance Max, Search, Shopping and Hotel campaigns. [M] For hotels it can be broken down by Hotel ID, advance booking window, length of stay, price bucket and other attributes. [M] Hotel impression share depends on where the ad appears in the booking module. [M] For travel impression share, only the highest-ranked Travel Promotion Ad gets an impression and an eligible impression, while every carousel card receives an impression in the impression count. [M] Hotel competitive data for Sunday is ready at 4:00 PM Wednesday PST (12:00 AM Thursday GMT, 9:00 AM Thursday JST). [M] Conversion tracking data usually appears within 15 hours when conversions use attribution models other than last click. [M]
+
+Sources: F1640, F1668, F1669, F1765, F1671, F1673, F1672, F1674, F1675, F1639, F1635, F1636, F1637, F1623, F1625, F1624, F1677, F1678
+
+#### Performance Max for travel goals
+A **Performance Max for travel goals** campaign is a Performance Max campaign built for travel advertisers. It serves across 7 Google surfaces, including Search, YouTube, Gmail and the Hotel Ads channel, and can show the same ad formats as hotel campaigns when prices are available. [M] Rules:
+- A Google Ads account must be linked to Hotel Center first. [M] Property lists can be made in Google Ads or taken from the linked Hotel Center account. [M]
+- Up to 100 Hotel Center properties can be linked for one campaign; if the account has more, select no more than 100 or it cannot be used. [M] To link more than 100, use the Google Hotel API. [M]
+- One Google Ads account can connect to several Hotel Center accounts, but not to the same one twice. [M]
+- Google adds audience hints for each hotel automatically from location, amenities and star rating. [M]
+- Hotel ads here use the booking link URL from the Hotel Center feed, not the URL in the asset group. [M]
+- **Promotion mode** needs start and end dates, and can raise spend quickly, which may lower return on ad spend. [M]
+- If ROAS declines after the 6-week learning period, contact Google support, since wrong conversion measurement may be the cause. [M]
+- When Hotel Center or Actions Center is linked, Google enriches Performance Max, Performance Max for Travel Goals and Search campaigns with prices and images. [M]
+
+Sources: F1522, F1521, F1537, F1523, F1564, F1565, F1534, F1535, F1536, F1566, F1567, F1524, F1568, F1571, F1569, F1570, F1572, F1558
+
+#### Things to do
+**Things to do** are bookable activities and tickets shown on Google. A partner can integrate directly after approval by signing a content license agreement and naming a designated technical contact, and must first meet the Things to do development requirements. [M] Google requires SSH keys as upload credentials; it then creates one Things to Do Center account and 2 SFTP endpoints (one development, one production). [M] Product feeds must be JSON, each file a complete ProductFeed object, optionally compressed (ZIP, TAR or GZIP); each file in a multi-file feed needs the correct FeedMetadata field. [M] Products are monitored on the Products page in three status columns. [M] Google prefers that a point of interest is identified by its Place ID; the Find location matches tool returns one from a name or address. [M]
+
+Price policy (the main source of rejections):
+| Rule | Detail |
+|---|---|
+| Total price | Must match the total on the booking page, be prominent, and include all fees and taxes, matching final checkout. [M] |
+| Currency | Landing pages default to the user's preferred currency from Google, their location's default, or the activity's destination currency. [M] |
+| Which ticket | The price must be a standard adult ticket for a single adult; off-peak tickets and prices limited to groups such as residents, children, seniors or veterans are not allowed; group-size pricing is not supported. [M] Discounts open to everyone are allowed. [M] |
+| Multiple tickets | If more than one ticket is required, send the minimum transaction cost for a group of adults; if a child ticket is needed, the minimum group price with the child ticket and one standard adult. [M] |
+| Availability | Bookings are generally made within 1 week and rarely more than 4 weeks ahead. [M] Prices not bookable within 7 days are not allowed; if nothing is available in 7 days, the price must be easy to identify and available within 120 days. [M] Date and time selection is not yet supported for activities listed directly. [M] |
+| Free options | Shown as Free. [M] |
+| Geography | Products must be purchasable globally unless country restrictions are in the feed. [M] |
+| Consequences | Inaccurate prices hurt placement and participation; serious issues can lead to suspension. [M] |
+
+Partners using a third-party platform may find some price instructions do not apply. [M] Support routing: Google-owned UI and ads-related questions go to Google Ads support through Contact Us; backend and installation issues on third-party platforms go to that partner. [M] Google may suspend a partner's Actions Center content for policy failures, poor user experience, unlawful content, unresponsiveness or other data issues; after a failed appeal the violations must be fixed before the suspension is lifted. [M] An appeal needs clear and convincing evidence, and egregious violations can lead to immediate suspension. [M]
+
+Sources: F1500, F1501, F1539, F1540, F1541, F1542, F1543, F1545, F1773, F1544, F1502, F1505, F1504, F1510, F1512, F1514, F1515, F1513, F1516, F1517, F1507, F1508, F1509, F1506, F1503, F1511, F1518, F1519, F1520, F1546, F1547, F1586, F1587, F1860, F1859
+
+#### Other specialist items
+Commerce media (ads sold with retail partners) requires advertising partners to complete set-up and integration with listed Google products, a Google Merchant Center account for each brand or seller's product data, and a Google Ads account to manage campaigns. [M]
+
+Sources: F1593, F1594, F1864
+
+### 2.12 Customer lifecycle goals
+
+#### What a lifecycle goal is
+A [**lifecycle goal**](14-glossary.md#lifecycle-goal) tells the system which kind of customer you most want, so that bidding can favor that group. It is set on top of your normal bidding and uses lists of people you already know (your customers, site visitors, app users). Google uses customer lifecycle goals to prioritize specific customer segments in Performance Max, Search, Shopping and Demand Gen campaigns, to help grow customer lifetime value. [M] Updating several campaigns at once with lifecycle goals is available only for customer acquisition. [M]
+
+There are three goal families in the pages:
+| Goal | Question it answers | Where it works |
+|---|---|---|
+| [**New customer acquisition**](14-glossary.md#new-customer-acquisition) (NCA) | "Show ads to, or bid more for, people who have not bought from me before." | Performance Max, Search, Shopping, Demand Gen [M] |
+| Customer retention / re-engagement | "Win back lapsed customers." | Performance Max and Shopping campaigns meeting listed criteria [M] |
+| Loyalty | "Serve and bid for members of my loyalty program." | Performance Max and Shopping, as stated for now [M] |
+
+Sources: F1696, F1708, F1743, F1744, F1727, F1730
+
+#### New customer acquisition: the modes
+New customer acquisition has two bidding behaviours: bid higher for new customers, or bid only for new customers. [M] The pages name several modes:
+
+| Mode | What it does | Notes |
+|---|---|---|
+| New Customer Value Mode | Bids higher for new customers without excluding existing ones. [M] | Existing-customer lists can come from CRM and CDP connectors, the Google Ads API, conversion-based lists, GA4 audiences, direct upload or tag-based remarketing lists. [M] |
+| New Customer Only Mode | Serves only to new customers; the setting "Only bid for new customers" must be checked in campaign settings. [M] | Some traffic may still come from returning customers when new-versus-returning status was uncertain. [M] The uncertainty can come from Apple ITP and ATT technical limits. [M] For store goals with offline events it serves only to new customers identified from past online purchases or labelled lists. [M] |
+| High Value New Customer Mode (Beta) and High Value Re-engagement Mode | Use the same "High value existing customers" list, so setting up one applies it to the other once enabled. [M] | Lists can only be uploaded through the listed methods; autodetection, tag-based remarketing lists and other Customer Match options cannot be used. [M] |
+
+**Autodetection** is Google's own way of telling new from existing customers. It is used automatically, and by default, when the new customer acquisition goal is selected. [M] With purchase conversion tracking it can build a customer list from up to the last 540 days of campaign activity and tracked purchases. [M] It is the easiest method but less complete, because users can remove cookies and opt out. [M] Google recommends adding Customer Match lists to autodetection for the most accurate detection, and strongly recommends using both website or app remarketing lists and Customer Match first-party lists for all lifecycle goals. [M] Autodetection lists are used automatically to exclude existing customers from acquisition campaigns. [M]
+
+Why it works this way: the system must decide, for each auction, whether the person is new. It can only do so by matching the person to lists. Without lists, it relies on its own observation, which cookie removal and opt-outs weaken. [I] That is why a stronger list gives a more accurate split.
+
+Sources: F1689, F1705, F1487, F1697, F1690, F1707, F1443, F1550, F1444, F1698, F1699, F1700, F1701, F1776, F1777, F1719, F1720, F1718
+
+#### Customer lists: sources, sizes and limits
+Supported list types for lifecycle goals are Customer Match, Web visitor, App user, Google Analytics and YouTube user lists. [M] Custom segments and custom combination segments are not supported. [M] YouTube user lists work with NCA only if labelled with the Purchasers customer type; to label a list, open Audience Manager, select Customer type from the dropdown and choose Purchasers. [M] You can select up to 100 audience lists per lifecycle goal. [M]
+
+Customer Match lists can arrive through CRM and CDP connectors in Google Ads Data Manager, the Google Ads API, conversion-based lists, Google Analytics audiences or direct upload. [M] Google recommends Data Manager or the Data Manager API rather than the Google Ads API for new Customer Match integrations. [M]
+
+Size thresholds (the pages give different numbers, so use the stricter one for NCA):
+- A list needs at least 100 active members in at least one network before it can be used in lifecycle goals. [M]
+- For the NCA bidding option, an audience segment needs at least 1,000 active members in at least one network. [M] A list with fewer than 1,000 may hurt NCA enablement. [M]
+
+**Match rate** is the percentage of people matched between your first-party Customer Match list and Google users, after removing opted-out users. [M] Worked example: if you upload 10,000 customers and 6,500 are matched after opted-out users are removed, the match rate is 65%. [I]
+
+Non-retail advertisers need purchase conversions from the last 30 days or an existing customer user list to enable NCA. [M] To set NCA goals, provide a data source such as a Customer Match list or conversion-based customer lists. [M]
+
+Manager accounts: with cross-account conversion tracking managed by a manager account (MCC), lifecycle goals and lists must be configured in that manager account, and continuous audience sharing must be on when lists are used at manager level. [M]
+
+Lookalike segments: seed lists can be website visitors, app users, customer lists, Google Analytics audiences and YouTube audiences, up to 10 seed lists; combined they must have more than 100 active matched people or the segment is not available. [M] You can combine a Lookalike with a custom segment built from 10-15 of your top converting search terms. [M] Use relevant audience lists as signals to speed up ramp-up. [M]
+
+Sources: F1713, F1712, F1714, F1715, F1703, F1716, F1695, F1717, F1709, F1688, F1702, F1692, F1691, F1751, F1710, F1711, F1747, F1748, F1746, F1749, F1799, F1742
+
+#### Setting up: the order of steps
+The pages refer to a five-step set-up but the steps are not listed in the material available. The order below is assembled from the individual statements and is not the page's own numbering. [I]
+1. Prepare data: for loyalty, add and maintain loyalty benefits in the Merchant Center feed; for NCA, have a data source (list or conversion tracking). [M]
+2. Label lists in Audience Manager (for example Customer type: Purchasers; loyalty tiers must match the Merchant Center labels from step 1). [M]
+3. Assign lists to goals in Conversions within the Goals menu. [M]
+4. Choose behaviour at campaign level (bid higher, or bid only for new customers). [M]
+5. Give values to customer types and measure (see below). [M]
+
+For member pricing annotations, Tier 1 in Merchant Center should be the loyalty tier with the lowest barrier, such as free to join, and each tier needs its own Customer Match list. [M]
+
+Sources: F1738, F1714, F1715, F1723, F1704, F1690, F1740, F1721, F1722
+
+#### Retention and loyalty
+- **Re-engagement** needs at least one Customer Match list containing lapsed customers. [M] Multiple lists can be uploaded for finer targeting. [M] Retention requires the Performance Max campaign to optimize toward the NCA goal in the New Customer Value setting. [M]
+- You set a value for a **lapsed customer**, reflecting what that customer is worth. It should usually fall between the typical new customer value and the existing customer value. [M] Worked example (illustrative): if a new customer is worth $50 and an existing customer $120, a lapsed value of $80 sits between them. [I] Assign realistic values to new, existing and lapsed loyalty customers so bidding can optimize. [M]
+- **Loyalty program members**: "Bid higher" lets the campaign bid more competitively for members; Google recommends it because nurturing members is always-on, but choose it only if you want to optimize toward members. [M] "Show member benefits" shows benefits such as price and shipping on Shopping ads in eligible countries and is recommended as a default for all campaigns. [M] You can select both options or only the benefits option. [M]
+
+Sources: F1729, F1739, F1728, F1731, F1732, F1740, F1733, F1734, F1735, F1736, F1737, F1745
+
+#### Measuring lifecycle goals
+- Reporting covers only Purchase conversions; other conversions are reported as Additional conversions. [M]
+- Conversions recorded before lifecycle goals were enabled are reported as Unknown. [M]
+- Add the new_customer parameter to the conversion tag so reports separate new customers from repeat buyers. [M]
+- Expect higher cost: new customers often cost more to acquire than repeat buyers, so increase budget for new-customer growth. [M]
+- The re-engagement ratio can be calculated in your analytics platform or from the re-engaged customer column once enabled. [M]
+- Incremental impact can be measured with Google Ads experiments or third-party incrementality platforms. [M]
+- The goal uses your customer lists and a customer acquisition value to optimize toward new customers. [M]
+
+Common mistakes: using a list under the size thresholds; expecting New Customer Only Mode to be exact; reading non-purchase conversions in lifecycle reports.
+
+Sources: F1693, F1694, F1752, F1753, F1741, F1754, F1760, F1443, F1702
+
+### 2.13 Performance Planner and forecasting
+
+#### What Performance Planner is
+[**Performance Planner**](14-glossary.md#performance-planner) is a Google Ads tool that forecasts what your campaigns could achieve at different budgets and targets, and suggests settings. A plan can include up to 10,000 campaigns and is available for manager accounts. [M]
+
+How Google describes the method: it simulates relevant ad auctions over the last 7 to 10 days, including seasonality, competitor activity and landing page. [M] Forecasts refresh daily and use the last 7-10 days of data adjusted for seasonality. [M] Search query data is usually updated every 24 hours. [M] It includes conversion delay estimates for Search (the time between a click and the conversion being recorded) and impact estimates for Performance Max. [M]
+
+Why this matters: the forecast is built from a short recent window. A budget scenario therefore assumes the next weeks look like the last 7-10 days after seasonal adjustment. [I] If a sale, a stock-out or a competitor change falls outside that window, the forecast does not see it. [I]
+
+Sources: F1821, F1823, F1820, F1822, F1825
+
+#### Building a plan
+1. Open Performance Planner and, if the account has eligible campaigns, review a suggested plan: use See campaigns to inspect the included campaigns, then click Create Plan to reach the forecast page. [M]
+2. Performance Planner groups forecastable campaigns by campaign type and simulates scenarios to find the settings that maximize return for each group. [M]
+3. After generating a forecast, click the blue Apply suggested changes button in the top-right corner to apply them. [M]
+
+When no suggestions appear: the account has no campaigns eligible for forecasting; or campaigns are already optimally set up for their current settings; or, in a manager account, the plan includes portfolio bid strategies not fully owned by one sub-account. [M]
+
+Eligibility limits: campaigns that changed bid strategy in the last 7 days (10 days for App campaigns) are ineligible; so are campaigns that are part of an experiment. [M] Performance estimates may be unavailable when the budget is set too low. [M]
+
+Reading the output: the tool may propose a $0 budget for some campaigns or portfolios, which can mean it advises pausing them. [M]
+
+Demand Gen: a Demand Gen plan with tCPA, Max Conversions, tROAS or Max Conversion Value cannot use Clicks as the Key Metric. [M] By default Demand Gen efficiency targets are set 30% less restrictive than Search, Shopping or Performance Max targets. [M] Worked example, one reading: if a Search target CPA is $20, a 30% looser CPA target is $26 (20 x 1.3). [I]
+
+In the campaign builder: forecasts appear in the far-right column and update as you build. [M] A draft campaign can start serving at any time once its settings issues are addressed. [M] Budget and bid forecasts were stable again after a rollout completed on August 27, 2026. [M]
+
+Sources: F1794, F1795, F1826, F1796, F1797, F1798, F1829, F1830, F1771, F1824, F1827, F1828, F1768, F1769, F1801
+
+#### The limits of any forecast
+The pages do not publish an accuracy figure. Reasons a forecast can differ from results, from the mechanism: the 7-10 day window; conversion delay, so recent days under-count conversions; changes to bidding mid-plan, which restart learning. [I]
+
+### 2.14 Account structure and consolidation
+
+#### What consolidation means and what the pages say
+[**Consolidation**](14-glossary.md#consolidation) means combining campaigns or ad groups so fewer, larger units share the same data and budget. The help pages found for this section give no number for how many campaigns or ad groups to run, and no page found states a consolidation rule. What they do show is how learning and settings attach to a campaign, which is the reason structure choices matter:
+- When you copy a campaign, only its structure, settings, ads, keywords and targeting transfer; performance history and bid strategy learning do not. [M]
+- Changing bid type or rules mid-test can start a learning phase that affects results. [M]
+- Campaigns with total budgets need no new learning period when account goal settings are used. [M]
+- Assets carry a Learning status until enough data exists for a performance label. [M]
+
+Reading this together: learning belongs to the campaign that collected it, so splitting one campaign into two gives each half less data and a fresh start, and merging gives more data to one set of settings. [I] This is an inference, not a Google statement.
+
+Sources: F1884, F1879, F1844, F1852, F1847
+
+#### Budgets and structure
+- If a campaign starts mid-month, the monthly spending limit counts only the days it was running. [M]
+- Keep the daily budget comfortably above the average daily spend to avoid restricting the campaign. [M] Give top high-value products the maximum possible budget and bidding support so they are not limited by "out of budget" status at peak times. [M]
+- Target CPA and Target ROAS campaigns that are not budget-constrained keep their current behavior, as do campaigns using campaign total budgets. [M] Setting a more efficient target will likely lower daily spend. [M] The pages do not state in this material what changed for budget-constrained campaigns.
+- A hybrid Shopping Ads and Local Inventory Ads structure, paired with omnibidding, is Google's recommendation for omnichannel performance. [M]
+- Product group bulk edits: a product group with subdivisions cannot be bid on; subdivisions only structure bidding. [M] If a bulk upload contains only units, the system creates the needed subdivisions. [M] Save a copy of the original downloaded report before any bulk upload. [M]
+- Tracking templates and final URL suffixes can be set at account, campaign and ad group level; for Dynamic Search Ads a template can also be set at Dynamic ad target level. [M] Enable auto-tagging so Analytics data flows. [M]
+- Select several campaigns and use Edit to change the same setting for all at once. [M]
+
+Worked example for the monthly limit: if the limit is $3,000 a month and a campaign runs only 10 of 30 days, the page says the limit counts only those running days; a pro-rata reading is $1,000 (3,000 x 10/30). [I] The exact proportional formula is not given.
+
+Sources: F1843, F1595, F1592, F1596, F1597, F1598, F1876, F1878, F1761, F1877, F1882, F1890, F1883, F1811
+
+#### Copying campaigns safely
+1. Copy and paste the campaign (or ad groups, keywords) in the interface. Only structure, settings, ads, keywords and targeting transfer; history and bid learning do not. [M]
+2. A campaign can be pasted only into an account with the same currency as the original, or the paste fails. [M]
+3. From a manager account, you can copy ads, ad groups, keywords and campaigns across linked accounts, but only for Search campaigns. [M]
+4. Pasted keywords use the budget of the campaign they land in; copying keyword bids and landing page URLs is optional. [M]
+5. Leave "create duplicate" unchecked to avoid copying ads that already exist in the destination. [M]
+6. If you get copy errors, convert expanded text ads (ETAs) in ad groups that have only ETAs to responsive search ads. [M]
+
+When an experiment draft is applied to the base campaign, item groups from the ad groups are not copied and must be added manually. [M]
+
+Sources: F1884, F1886, F1885, F1888, F1889, F1835, F1887, F1857, F1620
+
+#### Account maturity gates
+Some features depend on how old and how clean the account is:
+| Feature | Requirement |
+|---|---|
+| Own-prompt image generation | Active account, ads run for at least 30 days, policy compliance history. [M] |
+| HTML5 creatives | Account open more than 90 days, good policy history, and more than $9,000 USD lifetime spend; the same page mentions an additional criterion of more than $1,000 USD lifetime spend. [M] Meeting the requirements does not guarantee access. [M] |
+
+Sources: F1850, F1854, F1855, F1868, F1869, F1870, F1871, F1872, F1609
+
 ### 2.15 Product announcements and changes
 
 This section is meant to be a dated list of what Google announced at Google Marketing Live 2025 and in its 2025 highlights, with what each item changes for campaign choice. No platform page found in this research gives such a dated list, so that list cannot be written here (see "What is not known" at the end). What the platform's help pages do document is a set of newer tools and settings that touch campaign choice and structure. They are described below, grouped by what they change. Where a help page gives no date, none is given here; treat all of it as the state of the help pages as of December 2026.
@@ -1249,105 +1609,7 @@ Sources: F1892, F1893
 - The pages found do not say when the "initial launch phase" ends or when migration from the legacy Local Services Ads portal completes.
 - The names of the 3 local conversion goals other than phone calls are not listed in the pages found; the description of the others as message-type is inferred.
 
----
-
-### 2.6 Standard Shopping campaigns
-
-#### What it is
-A [**Standard Shopping**](14-glossary.md#standard-shopping) campaign shows product ads built from a product feed (a file of product data uploaded to Google Merchant Center, covered in module 07), instead of from text written by the advertiser. A Merchant Center account and a product feed upload are required before creating a Shopping campaign. [M] The advertiser chooses which products to bid on and how much, and the system matches products to searches. Performance Max with a feed (section 2.3) also shows these products, but with automation across more of Google's surfaces. The differences are in the table below.
-
-Why Shopping works this way: in a Shopping auction, the impression opportunity goes to the advertiser's highest-ranked Shopping ad. [M] An advertiser therefore competes with their own products as well as with other advertisers, and structure decides which of the advertiser's own products and bids are used. [I]
-
-| Topic | Standard Shopping | Performance Max with a feed |
-|---|---|---|
-| Control | Product groups, bids and campaign priority are set directly [M] | Asset groups and the automated system (sections 2.3 and 2.4) |
-| Number of products | No minimum or maximum number of SKUs [M] | See section 2.3 |
-| Keyword rules | Keyword preference rules do not apply to Shopping campaigns [M] | A page states that the preference rules do not apply to any Shopping campaign or other parts of Google inventory [M] ([source](https://support.google.com/google-ads/answer/2756257?hl=en)) |
-| Reporting | Product information at account level is available only for Standard Shopping and Performance Max campaigns [M] | Same |
-
-Sources: F835, F952, F889, F916, F958
-
-#### Creating a campaign and its structure
-A Shopping campaign must be set up before any ad group can be created. [M] A **product group** (also called a [**listing group**](14-glossary.md#listing-group): a set of products from the feed that share a bid) lives inside an ad group. [M] [I] A new subdivision of a product group starts with one item that covers everything else. [M] Type, Status and, where allowed, Max. CPC and URL Options can be edited for a subdivision, and Max. CPC and URL Options apply to Shopping campaigns only. [M]
-
-Rule for bids: if a product is in several ad groups of one Shopping campaign, only the highest bid set across the campaign is used. [M] Example [I]: product X sits in ad group A at a $0.40 maximum CPC and in ad group B at $0.65. The system uses $0.65 for product X, so the $0.40 setting has no effect. Splitting one product across ad groups therefore does not give separate bids to test.
-
-Settings that matter at creation:
-- **Country.** Ads show only to people in the country selected as where products are sold and shipped. [M]
-- **Budget type.** A campaign's budget type cannot be changed after it is created. [M]
-- **Priority.** Shopping campaigns default to Low priority and can be changed to Medium or High. [M] A higher-priority campaign can be limited to a product subset with an inventory filter in campaign settings. [M] The help pages found do not describe in detail how priority orders campaigns that contain the same product.
-- **Overlap.** Reduce campaign and product feed overlap between campaigns where possible. [M]
-- **Promotions.** Add promotions to all product feeds targeted by promotional campaigns. [M]
-- **Negative keywords.** You generally do not need negative keywords in the Shopping campaign for terms you already target in Search. [M]
-- **Brand exclusions.** Checking "Allow Shopping ads" keeps Shopping ads showing on searches for brands excluded in a Search campaign. [M] The same option exists in bulk editing for selected campaigns. [M]
-
-Sources: F831, F832, F833, F873, F874, F880, F881, F926, F961, F962, F963, F964, F980
-
-#### Budgets, bidding and delivery
-- Average daily budgets cap the daily charge at 2 times the average daily budget for most campaigns. [M] If served costs exceed a daily or monthly limit, Google covers the difference, so billed cost stays within the limit. [M]
-- A campaign created mid-month paces to the remaining calendar days in the month, whatever its ad schedule. [M]
-- **Campaign total budgets** (one budget for a whole date range with set start and end dates) are available for Standard Shopping, Search, Performance Max, Demand Gen and YouTube campaigns. [M] They have no daily spending limit and never charge more than the total. [M] They cannot use accelerated delivery and instead spread spend over the campaign. [M] The recommended minimum is 3 days and the maximum is 90 days for Search, Standard Shopping and Performance Max. [M] If the budget is changed mid-campaign, overdelivery is calculated on spend within the original budget first, and then on the new budget. [M] Example [I]: a $3,000 total budget over 30 days averages $100 a day, but the spread need not be even.
-- For Standard Shopping, Google recommends consolidating sales campaigns by including all inventory with sale pricing. [M]
-- Campaigns that are limited by budget and use a target-based bid strategy now aim more consistently at the bid target, even when the budget changes. [M]
-- To change a bid strategy, open Bidding in the campaign's Settings and select Change bid strategy. [M] "Save as experiment" compares new settings with the original campaign before applying them. [M]
-- Bid simulator estimates do not account for bid changes other advertisers might make. [M] Over-limit bids produce no error message, so stay within the limit. [M]
-
-Sources: F723, F829, F830, F885, F886, F887, F888, F890, F923, F974, F975, F999, F822, F724
-
-#### Bulk changes
-Bulk editing needs an existing campaign. [M]
-1. Open Bulk actions from the section menu and upload the file. [M]
-2. Save the spreadsheet as .xlsx, .tsv or .csv. [M]
-3. Check upload errors by downloading them or by viewing the Details screen from the bulk actions table. [M]
-
-Cautions:
-- A submitted bulk upload cannot be cancelled or reversed automatically. [M] Keep a copy of the original.
-- Tracking templates and custom parameters can be bulk-edited only on product groups that are not subdivided, and not on those marked Excluded. [M]
-- Product group reports segmented by device, click type or day of week cannot be used for bulk editing. [M]
-- Campaign ID is editable in the bulk report only if the campaign name is also changed. [M]
-- You can keep up to 5 incomplete bulk editing sessions, and unsaved sessions are stored for 14 days. [M]
-- Bulk domain update changes URLs with a find-and-replace rule, for example from example.com/en to example.com/fr. [M]
-
-Sources: F901, F902, F932, F965, F966, F967, F968, F969, F970, F971, F972
-
-#### Tracking
-Tracking templates can be set at account, campaign, ad group and product group level. [M] For Shopping campaigns, tracking templates and custom parameters are added under Campaign URL options in additional settings. [M] Custom parameters can be defined only at campaign and ad group level. [M] For local inventory ads, only a small group of approved click measurement providers can measure ad interactions. [M] The provider limit applies to Product Shopping ads, local inventory ads and Model Automotive ads. [M] Merchants using unapproved providers for local inventory ads are automatically opted out of all local inventory campaigns, and must re-enable Local Shopping in campaign settings to restore them. [M] Previously created impacted ads are paused unless the account has been authorized to keep running them. [M] Clicks to Final URLs remain trackable by third-party trackers. [M]
-
-Sources: F811, F826, F953, F954, F956, F957, F988, F989, F990
-
-#### Local inventory in Shopping campaigns
-Advertisers with physical stores who want to promote in-store or local pickup products should use local inventory ads or free local listings. [M] The help page said local inventory ads would soon run by default in Shopping campaigns, and advised advertisers who want separate online and local budgets to review settings and update inventory filters before August 2026. [M] No later page was found, so check current settings. Product groups can split inventory by channel, and selecting local stores targets only local offers. [M] Campaigns can be segmented by click type to separate local inventory ad and Shopping ad performance. [M] An "All products" campaign is suggested to surface all active products in the local feed. [M]
-
-Sources: F976, F977, F978, F979, F981, F982
-
-#### Moving from Standard Shopping to Performance Max
-Google offers an experiment to measure the incremental uplift of moving from Standard Shopping to Performance Max for online sales. [M] Rules for the Shopping vs Performance Max experiment:
-- The chosen Shopping campaign must not already be in another experiment. [M]
-- Automatic creation of the Performance Max campaign may be unavailable if the Shopping campaign has more than 100 ad groups or an ad group with more than 1000 product groups. [M]
-- When optimizing for conversion value, the Target ROAS (target return on ad spend) in the new campaign should match the one in the Shopping campaign. [M] If you create the campaign manually, the recommended budget derives from the Shopping budget and the chosen traffic split, and the recommended target ROAS equals the Shopping one. [M]
-
-Example [I]: Shopping campaign at $200/day with a 50% traffic split gives a recommended Performance Max budget of about $100/day. The exact formula is not given.
-
-If both campaign types target the same products, Ad Rank decides which serves, and Google advises avoiding overlapping Shopping campaigns alongside Performance Max. [M] (A practitioner's tactical use of both is in the hypotheses below.)
-
-General experiment mechanics:
-- Experiment sync copies changes only from the base campaign to the trial, one direction; changes made directly in the trial are ignored. [M]
-- Sync is on by default for a new custom experiment. [M] If sync is off at creation, later base changes must be applied to the trial by hand. [M]
-- A bulk upload of ads changes both trial and base even when sync is off. [M]
-- After evaluating, apply the settings to the base campaign or run the trial as a new independent campaign. [M]
-
-Sources: F836, F837, F838, F839, F840, F843, F866, F867, F869, F870, F871, F960, F1001, F1003
-
-#### Reading the results
-- From June 2026 product reporting expanded. Before that, cost and conversions were only shown for products in Performance Max ads on Search and Standard Shopping campaigns. [M]
-- Product-level cost and conversions are only the share from ads that served products from the Merchant Center feed, so they can be lower than campaign totals. [M]
-- To find top revenue products, sort the Products tab by Conversion Value. [M]
-- Clicks high but conversions low: check that feed price and availability match the website and that the page is mobile-friendly. [M]
-- Low impressions on high-margin products: check feed disapprovals first, then consider raising bid or budget if the feed is healthy. [M]
-- Wait 1 to 2 conversion cycles after regular setting changes before judging performance. [M] Frequent changes can hurt performance because the system must relearn. [M]
-- Conversion lag can make CPA look inflated and ROAS look deflated in reported numbers. [M] Some reports are computed once a day on Pacific Standard Time, so today's data shows the next day. [M] Small click share fluctuations do not necessarily need a change, since click share is an estimate. [M]
-
-Sources: F915, F919, F920, F921, F922, F894, F950, F993, F998, F973
+**Standard Shopping campaigns (2.6):**
 
 - A help page states that when shared-product campaigns have the same priority, the campaign with the highest bid for that product takes part in the auction [M] ([source](https://support.google.com/google-ads/answer/6275296?hl=en)); how priority (Low, Medium, High) orders Shopping campaigns that contain the same product is not described in the help pages found for this section.
 - A help page states that when a local inventory feed is set up in Merchant Center, local inventory ads serve by default in Shopping, Performance Max and Demand Gen campaigns [M] ([source](https://support.google.com/google-ads/answer/7232982?hl=en)); whether this changed with the August 2026 date is not confirmed in any page found.
@@ -1369,194 +1631,14 @@ Sources: F915, F919, F920, F921, F922, F894, F950, F993, F998, F973
 - The minimum spend and conversion thresholds for Conversion Lift and Geo-experiments are not stated in the material found.
 - Whether the broad match experiment flow described by trade press is still the current flow is unconfirmed by any platform page found.
 
-### 2.11 Hotel, travel and other specialist campaigns
-
-This is a specialist area. It matters only if you advertise hotels, vacation stays or bookable activities, and it depends on product feeds that most advertisers never build. The sections below give an overview of what the help pages say, not a full set-up guide.
-
-#### Hotel campaigns: what they need
-A **hotel campaign** advertises specific hotels with live prices in the Google Hotel ads booking results. Requirements:
-- Room prices and availability must reach Google through a price feed, supplied directly or through an integration partner. [M] The prices must give pricing and availability for a room for a chosen itinerary (dates and guests). [M]
-- You need a landing page where customers can book the property online. [M]
-- Hotel ads need separate Google Ads and **Hotel Center** accounts (Hotel Center is the Google tool that holds the hotel list and rates), linked before you create campaigns. [M] New advertisers must set up a hotel list and rates in Hotel Center, or link a Hotel Center account made by an integration partner. [M]
-- When creating the campaign, choose the rate source "I have a hotel center" and pick the linked account. [M]
-- Hotel campaigns run only on the Google Search Network. [M]
-- Hotel campaigns can use only Presence location targeting, and cannot use radius targeting. [M]
-- Advertisers wanting direct integration with Google must check eligibility in the Hotels onboarding guide. [M]
-- One Hotel Center account can link up to 200 Google Ads accounts. [M] A single Google Ads account can hold up to 5 million hotel group level bids. [M]
-
-Sources: F1531, F1643, F1644, F1532, F1525, F1646, F1527, F1602, F1604, F1645, F1662, F1663
-
-#### Hotel groups: how bids are organized
-A **hotel group** is a set of hotels that share one bid, the hotel counterpart of a Shopping product group. The default group, **All hotels**, targets every hotel you can advertise from the linked Hotel Center account. [M] You can subdivide a group by country, region, state, city, hotel ID, or the Everything else group. [M] If you save a subdivision without editing bids, the parent group's bid applies. [M] No pencil icon beside a subdivision means it cannot be edited directly; edit the subdivision above it. [M]
-
-Hotel status in a group:
-| Status | Meaning |
-|---|---|
-| Excluded | The hotel is shown only after you set a bid in the group's Max. bid column. [M] |
-| Rate source pending (short wait) | Usually goes live 2-4 weeks after campaign creation, once rates are available. [M] |
-| Campaign removed | The campaign is not serving; a removed campaign cannot be resumed. [M] |
-
-Bulk uploads of hotel groups can subdivide by hotel ID only, and the All hotels (root) group must already be subdivided by hotel ID. [M] Hotel Ads honors up to 100 bids per hotel across all Google Ads accounts linked to one Hotel Center account, and this limit applies to Hotel campaigns only. [M] Bids above the limit may not be evaluated in the auction, and no error message is shown, so a silent loss of eligibility is possible. [M]
-
-Sources: F1526, F1660, F1661, F1834, F1528, F1529, F1530, F1656, F1657, F1665, F1666, F1667
-
-#### Hotel bidding: fixed CPC, CPC% and adjustments
-Hotel campaigns use either **Manual CPC (fixed)** or **CPC%** (a bid set as a percentage of the booking price, so the commission model), chosen at campaign level. [M] A group-level CPC bid can be set only under these two strategies. [M] The **base bid** is the auction bid before any adjustments. [M]
-
-Two multiplication rules differ between campaign types: Hotel campaigns multiply the base bid by the itinerary length automatically, but Search campaigns for travel do not, so they need length-of-booking adjustments. [M]
-
-Worked example, fixed CPC (illustrative numbers): a base bid of $1.00 per night on a 3-night itinerary gives a maximum bid of $3.00 before other adjustments. [I]
-
-Worked example, CPC%: the help pages give a 1.4% bid on nights priced $100, $90 and $80, costing at most $3.78 before bid multipliers. [M] Check: the stay total is $270, and 1.4% of $270 is $3.78. [I]
-
-Adjustments available:
-| Adjustment | Rule |
-|---|---|
-| Ad group level | Applies to every hotel group in that ad group. [M] |
-| Advance booking window | Covers up to 330 days, maximum 10 adjustments. [M] |
-| Excluding traffic | Enhanced CPC can be combined with -100% adjustments to exclude traffic from a Hotel campaign. [M] |
-| Audience lists | -90% to +200%; the list must be owned by the Google account linked to Hotel Center, and you need administrative access to accept the link. [M] If a customer is on several targeted lists, the highest adjustment applies. [M] Setting one lets you vary the landing page for that list. [M] |
-| Maximum effective bid | If you set a limit, base bid plus adjustments cannot exceed it. [M] |
-
-Raising a group's bid can bring enough traffic to reach the campaign budget limit, so you may need a larger budget. [M] The **bid simulator** estimates the effect of bid changes using the previous 7 days of hotel ad auction data; a hotel group needs at least 100 impressions first; it opens from the simulator graph icon beside the bid in the Max. CPC or Max. CPC% column. [M] CPC bid simulation is also available through the Google Ads API at hotel group level. [M]
-
-Sources: F1658, F1659, F1833, F1650, F1832, F1647, F1648, F1649, F1653, F1651, F1652, F1764, F1654, F1831, F1766, F1680, F1681, F1683, F1682
-
-#### Itinerary conversion value rules
-**Itinerary conversion value rules** change the value recorded for a booking depending on its itinerary, so bidding can favor more valuable stays. They can optimize Google Hotel Ads and Performance Max for Travel goals campaigns. [M] For hotel campaigns: the advance booking window rule ranges from 0 to 1095 days (3 years) before arrival; the length of travel rule takes up to 360 travel days; the travel start day rule uses the weekday the guest arrives and allows several selections. [M] For Search campaigns for travel, the advance booking rule has the same 0 to 1095 day range, and timeframe rules apply to Travel Promotion Ads and Booking Modules but not to text ads. [M] A rule set at campaign level applies only to that campaign; an account or manager-account level rule applies to all campaigns under it. [M]
-
-Sources: F1575, F1576, F1577, F1578, F1453, F1579, F1853
-
-#### Booking links, tracking and reporting for hotels
-Only hotel advertisers (through Hotel campaigns or Search campaigns for travel) can bid on **booking links**, paid links that send travelers to your booking page. [M] Paid booking links can be bought through Hotel campaigns or through the Booking Links format in AI Max for Search. [M] Travelers can filter prices by nightly price, nightly total or stay total. [M] Hotel price lists can be set to change prices based on what the traveler searches. [M]
-
-Tracking details: if an LPURL (landing page URL) is set in Hotel Center, it is always the base final URL instead of the URL element. [M] To use the new ValueTrack features, define a new LPURL tag in the point of sale feed. [M] Custom parameters are not supported at hotel group level. [M] The ValueTrack parameters feeditemid, matchtype, devicemodel, placement and adposition are not supported for hotel campaigns; hotel_id, hotel_partition_id, hotel_adtype and hotelcenter_id are. [M] Parallel tracking can be switched on or off in account settings and applies only to Hotel campaigns. [M]
-
-Reporting: **click share** (the estimated share of all achievable clicks you may have received) is available only for Performance Max, Search, Shopping and Hotel campaigns. [M] For hotels it can be broken down by Hotel ID, advance booking window, length of stay, price bucket and other attributes. [M] Hotel impression share depends on where the ad appears in the booking module. [M] For travel impression share, only the highest-ranked Travel Promotion Ad gets an impression and an eligible impression, while every carousel card receives an impression in the impression count. [M] Hotel competitive data for Sunday is ready at 4:00 PM Wednesday PST (12:00 AM Thursday GMT, 9:00 AM Thursday JST). [M] Conversion tracking data usually appears within 15 hours when conversions use attribution models other than last click. [M]
-
-Sources: F1640, F1668, F1669, F1765, F1671, F1673, F1672, F1674, F1675, F1639, F1635, F1636, F1637, F1623, F1625, F1624, F1677, F1678
-
-#### Performance Max for travel goals
-A **Performance Max for travel goals** campaign is a Performance Max campaign built for travel advertisers. It serves across 7 Google surfaces, including Search, YouTube, Gmail and the Hotel Ads channel, and can show the same ad formats as hotel campaigns when prices are available. [M] Rules:
-- A Google Ads account must be linked to Hotel Center first. [M] Property lists can be made in Google Ads or taken from the linked Hotel Center account. [M]
-- Up to 100 Hotel Center properties can be linked for one campaign; if the account has more, select no more than 100 or it cannot be used. [M] To link more than 100, use the Google Hotel API. [M]
-- One Google Ads account can connect to several Hotel Center accounts, but not to the same one twice. [M]
-- Google adds audience hints for each hotel automatically from location, amenities and star rating. [M]
-- Hotel ads here use the booking link URL from the Hotel Center feed, not the URL in the asset group. [M]
-- **Promotion mode** needs start and end dates, and can raise spend quickly, which may lower return on ad spend. [M]
-- If ROAS declines after the 6-week learning period, contact Google support, since wrong conversion measurement may be the cause. [M]
-- When Hotel Center or Actions Center is linked, Google enriches Performance Max, Performance Max for Travel Goals and Search campaigns with prices and images. [M]
-
-Sources: F1522, F1521, F1537, F1523, F1564, F1565, F1534, F1535, F1536, F1566, F1567, F1524, F1568, F1571, F1569, F1570, F1572, F1558
-
-#### Things to do
-**Things to do** are bookable activities and tickets shown on Google. A partner can integrate directly after approval by signing a content license agreement and naming a designated technical contact, and must first meet the Things to do development requirements. [M] Google requires SSH keys as upload credentials; it then creates one Things to Do Center account and 2 SFTP endpoints (one development, one production). [M] Product feeds must be JSON, each file a complete ProductFeed object, optionally compressed (ZIP, TAR or GZIP); each file in a multi-file feed needs the correct FeedMetadata field. [M] Products are monitored on the Products page in three status columns. [M] Google prefers that a point of interest is identified by its Place ID; the Find location matches tool returns one from a name or address. [M]
-
-Price policy (the main source of rejections):
-| Rule | Detail |
-|---|---|
-| Total price | Must match the total on the booking page, be prominent, and include all fees and taxes, matching final checkout. [M] |
-| Currency | Landing pages default to the user's preferred currency from Google, their location's default, or the activity's destination currency. [M] |
-| Which ticket | The price must be a standard adult ticket for a single adult; off-peak tickets and prices limited to groups such as residents, children, seniors or veterans are not allowed; group-size pricing is not supported. [M] Discounts open to everyone are allowed. [M] |
-| Multiple tickets | If more than one ticket is required, send the minimum transaction cost for a group of adults; if a child ticket is needed, the minimum group price with the child ticket and one standard adult. [M] |
-| Availability | Bookings are generally made within 1 week and rarely more than 4 weeks ahead. [M] Prices not bookable within 7 days are not allowed; if nothing is available in 7 days, the price must be easy to identify and available within 120 days. [M] Date and time selection is not yet supported for activities listed directly. [M] |
-| Free options | Shown as Free. [M] |
-| Geography | Products must be purchasable globally unless country restrictions are in the feed. [M] |
-| Consequences | Inaccurate prices hurt placement and participation; serious issues can lead to suspension. [M] |
-
-Partners using a third-party platform may find some price instructions do not apply. [M] Support routing: Google-owned UI and ads-related questions go to Google Ads support through Contact Us; backend and installation issues on third-party platforms go to that partner. [M] Google may suspend a partner's Actions Center content for policy failures, poor user experience, unlawful content, unresponsiveness or other data issues; after a failed appeal the violations must be fixed before the suspension is lifted. [M] An appeal needs clear and convincing evidence, and egregious violations can lead to immediate suspension. [M]
-
-Sources: F1500, F1501, F1539, F1540, F1541, F1542, F1543, F1545, F1773, F1544, F1502, F1505, F1504, F1510, F1512, F1514, F1515, F1513, F1516, F1517, F1507, F1508, F1509, F1506, F1503, F1511, F1518, F1519, F1520, F1546, F1547, F1586, F1587, F1860, F1859
-
-#### Other specialist items
-Commerce media (ads sold with retail partners) requires advertising partners to complete set-up and integration with listed Google products, a Google Merchant Center account for each brand or seller's product data, and a Google Ads account to manage campaigns. [M]
-
-Sources: F1593, F1594, F1864
+**Hotel, travel and other specialist campaigns (2.11):**
 
 - No platform page found gives the Hotel campaign to Search campaign for travel migration date; only notifications and email carry it.
 - The Things to do status columns are said to be three, but their names are not listed.
 - No commission rates or fee levels are published in the pages found.
 - It is not stated whether the 100-property limit for Performance Max for travel goals will change.
 
-### 2.12 Customer lifecycle goals
-
-#### What a lifecycle goal is
-A [**lifecycle goal**](14-glossary.md#lifecycle-goal) tells the system which kind of customer you most want, so that bidding can favor that group. It is set on top of your normal bidding and uses lists of people you already know (your customers, site visitors, app users). Google uses customer lifecycle goals to prioritize specific customer segments in Performance Max, Search, Shopping and Demand Gen campaigns, to help grow customer lifetime value. [M] Updating several campaigns at once with lifecycle goals is available only for customer acquisition. [M]
-
-There are three goal families in the pages:
-| Goal | Question it answers | Where it works |
-|---|---|---|
-| [**New customer acquisition**](14-glossary.md#new-customer-acquisition) (NCA) | "Show ads to, or bid more for, people who have not bought from me before." | Performance Max, Search, Shopping, Demand Gen [M] |
-| Customer retention / re-engagement | "Win back lapsed customers." | Performance Max and Shopping campaigns meeting listed criteria [M] |
-| Loyalty | "Serve and bid for members of my loyalty program." | Performance Max and Shopping, as stated for now [M] |
-
-Sources: F1696, F1708, F1743, F1744, F1727, F1730
-
-#### New customer acquisition: the modes
-New customer acquisition has two bidding behaviours: bid higher for new customers, or bid only for new customers. [M] The pages name several modes:
-
-| Mode | What it does | Notes |
-|---|---|---|
-| New Customer Value Mode | Bids higher for new customers without excluding existing ones. [M] | Existing-customer lists can come from CRM and CDP connectors, the Google Ads API, conversion-based lists, GA4 audiences, direct upload or tag-based remarketing lists. [M] |
-| New Customer Only Mode | Serves only to new customers; the setting "Only bid for new customers" must be checked in campaign settings. [M] | Some traffic may still come from returning customers when new-versus-returning status was uncertain. [M] The uncertainty can come from Apple ITP and ATT technical limits. [M] For store goals with offline events it serves only to new customers identified from past online purchases or labelled lists. [M] |
-| High Value New Customer Mode (Beta) and High Value Re-engagement Mode | Use the same "High value existing customers" list, so setting up one applies it to the other once enabled. [M] | Lists can only be uploaded through the listed methods; autodetection, tag-based remarketing lists and other Customer Match options cannot be used. [M] |
-
-**Autodetection** is Google's own way of telling new from existing customers. It is used automatically, and by default, when the new customer acquisition goal is selected. [M] With purchase conversion tracking it can build a customer list from up to the last 540 days of campaign activity and tracked purchases. [M] It is the easiest method but less complete, because users can remove cookies and opt out. [M] Google recommends adding Customer Match lists to autodetection for the most accurate detection, and strongly recommends using both website or app remarketing lists and Customer Match first-party lists for all lifecycle goals. [M] Autodetection lists are used automatically to exclude existing customers from acquisition campaigns. [M]
-
-Why it works this way: the system must decide, for each auction, whether the person is new. It can only do so by matching the person to lists. Without lists, it relies on its own observation, which cookie removal and opt-outs weaken. [I] That is why a stronger list gives a more accurate split.
-
-Sources: F1689, F1705, F1487, F1697, F1690, F1707, F1443, F1550, F1444, F1698, F1699, F1700, F1701, F1776, F1777, F1719, F1720, F1718
-
-#### Customer lists: sources, sizes and limits
-Supported list types for lifecycle goals are Customer Match, Web visitor, App user, Google Analytics and YouTube user lists. [M] Custom segments and custom combination segments are not supported. [M] YouTube user lists work with NCA only if labelled with the Purchasers customer type; to label a list, open Audience Manager, select Customer type from the dropdown and choose Purchasers. [M] You can select up to 100 audience lists per lifecycle goal. [M]
-
-Customer Match lists can arrive through CRM and CDP connectors in Google Ads Data Manager, the Google Ads API, conversion-based lists, Google Analytics audiences or direct upload. [M] Google recommends Data Manager or the Data Manager API rather than the Google Ads API for new Customer Match integrations. [M]
-
-Size thresholds (the pages give different numbers, so use the stricter one for NCA):
-- A list needs at least 100 active members in at least one network before it can be used in lifecycle goals. [M]
-- For the NCA bidding option, an audience segment needs at least 1,000 active members in at least one network. [M] A list with fewer than 1,000 may hurt NCA enablement. [M]
-
-**Match rate** is the percentage of people matched between your first-party Customer Match list and Google users, after removing opted-out users. [M] Worked example: if you upload 10,000 customers and 6,500 are matched after opted-out users are removed, the match rate is 65%. [I]
-
-Non-retail advertisers need purchase conversions from the last 30 days or an existing customer user list to enable NCA. [M] To set NCA goals, provide a data source such as a Customer Match list or conversion-based customer lists. [M]
-
-Manager accounts: with cross-account conversion tracking managed by a manager account (MCC), lifecycle goals and lists must be configured in that manager account, and continuous audience sharing must be on when lists are used at manager level. [M]
-
-Lookalike segments: seed lists can be website visitors, app users, customer lists, Google Analytics audiences and YouTube audiences, up to 10 seed lists; combined they must have more than 100 active matched people or the segment is not available. [M] You can combine a Lookalike with a custom segment built from 10-15 of your top converting search terms. [M] Use relevant audience lists as signals to speed up ramp-up. [M]
-
-Sources: F1713, F1712, F1714, F1715, F1703, F1716, F1695, F1717, F1709, F1688, F1702, F1692, F1691, F1751, F1710, F1711, F1747, F1748, F1746, F1749, F1799, F1742
-
-#### Setting up: the order of steps
-The pages refer to a five-step set-up but the steps are not listed in the material available. The order below is assembled from the individual statements and is not the page's own numbering. [I]
-1. Prepare data: for loyalty, add and maintain loyalty benefits in the Merchant Center feed; for NCA, have a data source (list or conversion tracking). [M]
-2. Label lists in Audience Manager (for example Customer type: Purchasers; loyalty tiers must match the Merchant Center labels from step 1). [M]
-3. Assign lists to goals in Conversions within the Goals menu. [M]
-4. Choose behaviour at campaign level (bid higher, or bid only for new customers). [M]
-5. Give values to customer types and measure (see below). [M]
-
-For member pricing annotations, Tier 1 in Merchant Center should be the loyalty tier with the lowest barrier, such as free to join, and each tier needs its own Customer Match list. [M]
-
-Sources: F1738, F1714, F1715, F1723, F1704, F1690, F1740, F1721, F1722
-
-#### Retention and loyalty
-- **Re-engagement** needs at least one Customer Match list containing lapsed customers. [M] Multiple lists can be uploaded for finer targeting. [M] Retention requires the Performance Max campaign to optimize toward the NCA goal in the New Customer Value setting. [M]
-- You set a value for a **lapsed customer**, reflecting what that customer is worth. It should usually fall between the typical new customer value and the existing customer value. [M] Worked example (illustrative): if a new customer is worth $50 and an existing customer $120, a lapsed value of $80 sits between them. [I] Assign realistic values to new, existing and lapsed loyalty customers so bidding can optimize. [M]
-- **Loyalty program members**: "Bid higher" lets the campaign bid more competitively for members; Google recommends it because nurturing members is always-on, but choose it only if you want to optimize toward members. [M] "Show member benefits" shows benefits such as price and shipping on Shopping ads in eligible countries and is recommended as a default for all campaigns. [M] You can select both options or only the benefits option. [M]
-
-Sources: F1729, F1739, F1728, F1731, F1732, F1740, F1733, F1734, F1735, F1736, F1737, F1745
-
-#### Measuring lifecycle goals
-- Reporting covers only Purchase conversions; other conversions are reported as Additional conversions. [M]
-- Conversions recorded before lifecycle goals were enabled are reported as Unknown. [M]
-- Add the new_customer parameter to the conversion tag so reports separate new customers from repeat buyers. [M]
-- Expect higher cost: new customers often cost more to acquire than repeat buyers, so increase budget for new-customer growth. [M]
-- The re-engagement ratio can be calculated in your analytics platform or from the re-engaged customer column once enabled. [M]
-- Incremental impact can be measured with Google Ads experiments or third-party incrementality platforms. [M]
-- The goal uses your customer lists and a customer acquisition value to optimize toward new customers. [M]
-
-Common mistakes: using a list under the size thresholds; expecting New Customer Only Mode to be exact; reading non-purchase conversions in lifecycle reports.
-
-Sources: F1693, F1694, F1752, F1753, F1741, F1754, F1760, F1443, F1702
+**Customer lifecycle goals (2.12):**
 
 - The five set-up steps are referred to but not enumerated in the pages found.
 - The pages give 100 and 1,000 as minimum list sizes without saying which applies to which feature in every case.
@@ -1564,87 +1646,13 @@ Sources: F1693, F1694, F1752, F1753, F1741, F1754, F1760, F1443, F1702
 - The loyalty countries where benefits show ("eligible countries") are not listed in the material.
 - The effective date of the High Value modes beyond "Beta" is not stated.
 
-### 2.13 Performance Planner and forecasting
-
-#### What Performance Planner is
-[**Performance Planner**](14-glossary.md#performance-planner) is a Google Ads tool that forecasts what your campaigns could achieve at different budgets and targets, and suggests settings. A plan can include up to 10,000 campaigns and is available for manager accounts. [M]
-
-How Google describes the method: it simulates relevant ad auctions over the last 7 to 10 days, including seasonality, competitor activity and landing page. [M] Forecasts refresh daily and use the last 7-10 days of data adjusted for seasonality. [M] Search query data is usually updated every 24 hours. [M] It includes conversion delay estimates for Search (the time between a click and the conversion being recorded) and impact estimates for Performance Max. [M]
-
-Why this matters: the forecast is built from a short recent window. A budget scenario therefore assumes the next weeks look like the last 7-10 days after seasonal adjustment. [I] If a sale, a stock-out or a competitor change falls outside that window, the forecast does not see it. [I]
-
-Sources: F1821, F1823, F1820, F1822, F1825
-
-#### Building a plan
-1. Open Performance Planner and, if the account has eligible campaigns, review a suggested plan: use See campaigns to inspect the included campaigns, then click Create Plan to reach the forecast page. [M]
-2. Performance Planner groups forecastable campaigns by campaign type and simulates scenarios to find the settings that maximize return for each group. [M]
-3. After generating a forecast, click the blue Apply suggested changes button in the top-right corner to apply them. [M]
-
-When no suggestions appear: the account has no campaigns eligible for forecasting; or campaigns are already optimally set up for their current settings; or, in a manager account, the plan includes portfolio bid strategies not fully owned by one sub-account. [M]
-
-Eligibility limits: campaigns that changed bid strategy in the last 7 days (10 days for App campaigns) are ineligible; so are campaigns that are part of an experiment. [M] Performance estimates may be unavailable when the budget is set too low. [M]
-
-Reading the output: the tool may propose a $0 budget for some campaigns or portfolios, which can mean it advises pausing them. [M]
-
-Demand Gen: a Demand Gen plan with tCPA, Max Conversions, tROAS or Max Conversion Value cannot use Clicks as the Key Metric. [M] By default Demand Gen efficiency targets are set 30% less restrictive than Search, Shopping or Performance Max targets. [M] Worked example, one reading: if a Search target CPA is $20, a 30% looser CPA target is $26 (20 x 1.3). [I]
-
-In the campaign builder: forecasts appear in the far-right column and update as you build. [M] A draft campaign can start serving at any time once its settings issues are addressed. [M] Budget and bid forecasts were stable again after a rollout completed on August 27, 2026. [M]
-
-Sources: F1794, F1795, F1826, F1796, F1797, F1798, F1829, F1830, F1771, F1824, F1827, F1828, F1768, F1769, F1801
-
-#### The limits of any forecast
-The pages do not publish an accuracy figure. Reasons a forecast can differ from results, from the mechanism: the 7-10 day window; conversion delay, so recent days under-count conversions; changes to bidding mid-plan, which restart learning. [I]
+**Performance Planner and forecasting (2.13):**
 
 - No accuracy or error range for Performance Planner forecasts is published in the pages found.
 - A platform page states that bidding and budget impact estimates reflect conversion delay for Search and Performance Max campaigns [M] ([source](https://support.google.com/google-ads/answer/3416396?hl=en)); what these estimates otherwise measure is not explained.
 - What caused the forecast instability before August 27, 2026 is not described in the material.
 
-### 2.14 Account structure and consolidation
-
-#### What consolidation means and what the pages say
-[**Consolidation**](14-glossary.md#consolidation) means combining campaigns or ad groups so fewer, larger units share the same data and budget. The help pages found for this section give no number for how many campaigns or ad groups to run, and no page found states a consolidation rule. What they do show is how learning and settings attach to a campaign, which is the reason structure choices matter:
-- When you copy a campaign, only its structure, settings, ads, keywords and targeting transfer; performance history and bid strategy learning do not. [M]
-- Changing bid type or rules mid-test can start a learning phase that affects results. [M]
-- Campaigns with total budgets need no new learning period when account goal settings are used. [M]
-- Assets carry a Learning status until enough data exists for a performance label. [M]
-
-Reading this together: learning belongs to the campaign that collected it, so splitting one campaign into two gives each half less data and a fresh start, and merging gives more data to one set of settings. [I] This is an inference, not a Google statement.
-
-Sources: F1884, F1879, F1844, F1852, F1847
-
-#### Budgets and structure
-- If a campaign starts mid-month, the monthly spending limit counts only the days it was running. [M]
-- Keep the daily budget comfortably above the average daily spend to avoid restricting the campaign. [M] Give top high-value products the maximum possible budget and bidding support so they are not limited by "out of budget" status at peak times. [M]
-- Target CPA and Target ROAS campaigns that are not budget-constrained keep their current behavior, as do campaigns using campaign total budgets. [M] Setting a more efficient target will likely lower daily spend. [M] The pages do not state in this material what changed for budget-constrained campaigns.
-- A hybrid Shopping Ads and Local Inventory Ads structure, paired with omnibidding, is Google's recommendation for omnichannel performance. [M]
-- Product group bulk edits: a product group with subdivisions cannot be bid on; subdivisions only structure bidding. [M] If a bulk upload contains only units, the system creates the needed subdivisions. [M] Save a copy of the original downloaded report before any bulk upload. [M]
-- Tracking templates and final URL suffixes can be set at account, campaign and ad group level; for Dynamic Search Ads a template can also be set at Dynamic ad target level. [M] Enable auto-tagging so Analytics data flows. [M]
-- Select several campaigns and use Edit to change the same setting for all at once. [M]
-
-Worked example for the monthly limit: if the limit is $3,000 a month and a campaign runs only 10 of 30 days, the page says the limit counts only those running days; a pro-rata reading is $1,000 (3,000 x 10/30). [I] The exact proportional formula is not given.
-
-Sources: F1843, F1595, F1592, F1596, F1597, F1598, F1876, F1878, F1761, F1877, F1882, F1890, F1883, F1811
-
-#### Copying campaigns safely
-1. Copy and paste the campaign (or ad groups, keywords) in the interface. Only structure, settings, ads, keywords and targeting transfer; history and bid learning do not. [M]
-2. A campaign can be pasted only into an account with the same currency as the original, or the paste fails. [M]
-3. From a manager account, you can copy ads, ad groups, keywords and campaigns across linked accounts, but only for Search campaigns. [M]
-4. Pasted keywords use the budget of the campaign they land in; copying keyword bids and landing page URLs is optional. [M]
-5. Leave "create duplicate" unchecked to avoid copying ads that already exist in the destination. [M]
-6. If you get copy errors, convert expanded text ads (ETAs) in ad groups that have only ETAs to responsive search ads. [M]
-
-When an experiment draft is applied to the base campaign, item groups from the ad groups are not copied and must be added manually. [M]
-
-Sources: F1884, F1886, F1885, F1888, F1889, F1835, F1887, F1857, F1620
-
-#### Account maturity gates
-Some features depend on how old and how clean the account is:
-| Feature | Requirement |
-|---|---|
-| Own-prompt image generation | Active account, ads run for at least 30 days, policy compliance history. [M] |
-| HTML5 creatives | Account open more than 90 days, good policy history, and more than $9,000 USD lifetime spend; the same page mentions an additional criterion of more than $1,000 USD lifetime spend. [M] Meeting the requirements does not guarantee access. [M] |
-
-Sources: F1850, F1854, F1855, F1868, F1869, F1870, F1871, F1872, F1609
+**Account structure and consolidation (2.14):**
 
 - No platform page found sets a recommended number of campaigns or ad groups per account.
 - No page found states why fragmentation hurts learning in Google's own words; the explanation above is inference.

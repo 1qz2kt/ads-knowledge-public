@@ -536,20 +536,7 @@ This section holds the platform's guidance on what to count; practitioner opinio
 
 Sources: F422, F482, F532, F570, F653, F680, F717–F718, F720–F723, F726–F727, F560, F471, F500, F719
 
-### 2.10 Meridian and marketing mix modelling
-
-A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's marketing mix modelling product ([**Meridian**](14-glossary.md#meridian)); no help page found describes how it works, its inputs or its outputs, so those details are not covered here.
-
-What the platform's pages do say:
-- Incrementality test results can be used to calibrate and validate a marketing mix model [M]. The mechanism [I]: an experiment gives a causal figure for one channel in one period; the model, which is based on correlations over time, can be adjusted until its estimate for that channel agrees with the experiment.
-- If the media mix includes app install or engagement campaigns, measure them as distinct inputs in the model and calculate their differentiated ROIs (returns on investment) [M], because their goals differ [I].
-- An MMM Data Platform API was announced as coming soon, to deliver granular Google data more frequently (announcement dated 21 May 2025) [M].
-
-How they complement each other [I]: experiments are precise but cover one channel and one period; mix models cover all channels and long periods but rely on correlations; use experiments to check the model, and the model to decide where experiments are worth running.
-
-Sources: F729–F731
-
-### 2.9 Metrics to track and ignore
+#### How results are counted, and which numbers mislead
 
 This sub-section covers how Google Ads decides what counts as a result, which counts to trust, and which numbers should not drive decisions on their own. The terms below build on the attribution and conversion-window ideas from earlier parts of this module.
 
@@ -607,9 +594,18 @@ Sources: F784, F785
 
 ### 2.10 Meridian and marketing mix modelling
 
-No platform page and no source in the material for this part describes Meridian (Google's open marketing mix model) or the method of marketing mix modelling (**[marketing mix model](14-glossary.md#marketing-mix-model)**, a statistical model that estimates what each channel contributed to sales from aggregate historical data). The definitions, data needs, calibration against experiments and output reading for this section are therefore not given here; see "What is not known". The only related fact in this part is a practitioner point about budget breakeven, covered below under Evidence, which a mix model would be used to test.
+A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's marketing mix modelling product ([**Meridian**](14-glossary.md#meridian)); no help page found describes how it works, its inputs or its outputs, so those details are not covered here.
 
-Sources: none
+What the platform's pages do say:
+- Incrementality test results can be used to calibrate and validate a marketing mix model [M]. The mechanism [I]: an experiment gives a causal figure for one channel in one period; the model, which is based on correlations over time, can be adjusted until its estimate for that channel agrees with the experiment.
+- If the media mix includes app install or engagement campaigns, measure them as distinct inputs in the model and calculate their differentiated ROIs (returns on investment) [M], because their goals differ [I].
+- An MMM Data Platform API was announced as coming soon, to deliver granular Google data more frequently (announcement dated 21 May 2025) [M].
+
+How they complement each other [I]: experiments are precise but cover one channel and one period; mix models cover all channels and long periods but rely on correlations; use experiments to check the model, and the model to decide where experiments are worth running.
+
+A practitioner point about break-even returns, which a mix model could be used to test, is under Evidence below [I].
+
+Sources: F729–F731
 
 ## 3. Practitioner evidence
 
