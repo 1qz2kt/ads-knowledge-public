@@ -59,6 +59,12 @@ SETTINGS = [
 ]
 DAY_SETTING = ("c7", "v1")                    # the setting used for the day-by-day tables
 
+# One buyer, two ads, to show which ad is credited: (ad, kind, contact day, contact hour); illustrative input
+TWO_ADS = [("Ad X", "link", 1, 10), ("Ad Y", "view", 2, 9)]
+TWO_ADS_PURCHASE = (2, 12)
+TWO_ADS_SETTINGS = [("7-day click, 1-day view", ("c7", "v1")), ("1-day click, 1-day view", ("c1", "v1")),
+                    ("1-day click", ("c1",))]
+
 # ---- inputs: Meta's own examples -----------------------------------------------------------------------------
 ORDERS = ("123", "456")                       # Meta's two order numbers (server event parameters page)
 RES_CLICK, RES_VIEW, RES_ENGAGE = 5, 15, 3    # engage-through set-up page
@@ -84,6 +90,23 @@ def in_window(person, window):
 def credited(person, windows):
     """A purchase is counted once if any selected window holds a matching contact."""
     return any(in_window(person, w) for w in windows)
+
+
+def ad_status(ad, windows):
+    """'yes' or 'no' for the selected window of this contact's kind, or 'not selected'."""
+    mine = [w for w in windows if WINDOWS[w][0] == ad[1]]
+    if not mine:
+        return "not selected"
+    return "yes" if any(in_window(ad + TWO_ADS_PURCHASE, w) for w in mine) else "no"
+
+
+def last_touch(windows):
+    """Meta's stated rule applied to the eligible contacts: the latest click, or if there is none the latest view."""
+    for kind in ("link", "view"):
+        group = [a for a in TWO_ADS if a[1] == kind and ad_status(a, windows) == "yes"]
+        if group:
+            return max(group, key=lambda a: at(a[2], a[3]))[0]
+    return "no ad"
 
 
 def dedup(sends, hours=DEDUP_HOURS):
@@ -207,6 +230,14 @@ def compute():
     V["cpp_day1_imp"] = per(SPEND[1], sum(p[2] == 1 for p in counted))
     V["n_day_set"] = str(len(counted))
 
+    # Which of two ads is credited
+    T["lasttouch"] = table(("Setting", "Ad X: link click inside its window?", "Ad Y: view inside its window?",
+                            "Purchase credited to"),
+                           [(name, ad_status(TWO_ADS[0], w), ad_status(TWO_ADS[1], w), last_touch(w))
+                            for name, w in TWO_ADS_SETTINGS])
+    V["lt_gap_x"] = f"{at(*TWO_ADS_PURCHASE) - at(*TWO_ADS[0][2:])} hours"
+    V["lt_gap_y"] = f"{at(*TWO_ADS_PURCHASE) - at(*TWO_ADS[1][2:])} hours"
+
     # Example 6: Meta's incremental example
     V["inc_total"], V["inc_inc"] = str(INC_TOTAL), str(INC_INCREMENTAL)
     V["inc_left"] = str(INC_TOTAL - INC_INCREMENTAL)
@@ -238,19 +269,22 @@ def selfcheck():
         bad.append("a copy at exactly the window edge should be discarded")
     if dedup([("Purchase", "1", 0), ("Lead", "1", 0)]) != 2:
         bad.append("different event names must not be deduplicated")
+    if last_touch(("c7", "v1")) != "Ad X":
+        bad.append("an eligible click must beat a later view")
     return bad
 
 
 # ---- page filling and checking -------------------------------------------------------------------------------
 INLINE = re.compile(r"<!--c:([a-z0-9_]+)-->(.*?)<!--/c-->", re.S)
-BLOCK = re.compile(r"(<!--table:([a-z0-9_]+)-->\n)(.*?)(\n<!--/table-->)", re.S)
+# A table region never runs into another table's marker, so an empty region cannot swallow the text after it.
+BLOCK = re.compile(r"(<!--table:([a-z0-9_]+)-->\n)((?:(?!<!--/?table).)*?)(\n?<!--/table-->)", re.S)
 WORKED = re.compile(r"<!-- worked:([a-z0-9-]+) -->(.*?)<!-- /worked:\1 -->", re.S)
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?%?")
 
 
 def fill(text, V, T):
     text = INLINE.sub(lambda m: f"<!--c:{m.group(1)}-->{V[m.group(1)]}<!--/c-->", text)
-    return BLOCK.sub(lambda m: m.group(1) + T[m.group(2)] + m.group(4), text)
+    return BLOCK.sub(lambda m: m.group(1) + T[m.group(2)] + "\n<!--/table-->", text)
 
 
 def audit_untyped(text):

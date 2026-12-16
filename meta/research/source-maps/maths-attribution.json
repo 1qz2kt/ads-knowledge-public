@@ -412,5 +412,35 @@
   "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/append-attribution",
   "tier": "M",
   "src": "official-dev"
+ },
+ "F74": {
+  "fid": "m07-20261216-29",
+  "url": "https://www.facebook.com/business/help/1997130013754737",
+  "tier": "M",
+  "src": "official"
+ },
+ "F75": {
+  "fid": "m07-20261216-30",
+  "url": "https://www.facebook.com/business/help/1997130013754737",
+  "tier": "M",
+  "src": "official"
+ },
+ "F76": {
+  "fid": "m07-20261216-31",
+  "url": "https://www.facebook.com/business/help/311705270326952",
+  "tier": "M",
+  "src": "official"
+ },
+ "F77": {
+  "fid": "m07-20261216-32",
+  "url": "https://www.facebook.com/business/help/311705270326952",
+  "tier": "M",
+  "src": "official"
+ },
+ "F78": {
+  "fid": "m07-20261216-33",
+  "url": "https://www.facebook.com/business/help/311705270326952",
+  "tier": "M",
+  "src": "official"
  }
 }
