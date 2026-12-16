@@ -189,8 +189,8 @@ def ex_tcpa():
         f"- Result: {names(won)} are won, for {usd(cost)} and {f(conv, 2)} conversions, an average of {usd(cost / conv)}. The last auction won ({last[0]}) costs {usd(k_lo)} per conversion on its own, {f(k_lo / TARGET_CPA, 2)} times the target.",
         f"- To win through {last[0]} and lose {nxt[0]}, the bid multiplier k must be at least {usd(k_lo)} and below {usd(k_hi)} per unit of conversion chance, which is {f(k_lo / TARGET_CPA, 2)} to {f(k_hi / TARGET_CPA, 2)} times the target.",
         f"- The shortcut \"bid = target × chance of converting\" is k = {usd(TARGET_CPA, 0)}. It wins only {names(simple)}: {usd(s_cost)} for {f(s_conv, 2)} conversions, an average of {usd(s_cost / s_conv)}, which leaves the target's room unused.",
-        f"- Compare Maximize conversions on a budget of {usd(BUDGET_LARGE, 0)}: it wins {names(big)} for {usd(bcost)} and {f(bconv, 2)} conversions, an average of {usd(bcost / bconv)}. Against the target run it buys {f(bconv - conv, 2)} more conversions for {usd(bcost - cost)} more, which is {usd((bcost - cost) / (bconv - conv))} per added conversion.",
-        f"- Add a budget of {usd(BUDGET_SMALL, 0)} to the {usd(TARGET_CPA, 0)} target: the budget stops the run after {capped[-1][0]}, at {usd(ccost)} for {f(cconv, 2)} conversions, an average of {usd(ccost / cconv)}. The budget binds first, and the target's room goes unused.",
+        f"- Compare Maximize conversions on a budget of {usd(BUDGET_LARGE, 0)} (illustrative input, not a benchmark): it wins {names(big)} for {usd(bcost)} and {f(bconv, 2)} conversions, an average of {usd(bcost / bconv)}. Against the target run it buys {f(bconv - conv, 2)} more conversions for {usd(bcost - cost)} more, which is {usd((bcost - cost) / (bconv - conv))} per added conversion.",
+        f"- Add a budget of {usd(BUDGET_SMALL, 0)} (illustrative input, not a benchmark) to the {usd(TARGET_CPA, 0)} target: the budget stops the run after {capped[-1][0]}, at {usd(ccost)} for {f(cconv, 2)} conversions, an average of {usd(ccost / cconv)}. The budget binds first, and the target's room goes unused.",
     ])
 
 
@@ -225,7 +225,7 @@ def ex_troas():
         f"- Result: {names(won)} are won, for {usd(cost)} of spend and {usd(value)} of expected value, {f(value / cost, 2)} per dollar. The last auction won ({last[0]}) returns only {f(roas_of(last), 2)} per dollar on its own, below the target of {f(TARGET_ROAS, 1)}.",
         f"- With a bid of k times the expected value of the click, winning through {last[0]} and losing {nxt[0]} needs k at least {f(k_lo, 4)} and below {f(k_hi, 4)}; the shortcut \"bid = value ÷ target\" is k = {f(1 / TARGET_ROAS, 4)}.",
         f"- The shortcut wins only {names(simple)}: {usd(s_cost)} of spend for {usd(s_value)} of expected value, so it also leaves the target's room unused.",
-        f"- The module's shortcut example: a click expected to bring {usd(mod_value, 0)} under a {pct(mod_target)} target gives {usd(mod_value / mod_target)}, and one expected to bring {usd(10, 0)} gives {usd(10 / mod_target)}; in the theory's bid formula the bid is never below these.",
+        f"- The module's shortcut example (its own illustrative input, not a benchmark): a click expected to bring {usd(mod_value, 0)} under a {pct(mod_target)} target gives {usd(mod_value / mod_target)}, and one expected to bring {usd(10, 0)} gives {usd(10 / mod_target)}; when only the target limits spending, the bid in the theory's formula is not below these.",
     ])
 
 
@@ -253,12 +253,12 @@ def ex_impression_share():
         wins = -(-int(round(s * n * 1000)) // 1000)     # round up to a whole auction
         cost = sum(PRICES[:wins])
         add = f"{usd((cost - prev_cost) / (wins - prev_wins))}" if wins > prev_wins else "-"
-        rows.append([pct(s), wins, usd(PRICES[wins - 1]), usd(cost), usd(cost / wins), add])
+        rows.append([pct(s), wins, usd(PRICES[wins - 1]), usd(cost), usd(cost / wins), add, "yes" if PRICES[wins - 1] <= CPC_LIMIT + 1e-9 else "no"])
         prev_cost, prev_wins = cost, wins
     reach = sum(1 for p in PRICES if p <= CPC_LIMIT + 1e-9)
     return "\n".join([
         f"Inputs: ten auctions in which the price needed to win is {', '.join(usd(p) for p in PRICES)} (illustrative input, not a benchmark), and a cap on the bid of {usd(CPC_LIMIT)}. To show in a share s of the auctions the bid must reach the price of the auction at that rank; the spend assumes each won auction costs its own price, which is our simplification and not a stated Google rule.", "",
-        table(["Target share", "Auctions to win", "Bid needed", "Spend", "Average price per win", "Average price of the wins added since the row above"], rows), "",
+        table(["Target share", "Auctions to win", "Bid needed", "Spend", "Average price per win", "Average price of the wins added since the row above", "Reachable under the cap?"], rows), "",
         f"- With the cap at {usd(CPC_LIMIT)} the highest share reachable is {reach} of {n}, {pct(reach / n)}, so a target above that cannot be met, as Google warns for a bid limit set too low.",
         "- The price of each extra share point rises as the share nears 100%, because the last auctions are the dearest.",
     ])

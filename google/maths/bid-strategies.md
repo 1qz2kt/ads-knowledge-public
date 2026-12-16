@@ -8,7 +8,7 @@ This page takes the seven bid strategies a beginner meets in Google Ads, Maximiz
 
 **The names, exactly as the facts say `[M]`.**
 - From June 2026 Google Ads shows Target CPA and Target ROAS as standalone options, separate from "Maximize conversions" and "Maximize conversion value" (F1). "Maximize conversions with a Target CPA" and "Target CPA" are the same strategy, and so are "Maximize conversion value with a Target ROAS" and "Target ROAS"; Google calls the change a visual label change, and the API, Google Ads Editor and mobile app show the new names later, so both names appear for a while (F3).
-- No change in naming or behaviour is planned for Maximize conversions and Maximize conversion value when used without a target (F2). Google says the relabelling needs no action in your account (F96).
+- No change in naming or behaviour is planned for Maximize conversions and Maximize conversion value when used without a target (F2). Google's page on Smart Bidding (answer 7065882) says the relabelling needs no action in your account (F96).
 - This page uses the new names. "Target CPA" below means Maximize conversions with a target CPA, and "Target ROAS" means Maximize conversion value with a target ROAS (F39).
 - **Enhanced CPC:** it ended for Search and Display campaigns effective the week of March 31, 2025, and campaigns not migrated before then now effectively use Manual CPC (F72, F73). The help page for hotel campaigns still describes Enhanced CPC as a setting for hotel campaigns with a Manual CPC or CPC% strategy (F13), and the same page says that starting Q4 2026 Hotel campaigns will migrate to new Search campaigns for Travel (F15), where Enhanced CPC is not available (F75, F76). The pages read do not say when any one account migrates, so check your own account.
 - Target CPC exists only for Demand Gen campaigns (F97) and is outside the seven.
@@ -89,7 +89,7 @@ The WINE 2019 paper solves this with linear programming duality and obtains one 
 
 Three things follow, and the paper states the first two `[E]`:
 1. The bid is proportional to `v`. A click twice as likely to convert gets twice the bid.
-2. Bidding this way is optimal if and only if the auction is truthful, and it comes within the value of a small number of auctions of the best possible choice, `2|C|` for `|C|` constraints (F24). The survey adds that for auctions that are not truthful the formula is not optimal (F29). Google does not say which of its auctions meet the paper's definition of truthful, so the match with Google Ads is not shown.
+2. Bidding this way is optimal if and only if the auction is truthful, and, by Theorem 1 of the paper (page 23), it comes within the value of `2|C|` auctions of the best possible choice, for `|C|` constraints (F24). The survey adds that for auctions that are not truthful the formula is not optimal (F29). Google does not say which of its auctions meet the paper's definition of truthful, so the match with Google Ads is not shown.
 3. In practice the dual variables are estimated from past data with machine learning and updated by control loops (F29). That fits Google's statement that bids are set from historical information and auction-time signals (F4), but Google does not say it works this way `[I]`.
 
 The paper's bid wins an auction when it reaches the price, `b ≥ p`, which is the same as `p ÷ v ≤ k` with `k = (1 + α_T · T) ÷ (α_T + α_B)` `[I]`. So **every strategy below is a rule for choosing one number k**, and the choice of k decides which auctions are won `[I]`. The toy week below has eight auctions with illustrative inputs.
@@ -163,7 +163,7 @@ Sources: F17, F26, F28, F32, F34, F35, F38, F41, F54, F94
 
 **Formula `[I]`.** Maximise the conversions subject to total spend ≤ `T` × total conversions (and the budget). The bid is `v · (1 + α_T · T) ÷ (α_T + α_B)` `[E]` (F24, F28). If only the target binds (`α_B = 0`) this is `v · (T + 1 ÷ α_T)`, which is **at least** `T · v` and grows as the target loosens. Once the budget also binds, the denominator grows and the multiplier can fall below `T` `[I]`.
 
-**Marginal against average `[I]`.** The strategy keeps adding auctions until the running average cost per conversion reaches `T`. Each added auction costs more than the last, so the auction at the margin costs more than `T` while the average stays at or below it. Example 5 shows it, and shows that the shortcut "bid = target × chance of converting" understates the multiplier. Module 04 gives that shortcut as a simplification of our own, not Google's formula, and the page now says it is the lower bound.
+**Marginal against average `[I]`.** The strategy keeps adding auctions until the running average cost per conversion reaches `T`. Each added auction costs more than the last, so the auction at the margin costs more than `T` while the average stays at or below it. Example 5 shows it, and shows that the shortcut "bid = target × chance of converting" understates the multiplier. Module 04 gives that shortcut as a simplification of our own, not Google's formula, and the page now calls it a lower bound when only the target binds; when the budget binds first the bid can be lower (section 4.6).
 
 **What limits it `[M]`.** Two things can stop it, and they are different. The **target** stops it when the average would pass `T` (target-limited; budget may go unspent). The **budget** stops it when money runs out first (budget-limited; the average ends below `T`). Google says a target set too low may forgo clicks that could convert, resulting in fewer total conversions (F49), actual CPA can differ from the target because of factors outside Google's control and because the actual conversion rate can differ from the predicted one (F5), and that you should compare actual CPA with the average target CPA, which includes device adjustments and past changes (F8).
 
@@ -188,8 +188,8 @@ Inputs: the eight auctions and a target CPA of $20 (illustrative input, not a be
 - Result: A, B, C, D, E are won, for $5.90 and 0.30 conversions, an average of $19.67. The last auction won (E) costs $40.00 per conversion on its own, 2.00 times the target.
 - To win through E and lose F, the bid multiplier k must be at least $40.00 and below $50.00 per unit of conversion chance, which is 2.00 to 2.50 times the target.
 - The shortcut "bid = target × chance of converting" is k = $20. It wins only A, B, C: $3.20 for 0.23 conversions, an average of $13.91, which leaves the target's room unused.
-- Compare Maximize conversions on a budget of $9: it wins A, B, C, D, E, F, G for $8.40 and 0.34 conversions, an average of $24.71. Against the target run it buys 0.04 more conversions for $2.50 more, which is $62.50 per added conversion.
-- Add a budget of $5 to the $20 target: the budget stops the run after D, at $4.70 for 0.27 conversions, an average of $17.41. The budget binds first, and the target's room goes unused.
+- Compare Maximize conversions on a budget of $9 (illustrative input, not a benchmark): it wins A, B, C, D, E, F, G for $8.40 and 0.34 conversions, an average of $24.71. Against the target run it buys 0.04 more conversions for $2.50 more, which is $62.50 per added conversion.
+- Add a budget of $5 (illustrative input, not a benchmark) to the $20 target: the budget stops the run after D, at $4.70 for 0.27 conversions, an average of $17.41. The budget binds first, and the target's room goes unused.
 <!-- /example:tcpa -->
 
 Sources: F4, F5, F8, F24, F28, F49
@@ -200,7 +200,7 @@ Sources: F4, F5, F8, F24, F28, F49
 
 **What limits it `[M]`.** The target and the budget, as above. A target ROAS set too high may limit traffic and total conversion value (F45). Bid limits are not recommended because they restrict the AI (F46). Google's example of the percentage: $5 of sales for each $1 of spend is a target ROAS of 500% (F44).
 
-**Trade-off `[I]`.** You hold the average return and give up the value that would have come at a lower return. A target ROAS is not a minimum for each sale: the last purchases made return less than the target while the average does not (Example 4).
+**Trade-off `[I]`.** You hold the average return and give up the value that would have come at a lower return. A target ROAS is not a minimum for each sale: the last purchases made return less than the target while the average does not (Example 6).
 
 **Example 6, Target ROAS on the toy auctions.**
 
@@ -221,7 +221,7 @@ Inputs: the eight auctions and a target ROAS of 300%, which is the ratio 3.0 (il
 - Result: C, E, A, B, G are won, for $5.90 of spend and $18.90 of expected value, 3.20 per dollar. The last auction won (G) returns only 1.20 per dollar on its own, below the target of 3.0.
 - With a bid of k times the expected value of the click, winning through G and losing D needs k at least 0.8333 and below 1.8750; the shortcut "bid = value ÷ target" is k = 0.3333.
 - The shortcut wins only C, E: $2.20 of spend for $13.50 of expected value, so it also leaves the target's room unused.
-- The module's shortcut example: a click expected to bring $60 under a 400% target gives $15.00, and one expected to bring $10 gives $2.50; in the theory's bid formula the bid is never below these.
+- The module's shortcut example (its own illustrative input, not a benchmark): a click expected to bring $60 under a 400% target gives $15.00, and one expected to bring $10 gives $2.50; when only the target limits spending, the bid in the theory's formula is not below these.
 <!-- /example:troas -->
 
 Sources: F18, F24, F39, F43 to F46
@@ -236,7 +236,7 @@ With two limits, three cases exist `[I]`:
 | Target tight, budget large | Target (`α_T > 0`, `α_B = 0`) | Spend below the budget; actual CPA or ROAS equals the target |
 | Both bind | Both | Spend equals the budget and the average equals the target |
 
-Google states a change that touches the first case. Since 17 August 2026, campaigns that are limited by budget and use a target-based strategy, which are Target CPA and Target ROAS in most campaign types and Target CPC for Demand Gen, are optimised more consistently toward the target, including when you change the budget (F89, F91). Google's reason is that budget-constrained campaigns could beat their stated targets, which was confusing and gave unpredictable results when budgets were adjusted (F98). Google adds that the change is a bidding change and not an auction change (F92), does not directly increase spend (F99), leaves campaigns not limited by budget as they were (F93), and does not affect Manual CPC or Target impression share (F90). That last point fits the model: those two have no average-cost target to hold `[I]`. Google also says that Maximize conversions and Maximize conversion value, with no target, spend the full budget, so CPA or ROAS moves with the budget (F94).
+Google states a change that touches the first case. Since 17 August 2026, campaigns that are limited by budget and use a target-based strategy, which are Target CPA and Target ROAS in most campaign types and Target CPC for Demand Gen, are optimised more consistently toward the target, including when you change the budget (F89, F91). The change covers Search, Shopping, Performance Max, Demand Gen and Travel (F102); App campaigns and video reach and video view campaigns keep the previous behaviour, and Hotel and Display campaigns already had the new behaviour (F100, F101). Google's reason is that budget-constrained campaigns could beat their stated targets, which was confusing and gave unpredictable results when budgets were adjusted (F98). Google adds that the change is a bidding change and not an auction change (F92), does not directly increase spend (F99), leaves campaigns not limited by budget as they were (F93), and does not affect Manual CPC or Target impression share (F90). That last point fits the model: those two have no average-cost target to hold `[I]`. Google also says that Maximize conversions and Maximize conversion value, with no target, spend the full budget, so CPA or ROAS moves with the budget (F94).
 
 **Not stated:** how the system bids differently, and how fast a campaign moves toward the target. Our table above is a way to think about the cases; it is not Google's description of the change `[I]`.
 
@@ -249,7 +249,7 @@ Inputs: the figures in Google's example for the 17 August 2026 change, a target 
 - Google says the campaign now delivers closer to $10; setting the target to $5 keeps performance near $5, and a target of $7 is 1.40 times the recent actual.
 <!-- /example:limited-by-budget -->
 
-Sources: F11, F31, F89 to F94, F98, F99
+Sources: F11, F31, F89 to F94, F98 to F102
 
 ### 4.7 Target impression share: a share, not a value
 
@@ -266,12 +266,12 @@ Sources: F11, F31, F89 to F94, F98, F99
 <!-- example:impression-share -->
 Inputs: ten auctions in which the price needed to win is $0.20, $0.35, $0.50, $0.60, $0.80, $1.00, $1.20, $1.50, $2.00, $3.50 (illustrative input, not a benchmark), and a cap on the bid of $1.00. To show in a share s of the auctions the bid must reach the price of the auction at that rank; the spend assumes each won auction costs its own price, which is our simplification and not a stated Google rule.
 
-| Target share | Auctions to win | Bid needed | Spend | Average price per win | Average price of the wins added since the row above |
-|---|---|---|---|---|---|
-| 50% | 5 | $0.80 | $2.45 | $0.49 | $0.49 |
-| 65% | 7 | $1.20 | $4.65 | $0.66 | $1.10 |
-| 80% | 8 | $1.50 | $6.15 | $0.77 | $1.50 |
-| 100% | 10 | $3.50 | $11.65 | $1.17 | $2.75 |
+| Target share | Auctions to win | Bid needed | Spend | Average price per win | Average price of the wins added since the row above | Reachable under the cap? |
+|---|---|---|---|---|---|---|
+| 50% | 5 | $0.80 | $2.45 | $0.49 | $0.49 | yes |
+| 65% | 7 | $1.20 | $4.65 | $0.66 | $1.10 | no |
+| 80% | 8 | $1.50 | $6.15 | $0.77 | $1.50 | no |
+| 100% | 10 | $3.50 | $11.65 | $1.17 | $2.75 | no |
 
 - With the cap at $1.00 the highest share reachable is 6 of 10, 60%, so a target above that cannot be met, as Google warns for a bid limit set too low.
 - The price of each extra share point rises as the share nears 100%, because the last auctions are the dearest.
@@ -406,4 +406,4 @@ Research read in full for this page, tagged `[E]` because the authors are at Goo
 
 A note on the survey: in its section 2.1 it writes the return-on-spend constraint with the value on the larger side, and in section 3.1 it uses the same symbol τ for a target cost per unit of value. This page uses its own symbol `T`, defined in section 3, and the WINE 2019 paper's form of the Target CPA constraint, so the two usages cannot be confused.
 
-Sources: F1 to F99
+Sources: F1 to F102

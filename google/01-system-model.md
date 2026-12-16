@@ -183,7 +183,7 @@ Why the system works this way: the auction (2.1) charges each winner the least n
 
 **Worked example of rounding and averaging** [I]. If the auction's computed requirement for a click were $1.231 (an invented number), the charge would round up to $1.24 [M] [I]. Average CPC is total cost divided by clicks: two clicks costing $0.20 and $0.40 give an average CPC of $0.30 [M]. Suppose a keyword has a $2.00 max CPC. Each click then costs $2.00 or less, never more [M].
 
-**When the ceiling can be exceeded.** Without automated bidding, a click is never charged above your max CPC, regardless of ad quality, unless you use automated bidding tools [M]. Actual bids can exceed the max CPC when using Enhanced CPC (an automated adjustment), manual bidding for Search Partners, or bid adjustments [M]. Enhanced CPC ended for Search and Display campaigns in the week of 31 March 2025 [M]; hotel campaigns still have it [M]. Actual CPC on the Display Network can differ from the general auction description [M].
+**When the ceiling can be exceeded.** Without automated bidding, a click is never charged above your max CPC, regardless of ad quality, unless you use automated bidding tools [M]. Actual bids can exceed the max CPC when using Enhanced CPC (an automated adjustment), manual bidding for Search Partners, or bid adjustments [M]. Enhanced CPC ended for Search and Display campaigns in the week of 31 March 2025 [M]; the hotel campaigns help page still describes it for hotel campaigns on Manual CPC or CPC%, and says Hotel campaigns migrate to Search campaigns for Travel from Q4 2026 [M]. Actual CPC on the Display Network can differ from the general auction description [M].
 
 **Where a lower bid leads.** The help pages give one example: an 18% bid decrease cut average CPC by 50% but clicks by only 10% [M]. This shows the relationship between bid, price and volume is not proportional, but the page's own numbers are one example, not a rule [I].
 
@@ -224,7 +224,7 @@ Charging has two parts: when cost accrues (each click) and when your payment met
 - Comparing the first hours of "today" in reports: clicks and impressions upload at different rates, so the Today range can mislead [M].
 - Setting Target CPA or ROAS with no regard to history: adjusting targets to within 15% of actual historical performance is advised when they are too tight [M]. For Target CPA campaigns, cost per conversion is a better performance indicator than cost per click and impressions [M].
 
-Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824, F826, F827, F828, F830, F831, F834
+Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824, F826, F827, F828, F830, F831, F834, F846, F847
 
 ### 2.4 Daily budget and overdelivery
 
@@ -628,7 +628,7 @@ Sources: F564, F574, F683
    **Answer:** Expected CTR (improve ad text and calls to action), ad relevance (make the ad match the keyword better) and landing page experience (improve the landing page).
 
 4. A keyword has a max CPC of $2.00. Can a click cost more than that, and what usually decides what you pay?
-   **Answer:** Without automated bidding tools a click is never charged above your max CPC. You usually pay less, the least needed to clear the thresholds and beat the advertiser just below, rounded up to the nearest billable unit. The listed exceptions are Enhanced CPC (ended for Search and Display in March 2025; hotel campaigns still have it), search-partner manual bidding and bid adjustments.
+   **Answer:** Without automated bidding tools a click is never charged above your max CPC. You usually pay less, the least needed to clear the thresholds and beat the advertiser just below, rounded up to the nearest billable unit. The listed exceptions are Enhanced CPC (ended for Search and Display in March 2025; the hotel campaigns help page still describes it for Manual CPC or CPC% hotel campaigns and announces their move to Search campaigns for Travel from Q4 2026), search-partner manual bidding and bid adjustments.
 
 5. A campaign has a $10 average daily budget and spends $20 on one day. Is that an error? What is the most you can be charged in a 30.4-day month?
    **Answer:** It is not an error, because the daily budget is an average and a day may reach 2 times the budget (overdelivery). The monthly limit is $10 x 30.4 = $304; any served cost above it is credited, not billed. If an ad schedule left 15 or fewer active days, the most would be $10 x 2 x that number of days [I].
@@ -663,6 +663,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-05 review: the lines saying Enhanced CPC remains for hotel campaigns now say what Google's hotel page says: it describes Enhanced CPC for hotel campaigns on Manual CPC or CPC%, and announces their migration to Search campaigns for Travel from Q4 2026, where it is not available. Matches module 04 section 2.6 | 2.3, 6 |
 | 2026-12-17 | Card G-05: the simulators section covered only the bid simulators and listed the conditions where they do not work without one Google gives: a campaign that reached or nearly reached its average daily budget in the last 7 days may get no estimate. Added the Smart Bidding simulators (targets and budgets), Google's advice to use the Target CPA and Target ROAS simulators, and that active bid adjustments are taken into account | 2.7 |
 | 2026-12-17 | Card G-04: the table of learning durations listed the 7-day Learning label, convergence, evaluation and experiment times but not the initial learning period that Google gives by conversion volume (up to 4 weeks below 30 conversions, down to 2 weeks at 100 and 500). Added as a row, and the G-04 maths page explains the statistics | 2.5 |
 | 2026-12-17 | Said no single page lists the six Ad Rank factors. The About Ad Rank page does; the module now lists them | 2.1 |
