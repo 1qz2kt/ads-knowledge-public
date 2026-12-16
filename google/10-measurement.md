@@ -669,7 +669,7 @@ Sources: F551–F554, F669–F671, F728
 #### Conversion modeling
 | Who and when | What they found or do | Conditions | How it relates to the official rules |
 |---|---|---|---|
-| Same blog, date not stated | Modeled conversions need properly implemented Consent Mode V2 plus at least 700 ad clicks per week per country and domain [P] | Author-stated threshold; EEA and UK; flagged to verify against platform documentation | A platform page states that consent mode conversion modeling needs a threshold of 700 ad clicks over a 7 day period, per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)); the platform also says advanced consent mode gives better modeling |
+| Same blog, date not stated | Modeled conversions need properly implemented Consent Mode V2 plus at least 700 ad clicks per week per country and domain [P] | Author-stated threshold; EEA and UK; the blog flagged it for checking, and Google's page, in the next column, gives the click figure | A platform page states that consent mode conversion modeling needs a threshold of 700 ad clicks over a 7 day period, per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)); the platform also says advanced consent mode gives better modeling |
 | Same blog | Modeled conversions can recover 10 to 20% or more of conversions for accounts with EEA or UK traffic [P] | No sample given | No official page covers it |
 
 Sources: F715, F716
@@ -833,4 +833,4 @@ What changed in this module after its first check, newest first.
 | 2026-12-16 | Numbers 2.9 and 2.10 each appeared twice. 2.9 is now one sub-section: the first copy, then the second. 2.10 keeps the first copy; the second copy's statement that no source describes Meridian or its calibration contradicted it and is removed | 2.9, 2.10 |
 | 2026-12-16 | Gave the Demand Gen view-through optimisation default as off in one place and on in another. The two help pages disagree, and both readings are now stated in both places | 2.2, 2.9 |
 | 2026-12-16 | Two unknowns about Meridian are now one, matching what section 2.10 says | 5 |
-| 2026-12-16 | Called the 700-click modelling figure a practitioner claim. Google states it | 5 |
+| 2026-12-16 | Called the 700-click modelling figure a practitioner claim and left it to be checked. Google states it | 4, 5 |

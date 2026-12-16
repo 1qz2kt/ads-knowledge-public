@@ -1,6 +1,6 @@
 # 01 — System model
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (3 statements updated from Google pages; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC brought up to date; see section 8)
 
 **Where this sits:** This is the second module in the chain. It builds on the account basics in module 00 and explains the machinery (auction, quality, price, budget, learning) that the structure, bidding, audience, creative and diagnostics modules all rely on.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -203,7 +203,7 @@ For ad inventory sold through Google Ad Manager, if Google Ads wins the auction,
 Google Ads does not charge for more than 2 clicks per ad impression [M]. Invalid clicks from robots or automated tools are filtered out and not charged [M]. If you suspect they are not filtered, you can exclude specific IP addresses, or report concerns through the Click Quality Form [M].
 
 #### The monthly charging limit
-Spend per day can vary, so the system also needs a ceiling on a whole month. The [**monthly charging limit**](14-glossary.md#monthly-charging-limit) for a campaign equals the average daily budget multiplied by 30.4, the average number of days in a month [M]. Daily spend can vary, but you will not pay more than this limit [M].
+Spend per day can vary, so the system also needs a ceiling on a whole month. The [**monthly charging limit**](14-glossary.md#monthly-charging-limit) for a campaign equals the average daily budget multiplied by 30.4, the average number of days in a month [M]. Daily spend can vary, but you will not pay more than this limit [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing tries to spend up to that monthly figure even though the campaign runs on fewer days [M].
 
 **Worked example.** A $10 average daily budget all month gives a maximum monthly charge of $304 [M]. A $25 budget gives $25 × 30.4 = $760 [I].
 
@@ -224,7 +224,7 @@ Charging has two parts: when cost accrues (each click) and when your payment met
 - Comparing the first hours of "today" in reports: clicks and impressions upload at different rates, so the Today range can mislead [M].
 - Setting Target CPA or ROAS with no regard to history: adjusting targets to within 15% of actual historical performance is advised when they are too tight [M]. For Target CPA campaigns, cost per conversion is a better performance indicator than cost per click and impressions [M].
 
-Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824
+Sources: F9, F59, F65, F77, F79, F89, F198, F200, F230, F231–F233, F236–F244, F250, F252, F255–F257, F262–F266, F267–F269, F274, F276–F277, F281, F282–F286, F290–F293, F298, F300, F304, F305, F368–F371, F287–F289, F332, F35–F37, F36, F245, F246, F6, F7, F228, F128, F60–F64, F272, F249, F377, F342, F369, F266, F823, F824, F826, F827, F828
 
 ### 2.4 Daily budget and overdelivery
 
@@ -290,7 +290,7 @@ The [**learning period**](14-glossary.md#learning-period) is the time after a si
 
 With past conversion data in the account, Smart Bidding does not start from scratch when a strategy is switched [M], and a new experiment builds initial bidding models from similar past campaigns [M]. All Maximize conversions bid strategies have a learning period while models adjust to accumulating data [M].
 
-From August 17, 2026, Google updates its bidding systems for campaigns limited by budget [M] ([source](https://support.google.com/google-ads/answer/12266223?hl=en)); a page says the aim is more consistent and predictable performance, and another says the update targets target-based bid strategy campaigns limited by budget, so Smart Bidding Exploration is generally not affected [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)); no page found gives further details.
+Since 17 August 2026, Google's bidding systems have treated campaigns limited by budget differently [M] ([source](https://support.google.com/google-ads/answer/12266223?hl=en)). Those that use a target-based bid strategy now stay closer to the target, Google changes no budget or target for you, and the rollout finished on 27 August 2026 [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)). Smart Bidding Exploration is generally not affected [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)).
 
 #### How long things take (different clocks)
 The pages use several durations for different things. They are not contradictory; they measure different processes [I].
@@ -318,7 +318,7 @@ Another help page describes a beta test of a feature it calls iCVR as 5 weeks, w
 - Expecting a budget or target change to reset learning: the pages say they do not (the differing practitioner view is in Hypotheses) [M].
 - Judging results in the first days: performance can take up to 1 to 2 conversion cycles to stabilize [M].
 
-Sources: F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420
+Sources: F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420, F822, F825
 
 ### 2.6 Impression share and auction insights
 
@@ -626,7 +626,7 @@ Sources: F564, F574, F683
    **Answer:** Without automated bidding tools a click is never charged above your max CPC. You usually pay less, the least needed to clear the thresholds and beat the advertiser just below, rounded up to the nearest billable unit. The listed exceptions are Enhanced CPC (ended for Search and Display in March 2025; hotel campaigns still have it), search-partner manual bidding and bid adjustments.
 
 5. A campaign has a $10 average daily budget and spends $20 on one day. Is that an error? What is the most you can be charged in a 30.4-day month?
-   **Answer:** It is not an error, because the daily budget is an average and a day may reach 2 times the budget (overdelivery). The monthly limit is $10 x 30.4 = $304; any served cost above it is credited, not billed.
+   **Answer:** It is not an error, because the daily budget is an average and a day may reach 2 times the budget (overdelivery). The monthly limit is $10 x 30.4 = $304; any served cost above it is credited, not billed. If an ad schedule left 15 or fewer active days, the most would be $10 x 2 x that number of days [I].
 
 6. You change Target ROAS from 500% to 400%. Does that put the campaign into Learning status?
    **Answer:** No. The pages say changes to budgets, targets, creatives or targeting take effect in the next auction and do not trigger Learning. Triggers include a newly created or reactivated strategy, adding or removing campaigns, ad groups or keywords from a strategy, significantly changing the optimized conversion goals, and major structural changes.
@@ -658,6 +658,8 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-16 | Section 2.5 still gave the August 2026 bidding change as starting and said no further details were found. It now says what changed and when the rollout finished | 2.5 |
+| 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly charging limit | 2.3, 6 |
 | 2026-12-16 | Said no page found explains the monthly limit after a mid-month budget change. Google's pages do: what is already spent plus the new daily budget times the calendar days left | 2.4, 4, 5 |
 | 2026-12-16 | Said the pages found did not describe the 17 August 2026 bidding change. Budget-limited campaigns with target strategies now stay closer to their target; the rollout finished on 27 August 2026 | 2.4, 5 |
 | 2026-12-16 | Added that Enhanced CPC, named as a way a bid can exceed the maximum, ended for Search and Display in March 2025 and remains for hotel campaigns | 2.3, 6 |

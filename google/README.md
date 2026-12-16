@@ -55,7 +55,7 @@ Read the modules in the order below. The teaching modules come to about 462,000 
 5. **What is not known**: open questions and pages that disagree.
 6. **Check yourself**: a short quiz.
 7. **Connects to**: the modules this one depends on and feeds.
-8. **Changelog**: in modules corrected since first publication.
+8. **Changelog**: in modules corrected since first publication. Modules 15 and 16 are built differently, so theirs is section 7 in 15 and unnumbered in 16.
 
 <a id="evidence-tags"></a>
 Tags on every claim:
@@ -63,7 +63,7 @@ Tags on every claim:
 | Tag | Meaning |
 |---|---|
 | [M] | Google's own help pages, policies, developer docs or announcements |
-| [E] | Google's own engineering or research work: engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see |
+| [E] | Google's own engineering or research work: engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see. How-to videos that Google publishes as help content are [M] |
 | [P] | Practitioners: agencies, tool makers, trade press (with sample and method where given) |
 | [S] | Creator videos (read through NotebookLM): a hypothesis to test, not a rule |
 | [A] | An answer from the platform's AI advisor: a lead, checked against [M] where possible |

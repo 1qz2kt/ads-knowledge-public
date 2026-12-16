@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (one sub-section moved; Enhanced CPC, the August 2026 change and stale unknowns corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (one sub-section moved; Enhanced CPC, the August 2026 change, ad-schedule pacing and stale unknowns corrected; see section 8)
 
 **Where this sits:** This module comes after the machinery (01), the signals (02) and the campaign structure (03). It turns them into decisions: how much to pay, how much to spend, and how to protect what the system has learned.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -338,7 +338,7 @@ Where it appears: in the campaign settings, under Bidding, you select "Automatic
 Sources: F536, F572, F661, F679, F552, F553, F554, F636, F670, F683, F602, F668, F669, F672, F673, F652
 
 #### Which conversions the target counts
-Smart Bidding, including Target CPA, optimizes only toward the actions reported in the Conversions column [M]. Under Target CPA (and Maximize conversions and Enhanced CPC) on Search and Demand Gen, every counted conversion action is weighted equally, so any conversion values you report are not used for bidding [M]. The page still names Enhanced CPC, which has since ended for Search campaigns (section 2.6) [M]. This has four consequences.
+Smart Bidding, including Target CPA, optimizes only toward the actions reported in the Conversions column [M]. Under Target CPA (and Maximize conversions and Enhanced CPC) on Search and Demand Gen, every counted conversion action is weighted equally, so any conversion values you report are not used for bidding [M]. The page still names Enhanced CPC, which has since ended for Search and Display campaigns (section 2.6) [M]. This has four consequences.
 - If some conversions are worth much more than others and you do not report values, the help pages suggest Target CPA with ad groups segmented by the more valuable conversions [M].
 - Early-funnel actions you only want to watch should be tracked in conversion goals that are not used for optimization, so they stay secondary; adding them there changes "All conversions" but not "Conversions" [M].
 - Bidding toward several funnel stages inside one Target CPA strategy can be duplicative and perform poorly [M].
@@ -1004,7 +1004,7 @@ Sources: F1780, F1788, F1791, F1793–F1795, F1814, F1815, F1850, F1858–F1860
 The number you type into the **Average daily budget** field is not a ceiling for any single day. Google's help pages describe two ceilings built from it [M]:
 
 - **Daily spending limit** = average daily budget × 2 for most campaigns. This is the most a campaign can be billed on one day [M].
-- **Monthly spending limit** = average daily budget × 30.4 for most campaigns. 30.4 is the average number of days in a month, so the average daily budget is also the monthly budget divided by 30.4 [M].
+- **Monthly spending limit** = average daily budget × 30.4 for most campaigns. 30.4 is the average number of days in a month, so the average daily budget is also the monthly budget divided by 30.4 [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing tries to spend up to that monthly figure even though the campaign runs on fewer days [M].
 
 Worked example, from the platform's own illustration: an average daily budget of $100 gives a starting monthly budget of $3,040 ($100 × 30.4) [M]. Going the other way, a monthly budget of $1,000 is an average daily budget of about $32.89 ($1,000 ÷ 30.4), so the daily spending limit is about $65.79 [I].
 
@@ -1014,11 +1014,11 @@ What is billed when the limit bites: if served costs on a day would reach $23 an
 
 Exception: a campaign billed on the **pay for conversions** option (section 2.12) can spend more than 2 times its average daily budget on a day [M].
 
-Sources: F1787–F1792, F1825, F1827, F1860, F1870–F1874, F1881, F1901, F2068
+Sources: F1787–F1792, F1825, F1827, F1860, F1870–F1874, F1881, F1901, F2068, F2286, F2287, F2288
 
 #### Worked week: a $50 daily budget
 
-An advertiser sets an average daily budget of $50. The limits are therefore $100 per day (daily spending limit) and $1,520 per month ($50 × 30.4) [I, from the formulas above].
+An advertiser sets an average daily budget of $50. The limits are therefore $100 per day (daily spending limit) and $1,520 per month ($50 × 30.4) [I, from the formulas above]. This assumes no ad schedule that turns off whole days [I].
 
 | Day | Spend | Comment |
 |---|---|---|
@@ -1218,7 +1218,7 @@ Sources: F1818–F1824, F1950, F1969–F1971, F1974–F1979
 #### Display campaigns and Display Expansion
 
 Standard display campaign is the subtype when creating Display [M]. Display-specific points [M]:
-- Maximum monthly charge = daily budget × 30.4; reporting can take up to 72 hours to appear.
+- Maximum monthly charge = daily budget × 30.4; reporting can take up to 72 hours to appear. With an ad schedule that turns off whole days and leaves 15 or fewer, the most is daily budget × 2 × scheduled days [M].
 - Web placement is a bidding signal available only for Display.
 - Display campaigns use conservative auto-targeting by default.
 - Store visits Smart Bidding in Display is limited to select advertisers.
@@ -1226,7 +1226,7 @@ Standard display campaign is the subtype when creating Display [M]. Display-spec
 
 **Display Expansion** lets a Search campaign also serve on the Display Network. Google says Search campaigns with spare budget and Display Expansion can deliver up to 15% more conversions at similar CPA (a stated outcome, not a guarantee) [M]. It serves on Display only when Google predicts unused Search budget and no other Display or Universal campaign of yours competes for the same impressions [M]. It stays within the overall budget; the Display share is a best-effort percentage of average daily budget, set by account-level defaults or campaign overrides in Channel Prioritization [M]. To keep an existing configuration, set the Display Network to Low priority with a 50% daily budget allocation [M]. Google expects cost per conversion on Display to be similar to Search on average (an expectation, not a guarantee) and recommends Responsive Display Ads [M]. In setup: Networks section, View network settings, Include Google Display Network [M].
 
-Sources: F1808, F1878–F1880, F1912, F1915, F1916, F1927–F1931, F2020, F2048, F2052–F2058, F2081, F1866, F1804
+Sources: F1808, F1878–F1880, F1912, F1915, F1916, F1927–F1931, F2020, F2048, F2052–F2058, F2081, F1866, F1804, F2286, F2288
 
 #### Common mistakes
 
@@ -1536,7 +1536,7 @@ Sources: F2281
    **Answer:** A seasonality adjustment, set before the event, with the dates and a conversion rate adjustment of about +50%. The conversion rate really will change for a short time, so this is not a data problem. It takes a conversion-rate estimate and does not change the budget.
 
 8. An average daily budget of $50 spends $97 on Wednesday. Is something wrong, and what is the most you can be billed in a 30.4-day month?
-   **Answer:** Nothing is wrong. A day can reach 2 times the average, so the daily spending limit is $100. The monthly spending limit is $50 x 30.4 = $1,520, and you are never billed above it.
+   **Answer:** Nothing is wrong. A day can reach 2 times the average, so the daily spending limit is $100. The monthly spending limit is $50 x 30.4 = $1,520, and you are never billed above it. If an ad schedule left 15 or fewer active days, the most would be $50 x 2 x that number of days [I].
 
 9. Most conversions arrive about 10 days after the click. You raised a Target CPA yesterday and CPA looks worse. What should you do?
    **Answer:** Wait. The bidder reacts at once but needs 1 to 2 conversion cycles to reach the new level, and recent days are under-reported while conversions arrive late. Evaluate over 2 conversion cycles or 2 weeks, whichever is longer, and avoid several changes within one cycle.
@@ -1558,6 +1558,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the 30.4 monthly limit | 2.11, 2.12, 6 |
 | 2026-12-16 | Sub-section 2.12 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.12, 5 |
 | 2026-12-16 | Lines that named Enhanced CPC as current now say it ended for Search and Display in March 2025; hotel campaigns still have it | 2.1, 2.3, 2.6 |
 | 2026-12-16 | The rule that lowering a budget stops ads for the rest of that day comes from the pay-for-conversions page, so it is now limited to Display pay for conversions | 2.7 |

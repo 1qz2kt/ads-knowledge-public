@@ -1,6 +1,6 @@
 # 09 — App campaigns
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (5 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (two sub-sections moved; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (5 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (two sub-sections moved, Enhanced CPC marked as ended; see section 8)
 
 **Where this sits:** This module applies the signals, structure and bidding ideas from the earlier modules to one campaign type, the one built to promote a mobile app. It adds what is special about apps: measurement that lives inside the phone, Apple's privacy limits, and links that open a page inside the app.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign types and structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -399,13 +399,13 @@ Further rules:
 - Windows of at least 7 days are recommended [M]. For Search and Display a 30-day default applies if not customised [M].
 - Worked example [I]: with a 7-day window, a conversion 9 days after the click is not recorded [M]. If 75% of conversions happen between day 25 and day 30 after an ad interaction, set a window at least that long [M].
 - A change from 30 days to 10 days applies only to conversions recorded from the day of the change onward [M].
-- Smart Bidding (Target CPA, ECPC, Target ROAS) counts and optimises conversions for any window chosen [M].
+- Smart Bidding (Target CPA, ECPC, Target ROAS) counts and optimises conversions for any window chosen [M]. Enhanced CPC (ECPC) has since ended for Search and Display campaigns [M]; see [module 04](04-bidding-budget.md).
 - Assisted conversions are shown for 30, 60 and 90 days regardless of the setting [M].
 - In-app purchase conversions: one week to 90 days, with 90 days recommended [M].
 - Pre-registration campaigns have an install attribution window of 90 days; attribution sharing settings are under Settings in the Conversions dropdown within Goals [M].
 - Wait for the full conversion window to pass before judging performance [M].
 
-Sources: F429, F363, F362, F372, F366, F130, F367, F131, F455, F368, F132, F453, F454, F369, F365, F371, F204, F364, F205, F370, F405, F166, F140, F141, F359
+Sources: F429, F363, F362, F372, F366, F130, F367, F131, F455, F368, F132, F453, F454, F369, F365, F371, F204, F364, F205, F370, F405, F166, F140, F141, F359, F1131
 
 #### Event details developers must get right
 - session_start is required; it is called when the user opens the app or resumes using it [M]. Google recommends the new app conversion API over the legacy API, which it will eventually deprecate [M].
@@ -1244,4 +1244,5 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-16 | A line on conversion windows named Enhanced CPC as if current. It has ended for Search and Display campaigns | 2.4 |
 | 2026-12-16 | Sub-sections 2.11 and 2.12 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.11, 2.12, 5 |
