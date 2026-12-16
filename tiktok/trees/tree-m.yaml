@@ -68,7 +68,7 @@ nodes:
     title: "What can and cannot be optimized?"
     next: "M4"
     tags: ["M", "I"]
-    refers_to: []
+    refers_to: ["L6"]
     see:
       - module: "08-leads"
         section: "2.7"
@@ -119,10 +119,12 @@ nodes:
         section: "2.8"
       - module: "13-policy-privacy"
         section: "2.8"
+      - module: "17-project-runbook"
+        section: "node 0.4"
     text: |-
       Messaging ads fall under the policies on harmful products, services and behaviors through direct messages, and the advertiser is responsible for legal compliance and disclosures on regulated goods [M] (why: [08-leads, 2.8](08-leads.md), [13-policy-privacy, 2.8](13-policy-privacy.md)).
 
-      **Decisions.** Cleaning company: **no messaging or call campaign in the first three months.** The form already gives the phone number the sales team wants; the budget is 5 × the lead cost, not the 10 × the platform advises ([2.1, node 0.4](#21-tree-0-which-objective-or-campaign-type-which-optimization-event)); the market lists are unclear; and the owner cannot promise a 3-minute reply on every message. Shop and app: **none**; their customers do not need a conversation.
+      **Decisions.** Cleaning company: **no messaging or call campaign in the first three months.** The form already gives the phone number the sales team wants; the budget is 5 × the lead cost, not the 10 × the platform advises ([2.1, node 0.4](17-project-runbook.md#21-tree-0-which-objective-or-campaign-type-which-optimization-event)); the market lists are unclear; and the owner cannot promise a 3-minute reply on every message. Shop and app: **none**; their customers do not need a conversation.
     sources: "F394, F395"
     facts: ["official-5af1fa-9020da", "official-96ff3e-f3896d"]
     facts_not_found: []

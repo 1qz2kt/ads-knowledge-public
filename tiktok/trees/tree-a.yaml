@@ -251,10 +251,10 @@ nodes:
   - id: "A10"
     title: "Decisions summary (app)"
     next: null
-    tags: []
+    tags: ["I"]
     refers_to: []
     see: []
-    text: "Android: Smart+ App, AEO on Start Trial, Target Cost per Result 18 stepping to 12, USD 200 a day. iOS: dedicated campaign (Smart+ App if eligible), AEO on Start Trial or Registration, Maximum Results, USD 300 a day, SKAN 4.0. Both: one ad group, 5 videos, broad, 7-day click and 1-day view."
+    text: "A summary of the decisions in A2 to A9, with no new claim [I]. Android: Smart+ App, AEO on Start Trial, Target Cost per Result 18 stepping to 12, USD 200 a day. iOS: dedicated campaign (Smart+ App if eligible), AEO on Start Trial or Registration, Maximum Results, USD 300 a day, SKAN 4.0. Both: one ad group, 5 videos, broad, 7-day click and 1-day view."
     sources: ""
     facts: []
     facts_not_found: []

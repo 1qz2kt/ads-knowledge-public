@@ -133,7 +133,7 @@ nodes:
     title: "What is the optimization goal?"
     next: "L6"
     tags: ["M"]
-    refers_to: []
+    refers_to: ["L6"]
     see:
       - module: "03-campaign-structure"
         section: "2.1"
