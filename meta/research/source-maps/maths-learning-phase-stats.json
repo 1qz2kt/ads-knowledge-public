@@ -242,24 +242,24 @@
  "F41": {
   "fid": "m04-20261215-18",
   "url": "https://arxiv.org/abs/0710.2024",
-  "tier": "T",
+  "tier": "K",
   "src": "reference"
  },
  "F42": {
   "fid": "m04-20261215-19",
-  "url": "https://en.wikipedia.org/wiki/Jensen%27s_inequality",
+  "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
   "tier": "T",
   "src": "reference"
  },
  "F43": {
   "fid": "m04-20261215-20",
-  "url": "https://en.wikipedia.org/wiki/Mean_squared_error",
+  "url": "https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf",
   "tier": "T",
   "src": "reference"
  },
  "F44": {
   "fid": "m04-20261215-21",
-  "url": "https://en.wikipedia.org/wiki/Overdispersion; https://en.wikipedia.org/wiki/Poisson_distribution",
+  "url": "https://bookdown.org/roback/bookdown-BeyondMLR/ch-poissonreg.html",
   "tier": "T",
   "src": "reference"
  },
