@@ -49,7 +49,7 @@ Read the modules in the order below. The teaching modules come to about 462,000 
 ## 2. How every module is built
 
 1. **The idea in plain words**, with key terms (linked to the glossary).
-2. **Mechanics**: how the platform works, from its own pages, each sub-section ending in a Sources line (F-numbers). Modules 14 to 17 are reference modules and have no Sources lines; 15 and 16 link their sources in the text.
+2. **Mechanics**: how the platform works, from its own pages, each sub-section ending in a Sources line (F-numbers). Modules 14, 15 and 16 are reference modules and have no Sources lines; 15 and 16 link their sources in the text. Module 17 has them in section 2, with a source map, on every part that rests on a platform fact; its templates and invented-figure tables have none.
 3. **Practitioner evidence**: what agencies, tool makers and trade press report, with their sample and method, and whether it agrees with the platform.
 4. **Field hypotheses (untested)**: claims from creator videos and AI advisors, with a way to test each one.
 5. **What is not known**: open questions and pages that disagree.
