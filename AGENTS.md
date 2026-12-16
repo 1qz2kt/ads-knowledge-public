@@ -8,12 +8,13 @@ The main copy of a free library on how Meta, Google and TikTok advertising work,
 
 ## Answering a question from the library (agents helping someone at work)
 
-1. Stay in one platform folder. Start from its `README.md` and `14-glossary.md`, then read only the modules the question needs. If you cannot see the files, fetch `llms.txt` from the top of the repository first: it lists every module with one line on what it covers and a direct link.
-2. For "which objective, goal, structure or bid strategy" questions on Meta, walk the decision trees in `meta/trees/` (how: `meta/trees/README.md`), node by node, and cite the node with its module section. Answer from the text, and cite **module, section and evidence tag** for every claim, for example "04-bidding-budget §2.2.3 [M]".
-3. Read the tag before relying on a claim: `[M]` platform's own page, `[E]` Meta engineering, `[P]` practitioner, `[S]` social or video, `[A]` platform AI assistant, `[K]` background knowledge, `[T]` cited textbook or peer-reviewed theory, `[I]` our own explanation or arithmetic. `[P]`, `[S]` and `[A]` are leads, not rules.
-4. Give the date: every module states when it was checked, and platforms change often. For a decision that costs money, tell the person to confirm on the platform's current page.
-5. If the library does not answer it, say so. Never fill the gap with a guess presented as a fact. Each module's section 5 lists what is not known.
-6. To check a number, look up the fact behind its `Sources:` line. Every module cites with numbers such as `Sources: F181, F7–F9`, which belong to that module:
+1. For a work question on Meta ("how do I…?", "why did…?"), start with `meta/task-index.md`: find the closest question and open the sections it links to. The index only points the way; answer from the linked text, with the steps below. If no question matches, carry on with step 2.
+2. Stay in one platform folder. Start from its `README.md` and `14-glossary.md`, then read only the modules the question needs. If you cannot see the files, fetch `llms.txt` from the top of the repository first: it lists every module with one line on what it covers and a direct link.
+3. For "which objective, goal, structure or bid strategy" questions on Meta, walk the decision trees in `meta/trees/` (how: `meta/trees/README.md`), node by node, and cite the node with its module section. Answer from the text, and cite **module, section and evidence tag** for every claim, for example "04-bidding-budget §2.2.3 [M]".
+4. Read the tag before relying on a claim: `[M]` platform's own page, `[E]` Meta engineering, `[P]` practitioner, `[S]` social or video, `[A]` platform AI assistant, `[K]` background knowledge, `[T]` cited textbook or peer-reviewed theory, `[I]` our own explanation or arithmetic. `[P]`, `[S]` and `[A]` are leads, not rules.
+5. Give the date: every module states when it was checked, and platforms change often. For a decision that costs money, tell the person to confirm on the platform's current page.
+6. If the library does not answer it, say so. Never fill the gap with a guess presented as a fact. Each module's section 5 lists what is not known.
+7. To check a number, look up the fact behind its `Sources:` line. Every module cites with numbers such as `Sources: F181, F7–F9`, which belong to that module:
    - One number: `python3 research-kit/tools/kb_query.py --facts <platform>/research/facts.jsonl --cite <module> F181` prints the fact (claim, tag, source address, date).
    - Free search: `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl "learning phase 50" --tier M`.
 

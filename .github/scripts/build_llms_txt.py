@@ -3,8 +3,9 @@
   python3 -I .github/scripts/build_llms_txt.py           # rewrite llms.txt from the READMEs and module files
   python3 -I .github/scripts/build_llms_txt.py --check   # exit 1 if llms.txt is out of date (the checks workflow)
 
-A reference page (<platform>/reference/*.md) and a maths page (<platform>/maths/*.md) are listed after the modules with
-their first sentence.
+A platform's task index (<platform>/task-index.md, work questions linked to the pages that answer them) is listed
+under "Start here". A reference page (<platform>/reference/*.md) and a maths page (<platform>/maths/*.md) are listed
+after the modules with their first sentence.
 Each module's line comes from the "What each module is for" table in its platform README; a module missing
 from that table (such as a dated update supplement) gets its own title. Links point at the raw Markdown on main,
 so an agent can fetch any module directly.
@@ -81,6 +82,10 @@ def build():
     lines = [HEAD, "## Start here", "",
              f"- [README]({RAW}README.md): what the repository holds, how to read the evidence tags, how to check a claim",
              f"- [AGENTS.md]({RAW}AGENTS.md): rules for answering from the library and for changing it (people and AI agents)"]
+    for p, name in PLATFORMS:
+        if os.path.exists(os.path.join(ROOT, p, "task-index.md")):
+            lines.append(f"- [{name} task index]({RAW}{p}/task-index.md): for a work question, start here: questions by "
+                         "stage of work, each linked to the section that answers it")
     info = overview()
     for p, name in PLATFORMS:
         covers, checked = info.get(p, ("", ""))

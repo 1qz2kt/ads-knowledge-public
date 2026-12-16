@@ -12,6 +12,7 @@ How to answer from this library:
 
 - [README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/README.md): what the repository holds, how to read the evidence tags, how to check a claim
 - [AGENTS.md](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/AGENTS.md): rules for answering from the library and for changing it (people and AI agents)
+- [Meta task index](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/task-index.md): for a work question, start here: questions by stage of work, each linked to the section that answers it
 - [Meta README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/README.md): reading order and one line per module. Meta (Facebook, Instagram, Messenger, WhatsApp, Threads) across the whole funnel: from awareness to sales, leads and app installs. Checked 1 December 2026, extended 5 December 2026.
 - [Google Ads README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/README.md): reading order and one line per module. Google Ads across the whole funnel (Search, Performance Max, Shopping, YouTube, Demand Gen, App). Checked 5 December 2026 (modules 15–17: 6 December).
 - [TikTok Ads README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/README.md): reading order and one line per module. TikTok Ads across the whole funnel. Checked 5 December 2026 (modules 15–17: 6 December).

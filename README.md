@@ -6,7 +6,7 @@ This repository holds three knowledge bases about paid advertising, written to t
 
 | Folder | What it covers | Size | Checked |
 |---|---|---|---|
-| [`meta/`](meta/README.md) | Meta (Facebook, Instagram, Messenger, WhatsApp, Threads) across the whole funnel: from awareness to sales, leads and app installs | 40 module files (modules 00–17 and 19–27, plus 13 December "update" supplements), about 670,000 words | 1 December 2026, extended 5 December 2026 |
+| [`meta/`](meta/README.md) | Meta (Facebook, Instagram, Messenger, WhatsApp, Threads) across the whole funnel: from awareness to sales, leads and app installs | 27 module files (modules 00–17 and 19–27), about 660,000 words | 1 December 2026, extended 5 December 2026 |
 | [`google/`](google/README.md) | Google Ads across the whole funnel (Search, Performance Max, Shopping, YouTube, Demand Gen, App) | 22 module files, about 494,000 words | 5 December 2026 (modules 15–17: 6 December) |
 | [`tiktok/`](tiktok/README.md) | TikTok Ads across the whole funnel | 24 module files, about 393,000 words | 5 December 2026 (modules 15–17: 6 December) |
 | [`research-kit/`](research-kit/README.md) | The tools, agent instructions and method used to build and refresh the knowledge bases | Python tools, briefs, workflows, tests | — |
@@ -18,6 +18,8 @@ All three knowledge bases were researched and verified between 1 and 5 December 
 1. Pick a platform folder and open its `README.md`. It gives the reading order, a one-line purpose for every module, and how the modules are built.
 2. Read the modules in that order. Every term is explained the first time it appears, and again in the glossary (`14-glossary.md`).
 3. In a hurry? Read only section 1 ("The idea in plain words") of each module first, then come back for the detail.
+
+Have a work question about Meta? Start at the [task index](meta/task-index.md): questions grouped by stage of work, each linked to the part of the library that answers it.
 
 Each module has the same seven sections: the idea in plain words; mechanics (how the platform works, from its own pages); practitioner evidence; field hypotheses (untested); what is not known; check yourself (a quiz); and connects to (related modules).
 

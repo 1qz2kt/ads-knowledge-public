@@ -8,18 +8,18 @@ It is written for a reader who starts with no knowledge of the subject. Every te
 
 ## 1. How to read it
 
-Read the modules in the order below. In all, the teaching modules come to about 310,000 words, so expect to work through them over many sittings. The order follows dependency: each module uses only words and ideas explained in the modules before it.
+Read the modules in the order below. In all, the teaching modules in stages 1 to 6 come to about 460,000 words, so expect to work through them over many sittings. The order follows dependency: each module uses only words and ideas explained in the modules before it.
 
 | Stage | What you learn | Modules, in order | Words |
 |---|---|---|---|
-| 1. Vocabulary | What an account, campaign, ad set and ad are; every core number in Ads Manager; the arithmetic of a target | [00-foundations](00-foundations.md) | 17,000 |
-| 2. Mechanics | How one ad is chosen and priced; how your conversion data reaches Meta; how conversions are credited to ads | [01-system-model](01-system-model.md) → [02-signals](02-signals.md) → [10-measurement](10-measurement.md) | 64,000 |
-| 3. Building campaigns | The settings you choose, in the order you choose them | [03-campaign-structure](03-campaign-structure.md) → [04-bidding-budget](04-bidding-budget.md) → [05-audiences](05-audiences.md) → [06-creative](06-creative.md) | 87,000 |
-| 4. Your kind of business | Read the one that applies first; the other two when needed | [07-catalog-commerce](07-catalog-commerce.md) (shops with a product list) · [08-leads-messaging](08-leads-messaging.md) (forms, calls, chats) · [09-app](09-app.md) (mobile apps) | 51,000 |
-| 5. Rules | What you may send, say and target; how accounts get restricted | [13-policy-privacy](13-policy-privacy.md) | 18,000 |
-| 6. Diagnosis and action | Finding out why results changed; step-by-step procedures; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 76,000 |
-| 7. Practice | The screens, step by step with pictures | [19-ads-manager-visual-guide](19-ads-manager-visual-guide.md) | see file |
-| 8. Whole funnel and updates (December 2026) | Campaigns that buy attention, visits and engagement; where ads appear and how to keep them away from unsuitable content; creators and partnership ads; reporting and brand measurement; account funding, billing and verification; AI clients and the Meta Business Agent; then what changed since 1 December for each module 00–13, and the trade-press reports of the last four weeks | [20-awareness-reach](20-awareness-reach.md) → [21-traffic-engagement](21-traffic-engagement.md) → [22-placements-brand-safety](22-placements-brand-safety.md) → [23-creators-branded-content](23-creators-branded-content.md) → [24-reporting-brand-measurement](24-reporting-brand-measurement.md) → [25-admin-billing](25-admin-billing.md) → [26-ai-tools-automation](26-ai-tools-automation.md); then each module's section 8 changelog, which lists what changed since 1 December (for example [04-bidding-budget](04-bidding-budget.md#8-changelog)); [27-recent-changes](27-recent-changes.md) last | 119,000 new modules + 152,000 supplements |
+| 1. Vocabulary | What an account, campaign, ad set and ad are; every core number in Ads Manager; the arithmetic of a target | [00-foundations](00-foundations.md) | 45,000 |
+| 2. Mechanics | How one ad is chosen and priced; how your conversion data reaches Meta; how conversions are credited to ads | [01-system-model](01-system-model.md) → [02-signals](02-signals.md) → [10-measurement](10-measurement.md) | 94,000 |
+| 3. Building campaigns | The settings you choose, in the order you choose them | [03-campaign-structure](03-campaign-structure.md) → [04-bidding-budget](04-bidding-budget.md) → [05-audiences](05-audiences.md) → [06-creative](06-creative.md) | 125,000 |
+| 4. Your kind of business | Read the one that applies first; the other two when needed | [07-catalog-commerce](07-catalog-commerce.md) (shops with a product list) · [08-leads-messaging](08-leads-messaging.md) (forms, calls, chats) · [09-app](09-app.md) (mobile apps) | 90,000 |
+| 5. Rules | What you may send, say and target; how accounts get restricted | [13-policy-privacy](13-policy-privacy.md) | 27,000 |
+| 6. Diagnosis and action | Finding out why results changed; step-by-step procedures; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 83,000 |
+| 7. Practice | The screens, step by step with pictures | [19-ads-manager-visual-guide](19-ads-manager-visual-guide.md) | 21,000 |
+| 8. Whole funnel and updates (December 2026) | Campaigns that buy attention, visits and engagement; where ads appear and how to keep them away from unsuitable content; creators and partnership ads; reporting and brand measurement; account funding, billing and verification; AI clients and the Meta Business Agent; then what changed since 1 December for each module 00–13, and the trade-press reports of the last four weeks | [20-awareness-reach](20-awareness-reach.md) → [21-traffic-engagement](21-traffic-engagement.md) → [22-placements-brand-safety](22-placements-brand-safety.md) → [23-creators-branded-content](23-creators-branded-content.md) → [24-reporting-brand-measurement](24-reporting-brand-measurement.md) → [25-admin-billing](25-admin-billing.md) → [26-ai-tools-automation](26-ai-tools-automation.md); then each module's section 8 changelog, which lists what changed since 1 December (for example [04-bidding-budget](04-bidding-budget.md#8-changelog)); [27-recent-changes](27-recent-changes.md) last | 133,000 (modules 20–27) |
 | Reference | Look things up; do not read end to end | [14-glossary](14-glossary.md) · [15-sources-changelog](15-sources-changelog.md) · [16-learning-resources](16-learning-resources.md) | — |
 
 Measurement (module 10) comes straight after signals, earlier than its number suggests, because the structure and bidding modules both need the idea of an attribution setting.
@@ -83,7 +83,9 @@ Reference page: [limits and rules](reference/limits.md) lists the numbers Meta s
 
 Reference page: [settings](reference/settings.md) lists the settings in Ads Manager and its tools by level (account, campaign, ad set, ad), with the options, the default where a source states one, and a picture of the screen where there is one.
 
-Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction, pacing and budgets first; more cards follow), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
+Task index: [task-index](task-index.md) lists work questions by stage, each linked to the part of the library that answers it.
+
+Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction and pacing, the learning phase, bid strategies, the ranking stack, attribution, lift tests and media mix modelling), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
 
 ## 2. How every module is laid out
 
@@ -177,4 +179,4 @@ In total about 1,800 distinct pages, videos and posts were read and about 7,860 
 
 - Meta's Marketing API changelog is the most precisely dated record of platform changes. New entries after API v27.0 (4 November 2026) are not reflected in modules 00–19; the December updates folded into modules 00–13, and module 27, cover changes found up to 5 December 2026.
 - `python3 -I ../research-kit/tools/check_kb.py .` (run from this folder) reports the number of claims per tag in each module, any broken link between files, and every `[K]` or `[S]` claim that contains a number.
-- In this shared copy, the `research/` folder holds the evidence the modules cite: one folder per topic (`T00`–`T15`) with a file per kind of source, `research/facts.jsonl` (every recorded fact with its source address, tag and date) and `research/source-maps/` (the per-module fact numbers used by modules 20–27 and the supplements). The working files behind them (written rulings on conflicts, per-module check reports, the process log and the crawled pages) stay in the owner's working copy and are not shared.
+- In this shared copy, the `research/` folder holds the evidence the modules cite: one folder per topic (`T00`–`T15`) with a file per kind of source, `research/facts.jsonl` (every recorded fact with its source address, tag and date) and `research/source-maps/` (the fact numbers used by the modules, the reference pages and the maths pages). The working files behind them (written rulings on conflicts, per-module check reports, the process log and the crawled pages) stay in the owner's working copy and are not shared.
