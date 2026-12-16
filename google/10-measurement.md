@@ -1,6 +1,6 @@
 # 10 — Measurement and attribution
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (duplicate sub-sections merged, 3 statements corrected; see section 8)
 
 **Where this sits:** This module comes after you can set up conversion tracking and choose bidding, and it asks the next question: which of the results you are counting did the ads actually cause. It feeds the diagnostic order in module 11 and the recipes in module 12.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -162,7 +162,7 @@ How it is counted:
 
 Where they show up. Except for Performance Max for store goals, App and Demand Gen campaigns, VTCs are for reporting only and are not in the Conversions column. [M] The primary conversion columns exclude VTCs and their values. [M] A VTC column exists and shows VTCs from both biddable and non-biddable actions. [M]
 
-**VTC optimization** lets chosen campaigns bid on VTCs. It is in Open Beta for all interested advertisers. [M] Enable it by checking Include view-through conversions under the Conversions Optimization dropdown. [M] Rules: it supports only online web conversions from Google Ads and Display & Video 360 Floodlight tracked by Google website tags, and not offline conversions, store visits or Offline Conversion Import. [M] Once enabled, VTCs are counted in the conversion column as biddable conversions and appear under Ad event type as Impression. [M] Longer windows produce a surge in reported primary VTCs, so review VTC windows before turning it on. [M] Impression-based metrics such as EVC and VTC are not exported, so backend systems do not show the added conversions. [M] For Demand Gen, VTC optimization bidding is off by default. [M] App Connect VTCs are reporting only and not biddable on Display channels. [M]
+**VTC optimization** lets chosen campaigns bid on VTCs. It is in Open Beta for all interested advertisers. [M] Enable it by checking Include view-through conversions under the Conversions Optimization dropdown. [M] Rules: it supports only online web conversions from Google Ads and Display & Video 360 Floodlight tracked by Google website tags, and not offline conversions, store visits or Offline Conversion Import. [M] Once enabled, VTCs are counted in the conversion column as biddable conversions and appear under Ad event type as Impression. [M] Longer windows produce a surge in reported primary VTCs, so review VTC windows before turning it on. [M] Impression-based metrics such as EVC and VTC are not exported, so backend systems do not show the added conversions. [M] For Demand Gen the help pages disagree on the default: one says VTC optimization bidding is off by default, and another says newly created Demand Gen campaigns have it on. [M] Check the setting on each campaign. [I] App Connect VTCs are reporting only and not biddable on Display channels. [M]
 
 Worked example using the help pages' base figures of $1000 spend and $100 per conversion. [M] Suppose 8 click conversions: value $800, ROAS 0.8. Add 4 VTCs: value $1,200 (12 conversions), ROAS 1.2. The counts are invented. [I] The ROAS rose because credit was added, not because anything more happened, which is why VTCs should not be treated as proof the ads caused sales (see 2.6).
 
@@ -171,7 +171,7 @@ Common mistakes: counting the VTC column as extra sales; comparing a VTC-optimiz
 #### What counts as a video "view"
 The platform's pages give two answers under different conditions. A view counts after 30 seconds of an in-stream ad (or the full ad if shorter), 10 seconds of in-feed or Shorts autoplay, or a click. The skippable in-stream ads page says cost-per-view billing occurs at 30 seconds or an interaction. [M]
 
-Sources: F53, F55, F72, F85, F119, F124, F127–F130, F133, F139, F144, F145, F151, F156, F157, F158, F168, F178–F191, F194–F204, F208, F210–F214, F218–F221, F228, F230, F231, F233, F234, F244–F251, F253, F254, F263, F265–F268, F306, F337, F351, F390
+Sources: F53, F55, F72, F85, F119, F124, F127–F130, F133, F139, F144, F145, F151, F156, F157, F158, F168, F178–F191, F194–F204, F208, F210–F214, F218–F221, F228, F230, F231, F233, F234, F244–F251, F253, F254, F263, F265–F268, F306, F337, F351, F390, F817
 
 ### 2.3 Attribution reports
 
@@ -536,20 +536,7 @@ This section holds the platform's guidance on what to count; practitioner opinio
 
 Sources: F422, F482, F532, F570, F653, F680, F717–F718, F720–F723, F726–F727, F560, F471, F500, F719
 
-### 2.10 Meridian and marketing mix modelling
-
-A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's marketing mix modelling product ([**Meridian**](14-glossary.md#meridian)); no help page found describes how it works, its inputs or its outputs, so those details are not covered here.
-
-What the platform's pages do say:
-- Incrementality test results can be used to calibrate and validate a marketing mix model [M]. The mechanism [I]: an experiment gives a causal figure for one channel in one period; the model, which is based on correlations over time, can be adjusted until its estimate for that channel agrees with the experiment.
-- If the media mix includes app install or engagement campaigns, measure them as distinct inputs in the model and calculate their differentiated ROIs (returns on investment) [M], because their goals differ [I].
-- An MMM Data Platform API was announced as coming soon, to deliver granular Google data more frequently (announcement dated 21 May 2025) [M].
-
-How they complement each other [I]: experiments are precise but cover one channel and one period; mix models cover all channels and long periods but rely on correlations; use experiments to check the model, and the model to decide where experiments are worth running.
-
-Sources: F729–F731
-
-### 2.9 Metrics to track and ignore
+#### How results are counted, and which numbers mislead
 
 This sub-section covers how Google Ads decides what counts as a result, which counts to trust, and which numbers should not drive decisions on their own. The terms below build on the attribution and conversion-window ideas from earlier parts of this module.
 
@@ -596,9 +583,9 @@ Sources: F791, F792, F793, F794
 #### Attribution settings that change counts
 The switch to data-driven attribution can happen on a schedule. With no action the scheduled switch occurs; the Switch to DDA page lets an account opt out or switch earlier. [M] Adding a manager account ID to the opt-out form does not opt out the individual accounts linked to it. [M] Effect on measurement: conversion credit by campaign can shift on the switch date, so keep a note of it when comparing periods. [I]
 
-View-through conversion (VTC) optimization applies to video assets only, on YouTube, Display and Discover Feed. [M] Newly created Demand Gen campaigns have it on by default, it can be enabled at campaign level, and VTC optimized bidding can be turned on or off when building or editing a campaign. [M] A **[view-through conversion](14-glossary.md#view-through-conversion)** is a conversion that follows an ad view without a click. [I] Reading consequence: a Demand Gen campaign created today may be bidding toward view-based conversions without anyone having switched that on. [I]
+View-through conversion (VTC) optimization applies to video assets only, on YouTube, Display and Discover Feed. [M] One page says newly created Demand Gen campaigns have it on by default, while another says it is off by default for Demand Gen (see 2.2). [M] It can be enabled at campaign level, and VTC optimized bidding can be turned on or off when building or editing a campaign. [M] A **[view-through conversion](14-glossary.md#view-through-conversion)** is a conversion that follows an ad view without a click. [I] Reading consequence: a Demand Gen campaign created today may be bidding toward view-based conversions without anyone having switched that on, so check the setting. [I]
 
-Sources: F758, F772, F816, F817, F818, F819
+Sources: F758, F772, F816, F817, F818, F819, F201
 
 #### Reading intervals and study length
 Two pages describe an experiment-style result format: the confidence interval is shown in brackets, for example from 1.3 to 3.5, and to increase study size you can extend the study duration up to 56 days. [M] The pages as found do not say which report or study type these lines belong to, so they are listed under "What is not known" rather than tied to a product.
@@ -607,9 +594,18 @@ Sources: F784, F785
 
 ### 2.10 Meridian and marketing mix modelling
 
-No platform page and no source in the material for this part describes Meridian (Google's open marketing mix model) or the method of marketing mix modelling (**[marketing mix model](14-glossary.md#marketing-mix-model)**, a statistical model that estimates what each channel contributed to sales from aggregate historical data). The definitions, data needs, calibration against experiments and output reading for this section are therefore not given here; see "What is not known". The only related fact in this part is a practitioner point about budget breakeven, covered below under Evidence, which a mix model would be used to test.
+A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's marketing mix modelling product ([**Meridian**](14-glossary.md#meridian)); no help page found describes how it works, its inputs or its outputs, so those details are not covered here.
 
-Sources: none
+What the platform's pages do say:
+- Incrementality test results can be used to calibrate and validate a marketing mix model [M]. The mechanism [I]: an experiment gives a causal figure for one channel in one period; the model, which is based on correlations over time, can be adjusted until its estimate for that channel agrees with the experiment.
+- If the media mix includes app install or engagement campaigns, measure them as distinct inputs in the model and calculate their differentiated ROIs (returns on investment) [M], because their goals differ [I].
+- An MMM Data Platform API was announced as coming soon, to deliver granular Google data more frequently (announcement dated 21 May 2025) [M].
+
+How they complement each other [I]: experiments are precise but cover one channel and one period; mix models cover all channels and long periods but rely on correlations; use experiments to check the model, and the model to decide where experiments are worth running.
+
+A practitioner point about break-even returns, which a mix model could be used to test, is under Evidence below [I].
+
+Sources: F729–F731
 
 ## 3. Practitioner evidence
 
@@ -673,7 +669,7 @@ Sources: F551–F554, F669–F671, F728
 #### Conversion modeling
 | Who and when | What they found or do | Conditions | How it relates to the official rules |
 |---|---|---|---|
-| Same blog, date not stated | Modeled conversions need properly implemented Consent Mode V2 plus at least 700 ad clicks per week per country and domain [P] | Author-stated threshold; EEA and UK; flagged to verify against platform documentation | A platform page states that consent mode conversion modeling needs a threshold of 700 ad clicks over a 7 day period, per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)); the platform also says advanced consent mode gives better modeling |
+| Same blog, date not stated | Modeled conversions need properly implemented Consent Mode V2 plus at least 700 ad clicks per week per country and domain [P] | Author-stated threshold; EEA and UK; the blog flagged it for checking, and Google's page, in the next column, gives the click figure | A platform page states that consent mode conversion modeling needs a threshold of 700 ad clicks over a 7 day period, per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)); the platform also says advanced consent mode gives better modeling |
 | Same blog | Modeled conversions can recover 10 to 20% or more of conversions for accounts with EEA or UK traffic [P] | No sample given | No official page covers it |
 
 Sources: F715, F716
@@ -782,16 +778,15 @@ No video or AI-assistant claims were supplied for these sections.
 - What "attribution reports process only conversions within the last 7 days" means exactly is terse in the source.
 - Which models Model comparison offers now that only two remain is not stated.
 - Whether the 3-day engaged-view maximum on lead form actions generally applies is unconfirmed.
-- No page found describes Meridian itself (inputs, outputs, how to run it, how it uses experiment results).
+- Meridian and marketing mix modelling: no Google Ads help page read describes the data Meridian needs, what it outputs or how to run it. The pages do say that incrementality test results can calibrate and validate a marketing mix model (section 2.10).
 - A platform page states that Google Ads reports conversions on the ad impression date, while other reporting tools use the conversion date, a difference called conversion delay [M] ([source](https://support.google.com/google-ads/answer/7457111?hl=en)); official pages still disagree on the average conversion-rate gain from deep linking (2.8 times on most pages, two times on one).
 - Pages differ at exactly 50% certainty of lift (shown at "50% or higher" versus "above 50%").
 - The exact thresholds for store visit reporting are not publicly disclosed.
 - No page found gives the statistical method, sample-size formula or significance test for Conversion Lift beyond the 80% two-sided intervals, the 150 and 65 conversion minimums and the feasibility labels.
-- No page found says how modeled conversions are shown separately from observed ones in report columns, or the volume needed for modeling to work; the 700-click figure is a practitioner claim.
+- No page found says how modeled conversions are shown separately from observed ones in report columns. The volume needed for consent mode modeling is stated: 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)).
 - The official figures on how large the click-to-session gap between Google Ads and Analytics should be are not published.
 - The holdback range, recommended duration and recommended control-group size for Conversion Lift come only from an AI assistant and await verification.
 - Announced but unreleased features dated 21 May 2025 (reduced-threshold incrementality testing in the Google Ads interface, attributed branded searches, MMM Data Platform API) had no later status in the pages found.
-- Meridian and marketing mix modelling: no source in this part defines Meridian, its inputs (spend, impressions, outside factors), its output (contribution and ROI by channel) or how to calibrate it with experiments. Section 2.10 is therefore empty of mechanics.
 - The pages that mention a confidence interval shown in brackets (for example 1.3 to 3.5) and extending a study up to 56 days do not say which report or study type they describe, nor how Conversion Lift or experiments use them.
 - No platform page found sets a POAS target, LTV:CAC target, impression-share target or Quality Score cost multiplier; all such figures above are single-author claims.
 - The figures for cross-industry CPA, CPC, CTR, YouTube CPM and Performance Max ROAS come from an agency article that mostly does not name its source or period.
@@ -828,3 +823,14 @@ No video or AI-assistant claims were supplied for these sections.
 - [04 — Bidding and budget](04-bidding-budget.md): automated bidding optimizes on the Conversions column, so the model, window and Primary setting change what it learns.
 - [11 — Diagnostics](11-diagnostics.md): the order for checking missing or mismatched conversions and the Ads versus Analytics gap carries into a performance-drop investigation.
 - [12 — Playbooks](12-playbooks.md): recipes for switching attribution models and running a lift test rely on the steps given here.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Numbers 2.9 and 2.10 each appeared twice. 2.9 is now one sub-section: the first copy, then the second. 2.10 keeps the first copy; the second copy's statement that no source describes Meridian or its calibration contradicted it and is removed | 2.9, 2.10 |
+| 2026-12-16 | Gave the Demand Gen view-through optimisation default as off in one place and on in another. The two help pages disagree, and both readings are now stated in both places | 2.2, 2.9 |
+| 2026-12-16 | Two unknowns about Meridian are now one, matching what section 2.10 says | 5 |
+| 2026-12-16 | Called the 700-click modelling figure a practitioner claim and left it to be checked. Google states it | 4, 5 |

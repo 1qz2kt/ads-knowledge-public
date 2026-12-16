@@ -1,6 +1,6 @@
 # 24 — Reporting
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (duplicate sub-sections merged; legacy and dated lines marked; see section 8)
 
 **Where this sits:** This module comes after you know how Google Ads is built, how tracking sends data back, and how conversions are measured. It turns that data into tables, reports and dashboards you can read, and shows what to do when a number is missing or two numbers disagree.
 **Read first:** [00 — Foundations](00-foundations.md), [02 — Signals](02-signals.md), [10 — Measurement](10-measurement.md)
@@ -552,6 +552,31 @@ Common mistakes: reading the 7-day and 28-day views as the same thing; expecting
 
 Sources: F575–F591, F592, F595–F599, F609–F618, F627, F633, F654, F661, F675, F680, F685–F686, F743–F747, F598, F602, F811
 
+#### How the comparisons are made
+
+The [**Insights page**](14-glossary.md#insights-page) is a screen in Google Ads that shows automatically generated observations about your account, such as which metrics moved and which products or services people are starting to search for. You do not build it; the system fills it. This part covers only what the platform's help pages say about how the comparisons are made.
+
+#### Insight types appear and disappear
+An insight type may not appear for every account or campaign at every moment [M]. The reason is not published; a plausible reading is that each type needs a certain pattern in your data before it can be shown [I]. Decision it drives: an empty or missing insight is not an error and is not proof that nothing changed; check the standard tables instead.
+
+#### Trend comparison windows
+Trend insights compare two fixed windows of 28 days each [M].
+
+| Trend type | Current window | Compared with |
+|---|---|---|
+| Month over month | The last 28 days | The previous 28 days [M] |
+| Year over year | The last 28 days | The same 28 days one year earlier [M] |
+
+Worked example [I]: if the last 28 days produced 2,800 clicks and the previous 28 days produced 2,500 clicks, the month-over-month change is (2,800 − 2,500) ÷ 2,500 = +12%. A "month" here is 28 days, not a calendar month, so a trend never lines up exactly with a calendar-month report. Common mistake: setting your own date range to a calendar month and expecting the same percentages as the Insights page.
+
+#### Upcoming trends
+The upcoming trends section lists products and services where demand is forecast to rise significantly within the next 180 days [M]. It looks forward; the month-over-month and year-over-year trends look backward.
+
+#### Unclassified queries
+Some search queries cannot be assigned to a category and stay unclassified [M]. Any report that groups queries by category will therefore have a remainder that belongs to no group [I].
+
+Sources: F951, F952, F953, F973, F1007
+
 ### 2.8 Missing data and discrepancies
 
 When a number is missing or two numbers disagree, work through four questions in this order. Each question has a different cause and a different fix. [I]
@@ -598,7 +623,7 @@ Common mistake: comparing this week's partial conversions with last month's fini
 | App migration comparison | Migrate only campaigns whose conversion discrepancies have passed your acceptable threshold; after changes, wait another 7 days before checking membership changes [M] |
 
 #### Question 4. Is the tracking itself incomplete?
-- Google Analytics imports: pages not tagged for Analytics leave gaps, so imported data will be incomplete; data collected before May 2016 is not available in Google Ads (as of October 2019); data can be imported from only one view per property and a maximum of 10 properties. [M]
+- Google Analytics imports: pages not tagged for Analytics leave gaps, so imported data will be incomplete; data collected before May 2016 is not available in Google Ads (as of October 2019); data can be imported from only one view per property and a maximum of 10 properties. [M] A "view" is a Universal Analytics term, so read the view rule as legacy [I]: standard Universal Analytics properties stopped processing data on 1 July 2023, and 360 properties with the one-time extension on 1 July 2024. [M]
 - Custom variable data containing private customer data such as email addresses or phone numbers triggers a Private data found warning and must be removed. [M]
 - App ad destination data on iOS appears only if app_open_source is correct; if it is missing or wrong, iOS app deep link data will not appear. [M]
 - Data lists created in Google Analytics can be edited only in Google Analytics. [M]
@@ -608,7 +633,70 @@ Common mistake: comparing this week's partial conversions with last month's fini
 #### Upload errors
 After a bulk upload, find errors by clicking Download results on the report row. [M] If an upload reports conflicting changes, make sure no one else is editing the account and retry. [M] After a timeout, download the results, remove completed rows, and start a new upload with the unfinished rows. [M] No Undo button means the bulk action cannot be reverted or an undo was already performed. [M] For failed offline conversions, the reason each conversion failed is listed in the Results column of the downloaded error spreadsheet. [M]
 
-Sources: F472–F473, F496, F516, F529–F530, F608, F620, F634, F686, F688–F689, F691, F693, F695, F697–F699, F700–F702, F705–F710, F712, F716, F718, F720, F722–F723, F765, F784, F788, F839–F840, F843, F856–F857, F864, F870–F872, F901, F918, F920–F921, F924–F927, F628, F701, F709, F783, F859, F939
+Sources: F472–F473, F496, F516, F529–F530, F608, F620, F634, F686, F688–F689, F691, F693, F695, F697–F699, F700–F702, F705–F710, F712, F716, F718, F720, F722–F723, F765, F784, F788, F839–F840, F843, F856–F857, F864, F870–F872, F901, F918, F920–F921, F924–F927, F628, F701, F709, F783, F859, F939, F1270
+
+#### The same problem, sorted by cause
+
+Two numbers that should match often do not. Almost every case falls into one of five causes: the screens use different scopes or date ranges, the data was changed after it was first counted, another system counts differently, the data never arrived because tracking is broken, or the ad never served. This section goes through each cause with the facts the platform publishes.
+
+#### Cause 1: scope and date range differ between screens
+- **Below-country breakdowns do not add up.** Metrics shown below country level may not add up to campaign totals, because some impressions only match at country level [M]. Example [I]: a campaign with 10,000 impressions may show 9,200 when you add up its cities; the other 800 are impressions the system could place only in the country.
+- **Hotel breakdowns are nested.** Hotel state can be reported only after subdividing by country or region, and hotel city only after subdividing by country and state [M]. Travel Promotion Ad traffic has no price bucket and shows UNSPECIFIED in the Google Ads API [M]. A restricted budget reduces the number of eligible impressions [M].
+- **The date range follows you.** Google Ads saves each user's viewing preferences separately for that user [M]. In a manager account, changing the date range in one account changes it for all accounts under that manager [M]; the platform began saving viewing preferences at manager account level in October 2019 [M]. If a colleague's number differs from yours, compare date ranges first [I].
+- **Comparing ranges.** The chart can compare two date ranges side by side [M].
+- **Selection too large.** If a selection of accounts is too large to display, Google asks you to narrow it to fewer accounts [M]. The account picker shows All accounts with a count, for example 3 accounts [M].
+- **Ratio arithmetic.** The help pages give two reference examples: 10 interactions on 1,000 impressions is an interaction rate of 1% [M], and interactions costing $0.30 and $0.40 USD average $0.35 USD [M]. Use them to check a column you doubt: rate = interactions ÷ impressions, average cost = total cost ÷ interactions [I].
+- **A conversion column with no actions chosen.** A conversion metric with no conversion actions selected is not filtered [M]; it counts everything, so it can be larger than a column that selects specific actions [I].
+- **Long ranges and Analytics.** Comparing long date ranges can include periods when Google Ads and Google Analytics accounts were not linked [M].
+
+#### Cause 2: data is changed after the fact
+- **Credited clicks.** Google issues credits for invalid activity found after an invoice, where appropriate and possible [M]. *Credited clicks* are clicks credited back for invalid activity found after the billing period ended; *credited amount* is the money credited back [M]. You pay only for valid clicks and interactions [M]. Clicks near the end of a billing cycle may be identified as invalid right after it closes, creating a timing mismatch [M]. Worked example [I]: 4,000 clicks at an average $0.50 USD show $2,000 USD of cost in the report; if 40 clicks are found invalid after the cycle closes, 40 credited clicks and $20 USD credited amount appear later, so the invoice is $1,980 USD while the report you exported earlier still shows $2,000 USD.
+- **Retracted conversions.** Re-adjusting a conversion that was already retracted gives no error, but the adjustments are ignored [M]. Undoing a retraction by reupload requires the conversion counting option to be set to every conversion [M].
+- **Ad edits create a new ad.** Saving an ad-level URL option change sends the ad for review and removes the old ad [M]. The old ad's history therefore stays with the removed ad, not the new one [I]. Applying an ad variation creates new ads and stops the variation from running [M].
+- **Copies start empty.** A copied campaign does not carry over any campaign, keyword or ad history [M].
+
+#### Cause 3: another system counts differently
+- **Ad attribution platforms (AAPs).** AAPs typically credit a single ad for each conversion, so Google and AAP reported numbers can differ [M].
+- **Imported Google Analytics metrics.** Each relevant Analytics property must be linked to Google Ads; four websites need four linked properties [M]. Mobile app property metrics cannot be imported from Analytics into Google Ads [M]. Imported Analytics metrics are visible to everyone who uses the Google Ads account [M]. Unlinking or editing an existing Universal Analytics link needs only administrative access to the Google Ads account [M]; after unlinking, Analytics goals or transactions are no longer imported into Google Ads [M]. Universal Analytics was the default property type for websites before October 14, 2020 [M]. Google Analytics 4 has since replaced it: standard Universal Analytics properties stopped processing data on 1 July 2023, and 360 properties with the one-time extension on 1 July 2024 [M].
+- **Mixed-level conversion tracking is not supported** [M]. Do not combine tracking set at different levels and expect the totals to reconcile.
+- **Analytics goal values (legacy).** Goals are how Universal Analytics defined results, so read these rules as history: the help page they came from returned 404 when read on 16 December 2026, and the rules may have been withdrawn [I]. Goal templates are only available after an Industry Category is selected in the account property [M]. Every goal type except Smart Goals can be given a monetary value during setup [M]. An Event goal has an empty goal value if no Event value was defined [M]; to use the Event value as the goal value, set the goal value option to YES [M]. For Ecommerce goals the goal value comes from the transaction value in the Ecommerce tracking code [M], so leave the goal value blank when the goal is also tracked as an Ecommerce transaction or purchase [M]. Mistake to avoid: filling in a goal value for an Ecommerce goal can count the same revenue twice [I].
+- **Call reports.** The caller phone number is shown for most calls longer than 15 seconds, except in India and Japan [M]. Call recordings stay available for 30 days after the call date [M]; MCC and direct users with Admin or Standard access can play them once recording is enabled [M]. Recording currently works only for ads using US-based phone numbers [M], and call ads and assets with an unverified domain cannot be played back even when recording is on [M]. Reported calls appear in the Smart campaigns dashboard only when the campaign's phone number has a Google forwarding number assigned [M], do not work for ads on Google Maps [M], and do not change how often an ad is shown or its position [M]. A missing caller number or recording is usually one of these limits, not lost data [I].
+
+#### Cause 4: tracking never delivered the data
+1. **Tag placement.** The Google tag snippet must be pasted above the closing head tag of the site code [M].
+2. **Tag string.** The tag string must match the variable name used in your conversion tag [M].
+3. **Consent.** The consent default code must be placed at the very top of the head tag, before the consent management platform (CMP) script [M]; this order is critical for the CMP to work [M]. The consent script URL placeholder must be replaced with your actual website domain [M].
+4. **Auto-tagging.** GCLID and GBRAID (the click identifiers Google adds to landing page URLs) require auto-tagging to be turned on in Google Ads settings [M]. On a manager account, auto-tagging is turned on under Admin > Manager account settings [M].
+5. **iOS app events.** For consented users, session_start events with a GCLID are used; for unconsented users, session_start events must include a valid GBRAID [M]. The Firebase or third-party analytics account must be linked to the Google Ads account [M].
+6. **User ID uploads.** Every user must have a unique User ID [M]. Personally identifiable information must not be passed in the user_id [M]. Uploaded IDs must match exactly the IDs sent through the global site tag [M], and the tag must belong to the Google Ads account (or a linked manager account) that uploads them [M].
+7. **Page-type parameters.** Dynamic remarketing needs a page-type parameter in the global site tag that matches your business type: edu_pagetype for education, flight_pagetype for flights, hrental_pagetype for hotels and rentals, job_pagetype for job listings, local_pagetype for local deals, ecomm_pagetype for ecommerce or retail, listing_pagetype for real estate, travel_pagetype for travel [M]. Sites that fit none use dynx_pagetype [M].
+8. **Conversion data on SKAdNetwork.** SKAdNetwork installs counts the postbacks or tracked events Apple attributes to the app where the postback sequence equals 0 [M].
+9. **Migrating app analytics.** Before migrating to GA4, GA4 must be linked with every Google Ads account linked to third-party app analytics, the app must already use the Google Analytics for Firebase SDK, and every event you plan to bid on must be implemented in the app [M]. Note which account-level conversion actions are Primary and which GA4 events replace them; then set third-party primary goals to secondary and GA4 secondary goals to primary [M].
+
+#### Cause 5: the ad never served
+Work from the top; an ad can fail at several levels at once [I].
+
+| Check | What the help pages say |
+|---|---|
+| Structure | A Google Ads account has three levels: account, campaigns and ad groups [M]. |
+| Status | An ad is Not eligible and does not serve when its campaign or ad group is paused, removed, ended, pending or incomplete [M]. A removed campaign cannot be resumed or restored [M]. |
+| Resume gaps | Resuming a campaign enables only the campaign level; paused ad groups and keywords inside it must each be resumed manually [M]. |
+| Budget | If an enabled campaign is not delivering, check that its daily budget is not used up or set to $0 USD [M]; its keywords must also be enabled [M]. |
+| End date | You set an end date for each campaign and all its ads stop when it is reached [M]. |
+| Review | Google reviews most ads within one business day; complex reviews may take longer [M]. Under review means the ad can serve only if it complies with policy [M]. A disapproved ad receives no impressions [M]. Eligible (limited all locations) means policy restrictions and targeting settings stop the ad running in targeted locations [M]. Minor edits can start a new review [M]. |
+| Paused items | Paused ads are still reviewed against policy [M], but a paused campaign can stop its assets from being reviewed [M]. |
+| Drafts | Creatives in draft campaigns are not reviewed, so they stay Under Review until the draft is applied [M]. |
+| Keywords | Keywords with no impressions for a 90-day period will eventually be disabled [M]. |
+| New Display | New GDN campaigns take 12 hours before approved ads start serving [M]. |
+| Silence over 24 hours | If it has been longer than 24 hours without impressions, check that the ads are not classified as sexual content [M]. |
+| Policy detail | Advertisers on Smart Mode must switch to Expert Mode to see full policy information [M]. |
+| Lists | A remarketing list that does not meet the minimum active user thresholds will not serve ads [M]; video campaigns cannot serve when targeting or excluding closed or removed remarketing lists [M]. |
+| Limited audiences | Combining two or more audience criteria with AND can greatly reduce audience reach [M]. Excluding the unknown demographic category may also exclude part of your target audience [M]. |
+| Ad suggestions | No ad suggestions are created when any of your ads have limited approval or are disapproved [M]; trademark-only limited approval is still eligible [M]. |
+
+Customer list thresholds depend on upload date. The requirement of 100 active users applies only to lists uploaded or refreshed after February 1, 2024; lists uploaded before that date must still have at least 1,000 matched users [M]. Conversion-based customer lists appear only after the Turn on conversion-based lists box is checked [M].
+
+Sources: F1191, F1240, F1241, F1238, F1239, F1245, F1246, F1247, F1159, F1153, F1181, F1154, F1155, F982, F1120, F1046, F1047, F1048, F1049, F1211, F1212, F1167, F1203, F1096, F1040, F1149, F1150, F1148, F1056, F1057, F1058, F1025, F954, F957, F958, F959, F960, F961, F1222, F1265, F1266, F1267, F1268, F1250, F1251, F1252, F1147, F1269, F1041, F1042, F1043, F1054, F1067, F1052, F1053, F1055, F1232, F1233, F1234, F1235, F1168, F1169, F1170, F1171, F1172, F1173, F1174, F1175, F1176, F1026, F994, F995, F996, F997, F1110, F1099, F1123, F1124, F1130, F1126, F1127, F1004, F1098, F1102, F1101, F1100, F1105, F1103, F1104, F1108, F1117, F1119, F1146, F1106, F1201, F1144, F1221, F1121, F1224, F1225, F1198, F1199, F1202, F1270
 
 ### 2.9 Other reports
 
@@ -657,102 +745,14 @@ Reported calls show the caller's full number only for calls longer than 15 secon
 Each variable in the conversion event snippet appears as a row on the custom variables page. Only core conversion metrics can be segmented by custom variables; ratio metrics such as conv. rate or Cost/conv. cannot. A custom column can still show cost per conversion for one action as Cost divided by Conversions filtered to that action. [M] Example [I]: cost $300, Booking-action conversions 12, so $300 ÷ 12 = $25 per booking. Conversion value rule reporting covers all conversions, not only those in the Conversions column. [M]
 
 #### Search campaigns for Travel and Hotel
-Travel campaigns are scheduled to migrate to new Search campaigns for Travel from Q3 2026 and Hotel campaigns from Q4 2026; both can be switched manually earlier. Impressions can be split by ad format (Text, Travel Promotion Ads, Booking Links); standard impression share uses eligible impressions capped at 1 per auction; Search top impression share is unavailable for Travel Promotion Ads and Booking Links; impression share is not shown below 10%. Price bucket and Hotel price difference % remain for Booking Links only. Bid adjustments run from -100% to +900%; the CPC bid is no longer multiplied by nights booked. [M]
+Google's pages, as read on 16 December 2026, still give Travel campaigns as migrating to new Search campaigns for Travel from Q3 2026 and Hotel campaigns from Q4 2026, with a manual switch possible earlier; no page read says the Q3 step has happened. Impressions can be split by ad format (Text, Travel Promotion Ads, Booking Links); standard impression share uses eligible impressions capped at 1 per auction; Search top impression share is unavailable for Travel Promotion Ads and Booking Links; impression share is not shown below 10%. Price bucket and Hotel price difference % remain for Booking Links only. Bid adjustments run from -100% to +900%; the CPC bid is no longer multiplied by nights booked. [M]
 
 #### App and creator reports
 SKAN install and in-app event reporting is the SKAdNetwork conversions custom report, opened under Reports > Goals and conversions > SKAdNetwork conversions. [M] View-through conversions (VTC) are counted when a conversion request matches a view within 24 hours; optimization is currently available only for Android app campaigns; VTCs for targeted conversions on eligible inventory are reported in the Conversions column, while the VTC column keeps ineligible inventory and non-targeted events. [M] Ad destination reporting requires connector pings to Google, with app conversions set as primary for most metrics. [M] YouTube Creator Partnerships Analytics shows one combined view of linked creator videos, with a Linked videos performance tab and a Creators with sponsored content tab; Unique Reach uses YouTube Analytics' method. [M]
 
 Sources: F489, F496, F521–F523, F525, F539, F558, F540, F592, F666–F674, F685, F702–F703, F729–F742, F752–F753, F776–F787, F789–F790, F793–F806, F812–F818, F821–F822, F823–F830, F834–F854, F862–F867, F881–F894, F911–F918, F928–F935, F936–F938, F941, F948, F475–F476, F524, F528, F553, F629–F630, F713, F882–F883
 
-### 2.7 Insights page
-
-The [**Insights page**](14-glossary.md#insights-page) is a screen in Google Ads that shows automatically generated observations about your account, such as which metrics moved and which products or services people are starting to search for. You do not build it; the system fills it. This section covers only what the platform's help pages say about how the comparisons are made.
-
-#### Insight types appear and disappear
-An insight type may not appear for every account or campaign at every moment [M]. The reason is not published; a plausible reading is that each type needs a certain pattern in your data before it can be shown [I]. Decision it drives: an empty or missing insight is not an error and is not proof that nothing changed; check the standard tables instead.
-
-#### Trend comparison windows
-Trend insights compare two fixed windows of 28 days each [M].
-
-| Trend type | Current window | Compared with |
-|---|---|---|
-| Month over month | The last 28 days | The previous 28 days [M] |
-| Year over year | The last 28 days | The same 28 days one year earlier [M] |
-
-Worked example [I]: if the last 28 days produced 2,800 clicks and the previous 28 days produced 2,500 clicks, the month-over-month change is (2,800 − 2,500) ÷ 2,500 = +12%. A "month" here is 28 days, not a calendar month, so a trend never lines up exactly with a calendar-month report. Common mistake: setting your own date range to a calendar month and expecting the same percentages as the Insights page.
-
-#### Upcoming trends
-The upcoming trends section lists products and services where demand is forecast to rise significantly within the next 180 days [M]. It looks forward; the month-over-month and year-over-year trends look backward.
-
-#### Unclassified queries
-Some search queries cannot be assigned to a category and stay unclassified [M]. Any report that groups queries by category will therefore have a remainder that belongs to no group [I].
-
-Sources: F951, F952, F953, F973, F1007
-
-### 2.8 Missing data and discrepancies
-
-Two numbers that should match often do not. Almost every case falls into one of five causes: the screens use different scopes or date ranges, the data was changed after it was first counted, another system counts differently, the data never arrived because tracking is broken, or the ad never served. This section goes through each cause with the facts the platform publishes.
-
-#### Cause 1: scope and date range differ between screens
-- **Below-country breakdowns do not add up.** Metrics shown below country level may not add up to campaign totals, because some impressions only match at country level [M]. Example [I]: a campaign with 10,000 impressions may show 9,200 when you add up its cities; the other 800 are impressions the system could place only in the country.
-- **Hotel breakdowns are nested.** Hotel state can be reported only after subdividing by country or region, and hotel city only after subdividing by country and state [M]. Travel Promotion Ad traffic has no price bucket and shows UNSPECIFIED in the Google Ads API [M]. A restricted budget reduces the number of eligible impressions [M].
-- **The date range follows you.** Google Ads saves each user's viewing preferences separately for that user [M]. In a manager account, changing the date range in one account changes it for all accounts under that manager [M]; the platform began saving viewing preferences at manager account level in October 2019 [M]. If a colleague's number differs from yours, compare date ranges first [I].
-- **Comparing ranges.** The chart can compare two date ranges side by side [M].
-- **Selection too large.** If a selection of accounts is too large to display, Google asks you to narrow it to fewer accounts [M]. The account picker shows All accounts with a count, for example 3 accounts [M].
-- **Ratio arithmetic.** The help pages give two reference examples: 10 interactions on 1,000 impressions is an interaction rate of 1% [M], and interactions costing $0.30 and $0.40 USD average $0.35 USD [M]. Use them to check a column you doubt: rate = interactions ÷ impressions, average cost = total cost ÷ interactions [I].
-- **A conversion column with no actions chosen.** A conversion metric with no conversion actions selected is not filtered [M]; it counts everything, so it can be larger than a column that selects specific actions [I].
-- **Long ranges and Analytics.** Comparing long date ranges can include periods when Google Ads and Google Analytics accounts were not linked [M].
-
-#### Cause 2: data is changed after the fact
-- **Credited clicks.** Google issues credits for invalid activity found after an invoice, where appropriate and possible [M]. *Credited clicks* are clicks credited back for invalid activity found after the billing period ended; *credited amount* is the money credited back [M]. You pay only for valid clicks and interactions [M]. Clicks near the end of a billing cycle may be identified as invalid right after it closes, creating a timing mismatch [M]. Worked example [I]: 4,000 clicks at an average $0.50 USD show $2,000 USD of cost in the report; if 40 clicks are found invalid after the cycle closes, 40 credited clicks and $20 USD credited amount appear later, so the invoice is $1,980 USD while the report you exported earlier still shows $2,000 USD.
-- **Retracted conversions.** Re-adjusting a conversion that was already retracted gives no error, but the adjustments are ignored [M]. Undoing a retraction by reupload requires the conversion counting option to be set to every conversion [M].
-- **Ad edits create a new ad.** Saving an ad-level URL option change sends the ad for review and removes the old ad [M]. The old ad's history therefore stays with the removed ad, not the new one [I]. Applying an ad variation creates new ads and stops the variation from running [M].
-- **Copies start empty.** A copied campaign does not carry over any campaign, keyword or ad history [M].
-
-#### Cause 3: another system counts differently
-- **Ad attribution platforms (AAPs).** AAPs typically credit a single ad for each conversion, so Google and AAP reported numbers can differ [M].
-- **Imported Google Analytics metrics.** Each relevant Analytics property must be linked to Google Ads; four websites need four linked properties [M]. Mobile app property metrics cannot be imported from Analytics into Google Ads [M]. Imported Analytics metrics are visible to everyone who uses the Google Ads account [M]. Unlinking or editing an existing Universal Analytics link needs only administrative access to the Google Ads account [M]; after unlinking, Analytics goals or transactions are no longer imported into Google Ads [M]. Universal Analytics was the default property type for websites before October 14, 2020 [M].
-- **Mixed-level conversion tracking is not supported** [M]. Do not combine tracking set at different levels and expect the totals to reconcile.
-- **Analytics goal values.** Goal templates are only available after an Industry Category is selected in the account property [M]. Every goal type except Smart Goals can be given a monetary value during setup [M]. An Event goal has an empty goal value if no Event value was defined [M]; to use the Event value as the goal value, set the goal value option to YES [M]. For Ecommerce goals the goal value comes from the transaction value in the Ecommerce tracking code [M], so leave the goal value blank when the goal is also tracked as an Ecommerce transaction or purchase [M]. Mistake to avoid: filling in a goal value for an Ecommerce goal can count the same revenue twice [I].
-- **Call reports.** The caller phone number is shown for most calls longer than 15 seconds, except in India and Japan [M]. Call recordings stay available for 30 days after the call date [M]; MCC and direct users with Admin or Standard access can play them once recording is enabled [M]. Recording currently works only for ads using US-based phone numbers [M], and call ads and assets with an unverified domain cannot be played back even when recording is on [M]. Reported calls appear in the Smart campaigns dashboard only when the campaign's phone number has a Google forwarding number assigned [M], do not work for ads on Google Maps [M], and do not change how often an ad is shown or its position [M]. A missing caller number or recording is usually one of these limits, not lost data [I].
-
-#### Cause 4: tracking never delivered the data
-1. **Tag placement.** The Google tag snippet must be pasted above the closing head tag of the site code [M].
-2. **Tag string.** The tag string must match the variable name used in your conversion tag [M].
-3. **Consent.** The consent default code must be placed at the very top of the head tag, before the consent management platform (CMP) script [M]; this order is critical for the CMP to work [M]. The consent script URL placeholder must be replaced with your actual website domain [M].
-4. **Auto-tagging.** GCLID and GBRAID (the click identifiers Google adds to landing page URLs) require auto-tagging to be turned on in Google Ads settings [M]. On a manager account, auto-tagging is turned on under Admin > Manager account settings [M].
-5. **iOS app events.** For consented users, session_start events with a GCLID are used; for unconsented users, session_start events must include a valid GBRAID [M]. The Firebase or third-party analytics account must be linked to the Google Ads account [M].
-6. **User ID uploads.** Every user must have a unique User ID [M]. Personally identifiable information must not be passed in the user_id [M]. Uploaded IDs must match exactly the IDs sent through the global site tag [M], and the tag must belong to the Google Ads account (or a linked manager account) that uploads them [M].
-7. **Page-type parameters.** Dynamic remarketing needs a page-type parameter in the global site tag that matches your business type: edu_pagetype for education, flight_pagetype for flights, hrental_pagetype for hotels and rentals, job_pagetype for job listings, local_pagetype for local deals, ecomm_pagetype for ecommerce or retail, listing_pagetype for real estate, travel_pagetype for travel [M]. Sites that fit none use dynx_pagetype [M].
-8. **Conversion data on SKAdNetwork.** SKAdNetwork installs counts the postbacks or tracked events Apple attributes to the app where the postback sequence equals 0 [M].
-9. **Migrating app analytics.** Before migrating to GA4, GA4 must be linked with every Google Ads account linked to third-party app analytics, the app must already use the Google Analytics for Firebase SDK, and every event you plan to bid on must be implemented in the app [M]. Note which account-level conversion actions are Primary and which GA4 events replace them; then set third-party primary goals to secondary and GA4 secondary goals to primary [M].
-
-#### Cause 5: the ad never served
-Work from the top; an ad can fail at several levels at once [I].
-
-| Check | What the help pages say |
-|---|---|
-| Structure | A Google Ads account has three levels: account, campaigns and ad groups [M]. |
-| Status | An ad is Not eligible and does not serve when its campaign or ad group is paused, removed, ended, pending or incomplete [M]. A removed campaign cannot be resumed or restored [M]. |
-| Resume gaps | Resuming a campaign enables only the campaign level; paused ad groups and keywords inside it must each be resumed manually [M]. |
-| Budget | If an enabled campaign is not delivering, check that its daily budget is not used up or set to $0 USD [M]; its keywords must also be enabled [M]. |
-| End date | You set an end date for each campaign and all its ads stop when it is reached [M]. |
-| Review | Google reviews most ads within one business day; complex reviews may take longer [M]. Under review means the ad can serve only if it complies with policy [M]. A disapproved ad receives no impressions [M]. Eligible (limited all locations) means policy restrictions and targeting settings stop the ad running in targeted locations [M]. Minor edits can start a new review [M]. |
-| Paused items | Paused ads are still reviewed against policy [M], but a paused campaign can stop its assets from being reviewed [M]. |
-| Drafts | Creatives in draft campaigns are not reviewed, so they stay Under Review until the draft is applied [M]. |
-| Keywords | Keywords with no impressions for a 90-day period will eventually be disabled [M]. |
-| New Display | New GDN campaigns take 12 hours before approved ads start serving [M]. |
-| Silence over 24 hours | If it has been longer than 24 hours without impressions, check that the ads are not classified as sexual content [M]. |
-| Policy detail | Advertisers on Smart Mode must switch to Expert Mode to see full policy information [M]. |
-| Lists | A remarketing list that does not meet the minimum active user thresholds will not serve ads [M]; video campaigns cannot serve when targeting or excluding closed or removed remarketing lists [M]. |
-| Limited audiences | Combining two or more audience criteria with AND can greatly reduce audience reach [M]. Excluding the unknown demographic category may also exclude part of your target audience [M]. |
-| Ad suggestions | No ad suggestions are created when any of your ads have limited approval or are disapproved [M]; trademark-only limited approval is still eligible [M]. |
-
-Customer list thresholds depend on upload date. The requirement of 100 active users applies only to lists uploaded or refreshed after February 1, 2024; lists uploaded before that date must still have at least 1,000 matched users [M]. Conversion-based customer lists appear only after the Turn on conversion-based lists box is checked [M].
-
-Sources: F1191, F1240, F1241, F1238, F1239, F1245, F1246, F1247, F1159, F1153, F1181, F1154, F1155, F982, F1120, F1046, F1047, F1048, F1049, F1211, F1212, F1167, F1203, F1096, F1040, F1149, F1150, F1148, F1056, F1057, F1058, F1025, F954, F957, F958, F959, F960, F961, F1222, F1265, F1266, F1267, F1268, F1250, F1251, F1252, F1147, F1269, F1041, F1042, F1043, F1054, F1067, F1052, F1053, F1055, F1232, F1233, F1234, F1235, F1168, F1169, F1170, F1171, F1172, F1173, F1174, F1175, F1176, F1026, F994, F995, F996, F997, F1110, F1099, F1123, F1124, F1130, F1126, F1127, F1004, F1098, F1102, F1101, F1100, F1105, F1103, F1104, F1108, F1117, F1119, F1146, F1106, F1201, F1144, F1221, F1121, F1224, F1225, F1198, F1199, F1202
-
-### 2.9 Other reports
+#### Change history, explanations and other screens
 
 Besides the statistics table and the Report Editor, Google Ads has several special-purpose screens. Each answers one narrow question.
 
@@ -910,3 +910,13 @@ Sources: F678–F679, F724–F725, F942–F943
 - [02 — Signals](02-signals.md): tags, auto-tagging and consent set-up decide whether data arrives at all, which is cause four of missing data.
 - [10 — Measurement](10-measurement.md): conversion actions, windows and attribution decide which conversion numbers the columns and reports can show.
 - [11 — Diagnostics](11-diagnostics.md): the reporting habits here, such as checking conversion lag, change history and serving status, feed into diagnosing why performance changed.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Numbers 2.7, 2.8 and 2.9 each appeared twice with different text. Each pair is now one sub-section: the first copy, then the second, with a sub-heading between | 2.7–2.9 |
+| 2026-12-16 | Rules about Universal Analytics views, links and goals were shown as current. They are now marked as legacy, with the dates processing stopped | 2.8 |
+| 2026-12-16 | The Travel and Hotel campaign migration is now marked as still written as upcoming on Google's pages on 16 December 2026 | 2.9 |

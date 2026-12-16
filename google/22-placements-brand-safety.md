@@ -1,6 +1,6 @@
 # 22 — Placements and brand safety
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (Enhanced CPC marked as ended; see section 8)
 
 **Where this sits:** This module comes after you know how campaigns are structured, who they target and what the ads look like. It answers a different question: once an ad is live, where does it actually show, what is it shown next to, and are you paying for real attention? It then points ahead to reach and awareness work, where these controls matter most.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [05 — Audiences](05-audiences.md), [06 — Creative and assets](06-creative.md)
@@ -95,7 +95,7 @@ Sources: F1, F2, F3, F4, F5, F46
 #### How Display campaigns are set up by default
 - Optimized targeting is the default targeting method for Display campaigns; keywords or audiences you add become optional signals (see 2.2). [M]
 - New Display campaigns default to suggested settings that include AI capabilities, and recommend a Smart Bidding strategy based on your advertising goal; you can decline the suggestion. For a conversion goal, Google recommends starting with target CPA (tCPA) or Maximize Conversions so the system learns from conversion data from the start. [M]
-- Bidding options for Display campaigns are CPC, CPM (cost per thousand impressions), tCPA, target ROAS (tROAS) or enhanced CPC (e-CPC). With Target CPA you can pay for conversions instead of clicks, set under Pay for in the Bidding section. [M]
+- Bidding options for Display campaigns are CPC, CPM (cost per thousand impressions), tCPA, target ROAS (tROAS) or enhanced CPC (e-CPC). With Target CPA you can pay for conversions instead of clicks, set under Pay for in the Bidding section. [M] Enhanced CPC ended for Search and Display campaigns in the week of 31 March 2025. [M]
 - Maximize Clicks is not available for Display Network campaigns with the Engage with content objective. [M]
 - Older help pages describe Conversion Optimizer and Display Campaign Optimizer, the earlier automatic tools, as needing at least 15 conversions per month in the campaign; these tool names come from older help pages and the current pages describe Smart Bidding instead. [M]
 - Display Network ads are priced by auction: the market sets prices and advertisers pay only what an impression is worth to them. Position on a Display page is strongly influenced by Quality Score and bid. Most Display sites show only a few ads per page, so ads do not always show. [M]
@@ -105,7 +105,7 @@ Sources: F1, F2, F3, F4, F5, F46
 
 Common mistake: judging a placement by CTR. A banner on a game site may show a 3% CTR from accidental taps yet produce no conversions; CPA exposes that, CTR does not [I].
 
-Sources: F24, F36, F42, F48, F50, F63, F71, F73, F74, F75, F82, F84, F9, F10, F92
+Sources: F24, F36, F42, F48, F50, F63, F71, F73, F74, F75, F82, F84, F9, F10, F92, F1091
 
 #### Reporting and timing facts
 - Changes to bids, budget or targeting can take 12–24 hours to apply on the Display Network. [M]
@@ -219,10 +219,10 @@ Sources: F70, F107, F183, F187, F191, F192, F193, F195, F197, F199, F206, F207, 
 - Each ad group can have custom bids on only one targeting method. Bid adjustments cannot be set on keywords in any campaign type; keywords use custom or default bids. [M]
 - Campaign-level adjustments apply to times, days and locations; ad group-level adjustments apply to individual targeting methods. [M]
 - When an ad is eligible for the Display Network, Google Ads looks for a relevant custom bid first and falls back to the default bid. [M]
-- With ECPC and manual bidding, "smart pricing" may automatically lower or adjust CPC bids in Display campaigns and Search campaigns with Display Expansion. [M]
+- With ECPC and manual bidding, "smart pricing" may automatically lower or adjust CPC bids in Display campaigns and Search campaigns with Display Expansion. [M] Enhanced CPC has since ended for Search and Display campaigns, in the week of 31 March 2025. [M]
 - With manual CPC you set one maximum CPC for the whole ad group and can set separate bids per keyword or placement. [M]
 
-Sources: F184, F185, F186, F220, F221, F222, F331, F370, F371, F86, F87
+Sources: F184, F185, F186, F220, F221, F222, F331, F370, F371, F86, F87, F1091
 
 #### Audience and Demand Gen targeting advice
 - Distinct targeting strategies and creatives deserve separate ad groups per audience; for similar audiences, Google recommends consolidating into fewer ad groups to broaden targeting without reducing ad relevance. [M]
@@ -643,7 +643,7 @@ Manual CPC lets you set a maximum price per click. [M] Raising it generally rais
 
 #### Default bids and overrides
 
-The ad group default bid is the maximum you pay per click for any keyword or placement without its own bid. [M] A bid on a specific keyword or placement overrides it. [M] Example: with a $0.50 default, a keyword raised to $0.60 uses $0.60. [M] Placement targeting can set a unique bid for a specific webpage. [M] With automated bidding other than Enhanced CPC, the default bid cannot be edited. [M]
+The ad group default bid is the maximum you pay per click for any keyword or placement without its own bid. [M] A bid on a specific keyword or placement overrides it. [M] Example: with a $0.50 default, a keyword raised to $0.60 uses $0.60. [M] Placement targeting can set a unique bid for a specific webpage. [M] With automated bidding other than Enhanced CPC, the default bid cannot be edited. [M] (Enhanced CPC has since ended for Search and Display campaigns. [M])
 
 #### Bid adjustments
 
@@ -666,7 +666,7 @@ With **vCPM** you set the maximum for each 1,000 viewable impressions, [M] and a
 
 Worked example [I]: a $5 vCPM and 1,000 served impressions of which 600 are viewable cost $3.00. Keeping $5 of spend per 1,000 served at 60% viewability needs about $8.33 (5 ÷ 0.6).
 
-Sources: F484, F486, F489, F637, F677, F779, F781–F795, F798–F811, F813, F816–F858, F863–F869, F882
+Sources: F484, F486, F489, F637, F677, F779, F781–F795, F798–F811, F813, F816–F858, F863–F869, F882, F1091
 
 ### 2.9 Viewability
 
@@ -826,3 +826,11 @@ Sources: F898, F899, F900, F915, F962, F973, F982, F983
 - [05 — Audiences](05-audiences.md): audience segments are applied in Targeting or Observation mode, and layering them changes reach.
 - [06 — Creative and assets](06-creative.md): uploaded sizes and responsive assets decide which inventory slots an ad can fill.
 - [20 — Awareness and reach](20-awareness-reach.md): video partners, viewability and suitability settings shape reach and cost in awareness campaigns.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Display bidding lines showed Enhanced CPC as a current option. It ended for Search and Display campaigns in the week of 31 March 2025 | 2.1, 2.2, 2.8 |

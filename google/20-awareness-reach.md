@@ -1,6 +1,6 @@
 # 20 — Awareness and reach
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (7 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (7 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (video frequency cap corrected; see section 8)
 
 **Where this sits:** This module covers the top of the funnel on Google: video campaigns on YouTube that aim to make people know a brand (awareness) or think about it (consideration), rather than click or buy right away. It builds on the campaign types, bidding and creative modules, and hands off to measurement and placement controls.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [06 — Creative](06-creative.md)
@@ -324,11 +324,11 @@ Sources: F105, F169, F170, F171, F179, F180, F181, F182, F183, F185, F186, F197,
 Sources: F160, F354, F355, F366, F367, F373, F384, F388, F389, F394, F409, F225, F353
 
 #### Controlling frequency
-Frequency caps limit how often one person sees your ads. Video frequency caps apply to signed-in users, or devices for signed-out users, and can only be set at campaign level [M]. In the auction they apply only to in-stream and bumper ads [M], so in-feed and Shorts impressions are outside that cap [I]. Example: with a cap of 3 per week, a person can see at most 3 in-stream or bumper ads per week from the campaign [I]. Target frequency campaigns instead aim for a frequency you choose per week or month [M].
+Frequency caps limit how often one person sees your ads. Video frequency caps apply to signed-in users, or devices for signed-out users, and can only be set at campaign level [M]. One help page says in-feed, in-stream and bumper ads all count toward the campaign's cap [M]. Another says that when a person reaches the cap Google stops showing them the campaign, and that this applies only to in-stream and bumper ads in the auction [M]. Neither page mentions Shorts, or says which of these applies to in-feed ads in the auction, so do not treat a cap of 3 as a promise of at most 3 impressions [I]. Target frequency campaigns instead aim for a frequency you choose per week or month [M].
 
 Budget timing matters: a large budget increase near the end of a campaign may leave too little time to reach frequency on new users, and a large decrease may leave too little budget to bring already-reached users up to the desired frequency [M]. With Audiences set, users are ensured to match the targeting criteria for their first frequency [M].
 
-Sources: F306, F364, F368, F369, F370, F171
+Sources: F306, F364, F368, F369, F370, F171, F578, F657
 
 #### Campaign groups
 When campaigns are grouped:
@@ -1344,7 +1344,7 @@ Sources: F1065, F1066, F1067, F1068, F1069, F1070, F1071, F1343, F1344, F1345, F
    **Answer:** They are different counts with different rules and clocks. Google Ads counts billed views by format rules; the public count is not used to bill you; earned and organic views count after 10 seconds. Billing invoices are the source of truth.
 
 4. A buyer sets a weekly frequency cap of 3 on a Video campaign that uses in-stream, in-feed and Shorts. Is that person guaranteed to see no more than 3 impressions a week? Explain.
-   **Answer:** No. In the auction the cap applies only to in-stream and bumper ads, so in-feed and Shorts impressions fall outside it. Caps also apply to an identifier, so one person on several devices can look like several users.
+   **Answer:** No. One help page says in-feed, in-stream and bumper ads all count toward the cap, but another says that in the auction the stop at the cap applies only to in-stream and bumper ads, and neither mentions Shorts. Caps also apply to an identifier, so one person on several devices can look like several users.
 
 5. When would you use Target frequency instead of a frequency cap?
    **Answer:** A cap sets a maximum; Target frequency sets how many times you want each person in the audience to see the ad, per week or month, and the system bids to get them there. Use it when repeat exposure is the goal. It needs a new campaign, a single ad group, no shared budget and a high enough bid.
@@ -1371,3 +1371,11 @@ Sources: F1065, F1066, F1067, F1068, F1069, F1070, F1071, F1343, F1344, F1345, F
 - [06 — Creative](06-creative.md): video lengths, orientations, multi-format ads, Shorts and vertical assets decide where an awareness ad can serve.
 - [10 — Measurement](10-measurement.md): Brand Lift, Search Lift, Conversion Lift, Cross-Media Reach and experiments belong to the wider question of proving what ads caused.
 - [22 — Placements and brand safety](22-placements-brand-safety.md): exclusions, content suitability and viewability shape where reach is bought and how much of it counts.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Said in-feed and Shorts impressions fall outside a video frequency cap. One page counts in-feed toward the cap, another limits the stop at the cap to in-stream and bumper ads in the auction, and neither mentions Shorts | 2.3, 6 |

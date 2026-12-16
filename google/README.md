@@ -37,7 +37,7 @@ Read the modules in the order below. The teaching modules come to about 462,000 
 | [11-diagnostics](11-diagnostics.md) | Read optimization score, recommendations and statuses, and work through a performance drop in a fixed order |
 | [12-playbooks](12-playbooks.md) | Follow ready-made recipes for common jobs, each pointing to the module that justifies every step |
 | [13-policy-privacy](13-policy-privacy.md) | Read Google Ads policies, pass ad review and verification, and handle consent and privacy requirements that change what data and options they have |
-| [14-glossary](14-glossary.md) | Focus: A single alphabetical list of every term defined in modules 00–13, 20, 22, 24 and 25 |
+| [14-glossary](14-glossary.md) | A single alphabetical list of every term defined in modules 00–13, 20, 22, 24 and 25 |
 | [15-sources-changelog](15-sources-changelog.md) | Where the facts come from, a dated timeline of platform and API changes, changes reported by practitioners but not confirmed, what could not be read, and the open questions |
 | [16-learning-resources](16-learning-resources.md) | What to read or watch next: the official training, the most-used official pages, and ranked videos and practitioner reading for each topic |
 | [17-project-runbook](17-project-runbook.md) | Choose the objective, campaign type, goal and structure for a business with decision trees, and run a whole six-month project: phases, cadence, incident playbooks and three simulated projects |
@@ -49,12 +49,13 @@ Read the modules in the order below. The teaching modules come to about 462,000 
 ## 2. How every module is built
 
 1. **The idea in plain words**, with key terms (linked to the glossary).
-2. **Mechanics**: how the platform works, from its own pages, each sub-section ending in a Sources line (F-numbers).
+2. **Mechanics**: how the platform works, from its own pages, each sub-section ending in a Sources line (F-numbers). Modules 14 to 17 are reference modules and have no Sources lines; 15 and 16 link their sources in the text.
 3. **Practitioner evidence**: what agencies, tool makers and trade press report, with their sample and method, and whether it agrees with the platform.
 4. **Field hypotheses (untested)**: claims from creator videos and AI advisors, with a way to test each one.
 5. **What is not known**: open questions and pages that disagree.
 6. **Check yourself**: a short quiz.
 7. **Connects to**: the modules this one depends on and feeds.
+8. **Changelog**: in modules corrected since first publication. Modules 15 and 16 are built differently, so theirs is section 7 in 15 and unnumbered in 16.
 
 <a id="evidence-tags"></a>
 Tags on every claim:
@@ -62,9 +63,11 @@ Tags on every claim:
 | Tag | Meaning |
 |---|---|
 | [M] | Google's own help pages, policies, developer docs or announcements |
+| [E] | Google's own engineering or research work: engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see. How-to videos that Google publishes as help content are [M] |
 | [P] | Practitioners: agencies, tool makers, trade press (with sample and method where given) |
 | [S] | Creator videos (read through NotebookLM): a hypothesis to test, not a rule |
 | [A] | An answer from the platform's AI advisor: a lead, checked against [M] where possible |
+| [T] | A standard textbook or peer-reviewed paper that was actually read, with the venue named in the claim. True as theory; it says nothing about how Google applies it |
 | [I] | Our own explanation, illustration or arithmetic |
 
 ## 3. How it was made and how far to trust it
@@ -79,7 +82,7 @@ Tags on every claim:
 
 - `NN-*.md`: the modules.
 - `research/facts.jsonl`: every fact, one per line, with its fact ID (`fid`), source URL, claim, tier (tag) and the date it was checked.
-- `research/source-maps/`: one file per module that turns the module's `Sources:` numbers (F1, F2, …) into fact IDs and source URLs.
+- `research/source-maps/`: one file for each module that has `Sources:` lines (00 to 13, 20, 22, 24 and 25), turning their numbers (F1, F2, …) into fact IDs and source URLs.
 
 ### How to trace a claim
 

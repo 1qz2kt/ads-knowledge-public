@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
 
 **Where this sits:** this is the reference module behind all the others. It shows where the knowledge base's facts come from, what changed on Google Ads and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -43,6 +43,7 @@ Scope: changes that affect campaigns, delivery, cost, measurement, policy or acc
 | 2026-08 | First migration phase of Local Services advertisers (selected home and storefront services, United States) into Google Ads. | [24-reporting](24-reporting.md) | [M] ([source](https://support.google.com/google-ads/answer/17213585?hl=en)) |
 | 2026-07-21 | In-account appeals are no longer available for policy decisions older than 6 months; contact Google Ads support instead. | [13-policy-privacy](13-policy-privacy.md) | [M] ([source](https://support.google.com/google-ads/answer/9338593?hl=en)) |
 | 2026-06-15 | Offline conversion import and enhanced conversions for leads uploads move to the Data Manager API and are blocked in the Google Ads API. | [02-signals](02-signals.md) | [M] ([source](https://support.google.com/google-ads/answer/2998031?hl=en)) |
+| 2026-06-01 | Budget pacing changed for ad schedules that turn off whole days: pacing now tries to spend up to 30.4 times the daily budget in the month, still at most twice the daily budget in a day. | Campaigns with day-level ad schedules; not Smart campaigns, Local Services ads or Hotel commission ads | [M] ([source](https://support.google.com/google-ads/answer/16913225?hl=en)) |
 | 2026-06-01 | Data retention: hourly, daily and weekly data kept 37 months; monthly, quarterly and annual data kept 11 years. | [13-policy-privacy](13-policy-privacy.md) | [M] ([source](https://support.google.com/google-ads/answer/10769131?hl=en)) |
 | 2026-06 | A bidding strategy label change needs no action in the account. | [04-bidding-budget](04-bidding-budget.md) | [M] ([source](https://support.google.com/google-ads/answer/7065882?hl=en)) |
 | 2026-06 | Product reporting expanded; before, cost and conversions showed only for products in Performance Max ads on Search and in Standard Shopping. | [03-campaign-structure](03-campaign-structure.md) | [M] ([source](https://support.google.com/google-ads/answer/17035334?hl=en)) |
@@ -196,9 +197,9 @@ Read each row as "someone reports this", not "Google says this". The Status colu
 | 2025-10-07 | Shorts began counting a view on start or replay with no minimum watch time (the report dates this 31 March). | YT Q2 2025 report | P | not confirmed | [P] ([source](https://cdnc.heyzine.com/flip-book/pdf/11f948d5f9723a1c88c204e911506de3ff0d9018.pdf)) |
 | 2025-06 | Limited testing brought 30-second non-skippable ads into standard auctions beyond reservation. | YT Q2 2025 report | P | not confirmed | [P] ([source](https://cdnc.heyzine.com/flip-book/pdf/11f948d5f9723a1c88c204e911506de3ff0d9018.pdf)) |
 | 2026-09-16 | Median cost per lead fell in 2026 for the first time in five years (13,474 US Search campaigns, April 2025 to March 2026). | WordStream | P | not confirmed | [P] ([source](https://www.wordstream.com/blog/google-ads-benchmarks-2026)) |
-| not dated | Budget-limited Target CPA and Target ROAS campaigns will drift toward their set targets from 17 August (year not stated), raising CPA or lowering ROAS. | Video "Google Ads Smart Bidding Update: What to Do Before August 17" | S | partly confirmed (Google confirms the change, not the direction) | [S] ([source](https://www.youtube.com/watch?v=rzB-54-Fm1E)); [M] ([source](https://support.google.com/google-ads/answer/12266223?hl=en)) |
+| not dated | Budget-limited Target CPA and Target ROAS campaigns will drift toward their set targets from 17 August (year not stated), raising CPA or lowering ROAS. | Video "Google Ads Smart Bidding Update: What to Do Before August 17" | S | confirmed for campaigns that were beating their target | [S] ([source](https://www.youtube.com/watch?v=rzB-54-Fm1E)); [M] ([source](https://support.google.com/google-ads/answer/12266223?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/17061251?hl=en)) |
 | 2027-01 | New Display campaigns cannot be created from January 2027, and remaining ones migrate to Demand Gen in 2027. | Video "Google Display Ads Moving to Demand Gen: Everything You Need to Know" | S | partly confirmed (Google gives no date) | [S] ([source](https://www.youtube.com/watch?v=mg7nVa89_Pk)); [M] ([source](https://support.google.com/google-ads/answer/13695777?hl=en)) |
-| 2026-06-01 | From 1 June 2026, budget pacing tries to spend the full monthly budget during active ad hours. | Video "Google Ads New Budget Pacing Update - Here's the Fix (2026)" | S | not confirmed | [S] ([source](https://www.youtube.com/watch?v=bZLETU7TkP4)) |
+| 2026-06-01 | From 1 June 2026, budget pacing tries to spend the full monthly budget during active ad hours. | Video "Google Ads New Budget Pacing Update - Here's the Fix (2026)" | S | partly confirmed (Google confirms the change for schedules that turn off days; it does not cover hours) | [S] ([source](https://www.youtube.com/watch?v=bZLETU7TkP4)); [M] ([source](https://support.google.com/google-ads/answer/16913225?hl=en)) |
 | not dated | The standard minimum spending threshold is $500, up from $350. | Video "Google Ads Billing Explained" | S | not confirmed | [S] ([source](https://www.youtube.com/watch?v=62573d3Znmo)) |
 | 2026-11-12 | Google Ads Editor 2.14 made AI Max, Text Customization and Final URL Expansion the default on new Search campaigns created in Editor. | Google's AI assistant | A | not confirmed | [A] (answer from Google's AI advisor in Google Ads; no public page) |
 | 2026-02 | Creating new call-only ads was removed in February 2026; existing ones stop serving in February 2027. | Google's AI assistant | A | confirmed | [A] (answer from Google's AI advisor in Google Ads; no public page); [M] ([source](https://support.google.com/google-ads/answer/16598240?hl=en)) |
@@ -217,7 +218,7 @@ Read each row as "someone reports this", not "Google says this". The Status colu
 
 ## 5. What is most likely to change next
 
-Dates are those the pages give; all are after 6 December 2026.
+Dates are those the pages give. All were still ahead on 6 December 2026 except the Travel and Hotel migration line: its Q3 2026 start had passed and Q4 2026 was under way, and no page read says either move has happened.
 
 - Google Ads API: v26.3 is due in December 2026 and v27 in January 2027 [M] ([source](https://developers.google.com/google-ads/api/docs/sunset-dates)).
 - API sunsets: v23 (and v23.1 to v23.3) in February 2027, v24 in May 2027, v25 in August 2027, and v26 in November 2027 [M] ([source](https://developers.google.com/google-ads/api/docs/sunset-dates)). Requests to a sunset version fail, so tools need upgrading before these dates.
@@ -226,7 +227,7 @@ Dates are those the pages give; all are after 6 December 2026.
 - March 2027 (day not stated): 15-second and 20-second standard non-skippable Video reach campaigns are upgraded automatically to multi-format ads [M] ([source](https://support.google.com/google-ads/answer/18935667?hl=en)).
 - 31 December 2026: Vietnam's reduced 8% VAT runs to this date, with 10% after it [M] ([source](https://support.google.com/google-ads/answer/2375370?hl=en)). 1 January 2027: France Regulatory Operating Cost rises from 2% to 3% [M] ([source](https://support.google.com/google-ads/answer/9750227?hl=en)); Turkey's falls from 4.5% to 2.25% (same page); accounts billed in Brazil get a 2.9% Local Ads Adjustment and CIBS taxes are also deducted from prepaid amounts [M] ([source](https://support.google.com/google-ads/answer/18857390?hl=en)).
 - 31 January 2027: the minimum vehicle image size becomes 500 x 500 pixels for every product category [M] ([source](https://support.google.com/google-ads/answer/11190670?hl=en)).
-- Travel: Hotel campaigns are scheduled to migrate to Search campaigns for Travel starting Q4 2026 (no day given), and Travel campaigns from Q3 2026 [M] ([source](https://support.google.com/google-ads/answer/9244174?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/10723637?hl=en)).
+- Travel: Hotel campaigns are scheduled to migrate to Search campaigns for Travel starting Q4 2026 (no day given), and Travel campaigns from Q3 2026 [M] ([source](https://support.google.com/google-ads/answer/9244174?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/10723637?hl=en)). Read again on 16 December 2026, the pages still word both as upcoming.
 - Rolling out or in beta, no date: the Android passkey option is being rolled out in phases [M] ([source](https://support.google.com/google-ads/answer/16917887?hl=en)); reusing an existing Payments profile for a manager account is being rolled out gradually [M] ([source](https://support.google.com/google-ads/answer/14169584?hl=en)); multi-party authorization in the API is in beta [M] ([source](https://developers.google.com/google-ads/api/docs/release-notes)).
 - The Local Services move into Google Ads continues in phases; later waves in late 2026 and 2027 are reported only by a trade-press site (section 3) [P] ([source](https://www.searchenginejournal.com/rundowns/regain-control-of-google-ads-better-tracking-clearer-proof-of-roi/)).
 
@@ -244,6 +245,9 @@ These are the questions the platform's public pages do not answer, or answer in 
 | India regulatory operating cost | From 1 September 2024 ads served in India carry no 2% charge [M] | From 1 October 2021 a 2% charge applied when billing country was not India [M] | Follow the newer page: no charge since September 2024. | [M] ([source](https://support.google.com/google-ads/answer/9750227?hl=en)) |
 | France regulatory operating cost | From 1 January 2027 the charge is 3% [M] | Before that date it was 2% [M] | Not a true conflict: 2% applies until the date, 3% after it. The 3% is not yet in effect (as of December 2026). | [M] ([source](https://support.google.com/google-ads/answer/9750227?hl=en)) |
 | Postal delivery of hard-copy documents | Delivery can take up to 10 days, or up to 10 business days on another passage [M] | Delivery can take up to 14 working days [M] | The pages do not say which is current. Plan for the longer figure, 14 working days [I]. | [M] ([source](https://support.google.com/google-ads/answer/1723045?hl=en)) |
+| Demand Gen view-through optimization default | VTC optimization bidding is off by default for Demand Gen [M] | Newly created Demand Gen campaigns have it on by default [M] | Check the setting on every Demand Gen campaign [I]. | [M] ([source](https://support.google.com/google-ads/answer/16542520?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/16399666?hl=en)) |
+| Video frequency cap | In-feed, in-stream and bumper ads all count toward the campaign's cap [M] | In the auction, the stop at the cap applies only to in-stream and bumper ads [M] | Do not treat a cap as a limit on every impression [I]. | [M] ([source](https://support.google.com/google-ads/answer/117579?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/6034106?hl=en)) |
+| Campaign total budgets | Available for Demand Gen, Search, Standard Shopping, Performance Max and YouTube [M] | Designed for Search, Shopping and Performance Max, 3 to 90 days [M] | Check the campaign's own settings before planning on a total budget [I]. | [M] ([source](https://support.google.com/google-ads/answer/15137812?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/10487143?hl=en)) |
 | How long to feed values before value-based bidding | Report values for 4 weeks or 3 conversion cycles, whichever is longer, before setting a ROAS target [M] | Upload values for 3 weeks or 1-2 conversion cycles, whichever is longer [M] | Neither page is dated. Use the longer wait, 4 weeks or 3 cycles [I]. | [M] ([source](https://support.google.com/google-ads/answer/6268633?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/15099424?hl=en)) |
 | Start time of scheduled reports for accounts with no time zone | Reports start at 3 AM Pacific Time [M] | Reports run at 1 AM Pacific (individual) or 5 AM Pacific (manager) [M] | Neither page is dated. Set the account time zone explicitly and check when the first report really arrives [I]. | [M] ([source](https://support.google.com/google-ads/answer/6201327?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/2404176?hl=en)) |
 | Confidence level of lift results | Lift results use 80% two-sided intervals [M] | Relative lift usually uses a 90% interval [M] | Neither page is dated. Read the level printed in your own study report and do not assume either [I]. | [M] ([source](https://support.google.com/google-ads/answer/12383701?hl=en)), [M] ([source](https://support.google.com/google-ads/answer/14744837?hl=en)) |
@@ -264,7 +268,7 @@ Full list: [00, section 5](00-foundations.md#5-what-is-not-known).
 - No page gives a formula, scale or weighting for Ad Rank, or the price-per-click formula, only the principle of paying the least needed to beat the advertiser below.
 - The 0 and 40 thresholds in the module are illustrations. Real thresholds are set per auction and not published.
 - No page says how Quality Score's three parts are weighted into the 1 to 10 number.
-- What changed on August 17, 2026 in bidding for budget-limited campaigns is not described, and neither is how long the temporary swings last (as of December 2026).
+- How long the temporary swings from the August 17, 2026 bidding change last is not stated. The change itself is described ([module 04](04-bidding-budget.md), section 2.3).
 - Pages disagree on whether Performance Max auction insights exist at account and campaign level or at campaign level only.
 - The $50 per day AI Max budget floor comes from press reports, not from a help page.
 - The minimum conversions needed for conversion columns to appear is not stated.
@@ -286,7 +290,7 @@ Full list: [02, section 5](02-signals.md#5-what-is-not-known).
 ### Campaign structure and campaign types ([03](03-campaign-structure.md))
 
 - With average daily budgets you are never charged more than the daily spending limit, which is 2 times the average daily budget for most campaigns [M] ([source](https://support.google.com/google-ads/answer/10486938?hl=en)).
-- The exact change made by the August 2026 bidding update, and its date for demand-led budgeting, are not described; only how to respond is given. The statement that it covers Target CPA and Target ROAS in most campaign types is in [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)).
+- The August 17, 2026 bidding update is described: budget-limited campaigns with targets now stay closer to them, and it covers Target CPA and Target ROAS in most campaign types [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)). No page read says when demand-led budgeting was introduced.
 - Guidance conflicts on overlap: Performance Max advice says avoid overlapping Shopping campaigns, while the Shopping guide says both may target the same products with Ad Rank deciding.
 - Whether local inventory ads running by default in Shopping changed with the August 2026 date is not confirmed in any page [M] ([source](https://support.google.com/google-ads/answer/7232982?hl=en)).
 - Lookalike segments: pages disagree on where they work, and the current seed-list minimum is not published even though the 100-user minimum is said to no longer apply.
@@ -369,10 +373,10 @@ Full list: [09, section 5](09-app.md#5-what-is-not-known).
 - The platform does not publish how data-driven attribution divides credit, and pages disagree on volume needs: all actions eligible, versus some needing 3,000 interactions and 300 conversions.
 - Google no longer supports first click, linear, time decay and position-based models [M] ([source](https://support.google.com/google-ads/answer/6259715?hl=en)); the retirement date comes only from trade press [P].
 - No page states the default click-through window for ordinary web actions, or the maximum view-through window.
-- No page says how modeled conversions are shown apart from observed ones, or the volume modeling needs; the 700-click figure is a practitioner claim [P].
+- No page says how modeled conversions are shown apart from observed ones. The volume consent mode modeling needs is stated: 700 ad clicks over 7 days per country and domain grouping [M] ([source](https://support.google.com/google-ads/answer/10548233?hl=en)).
 - No page gives the statistical method for Conversion Lift; holdback range and duration come only from an assistant [A] and await verification.
 - Features announced on 21 May 2025 (reduced-threshold incrementality testing in the interface, attributed branded searches, an MMM data API) had no later status in the pages found.
-- No page describes Meridian: inputs, outputs or how to use it with experiments.
+- No Google Ads help page read describes Meridian's inputs, outputs or how to run it. The pages do say experiment results can calibrate a marketing mix model ([module 10](10-measurement.md), section 2.10).
 
 Full list: [10, section 5](10-measurement.md#5-what-is-not-known).
 
@@ -381,7 +385,7 @@ Full list: [10, section 5](10-measurement.md#5-what-is-not-known).
 - A new campaign or bid strategy triggers a temporary Learning status [M] ([source](https://support.google.com/google-ads/answer/16559211?hl=en)), but no page firmly states how long the label lasts.
 - The formula that turns recommendation uplifts into the optimization score is not published, and it is unclear whether the 7 percent example means points or percent.
 - Dismissed recommendations hide for 30 or 60 days depending on the reason, but which reason gives which period is not stated.
-- The pages do not say how the August 17, 2026 bidding change alters bids or spend; only which campaigns it covers and that budgets and targets are not changed automatically.
+- The pages give no figure for how far the August 17, 2026 bidding change moves a given campaign's bids or spend. They do say it keeps budget-limited campaigns closer to target and does not directly raise spend [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)).
 - No page gives one set of normal recovery times after a performance drop.
 - Payment processing times differ between sections of the same page (for example money transfers listed as 3, 5, 10 or 10 to 15 days).
 
@@ -451,7 +455,19 @@ Full list: [24, section 5](24-reporting.md#5-what-is-not-known).
 - Pages disagree on prepay card rules: only debit cards, or credit cards approved for international use.
 - Refund timing differs across page versions; one says 4-12 weeks including bank time [M] ([source](https://support.google.com/google-ads/answer/2424604?hl=en)).
 - Some tax facts name no country, such as 20% VAT for certain Individual entrepreneur customers served by Google Ireland [M] ([source](https://support.google.com/google-ads/answer/2375370?hl=en)).
-- Actual spend can exceed the average daily budget by up to 2 times [M] ([source](https://support.google.com/google-ads/answer/1704424?hl=en)); the pacing change claimed for June 2026 is not published by the platform [S].
+- Actual spend can exceed the average daily budget by up to 2 times [M] ([source](https://support.google.com/google-ads/answer/1704424?hl=en)); the pacing change of 1 June 2026 for ad schedules that turn off days is published [M] ([source](https://support.google.com/google-ads/answer/16913225?hl=en)).
 - The Italian regulatory cost after 1 January 2027, and the Brazilian CIBS tax rate, are not stated.
 
 Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
+
+## 7. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | The June 2026 budget pacing change was marked not confirmed. Google's page confirms it for ad schedules that turn off days; added to the official timeline | 2, 3 |
+| 2026-12-16 | A creator row on the 17 August 2026 change is now confirmed for campaigns that were beating their target | 3 |
+| 2026-12-16 | Said every listed date is after 6 December 2026. The Travel migration's Q3 2026 start had already passed | 5 |
+| 2026-12-16 | Updated open questions that Google's pages do answer: the August 2026 change, the 700-click modelling threshold, calibrating a mix model and the June 2026 pacing change | 6 |
+| 2026-12-16 | Added three rows to the table of contradicting pages: Demand Gen view-through default, video frequency cap, campaign total budget types | 6 |

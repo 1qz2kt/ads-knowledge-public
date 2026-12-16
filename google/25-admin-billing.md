@@ -1,6 +1,6 @@
 # 25 — Admin and billing
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (13 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (13 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-16 (June 2026 pacing change confirmed and added to section 2; see section 8)
 
 **Where this sits:** This is the money-and-accounts module. Earlier modules explain how ads are bought and delivered; this one explains who pays for them, how the bill reaches you, and what can switch an account off. It also covers the agency side (manager accounts and the Partners badge).
 **Read first:** [00 — Foundations](00-foundations.md), [01 — System model](01-system-model.md), [13 — Policy and privacy](13-policy-privacy.md)
@@ -1285,7 +1285,7 @@ Google Ads has more than one layer of spending control. Mixing them up is the mo
 #### The campaign layer: average daily budget and the monthly limit
 A campaign's **average daily budget** is the amount you are willing to spend on that campaign on a typical day. Google does not promise to spend exactly that amount each day. It spends more on days when clicks and conversions are more likely, and less on quieter days [M]. Changing a budget therefore changes both how often your ads are shown and how much you can be charged [M].
 
-The safety rule that makes this acceptable is a monthly ceiling. A campaign's monthly spending limit is its average daily budget multiplied by 30.4 days (the average number of days in a month), and the platform says you will not pay more than that limit [M]. If you spend less than the average daily budget on some days, your monthly cost may be lower than expected [M]. To go the other way, from a planned monthly amount to a daily budget, divide the monthly amount by 30 [M].
+The safety rule that makes this acceptable is a monthly ceiling. A campaign's monthly spending limit is its average daily budget multiplied by 30.4 days (the average number of days in a month), and the platform says you will not pay more than that limit [M]. If you spend less than the average daily budget on some days, your monthly cost may be lower than expected [M]. If an ad schedule turns off whole days of the week, the most a month can cost is daily budget × 2 × scheduled days when 15 or fewer days are scheduled, and daily budget × 30.4 when 16 or more are. Since 1 June 2026 pacing tries to spend up to that monthly figure even though the campaign runs on fewer days [M]. To go the other way, from a planned monthly amount to a daily budget, divide the monthly amount by 30 [M].
 
 Worked example [I]: a campaign with a daily budget of $50 USD has a monthly limit of 50 x 30.4 = $1,520 USD. A planned monthly amount of $900 USD gives an average daily budget of 900 / 30 = $30 USD, and a monthly limit of 30 x 30.4 = $912 USD.
 
@@ -1299,7 +1299,7 @@ Common mistake: assuming "daily budget" is a hard daily cap. The platform's word
 
 Related notes. Pay-per-lead campaigns have no daily spending limit; daily spend can vary on busy days but stays inside the monthly limit [M]. For Smart campaigns, spend in a month will not exceed the maximum monthly budget [M]. If one ad group stops serving, check the daily budget of the whole campaign, because the budget belongs to the campaign, not the ad group [M].
 
-Sources: F1783, F1784, F1785, F1786, F1787, F1788, F1789, F1790, F1806, F1852, F1853, F1883, F1884, F1885, F1972
+Sources: F1783, F1784, F1785, F1786, F1787, F1788, F1789, F1790, F1806, F1852, F1853, F1883, F1884, F1885, F1972, F2595, F2596, F2599
 
 #### Campaign total budgets
 A **campaign total budget** is an alternative to the average daily budget. You set one amount for a fixed run of 3 to 90 days [M]. It is designed for Search, Shopping and Performance Max campaigns [M]. It has no daily spending cap, and it is a hard cap on total spend for the whole duration [M]. If you change the total or the end date of a live campaign, the system recalculates the daily spend needed, so the platform advises against changing either after the start [M]. An existing average-daily-budget campaign cannot be switched to a total budget; you need a new campaign [M].
@@ -1868,14 +1868,14 @@ Sources: F1545, F1782, F1531, F1710, F1739
 Claims from creator videos that say they quote the platform. They are claims to test, not rules.
 | Who and when | Claim | How to test it | Relation to the platform's statements |
 |---|---|---|---|
-| Creator video on a 2026 pacing update; effective date given as 1 June 2026 | From 1 June 2026 budget pacing tries to spend the full monthly budget during active ad hours [S] | Compare daily spend and monthly total for the same campaign before and after that date | No platform page found says this |
+| Creator video on a 2026 pacing update; effective date given as 1 June 2026 | From 1 June 2026 budget pacing tries to spend the full monthly budget during active ad hours [S] | Compare daily spend and monthly total for the same campaign before and after that date | Google's page confirms a change from 1 June 2026: pacing tries to spend up to 30.4 times the daily budget even when an ad schedule turns off some days [M]. It does not apply to schedules that limit hours within a day [M], so "active ad hours" does not match [I]. |
 | Same video | Daily budgets act as monthly goals, so unspent weekend budget can be spent on active days such as Monday [S] | On a campaign with a weekday-only schedule, check whether weekday spend exceeds the daily budget | Supported in part: official pages say spend varies by day within the monthly limit |
 | Same video | The monthly cap is the daily budget times 30.4 [S] | Multiply a daily budget by 30.4 and compare with billed cost | Same as the official figure |
 | Same video | On any active day, spend can be up to 2 times (200%) the daily budget [S] | Compare daily cost in the Billed cost report with the daily budget over a month | Consistent with the official example in which a $10 daily budget gives a $20 day limit |
 | Creator video on billing | Standard minimum spending threshold is $500, up from $350 [S] | Check the threshold shown in the account's billing settings | No platform page found says this |
 | Creator videos on billing | Established payment history can raise thresholds to $1,000 or more; thresholds rise automatically with spend [S] | Watch the threshold after a run of successful payments | Supported in part only: official pages describe payment settings but not these figures |
 
-Sources: F1790, F1976, F1977, F1978, F1979, F1980, F1981, F1982
+Sources: F1790, F1976, F1977, F1978, F1979, F1980, F1981, F1982, F2595, F2596, F2598
 
 #### Account limits (2.12) and settings (2.15)
 | Who and when | Claim | How to test it | Relation to the platform's statements |
@@ -1921,7 +1921,7 @@ Sources: F2045, F2276
 - Refund timing figures conflict across page versions (about 2 weeks plus bank time, 4 weeks, 6 weeks, 60 days, 4 to 12 weeks); a help page states a refund after cancelation typically takes 4-12 weeks, including bank processing time, and goes to the original payment method [M] ([source](https://support.google.com/google-ads/answer/2424604?hl=en)); which figure applies to other payment methods or situations is not known.
 - The countries where money transfer is closed to new accounts are not named.
 - The minimum prepayment and payment thresholds are not published in general; they depend on country and currency.
-- A help page states that on any single day actual spend can exceed the average daily budget by up to 2 times, called overdelivery [M] ([source](https://support.google.com/google-ads/answer/1704424?hl=en)); the pacing change claimed for June 2026 is still not published by the platform.
+- A help page states that on any single day actual spend can exceed the average daily budget by up to 2 times, called overdelivery [M] ([source](https://support.google.com/google-ads/answer/1704424?hl=en)); the pacing change of 1 June 2026 for campaigns whose ad schedule turns off days is published [M] ([source](https://support.google.com/google-ads/answer/16913225?hl=en)).
 - No platform page found gives payment threshold amounts or how they rise.
 - No page found states the exact period for the high-touch monthly invoicing transition notice.
 - The list of evidence Google asks for when you report a compromised account, and the short list of allowed actions' full text, are referred to but not given in the sources reviewed.
@@ -1959,3 +1959,12 @@ Sources: F2045, F2276
 - [01 — System model](01-system-model.md): ads only serve when delivery and payment both work, so a billing stop is a delivery stop.
 - [04 — Bidding and budget](04-bidding-budget.md): campaign budgets set daily pacing; account budgets and billing thresholds sit above them.
 - [13 — Policy and privacy](13-policy-privacy.md): policy violations and verification are a separate route to suspension, and appeals follow the rules there.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly ceiling | 2.11 |
+| 2026-12-16 | Said no platform page describes the June 2026 budget pacing change. Google's page does, for ad schedules that turn off days | 4, 5 |
