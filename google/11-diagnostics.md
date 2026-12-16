@@ -1,6 +1,6 @@
 # 11 — Diagnostics
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the 1 June 2026 pacing sentence made exact; see section 8); earlier on 2026-12-16 (August 2026 bidding change, June 2026 pacing and Enhanced CPC brought up to date; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the 1 June 2026 pacing sentence made exact; the order for a drop in results made the same as in 12 and 17; see section 8); earlier on 2026-12-16 (August 2026 bidding change, June 2026 pacing and Enhanced CPC brought up to date; see section 8)
 
 **Where this sits:** This module comes after you know how campaigns are built, bid and measured, and before the ready-made recipes. It teaches you to read the signals Google Ads gives you about your own account and to work through a performance drop in a fixed order.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md), [06 — Creative and assets](06-creative.md), [10 — Measurement and attribution](10-measurement.md)
@@ -403,7 +403,7 @@ Sources: F92, F247, F415, F416
 
 ### 2.8 Diagnostic order
 
-A [**diagnosis**](14-glossary.md#diagnosis) is the act of finding the cause of a performance problem by checking possible causes one at a time, in a fixed sequence, instead of changing settings at random. The platform's help pages do not publish one single "performance drop checklist". The order below is built by joining separate help-page statements about tracking, billing, status, budget, targeting and bidding. The sequence itself is an arrangement made for this knowledge base `[I]`; each individual check is a platform statement. The logic of the order is: first make sure the drop is real, then check whether ads are able to run at all, then check how much they are allowed to spend, then who can see them, then whether measurement is correct, then what was changed, and only last the bidding system's own behaviour. Cheap, common, easy-to-confirm causes come first so you do not rebuild a strategy over a billing problem `[I]`.
+A [**diagnosis**](14-glossary.md#diagnosis) is the act of finding the cause of a performance problem by checking possible causes one at a time, in a fixed sequence, instead of changing settings at random. The platform's help pages do not publish one single "performance drop checklist". The order below is built by joining separate help-page statements about tracking, billing, status, budget, targeting and bidding. The sequence itself is an arrangement made for this knowledge base `[I]`; each individual check is a platform statement. The logic of the order is: first make sure the drop is real, then check whether ads are able to run at all, then check how much they are allowed to spend, then who can see them, then whether measurement is correct, then what was changed, and only last the bidding system's own behaviour. Cheap, common, easy-to-confirm causes come first so you do not rebuild a strategy over a billing problem `[I]`. This is the one order of the library: [12 — Playbooks, 2.10](12-playbooks.md#210-when-results-drop) and [17 — Project runbook, 2.9](17-project-runbook.md#29-incident-playbooks) use it, with the same steps in the same sequence. No help page gives an order, so the sequence is ours `[I]`; the one step a platform statement puts first is Step 0, because conversions are dated to the impression and the newest days are incomplete. If clicks and spend are steady and only conversions fell, Step 6 says to test the tracking first.
 
 #### Step 0. Decide what "drop" means and read the data fairly
 Write down which number fell (impressions, clicks, conversions, cost, cost per conversion), over which dates, compared with which equally long earlier dates. This step prevents chasing a false drop `[I]`.
@@ -440,7 +440,7 @@ Where a payment is slow, the help pages give typical processing times by method,
 Sources: F514, F518, F519, F520, F527, F694, F703, F704, F705, F706, F707, F708, F739, F740, F741, F743, F789, F804, F805, F816, F820, F821, F822, F823, F825, F826, F836
 
 #### Step 3. What status does the campaign or ad show?
-Open the status of the campaign and ad. An **Eligible (Limited)** status caused by policy must be fixed by editing ads or targeting so that they comply. [M] A recommendation that was applied in error can be undone from the Change history page within 30 days. [M] Dismissed recommendations can come back later if they become relevant again. [M] For how statuses are defined, see the earlier part of this module.
+Open the status of the campaign and ad. An **Eligible (Limited)** status caused by policy must be fixed by editing ads or targeting so that they comply. [M] A recommendation that was applied in error can be undone from the Change history page within 30 days. [M] Dismissed recommendations can come back later if they become relevant again. [M] For how statuses are defined, see the earlier part of this module. For a shop, product status in the feed belongs to this step as well: it is item 3 of [12, 2.10](12-playbooks.md#210-when-results-drop) `[I]`.
 
 Sources: F522, F533, F788
 
@@ -456,6 +456,8 @@ Sources: F490, F494, F495, F496, F574, F873
 The default Location options setting targets people who are in, regularly in, or have shown interest in the included locations. [M] To show ads only to people likely to be physically in the targeted locations, set Location options to Presence: People in or regularly in your targeted locations. [M] An ad targeting a whole country may still show to people searching on that country's Google domain even when their IP addresses are outside the selected area, and ads are not shown to people whose IP address can be resolved only to the country level. [M] A change of this setting therefore changes who is counted, which can move traffic and conversion numbers without any change in the ads. `[I]`
 
 When you want to see an ad yourself, the Ad Preview and Diagnosis tool has limits: ads eligible only for the second page of results or later may not appear, and ad assets may not always display. [M] Absence in the tool is not proof the ad is not serving. `[I]`
+
+Two more checks belong to this step because they also change who sees the ads: whether audience, location, language or keyword targeting has become very narrow, and whether competition changed in Auction insights. Both are written out in [12, 2.10](12-playbooks.md#210-when-results-drop), items 5 and 6 `[I]`.
 
 Sources: F794, F795, F796, F797, F798, F799, F801, F802
 
@@ -492,9 +494,9 @@ Sources: F516, F517, F730, F731, F732, F733, F736, F737
 1. Confirm the drop is real and the days compared are complete (Step 0).
 2. Open Explanations and check notifications (Step 1).
 3. Billing, payment verification and review time (Step 2).
-4. Status of campaign and ads (Step 3).
+4. Status of campaign and ads, and product status for a shop (Step 3).
 5. Budget and monthly spending limit (Step 4).
-6. Location settings and how you are viewing the ad (Step 5).
+6. Location settings, narrow targeting, competition and how you are viewing the ad (Step 5).
 7. Tag coverage and conversion tracking (Step 6).
 8. Change history, recommendations and bidding tests (Step 7).
 9. Access and verification blocks if edits fail (Step 8).
@@ -605,6 +607,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-14: the diagnostic order is now stated as the one order of the library, shared with 12, 2.10 and 17, 2.9. Added pointers to the product-status, narrow-targeting and competition checks that 12 holds, and said which step is first because of a platform statement (Step 0) and which of the order is our own [I]. No step was renumbered and no fact was added | 2.8 |
 | 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.4 |
 | 2026-12-16 | Enhanced CPC, named in two recommendation rows, is marked as ended for Search and Display campaigns | 2.2, 2.3 |
 | 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly limit | 2.4 |

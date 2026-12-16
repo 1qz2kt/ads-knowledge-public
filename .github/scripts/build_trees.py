@@ -11,7 +11,9 @@ fact IDs through <platform>/research/source-maps/17-project-runbook.json (number
 
 Platforms are the entries of PLATFORMS below. A platform differs only in how its module writes nodes, tags,
 "Revisit" lines and Sources lines, so a new platform is one more entry (and its trees/ folder is then checked too).
-Meta cites once per tree (cites="tree"); TikTok cites under each node (cites="node").
+Meta cites once per tree (cites="tree"); TikTok and Google cite under each node (cites="node").
+Optional per-platform keys (a platform without them behaves as before): "tree_id" (node ID -> tree ID), "ref_known" (keep only
+node references that name a node of this platform's trees), "bare_section" (a link labelled only "2.6" names section 2.6), "updated_label" (the header word before "on:").
 build_llms_txt.py needs no change for a new platform: it lists every <platform>/trees/ folder that exists.
 step3_extra-style wording is per platform on purpose; branch wording is derived from the branch nodes found.
 """
@@ -74,6 +76,33 @@ PLATFORMS = {
                   "`facts_not_found` are all of them together. For example `python3 research-kit/tools/kb_query.py --facts tiktok/research/facts.jsonl --fid <fact ID>`, "
                   "or resolve one number with `--cite 17-project-runbook F12`."),
     },
+    "google": {
+        "name": "Google",
+        # **S1. Title?** rest   /   **S8. Creative.** rest   /   #### T0.1 Title? (tree 0 uses sub-headings)
+        "node": [re.compile(r"^\*\*(?P<id>[SLAC]\d+)\. (?P<title>.*?)\*\*\s*(?P<rest>.*)$"),
+                 re.compile(r"^#### (?P<id>T0\.\d+) (?P<title>.*?)(?P<rest>)$")],
+        "branch": None,
+        "ref": re.compile(r"\b(T0\.\d+|[SLAC]\d+)\b"),
+        "ref_known": True,
+        "bare_section": True,
+        "updated_label": "Corrected",  # Google's header says "Corrected on", not "Updated on"
+        "tree_id": lambda first: "0" if first.startswith("T0.") else first[0],
+        "anchors": "17-project-runbook.md",  # in-text "](#..." anchors point into the module; make them module-relative
+        "tag": re.compile(r"\[([MEPSAKIT])(?:[\],]| rules)"),
+        "revisit": re.compile(r"^\*\*Revisit this tree if\.\.\.\*\*\s*(.*)$"),
+        "revisit_bullets": True,
+        "cites": "node",
+        "legend": None,  # read from the table in google/README.md, so the two cannot drift apart
+        "intro_title": "From the module: how to read a tree",
+        "step1_extra": " (Google's module has no separate \"use it when\" line, so `use_when` is the opening text of the section; for tree 0 it includes the outline of its four nodes.)",
+        "step3_extra": " An ID that is not in this file belongs to the tree whose letter or `T0.` prefix it carries (T0.x is in tree-0.yaml, S1 to S10 in tree-s.yaml, L1 to L10 in tree-l.yaml, A1 to A10 in tree-a.yaml, C1 to C5 in tree-c.yaml). `refers_to` lists only nodes that exist in these files. The starting node of each tree is `start`.",
+        "branch_word": False,
+        "step7": ("To check a claim, look up its facts: each node's `sources` is its Sources line from the module, `facts` the fact IDs behind it "
+                  "and `facts_not_found` the numbers with no matching fact (a node with an empty `sources` has no Sources line in the module). "
+                  "The tree's `revisit_sources` and `revisit_facts` do the same for its \"Revisit this tree if...\" line, and the tree's own `facts` and "
+                  "`facts_not_found` are all of them together. For example `python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --fid <fact ID>`, "
+                  "or resolve one number with `--cite 17-project-runbook F12`."),
+    },
 }
 
 
@@ -131,10 +160,12 @@ def split_tables(lines):
     return "\n".join(text).strip(), tables
 
 
-def see_also(text):
+def see_also(text, bare_section=False):
     out = []
     for label, module in LINK.findall(text):
         section = label.split(",", 1)[1].strip() if "," in label else ""
+        if bare_section and "," not in label and re.fullmatch(r"\d+\.\d+", label.strip()):
+            section = label.strip()
         item = {"module": module, "section": section}
         if item not in out:
             out.append(item)
@@ -167,7 +198,7 @@ def parse(pid):
     lines = open(P["src"], encoding="utf-8").read().split("\n")
     head = "\n".join(lines[:6])
     verified = re.search(r"Verified on: (\d{4}-\d\d-\d\d)", head)
-    updated = re.search(r"Updated on: (\d{4}-\d\d-\d\d)", head)
+    updated = re.search(cfg.get("updated_label", "Updated") + r" on: (\d{4}-\d\d-\d\d)", head)
     start = lines.index("## 2. Mechanics")
     end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith("## "))
     blocks, cur = [], None
@@ -180,6 +211,7 @@ def parse(pid):
     intro_end = next(i for i in range(start + 1, end) if lines[i].startswith("### "))
     intro = "\n".join(lines[start + 1:intro_end]).strip()
     all_ids = fact_ids(P["facts"])
+    known = {h.id for b in blocks for x in b["lines"] for h in [match_node(cfg, x)] if h}
     trees = []
     for b in blocks:
         if not any(match_node(cfg, x) for x in b["lines"]):
@@ -212,7 +244,7 @@ def parse(pid):
             elif mode == "revisit" and cfg["revisit_bullets"] and line.startswith("- "):
                 revisit.append(line[2:].strip())
         ids = [n["id"] for n in nodes]
-        tree_id = ids[0].split(".")[0] if "." in ids[0] else ids[0][0]
+        tree_id = cfg["tree_id"](ids[0]) if "tree_id" in cfg else ids[0].split(".")[0] if "." in ids[0] else ids[0][0]
         out_nodes = []
         for k, n in enumerate(nodes):
             raw = "\n".join(n["lines"]).strip()
@@ -224,8 +256,9 @@ def parse(pid):
             if n["branch"]:
                 item["kind"] = "branch"
             item.update({"tags": ordered_unique(cfg["tag"].findall(raw + " " + n["title"])),
-                         "refers_to": [x for x in ordered_unique(cfg["ref"].findall(raw)) if x != n["id"]],
-                         "see": see_also(raw), "text": text})
+                         "refers_to": [x for x in ordered_unique(cfg["ref"].findall(raw))
+                                       if x != n["id"] and (not cfg.get("ref_known") or x in known)],
+                         "see": see_also(raw, cfg.get("bare_section", False)), "text": text})
             if tables:
                 item["tables"] = tables
             if cfg["cites"] == "node":

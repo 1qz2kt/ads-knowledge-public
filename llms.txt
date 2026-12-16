@@ -126,6 +126,15 @@ How to answer from this library:
 - [tree-a](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/tree-a.yaml): Tree A: App promotion; nodes, branches, tags and fact IDs from 17-project-runbook
 - [tree-m](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/meta/trees/tree-m.yaml): Messaging and calls as the conversion; nodes, branches, tags and fact IDs from 17-project-runbook
 
+## Google Ads decision trees (data)
+
+- [How to walk them](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/trees/README.md): format, walking order, and the example businesses
+- [tree-0](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/trees/tree-0.yaml): Tree 0: which objective or campaign type, which optimisation event; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-s](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/trees/tree-s.yaml): Tree S: Sales; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-l](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/trees/tree-l.yaml): Tree L: Leads; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-a](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/trees/tree-a.yaml): Tree A: App promotion; nodes, branches, tags and fact IDs from 17-project-runbook
+- [tree-c](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/trees/tree-c.yaml): Calls and messages as the conversion; nodes, branches, tags and fact IDs from 17-project-runbook
+
 ## TikTok Ads decision trees (data)
 
 - [How to walk them](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/tiktok/trees/README.md): format, walking order, and the example businesses

@@ -1,6 +1,6 @@
 # 17 — Running a full project: decision trees, campaign structure and runbook
 
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-16 (source lists added to section 2; statements the facts do not support fixed or marked as ours; the August 2026 bidding update put in the past tense; see section 8)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-17 (order for a drop in results made the same as in 11 and 12); earlier on 2026-12-16 (source lists added to section 2; statements the facts do not support fixed or marked as ours; the August 2026 bidding update put in the past tense; see section 8)
 
 **Where this sits:** This module comes after [12 — Playbooks](12-playbooks.md). Module 12 gives procedures for single moments (launch, the first weeks, the weekly review, testing, a drop in results); this module answers what comes before and around them: which campaign type, which optimisation event, which goal and structure to choose, and how to run a whole project for six months. It adds no new facts: every rule names its reason, the evidence tag of that reason and the module sub-section that explains it.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [10 — Measurement and attribution](10-measurement.md), [11 — Diagnostics](11-diagnostics.md), [12 — Playbooks](12-playbooks.md), and the objective modules [07 — Catalog and commerce](07-catalog-commerce.md), [08 — Leads](08-leads.md) and [09 — App campaigns](09-app.md).
@@ -1016,7 +1016,7 @@ Review date:          ____   Outcome on review: ____
 
 ### 2.9 Incident playbooks
 
-Twenty-five incidents, each in the same six lines: what you see, the first check, the likely causes (the cheapest to rule out first), what to do, how to stop it recurring, and where the mechanism is explained. All of them follow the general order of [12-playbooks, 2.10](12-playbooks.md): is measurement broken, did you change something, is the system still learning, is the budget limiting, is targeting too narrow, did competition change, then feed, then payment. Steps that change nothing in the account come before steps that change something. Figures in the examples are the invented figures of [2.10](#210-three-simulated-six-month-projects). [I]
+Twenty-five incidents, each in the same six lines: what you see, the first check, the likely causes (the cheapest to rule out first), what to do, how to stop it recurring, and where the mechanism is explained. All of them follow the general order of [12-playbooks, 2.10](12-playbooks.md), the same order as [11-diagnostics, 2.8](11-diagnostics.md): is the drop real and what do Google's tools say, then payment, then feed and product status, is the budget limiting, is targeting too narrow, did competition change, is measurement broken, did you change something, is the system still learning. Steps that change nothing in the account come before steps that change something. Figures in the examples are the invented figures of [2.10](#210-three-simulated-six-month-projects). [I]
 
 | # | Incident | Applies to | # | Incident | Applies to |
 |---|---|---|---|---|---|
@@ -1166,8 +1166,8 @@ Sources: F78, F548, F644–F647
 
 **14. Sudden rise in cost per result**
 - **Symptom:** cost per result up more than 20% for several complete days.
-- **First check:** the Explanations tool, which names reasons for large changes (open it before manual searching), then the order of 12, 2.10: measurement, your changes, learning, budget limits, narrow targeting, competition (Auction insights), feed, payment. [M] The order itself is this knowledge base's arrangement [I].
-- **Likely causes:** cheapest first: lag in the last days; a tracking or double-count change; an edit; learning; competition near a peak; a feed problem.
+- **First check:** the Explanations tool, which names reasons for large changes (open it before manual searching), then the order of 12, 2.10: is the drop real, payment, feed, budget limits, narrow targeting, competition (Auction insights), measurement, your changes, learning. [M] The order itself is this knowledge base's arrangement [I].
+- **Likely causes:** cheapest first, in the order of 12, 2.10: lag in the last days; a feed problem; competition near a peak; a tracking or double-count change; an edit; learning.
 - **Action:** act only on the first cause found; write it in the incident record.
 - **Prevention:** weekly review with the reference week.
 - **Link:** [11-diagnostics, 2.8](11-diagnostics.md); [12-playbooks, 2.10](12-playbooks.md).
@@ -1608,7 +1608,7 @@ Where the platform's pages do not settle a point, the tree or phase had to decid
 7. About 150 leads a month cannot reach the 150 treated plus 65 control conversions a study needs in a few weeks, and directional results need 1,000 conversions. (rule 22; [10, 2.6](10-measurement.md))
 8. Re-crawl corrections take 24 to 48 hours, store data 24 to 72 hours, product status up to 3 to 5 business days. (rule 14; [07, 2.4 and 2.7](07-catalog-commerce.md))
 9. Counterfactual = 118 × 70 ÷ 30 = 275; incremental = 1,100 − 275 = 825; 16,668 ÷ 825 = USD 20.20. (rule 22; [10, 2.6](10-measurement.md))
-10. The tag (measurement), then your own changes, then learning, budget, targeting, competition, feed and payment. ([12, 2.10](12-playbooks.md))
+10. Is the drop real (complete days, Explanations), then payment, feed, budget, targeting, competition, then the tag (measurement), your own changes and learning. ([12, 2.10](12-playbooks.md); [11, 2.8](11-diagnostics.md))
 
 </details>
 
@@ -1634,6 +1634,7 @@ What changed in this module after its first check, newest first. F numbers are r
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-14: the order for diagnosing a drop in results, named in incident 14, in the 2.9 introduction and in quiz answer 10, now follows the one order shared with 11, 2.8 and 12, 2.10 (it was the old order of 12). Incident 14's likely causes follow it too. The decision trees were also published as data files in `trees/`; no tree text changed | 2.9, 6 |
 | 2026-12-16 | Added a Sources line (F numbers) to each tree node, tree part, phase, cadence part, incident, project paragraph and the rules list that rests on a platform fact, and a source map of 707 facts that were already in the library. A list covers the whole block above it, not one sentence. The templates, the week-by-week tables and the closing tables of the three projects hold only our own design and invented arithmetic and have no Sources line | 2 |
 | 2026-12-16 | Statements that no recorded fact supports are now marked `[I]` or "our reading" instead of `[M]`: for example the Ad Rank rule between Performance Max and Standard Shopping, that "Ad strength is a checklist", the lost impression share (budget) signal for a budget limit, the weekly pace of adding negatives, the per-system split of App campaigns, "only trial start primary", the 3 to 10 day lag of qualified-lead uploads and the "no page gives a minimum" claims | 2.1 to 2.11 |
 | 2026-12-16 | The limited-by-budget bidding update was written as "starting August 17, 2026". It began on that date and Google finished the global rollout on 27 August 2026 ([Google answer 17125145](https://support.google.com/google-ads/answer/17125145?hl=en), read 2026-12-16); Google says it does not change budgets or targets automatically because of the update | 2.8 Monthly, 2.9 incident 19, 4.1, 5 |
