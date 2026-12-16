@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-16 (the 2027-01-01 API change stated in full)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-16 (2027-01-01 API change clarified; GMV Max 2027 changes pending)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -103,7 +103,7 @@ The Marketing API timetable page was read in a browser on 2026-12-06; the other 
 | Date | Change | Who it affects | Source |
 |---|---|---|---|
 | 2027-02-01 (upcoming) | The legacy industry field for ad account creation and industry retrieval is deprecated; use industry_id and /bc/industry/get/ | Agencies and tools that create ad accounts | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
-| 2027-01-01 (upcoming) | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation, including creating their ad groups, standard ads and Smart Creative ads; requests return an error. No update endpoint is listed. Migrate to the Upgraded Smart+ endpoints | Tools that build or copy manual campaigns | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2027-01-01 (upcoming) | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation, including creating their ad groups, standard ads and Smart Creative ads; requests return an error. The page as read lists create and copy endpoints only. Migrate to the Upgraded Smart+ endpoints | Tools that build or copy manual campaigns | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
 | 2026-12-07 (upcoming) | Upgraded Smart+ App Install and App Retargeting ad groups for apps eligible for Attribution Source Optimization must set app_attribution_source and app_data_source explicitly | App advertisers and their tools | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
 | 2026-12-01 (in effect) | The sandbox environment and all sandbox accounts are fully deprecated; create test accounts in production | Developers testing integrations | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
 | 2026-11-21 (in effect) | All ad accounts targeting Singapore must complete business verification; ad group creation, change and copy requests targeting Singapore are blocked otherwise | Advertisers targeting Singapore | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
@@ -193,6 +193,10 @@ These are the questions the platform's public pages do not answer, or answer in 
 |---|---|---|---|---|
 | Buyer rating scale for an advertised product | Buyers can rate their experience on a 0 to 5 scale. | Customers rate their overall experience on a 1 to 5 star scale. | Neither page is dated, so the current scale is unclear. Do not build reporting that depends on one scale; check what Ads Manager shows for your account [I]. | [M] ([source](https://ads.tiktok.com/resources/help/article/about-ad-account-health-in-tiktok-ads-manager?lang=en)); [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-ad-after-conversion-experience-customer-review-guidelines?lang=en)) |
 | Genre field limit in streaming ad catalogs | A streaming title can have at most 2 genres, comma separated. | The genre field is required and allows at most 5 comma-separated values. | Neither page is dated, so the current limit is unclear. Send no more than 2 genres per title, which fits both readings [I]. | [M] ([source](https://ads.tiktok.com/resources/help/article/available-fields-for-streaming-ads-catalogs?lang=en)); [M] ([source](https://ads.tiktok.com/resources/help/article/creative-specifications-for-streaming-ads?lang=en)) |
+
+### Dated changes not yet recorded here
+
+- TikTok's [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3) also lists GMV Max changes dated 15 January and 28 February 2027. They are not yet recorded in this library, so read the page before you plan GMV Max work around those dates [I].
 
 ### Foundations ([00](00-foundations.md))
 
@@ -427,8 +431,9 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module's own statements after its first check, newest first. Platform changes are in section 2.
 
-### 2026-12-16: the 2027-01-01 API change
+### 2026-12-16: the 2027-01-01 API change, and what is still missing
 
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
-| 2 and 5, row 2027-01-01 | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation | The same, and this includes creating their ad groups, standard ads and Smart Creative ads; no update endpoint is listed, and the page does not say that Ads Manager stops offering manual campaigns | [developer page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3), read 2026-12-06 |
+| 2 and 5, row 2027-01-01 | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation | The same, and this includes creating their ad groups, standard ads and Smart Creative ads; the page as read lists create and copy endpoints only, and does not say that Ads Manager stops offering manual campaigns | [developer page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3), read 2026-12-06 |
+| 6, open questions | Nothing about GMV Max changes dated 2027 | Noted as not yet recorded: the changes of 15 January and 28 February 2027 [I] | [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3); those two entries are not yet read into this library |

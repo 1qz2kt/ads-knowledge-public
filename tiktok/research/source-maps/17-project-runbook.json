@@ -4075,5 +4075,23 @@
   "tier": "S",
   "src": "youtube",
   "source": "creator video, summarised with NotebookLM (no link kept)"
+ },
+ "F679": {
+  "fid": "t03-20261216-05",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-troubleshoot-catalog-match-rate-issues?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F680": {
+  "fid": "t03-20261216-06",
+  "url": "https://ads.tiktok.com/resources/help/article/about-event-builder-2?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F681": {
+  "fid": "official-d60655-b76d09",
+  "url": "https://ads.tiktok.com/resources/help/article/about-daily-budgets?lang=en",
+  "tier": "M",
+  "src": "official"
  }
 }
