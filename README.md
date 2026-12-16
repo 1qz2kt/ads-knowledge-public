@@ -2,6 +2,8 @@
 
 > **Free and open.** Free to read, share and adapt with credit: the text under CC BY 4.0, the research-kit code under MIT (see [LICENSE.md](LICENSE.md)). Independent research, not affiliated with or endorsed by Meta, Google or TikTok. This repository is the main copy, and it is built together: see [Working on it together](#working-on-it-together) and [Using this material](#using-this-material) at the end.
 
+**Read online:** [1qz2kt.github.io/ads-knowledge-public](https://1qz2kt.github.io/ads-knowledge-public/), the same text as a website with search, rebuilt on every change.
+
 This repository holds three knowledge bases about paid advertising, written to take a reader from zero to expert, plus the toolkit that built them and keeps them up to date.
 
 | Folder | What it covers | Size | Checked |
