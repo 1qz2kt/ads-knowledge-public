@@ -81,6 +81,8 @@ How to answer from this library:
 - [22-placements-brand-safety](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/22-placements-brand-safety.md): Control where ads appear, use content suitability and exclusions, and handle invalid traffic and viewability
 - [24-reporting](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/24-reporting.md): Build tables, segments, custom columns, reports and dashboards, and find missing data
 - [25-admin-billing](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/25-admin-billing.md): Set up billing and payments, read invoices and taxes, avoid and fix suspensions, and manage budgets, limits and partner status
+- [reference/README](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/reference/README.md): Look-up pages built from the recorded facts.
+- [reference/limits](https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/google/reference/limits.md): The numbers Google sets, in one place: minimums, maximums, thresholds, file and text specs, time windows, account limits and policy limits, one row each.
 
 ## TikTok Ads
 

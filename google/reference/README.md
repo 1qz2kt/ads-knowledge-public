@@ -1,0 +1,15 @@
+# Google Ads reference pages
+
+Look-up pages built from the recorded facts. Use them to find a figure fast; use the numbered modules to understand it. Every row is tagged `[M]` (Google's own pages) and cites the facts behind it. See the [evidence tags](../README.md#evidence-tags).
+
+| Page | What it holds |
+|---|---|
+| [limits.md](limits.md) | Every threshold, minimum, maximum, spec, time window, account limit and policy limit that a recorded fact states, one row each, with the date checked and the cited facts. Where two Google pages give different figures, both are kept and marked **Pages disagree**. |
+
+## How the pages are made
+
+1. A script picks every official fact that holds a number and sends it, in packs of about 290, to a language model with a fixed brief: list each limit, copy the value exactly, cite the fact IDs.
+2. A script checks that every value appears in a fact its row cites, merges exact repeats, and marks figures that differ for the same limit.
+3. `python3 -I .github/scripts/pr_checks.py` repeats the value check on every added row.
+
+Rows can still be worded loosely or miss a limit. Before a decision that costs money, read the fact and Google's current page. To read a fact: `python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --cite limits F1`.
