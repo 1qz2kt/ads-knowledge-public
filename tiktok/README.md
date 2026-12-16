@@ -64,7 +64,7 @@ Tags on every claim:
 | Tag | Meaning |
 |---|---|
 | [M] | TikTok's own help pages, policies, developer docs or announcements |
-| [E] | TikTok's own engineering or research work: engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see |
+| [E] | TikTok's own engineering or research work, including ByteDance research papers (the entry then names the system the paper itself names, which may be Douyin or another ByteDance product, not TikTok): engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see |
 | [P] | Practitioners: agencies, tool makers, trade press (with sample and method where given) |
 | [S] | Creator videos (read through NotebookLM): a hypothesis to test, not a rule |
 | [A] | An answer from the platform's AI advisor: a lead, checked against [M] where possible |
@@ -82,7 +82,7 @@ Tags on every claim:
 ## 4. Files
 
 - `NN-*.md`: the modules.
-- `maths/`: the statistics of TikTok's tests, step by step and script-checked: [split-test and lift-study statistics](maths/lift-tests.md) (see the [maths index](maths/README.md)).
+- `maths/`: the statistics of TikTok's tests, step by step and script-checked: [split-test and lift-study statistics](maths/lift-tests.md), and what ByteDance's papers report on retrieval and ranking: [ranking stack](maths/ranking-stack.md) (see the [maths index](maths/README.md)).
 - `research/facts.jsonl`: every fact, one per line, with its fact ID (`fid`), source URL, claim, tier (tag) and the date it was checked.
 - `research/source-maps/`: one file per module that turns the module's `Sources:` numbers (F1, F2, …) into fact IDs and source URLs.
 

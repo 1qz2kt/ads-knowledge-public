@@ -9,6 +9,7 @@ These pages sit beside the modules, not in the reading order. A module says what
 | Card | Page | What it derives |
 |---|---|---|
 | T-12 | [Split-test and lift-study statistics](lift-tests.md) | Confidence, power, smallest detectable effect, sample size and duration for TikTok split tests and Conversion Lift Studies, from TikTok's stated 90% confidence, 80% power and 7 to 60 days; states that no minimum spend figure or conversion count was found |
+| T-13 | [Retrieval and ranking in ByteDance research](ranking-stack.md) | What 15 ByteDance papers report about retrieving and ranking ads and recommendations, each tagged with the system the paper names (Douyin, Douyin Ads, Douyin Search and others; one TikTok-platform bidding paper); no paper is presented as TikTok's ad ranking |
 
 A page is linked here only when it exists.
 

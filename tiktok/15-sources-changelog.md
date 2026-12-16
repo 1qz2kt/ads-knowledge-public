@@ -493,6 +493,12 @@ Modules 04, 06, 07, 13, 21 and 25 had blocks appended late: a catch-all sub-sect
 | 25: Value-added tax on ads | 2.10 Teen safety, catalog and micro-series publishing | Section 2.2, after "Tax on invoices" | none: moved, text unchanged |
 | 25: TikTok One creative services | 2.10 Teen safety, catalog and micro-series publishing | Section 2.1, after "TikTok One payments (creator collaborations)" | none: moved, text unchanged |
 
+### 2026-12-17: module 01 checked against ByteDance's retrieval and ranking papers
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| Module 01, section 5 | The scoring rule of the auction is not on any platform page found | Unchanged and still true: 15 ByteDance papers were read, and none describes retrieval or ranking for TikTok's ad auction (one TikTok-platform paper is about advertiser-side bidding). No statement in module 01 presents a paper result as TikTok behaviour or contradicts a paper, so nothing was corrected. A pointer to the new page was added to section 5 and to "Connects to" [I] | [Retrieval and ranking in ByteDance research](maths/ranking-stack.md); facts `t13-20261217-01` to `t13-20261217-109` |
+
 ### 2026-12-17: Conversion Lift page in module 10
 
 | Where | Earlier statement | Now | Source |
