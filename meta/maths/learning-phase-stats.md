@@ -2,7 +2,7 @@
 
 Verified on: 2026-12-15 for the standard statistics, the developer reference, the 21 Oct 2026 blog post, the 2014 paper and the script, and 2026-12-16 for the textbook sources F42–F44; the Help Centre statements in 6.1 come from knowledge-base facts last read 2026-11-30 to 2026-12-05 and were not re-read on 2026-12-15 · Review: pending (the writer of this page is not its reviewer) · Every number in the worked examples is computed by [`examples/learning-phase-stats.py`](examples/learning-phase-stats.py), and its `--check` fails if the page and the script disagree.
 
-This page asks one question about Meta's learning phase: what does the statistics of counting a few events say about the numbers Meta publishes? It keeps three things apart at every step: what **Meta states** (`[M]`, `[E]`), what is **standard statistics** from textbooks, handbooks and papers (`[T]`), and what **we infer or compute ourselves** (`[I]`). Meta's pages give the rule but not its derivation, so most of the reasoning below is `[T]` and `[I]`, and none of it is presented as Meta's own explanation. The tags are explained in [meta/README.md](../README.md#evidence-tags). On this page `[T]` means a standard statistics result whose source is named in section 9 and was read for this page; it is true as maths and says nothing about how Meta applies it. `[K]` is used for one source only, F41: a preprint that has not been peer reviewed.
+This page asks one question about Meta's learning phase: what does the statistics of counting a few events say about the numbers Meta publishes? It keeps three things apart at every step: what **Meta states** (`[M]`, `[E]`), what is **standard statistics** from textbooks, handbooks and papers (`[T]`), and what **we infer or compute ourselves** (`[I]`). Meta's pages give the rule but not its derivation, so most of the reasoning below is `[T]` and `[I]`, and none of it is presented as Meta's own explanation. The tags are explained in [meta/README.md](../README.md#evidence-tags). On this page `[T]` means a standard statistics result whose source is named in section 9 and was read for this page; it is true as maths and says nothing about how Meta applies it. `[P]` marks one source, F41: a named author's arXiv preprint that was read for this page and has not been peer reviewed. No claim on this page is unchecked background knowledge (the K tag).
 
 Total value, bidding and pacing are not re-derived here: they belong to the [auction value, pacing and budget allocation page](auction-pacing.md). The formulas of the bid strategies belong to the bid-strategy maths page (not yet published).
 
@@ -108,11 +108,11 @@ Spend over the week is a number you set (a budget); the results are the random p
 
 > relative spread of the cost per result ≈ 1 ÷ √*λ*  `[I]` (delta method `[T]` F40, Poisson variance `[T]` F30)
 
-  This is the same 1 ÷ √*n* as for the count itself. The approximation is good when the denominator has a small coefficient of variation, which is the case when *λ* is not small `[K]` F41.
+  This is the same 1 ÷ √*n* as for the count itself. The approximation is good when the denominator has a small coefficient of variation, which is the case when *λ* is not small `[P]` F41.
 
-- **Its bias.** Jensen's inequality says that for a convex function the average of the function is at least the function of the average `[T]` F42. The function 1 ÷ *x* is convex for positive *x*, so the average observed cost per result is a little above the true one. Franz (2007) says a ratio estimator is biased, and that the problem shrinks as the denominator's coefficient of variation shrinks `[K]` F41. The second-order delta approximation puts the average at about *c* × (1 + 1 ÷ *λ*) `[I]`. It understates at small *λ*: at *λ* = <!--c:lam_ten-->10<!--/c--> it gives <!--c:bias10_approx-->+10.0%<!--/c--> against the exact <!--c:bias10-->+13.0%<!--/c--> (Example 3).
+- **Its bias.** Jensen's inequality says that for a convex function the average of the function is at least the function of the average `[T]` F42. The function 1 ÷ *x* is convex for positive *x*, so the average observed cost per result is a little above the true one. Franz (2007) says a ratio estimator is biased, and that the problem shrinks as the denominator's coefficient of variation shrinks `[P]` F41. The second-order delta approximation puts the average at about *c* × (1 + 1 ÷ *λ*) `[I]`. It understates at small *λ*: at *λ* = <!--c:lam_ten-->10<!--/c--> it gives <!--c:bias10_approx-->+10.0%<!--/c--> against the exact <!--c:bias10-->+13.0%<!--/c--> (Example 3).
 
-Two corollaries `[I]`. If a week produces no results, cost per result is undefined: *S* ÷ 0 (Franz says that strictly a ratio estimator then has neither an expected value nor a variance `[K]` F41). And the cost per result you read on a week with few results is both noisy and, on average, slightly too high. Example 3 gives the exact figures.
+Two corollaries `[I]`. If a week produces no results, cost per result is undefined: *S* ÷ 0 (Franz says that strictly a ratio estimator then has neither an expected value nor a variance `[P]` F41). And the cost per result you read on a week with few results is both noisy and, on average, slightly too high. Example 3 gives the exact figures.
 
 Sources: F30, F40, F41, F42.
 
@@ -366,7 +366,7 @@ The 2014 paper concerns click prediction on an earlier system. It does not descr
 - A count of rare independent events is approximately Poisson; its mean equals its variance; its relative spread is 1 ÷ √*λ* (F30, F31); the binomial coefficient of variation (F32); when the normal approximation is adequate (F33).
 - How public-statistics agencies set minimum event counts from that relative spread (F34, F35).
 - Wald, Wilson and exact intervals for a rate; the exact interval for a Poisson mean (F36–F39).
-- The delta method for the spread of a ratio and Jensen's inequality (F40, F42). The bias of a ratio estimator rests on a preprint and is marked `[K]` (F41).
+- The delta method for the spread of a ratio and Jensen's inequality (F40, F42). The bias of a ratio estimator rests on a preprint and is marked `[P]` (F41).
 - Error = variance + bias² (F43).
 - Overdispersed counts and the negative binomial (F44).
 
@@ -428,7 +428,7 @@ The numbers F1 to F46 belong to this page. Look one up with `python3 research-ki
 | F36–F38 | Wald, Wilson and exact intervals for a proportion | `[T]` | [NIST handbook 7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm); Brown, Cai and DasGupta (2001), *Statistical Science* 16(2), via [Wikipedia](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval) |
 | F39 | Exact (Garwood) interval for a Poisson mean | `[T]` | NCHS Series 2 No. 198, Table B; [Wikipedia, Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution); Garwood (1936), *Biometrika* 28 (the original, named but not read) |
 | F40 | Delta method | `[T]` | NIST handbook [2.5.5](https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm) and [2.5.5.3](https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc553.htm); [Wikipedia, Taylor expansions for the moments of functions of random variables](https://en.wikipedia.org/wiki/Taylor_expansions_for_the_moments_of_functions_of_random_variables) |
-| F41 | Ratio estimators and their bias | `[K]` | [Franz (2007), arXiv 0710.2024](https://arxiv.org/abs/0710.2024), a preprint, not peer reviewed |
+| F41 | Ratio estimators and their bias | `[P]` | [Franz (2007), arXiv 0710.2024](https://arxiv.org/abs/0710.2024), a preprint, not peer reviewed |
 | F42 | Jensen's inequality | `[T]` | Boyd and Vandenberghe (2004), [*Convex Optimization*](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf), §3.1.8, equation 3.5 |
 | F43 | Mean squared error, bias and variance | `[T]` | James, Witten, Hastie and Tibshirani, [*An Introduction to Statistical Learning*](https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf), 1st edition, §2.2.2, equation 2.7 |
 | F44 | Overdispersion, quasi-Poisson, negative binomial | `[T]` | Roback and Legler, [*Beyond Multiple Linear Regression*](https://bookdown.org/roback/bookdown-BeyondMLR/ch-poissonreg.html), §4.9 |
