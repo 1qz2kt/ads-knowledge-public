@@ -603,6 +603,8 @@ A conversion can happen days after the click that led to it. [I] That gap is [**
 | Store visits | Standard reporting delay: the past 5 days may show 0 conversions; reported on the date of the ad interaction, not the visit [M] |
 | Demand forecasts | Updated daily; predictions replaced by real data [M] |
 
+For which day a conversion is dated to (click or conversion) and a worked bridge from orders to reported conversions, see the [attribution maths page](maths/attribution.md). [I]
+
 Where to see lag in the product: hover over a campaign in the Conversions column of the Campaigns table; open Segment > Conversions > Days to conversion; or use the scoreboard hovercards. Annotations appear when the chosen date range is affected by conversion lag, and recent data is affected more than old data. Smart Bidding users see conversion delay in bid strategy reports when more conversions may arrive. [M] Use the Days to conversion segment to decide how long to wait before reading a day's conversion numbers. [M]
 
 Worked example [I]: yesterday a campaign shows 4 conversions. If the Days to conversion segment shows that, historically, about half of conversions arrive after day 3, then yesterday's 4 is likely well under its final figure. Waiting past the typical lag, rather than pausing the campaign today, avoids reacting to an incomplete number.
@@ -917,6 +919,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Read against Google's conversion-date and modelling pages (G-08); no statement was wrong. Added a link to the attribution maths page | 2.8 |
 | 2026-12-16 | Numbers 2.7, 2.8 and 2.9 each appeared twice with different text. Each pair is now one sub-section: the first copy, then the second, with a sub-heading between | 2.7–2.9 |
 | 2026-12-16 | Rules about Universal Analytics views, links and goals were shown as current. They are now marked as legacy, with the dates processing stopped | 2.8 |
 | 2026-12-16 | The Travel and Hotel campaign migration is now marked as still written as upcoming on Google's pages on 16 December 2026 | 2.9 |
