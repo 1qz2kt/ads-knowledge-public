@@ -72,16 +72,15 @@ def ex_funnel():
     rows = [[name, f(a), f(b), pct(b / a), f"{f(a / b)} times"] for name, a, b in steps]
     return "\n".join([
         f"Inputs: the counts are {ILLUSTRATIVE}. The first two are chosen inside Meta's words \"tens of millions\" and "
-        f"\"a few thousand\"; Meta publishes no count for the early-stage cut.", "",
+        f"\"a few thousand\" `[E]`; Meta publishes no count for the early-stage cut.", "",
         table(["Stage", "Ads in", "Ads out", "Share that passes", "Fewer ads than it received"], rows), "",
         f"- Multiplying the three reductions gives {f(ELIGIBLE / AFTER_RETRIEVAL)} × {f(AFTER_RETRIEVAL / AFTER_EARLY)} × "
         f"{f(AFTER_EARLY / SHOWN)} = {f(ELIGIBLE / SHOWN)}, the size of the starting pool, so one ad in "
         f"{f(ELIGIBLE)} is shown ({f(100 * SHOWN / ELIGIBLE, 6)}%).",
         f"- Of every 10,000 eligible ads, {f(10_000 * AFTER_RETRIEVAL / ELIGIBLE)} get past retrieval. "
-        f"The other {f(10_000 - 10_000 * AFTER_RETRIEVAL / ELIGIBLE)} are never scored by a ranking model. "
-        f"Meta does not say whether the bid plays any part in this first cut.",
+        f"The other {f(10_000 - 10_000 * AFTER_RETRIEVAL / ELIGIBLE)} are never scored by a ranking model.",
         f"- With these illustrative counts the second stage sees {f(ELIGIBLE / AFTER_RETRIEVAL)} times fewer ads than "
-        f"the first. Meta's own phrase is three orders of magnitude (about 1,000 times), so read the counts as a shape, "
+        f"the first. Meta's own phrase is three orders of magnitude (about 1,000 times) `[E]`, so read the counts as a shape, "
         f"not a measurement.",
     ])
 
@@ -119,21 +118,21 @@ def ex_cost():
 
 # ---------------------------------------------------------------- 3. time at Meta's stated speed
 # Andromeda post, 2026-10-28: the production pipeline scores every eligible ad at over 1 billion ads per second on one
-# GPU server, stated as 100 times the 2024 system. "Over" makes the times below upper limits.
+# GPU server, stated as 100 times the 2024 system. That is throughput, so the figures below are server time per request's pool,
+# not the delay a person sees. "Over" makes them upper limits.
 ADS_PER_SECOND = 1_000_000_000
-LIFT_OVER_2024 = 100
 
 
 def ex_time():
     rows = [[f(n), f(1000 * n / ADS_PER_SECOND)] for n in (10_000_000, ELIGIBLE, 50_000_000, 90_000_000)]
-    old = ADS_PER_SECOND / LIFT_OVER_2024
     return "\n".join([
-        f"Inputs: Meta's \"over {f(ADS_PER_SECOND)} ads per second\" (2026); the pool sizes are {ILLUSTRATIVE}, spread "
-        f"across \"tens of millions\".", "",
-        table(["Eligible ads in one request", "Time to score them all (milliseconds, at most)"], rows), "",
-        f"- At a speed {f(LIFT_OVER_2024)} times lower, {f(old)} ads per second (what \"a {f(LIFT_OVER_2024)}x lift\" "
-        f"implies for the 2024 system), scoring {f(ELIGIBLE)} ads one by one would take {f(ELIGIBLE / old)} seconds. "
-        f"That is far too slow for a page that is loading.",
+        f"Inputs: Meta's \"over {f(ADS_PER_SECOND)} ads per second\" (2026) `[E]`; the pool sizes are {ILLUSTRATIVE}, "
+        f"spread across \"tens of millions\".", "",
+        table(["Eligible ads in one request",
+               "GPU-server time per request at Meta's stated throughput (milliseconds, at most; not the wait a person sees)"],
+              rows), "",
+        "- Meta's figure for the 2024 system is \"tens of millions of ads per second per GPU card\" `[E]`. That is per "
+        "card, not per server, so the two figures are not divided into each other here.",
     ])
 
 
@@ -225,10 +224,14 @@ def ex_distil():
         rows.append([label, f(before, 2), f(before * PER), f(after, 2), f(after * PER)])
     cut = 1 - (CAL_UNSHOWN[1] - 1) / (CAL_UNSHOWN[0] - 1)
     return "\n".join([
-        f"Inputs: the paper's calibration ratios; the scale of {f(PER)} true actions is {ILLUSTRATIVE}.", "",
-        table(["Where it is measured", "Ratio before", f"Predicted per {f(PER)} true actions before", "Ratio after",
-               f"Predicted per {f(PER)} true actions after"], rows), "",
-        f"- On candidates that were not shown, the over-prediction fell from {pct(CAL_UNSHOWN[0] - 1, 0)} to "
+        f"Inputs: the paper's early-to-later-stage ratios `[E]`; the scale of {f(PER)} predicted by the later-stage model "
+        f"is {ILLUSTRATIVE}.", "",
+        table(["Where it is measured", "Ratio before",
+               f"Early model's predictions per {f(PER)} predicted by the later model, before", "Ratio after",
+               f"Early model's predictions per {f(PER)} predicted by the later model, after"], rows), "",
+        f"- A ratio of {f(CAL_UNSHOWN[0], 2)} means the early-stage model predicts {pct(CAL_UNSHOWN[0] - 1, 0)} more than "
+        f"the later-stage model.",
+        f"- On candidates that were not shown, that excess fell from {pct(CAL_UNSHOWN[0] - 1, 0)} to "
         f"{pct(CAL_UNSHOWN[1] - 1, 0)}, a cut of {pct(cut, 0)}. On shown ads it rose slightly, from "
         f"{pct(CAL_SHOWN[0] - 1, 0)} to {pct(CAL_SHOWN[1] - 1, 0)}.",
     ])
@@ -251,8 +254,6 @@ GAINS = [
 CTR_GAIN = 0.05          # Adaptive Ranking Model: +5% click-through rate, targeted users
 CTR_BASE = 0.01          # illustrative
 STACKED = (0.024, 0.058, 0.03)   # three of the figures above, to show why they are not added
-SMALL = 100              # conversions on a small ad set, illustrative
-SMALL_GAIN = 0.024
 
 
 def cost_change(g):
@@ -265,13 +266,11 @@ def ex_gains():
             for name, scope, g in GAINS]
     added = sum(STACKED)
     compounded = math.prod(1 + g for g in STACKED) - 1
-    spread = math.sqrt(SMALL)
-    equal_at = 1 / SMALL_GAIN ** 2
     parts = " + ".join(pct(g, 1) for g in STACKED)
     factors = " × ".join(f(1 + g, 3) for g in STACKED)
     return "\n".join([
         f"Inputs: Meta's percentages; a starting count of {f(BASE)} conversions that is {ILLUSTRATIVE}. Meta states the "
-        f"figures for whole surfaces or for \"targeted users\", not for one account.", "",
+        f"figures for whole surfaces or for \"targeted users\", not for one account `[M]` `[E]`.", "",
         table(["System", "Where Meta says it applies", "Meta's figure (conversions)",
                f"{f(BASE)} conversions would become", "Cost per result at the same spend"], rows), "",
         f"- A percentage of a rate is not percentage points. A click-through rate of {pct(CTR_BASE, 2)} "
@@ -280,9 +279,6 @@ def ex_gains():
         f"- Adding three of the figures gives {parts} = {pct(added, 1)}; compounding them gives {factors} − 1 = "
         f"{pct(compounded, 2)}. Neither is a forecast: the three have different periods, surfaces and user groups, "
         f"and they may overlap.",
-        f"- On an ad set with {f(SMALL)} conversions, +{pct(SMALL_GAIN, 1)} is {f(SMALL * SMALL_GAIN, 1)} conversions, "
-        f"while the random spread of a count of {f(SMALL)} is about {f(spread)} (its square root). The gain is as large "
-        f"as that spread only at about {f(equal_at)} conversions.",
     ])
 
 
@@ -340,7 +336,8 @@ def write(path):
 def selftest():
     for n in (1, 2, 3, 6):
         assert math.isclose(winner_prediction(n), winner_prediction_brute(n)), n
-    assert ELIGIBLE / SHOWN == (ELIGIBLE / AFTER_RETRIEVAL) * (AFTER_RETRIEVAL / AFTER_EARLY) * (AFTER_EARLY / SHOWN)
+    assert math.isclose(ELIGIBLE / SHOWN,
+                        (ELIGIBLE / AFTER_RETRIEVAL) * (AFTER_RETRIEVAL / AFTER_EARLY) * (AFTER_EARLY / SHOWN))
     for keep in range(1, len(ADS) + 1):
         survivors, recall, winner = early_cut(keep)
         brute = max(itertools.combinations(range(len(ADS)), keep), key=lambda c: sum(EARLY[i] for i in c))

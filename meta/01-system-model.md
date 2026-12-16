@@ -1,6 +1,6 @@
 # 01 — The system model: how an ad is chosen, paced and learned
 
-Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.1, 2.5, 2.7, 2.10, 2.12, 2.14 to 2.16, 3.3, 3.7, 4, 5 and 6; what changed is in section 8) · Corrected on: 2026-12-16 (sections 2.8 and 5.1, how GEM reaches serving and early-stage ranking; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (sections 2.1, 2.5, 2.7, 2.10, 2.12, 2.14 to 2.16, 3.3, 3.7, 4, 5 and 6; what changed is in section 8) · Corrected on: 2026-12-16 (sections 2.8, 4.1 and 5.1: how GEM reaches serving, early-stage ranking and long memory search; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 **Where this sits:** This is the second module in the chain. It follows one ad opportunity from "a person opens the app" to "the ad set learns", so that every later module (signals, structure, bidding and budget, audiences, creative, diagnostics) can say which stage of this chain it changes.
 **Read first:** [00-foundations](00-foundations.md) (the campaign / ad set / ad hierarchy and what an objective is).
@@ -332,7 +332,7 @@ The names below are Meta's own labels. Each is explained in plain words first, t
 
 **GEM (Generative Ads Recommendation Model): the large teacher.**
 - *Plain words.* A very large model that does not pick ads itself; it studies enormous amounts of ad and organic behaviour and passes what it learns to the smaller models that do.
-- *Precisely.* GEM is a foundation model that improves the other ads recommendation models, trained on ad and organic interaction data at large-language-model scale across thousands of GPUs `[E]`. It is not run inside a live ad request: because of its size, Meta builds smaller runtime models and transfers GEM's learning to them (a Q4 2025 earnings-call statement) `[E]`. Meta's 2026-10-13 post adds that while ranking narrows a live request to its top candidates, GEM can score those user–ad pairs in background jobs and deliver the result to the serving models `[E]`. The transfer uses **knowledge distillation** (training a small "student" model to reproduce what a large "teacher" model has learned) and related techniques, to hundreds of vertical (task-specific) models `[E]`. Meta's 2026 post describes one central GEM generation replacing separate per-surface models, covering dozens of surfaces and objectives `[E, 2026-10-13]`. Meta also says campaigns with few conversions benefit from what GEM learns from other click data `[M]`. The name "Generative Ads Recommendation Model" is Meta's; one AI assistant answer expanded it differently and is wrong (section 4).
+- *Precisely.* GEM is a foundation model that improves the other ads recommendation models, trained on ad and organic interaction data at large-language-model scale across thousands of GPUs `[E]`. It is not run inside a live ad request: Meta's 2026-10-13 post says evaluating the large model there is not affordable `[E]`. On the Q4 2025 earnings call Meta's CFO said Meta does not typically use models like GEM for inference, and moves what they learn into smaller runtime models `[E]`. That October 2026 post adds that while ranking narrows one request to its top candidates, background jobs compute GEM embeddings for user–ad pairs that a later request is likely to need; when none is ready, the system uses a summary of the person's recent embeddings or borrows from similar people `[E]`. The transfer uses **knowledge distillation** (training a small "student" model to reproduce what a large "teacher" model has learned) and related techniques, to hundreds of vertical (task-specific) models `[E]`. Meta's 2026 post describes one central GEM generation replacing separate per-surface models, covering dozens of surfaces and objectives `[E, 2026-10-13]`. Meta also says campaigns with few conversions benefit from what GEM learns from other click data `[M]`. The name "Generative Ads Recommendation Model" is Meta's; one AI assistant answer expanded it differently and is wrong (section 4).
 
 **Lattice: one ranking system across goals and apps.**
 - *Plain words.* Instead of a separate ranking model for every goal and every app, Lattice lets one system learn across them, so what is learned on one surface or goal helps another.
@@ -340,7 +340,7 @@ The names below are Meta's own labels. Each is explained in plain words first, t
 
 **Sequence learning: reading the order of what a person did.**
 - *Plain words.* Rather than summarising a person into thousands of hand-built numbers, a model reads the sequence of their actions directly, so the order matters: after booking a ski trip, a person is more likely to be interested in ski gear than in another hotel.
-- *Precisely.* Sequence learning is Meta's name for modelling the sequence of actions a person takes before and after seeing an ad. Meta's engineering post of 2024-11-19 describes it as replacing the DLRM (Deep Learning Recommendation Model) architecture at the core of the ads recommendation system, which had relied on thousands of human-engineered signals `[E]`. Meta lists it as an innovation separate from GEM, Lattice and Andromeda (2025-03-27 announcement) `[M]`. In Q4 2025 Meta adopted a more efficient sequence architecture allowing longer behaviour sequences `[M, 2026-01-28]`.
+- *Precisely.* Sequence learning is Meta's name for modelling the sequence of actions a person takes before and after seeing an ad. Meta's engineering post of 2024-11-19 describes it as replacing the DLRM (Deep Learning Recommendation Model) architecture at the core of the ads recommendation system, which had relied on thousands of human-engineered signals `[E]`. Meta lists it as an innovation separate from GEM, Lattice and Andromeda (2025-03-27 announcement) `[M]`. In Q4 2025 Meta adopted a more efficient sequence architecture allowing longer behaviour sequences `[M, 2026-01-28]`. Meta's post of December 2026 describes Long Memory Search, which for each ad request picks relevant and varied past signals from a longer history, and says it has run in production for major ads ranking models since 2025 `[E]`; see [the ranking-stack page](maths/ranking-stack.md).
 
 **Adaptive Ranking Model (ARM): matching model size to the request.**
 - *Plain words.* Not every ad request needs the biggest model, so the system sends each request to a model whose size suits it.
@@ -383,7 +383,7 @@ The names below are Meta's own labels. Each is explained in plain words first, t
 
 **Common mistakes.** Assigning the wrong job to a model (for example "GEM picks the final ad" or "Lattice makes the delivery decision"); presenting the 10-billion-per-second kernel figure as production throughput; adding the gain percentages together; treating the 14% ad-quality figure attributed to Andromeda by trade press as a Meta figure (it is not on any Meta page read; section 3).
 
-Sources: F122–F128, F10, F129–F138, F11, F139–F154; F155–F165, F12, F166, F167, F36, F168–F175; F13, F176, F14, F177; F178–F231 (Meta earnings-call transcripts Q2 2025 to Q3 2026, read 2026-12-01); F669–F673.
+Sources: F122–F128, F10, F129–F138, F11, F139–F154; F155–F165, F12, F166, F167, F36, F168–F175; F13, F176, F14, F177; F178–F231 (Meta earnings-call transcripts Q2 2025 to Q3 2026, read 2026-12-01); F669–F676.
 
 ### 2.9 Ad relevance diagnostics
 
@@ -746,7 +746,7 @@ Everything in 4.1 is `[S]`: social posts and creator videos, without disclosed d
 | Sarah (X), 2026-04-15 | Andromeda gives a new ad a "warm start" from the advertiser's organic Reels and posts (Entity IDs); a retrieve-then-scale loop finds people who resemble an advertiser's top organic performers | Launch two identical ads, one from an account with strong organic history and one from a fresh one | Author's inference; replies dispute it; no Meta page documents an Entity ID |
 | Same author | Lattice is "officially stated" to use more organic engagement signals in delivery | Not testable; no primary page linked | Unverified |
 | Olly Hudson (X), 2026-04-02 | The Adaptive Ranking Model's +3% conversions and +5% click-through rate are platform-wide rather than campaign-level; a sub-100 ms latency budget with 35% model FLOPs utilisation | Not testable | Contradicts Meta's scope ("targeted users, not a global average"); the latency figure differs from Meta's "sub-second" wording |
-| Dara Denney (X), 2025-12-22 | Andromeda retrieves candidates for each user and GEM narrows them using organic, paid and cross-web behaviour | Not testable | Not supported by Meta's engineering: GEM does not run inside a live request, and in the October 2026 post ranking does the narrowing while GEM scores the top candidates in background jobs |
+| Dara Denney (X), 2025-12-22 | Andromeda retrieves candidates for each user and GEM narrows them using organic, paid and cross-web behaviour | Not testable | Not supported by Meta's engineering: GEM does not run inside a live request, and in the October 2026 post ranking does the narrowing, and GEM's embeddings are computed in the background for pairs a later request is likely to need |
 | Creator videos | GEM is a "superbrain" that evaluates user intent and narrows Andromeda's candidates; Lattice houses GEM and makes the final individual ad selection | Not testable | Contradicts Meta's engineering on both roles |
 | Creator video (agency, 2026) | Andromeda 2.0 cut performance for accounts that had not adapted; one caption says "cutting performance in half" | Compare your account's cost per result for matched periods before and after 2026-10-28 | No data shown; Meta's post claims gains on average, with no per-account data |
 | Creator video | Andromeda 2.0 was released on 28 October "after a tokenization update on October 19" | Not testable | The 28 October date matches Meta's post; the 19 October update is not on any Meta page read |
@@ -840,7 +840,7 @@ Sources: F478, F479, F54, F480–F484; F485–F487, F483, F488–F491, F484, F49
 | Review and authorisation | How long ad review takes; which countries and which social issues need authorisation (the pages read do not list them) |
 | Dates of changes | When each change in 2.1, 2.7, 2.10 and 2.14 to 2.16 took effect: the pages state no date, except one that gives 2026-07-01 for the Meta Business Agent message category of WhatsApp pricing `[M]` |
 
-Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F299; F10, F136, F146, F150; F504, F244–F248, F300, F320, F301; F665–F668.
+Sources: F2, F3, F87–F98, F22, F109–F114; F249–F254, F277–F281, F291–F299; F10, F136, F146, F150; F504, F244–F248, F300, F320, F301; F665–F668; F677.
 
 ### 5.2 Unresolved conflicts that matter to a learner
 
@@ -943,21 +943,25 @@ A: Meta says to monitor active ad volume and not exceed the limit per Page for a
 
 What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading that replaced it and its source (F numbers are resolved in `research/source-maps/01-system-model.json`).
 
-### 2026-12-16: correction to the GEM serving statement, and early-stage ranking added
+### 2026-12-16: correction to the GEM serving statement; early-stage ranking and long memory search added
 
 **Statements replaced**
 
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
-| 2.8, 5.1, claim-check table | GEM is not used directly at serving time | GEM still does not run inside a live request, but its scores for a request's top candidates can be computed in background jobs and delivered to the serving models | F669 |
+| 2.8, 4.1 (claim-check table), 5.1 | GEM is not used directly at serving time | GEM still does not run inside a live request; one request's top candidates trigger background jobs that compute GEM embeddings for user–ad pairs a later request is likely to need | F669; the Q4 2025 call: F199, F676 |
 
 **Added** (nothing earlier is replaced)
 
 | Date | What changed | Where it matters (section) | Tag |
 |---|---|---|---|
 | 2023 paper, read 2026-12-16 | Meta research describes an early and a final ranking stage, why they can disagree, and what an early-stage model learns. The 2024 Andromeda post says final ranking predicts value for people and advertisers | 2.8 | `[E]` |
+| 2026-12-04 post, read 2026-12-16 | Long Memory Search picks past signals from a longer history for each ad request and has been in production for major ads ranking models since 2025 | 2.8 | `[E]` |
+| Newsroom page, read 2026-12-16 | Meta's newsroom page words the 18.9% GEM conversion figure as "up to" | 2.8 (gains table) | `[M]` |
+| Read 2026-12-16 | How many ads pass from retrieval to each later ranking stage is not published in the sources read | 5.1 | `[I]` |
+| 2025 paper, read 2026-12-16 | Meta's Lattice paper says pairs are shown on its predictions "and other factors" | 5.1 | `[E]` |
 
-Sources: F669–F673.
+Sources: F168, F669–F677.
 
 ### 2026-12-05: later platform pages
 
