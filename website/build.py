@@ -7,6 +7,9 @@ Each .md file becomes one .html page at the same place (README.md becomes index.
 Markdown engine (cmark-gfm), so a page reads on the site as it does on GitHub. Module text is never changed and needs
 no front matter. Headings get GitHub's slugs, relative links are pointed at the built pages, and Pagefind writes a
 static search index. Data files (facts.jsonl, source maps, llms.txt) are copied and linked, not rendered.
+
+Anyone's pull request ends up on the site, so: symlinks stop the build, only the file types in DATA_TYPES are copied,
+and HTML written inside Markdown is cut down to the tags and attributes listed below.
 Needs website/requirements.txt. Check the result with website/check_site.py.
 """
 import argparse
@@ -22,6 +25,8 @@ from urllib.parse import quote, unquote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+# On GitHub Actions this names the repository being built, so a fork's "source on GitHub" links point at the fork.
+# Those links always show the main branch.
 REPO = os.environ.get("GITHUB_REPOSITORY") or "1qz2kt/ads-knowledge-public"
 GITHUB = "https://github.com/" + REPO
 BLOB = GITHUB + "/blob/main/"
@@ -35,9 +40,19 @@ LONG_TABLE = 25  # rows, header included: a longer table scrolls in its own box 
 MARKER = ".site-build"
 ASSETS = ("site.css", "site.js", "search.js")
 SCHEME = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
-# No third-party requests: the browser is told to load nothing from any other host.
-CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; "
-       "object-src 'none'; base-uri 'self'; form-action 'self'")
+# The only repository files served as they are. Nothing a browser would run or render as a page (html, js, svg, xml).
+DATA_TYPES = (".json", ".jsonl", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".txt", ".py")
+# What HTML in a Markdown file may keep; every other tag is dropped (its text stays) and so is every other attribute.
+TAGS = {"a", "p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td",
+        "img", "code", "pre", "em", "strong", "del", "blockquote", "hr", "br", "sup", "sub", "details", "summary",
+        "section"}
+ATTRIBUTES = {"a": {"href", "id", "name", "title"}, "img": {"src", "alt", "title", "width", "height"},
+              "th": {"align"}, "td": {"align"}, "ol": {"start"}, "li": {"id"}, "details": {"open"}}
+# No third-party requests and no inline script: the browser runs only the site's own script files. The search page
+# alone may also run WebAssembly, which Pagefind's search needs.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; "
+       "frame-src 'none'; base-uri 'self'; form-action 'self'")
+SEARCH_CSP = CSP.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
 
 
 def repo_files(out=None):
@@ -45,13 +60,22 @@ def repo_files(out=None):
     listed = subprocess.run(["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", "-z"],
                             capture_output=True, check=True).stdout.decode("utf-8")
     skip = os.path.relpath(out, ROOT).replace(os.sep, "/") + "/" if out else None
-    files = set()
+    root, files = os.path.realpath(ROOT), set()
     for f in listed.split("\0"):
         parts = f.split("/")
-        if (f and not any(p.startswith(".") for p in parts) and parts[0] != "website"
-                and not (skip and f.startswith(skip)) and os.path.isfile(os.path.join(ROOT, f))):
+        if (not f or any(p.startswith(".") for p in parts) or parts[0] == "website"
+                or (skip and f.startswith(skip))):
+            continue
+        full = os.path.join(root, *parts)
+        if os.path.realpath(full) != full:  # a symlink, or a file inside a linked folder
+            sys.exit(f"{f} is a symlink: the website never follows one. Replace it with the file itself.")
+        if os.path.isfile(full):
             files.add(f)
     return sorted(files)
+
+
+def publishable(path):
+    return path.lower().endswith(DATA_TYPES)
 
 
 def outpath(md):
@@ -74,24 +98,34 @@ def read(path):
 
 
 def title_of(path, text):
-    m = re.search(r"^# +(.+?)\s*$", text, re.M)
-    if not m:
-        return posixpath.basename(path)[:-3]
-    return re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", m.group(1)).replace("`", "").replace("*", "").strip()
+    fence = None
+    for line in text.split("\n"):
+        mark = re.match(r"\s{0,3}(```|~~~)", line)
+        if mark:
+            fence = None if fence == mark.group(1) else fence or mark.group(1)
+        elif not fence and line.startswith("# "):
+            title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line[2:])
+            return title.replace("`", "").replace("*", "").strip()
+    return posixpath.basename(path)[:-3]
 
 
 def render(text):
-    """Markdown to HTML with GitHub's engine and extensions."""
+    """Markdown to HTML with GitHub's engine and extensions, then cut down to TAGS and ATTRIBUTES."""
     import cmarkgfm
+    import nh3
     from cmarkgfm.cmark import Options
 
     if text.startswith("---\n"):  # front matter (GitHub shows it as a table): keep it readable as a code block
         end = text.find("\n---\n", 4)
         if end != -1:
             text = "```yaml\n" + text[4:end] + "\n```\n" + text[end + 5:]
-    return cmarkgfm.markdown_to_html_with_extensions(
+    body = cmarkgfm.markdown_to_html_with_extensions(
         text, options=Options.CMARK_OPT_UNSAFE | Options.CMARK_OPT_FOOTNOTES,
         extensions=["table", "autolink", "strikethrough", "tagfilter", "tasklist"])
+    body = re.sub(r'<input type="checkbox"( checked="")? disabled="" />',
+                  lambda m: "\u2611" if m.group(1) else "\u2610", body)  # task list boxes become characters
+    return nh3.clean(body, tags=TAGS, attributes=ATTRIBUTES, url_schemes={"http", "https", "mailto"},
+                     link_rel=None, strip_comments=True)
 
 
 def add_heading_ids(body):
@@ -110,7 +144,8 @@ def add_heading_ids(body):
             toc.append((level, slug, text))
         mark = "" if level == 1 or not slug else (
             f' <a class="permalink" href="#{slug}" aria-label="Link to this section" data-pagefind-ignore>#</a>')
-        return f'<h{level} id="{slug}">{inner}{mark}</h{level}>'
+        ident = f' id="{slug}"' if slug else ""
+        return f"<h{level}{ident}>{inner}{mark}</h{level}>"
 
     return re.sub(r"<h([1-6])>(.*?)</h\1>", one, body, flags=re.S), toc
 
@@ -140,8 +175,7 @@ class Site:
                 f = f.rsplit("/", 1)[0]
                 self.folders.add(f)
         self.has_readme = {posixpath.dirname(f) for f in self.pages if posixpath.basename(f) == "README.md"}
-        self.copy = {f for f in self.files
-                     if not f.endswith(".md") and (f.split("/")[0] in PLATFORMS or f == "llms.txt")}
+        self.copy = {f for f in self.files if publishable(f) and (f.split("/")[0] in PLATFORMS or f == "llms.txt")}
         self.linked_folders = set()
         self.titles = {f: title_of(f, read(f)) for f in self.pages}
 
@@ -155,7 +189,7 @@ class Site:
         if folder in self.folders:
             self.linked_folders.add(folder)
             return href(page, posixpath.join(folder, "index.html"))
-        if target in self.file_set:
+        if target in self.file_set and publishable(target):
             self.copy.add(target)
             return href(page, target)
         if not target.startswith("..") and os.path.exists(os.path.join(ROOT, target)):
@@ -168,7 +202,11 @@ class Site:
             if not url or url.startswith("#") or SCHEME.match(url):
                 return m.group(0)
             path, mark, fragment = url.partition("#")
-            new = self.place(posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(path))), page)
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(path)))
+            if fragment and target in self.file_set and target not in self.pages:
+                new = BLOB + quote(target)  # "#L10" and the like work on GitHub, not on a plain file
+            else:
+                new = self.place(target, page)
             if new is None:
                 return m.group(0)  # broken on GitHub too; check_site.py reports it
             return m.group(1) + html.escape(new + mark + fragment) + m.group(3)
@@ -219,7 +257,7 @@ class Site:
         return f'<aside class="toc"><details class="fold"><summary>On this page</summary><ul>{lis}</ul></details></aside>'
 
     def shell(self, page, title, main, url=None, nav="", toc="", platform=None, attrs="", head="", scripts="",
-              foot="", search_box=True):
+              foot="", search_box=True, csp=CSP):
         url = url or (lambda target: href(page, target))
         current = ' aria-current="true"'
         links = "".join(f'<a href="{url(k + "/index.html")}"{current if k == platform else ""}>{v}</a>'
@@ -234,7 +272,7 @@ class Site:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>{html.escape(full)}</title>
@@ -286,21 +324,43 @@ class Site:
         return ('<section data-pagefind-ignore><h2 id="data-files">Data files</h2>'
                 f'<ul>{"".join(items)}</ul></section>')
 
+    @staticmethod
+    def linked_image(m):
+        """An image on its own line opens full size when tapped."""
+        src = re.search(r' src="([^"]*)"', m.group(1))
+        if not src:
+            return m.group(0)
+        return f'<p><a class="shot" href="{src.group(1)}"><img{m.group(1)} loading="lazy"></a></p>'
+
+    def start_here(self, page):
+        """A first step for a reader who does not know the library, above the README's text."""
+        first = " \u00b7 ".join(f'<a href="{href(page, self.pages[f"{k}/00-foundations.md"])}">{name}</a>'
+                              for k, name in PLATFORMS.items() if f"{k}/00-foundations.md" in self.pages)
+        items = [f"<li><strong>New to ads?</strong> Read the first module of a platform: {first}</li>"] if first else []
+        if "meta/task-index.md" in self.pages:
+            items.append('<li><strong>A work question about Meta?</strong> '
+                         f'<a href="{href(page, self.pages["meta/task-index.md"])}">Find it in the task index</a></li>')
+        items.append('<li><strong>Looking for a word or a setting?</strong> '
+                     f'<a href="{href(page, "search.html")}">Search all pages</a></li>')
+        return ('<section class="start" data-pagefind-ignore><h2 id="start-here">Start here</h2>'
+                f'<ul>{"".join(items)}</ul></section>')
+
     def markdown_page(self, source):
         page, text = self.pages[source], read(source)
         first = source.split("/")[0]
         platform = first if first in PLATFORMS else None
         body, toc = add_heading_ids(render(text))
         body = wrap_tables(self.rewrite_links(body, source, page))
-        body = re.sub(r'<p><img src="([^"]*)"([^>]*?) ?/></p>',
-                      r'<p><a class="shot" href="\1"><img src="\1"\2 loading="lazy"></a></p>', body)
+        body = re.sub(r'<p><img((?: [\w-]+="[^"]*")+)\s*/?></p>', self.linked_image, body)
+        if source == "README.md":
+            body = body.replace("</h1>", "</h1>\n" + self.start_here(page), 1)
 
         crumbs = [f'<a href="{href(page, "index.html")}">Home</a>']
         if platform and source != f"{platform}/README.md":
             crumbs.append(f'<a href="{href(page, platform + "/index.html")}">{PLATFORMS[platform]}</a>')
         folder = posixpath.dirname(source)
         if platform and folder.count("/") and not source.endswith("README.md") and folder in self.has_readme:
-            crumbs.append(f'<a href="{href(page, folder + "/index.html")}">{folder.split("/")[-1].title()}</a>')
+            crumbs.append(f'<a href="{href(page, folder + "/index.html")}">{html.escape(folder.split("/")[-1].title())}</a>')
         parts = []
         if source != "README.md":
             parts.append(f'<p class="crumbs" data-pagefind-ignore>{" › ".join(crumbs)}</p>')
@@ -375,7 +435,7 @@ class Site:
                 'The search runs in your browser.</p>\n<noscript><p>Search needs JavaScript.</p></noscript>\n'
                 '<div id="search"></div>')
         self.write(page, self.shell(
-            page, "Search", main, search_box=False, head='<link rel="stylesheet" href="pagefind/pagefind-ui.css">\n',
+            page, "Search", main, search_box=False, csp=SEARCH_CSP, head='<link rel="stylesheet" href="pagefind/pagefind-ui.css">\n',
             scripts='<script src="pagefind/pagefind-ui.js" defer></script>\n'
                     '<script src="assets/search.js" defer></script>\n'))
 
@@ -406,6 +466,8 @@ class Site:
             shutil.copyfile(os.path.join(ROOT, f), full)
         os.makedirs(os.path.join(self.out, "assets"), exist_ok=True)
         for name in ASSETS:
+            if os.path.islink(os.path.join(HERE, name)):
+                sys.exit(f"website/{name} is a symlink: the website never follows one.")
             shutil.copyfile(os.path.join(HERE, name), os.path.join(self.out, "assets", name))
         subprocess.run([sys.executable, "-I", "-m", "pagefind", "--site", self.out], check=True)
         return listings

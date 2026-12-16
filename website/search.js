@@ -11,7 +11,10 @@ const ui = new PagefindUI({
 });
 function fromAddress() {
   const found = location.hash.match(/^#q=(.+)$/);
-  if (found) ui.triggerSearch(decodeURIComponent(found[1]));
+  if (!found) return;
+  let words = found[1];
+  try { words = decodeURIComponent(words); } catch { /* a stray "%" in the address: search for it as typed */ }
+  ui.triggerSearch(words);
 }
 addEventListener("hashchange", fromAddress);
 fromAddress();
