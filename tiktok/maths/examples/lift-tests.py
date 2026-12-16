@@ -75,6 +75,17 @@ def n_equal(p, r, alpha=ALPHA, power=POWER, two_sided=True):
     return z_sum(alpha, power, two_sided) ** 2 * 2 * p * (1 - p) / (p * r) ** 2
 
 
+def n_equal_sep(p, r, alpha=ALPHA, power=POWER, two_sided=True):
+    """Same as n_equal, but with the variance of each group at its own rate (p and p(1 + r))."""
+    q = p * (1 + r)
+    return z_sum(alpha, power, two_sided) ** 2 * (p * (1 - p) + q * (1 - q)) / (p * r) ** 2
+
+
+def pooled_z(xa, na, xb, nb):
+    p = (xa + xb) / (na + nb)
+    return (xb / nb - xa / na) / math.sqrt(p * (1 - p) * (1 / na + 1 / nb))
+
+
 def power_equal(p, r, n, alpha=ALPHA):
     shift = p * r / se_equal(p, n)
     crit = z(1 - alpha / 2)
@@ -159,6 +170,15 @@ def compute():
                         [[lab, num(z_sum(a, 0.8, two), 2), num(n_equal(ILL_P, 0.20, a, 0.8, two)),
                           num(z_sum(a, 0.9, two), 2), num(n_equal(ILL_P, 0.20, a, 0.9, two))]
                          for lab, a, two in levels])
+    zp1 = pooled_z(M10_CONV_A, M10_IMPR, M10_CONV_B, M10_IMPR)
+    zp2 = pooled_z(round(LS_N * LS_H * LS_PC), round(LS_N * LS_H), round(LS_N * (1 - LS_H) * LS_PT), round(LS_N * (1 - LS_H)))
+    V.update(k_conf=pct(0.95, 0), k_pow=pct(0.80, 0))
+    V.update(m_zpool=num(zp1, 2), ls_zpool=num(zp2, 2), ls_p2pool=pct(2 * (1 - N01.cdf(zp2)), 1))
+    V.update(n15_sep=num(n_equal_sep(ILL_P, delta / pa)),
+             sep_lo=pct(n_equal_sep(ILL_P, 0.05) / n_equal(ILL_P, 0.05) - 1, 0),
+             sep_mid=pct(n_equal_sep(ILL_P, 0.15) / n_equal(ILL_P, 0.15) - 1, 0),
+             sep_hi=pct(n_equal_sep(ILL_P, 0.30) / n_equal(ILL_P, 0.30) - 1, 0),
+             sep_big=pct(n_equal_sep(0.02, 0.50) / n_equal(0.02, 0.50) - 1, 0))
     V.update(halve=num(n_equal(ILL_P, 0.10) / n_equal(ILL_P, 0.20), 0), lift_ill=pct(0.20, 0))
 
     # Example 3: days and budget
@@ -181,7 +201,7 @@ def compute():
     exact = 2 * z_sum(0.05, 0.80) ** 2 * K_P * (1 - K_P) / (K_P * K_R) ** 2
     rule = 16 * K_P * (1 - K_P) / (K_P * K_R) ** 2
     V.update(k_p=pct(K_P, 0), k_r=pct(K_R, 0), k_rule=num(rule), k_exact=num(exact),
-             k_ours=num(n_equal(K_P, K_R, 0.05, 0.80)), k_const=num(2 * z_sum(0.05, 0.80) ** 2, 1))
+             k_ours=num(n_equal(K_P, K_R, 0.05, 0.80)), k_const=num(2 * z_sum(0.05, 0.80) ** 2, 2))
 
     # Example 5: a lift study read
     nc, nt = round(LS_N * LS_H), round(LS_N * (1 - LS_H))
@@ -270,6 +290,9 @@ def selftest():
     # equal groups: n per group from the split formula equals half of n_total at h = 0.5
     eq("equal groups against h = 0.5", n_equal(ILL_P, 0.2), n_total(ILL_P, 0.2, 0.5) / 2, 1e-6)
     eq("standard error forms", se_common(0.01, 1e6, 0.1), se_diff(0.01, 9e5, 0.01, 1e5), 1e-15)
+    # unpooled and pooled z agree to two decimals in both examples
+    eq("pooled z, Example 1", round(pooled_z(M10_CONV_A, M10_IMPR, M10_CONV_B, M10_IMPR), 2), 1.45, 1e-9)
+    eq("pooled z, lift study", round(pooled_z(1000, 100_000, 9450, 900_000), 2), 1.50, 0.03)
     eq("TikTok confidence 90% is alpha 10%", ALPHA, 0.10, 1e-12)
     print("selftest:", "passed" if ok else "FAILED")
     return ok

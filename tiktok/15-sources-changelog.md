@@ -431,6 +431,12 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module's own statements after its first check, newest first. Platform changes are in section 2.
 
+### 2026-12-17: Conversion Lift page in module 10
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| Module 10, section 2.8 | The help pages found contain no standalone Conversion Lift page | The page About Conversion Lift Study (last updated April 2025) exists: test and control groups, managed service for eligible accounts, a minimum ad spend with no figure given, no minimum conversion count [M] | [About Conversion Lift Study](https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en); module 10 F339 to F342 |
+
 ### 2026-12-16: the 2027-01-01 API change, and what is still missing
 
 | Where | Earlier statement | Now | Source |

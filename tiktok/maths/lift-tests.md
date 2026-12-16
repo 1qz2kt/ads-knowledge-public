@@ -1,6 +1,6 @@
 # Split-test and lift-study statistics: how sure, how big and how long
 
-Verified on: 2026-12-17 for the TikTok facts added for this page (ids starting `t12`); the older facts come from the library's earlier reading (December 2026) · Review: pending (the writer of this page is not its reviewer) · Every number in the worked examples is computed by [`examples/lift-tests.py`](examples/lift-tests.py), and its `--check` fails if the page and the script disagree.
+Verified on: 2026-12-17 for the TikTok facts added for this page (ids starting `t12`); the older TikTok facts were read between 2026-12-04 and 2026-12-16, and the textbook facts keep the ids they have on Meta's page (`m08-20261216-30` to `-35` and `-40`) · Review: independent review of 2026-12-17 applied in a follow-up commit · Every number in the worked examples is computed by [`examples/lift-tests.py`](examples/lift-tests.py), and its `--check` fails if the page and the script disagree.
 
 This page is about two TikTok tools that ask which of two things did better, or what the ads **caused**: the **split test** (two ad groups compared in Ads Manager) and the **Conversion Lift Study** (people who may see the ads against people who may not). It keeps apart what **TikTok states** (`[M]`), **standard statistics** from textbooks and peer-reviewed papers (`[T]`) and **our own arithmetic and inference** (`[I]`). TikTok states a confidence level, a power target and a range of days. On the pages read, it does not publish the formulas behind its results, its power estimate, a minimum spend, or a minimum conversion count. The sample-size statistics below are therefore textbook methods that we apply; they are not TikTok's calculation. Every worked example uses **illustrative inputs, not TikTok data and not benchmarks**. The tags are explained in [the TikTok README](../README.md#evidence-tags). No `[E]` source (TikTok's own engineering or research work) is used on this page: none was read on this topic.
 
@@ -37,7 +37,7 @@ The statistics of testing is the art of telling the gap from the wobble. The rar
 - **Key metric**: the measure the split test uses to compare the two ad groups and pick the better one `[M]`.
 - **Confidence level**: how sure the result is called. TikTok words it as "the statistical confidence that the lift observed was caused by your ads" in a lift study `[M]`; the exact calculation is not published `[I]`.
 - **Significance level (α)**: how often you accept calling it a difference when there is none. A <!--c:tt_conf-->90%<!--/c--> confidence level is read here as α = <!--c:alpha-->10%<!--/c--> `[I]`.
-- **Power**: how often the test finds a difference that really is there. TikTok words it as the likelihood of detecting potential differences between ad groups `[M]`.
+- **Power**: how often the test finds a difference that really is there. TikTok words it as the likelihood of detecting potential differences in your ad group `[M]`.
 - **Minimum detectable effect (MDE)**: the smallest true difference the test finds with the chosen power `[T]`.
 - **Lift**: the gain as a share of the comparison rate. **Relative lift**: TikTok describes it for lift studies as the difference in conversion rate between test and control users, expressed against the control rate `[M]`.
 - **Two-sided test**: counts a difference in either direction as evidence. **One-sided test**: counts one direction only, so a smaller gap is enough `[T]`.
@@ -74,7 +74,7 @@ The figures TikTok gives, side by side `[M]`:
 | Budget and spend | No dollar amount; the budget should give enough results for confidence (F5, F7) | Minimum ad spend based on objectives and study scope, no figure (F15) |
 | Conversions or sample | No count; expand the audience to avoid an insufficient sample (F7) | No minimum conversion count (F14) |
 | Split between groups | No percentage stated (F10) | No percentages stated; account representatives help define the test and control groups (F14, F18) |
-| Who can run it | Self-serve in Ads Manager (F10) | Managed service for eligible accounts (F17) |
+| Who can run it | Created in Ads Manager (F10, F11) | Managed service for eligible accounts (F17) |
 
 Sources: F1, F2, F3, F4, F5, F6, F7, F8, F10, F11, F12, F14, F15, F17, F18, F20.
 
@@ -90,7 +90,7 @@ For two groups with rates *p_A* and *p_B* and *n* in each, the lift of B over A 
 
 SE = √( *p_A*(1 − *p_A*) ÷ *n* + *p_B*(1 − *p_B*) ÷ *n* )
 
-This needs groups large enough for the normal (bell-shaped) curve to be a good approximation, and independent groups `[T]`. The difference plus or minus <!--c:z90-->1.645<!--/c--> standard errors is a 90% interval; plus or minus <!--c:z95-->1.96<!--/c--> a 95% interval `[I]`.
+The textbook uses a pooled rate in both terms when the question is whether there is any difference `[T]` F26. Here the pooled form gives a *z* of <!--c:m_zpool-->1.45<!--/c--> in Example 1 and <!--c:ls_zpool-->1.48<!--/c--> in Example 5, against <!--c:m_z-->1.45<!--/c--> and <!--c:ls_z-->1.50<!--/c--> with separate rates, so no verdict changes `[I]`. This needs groups large enough for the normal (bell-shaped) curve to be a good approximation, and independent groups `[T]`. The difference plus or minus <!--c:z90-->1.645<!--/c--> standard errors is a 90% interval; plus or minus <!--c:z95-->1.96<!--/c--> a 95% interval `[I]`.
 
 Sources: F26.
 
@@ -111,10 +111,10 @@ Cost per conversion: A <!--c:m_cpa_a-->10.00<!--/c-->, B <!--c:m_cpa_b-->8.70<!-
 
 ### Step 3. What "90% confidence" can and cannot mean
 
-A <!--c:tt_conf-->90%<!--/c--> confidence level is the usual label for a significance level of <!--c:alpha-->10%<!--/c--> `[T]`. Three readings fit the pages read, and they need different numbers `[I]`:
+A <!--c:tt_conf-->90%<!--/c--> confidence level is usually read as a significance level of <!--c:alpha-->10%<!--/c-->; that is our reading, TikTok does not say so `[I]`. Three readings fit the pages read, and they need different numbers `[I]`:
 
 - two-sided at 10%: the winner's interval excludes zero; multiplier <!--c:za-->1.645<!--/c--> standard errors, plus <!--c:zb-->0.842<!--/c--> for <!--c:tt_power-->80%<!--/c--> power, total <!--c:zsum-->2.486<!--/c-->;
-- one-sided at 10%: the winner's probability of being better exceeds the line at <!--c:za1-->1.282<!--/c--> standard errors; total multiplier <!--c:zsum1-->2.123<!--/c-->;
+- one-sided at 10%: the difference is above <!--c:za1-->1.282<!--/c--> standard errors, a one-sided <!--c:alpha-->10%<!--/c--> test; total multiplier <!--c:zsum1-->2.123<!--/c-->;
 - a Bayesian probability: not a p-value at all, and not computable from our inputs.
 
 Our base case is the first, the stricter of the two classical readings `[I]`. A p-value is not the probability that the ads work; it describes how unusual the data would be if they did nothing `[I]`.
@@ -130,7 +130,7 @@ TikTok shows an estimated power, but on the pages read does not publish how it c
 1. Each impression (or account) either converts or does not (a yes-or-no outcome). `[I]`
 2. Impressions behave independently of one another. `[I]`
 3. The groups are equal and large, so the normal curve fits. `[I]`
-4. Both rates are close enough to use one rate *p* for the wobble. `[I]`
+4. Both rates are close enough to use one rate *p* for the wobble. This is the equal-rate approximation (Kohavi's 16 σ² ÷ difference²). It understates the size a little: by about <!--c:sep_lo-->2%<!--/c--> for a true lift of 5%, <!--c:sep_mid-->7%<!--/c--> for 15%, <!--c:sep_hi-->15%<!--/c--> for 30%, and <!--c:sep_big-->24%<!--/c--> for a 50% lift at a 2% rate, compared with giving each group its own variance. Plan with the larger figure when the lift is big. `[I]`
 5. The size is fixed in advance and the result is judged once. `[I]`
 6. The key metric is a conversion rate per impression. For another key metric (cost per result, say) the variance differs and this section does not apply directly. `[I]`
 
@@ -153,7 +153,7 @@ Sources: F27, F28, F30.
 #### Example 2: the textbook check
 
 <!-- worked:kohavi -->
-Kohavi's paper sizes a test with a conversion rate of <!--c:k_p-->5%<!--/c--> and a change of <!--c:k_r-->5%<!--/c--> of that rate `[T]` F30. The rule of thumb gives <!--c:k_rule-->121,600<!--/c--> users per group. The rule rounds its multiplier up; unrounded it is <!--c:k_const-->15.7<!--/c-->, which gives <!--c:k_exact-->119,303<!--/c-->. Our formula for *n* gives <!--c:k_ours-->119,303<!--/c-->. `[I]`
+Kohavi's paper sizes a test with a conversion rate of <!--c:k_p-->5%<!--/c--> and a change of <!--c:k_r-->5%<!--/c--> of that rate `[T]` F30. The rule of thumb gives <!--c:k_rule-->121,600<!--/c--> users per group. The rule rounds its multiplier up; unrounded it is about <!--c:k_const-->15.70<!--/c-->, which gives <!--c:k_exact-->119,303<!--/c-->. Our formula for *n* gives <!--c:k_ours-->119,303<!--/c-->. This check is at <!--c:k_conf-->95%<!--/c--> confidence and <!--c:k_pow-->80%<!--/c--> power, Kohavi's setting, not the <!--c:tt_conf-->90%<!--/c--> base case of this page. `[I]`
 <!-- /worked:kohavi -->
 
 #### Example 3: the design of Example 1, sized properly
@@ -164,6 +164,7 @@ Take the design of Example 1: <!--c:m_impr-->40,000<!--/c--> impressions per gro
 - The smallest lift this design finds with that power is <!--c:mde40-->24.8%<!--/c-->. `[I]`
 - If the true lift is the <!--c:m_lift-->15%<!--/c--> of Example 1, the chance of a significant result is only <!--c:pow15-->44%<!--/c-->, worse than a coin toss. `[I]`
 - Finding a <!--c:m_lift-->15%<!--/c--> lift with <!--c:power-->80%<!--/c--> power needs <!--c:n15-->109,363<!--/c--> impressions in each group, <!--c:x15-->2.7<!--/c--> times what Example 1 had, and about <!--c:c15-->547<!--/c--> conversions per group. `[I]`
+- Giving each group its own variance instead of one shared rate, the need is <!--c:n15_sep-->117,517<!--/c--> per group, the safer figure to plan with. `[I]`
 <!-- /worked:size -->
 
 **How each input moves the result.** All tables use illustrative rates and, unless a column says otherwise, our base case (<!--c:alpha-->10%<!--/c--> two-sided, <!--c:power-->80%<!--/c--> power) `[I]`.
@@ -260,7 +261,7 @@ A Conversion Lift Study compares test and control groups and estimates the conve
 
 Sources: F16, F17, F18, F19.
 
-TikTok states no holdout share. If the control group is a share *h* of *N* accounts, the same formulas apply with SE = √( *p*(1 − *p*) ÷ (*N* · *h* · (1 − *h*)) ), and the smallest control share is not the best: an even split needs the fewest accounts `[T]` F28. The scaling of the control count up to the size of the test group, the baseline and the incremental conversions are our arithmetic, since TikTok publishes no formula: baseline *B* = control conversions × (test accounts ÷ control accounts), incremental *I* = test conversions − *B* `[I]`.
+TikTok states no holdout share. If the control group is a share *h* of *N* accounts, the same formulas apply with SE = √( *p*(1 − *p*) ÷ (*N* · *h* · (1 − *h*)) ) (the equal-rate form, not the separate-rate form that Example 5 uses), and the smallest control share is not the best: an even split needs the fewest accounts `[T]` F28. The scaling of the control count up to the size of the test group, the baseline and the incremental conversions are our arithmetic, since TikTok publishes no formula: baseline *B* = control conversions × (test accounts ÷ control accounts), incremental *I* = test conversions − *B* `[I]`.
 
 #### Example 5: a lift study that looks good and is still uncertain
 
