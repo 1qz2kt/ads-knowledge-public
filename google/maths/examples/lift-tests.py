@@ -142,15 +142,15 @@ Z80 = z(0.90)
 
 def certainty_rows():
     rows = []
-    for name, est, lo, hi in (("Module 10's example (relative lift)", 18, -3, 39), ("Google's Bayesian-page example", 10, 5, 15)):
+    for name, est, lo, hi in (("Module 10's example (relative lift, interval given)", 18, -3, 39),):
         se = (hi - lo) / 2 / Z80
         zz = est / se
         c = N01.cdf(zz)
-        rows.append((name, est, lo, hi, se, zz, c))
-    for name, est, c in (("Google's p-value 0.35 example (absolute lift)", 5, 0.65), ("Google's p-value 0.01 example, same lift", 5, 0.99)):
+        rows.append((name, est, lo, hi, se, zz, c, False))
+    for name, est, c in (("Google's p-value 0.35 example (estimate and certainty given)", 5, 0.65), ("Google's p-value 0.01 example (estimate and certainty given)", 5, 0.99)):
         zz = z(c)
         se = est / zz
-        rows.append((name, est, est - Z80 * se, est + Z80 * se, se, zz, c))
+        rows.append((name, est, est - Z80 * se, est + Z80 * se, se, zz, c, True))
     return rows
 
 
@@ -161,20 +161,22 @@ def down5(c):
 def ex_certainty():
     t1 = table(["Case", "Estimate (points)", "80% interval low", "80% interval high", "Implied standard error", "Estimate ÷ standard error",
                 "Certainty = 1 − p", "Rounded down to 5%", "Lower bound above 0"],
-               [[n, f(e, 1), f(lo, 1), f(hi, 1), f(se, 2), f(zz, 2), pct(c, 1), pct(down5(c), 0), "yes" if lo > 0 else "no"]
-                for n, e, lo, hi, se, zz, c in certainty_rows()])
+               [[n, f(e, 1), f(lo, 1) + (" (ours)" if d else ""), f(hi, 1) + (" (ours)" if d else ""), f(se, 2) + " (ours)", f(zz, 2) + " (ours)", pct(c, 1),
+                 pct(down5(c), 0), "yes" if lo > 0 else "no"]
+                for n, e, lo, hi, se, zz, c, d in certainty_rows()])
     levels = (0.50, 0.70, 0.80, 0.90, 0.95, 0.99)
     t2 = table(["Certainty wanted", "p-value", "Estimate ÷ standard error needed", "Largest standard error, as a share of the estimate"],
                [[pct(c, 0), f(1 - c, 2), f(z(c), 3) if c > 0.5 else "0.000", pct(1 / z(c), 0) if c > 0.5 else "no limit"] for c in levels])
     r = certainty_rows()
+    bz = N01.cdf(10 / ((15 - 5) / 2 / Z80))
     return "\n".join([
-        "Inputs: the first two rows come from the numbers in module 10 and in Google's Bayesian help page; the last two are Google's p-value examples (certainty 65% and 99%). The interval level is Google's 80% two-sided; reading the p-value as one-sided and the sampling error as a normal curve is our stand-in, since Google publishes no formula.",
+        "Inputs: the first row is the interval used in module 10 (illustrative input, not a benchmark); the last two rows give only what Google's page prints (an estimate of 5% and a certainty of 65% or 99%), and every other cell in them is ours. The standard error is one rule throughout: the half-width of the 80% interval divided by 1.282, or the estimate divided by the normal-curve point of the certainty. This is the Frequentist stand-in (p-value read as one-sided, error as a normal curve); Google publishes no formula, and it does not apply to Bayesian credible intervals.",
         "",
         t1,
         "",
         f"- The 80% interval is the estimate plus or minus {f(Z80, 3)} standard errors, so its lower bound is above 0 exactly when the estimate is more than {f(Z80, 3)} standard errors above 0, that is when the certainty is above 90%.",
         f"- Module 10's example (18% with −3% to +39%) gives a certainty of {pct(r[0][6], 1)}, which Google's rounding shows as {pct(down5(r[0][6]), 0)}: below 90%, so the lower bound is below 0, as Google says.",
-        f"- Google's Bayesian example (10% with 5% to 15%, called 90% certainty) implies {pct(r[1][6], 1)} on a normal curve: it is at least 90%, not exactly 90%. Read that example as \"at least 90%\".",
+        f"- Google's Bayesian example (lift 10%, bounds 5% to 15%, called 90% certainty) is not in the table: a Bayesian interval comes from priors and data, not from estimate ± 1.282 standard errors. Treating it as a normal curve would give {pct(bz, 1)}, which shows only that Google's \"90%\" is loose; read it as \"at least 90%\" `[I]`.",
         f"- Google's own 99% and 65% examples are not multiples of 5, although the same page rounds certainty down to 5% steps: the pages do not say how the two statements fit.",
         "",
         "How small the standard error must be:",
@@ -528,9 +530,9 @@ def ex_explevels():
     shift_med = z(1 - 0.05 / 2)
     shift_high = z(1 - 0.05 / 2) + z(0.80)
     return "\n".join([
-        "Inputs: Google's three confidence levels for Demand Gen A/B experiments (70% default, 80%, 95%); Google does not say whether they are one-sided or two-sided, so both are shown. Everything else is our arithmetic: the data needed for a given effect grows with the square of the multiplier.",
+        "Inputs: Google's three certainty levels for Demand Gen A/B experiments (70% default, 80%, 95%; the page and dropdown call them certainty or confidence levels); Google does not say whether they are one-sided or two-sided, so both are shown. Everything else is our arithmetic: the data needed for a given effect grows with the square of the multiplier.",
         "",
-        table(["Confidence level", "Two-sided multiplier", "Data needed relative to 70%", "One-sided multiplier", "Data needed relative to 70%, one-sided"], rows),
+        table(["Certainty level", "Two-sided multiplier", "Data needed relative to 70%", "One-sided multiplier", "Data needed relative to 70%, one-sided"], rows),
         "",
         "Weeks and usable days (Google discards the first 7 days) with the smallest effect that can be found, relative to a 4-week experiment, if the daily wobble stays the same:",
         "",
@@ -554,7 +556,7 @@ def ex_arith():
         "",
         f"- Google: $10,000 ÷ 800 incremental conversions = ${f(10000 / 800, 2)} per incremental conversion; $10,000 ÷ $5,000 = {pct(10000 / 5000, 0)} incremental ROAS; relative lift 90 ÷ 10 = {pct(90 / 10, 0)}.",
         f"- Illustrative: incremental conversions {n0(treat)} − {n0(base)} = {n0(inc)}; relative lift {n0(inc)} ÷ {n0(base)} = {pct(inc / base, 1)}; incremental CPA ${f(spend / inc, 2)}; incremental value ${n0(inc * value)} on ${n0(spend)} spend, iROAS {f(inc * value / spend, 1)}.",
-        f"- Attribution credits {n0(credited)} conversions, so its CPA is ${f(spend / credited, 2)}. Of those {n0(credited)} credited conversions, {n0(inc)} are incremental, so {n0(anyway_credited)} ({pct(anyway_credited / credited, 0)}) would have happened anyway. Separately, {n0(base)} of the {n0(treat)} conversions in the treatment group ({pct(base / treat, 0)}) would have happened anyway: module 10 had mixed the two bases.",
+        f"- Attribution credits {n0(credited)} conversions, so its CPA is ${f(spend / credited, 2)}. If all {n0(inc)} incremental conversions are among the {n0(credited)} credited ones (an assumption neither Google nor module 10 states), {n0(anyway_credited)} ({pct(anyway_credited / credited, 0)}) of the credited conversions would have happened anyway. Separately, {n0(base)} of the {n0(treat)} conversions in the treatment group ({pct(base / treat, 0)}) would have happened anyway: module 10 had mixed the two bases.",
         f"- The incremental CPA is {f((spend / inc) / (spend / credited), 2)} times the attributed CPA.",
     ])
 

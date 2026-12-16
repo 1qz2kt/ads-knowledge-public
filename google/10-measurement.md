@@ -418,7 +418,7 @@ Illustrative input, not a benchmark and not a real advertiser: a geo test runs f
 2. Relative lift = 800 / 1,200 = 66.7% [I].
 3. Incremental CPA = $10,000 / 800 = $12.50 [I], matching the format of Google's example.
 4. If each conversion is worth $25, incremental value = 800 x $25 = $20,000, so iROAS = $20,000 / $10,000 = 2.0 [I].
-5. Compare with ordinary reporting: if the platform attributed 1,900 of the 2,000 conversions to the ads, the attributed CPA would be $10,000 / 1,900 = $5.26 [I]. Of the 1,900 credited conversions, 800 are incremental, so 1,100 (about 58%) would have happened anyway [I]; separately, 1,200 of the 2,000 conversions in the treatment regions (60%) would have happened anyway [I]. The first share is the one that explains the gap between $5.26 and $12.50; the earlier wording mixed the two bases [I]. The geo page divides by incremental cost and the user-based page by total spend; here they agree only because all $10,000 is incremental cost [I]. The script behind this example is on the [lift tests maths page](maths/lift-tests.md).
+5. Compare with ordinary reporting: if the platform attributed 1,900 of the 2,000 conversions to the ads, the attributed CPA would be $10,000 / 1,900 = $5.26 [I]. If all 800 incremental conversions are among the 1,900 credited ones (an assumption neither Google nor this module states) [I], 1,100 (about 58%) of the credited conversions would have happened anyway [I]; separately, 1,200 of the 2,000 conversions in the treatment regions (60%) would have happened anyway [I]. The first share is the one that explains the gap between $5.26 and $12.50; the earlier wording mixed the two bases [I]. The geo page divides by incremental cost and the user-based page by total spend; here they agree only because all $10,000 is incremental cost [I]. The script behind this example is on the [lift tests maths page](maths/lift-tests.md).
 
 The decision it drives: whether to scale spend, and which of the two CPAs your target should be compared with [I]. A common mistake is comparing incremental CPA with an attribution-based target set from attributed CPA [I].
 
@@ -428,7 +428,7 @@ Sources: F592, F593, F594, F572, F602, F678, F944, F594
 
 Results do not appear until the 4th reporting day of the study [M]. Geo-based study results appear during the study, but waiting until the end is recommended [M]. Projected conversions are included by default where available, and projected results appear in the report on the last day of the study [M]. Delayed incremental conversions, which are conversions that arrive late, after the ad was seen [I], are currently available only for Demand Gen only studies, where they are included by default [M]. View-through conversion (VTC) optimization is expected to have no effect on conversion lift tests [M]. The Platform Comparable column does not change Brand Lift, Search Lift, Experiments or Conversion Lift results [M].
 
-**Certainty of lift** is 1 minus the p-value, and Google also calls it statistical significance or confidence [M]. For example, a 5% lift with a p-value of 0.35 means a 35% chance of seeing a 5% lift from random noise [M]. It is not the probability that the ads caused the lift [I]. Reading it:
+**Certainty of lift** is 1 minus the p-value, and Google also calls it statistical significance or confidence [M]. For example, a 5% lift with a p-value of 0.35 means a 35% chance of seeing a 5% lift from random noise [M]. Under Google's Frequentist method certainty is 1 minus the p-value; under its Bayesian method Google reads it as the probability that the campaign increased conversions [M]. Which method an account sees depends on the transition to Bayesian [M]. Reading it:
 
 | Certainty of lift | Meaning |
 |---|---|
@@ -593,7 +593,7 @@ Sources: F758, F772, F816, F817, F818, F819, F201
 #### Reading intervals and study length
 The 1.3 to 3.5 interval is Google's example on the geo-based Conversion Lift measurement page: an iROAS estimate of 2.2 with an interval from 1.3 to 3.5, which is not symmetric around the estimate [M]. The 56 days is the longest a Conversion Lift study can be extended to raise certainty [M]. Earlier versions of this module said the pages did not say which study type these lines belong to.
 
-Sources: F784, F785, F784, F785
+Sources: F784, F785
 
 ### 2.10 Meridian and marketing mix modelling
 

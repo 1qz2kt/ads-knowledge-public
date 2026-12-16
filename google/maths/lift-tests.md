@@ -51,37 +51,39 @@ Sources: F1, F37–F39, F46
 | Tool | Design | What limits it, as Google states it `[M]` |
 |---|---|---|
 | Conversion Lift based on users | Audience split into treatment and holdback; relies mostly on opt-in traffic (F8) | At least 1,000 observed conversions a month, a $5,000 USD budget, holdback 1% to 50%, 30% if Brand Lift and Search Lift run with it, 7 to 14 days of pre-study data, 7 days at least and more than 14 recommended, up to 56 days; quality minimum 150 treatment and 65 control conversions (F44–F57, F61) |
-| Conversion Lift based on geography | Regions split; noisier, no demographic slicing (F86) | Single country; feasibility High, Medium or Low and a minimum detectable iROAS, with no numeric rule; pre-test data at least 3 times the test; learning period of 4 to 5 days; a budget change over 20% restarts learning (F62–F64, F83–F85) |
-| Brand Lift | Survey: exposed against not shown | Total responses by detectable lift, 2,000 to 16,800 responses marks; 10-day budget table; 3 to 14 days (F14, F79–F82) |
+| Conversion Lift based on geography (set-up page) | Regions split; noisier, no demographic slicing (F86) | A single country; feasibility High, Medium or Low and a minimum detectable iROAS, with no numeric rule (F107, F83–F85) |
+| Geo experiment guide (GeoX, heavy-up tests; does not name Conversion Lift) | Regions split | Pre-test data at least 3 times the test; a learning period of 4 to 5 days stated for heavy-up tests; a budget change over 20% restarts learning (F62–F64, F12) |
+| Brand Lift | Survey: exposed against not shown | Total responses by detectable lift, with marks at 2,000, 4,100 and 16,800 responses; up to 10 days to meet budget eligibility; collection usually under 14 days (F14, F79–F82, F108, F109) |
 | Search Lift | Searches for chosen terms | 28 days; privacy thresholds on impressions and searches, with no numbers (F99, F100) |
 | Campaign experiments | Copies of a campaign; 20 buckets per arm | Experiment Power bands, 2 to 12 weeks in module 03, at least 4 to 6 weeks and 1 to 2 conversion cycles in the FAQ, first 7 days discarded (F65–F74) |
 | Meridian GeoX | Open-source geo designs and analysis | Designs and methods named; no numbers (F22, F23) |
 
-Google's pages say which method each geo result uses only by naming three research papers `[M]` (F9). Conversion Lift is moving from a Frequentist method to a Bayesian one that adds historical campaign data as "priors", which Google says allows lower budgets and fewer conversions; the transition was described as gradual during 2025 and the pages give no later date `[M]` (F4, F5). Google also says its updated incrementality testing can run from a $5,000 minimum spend and gives conclusive results up to 50% more often, with no baseline for the 50% `[M]` (F90, F91).
+Google's pages say which method each geo result uses only by naming three research papers `[M]` (F9). Conversion Lift is moving from a Frequentist method to a Bayesian one that adds historical campaign data as "priors", which Google says allows lower budgets and fewer conversions; the transition was described as gradual during 2025 and the pages give no later date `[M]` (F4, F5). Google's 11 November 2025 page says a test that once cost upwards of $100,000 can now be done for $5,000, and that conclusive results come up to 50% more often, with no baseline for the 50%; the set-up page gives the $5,000 minimum budget `[M]` (F90, F91, F51).
 
-Sources: F4, F5, F8, F9, F14, F22, F23, F44–F57, F61–F65, F79–F91, F99, F100
+Sources: F4, F5, F8, F9, F12, F14, F22, F23, F44–F57, F61–F65, F79–F91, F99, F100, F107–F109
 
 ### 4.2 Certainty, the p-value and the 80% interval
 
 **Google states `[M]`.** Certainty of lift is 1 minus the p-value, and is also called statistical significance or confidence; it applies to Brand Lift, Search Lift and user-based Conversion Lift (F1). A certainty of 99% is a p-value of 0.01 and 65% is 0.35, and for a 5% absolute lift with p = 0.35 Google says there is a 35% chance of seeing that lift from random noise (F2). Google aims for the highest certainty of 90%, rounds certainty down to 5% steps, and reports results from 50% (F95, F96). Lift results use 80% two-sided intervals: an 80% chance the true lift lies between the bounds and a 90% chance it lies above the lower bound, so when certainty is below 90% the lower bound is below zero (F52, F97, F98). Bayesian results report an 80% credible interval that combines the study's data with priors from earlier studies by campaign type, metric and product vertical (F54, F5). Google's example reads the same result two ways: as Frequentist (under a 10% chance of a result this positive if there were no lift) and as Bayesian (a 90% probability the campaign increased conversions) (F6).
 
-**Our arithmetic `[I]`.** If the sampling error is a normal curve and the p-value is one-sided, then certainty = Φ(estimate ÷ standard error), where Φ is the normal curve's cumulative share. The 80% two-sided interval's lower bound is above zero exactly when the estimate is more than 1.282 standard errors above zero, which is certainty above 90%. The p-value is not the probability that the result is noise `[T]` (F37); Google's wording "a 35% chance of seeing 5% lift due to random noise" is a short form of "if the ads did nothing" `[I]`.
+**Two readings of the same number `[M]`.** Under Google's Frequentist method certainty is 1 minus the p-value. Under its Bayesian method Google reads the same result as the probability that the campaign increased conversions (its example: 90% certainty, lift 10%, bounds 5% to 15%, read either way) (F6). The 80% interval is then a credible interval, built from the study's data and priors, not a confidence interval (F54). Which method an account sees depends on the transition (F4). The arithmetic below is the Frequentist stand-in only; it does not describe Bayesian results.
+
+**Our arithmetic `[I]`.** If the sampling error is a normal curve and the p-value is one-sided, then certainty = Φ(estimate ÷ standard error), where Φ is the normal curve's cumulative share. The 80% two-sided interval's lower bound is above zero exactly when the estimate is more than 1.282 standard errors above zero, which is certainty above 90%. In the Frequentist reading the p-value is not the probability that the result is noise `[T]` (F37); Google's wording "a 35% chance of seeing 5% lift due to random noise" is a short form of "if the ads did nothing" `[I]`.
 
 **Worked example 1.**
 
 <!-- example:certainty -->
-Inputs: the first two rows come from the numbers in module 10 and in Google's Bayesian help page; the last two are Google's p-value examples (certainty 65% and 99%). The interval level is Google's 80% two-sided; reading the p-value as one-sided and the sampling error as a normal curve is our stand-in, since Google publishes no formula.
+Inputs: the first row is the interval used in module 10 (illustrative input, not a benchmark); the last two rows give only what Google's page prints (an estimate of 5% and a certainty of 65% or 99%), and every other cell in them is ours. The standard error is one rule throughout: the half-width of the 80% interval divided by 1.282, or the estimate divided by the normal-curve point of the certainty. This is the Frequentist stand-in (p-value read as one-sided, error as a normal curve); Google publishes no formula, and it does not apply to Bayesian credible intervals.
 
 | Case | Estimate (points) | 80% interval low | 80% interval high | Implied standard error | Estimate ÷ standard error | Certainty = 1 − p | Rounded down to 5% | Lower bound above 0 |
 |---|---|---|---|---|---|---|---|---|
-| Module 10's example (relative lift) | 18.0 | −3.0 | 39.0 | 16.39 | 1.10 | 86.4% | 85% | no |
-| Google's Bayesian-page example | 10.0 | 5.0 | 15.0 | 3.90 | 2.56 | 99.5% | 95% | yes |
-| Google's p-value 0.35 example (absolute lift) | 5.0 | −11.6 | 21.6 | 12.98 | 0.39 | 65.0% | 65% | no |
-| Google's p-value 0.01 example, same lift | 5.0 | 2.2 | 7.8 | 2.15 | 2.33 | 99.0% | 95% | yes |
+| Module 10's example (relative lift, interval given) | 18.0 | −3.0 | 39.0 | 16.39 (ours) | 1.10 (ours) | 86.4% | 85% | no |
+| Google's p-value 0.35 example (estimate and certainty given) | 5.0 | −11.6 (ours) | 21.6 (ours) | 12.98 (ours) | 0.39 (ours) | 65.0% | 65% | no |
+| Google's p-value 0.01 example (estimate and certainty given) | 5.0 | 2.2 (ours) | 7.8 (ours) | 2.15 (ours) | 2.33 (ours) | 99.0% | 95% | yes |
 
 - The 80% interval is the estimate plus or minus 1.282 standard errors, so its lower bound is above 0 exactly when the estimate is more than 1.282 standard errors above 0, that is when the certainty is above 90%.
 - Module 10's example (18% with −3% to +39%) gives a certainty of 86.4%, which Google's rounding shows as 85%: below 90%, so the lower bound is below 0, as Google says.
-- Google's Bayesian example (10% with 5% to 15%, called 90% certainty) implies 99.5% on a normal curve: it is at least 90%, not exactly 90%. Read that example as "at least 90%".
+- Google's Bayesian example (lift 10%, bounds 5% to 15%, called 90% certainty) is not in the table: a Bayesian interval comes from priors and data, not from estimate ± 1.282 standard errors. Treating it as a normal curve would give 99.5%, which shows only that Google's "90%" is loose; read it as "at least 90%" `[I]`.
 - Google's own 99% and 65% examples are not multiples of 5, although the same page rounds certainty down to 5% steps: the pages do not say how the two statements fit.
 
 How small the standard error must be:
@@ -98,7 +100,7 @@ How small the standard error must be:
 - At 90% certainty the standard error can be at most 78% of the estimate; at 95% only 61%. Cutting the error by that ratio takes 1.65 times as much data, because the error falls with the square root of the data.
 <!-- /example:certainty -->
 
-**"Study power" is not the textbook power.** Google's set-up page calls feasibility "study power", shown from 50% to 95% in 5% steps, and says a study power of 70% to 80% means that if lift is detected its certainty will be between 70% and 80%; below 90% the tool gives budget guidance, and a longer study, a larger budget, a larger traffic split or more conversion actions raise it `[M]` (F58–F60). The page does not define it further.
+**"Study power" is not the textbook power.** Google's set-up page calls feasibility "study power" and describes it as the estimated certainty of lift you can expect at the end of the study, shown from 50% to 95% in 5% steps; it depends on the conversion actions, daily budget, duration, traffic split, the account's historical data and the estimated lift; below 90% the tool gives budget guidance, and a longer study, a larger budget, a larger traffic split or more conversion actions raise it `[M]` (F105, F58–F60). The page does not give a formula.
 
 **Worked example 2.**
 
@@ -117,7 +119,7 @@ Inputs: none from Google except the idea that "study power" is an estimate of th
 - This is not the textbook "power", the chance of a significant result at a chosen level. The two coincide only if the typical outcome sits exactly at the certainty you need.
 <!-- /example:studypower -->
 
-Sources: F1, F2, F5, F6, F37, F52, F54, F58–F60, F95–F98
+Sources: F1, F2, F4, F5, F6, F37, F52, F54, F58–F60, F95–F98, F105
 
 ### 4.3 Conversion Lift based on users: conversions, holdback and days
 
@@ -127,7 +129,7 @@ Sources: F1, F2, F5, F6, F37, F52, F54, F58–F60, F95–F98
 
 MDE = (z_c + z_p) × √((1 − p) ÷ (C · h · (1 − h)))
 
-and the conversions needed for a lift r are C = (z_c + z_p)² (1 − p) ÷ (h(1 − h) r²). The rate p matters little while it is small. Two things follow: the lift that can be found falls with the square root of C, and the held-out share works through h(1 − h), so an even split is the most efficient and a thin holdback costs power. Partial exposure dilutes the lift further: Duflo, Glennerster and Kremer's rule multiplies the detectable effect by 1 ÷ (share treated − share of the comparison group treated) (F40); Conversion Lift compares everyone assigned, so people never shown an ad add noise and no effect.
+and the conversions needed for a lift r are C = (z_c + z_p)² (1 − p) ÷ (h(1 − h) r²). The rate p matters little while it is small. Two things follow: the lift that can be found falls with the square root of C, and the held-out share works through h(1 − h), so an even split is the most efficient and a thin holdback costs power `[I]`. Google's set-up page says the same in words: higher holdouts (up to 50%) increase the sample but cost more in opportunity, smaller holdouts need a longer study, and the tool recommends a size at set-up `[M]` (F106). Partial exposure dilutes the lift further: Duflo, Glennerster and Kremer's rule multiplies the detectable effect by 1 ÷ (share treated − share of the comparison group treated) (F40); if Conversion Lift compares everyone assigned, then people never shown an ad add noise and no effect `[I]`.
 
 **Google's minimums and what they do.** The set-up page requires at least 1,000 observed conversions a month and a budget of at least $5,000 USD (F44–F46); the Bayesian page sets the quality minimum of 150 treatment and 65 control conversions, below $5,000 results may not appear, and directional results (certainty below 90%) need more than $5,000 and 1,000 conversions (F7, F57). These are access and quality thresholds `[M]`; none is a sample-size calculation `[I]`.
 
@@ -180,11 +182,11 @@ Conversions and days needed to find a given lift with a 30% holdback:
 
 Google also says lift is easier to find on shallow conversions, and that relative lift can be very large when control conversions are very low and misleading across studies; conversion value is more volatile than conversions `[M]` (F11).
 
-Sources: F7, F11, F37–F42, F44–F50, F56, F57, F61
+Sources: F7, F11, F37–F42, F44–F50, F56, F57, F61, F106
 
 ### 4.4 Brand Lift and Search Lift: survey answers and searches
 
-**Google states `[M]`.** Brand Lift reports absolute lift (the difference between the exposed and baseline positive response rates), headroom lift and relative lift (the difference as a share of the baseline), and cost per lifted user (total cost divided by lifted users); its example, 20% to 40%, gives 20%, 25% and 100% (F15). Results may first be viewed at 2,000 responses; at the recommended budget minimum lift can be expected at 4,100 responses per metric; after 16,800 responses with no lift it may not be detectable (F79–F82). Google's table of total responses by detectable absolute lift runs from 1,200 to 2,800 for lifts above 4% to more than 180,000 for lifts under 0.5% (F14). Low survey counts, a low query count for Search Lift, or low conversion counts lead to low measurement power, and each segment holds only part of the data (F3). Search Lift reports relative lift, the increase in searches over baseline searches, releases results only above privacy thresholds with no numbers given, and shows certainty of lift only to accounts that have it (F17, F100). The same Brand Lift page says lift results use 80% two-sided intervals and, in another passage, that the interval is usually 90%; it does not reconcile them (F16).
+**Google states `[M]`.** Brand Lift reports absolute lift (the difference between the exposed and baseline positive response rates), headroom lift and relative lift (the difference as a share of the baseline), and cost per lifted user (total cost divided by lifted users); its example, 20% to 40%, gives 20%, 25% and 100% (F15). Results may first be viewed once surveys reach 2,000 responses (F110), and the page allows up to 10 days for budget eligibility (F108); at the recommended budget minimum lift can be expected at 4,100 responses per metric; after 16,800 responses with no lift it may not be detectable (F79–F82). Google's table of total responses by detectable absolute lift runs from 1,200 to 2,800 for lifts above 4% to more than 180,000 for lifts under 0.5% (F14). Low survey counts, a low query count for Search Lift, or low conversion counts lead to low measurement power, and each segment holds only part of the data (F3). Search Lift reports relative lift, the increase in searches over baseline searches, releases results only above privacy thresholds with no numbers given, and shows certainty of lift only to accounts that have it (F17, F100). The same Brand Lift page says lift results use 80% two-sided intervals and, in another passage, that the interval is usually 90%; it does not reconcile them (F16).
 
 **Our arithmetic `[I]`.** For two equal groups with baseline rate b and exposed rate b + d, the responses needed per group are (z_c + z_p)² × [b(1−b) + (b+d)(1−b−d)] ÷ d² (F37, F39). The baseline that needs the most responses is 50%.
 
@@ -218,11 +220,13 @@ The smallest absolute lift each response mark can find, on the same stand-in:
 - Google gives no matching table for Search Lift. Its relative lift is the increase in searches divided by baseline searches, so the counts rule of the conversions example applies: the smallest relative lift found shrinks with the square root of the searches counted, and Google states no minimum search volume.
 <!-- /example:brand -->
 
-Sources: F3, F14–F17, F37, F39, F79–F82, F100
+Sources: F3, F14–F17, F37, F39, F79–F82, F100, F108–F110
 
 ### 4.5 Geo experiments: regions, not people
 
-**Google states `[M]`.** The geo-based Conversion Lift page defines iROAS as incremental conversion value divided by incremental cost, shows a result interval (an example estimate of 2.2 with an interval from 1.3 to 3.5), says "Not enough data" appears below a minimum threshold it does not give, and cites three Google research papers for its methods (F10, F9, F88). Geo-based studies must target one country; feasibility is High, Medium or Low, and Google advises against Low (F83, F84). Google Marketing Areas balance contamination between regions with statistical robustness (F13). The experiment guide asks for pre-test data of at least 3 times the test period, a 4 to 5 day learning period inside the test, and treats a budget change over 20% as a new learning period; a clean test excludes regions with major launches and avoids parallel lift measurement on the same campaigns (F62–F64, F12). A cooldown after the test is optional and recommended when the conversion cycle is longer than a few weeks (F87).
+**Google states `[M]`.** The geo-based Conversion Lift page defines iROAS as incremental conversion value divided by incremental cost, shows a result interval (an example estimate of 2.2 with an interval from 1.3 to 3.5), says "Not enough data" appears below a minimum threshold it does not give, and cites three Google research papers for its methods (F10, F9, F88). Geo-based Conversion Lift campaigns must target a single country (F107); feasibility is High, Medium or Low, and Google advises against Low (F83, F84). Google Marketing Areas balance contamination between regions with statistical robustness (F13). The separate geo experiment guide (its advice is for GeoX campaigns and does not name Conversion Lift) asks for pre-test data of at least 3 times the test period, a 4 to 5 day learning period, stated for heavy-up tests, and treats a budget change over 20% as a new learning period; a clean test excludes regions with major launches and avoids parallel lift measurement on the same campaigns (F62–F64, F12). A cooldown after the test is optional and recommended when the conversion cycle is longer than a few weeks (F87).
+
+Google cites three papers (Trimmed Match Design, time-based regression, and TBR+MM). We read one of them, the time-based regression paper (Kerman, Wang and Vaver), plus two papers Google does not cite there: Vaver and Koehler on geo-based regression, and Chen and Au on Trimmed Match. The Trimmed Match Design and TBR+MM papers were not read `[E]`.
 
 **Geo-based regression (GBR) `[E]`.** Vaver and Koehler randomly assign regions to control or treatment, with a pretest and a test period, and fit the test-period response as y_i1 = b0 + b1·y_i0 + b2·d_i + error by weighted least squares, where d_i is the ad-spend difference the experiment caused and b2 is the return on ad spend (F29). Design is done by simulation: pseudo pretest and test periods are drawn from history and the variance of b2 is averaged over random assignments; stratifying regions by size lowered the interval by about 10% in their experience (F30). GBR draws its power from the number of regions and does not suit few regions (F33).
 
@@ -249,7 +253,7 @@ Using fewer pretest days (the most recent ones), for the same test, with a 90% i
 - Doubling the spend (and, in the made-up series, the extra conversions) leaves the scale of the effect unchanged and doubles the denominator: the iROAS half-width falls from 0.185 to 0.093, a factor of 2.00. This is the paper's "doubling the spend halves the uncertainty".
 <!-- /example:tbr -->
 
-**Trimmed Match `[E]`.** Chen and Au (Annals of Applied Statistics, 2022; authors at Google) pair regions and work with the pair differences X_i (spend) and Y_i (response); at the true iROAS the quantity Y_i − θ·X_i is symmetric about zero. Trimmed Match drops the m worst-matched pairs at each end and takes the ratio of sums on the rest; its interval comes from a studentized trimmed mean with n − 2m − 1 degrees of freedom, and the trim rate is chosen to minimise a 50% interval (F34, F35). The authors say geo experiments often have few, very different regions, so regression methods rest on assumptions that are hard to check (F36).
+**Trimmed Match `[E]`.** Chen and Au (Annals of Applied Statistics, 2022; authors at Google; read as arXiv v3, journal volume and pages not checked) pair regions and work with the pair differences X_i (spend) and Y_i (response); at the true iROAS the quantity Y_i − θ·X_i is symmetric about zero. Trimmed Match drops the m worst-matched pairs at each end and takes the ratio of sums on the rest; its interval comes from a studentized trimmed mean with n − 2m − 1 degrees of freedom, and the trim rate is chosen to minimise a 50% interval (F34, F35). The authors say geo experiments often have few, very different regions, so regression methods rest on assumptions that are hard to check (F36).
 
 **Worked example 7.**
 
@@ -273,11 +277,11 @@ Trimming m pairs from each end, and the width of the 50% interval used to choose
 
 **Code status `[E]`, read from GitHub on 2026-12-17.** `google/trimmed_match` is not archived and its last commit is dated 1 June 2023 (F25); `google/meridian-geox` is active, last commit 16 December 2026 (F26); `google/matched_markets` is archived, last push 21 August 2025 (F27); `google/GeoexperimentsResearch` is archived, last commit 5 April 2017 (F28). Google's Meridian GeoX page describes holdback, go-dark and heavy-up designs, multi-cell tests against a common control, time-based regression with stratified sampling, ranked design lists and results that become priors for marketing mix models; it gives no numbers (F22, F23, F92). The pages do not say which method the Conversion Lift based on geography report uses today `[I]`.
 
-Sources: F9, F10, F12, F13, F22, F23, F25–F36, F62–F64, F83, F84, F87, F88, F92
+Sources: F9, F10, F12, F13, F107, F22, F23, F25–F36, F62–F64, F83, F84, F87, F88, F92
 
-### 4.6 Campaign experiments: buckets, confidence levels and weeks
+### 4.6 Campaign experiments: buckets, certainty levels and weeks
 
-**Google states `[M]`.** Experiments split eligible auctions before targeting, use 20 buckets per arm, estimate the spread of the percent change by jackknife resampling and test two-tailed at 95% (F65, F66, F18). Experiment Power is an estimate of the chance of statistically significant results, rated Low (0% to 49%), Medium (50% to 79%) or High (80% to 99%), from historical spend and conversions, estimated uplift and duration, and shaped by campaign selection, variability, traffic split, duration and type (F67–F71, F19). Run at least 4 to 6 weeks, wait for 1 to 2 conversion cycles, the first 7 days of data are discarded, pick high-volume campaigns to maximise power, and a split other than 50/50 is scaled in reports and cannot be changed (F73, F74, F20, F102). Demand Gen A/B experiments offer confidence levels of 70% (default, directional), 80% (directional) and 95% (conclusive), and say a lower level gives faster results; they do not say whether the levels are one-sided or two-sided (F75, F21, F76, F78).
+**Google states `[M]`.** Experiments split eligible auctions before targeting, use 20 buckets per arm, estimate the spread of the percent change by jackknife resampling and test two-tailed at 95% (F65, F66, F18). Experiment Power is an estimate of the chance of statistically significant results, rated Low (0% to 49%), Medium (50% to 79%) or High (80% to 99%), from historical spend and conversions, estimated uplift and duration, and shaped by campaign selection, variability, traffic split, duration and type (F67–F71, F19). Run at least 4 to 6 weeks, wait for 1 to 2 conversion cycles, the first 7 days of data are discarded, pick high-volume campaigns to maximise power, and a split other than 50/50 is scaled in reports and cannot be changed (F73, F74, F20, F102). Demand Gen A/B experiments offer certainty levels (Google's dropdown term) of 70% (default, directional), 80% (directional) and 95% (conclusive), and say a lower level gives faster results; they do not say whether the levels are one-sided or two-sided (F75, F21, F76, F78).
 
 **Our arithmetic `[I]`.** The data needed for a given effect grow with the square of the multiplier of the level, and the smallest effect found falls with the square root of the days used.
 
@@ -301,9 +305,9 @@ Inputs: illustrative input, not a benchmark. Conversions in 20 buckets per arm (
 **Worked example 9.**
 
 <!-- example:explevels -->
-Inputs: Google's three confidence levels for Demand Gen A/B experiments (70% default, 80%, 95%); Google does not say whether they are one-sided or two-sided, so both are shown. Everything else is our arithmetic: the data needed for a given effect grows with the square of the multiplier.
+Inputs: Google's three certainty levels for Demand Gen A/B experiments (70% default, 80%, 95%; the page and dropdown call them certainty or confidence levels); Google does not say whether they are one-sided or two-sided, so both are shown. Everything else is our arithmetic: the data needed for a given effect grows with the square of the multiplier.
 
-| Confidence level | Two-sided multiplier | Data needed relative to 70% | One-sided multiplier | Data needed relative to 70%, one-sided |
+| Certainty level | Two-sided multiplier | Data needed relative to 70% | One-sided multiplier | Data needed relative to 70%, one-sided |
 |---|---|---|---|---|
 | 70% | 1.036 | 1.00 × | 0.524 | 1.00 × |
 | 80% | 1.282 | 1.53 × | 0.842 | 2.58 × |
@@ -334,7 +338,7 @@ Inputs: the first three lines are Google's own examples; the second group is the
 
 - Google: $10,000 ÷ 800 incremental conversions = $12.50 per incremental conversion; $10,000 ÷ $5,000 = 200% incremental ROAS; relative lift 90 ÷ 10 = 900%.
 - Illustrative: incremental conversions 2,000 − 1,200 = 800; relative lift 800 ÷ 1,200 = 66.7%; incremental CPA $12.50; incremental value $20,000 on $10,000 spend, iROAS 2.0.
-- Attribution credits 1,900 conversions, so its CPA is $5.26. Of those 1,900 credited conversions, 800 are incremental, so 1,100 (58%) would have happened anyway. Separately, 1,200 of the 2,000 conversions in the treatment group (60%) would have happened anyway: module 10 had mixed the two bases.
+- Attribution credits 1,900 conversions, so its CPA is $5.26. If all 800 incremental conversions are among the 1,900 credited ones (an assumption neither Google nor module 10 states), 1,100 (58%) of the credited conversions would have happened anyway. Separately, 1,200 of the 2,000 conversions in the treatment group (60%) would have happened anyway: module 10 had mixed the two bases.
 - The incremental CPA is 2.38 times the attributed CPA.
 <!-- /example:arith -->
 
@@ -358,7 +362,7 @@ Sources: F10, F11, F89, F103
 - the power, the level or the formula behind study power, feasibility, Experiment Power and the Brand Lift response table;
 - whether certainty of lift is a one-sided p-value, and how the Bayesian method's priors are weighted;
 - the numeric data minimums behind "Not enough data" in geo studies and Search Lift;
-- which method (time-based regression, Trimmed Match, a Bayesian model) the geo-based report uses today, and whether the confidence levels of experiments are one-sided or two-sided;
+- which method (time-based regression, Trimmed Match, a Bayesian model) the geo-based report uses today, and whether the certainty levels of experiments are one-sided or two-sided;
 - whether the Bayesian transition has finished for all accounts: the pages say gradual during 2025 and give no later date.
 
 ## 6. What this means in practice
@@ -367,7 +371,7 @@ Only where the sources support it:
 - Compare the volume of your account with Google's minimums before planning a study: 1,000 conversions a month meets the access rule, not a sample-size rule `[M]` (F44, F45); worked example 4 shows how few conversions a month leaves a detectable lift near 10% for a 56-day study `[I]`.
 - Read certainty below 90% as directional, as Google does, and read a wide interval as "not shown", not as "no effect" `[M]` `[T]` (F1, F43).
 - Compare segments on lift and its interval, not on certainty alone: certainty also reflects size and noise `[M]` (F3).
-- Choose the experiment's confidence level before it starts, and give it weeks, not days `[M]` (F73, F21).
+- Choose the experiment's certainty level before it starts, and give it weeks, not days `[M]` (F73, F21).
 - Keep the unit consistent when comparing iROAS from the two Conversion Lift pages `[I]` (F10, F103).
 
 ## 7. Related modules
@@ -381,6 +385,6 @@ Only where the sources support it:
 
 ## 8. Sources
 
-Google Ads Help pages read on 2026-12-17: Set up Conversion Lift based on users; Set up Conversion Lift based on geography; Understand your Conversion Lift based on users and on geography measurement data; About Bayesian methodology in Conversion Lift; About certainty of lift; Comparing lift types; Understand Lift measurement statuses and metrics (Brand Lift); Search Lift statuses and metrics; Implement campaigns for geo experiments; The statistical methodology behind experiments; Build better experiments with Campaign Guidance; Experiments FAQs; Create A/B experiments for Demand Gen; the November 2025 announcement of incrementality testing improvements; Meridian GeoX (developers.google.com/meridian/geox). Research: Vaver and Koehler (2011) and Kerman, Wang and Vaver (2017), Google research papers; Chen and Au, *Annals of Applied Statistics*, 2022 (read as arXiv v3). Code: the four GitHub repositories named above. Theory: OpenIntro Statistics, Duflo, Glennerster and Kremer, and Kohavi and co-authors (*Data Mining and Knowledge Discovery* 18, 2009), reused from the Meta page's facts. Facts are in `google/research/facts.jsonl`; the F numbers on this page resolve through `google/research/source-maps/maths-lift-tests.json`. The new facts have ids starting `g09-20261217`.
+Google Ads Help pages read on 2026-12-17: Set up Conversion Lift based on users; Set up Conversion Lift based on geography; Understand your Conversion Lift based on users and on geography measurement data; About Bayesian methodology in Conversion Lift; About certainty of lift; Comparing lift types; Understand Lift measurement statuses and metrics (Brand Lift); Search Lift statuses and metrics; Implement campaigns for geo experiments; The statistical methodology behind experiments; Build better experiments with Campaign Guidance; Experiments FAQs; Create A/B experiments for Demand Gen; the November 2025 announcement of incrementality testing improvements; Meridian GeoX (developers.google.com/meridian/geox). Research: Vaver and Koehler (2011) and Kerman, Wang and Vaver (2017), Google research papers; Chen and Au, *Annals of Applied Statistics*, 2022 (read as arXiv v3; journal volume and pages not checked). Code: the four GitHub repositories named above. Theory: OpenIntro Statistics, Duflo, Glennerster and Kremer, and Kohavi and co-authors (*Data Mining and Knowledge Discovery* 18, 2009), reused from the Meta page's facts. Facts are in `google/research/facts.jsonl`; the F numbers on this page resolve through `google/research/source-maps/maths-lift-tests.json`. The new facts have ids starting `g09-20261217`.
 
-Sources: F1–F103
+Sources: F1–F110 (F24, F93 and F94 are held for modules 24 and 10 and not used on this page)
