@@ -1,12 +1,17 @@
-"""Build meta/trees/: the decision trees of meta/17-project-runbook.md §2 as data files. Standard library only.
+"""Build <platform>/trees/: the decision trees of <platform>/17-project-runbook.md §2 as data files. Standard library only.
 
-  python3 -I .github/scripts/build_trees.py           # rewrite meta/trees/ from the module
-  python3 -I .github/scripts/build_trees.py --check   # exit 1 if meta/trees/ is out of date (the checks workflow)
+  python3 -I .github/scripts/build_trees.py                      # rewrite the trees/ folder of every platform
+  python3 -I .github/scripts/build_trees.py --check             # exit 1 if any trees/ folder is out of date (the checks workflow)
+  python3 -I .github/scripts/build_trees.py [--check] --platform tiktok   # one platform only
 
 The module stays the source: every node's text is copied word for word, so the files add no claim of their own.
 The script adds structure an agent can walk: node IDs and order, each node's tables as rows, its evidence tags,
-the modules it points to, the nodes it refers to, and the facts behind each tree's Sources line, resolved to
-fact IDs through meta/research/source-maps/17-project-runbook.json (numbers with no fact are listed, not hidden).
+the modules it points to, the nodes it refers to, and the facts behind each Sources line, resolved to
+fact IDs through <platform>/research/source-maps/17-project-runbook.json (numbers with no fact are listed, not hidden).
+
+Platforms are the entries of PLATFORMS below. A platform differs only in how its module writes nodes, tags,
+"Revisit" lines and Sources lines, so a new platform is one more entry (and its trees/ folder is then checked too).
+Meta cites once per tree (cites="tree"); TikTok cites under each node (cites="node").
 """
 import json
 import os
@@ -15,36 +20,79 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODULE = "17-project-runbook"
-SRC = os.path.join(ROOT, "meta", MODULE + ".md")
-OUT = os.path.join(ROOT, "meta", "trees")
-FACTS = os.path.join(ROOT, "meta", "research", "facts.jsonl")
-BLOB = "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/"
+REPO_BLOB = "https://github.com/1qz2kt/ads-knowledge-public/blob/main/"
 
-NODE = re.compile(r"^\*\*Node (\d+\.\d+|[A-Z]\d+)\. (.*?)\*\*\s*(.*)$")
-REVISIT = re.compile(r"^\*\*Revisit this tree if:\*\*\s*(.*)$")
-TAG = re.compile(r"`\[([MEPSAKI])(?:[\],])")
 LINK = re.compile(r"\[([^\]]+)\]\((\d\d-[a-z0-9-]+)\.md(?:#[^)]*)?\)")
-NODE_REF = re.compile(r"\b[Nn]odes? (\d+\.\d+|[A-Z]\d+)\b")
 FRANGE = re.compile(r"\bF(\d+)(?:\s*[–-]\s*F?(\d+))?\b")
-SMAP = os.path.join(ROOT, "meta", "research", "source-maps", MODULE + ".json")
+
+META_LEGEND = ("`M` platform page, `E` Meta engineering, `P` practitioner, `S` social post (a hypothesis), "
+               "`A` platform AI assistant, `K` background knowledge, `I` our own reasoning or arithmetic.")
+
+PLATFORMS = {
+    "meta": {
+        "name": "Meta",
+        # **Node 0.1. Title.** rest   /   **Node S1. Title.** rest
+        "node": [re.compile(r"^\*\*Node (?P<id>\d+\.\d+|[A-Z]\d+)\. (?P<title>.*?)\*\*\s*(?P<rest>.*)$")],
+        "branch": None,
+        "ref": re.compile(r"\b[Nn]odes? (\d+\.\d+|[A-Z]\d+)\b"),
+        "tag": re.compile(r"`\[([MEPSAKI])(?:[\],])"),
+        "revisit": re.compile(r"^\*\*Revisit this tree if:\*\*\s*(.*)$"),
+        "revisit_bullets": True,
+        "cites": "tree",
+        "legend": META_LEGEND,
+        "intro_title": "From the module: how to read a tree, and the three example businesses",
+        "step1_extra": "",
+        "step3_extra": "",
+        "step7": ("To check a claim, look up its facts: `facts` lists the fact IDs behind the tree's `sources` line, "
+                  "for example `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl --fid <fact ID>`, "
+                  "or resolve one number with `--cite 17-project-runbook F12`. `facts_not_found` lists numbers with no matching fact."),
+    },
+    "tiktok": {
+        "name": "TikTok",
+        # **0.1 Title?** rest   /   **S1 Title?** rest   /   **Branch S-Shop: Title.** rest
+        "node": [re.compile(r"^\*\*(?P<id>\d+\.\d+|[A-Z]\d+) (?P<title>.*?)\*\*\s*(?P<rest>.*)$")],
+        "branch": re.compile(r"^\*\*(?P<title>Branch (?P<id>[A-Z]-[A-Za-z]+): .*?)\*\*\s*(?P<rest>.*)$"),
+        "ref": re.compile(r"\b(?:[Nn]odes?|[Bb]ranch) (\d+\.\d+|[A-Z]\d+|[A-Z]-[A-Za-z]+)\b"),
+        "tag": re.compile(r"\[([MEPSAKIT])(?:[\],])"),
+        "revisit": re.compile(r"^\*\*Revisit (?:this tree|Tree [A-Z]) if…\*\*\s*(.*)$"),
+        "revisit_bullets": False,
+        "cites": "node",
+        "legend": None,  # read from the table in tiktok/README.md, so the two cannot drift apart
+        "intro_title": "From the module: how to read a tree",
+        "step1_extra": " (TikTok's module has no separate \"use it when\" line, so `use_when` is the opening text of the section.)",
+        "step3_extra": " A node with `kind: \"branch\"` (the module's \"Branch S-Shop\") is entered from the node that names it, so its `next` is null and the node before it has `next: null` too.",
+        "step7": ("To check a claim, look up its facts: each node's `sources` is its Sources line from the module, `facts` the fact IDs behind it "
+                  "and `facts_not_found` the numbers with no matching fact (a node with an empty `sources` has no Sources line in the module). "
+                  "The tree's `revisit_sources` and `revisit_facts` do the same for its \"Revisit this tree if…\" line, and the tree's own `facts` and "
+                  "`facts_not_found` are all of them together. For example `python3 research-kit/tools/kb_query.py --facts tiktok/research/facts.jsonl --fid <fact ID>`, "
+                  "or resolve one number with `--cite 17-project-runbook F12`."),
+    },
+}
+
+
+def paths(pid):
+    return {"src": os.path.join(ROOT, pid, MODULE + ".md"), "out": os.path.join(ROOT, pid, "trees"),
+            "facts": os.path.join(ROOT, pid, "research", "facts.jsonl"),
+            "smap": os.path.join(ROOT, pid, "research", "source-maps", MODULE + ".json"),
+            "blob": REPO_BLOB + pid + "/", "readme": os.path.join(ROOT, pid, "README.md")}
 
 
 def slug(heading):
     return re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", heading.strip().lower()))
 
 
-def fact_ids():
+def fact_ids(facts_path):
     ids = set()
-    for line in open(FACTS, encoding="utf-8"):
+    for line in open(facts_path, encoding="utf-8"):
         line = line.strip()
         if line:
             ids.add(json.loads(line)["fid"])
     return ids
 
 
-def resolve(sources, all_ids):
+def resolve(sources, all_ids, smap_path):
     """Sources line -> (fact IDs in citation order, F numbers with no fact), through the module's source map."""
-    smap = json.load(open(SMAP, encoding="utf-8")) if os.path.exists(SMAP) else {}
+    smap = json.load(open(smap_path, encoding="utf-8")) if os.path.exists(smap_path) else {}
     found, missing = [], []
     for m in FRANGE.finditer(sources):
         for k in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1):
@@ -94,8 +142,22 @@ def ordered_unique(items):
     return out
 
 
-def parse():
-    lines = open(SRC, encoding="utf-8").read().split("\n")
+def match_node(cfg, line):
+    """A node heading -> (id, title, text after it, is_branch), or None."""
+    for rx in cfg["node"]:
+        m = rx.match(line)
+        if m:
+            return m.group("id"), m.group("title"), m.group("rest"), False
+    if cfg["branch"]:
+        m = cfg["branch"].match(line)
+        if m:
+            return m.group("id"), m.group("title"), m.group("rest"), True
+    return None
+
+
+def parse(pid):
+    cfg, P = PLATFORMS[pid], paths(pid)
+    lines = open(P["src"], encoding="utf-8").read().split("\n")
     head = "\n".join(lines[:6])
     verified = re.search(r"Verified on: (\d{4}-\d\d-\d\d)", head)
     updated = re.search(r"Updated on: (\d{4}-\d\d-\d\d)", head)
@@ -110,17 +172,18 @@ def parse():
             cur["lines"].append(lines[i])
     intro_end = next(i for i in range(start + 1, end) if lines[i].startswith("### "))
     intro = "\n".join(lines[start + 1:intro_end]).strip()
-    all_ids = fact_ids()
+    all_ids = fact_ids(P["facts"])
     trees = []
     for b in blocks:
-        if not any(NODE.match(x) for x in b["lines"]):
+        if not any(match_node(cfg, x) for x in b["lines"]):
             continue
         number, title = b["heading"].split(" ", 1)
         use, nodes, revisit, sources, node, mode = [], [], [], "", None, "use"
+        revisit_sources = ""
         for line in b["lines"]:
-            m, r = NODE.match(line), REVISIT.match(line)
+            m, r = match_node(cfg, line), cfg["revisit"].match(line)
             if m:
-                node = {"id": m.group(1), "title": m.group(2).rstrip("."), "lines": [m.group(3)] if m.group(3) else []}
+                node = {"id": m[0], "title": m[1].rstrip("."), "lines": [m[2]] if m[2] else [], "branch": m[3], "sources": ""}
                 nodes.append(node)
                 mode = "node"
             elif r:
@@ -128,35 +191,54 @@ def parse():
                 if r.group(1):
                     revisit.append(r.group(1).strip())
             elif line.startswith("Sources:"):
-                sources, mode = line[len("Sources:"):].strip(), "done"
+                text = line[len("Sources:"):].strip()
+                if cfg["cites"] == "tree":
+                    sources, mode = text, "done"
+                elif mode == "revisit":
+                    revisit_sources, mode = text, "done"
+                elif mode == "node":
+                    node["sources"] = text
             elif mode == "use":
                 use.append(line)
             elif mode == "node":
                 node["lines"].append(line)
-            elif mode == "revisit" and line.startswith("- "):
+            elif mode == "revisit" and cfg["revisit_bullets"] and line.startswith("- "):
                 revisit.append(line[2:].strip())
         ids = [n["id"] for n in nodes]
         tree_id = ids[0].split(".")[0] if "." in ids[0] else ids[0][0]
-        facts, missing = resolve(sources, all_ids)
         out_nodes = []
         for k, n in enumerate(nodes):
             raw = "\n".join(n["lines"]).strip()
             text, tables = split_tables(raw.split("\n"))
-            item = {"id": n["id"], "title": n["title"], "next": ids[k + 1] if k + 1 < len(ids) else None,
-                    "tags": ordered_unique(TAG.findall(raw + " " + n["title"])),
-                    "refers_to": [x for x in ordered_unique(NODE_REF.findall(raw)) if x != n["id"]],
-                    "see": see_also(raw), "text": text}
+            nxt = ids[k + 1] if k + 1 < len(ids) and not nodes[k + 1]["branch"] and not n["branch"] else None
+            item = {"id": n["id"], "title": n["title"], "next": nxt}
+            if n["branch"]:
+                item["kind"] = "branch"
+            item.update({"tags": ordered_unique(cfg["tag"].findall(raw + " " + n["title"])),
+                         "refers_to": [x for x in ordered_unique(cfg["ref"].findall(raw)) if x != n["id"]],
+                         "see": see_also(raw), "text": text})
             if tables:
                 item["tables"] = tables
+            if cfg["cites"] == "node":
+                nf, nm = resolve(n["sources"], all_ids, P["smap"])
+                item.update({"sources": n["sources"], "facts": nf, "facts_not_found": nm})
             out_nodes.append(item)
         use_text = re.sub(r"^\*\*Use it when\*\*\s*", "", "\n".join(use).strip())
-        trees.append({
+        tree = {
             "id": tree_id, "title": title, "module": MODULE, "section": number,
-            "url": f"{BLOB}{MODULE}.md#{slug(b['heading'])}",
+            "url": f"{P['blob']}{MODULE}.md#{slug(b['heading'])}",
             "verified_on": verified.group(1) if verified else None,
             "updated_on": updated.group(1) if updated else None,
-            "use_when": use_text, "start": ids[0], "nodes": out_nodes, "revisit_if": revisit,
-            "sources": sources, "facts": facts, "facts_not_found": missing})
+            "use_when": use_text, "start": ids[0], "nodes": out_nodes, "revisit_if": revisit}
+        if cfg["cites"] == "tree":
+            facts, missing = resolve(sources, all_ids, P["smap"])
+            tree.update({"sources": sources, "facts": facts, "facts_not_found": missing})
+        else:
+            rf, rm = resolve(revisit_sources, all_ids, P["smap"])
+            facts = ordered_unique([f for n in out_nodes for f in n["facts"]] + rf)
+            missing = ordered_unique([f for n in out_nodes for f in n["facts_not_found"]] + rm)
+            tree.update({"revisit_sources": revisit_sources, "revisit_facts": rf, "facts": facts, "facts_not_found": missing})
+        trees.append(tree)
     return intro, trees
 
 
@@ -207,14 +289,39 @@ def emit(v, indent=0):
     return out
 
 
-HEADER = ("# Generated from meta/{m}.md section {s} by .github/scripts/build_trees.py. Do not edit by hand:\n"
+HEADER = ("# Generated from {p}/{m}.md section {s} by .github/scripts/build_trees.py. Do not edit by hand:\n"
           "# change the module, then run the script. Format and how to walk a tree: README.md in this folder.\n")
 
 
-def readme(intro, trees):
+def tag_legend(pid):
+    """Meta: the fixed one-line legend. Others: the tag table of <platform>/README.md, row for row."""
+    cfg = PLATFORMS[pid]
+    if cfg["legend"]:
+        return cfg["legend"]
+    text = open(paths(pid)["readme"], encoding="utf-8").read()
+    rows = re.findall(r"^\| (\[[A-Z]\]) \| (.*) \|$", text, re.M)
+    if not rows:
+        sys.exit(f"{pid}/README.md has no evidence-tag table")
+    return rows
+
+
+def tags_text(pid):
+    """(sentence for step 4, extra section after the steps). Meta keeps its one-line legend and no extra section."""
+    cfg = PLATFORMS[pid]
+    legend = tag_legend(pid)
+    if isinstance(legend, str):
+        return legend, ""
+    table = "\n".join(f"| {t} | {m} |" for t, m in legend)
+    return (f"the tags are those of the [{cfg['name']} README](../README.md#evidence-tags), copied below.",
+            f"## Evidence tags (copied from the {cfg['name']} README)\n\n| Tag | Meaning |\n|---|---|\n{table}\n\n")
+
+
+def readme(pid, intro, trees):
+    cfg = PLATFORMS[pid]
+    step4, tags_block = tags_text(pid)
     rows = "\n".join(f"| [{t['id']}](tree-{t['id'].lower()}.yaml) | {t['title']} | {t['section']} | {len(t['nodes'])} | "
                      f"{len(t['facts'])} | {t['start']} |" for t in trees)
-    return f"""# Meta decision trees as data
+    return f"""# {cfg['name']} decision trees as data
 
 Generated from [17-project-runbook](../{MODULE}.md) section 2 by `.github/scripts/build_trees.py`; do not edit by hand. The module is the source: change it, then run `python3 -I .github/scripts/build_trees.py`. Checked {trees[0]['verified_on']}, updated {trees[0]['updated_on']} (the module's own dates).
 
@@ -224,52 +331,62 @@ Generated from [17-project-runbook](../{MODULE}.md) section 2 by `.github/script
 
 ## How to walk a tree (people and agents)
 
-1. Read `use_when` to confirm the tree fits the question.
+1. Read `use_when` to confirm the tree fits the question.{cfg['step1_extra']}
 2. Start at `start`. At each node, read `title` and `text`; where the text says `[table N]`, read the node's `tables[N-1]` (each row is one case, under `columns`). The text gives each branch with its reason and evidence tag.
-3. Go to `next` unless the text sends you elsewhere: `refers_to` lists the nodes it names, and `see` the module sections that explain a step (module, section).
-4. Read `tags` before relying on a node: `M` platform page, `E` Meta engineering, `P` practitioner, `S` social post (a hypothesis), `A` platform AI assistant, `K` background knowledge, `I` our own reasoning or arithmetic.
+3. Go to `next` unless the text sends you elsewhere: `refers_to` lists the nodes it names, and `see` the module sections that explain a step (module, section).{cfg['step3_extra']}
+4. Read `tags` before relying on a node: {step4}
 5. Finish with `revisit_if`: the evidence that would change a branch. A tree records today's reasons, not a permanent rule.
-6. Module links inside `text` are relative to `meta/` (the module's own folder).
-7. To check a claim, look up its facts: `facts` lists the fact IDs behind the tree's `sources` line, for example `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl --fid <fact ID>`, or resolve one number with `--cite 17-project-runbook F12`. `facts_not_found` lists numbers with no matching fact.
+6. Module links inside `text` are relative to `{pid}/` (the module's own folder).
+7. {cfg['step7']}
 
-Answer with the node ID and the module section, for example "tree S, node S6 (17-project-runbook §2.2) [M]", and give the date above.
+{tags_block}Answer with the node ID and the module section, for example "tree S, node S6 (17-project-runbook §2.2) [M]", and give the date above.
 
-## From the module: how to read a tree, and the three example businesses
+## {cfg['intro_title']}
 
 {intro}
 """
 
 
-def build():
-    intro, trees = parse()
-    intro = re.sub(r"\]\((\d\d-[a-z0-9-]+\.md)", r"](../\1", intro)  # module links, seen from meta/trees/
-    files = {"README.md": readme(intro, trees)}
+def build(pid):
+    intro, trees = parse(pid)
+    intro = re.sub(r"\]\((\d\d-[a-z0-9-]+\.md)", r"](../\1", intro)  # module links, seen from <platform>/trees/
+    files = {"README.md": readme(pid, intro, trees)}
     for t in trees:
-        files[f"tree-{t['id'].lower()}.yaml"] = HEADER.format(m=MODULE, s=t["section"]) + "\n".join(emit(t)) + "\n"
+        files[f"tree-{t['id'].lower()}.yaml"] = HEADER.format(p=pid, m=MODULE, s=t["section"]) + "\n".join(emit(t)) + "\n"
     return files, trees
 
 
 def main():
-    files, trees = build()
-    have = set(os.listdir(OUT)) if os.path.isdir(OUT) else set()
-    if "--check" in sys.argv:
-        stale = sorted(n for n in files if not os.path.exists(os.path.join(OUT, n))
-                       or open(os.path.join(OUT, n), encoding="utf-8").read() != files[n])
-        extra = sorted(have - set(files))
-        if stale or extra:
-            sys.exit(f"meta/trees is out of date (changed: {stale}, not generated: {extra}): "
-                     "run python3 -I .github/scripts/build_trees.py and commit the result")
-        print("meta/trees is up to date")
-        return
-    os.makedirs(OUT, exist_ok=True)
-    for n in have - set(files):
-        os.remove(os.path.join(OUT, n))
-    for n, text in files.items():
-        with open(os.path.join(OUT, n), "w", encoding="utf-8") as f:
-            f.write(text)
-    for t in trees:
-        print(f"tree {t['id']}: {len(t['nodes'])} nodes, {sum(len(n.get('tables', [])) for n in t['nodes'])} tables, "
-              f"{len(t['facts'])} facts, {len(t['facts_not_found'])} citations without a fact")
+    args = sys.argv[1:]
+    only = args[args.index("--platform") + 1] if "--platform" in args else None
+    if only and only not in PLATFORMS:
+        sys.exit(f"unknown platform {only}; known: {', '.join(PLATFORMS)}")
+    problems = []
+    for pid in ([only] if only else list(PLATFORMS)):
+        P = paths(pid)
+        files, trees = build(pid)
+        out = P["out"]
+        have = set(os.listdir(out)) if os.path.isdir(out) else set()
+        if "--check" in args:
+            stale = sorted(n for n in files if not os.path.exists(os.path.join(out, n))
+                           or open(os.path.join(out, n), encoding="utf-8").read() != files[n])
+            extra = sorted(have - set(files))
+            if stale or extra:
+                problems.append(f"{pid}/trees is out of date (changed: {stale}, not generated: {extra})")
+            else:
+                print(f"{pid}/trees is up to date")
+            continue
+        os.makedirs(out, exist_ok=True)
+        for n in have - set(files):
+            os.remove(os.path.join(out, n))
+        for n, text in files.items():
+            with open(os.path.join(out, n), "w", encoding="utf-8") as f:
+                f.write(text)
+        for t in trees:
+            print(f"{pid} tree {t['id']}: {len(t['nodes'])} nodes, {sum(len(n.get('tables', [])) for n in t['nodes'])} tables, "
+                  f"{len(t['facts'])} facts, {len(t['facts_not_found'])} citations without a fact")
+    if problems:
+        sys.exit("; ".join(problems) + ": run python3 -I .github/scripts/build_trees.py and commit the result")
 
 
 if __name__ == "__main__":

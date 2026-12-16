@@ -1,0 +1,285 @@
+# Generated from tiktok/17-project-runbook.md section 2.3 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "L"
+title: "Tree L: Leads"
+module: "17-project-runbook"
+section: "2.3"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#23-tree-l-leads"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: "Tree L has ten nodes, L1 to L10. The worked business is the cleaning company: recurring contracts sold by phone after a lead; first-year contract value USD 1,800 at 40% gross margin, so gross profit is 1,800 × 0.40 = USD 720; 50% of leads qualify and 20% of qualified leads sign, so value per lead is 0.5 × 0.2 × 720 = USD 72, which is also the break-even cost per lead; target USD 30; budget USD 4,500 a month, about 4,500 ÷ 30 = USD 150 a day; a customer list and a CRM exist; not a restricted category [I]. At the target, a signed contract costs 30 ÷ (0.5 × 0.2) = USD 300 against USD 720 of gross profit [I]."
+start: "L1"
+nodes:
+  - id: "L1"
+    title: "Are the account and access ready for lead ads?"
+    next: "L2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.2"
+      - module: "08-leads"
+        section: "2.2 and 5"
+      - module: "00-foundations"
+        section: "2.2"
+      - module: "25-admin-billing"
+        section: "2.7"
+      - module: "08-leads"
+        section: "2.3"
+    text: |-
+      [table 1]
+
+      The modules look contradictory on verification (12 says it becomes required at a spend threshold, 08 says it is optional) because they speak of different objects: account verification for features (optional) and Business Center or ad account verification at the threshold (mandatory) [I]. **Decision (cleaning company): verify the Business Center now; verify the TikTok account only if direct messages are added later.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["You will use automatic messages or auto lead capture", "Verify the TikTok account as a Verified Business Account", "[M] Verification unlocks those features (F198, F201) and is optional for the account itself (F199). Auto lead capture is offered only to accounts registered in Indonesia, Singapore, Malaysia, Philippines, Thailand or Vietnam (F203) (why: [08-leads, 2.2](08-leads.md))"]
+          - ["You will use an Instant Form only", "The pages do not say that verification is needed to run one", "[M] In the material reviewed, the pages do not say that an Instant Form campaign requires business verification (why: [08-leads, 2.2 and 5](08-leads.md))"]
+          - ["Spend may pass the Business Center or ad account threshold", "Verify the Business Center before launch so a mid-month stop cannot happen", "[M] Verification becomes mandatory at a threshold set per market, and the amount is not stated (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md)); [I] our precaution"]
+          - ["A salesperson needs the leads", "Give them the CRM, not a TikTok role", "[M] Only Admin members can download lead data; Analyst cannot create lead ads (why: [08-leads, 2.2](08-leads.md))"]
+          - ["Privacy policy", "A link is required on every lead ad", "[M] (why: [08-leads, 2.3](08-leads.md))"]
+    sources: "F182, F198, F199, F200, F201, F202, F203, F204, F205, F206, F207, F208, F209, F210, F211, F212"
+    facts: ["official-6d91e7-1c35e6", "official-96ff3e-4e4310", "official-96ff3e-0105ac", "official-af4f55-26396d", "official-c30c46-164923", "official-6acd5a-c13897", "official-b671ff-5c7eeb", "official-582b27-0b763e", "official-582b27-e1c5bf", "official-6d91e7-776652", "official-673e2e-f9c458", "official-d389df-c1ff72", "official-5c0a18-e20249", "official-4b0118-861411", "official-d389df-d1924e", "official-d31cbc-c6a59e"]
+    facts_not_found: []
+  - id: "L2"
+    title: "Where is the lead collected?"
+    next: "L3"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.1"
+      - module: "12-playbooks"
+        section: "2.4"
+      - module: "03-campaign-structure"
+        section: "2.1"
+      - module: "08-leads"
+        section: "2.5"
+      - module: "03-campaign-structure"
+        section: "2.9"
+    text: |-
+      [table 1]
+
+      **Decision (cleaning company): Instant Form.** The sales team needs a phone number, volume is thin at about 5 leads a day, and a website form would add a pixel build and a second place where leads can fail [I].
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["The sales team wants a phone number fast, and the audience is mobile", "Instant Form", "[M] It opens inside TikTok, loads faster than a typical landing page and can pre-fill fields; no pixel event is needed (why: [08-leads, 2.1](08-leads.md), [12-playbooks, 2.4](12-playbooks.md))"]
+          - ["You need long pre-qualification, a pricing page or retargeting from page visits", "Website form with a pixel lead event", "[M] Website leads optimize on a pixel event; they are not synced to Leads Center (why: [03-campaign-structure, 2.1](03-campaign-structure.md), [08-leads, 2.5](08-leads.md))"]
+          - ["Customers prefer to chat, and someone can answer within minutes", "Direct messages or messaging apps", "See 2.5"]
+          - ["Customers prefer to call", "Phone calls", "See 2.5"]
+          - ["Several at once", "Smart+ Lead Generation accepts several locations, delivered on a CPM basis, not per channel", "[M] (why: [08-leads, 2.1](08-leads.md), [03-campaign-structure, 2.9](03-campaign-structure.md))"]
+    sources: "F18, F213, F214, F215, F216, F217, F218, F219, F220"
+    facts: ["official-e41fcf-c21788", "official-641405-6d429a", "official-641405-3fb9fd", "official-e41fcf-b96d9b", "official-b85bca-581a33", "official-ff7299-c1404b", "official-073633-294932", "official-c436be-263520", "official-ff7299-3511f6"]
+    facts_not_found: []
+  - id: "L3"
+    title: "How is the form built?"
+    next: "L4"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.3"
+      - module: "08-leads"
+        section: "2.4"
+      - module: "08-leads"
+        section: "2.1"
+      - module: "12-playbooks"
+        section: "2.4"
+      - module: "10-measurement"
+        section: "2.7"
+    text: |-
+      [table 1]
+
+      **Decision (cleaning company): a Question Card form with name, phone and postal code (Personal Information) and one multiple-choice qualifying question about cleaning frequency; More Volume; country match on; no Exit Form; a Higher Intent copy kept as a later test, not run at launch** [I]. After 28 days at 5 leads a day the account holds about 28 × 5 = 140 leads, enough to compare the share that qualify between two forms only if the gap is large; module 10 explains testing power ([10-measurement, 2.7](10-measurement.md)).
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Volume is thin", "Form type More Volume (default); Higher Intent adds a review screen and a CAPTCHA, which cuts submissions", "[M] (why: [08-leads, 2.3](08-leads.md)); [I] the choice for thin volume"]
+          - ["You want to label good leads", "One multiple-choice custom question as Qualifying Question; avoid Exit Form", "[M] Exit Form may raise cost per lead (why: [08-leads, 2.3](08-leads.md))"]
+          - ["A phone number is the product", "Phone in Personal Information; country-match toggle on; activity verification only where supported", "[M] Format and country checks are automatic or optional; activity checks exist in a listed set of countries (why: [08-leads, 2.4](08-leads.md))"]
+          - ["Layout", "Question Card, one question a page", "[M] One platform case reports 9% more leads and 11% lower cost per lead against a Blank Form; one advertiser, not a benchmark (why: [08-leads, 2.1](08-leads.md))"]
+          - ["Editing later", "Treat the published form as final; build and submit it before launch", "[M] It cannot be edited or deleted once published; review takes up to 24 hours (why: [12-playbooks, 2.4](12-playbooks.md))"]
+    sources: "F221, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F235, F236, F237"
+    facts: ["official-4b0118-7dd052", "official-4b0118-c59f57", "official-7ea17e-358180", "official-85aae1-43907c", "official-85aae1-98bea6", "official-85aae1-8f5884", "official-62c297-9a1ed3", "official-62c297-8f47fa", "official-62c297-e86c06", "official-62c297-272884", "official-62c297-fda5b1", "official-0df144-ca5996", "official-0df144-a24462", "official-60bfc9-c178a3", "official-4b0118-a1270a", "official-bba72c-3c9dde", "official-be2e95-b946f1"]
+    facts_not_found: []
+  - id: "L4"
+    title: "Where do leads go, and how fast is the first call?"
+    next: "L5"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.4"
+      - module: "08-leads"
+        section: "2.5"
+      - module: "08-leads"
+        section: "2.8"
+    text: |-
+      [table 1]
+
+      **Decision (cleaning company): connect the CRM through one of the supported tools (HubSpot, Salesforce Sales Cloud, Zoho CRM, Google Sheets, Zapier, LeadsBridge or Albato, as the CRM allows), send one test lead through the form preview, check every field, store the TikTok Lead ID in the CRM record, and call every new lead within 15 minutes of opening hours** (15 is our number [I]).
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Any Instant Form", "Connect a CRM before launch; the form must exist first, and a live campaign is not needed", "[M] (why: [12-playbooks, 2.4](12-playbooks.md), [08-leads, 2.5](08-leads.md))"]
+          - ["Retention", "Leads expire 90 days after collection; Leads Center downloads work on a computer only", "[M] (why: [08-leads, 2.5](08-leads.md))"]
+          - ["Field names", "Give each field a custom name equal to the CRM field", "[M] (why: [08-leads, 2.5](08-leads.md))"]
+          - ["Speed", "A written rule for the first call", "[I] A lead waiting in a file goes cold ([12-playbooks, 2.4](12-playbooks.md)); the platform's 3-minute figure is for chat replies, not calls ([08-leads, 2.8](08-leads.md))"]
+    sources: "F238, F239, F240, F241, F242, F243, F244, F245"
+    facts: ["official-5c8571-9534e6", "official-a53705-35df3d", "official-77f443-c9bbad", "official-77f443-6fe48c", "official-7ea17e-b95ef5", "official-4b0118-c1ce79", "official-e63f6b-68b757", "official-2db1f2-e67f4b"]
+    facts_not_found: []
+  - id: "L5"
+    title: "What is the optimization goal?"
+    next: "L6"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.1"
+      - module: "08-leads"
+        section: "2.6"
+    text: |-
+      [table 1]
+
+      **Decision (cleaning company): Form submissions as the goal, with CRM signals as a second layer (L6).**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Instant Form location", "Form submissions (the default)", "[M] (why: [03-campaign-structure, 2.1](03-campaign-structure.md))"]
+          - ["Website location", "A pixel event (lead, complete registration, view content, contact)", "[M] (why: [03-campaign-structure, 2.1](03-campaign-structure.md))"]
+          - ["CRM outcomes available", "Deep funnel optimization runs in the background from Stage 2 onward; no toggle, no target-CPA control, account-wide", "[M] (why: [08-leads, 2.6](08-leads.md))"]
+    sources: "F217, F246, F247, F248, F249, F250"
+    facts: ["official-ff7299-c1404b", "official-e27ec2-15e7b7", "official-08afce-6e60c2", "official-08afce-a124c1", "official-08afce-032f9c", "official-08afce-88a99d"]
+    facts_not_found: []
+  - id: "L6"
+    title: "Do you close the loop with CRM outcomes?"
+    next: "L7"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.6"
+      - module: "08-leads"
+        section: "5"
+    text: |-
+      Lead quality optimization suits longer funnels with several trackable events; it does not guarantee results [M] (why: [08-leads, 2.6](08-leads.md)).
+
+      [table 1]
+
+      The volume arithmetic [I]: 5 leads a day for 14 days is 70 leads. If 80% are reached by phone (invented), that is 56 events, above 50; 50% qualified is 35, below 50; 20% of those signed is 7, far below. The modules do not say what Stages 1 to 4 stand for ([08-leads, 5](08-leads.md)), so we assign them ourselves: Stage 1 form submitted, Stage 2 reached by phone, Stage 3 qualified, Stage 4 signed. **Decision (cleaning company): keep the optimization start at Stage 2, the default; do not move it to Stage 3 or 4, which would feed the system 35 and 7 events; upload outcomes weekly by CSV at first, then through the CRM tool.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Matching", "Store the TikTok Lead ID; or send hashed email or phone with an event type and a timestamp", "[M] (why: [08-leads, 2.6](08-leads.md))"]
+          - ["Route", "CSV (.CSV, UTF-8, upload weekly), the Events API (`event_source` crm), or a partner tool; one primary postback method", "[M] Do not send the same event by a second route unless deduplication is in place (why: [08-leads, 2.6](08-leads.md))"]
+          - ["Time", "`event_time` in GMT as a Unix timestamp; events sent only when the action happened", "[M] (why: [08-leads, 2.6](08-leads.md))"]
+          - ["Volume", "TikTok recommends more than 50 signal postbacks in 14 days (F35) (the page does not say per stage; we apply it to each stage [I]); up to 3 CRM events per stage; the funnel is built after 30 CRM events", "[M] (why: [08-leads, 2.6](08-leads.md))"]
+    sources: "F23, F35, F36, F248, F251, F252, F253, F254, F255, F256, F257, F258, F259, F260, F261, F262, F263, F264, F265"
+    facts: ["official-4718e6-63a952", "official-77b8dc-659e8f", "official-b0076c-285b64", "official-08afce-a124c1", "official-4718e6-66452f", "official-587d71-e242ac", "official-2db1f2-32a0b0", "official-2db1f2-61eaa7", "official-587d71-9e4f8a", "official-2db1f2-200a1b", "official-587d71-7f97fa", "official-6afa89-e29a66", "official-2db1f2-63bc16", "official-587d71-b346ca", "official-77b8dc-7296d2", "official-77b8dc-ca2947", "official-2db1f2-1d31ec", "official-b0076c-086c6f", "official-08afce-3080cc"]
+    facts_not_found: []
+  - id: "L7"
+    title: "Automated or manual?"
+    next: "L8"
+    tags: ["M", "I"]
+    refers_to: ["0.6"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "08-leads"
+        section: "2.1"
+      - module: "08-leads"
+        section: "2.7"
+    text: "Follow node 0.6. Smart+ Lead Generation suits performance-focused advertisers, uses broad targeting and automatic placement, and the platform suggests an Instant Form for it [M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md), [08-leads, 2.1](08-leads.md)). **Decision (cleaning company): Smart+ Lead Generation, Instant Form, no edits to bid, audience or creative in the first 7 days** [M] (why: [08-leads, 2.7](08-leads.md)). The platform also suggests launching 3 to 5 ad groups with different targeting and creative; at USD 150 a day that gives each USD 30 to 50, far below the 10 × cost multiple, so we run one ad group [I]."
+    sources: "F51, F63, F266, F267, F268, F269, F270"
+    facts: ["official-641405-5c794f", "official-68a808-02e7ac", "official-68a808-af89d1", "official-0c473b-d674d2", "official-0c473b-eb89b3", "official-0c473b-9d2968", "official-641405-5a5bbd"]
+    facts_not_found: []
+  - id: "L8"
+    title: "Which budget and bid?"
+    next: "L9"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.1 and 2.7"
+      - module: "08-leads"
+        section: "2.7"
+      - module: "01-system-model"
+        section: "2.6"
+    text: |-
+      [table 1]
+
+      **Decision (cleaning company): one ad group at USD 150 a day, Cost Cap 45, lowered in steps of about 10% every three days after learning (45, 40, 36, 33, 30), judged from day 10 to 14 as decided in 0.5.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Daily budget", "At least 10 × expected cost per result per ad group", "[M] The pages set at least 10 × the expected cost per result, per ad group for lead generation, and at least 10 × average daily CPA in the optimization-goal page; the figures are ours [I]: 10 × 30 = USD 300 needed; we have USD 150, which is 5 × (why: [08-leads, 2.1 and 2.7](08-leads.md))"]
+          - ["Cost Cap", "Based on the last 7 days of data", "[M] (why: [08-leads, 2.7](08-leads.md)); with no data we start at 1.5 × target = USD 45, well under the USD 72 break-even [I]"]
+          - ["Raising budget later", "30% a step after learning, every two days", "[M] Another lead page allows 50% a day; we follow the stricter figure (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md))"]
+          - ["New creatives", "Add 2 to 5; never more than 10 at once", "[M] (why: [08-leads, 2.7](08-leads.md))"]
+    sources: "F51, F160, F161, F271, F272, F273, F274, F275"
+    facts: ["official-641405-5c794f", "official-ae127f-273c58", "official-ae127f-04a4a3", "official-0c473b-3cc7e4", "official-0c473b-c6fa82", "official-0c473b-641e42", "official-0c473b-10efde", "official-0c473b-3d1618"]
+    facts_not_found: []
+  - id: "L9"
+    title: "Which audiences, and what do the location rules say?"
+    next: "L10"
+    tags: ["M", "I", "P"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.1"
+      - module: "05-audiences"
+        section: "2.11"
+      - module: "08-leads"
+        section: "2.10"
+      - module: "05-audiences"
+        section: "2.5"
+      - module: "05-audiences"
+        section: "3"
+    text: |-
+      [table 1]
+
+      For the cleaning company [I]: a metro area outside the EEA, Switzerland and the UK; a customer list of 2,400 rows matches 720 to 1,680 at 30% to 70% ([P] range, [05-audiences, 3](05-audiences.md)), and the 1,000 minimum needs 1,000 ÷ 2,400 = 41.7%. **Decision: try the exclusion; if the matched count is under 1,000, flag existing customers in the CRM instead.** Had the company served a city in the UK, a 900-person engagement audience there would block the ad group.
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Start", "Broad targeting; narrow only if lead quality falls", "[M] (why: [08-leads, 2.1](08-leads.md), [05-audiences, 2.11](05-audiences.md))"]
+          - ["Location includes any of the EEA countries, Switzerland or the United Kingdom", "The audience must be above 1,000 people or the ad group cannot be created, even if other locations are listed", "[M] (why: [08-leads, 2.10](08-leads.md))"]
+          - ["Excluding existing customers", "Customer file; at least 1,000 identifiers must match", "[M] (why: [05-audiences, 2.5](05-audiences.md))"]
+    sources: "F167, F168, F169, F276, F277, F278, F279"
+    facts: ["official-090836-f079ff", "official-7a5f11-1f3a3d", "practitioner-c54812-f02748", "official-641405-58538b", "official-0c473b-ac2db5", "official-a5f36c-0e280e", "official-a5f36c-9ad19e"]
+    facts_not_found: []
+  - id: "L10"
+    title: "What must pass before launch?"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.5"
+      - module: "08-leads"
+        section: "2.6"
+      - module: "10-measurement"
+        section: "2.2 and 2.4"
+      - module: "08-leads"
+        section: "2.3 and 2.10"
+      - module: "10-measurement"
+        section: "2.4"
+    text: "[table 1]"
+    tables:
+      - columns: ["Check", "Pass when", "Why"]
+        rows:
+          - ["Test lead", "The test lead reaches Leads Center and the CRM with every field mapped", "[M] (why: [08-leads, 2.5](08-leads.md))"]
+          - ["Signal test", "One CSV row (or Events API event) shows matched events above 0 within 10 minutes", "[M] Postback data can take about 10 minutes to sync; after a CSV upload most leads appear within 15 minutes and all within 2 hours (why: [08-leads, 2.6](08-leads.md))"]
+          - ["Attribution window", "7-day click and 1-day view, set before publishing", "[M] That is the default the pages give for the Lead optimization goal; they state none for Instant Form campaigns, so the choice is ours [I] (why: [10-measurement, 2.2 and 2.4](10-measurement.md))"]
+          - ["Consent and privacy", "Policy link, consent box default on, SMS consent if you text", "[M] (why: [08-leads, 2.3 and 2.10](08-leads.md))"]
+          - ["Export", "A calendar entry to export before day 90", "[M] (why: [08-leads, 2.5](08-leads.md))"]
+          - ["Weekly reconciliation", "Leads in TikTok against leads in CRM; qualified rate by week", "[I] (why: [10-measurement, 2.4](10-measurement.md): lead goal counts are contact signals, not customers)"]
+    sources: "F177, F210, F240, F280, F281, F282, F283, F284, F285, F286, F287, F288, F289, F290, F291, F292, F293"
+    facts: ["official-ad6c11-8c4dbd", "official-4b0118-861411", "official-77f443-c9bbad", "official-b85bca-d4d7e6", "official-d389df-aaa9e1", "official-2966d9-46ef36", "official-a53705-26d244", "official-99337d-7127f1", "official-f93139-709f36", "official-587d71-be2bdf", "official-587d71-495957", "official-587d71-cf2f3b", "official-899152-ea0011", "official-673e2e-5dfdb7", "official-4d936e-321c2a", "official-899152-12e28c", "official-899152-735a86"]
+    facts_not_found: []
+revisit_if: ["cost per lead stays above USD 45 for 14 days; the qualified rate falls below the planned 50% for two weeks (recompute value per lead: at 35% it is 0.35 × 0.2 × 720 = USD 50.4, so the break-even moves down); fewer than 50 postbacks reach the chosen stage in 14 days; spam leads rise (consider Higher Intent); sales capacity changes; the budget reaches USD 300 a day (rerun 0.4 and allow two or three ad groups); a platform notice changes forms or CRM flows."]
+revisit_sources: ""
+revisit_facts: []
+facts: ["official-6d91e7-1c35e6", "official-96ff3e-4e4310", "official-96ff3e-0105ac", "official-af4f55-26396d", "official-c30c46-164923", "official-6acd5a-c13897", "official-b671ff-5c7eeb", "official-582b27-0b763e", "official-582b27-e1c5bf", "official-6d91e7-776652", "official-673e2e-f9c458", "official-d389df-c1ff72", "official-5c0a18-e20249", "official-4b0118-861411", "official-d389df-d1924e", "official-d31cbc-c6a59e", "official-e41fcf-c21788", "official-641405-6d429a", "official-641405-3fb9fd", "official-e41fcf-b96d9b", "official-b85bca-581a33", "official-ff7299-c1404b", "official-073633-294932", "official-c436be-263520", "official-ff7299-3511f6", "official-4b0118-7dd052", "official-4b0118-c59f57", "official-7ea17e-358180", "official-85aae1-43907c", "official-85aae1-98bea6", "official-85aae1-8f5884", "official-62c297-9a1ed3", "official-62c297-8f47fa", "official-62c297-e86c06", "official-62c297-272884", "official-62c297-fda5b1", "official-0df144-ca5996", "official-0df144-a24462", "official-60bfc9-c178a3", "official-4b0118-a1270a", "official-bba72c-3c9dde", "official-be2e95-b946f1", "official-5c8571-9534e6", "official-a53705-35df3d", "official-77f443-c9bbad", "official-77f443-6fe48c", "official-7ea17e-b95ef5", "official-4b0118-c1ce79", "official-e63f6b-68b757", "official-2db1f2-e67f4b", "official-e27ec2-15e7b7", "official-08afce-6e60c2", "official-08afce-a124c1", "official-08afce-032f9c", "official-08afce-88a99d", "official-4718e6-63a952", "official-77b8dc-659e8f", "official-b0076c-285b64", "official-4718e6-66452f", "official-587d71-e242ac", "official-2db1f2-32a0b0", "official-2db1f2-61eaa7", "official-587d71-9e4f8a", "official-2db1f2-200a1b", "official-587d71-7f97fa", "official-6afa89-e29a66", "official-2db1f2-63bc16", "official-587d71-b346ca", "official-77b8dc-7296d2", "official-77b8dc-ca2947", "official-2db1f2-1d31ec", "official-b0076c-086c6f", "official-08afce-3080cc", "official-641405-5c794f", "official-68a808-02e7ac", "official-68a808-af89d1", "official-0c473b-d674d2", "official-0c473b-eb89b3", "official-0c473b-9d2968", "official-641405-5a5bbd", "official-ae127f-273c58", "official-ae127f-04a4a3", "official-0c473b-3cc7e4", "official-0c473b-c6fa82", "official-0c473b-641e42", "official-0c473b-10efde", "official-0c473b-3d1618", "official-090836-f079ff", "official-7a5f11-1f3a3d", "practitioner-c54812-f02748", "official-641405-58538b", "official-0c473b-ac2db5", "official-a5f36c-0e280e", "official-a5f36c-9ad19e", "official-ad6c11-8c4dbd", "official-b85bca-d4d7e6", "official-d389df-aaa9e1", "official-2966d9-46ef36", "official-a53705-26d244", "official-99337d-7127f1", "official-f93139-709f36", "official-587d71-be2bdf", "official-587d71-495957", "official-587d71-cf2f3b", "official-899152-ea0011", "official-673e2e-5dfdb7", "official-4d936e-321c2a", "official-899152-12e28c", "official-899152-735a86"]
+facts_not_found: []

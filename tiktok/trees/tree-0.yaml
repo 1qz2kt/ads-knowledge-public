@@ -1,0 +1,306 @@
+# Generated from tiktok/17-project-runbook.md section 2.1 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "0"
+title: "Tree 0: which objective or campaign type, which optimization event"
+module: "17-project-runbook"
+section: "2.1"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#21-tree-0-which-objective-or-campaign-type-which-optimization-event"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: |-
+  Tree 0 is the first tree for every project. It has seven nodes: the business outcome (0.1), where it happens (0.2), the optimization event (0.3), the volume test (0.4), what to do when the test fails (0.5), automated or manual (0.6) and what the modules say about the future of manual flows (0.7). It ends in a campaign type and an event; Trees S, L and A (2.2 to 2.4) then fix everything else.
+
+  ```
+  Outcome you pay for ──► 0.1 objective ──► 0.2 where the result happens (= data source)
+          │
+          ▼
+  0.3 deepest event you can measure ──► 0.4 volume test ── pass ──► 0.6 Smart+ or manual ──► Tree S / L / A
+                                           │
+                                         fail
+                                           ▼
+                        0.5 raise budget → fewer campaigns → earlier event → accept limited learning
+  ```
+start: "0.1"
+nodes:
+  - id: "0.1"
+    title: "What outcome do you pay for?"
+    next: "0.2"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.1"
+      - module: "03-campaign-structure"
+        section: ""
+      - module: "07-catalog-commerce"
+        section: "2.6 and 2.7"
+      - module: "08-leads"
+        section: "2.1"
+      - module: "09-app"
+        section: "2.1"
+      - module: "20-awareness-reach"
+        section: ""
+      - module: "21-traffic-engagement"
+        section: ""
+      - module: "20-awareness-reach"
+        section: "2.1"
+      - module: "21-traffic-engagement"
+        section: "2.1"
+    text: |-
+      [table 1]
+
+      The platform's pages use "Sales", "Product Sales", "Web Conversions" and "Conversion" for what looks like one family and do not say how the names map; read the label in your own Ads Manager [M] (why: [03-campaign-structure, 2.1](03-campaign-structure.md)).
+
+      **Decisions.** Shop: **Sales, Website**. Cleaning company: **Lead generation**. Fitness app: **App promotion, App Install type**.
+    tables:
+      - columns: ["Outcome", "Objective and campaign type", "Why"]
+        rows:
+          - ["A sale on your own website", "Sales, with Website as destination; the automated version is Smart+ Web", "[M] Sales campaigns optimize for Website or App, and the website version defaults to the Conversion goal and needs a pixel first (why: [03-campaign-structure, 2.1](03-campaign-structure.md), [2.3](03-campaign-structure.md))"]
+          - ["A sale inside TikTok Shop", "Sales with TikTok Shop as destination, which is GMV Max (branch in 2.2)", "[M] Shop-destination Sales ads are created as GMV Max (why: [07-catalog-commerce, 2.6 and 2.7](07-catalog-commerce.md))"]
+          - ["A contact detail, a chat or a call", "Lead generation, optimization location Instant Form, Website, TikTok Direct Messages, Instant Messaging Apps or Phone Calls", "[M] (why: [08-leads, 2.1](08-leads.md))"]
+          - ["An install or an action inside an app", "App promotion, type App Install or App Retargeting", "[M] (why: [09-app, 2.1](09-app.md))"]
+          - ["Reach, views, clicks to a page, followers", "Not in this tree: awareness and traffic objectives are in [20](20-awareness-reach.md) and [21](21-traffic-engagement.md)", "[M] (why: [20-awareness-reach, 2.1](20-awareness-reach.md), [21-traffic-engagement, 2.1](21-traffic-engagement.md))"]
+    sources: "F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14"
+    facts: ["official-3dc504-195657", "official-e27ec2-1efe10", "official-438961-dc2534", "official-488f16-347b86", "official-d7786f-347b86", "official-f4aa91-429a49", "official-68a808-bf7180", "official-b8936c-ca7b2e", "official-0906f7-cbc1de", "official-8c0ca3-f83be7", "official-432985-9a5bb4", "official-e27ec2-b4153e", "official-0b0417-931c0e", "official-fea034-a17d79"]
+    facts_not_found: []
+  - id: "0.2"
+    title: "Where does the result happen, and who reports it?"
+    next: "0.3"
+    tags: ["M"]
+    refers_to: ["S1", "L2", "L3", "A1", "S-Shop"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.9"
+    text: |-
+      The system can only learn from a result it can see, so the location of the result needs a matching data source (website tracking code, app tracking code or the lead form) for the system to observe it [M] (why: [03-campaign-structure, 2.9](03-campaign-structure.md)).
+
+      [table 1]
+    tables:
+      - columns: ["Location", "Who reports the result", "Build first"]
+        rows:
+          - ["Website (sale or website form)", "Pixel and Events API, with event ID for deduplication", "Tree S node S1; for web forms Tree L node L2"]
+          - ["Instant Form", "The form itself; no pixel event is needed", "Tree L node L3"]
+          - ["TikTok Direct Messages, messaging apps", "The chat, or a Messaging Partner", "Section 2.5"]
+          - ["Phone calls", "Not an optimizable result in the modules (section 2.5)", "Section 2.5"]
+          - ["App", "A mobile measurement partner, the App Events SDK or the App Events API", "Tree A node A1"]
+          - ["TikTok Shop", "TikTok itself (the shop is on the platform)", "Branch S-Shop in 2.2"]
+    sources: "F15, F16, F17, F18"
+    facts: ["official-3dc504-87919e", "official-3ec8a9-730650", "official-bf44d2-7eabdd", "official-e41fcf-c21788"]
+    facts_not_found: []
+  - id: "0.3"
+    title: "Which event does the system optimize for?"
+    next: "0.4"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "01-system-model"
+        section: "2.6"
+      - module: "09-app"
+        section: "2.1"
+      - module: "03-campaign-structure"
+        section: "2.9"
+      - module: "08-leads"
+        section: "2.6"
+      - module: "03-campaign-structure"
+        section: "2.1"
+    text: |-
+      Pick the deepest event on the funnel that (a) you can send reliably and (b) passes the volume test in 0.4. An event deeper than that gives the system too few examples; an event shallower than needed gives it plenty of examples of people who do not matter to you [I] (why: [01-system-model, 2.6](01-system-model.md), [09-app, 2.1](09-app.md)). The ladders for the three businesses:
+
+      [table 1]
+
+      The platform's own advice for new advertisers: a new e-commerce advertiser starts with at least 3 pixel events, a first website campaign is recommended to optimize for Add to Cart, and in its worked example an advertiser moves to Complete Payment after 100 View Content events [M] (why: [03-campaign-structure, 2.9](03-campaign-structure.md)); for an app, the first event goal should be an early-funnel event such as Registration [M] (why: [09-app, 2.1](09-app.md)); for leads, deeper events are for longer funnels and need enough signal volume [M] (why: [08-leads, 2.6](08-leads.md)). For a new e-commerce web-conversion advertiser with zero Add to Cart conversions, one help page's example optimizes for View Content instead; the threshold is not stated [M] (why: [03-campaign-structure, 2.1](03-campaign-structure.md)).
+    tables:
+      - columns: ["Business", "Funnel ladder, shallow to deep", "Value per step"]
+        rows:
+          - ["Shop", "View Content, Add to Cart, Complete Payment, Complete Payment with value", "A purchase is worth USD 80 × 45% = USD 36 gross profit [I]"]
+          - ["Cleaning company", "Form submission, reached by phone, qualified, signed", "A lead is worth 0.5 × 0.2 × 720 = USD 72 [I]"]
+          - ["Fitness app", "Install, Registration, Start Trial, Purchase", "A trial is worth 0.35 × 60 = USD 21 [I]"]
+    sources: "F19, F20, F21, F22, F23, F24, F25"
+    facts: ["official-b8d64f-b60746", "official-b8d64f-aaf8ec", "official-18f15c-58737b", "official-2100f5-8041d6", "official-4718e6-63a952", "official-b0076c-e2d634", "official-18f15c-b0a34c"]
+    facts_not_found: []
+  - id: "0.4"
+    title: "Volume test: can the budget buy enough of this event for the bidding to learn?"
+    next: "0.5"
+    tags: ["M", "P", "I"]
+    refers_to: []
+    see:
+      - module: "01-system-model"
+        section: "2.6"
+      - module: "12-playbooks"
+        section: "2.6"
+      - module: "04-bidding-budget"
+        section: "2.8"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "08-leads"
+        section: "2.6"
+      - module: "09-app"
+        section: "2.6"
+      - module: "10-measurement"
+        section: "2.4"
+      - module: "01-system-model"
+        section: "2.4"
+      - module: "03-campaign-structure"
+        section: "2.4"
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "08-leads"
+        section: "2.1"
+      - module: "03-campaign-structure"
+        section: "3"
+    text: |-
+      The platform gives several figures. Each has its own scope; use the one that matches your campaign, not the most convenient one.
+
+      [table 1]
+
+      Budget multiples, which the platform gives per context: deep conversion campaign 10 × current CPA (or USD 200 with no CPA yet); shallow or high-funnel campaign 50 × CPA (or USD 100); install campaign 20 × CPA (or USD 200); app with an App Profile Page 20 × estimated cost per install; each ad group in a CBO campaign 5 × target CPA; lead generation 10 × expected cost per result per ad group; custom app events 10 × CPA when CPA is under USD 200; at least USD 30 a day for the ad group of a first e-commerce web campaign [M] (why: [01-system-model, 2.4](01-system-model.md), [03-campaign-structure, 2.4](03-campaign-structure.md), [04-bidding-budget, 2.5](04-bidding-budget.md), [08-leads, 2.1](08-leads.md)). For Smart+ the modules give no minimum conversions or budget; a vendor blog says 50 conversions a week and USD 20 a day [P] (why: [03-campaign-structure, 3](03-campaign-structure.md)). Our working rule where no figure is given is 50 conversions in 7 days, the same working number module 12 uses [I] (why: [12-playbooks, 2.6](12-playbooks.md)).
+
+      The test, in five lines [I]:
+      1. Cost per event: use the target cost per result; then repeat with 1.5 × the target as the pessimistic case.
+      2. Events in 7 days = 7 × daily budget ÷ cost per event.
+      3. Budget needed for 50 events in 7 days = 50 × cost per event ÷ 7.
+      4. Daily budget ÷ cost per event = the multiple; compare it with the multiple for your context.
+      5. Pass if the event count reaches the threshold for your scope and the multiple is met in the base case; "soft pass" if only the pessimistic case fails.
+
+      [table 2]
+
+      The app's iOS test uses an assumed install-to-trial rate of 25% [I] (invented), which gives a target cost per install of 12 × 0.25 = USD 3.00. At USD 300 a day that buys 300 ÷ 3.00 = 100 installs, above the 90 the platform asks for; the budget stops passing when cost per install exceeds 300 ÷ 90 = USD 3.33. The split of the app budget (60% iOS, 40% Android, so USD 300 and USD 200 of USD 500 a day) follows the install share and is our starting point, to be revised by marginal return in 2.6 [I].
+    tables:
+      - columns: ["Figure", "Scope (as the pages state it)", "Where"]
+        rows:
+          - ["About 50 conversions", "General auction ads: about 50 conversions within 7 days is the main sign of having passed the learning phase", "[M] [01-system-model, 2.6](01-system-model.md), [12-playbooks, 2.6](12-playbooks.md)"]
+          - ["At least 50 conversions in a week", "Scaling conversion campaigns", "[M] [01-system-model, 2.6](01-system-model.md)"]
+          - ["50 conversions", "A Smart Performance Campaign, to pass without adjustments", "[M] [01-system-model, 2.6](01-system-model.md)"]
+          - ["About 25 results or 7 days", "Volatility usually starts to decline (general page)", "[M] [01-system-model, 2.6](01-system-model.md)"]
+          - ["About 40 per TikTok Shop", "Live shopping budgets", "[M] [04-bidding-budget, 2.8](04-bidding-budget.md)"]
+          - ["25 conversions", "Flights shorter than 7 days", "[M] [04-bidding-budget, 2.8](04-bidding-budget.md)"]
+          - ["10 to 20 purchases", "Minimum before evaluating product shopping ads", "[M] [04-bidding-budget, 2.8](04-bidding-budget.md)"]
+          - ["20 attributed unique Complete Payment events with value and currency in any 7 consecutive days", "Web Value-Based Optimization becomes available", "[M] [04-bidding-budget, 2.3](04-bidding-budget.md)"]
+          - ["More than 50 signal postbacks within 14 days (TikTok recommends this figure, F35)", "Stable optimization on CRM signals; the funnel is built after 30 or more CRM events", "[M] [08-leads, 2.6](08-leads.md)"]
+          - ["More than 90 installs a day per campaign", "iOS 14+ campaign meeting Apple's privacy threshold for in-app event postbacks", "[M] [09-app, 2.6](09-app.md)"]
+          - ["9 days of spend and 10 attributed events in the past 9 days", "Custom Event Optimization for apps (SDK only)", "[M] [10-measurement, 2.4](10-measurement.md)"]
+      - columns: ["Business (all figures [I])", "Daily budget", "Cost per event", "Events in 7 days", "Budget needed for 50", "Multiple", "Result"]
+        rows:
+          - ["Shop, purchases", "9,000 ÷ 30 = 300", "30 / 36 / 45", "70 / 58.3 / 46.7", "214.3 / 257.1 / 321.4", "300 ÷ 30 = 10 ×", "**Pass** at 30 and 36; soft pass at 45"]
+          - ["Cleaning company, form leads", "4,500 ÷ 30 = 150", "30", "35 (70 in 14 days)", "214.3", "150 ÷ 30 = 5 × against 10 ×", "**Fail**: 10 days to reach 50"]
+          - ["App, Android, Start Trial", "200", "12", "116.7", "85.7", "200 ÷ 12 = 16.7 ×", "**Pass**"]
+          - ["App, iOS, Start Trial", "300", "12", "175", "85.7", "300 ÷ 12 = 25 ×", "**Pass**, but see the 90-install test below"]
+    sources: "F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51"
+    facts: ["official-76ff3d-3883b6", "official-90832a-f4db2d", "official-75dd4c-b708d9", "official-ce4cb4-1f6eb2", "official-2988f2-9eb937", "official-b80c45-33e53f", "official-197bc0-2a02b7", "official-cfcdf8-840e14", "official-bdfdd1-635bdd", "official-77b8dc-659e8f", "official-b0076c-285b64", "official-2100f5-756368", "official-2efcaf-df0998", "official-916141-785f83", "official-cf60cf-7191ea", "official-cf60cf-e5e7ff", "official-cf60cf-38e51c", "official-b06f7f-b479a2", "official-b06f7f-580fe0", "official-b06f7f-cd506e", "official-b06f7f-8b3537", "official-578161-8cd743", "official-3cb7ca-1301f6", "official-b9292f-798803", "official-b8d64f-2e0efd", "official-641405-5c794f"]
+    facts_not_found: []
+  - id: "0.5"
+    title: "If the test fails, what do I change, in what order?"
+    next: "0.6"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.1"
+      - module: "01-system-model"
+        section: "2.6"
+    text: |-
+      [table 1]
+
+      Option 1 is first because it removes the cause; options 2 and 3 change what you ask for; option 4 changes how long you wait.
+
+      **Decision for the cleaning company: option 4.** The owner cannot raise the budget, the campaign is already one ad group, and the form submission is already the earliest event. At the target cost of USD 30 the ad group reaches 50 leads in 10 days (50 ÷ 5 a day), so it is judged on day 10 to 14, not day 7 [I]. If the real cost per lead comes in at USD 20, 150 ÷ 20 = 7.5 leads a day gives 52.5 in 7 days and the test passes by itself.
+    tables:
+      - columns: ["Order", "Option", "Trade-off", "Why"]
+        rows:
+          - ["1", "Raise the budget", "Costs money; only worth it if the extra spend still returns more than it costs. At the cleaning company the budget needed is 214.3 a day, USD 6,429 a month, 43% above USD 4,500 [I]", "[M] For some campaign types the help pages set budget minimums as multiples of cost per result, for example more than 10 times the 7-day average CPA for Entertainment promotion campaigns (why: [04-bidding-budget, 2.5](04-bidding-budget.md)); the second half is arithmetic [I]"]
+          - ["2", "Fewer campaigns or ad groups, so the same money feeds one learning process", "Less segmentation and less side-by-side testing", "[M] TikTok recommends consolidating budgets, creatives and audiences into one campaign and one ad group where possible, a 1-1-N structure (why: [04-bidding-budget, 2.5](04-bidding-budget.md))"]
+          - ["3", "An event earlier in the funnel (Add to Cart for Complete Payment, Registration for Start Trial)", "The system finds people who do the cheaper action, who may not buy; you must watch quality downstream", "[M] The platform advises an early-funnel first event (why: [09-app, 2.1](09-app.md)); [I] the quality loop is ours"]
+          - ["4", "Accept limited learning knowingly", "Wider swings, slower exit from learning, judged on a longer window; write it in a decision record", "[I] Several pages say only to avoid edits and wait (why: [01-system-model, 2.6](01-system-model.md)); the 14-day window is ours"]
+    sources: "F22, F26, F27, F52, F53, F54, F55, F56, F57, F58"
+    facts: ["official-2100f5-8041d6", "official-76ff3d-3883b6", "official-90832a-f4db2d", "official-197bc0-7dadf9", "official-7d033c-b33633", "official-ba99b0-12b288", "official-90832a-6b546f", "official-2988f2-fd95cb", "official-06b8c8-3b7937", "official-197bc0-015f41"]
+    facts_not_found: []
+  - id: "0.6"
+    title: "Upgraded Smart+ or manual campaign?"
+    next: "0.7"
+    tags: ["M", "P", "I"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "12-playbooks"
+        section: "2.2"
+      - module: "03-campaign-structure"
+        section: "3"
+      - module: "04-bidding-budget"
+        section: "2.6"
+    text: |-
+      [table 1]
+
+      The modules contradict each other on two points here, and we chose as follows. On placement: [03-campaign-structure, 2.2](03-campaign-structure.md) says Smart+ does not allow manual placement selection, while [04-bidding-budget, 2.6](04-bidding-budget.md) describes Smart+ as having optional manual controls over placements; we follow module 03, the more specific page, and check the Manual Mode button in the account. On catalog: [03-campaign-structure, 2.3](03-campaign-structure.md) says "only Manual campaigns can turn on a catalog" in one place and describes Smart+ Catalog Ads with a Use catalog toggle in another; we treat Smart+ Catalog Ads as the current route and verify the toggle in the account [I].
+    tables:
+      - columns: ["Situation", "Choice", "Why"]
+        rows:
+          - ["Objective is Traffic, Sales, Lead generation or App promotion, and you can supply KPIs, creative assets, geography and language", "Upgraded Smart+ (the default for new work)", "[M] The system assembles ads from your videos and texts, shifts budget to the best creatives and pauses poor ones (why: [03-campaign-structure, 2.2](03-campaign-structure.md))"]
+          - ["You must choose or exclude placements (for example the TikTok Ad Network, formerly Pangle)", "Manual", "[M] Smart+ campaigns cannot select placements; duplicating an ad group does not change this (why: [03-campaign-structure, 2.3](03-campaign-structure.md))"]
+          - ["Ad groups need different goals, events or bid strategies", "Manual", "[M] Manual campaigns can differ per ad group (why: [03-campaign-structure, 2.3](03-campaign-structure.md))"]
+          - ["You need Spark Ads and non-Spark ads in one campaign", "Manual", "[M] Smart+ Web and Smart+ App cannot mix them (why: [12-playbooks, 2.2](12-playbooks.md), [03-campaign-structure, 2.2](03-campaign-structure.md))"]
+          - ["The account does not show the upgraded experience", "Manual", "[M] The pages say the experience, asset groups and ad-level creative management may not yet be available to every advertiser; no page says which advertisers have it (why: [03-campaign-structure, 2.2](03-campaign-structure.md))"]
+          - ["Niche targeting or creative experiments", "Manual", "[P] A vendor blog recommends Smart+ for broad reach and manual for these (why: [03-campaign-structure, 3](03-campaign-structure.md))"]
+          - ["Unsure", "Smart+ for the main campaign, manual only for a bounded job", "[I] The platform reports that fully automated Smart+ campaigns had 2.3 × higher incremental ROAS than Smart+ with manual optimization (why: [04-bidding-budget, 2.6](04-bidding-budget.md)); this is the platform's own figure for its own comparison, not a promise"]
+    sources: "F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79"
+    facts: ["official-b8983e-78be80", "official-b47dec-b29b7b", "official-b8983e-8ffefe", "official-b47dec-2fd202", "official-68a808-02e7ac", "official-aed8dc-3b3dc8", "official-c9e8f9-c7ffea", "official-008a7c-0ac2f0", "official-07fce9-9e0ec7", "official-73e866-0565a6", "official-008a7c-e99a04", "official-aed8dc-193a54", "official-b8983e-af48d8", "official-73e866-af48d8", "official-56432b-e067bc", "official-d4800e-e067bc", "practitioner-895e67-a4a1c9", "official-7d033c-f12991", "official-7d033c-7ff8e8", "official-25bbbd-1734b1", "official-a79ddd-598d35"]
+    facts_not_found: []
+  - id: "0.7"
+    title: "What do the modules say about the future of manual (legacy) campaign flows?"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "15-sources-changelog"
+        section: "2"
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "07-catalog-commerce"
+        section: "2.6 and 2.7"
+      - module: "08-leads"
+        section: "2.6"
+      - module: "09-app"
+        section: "2.3"
+      - module: "03-campaign-structure"
+        section: "2.9"
+      - module: "07-catalog-commerce"
+        section: "2.9"
+      - module: "15-sources-changelog"
+        section: ""
+      - module: "06-creative"
+        section: "2.11"
+      - module: "09-app"
+        section: "2.7"
+    text: |-
+      One change is dated, and it concerns the API. TikTok's developer page, as read on 6 December 2026, says that from 1 January 2027 the APIs stop creating and copying legacy manual campaigns for the Sales, App Promotion and Lead Generation objectives, Search campaigns excluded; creating ad groups, standard ads and Smart Creative ads under them stops too, and such requests return an error [M] (F80) (why: [15-sources-changelog, 2](15-sources-changelog.md)). The page names the upgraded Smart+ endpoints as the replacement [M]. It lists create and copy endpoints only, so it does not say that existing campaigns stop running or can no longer be edited, and no module reports an end date for manual campaigns in Ads Manager [I]. If your own tool or an agency platform creates or copies manual campaigns through the API, move it before that date [I].
+
+      Apart from that date, what the modules report is a pattern in which specific older flows are retired while the automated flow takes their place:
+
+      [table 1]
+
+      From the pattern, and only as our own reading [I]: a retired flow stops being creatable, may keep running for a while (the shop ads of 2025 stayed active: [07-catalog-commerce, 2.9](07-catalog-commerce.md)), and cannot be duplicated or edited like before. So: build new work on the upgraded Smart+ where the objective supports it; use manual campaigns for the bounded jobs in 0.6, not as a large estate; write in each manual campaign's decision record which feature makes it manual, so that a retirement notice can be answered in minutes; and read the changelog each month ([15-sources-changelog](15-sources-changelog.md)). No study in the modules compares Smart+ with manual setups across advertisers; a single platform success story reports 76.83% more conversions and 22.99% lower CPA for one advertiser's Smart+ campaign [M] (why: [06-creative, 2.11](06-creative.md)), which shows direction for one account, not your result.
+
+      **Decisions.** Shop: **upgraded Smart+ Web with the catalog on**. Cleaning company: **Smart+ Lead Generation with an Instant Form**. Fitness app: **Smart+ App on Android; on iOS a Smart+ App campaign with the iOS dedicated toggle if the account is eligible for real-time reporting, otherwise a manual dedicated campaign** [I] (why: [03-campaign-structure, 2.2](03-campaign-structure.md), [09-app, 2.7](09-app.md)). All three are the main campaign; no manual campaign is needed yet.
+    tables:
+      - columns: ["Observed change", "What the page says", "Where"]
+        rows:
+          - ["Smart Performance Campaign replaced by upgraded Smart+", "Four objectives are covered; a Manual Mode button switches budget, placement, targeting, catalog and creative back to manual for Lead Generation, App Promotion and select Sales campaigns [M]", "[03-campaign-structure, 2.2](03-campaign-structure.md)"]
+          - ["Older objectives called \"sunset\"", "Campaign duplication is not available for the Product Sales objective and for sunset objectives such as app install, conversion, catalog sales and shop purchase [M]", "[04-bidding-budget, 2.5](04-bidding-budget.md)"]
+          - ["Shop ads", "With TikTok Shop as destination, LIVE, Product and Video Shopping Ads can no longer be created, edited or duplicated; Sales ads with TikTok Shop as destination are created as GMV Max campaigns; a merged Sales objective is rolling out in phases [M]", "[07-catalog-commerce, 2.6 and 2.7](07-catalog-commerce.md)"]
+          - ["Deep funnel optimization", "Becomes an automated backend strategy with no standalone option; new or duplicated campaigns follow the new flow, older ones keep running unless you opt in [M]", "[08-leads, 2.6](08-leads.md)"]
+          - ["App measurement", "Apps on the legacy MMP integration lost in-app event sharing after 31 March 2025, and new campaign creation is suspended until the app moves to SAN [M]", "[09-app, 2.3](09-app.md)"]
+          - ["Event names", "ClickButton and PlaceAnOrder keep working until retired in 2027 [M]", "[03-campaign-structure, 2.9](03-campaign-structure.md)"]
+    sources: "F4, F59, F67, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97"
+    facts: ["official-488f16-347b86", "official-b8983e-78be80", "official-07fce9-9e0ec7", "t03-20261216-03", "official-07fce9-2da471", "official-19dc22-a1fdce", "official-f8ad32-838ad7", "official-a08191-1aea05", "official-68a9a7-b584ac", "official-08afce-209447", "official-08afce-8298ee", "official-08afce-84e4a2", "official-0dba84-a9e479", "official-0dba84-1b01da", "official-c9ac59-046c7f", "official-c9ac59-d97eba", "official-23633f-2587b2", "official-23633f-0c9829", "official-f8ad32-dc8ad2", "official-008a7c-cb383b", "official-916141-55f1ba"]
+    facts_not_found: []
+revisit_if: ["the cost per event rises by 50% or more for two weeks (rerun 0.4); the budget changes by 30% or more; an event you did not have becomes available (for example VBO after 20 purchases with value in 7 days); a split test of Smart+ against a manual setup shows a difference larger than its stated significance (10 and 12 explain how to read it: [10-measurement, 2.7](10-measurement.md)); the account gains or loses the upgraded experience; a platform notice retires a flow named in 0.7."]
+revisit_sources: "F34, F71, F98"
+revisit_facts: ["official-bdfdd1-635bdd", "official-b8983e-af48d8", "official-be2e95-e4860a"]
+facts: ["official-3dc504-195657", "official-e27ec2-1efe10", "official-438961-dc2534", "official-488f16-347b86", "official-d7786f-347b86", "official-f4aa91-429a49", "official-68a808-bf7180", "official-b8936c-ca7b2e", "official-0906f7-cbc1de", "official-8c0ca3-f83be7", "official-432985-9a5bb4", "official-e27ec2-b4153e", "official-0b0417-931c0e", "official-fea034-a17d79", "official-3dc504-87919e", "official-3ec8a9-730650", "official-bf44d2-7eabdd", "official-e41fcf-c21788", "official-b8d64f-b60746", "official-b8d64f-aaf8ec", "official-18f15c-58737b", "official-2100f5-8041d6", "official-4718e6-63a952", "official-b0076c-e2d634", "official-18f15c-b0a34c", "official-76ff3d-3883b6", "official-90832a-f4db2d", "official-75dd4c-b708d9", "official-ce4cb4-1f6eb2", "official-2988f2-9eb937", "official-b80c45-33e53f", "official-197bc0-2a02b7", "official-cfcdf8-840e14", "official-bdfdd1-635bdd", "official-77b8dc-659e8f", "official-b0076c-285b64", "official-2100f5-756368", "official-2efcaf-df0998", "official-916141-785f83", "official-cf60cf-7191ea", "official-cf60cf-e5e7ff", "official-cf60cf-38e51c", "official-b06f7f-b479a2", "official-b06f7f-580fe0", "official-b06f7f-cd506e", "official-b06f7f-8b3537", "official-578161-8cd743", "official-3cb7ca-1301f6", "official-b9292f-798803", "official-b8d64f-2e0efd", "official-641405-5c794f", "official-197bc0-7dadf9", "official-7d033c-b33633", "official-ba99b0-12b288", "official-90832a-6b546f", "official-2988f2-fd95cb", "official-06b8c8-3b7937", "official-197bc0-015f41", "official-b8983e-78be80", "official-b47dec-b29b7b", "official-b8983e-8ffefe", "official-b47dec-2fd202", "official-68a808-02e7ac", "official-aed8dc-3b3dc8", "official-c9e8f9-c7ffea", "official-008a7c-0ac2f0", "official-07fce9-9e0ec7", "official-73e866-0565a6", "official-008a7c-e99a04", "official-aed8dc-193a54", "official-b8983e-af48d8", "official-73e866-af48d8", "official-56432b-e067bc", "official-d4800e-e067bc", "practitioner-895e67-a4a1c9", "official-7d033c-f12991", "official-7d033c-7ff8e8", "official-25bbbd-1734b1", "official-a79ddd-598d35", "t03-20261216-03", "official-07fce9-2da471", "official-19dc22-a1fdce", "official-f8ad32-838ad7", "official-a08191-1aea05", "official-68a9a7-b584ac", "official-08afce-209447", "official-08afce-8298ee", "official-08afce-84e4a2", "official-0dba84-a9e479", "official-0dba84-1b01da", "official-c9ac59-046c7f", "official-c9ac59-d97eba", "official-23633f-2587b2", "official-23633f-0c9829", "official-f8ad32-dc8ad2", "official-008a7c-cb383b", "official-916141-55f1ba", "official-be2e95-e4860a"]
+facts_not_found: []
