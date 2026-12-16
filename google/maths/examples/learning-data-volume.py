@@ -161,7 +161,7 @@ def ex_google_vs_count():
     return "\n".join([
         "Inputs: Google's own figures from its \"Impact of conversion volume\" table. The page gives no formula and does not say what \"fluctuation\" measures. For the first row, n = 30 is taken as the edge of the row, where count noise is smallest within it.", "",
         table(["Google's row (conversions in ad group or time period)", "Google's CPA or ROAS fluctuation", "Count noise alone, ±1.96 ÷ √n, at that n", "Conversions at which count noise alone reaches Google's figure, (1.96 ÷ figure)²"], rows), "",
-        f"- At 100 conversions the count noise alone is {pct(Z / math.sqrt(100))} against Google's 20%: the two agree closely. This is a comparison, not a finding that Google computed its figure this way.",
+        f"- At 100 conversions the count noise alone is {pct(Z / math.sqrt(100))} against Google's 20%: the two agree closely. This is a comparison, not a finding that Google computed its figure this way. Google gives a maximum and names no confidence level, so its figure and a 95% half-width are not the same measure.",
         f"- At 50 and at fewer than 30 conversions Google's figures are larger than count noise alone: {pct(Z / math.sqrt(50))} against 50%, and {pct(Z / math.sqrt(30))} at 30 against 100%. Count noise alone would reach 100% only at about {f((Z / 1.0) ** 2, 1)} conversions.",
         f"- At 500 conversions count noise alone is {pct(Z / math.sqrt(500))}, inside Google's \"less than 20%\".",
     ])
@@ -183,7 +183,7 @@ def ex_rate():
         f"Inputs: {CLICKS:,} clicks and the conversion counts in the first column (illustrative input, not a benchmark). 95% intervals for the true conversion rate.", "",
         table(["Conversions", "Observed rate", "Wilson 95% interval", "Exact (Clopper-Pearson) 95% interval", "Wilson upper ÷ lower"], rows), "",
         f"- Going from {CONV_SEEN[0]} to {CONV_SEEN[-1]} conversions on the same {CLICKS:,} clicks narrows the Wilson upper-to-lower ratio from {f(wilson(CONV_SEEN[0], CLICKS)[1] / wilson(CONV_SEEN[0], CLICKS)[0], 2)} to {f(wilson(CONV_SEEN[-1], CLICKS)[1] / wilson(CONV_SEEN[-1], CLICKS)[0], 2)}.",
-        "- The two intervals nearly agree here. The exact one is a little wider, as theory says it usually is.",
+        "- The two intervals nearly agree here. The exact one is usually a little wider, here mostly on the lower side (at 5 conversions its upper limit is slightly below Wilson's).",
     ])
 
 
@@ -230,7 +230,7 @@ def ex_miss():
     return "\n".join([
         "Inputs: the expected number of conversions in the period (first column; illustrative input, not a benchmark), spend fixed, and a true cost per conversion that never changes. Exact Poisson probabilities. \"High\" means the observed cost per conversion is above the true one by more than 20%, \"low\" below it by more than 20%.", "",
         table(["Expected conversions", "Observed cost per conversion more than 20% high", "More than 20% low", "Off by more than 20% either way", "Off by more than 50% either way"], rows), "",
-        "- With nothing changing in the account, a small count misses a 20% band often, and a large count almost never does.",
+        "- With nothing changing in the account, a small count misses a 20% band often, and a large count almost never does. A 0.0% means a value under 0.05%, rounded: it is small, not zero.",
         "- This is chance alone. It is not a measure of any real change in the auction.",
     ])
 
@@ -239,22 +239,23 @@ def ex_miss():
 EPS = ["0.5", "0.2", "0.1"]           # illustrative target relative half-widths (50%, 20%, 10%)
 
 
-def rel_halfwidth(n):
+def rel_halfwidth(n, wide=False):
+    """Half the interval's length divided by n; with wide=True, the longer of the two sides divided by n."""
     lo, hi = garwood(n)
-    return (hi - lo) / 2 / n
+    return max(hi - n, n - lo) / n if wide else (hi - lo) / 2 / n
 
 
-def smallest_n(eps):
+def smallest_n(eps, wide=False):
     """Smallest n whose exact 95% interval has relative half-width at most eps (the width falls as n rises; checked on a window)."""
     lo, hi = 1, 20000
     while lo < hi:
         mid = (lo + hi) // 2
-        if rel_halfwidth(mid) <= eps:
+        if rel_halfwidth(mid, wide) <= eps:
             hi = mid
         else:
             lo = mid + 1
     for k in range(lo, lo + 15):
-        assert rel_halfwidth(k) <= eps + 1e-12, "half-width not monotone near the answer"
+        assert rel_halfwidth(k, wide) <= eps + 1e-12, "half-width not monotone near the answer"
     return lo
 
 
@@ -262,10 +263,11 @@ def ex_needed():
     rows = []
     for e in EPS:
         eps = float(e)
-        rows.append([pct(eps, 0), math.ceil((Z / eps) ** 2), smallest_n(eps)])
+        rows.append([pct(eps, 0), math.ceil((Z / eps) ** 2), smallest_n(eps), smallest_n(eps, True)])
     return "\n".join([
-        "Inputs: the relative half-widths in the first column (illustrative targets, not benchmarks). 95% confidence.", "",
-        table(["Wanted relative half-width of the interval", "Rule (1.96 ÷ width)², rounded up", "Smallest n whose exact interval is that narrow"], rows), "",
+        "Inputs: the relative half-widths in the first column (illustrative targets, not benchmarks). 95% confidence. The exact interval is lopsided, so \"half-width\" needs a definition: the third column uses half the interval's length ÷ n; the fourth uses the longer (upper) side ÷ n, which is the safer reading.", "",
+        table(["Wanted relative half-width of the interval", "Rule (1.96 ÷ width)², rounded up", "Smallest n, half the interval's length", "Smallest n, longer side of the interval"], rows), "",
+        f"- Judged on the longer side, the exact interval needs {', '.join(str(smallest_n(float(e), True) - smallest_n(float(e))) for e in EPS)} more conversions than judged on half its length, for the three widths in turn.",
         "- Google's figures for \"evaluate over at least 30 conversions (50 for Target ROAS)\" sit between the first two rows.",
     ])
 
@@ -328,7 +330,7 @@ def ex_module40():
     return "\n".join([
         f"Inputs: {M40_N} conversions in a month and a cost-per-conversion target of {usd(M40_TARGET, 0)} (the module's own illustrative numbers); spend of {usd(spend, 0)} (so the observed cost per conversion equals the target).", "",
         f"- Count noise alone: ±1.96 ÷ √{M40_N} = ±{pct(Z / math.sqrt(M40_N))}. Exact 95% interval for the expected count: {f(lo, 1)} to {f(hi, 1)}.",
-        f"- The same spend divided by those limits gives a cost per conversion from {usd(spend / hi)} to {usd(spend / lo)}.",
+        f"- The true cost per conversion that is consistent with {M40_N} conversions on that spend, found by dividing it by those limits, is from {usd(spend / hi)} to {usd(spend / lo)}.",
         "- Google's table has no row between fewer than 30 and 50 conversions, so it gives no figure for this case.",
     ])
 

@@ -319,7 +319,7 @@ Another help page describes a beta test of a feature it calls iCVR as 5 weeks, w
 - Expecting a budget or target change to reset learning: the pages say they do not (the differing practitioner view is in Hypotheses) [M].
 - Judging results in the first days: performance can take up to 1 to 2 conversion cycles to stabilize [M].
 
-Sources: F835, F836, F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420, F822, F825
+Sources: F835, F836, F837–F840, F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420, F822, F825
 
 ### 2.6 Impression share and auction insights
 

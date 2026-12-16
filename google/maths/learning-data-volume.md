@@ -16,7 +16,7 @@ This page asks what Google's Smart Bidding **learning status** and its **convers
 
 ## 2. The idea in plain words
 
-**Conversions are counted like raindrops.** Over a week a campaign may collect 20 conversions, but over another identical week 14 or 27. The count wobbles by about its own square root, so 100 conversions wobble by about 10% and 25 by about 20% `[T]` (F28). Because the wobble is relative to the square root, more data helps, but slowly: to halve the wobble you need four times the conversions `[I]`.
+**Conversions are counted like raindrops.** Over a week a campaign may collect 20 conversions, but over another identical week 14 or 27 (illustrative numbers). The count wobbles by about its own square root, so 100 conversions wobble by about 10% and 25 by about 20% `[T]` (F28). Because the wobble is relative to the square root, more data helps, but slowly: to halve the wobble you need four times the conversions `[I]`.
 
 **A cost per conversion inherits the wobble of its count.** Cost divided by a small, noisy count is a large, noisy number, and it can swing far upward when the count happens to be low `[I]`. A conversion rate has the same issue, from the other side: a few conversions among many clicks give a rate with a wide plausible range `[T]` (F29, F32, F33).
 
@@ -101,7 +101,7 @@ Inputs: Google's own figures from its "Impact of conversion volume" table. The p
 | 100 | up to 20% | ±19.6% | 96.0 |
 | 500 | less than 20% | ±8.8% | 96.0 |
 
-- At 100 conversions the count noise alone is 19.6% against Google's 20%: the two agree closely. This is a comparison, not a finding that Google computed its figure this way.
+- At 100 conversions the count noise alone is 19.6% against Google's 20%: the two agree closely. This is a comparison, not a finding that Google computed its figure this way. Google gives a maximum and names no confidence level, so its figure and a 95% half-width are not the same measure.
 - At 50 and at fewer than 30 conversions Google's figures are larger than count noise alone: 27.7% against 50%, and 35.8% at 30 against 100%. Count noise alone would reach 100% only at about 3.8 conversions.
 - At 500 conversions count noise alone is 8.8%, inside Google's "less than 20%".
 <!-- /example:google-vs-count -->
@@ -128,7 +128,7 @@ Inputs: 1,000 clicks and the conversion counts in the first column (illustrative
 | 100 | 10.0% | 8.29% to 12.02% | 8.21% to 12.03% | 1.45 |
 
 - Going from 5 to 100 conversions on the same 1,000 clicks narrows the Wilson upper-to-lower ratio from 5.45 to 1.45.
-- The two intervals nearly agree here. The exact one is a little wider, as theory says it usually is.
+- The two intervals nearly agree here. The exact one is usually a little wider, here mostly on the lower side (at 5 conversions its upper limit is slightly below Wilson's).
 <!-- /example:rate -->
 
 Sources: F29, F31, F32, F33
@@ -175,7 +175,7 @@ Inputs: the expected number of conversions in the period (first column; illustra
 | 100 | 4.6% | 0.7% | 5.3% | 0.0% |
 | 500 | 0.0% | 0.0% | 0.0% | 0.0% |
 
-- With nothing changing in the account, a small count misses a 20% band often, and a large count almost never does.
+- With nothing changing in the account, a small count misses a 20% band often, and a large count almost never does. A 0.0% means a value under 0.05%, rounded: it is small, not zero.
 - This is chance alone. It is not a measure of any real change in the auction.
 <!-- /example:miss -->
 
@@ -188,14 +188,15 @@ Sources: F12, F28
 **Worked example 6 (illustrative widths).**
 
 <!-- example:needed -->
-Inputs: the relative half-widths in the first column (illustrative targets, not benchmarks). 95% confidence.
+Inputs: the relative half-widths in the first column (illustrative targets, not benchmarks). 95% confidence. The exact interval is lopsided, so "half-width" needs a definition: the third column uses half the interval's length ÷ n; the fourth uses the longer (upper) side ÷ n, which is the safer reading.
 
-| Wanted relative half-width of the interval | Rule (1.96 ÷ width)², rounded up | Smallest n whose exact interval is that narrow |
-|---|---|---|
-| 50% | 16 | 18 |
-| 20% | 97 | 102 |
-| 10% | 385 | 395 |
+| Wanted relative half-width of the interval | Rule (1.96 ÷ width)², rounded up | Smallest n, half the interval's length | Smallest n, longer side of the interval |
+|---|---|---|---|
+| 50% | 16 | 18 | 24 |
+| 20% | 97 | 102 | 116 |
+| 10% | 385 | 395 | 423 |
 
+- Judged on the longer side, the exact interval needs 6, 14, 28 more conversions than judged on half its length, for the three widths in turn.
 - Google's figures for "evaluate over at least 30 conversions (50 for Target ROAS)" sit between the first two rows.
 <!-- /example:needed -->
 
@@ -207,7 +208,7 @@ Google's counts of 15 (eligibility for Target ROAS, F20, F22), 30 (measurement p
 Inputs: 40 conversions in a month and a cost-per-conversion target of $50 (the module's own illustrative numbers); spend of $2,000 (so the observed cost per conversion equals the target).
 
 - Count noise alone: ±1.96 ÷ √40 = ±31.0%. Exact 95% interval for the expected count: 28.6 to 54.5.
-- The same spend divided by those limits gives a cost per conversion from $36.72 to $69.99.
+- The true cost per conversion that is consistent with 40 conversions on that spend, found by dividing it by those limits, is from $36.72 to $69.99.
 - Google's table has no row between fewer than 30 and 50 conversions, so it gives no figure for this case.
 <!-- /example:module40 -->
 
@@ -215,7 +216,7 @@ Sources: F13, F17, F20, F22, F34
 
 ### 4.8 Telling a real change from noise
 
-**Theory `[T]`.** For two independent Poisson counts n1 and n2 the standard error of the log of their ratio is √(1 ÷ n1 + 1 ÷ n2) (delta method, F35). A two-sided 5% test with 80% power detects a difference of 1.96 + 0.84 = 2.8 standard errors (OpenIntro Statistics 7.4, F37).
+**Theory `[T]` and our step `[I]`.** The delta method (F35) propagates error through a function of independent counts. Applied by us `[I]` to the log of the ratio of two independent Poisson counts n1 and n2, it gives a standard error of √(1 ÷ n1 + 1 ÷ n2). A two-sided 5% test with 80% power detects a difference of 1.96 + 0.84 = 2.8 standard errors for a difference of means (OpenIntro Statistics 7.4, F37); using 2.8 on a log ratio is also our step `[I]`, as F37 does not cover it.
 
 **Worked example 7 (illustrative counts, equal spend in both periods).**
 
@@ -232,9 +233,9 @@ Inputs: n conversions in each of two periods with the same spend (illustrative i
 - A before-and-after gap smaller than the third column cannot be told from chance. The arithmetic treats the two counts as independent Poisson counts and ignores every other difference between the periods.
 <!-- /example:compare -->
 
-Reading `[I]`: after a target change Google says to wait 1 to 2 conversion cycles and judge over 2 cycles or 2 weeks, whichever is longer (F24). Example 7 adds a second condition: the periods need enough conversions, or a modest real change cannot be told from chance.
+Reading `[I]`: after a target change Google says to give Smart Bidding 1 to 2 conversion cycles to reach a new goal (F40) and to judge over 2 conversion cycles or 2 weeks, whichever is longer (F24). Example 7 adds a second condition: the periods need enough conversions, or a modest real change cannot be told from chance.
 
-Sources: F24, F35, F37
+Sources: F24, F35, F37, F40
 
 ### 4.9 When counts are noisier than Poisson
 
@@ -283,11 +284,11 @@ Sources: F20, F28
 
 ### 4.11 What the Learning status can and cannot say
 
-**Google states `[M]`.** The status is triggered by structural changes and lasts at most 7 days (F14, F26). The table separately gives an initial learning period of up to 4, 3, 2 and 2 weeks by conversion volume (F1). Google's own pages therefore use two clocks: a label of at most 7 days and a learning period of up to 4 weeks `[I]`, the first being a flag on the strategy and the second a rule of thumb for how long data takes to build.
+**Google states `[M]`.** The status is triggered by structural changes and lasts at most 7 days (F14, F26). The table separately gives an initial learning period of up to 4, 3, 2 and 2 weeks by conversion volume (F6 to F9).
 
-**Our reasoning `[I]`.** The time to collect n conversions is n divided by the conversion rate per day, so a lower-volume campaign needs longer to reach the same precision, which agrees with the table's longer learning periods at lower counts (F1). Google does not say whether a change discards earlier data, only that changing settings makes Smart Bidding relearn some or all of what it learned, and that temporary declines are normal (F38, F23). If the system relearns, its effective count n is smaller than the account's total, and the precision of sections 4.2 to 4.5 falls with it. That step is our inference, not a Google statement.
+**Our reasoning `[I]`.** Google's pages therefore use two clocks: a label of at most 7 days and a learning period of up to 4 weeks, the first being a flag on the strategy and the second a rule of thumb for how long data takes to build. The time to collect n conversions is n divided by the conversion rate per day, so a lower-volume campaign needs longer to reach the same precision, which agrees with the table's longer learning periods at lower counts (F6 to F9). Google does not say whether a change discards earlier data, only that changing settings makes Smart Bidding relearn some or all of what it learned, and that temporary declines are normal (F38, F23). If the system relearns, its effective count n is smaller than the account's total, and the precision of sections 4.2 to 4.5 falls with it. That step is our inference, not a Google statement.
 
-Sources: F1, F14, F23, F26, F38
+Sources: F6, F7, F8, F9, F14, F23, F26, F38
 
 ## 5. What Google states, what is theory, what is not stated
 
@@ -301,7 +302,7 @@ Sources: F1, F14, F23, F26, F38
 **Theory `[T]`** (what these sources show, not what Google does):
 - A rare-event count has relative spread 1 ÷ √λ (NIST handbook, F28), with exact and approximate intervals (F30, F34).
 - Intervals for a rate: Wilson, Clopper-Pearson (F31 to F33).
-- Delta method and ratio of counts (F35); power of 2.8 standard errors (F37); overdispersion (F36).
+- General error propagation (F35) and the 2.8-standard-error power rule for a difference of means (F37); overdispersion (F36). Their use on a ratio of two counts is our step `[I]`.
 
 **Our reasoning `[I]`:** the Poisson model for conversions per period, the upside-down interval for cost per conversion, the chance of missing a band, the counts needed for a precision, the "chance of reaching k", and the comparison with Google's figures.
 
@@ -317,7 +318,7 @@ Only where the sources support it:
 - One bad week at low volume is within chance. At 5 to 20 expected conversions, a period often misses its target by 20% with nothing changed (Example 5), and Google also says low volume means more chance variation (F12) `[I]`.
 - A cost per conversion from 10 conversions is only known to within a wide range, and the range is wider on the high side (Example 4) `[I]`.
 - To judge a target change at 30 to 50 conversions a period, expect to see only large changes (Example 7); Google's "30-50 conversions" is therefore a minimum, not a comfortable margin `[I]` (F3).
-- Merging data (a longer period, or fewer, larger campaigns) buys precision as 1 ÷ √n, and Google also says performance generally improves with fewer, larger campaigns that get more conversions `[I]`.
+- Merging data (a longer period, or fewer, larger campaigns) buys precision as 1 ÷ √n `[I]`. For Target ROAS, Google also says performance generally improves when an account runs fewer, larger campaigns that get more conversions `[M]` (F39).
 
 ## 7. Related modules
 
@@ -337,4 +338,4 @@ Theory (facts reused from the Meta pages M-06 and M-08, read there):
 - Roback and Legler, Beyond Multiple Linear Regression, section 4.9 (F36).
 - Diez, Barr and Cetinkaya-Rundel, OpenIntro Statistics, section 7.4 (F37).
 
-Sources: F1–F38
+Sources: F1–F40

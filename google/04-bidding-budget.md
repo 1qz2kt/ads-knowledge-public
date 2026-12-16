@@ -170,7 +170,7 @@ When you create a campaign or change its bid strategy, the system needs data to 
 
 Worked example [I]: a lead form campaign has a 5-day delay between click and lead. The 2-conversion-cycle rule gives 10 days; the 2-week rule gives 14 days; the longer, 14 days, is the earliest you should judge. For Target ROAS the 15-day minimum would be later still, so you wait 15 days.
 
-Sources: F123, F87, F169, F75, F11, F228, F23, F62, F65, F68, F81, F104, F124, F125, F199, F207, F59, F60, F14, F92, F93, F97, F12, F120, F69, F66, F44, F46, F13, F2292, F2293
+Sources: F917–F920, F123, F87, F169, F75, F11, F228, F23, F62, F65, F68, F81, F104, F124, F125, F199, F207, F59, F60, F14, F92, F93, F97, F12, F120, F69, F66, F44, F46, F13, F2292, F2293
 
 #### Common practices the platform recommends
 - Smart Bidding works best when the budget is not limited by spend [M]. Automated bidding does not require a maximum-bid limit, because the budget controls spend [M].
@@ -566,7 +566,7 @@ The platform publishes how results behave at different conversion volumes:
 
 [M] The table counts conversions "in ad group or time period", so it is not tied to a month or a week, and it does not apply to all-time or multi-month periods. [M] The page does not say what "fluctuation" measures or how the percentages were found. [M] The related statement is that Smart Bidding performs closer to your Target CPA or ROAS when you evaluate periods with more conversions. [M] Campaigns with lower daily conversion volume also show more day-to-day variation purely by chance. [M] Frequent bid changes are only suggested for ad groups with more than 100 conversions per day. [M]
 
-Reading the table with an example [I]: a campaign with 40 conversions in a month falls between the "fewer than 30" and "50" rows, and the table has no row for it, so it gives no figure for 40. As a reference only, the count alone, with nothing else changing, is uncertain by about ±31% at 40 conversions, so a $50 cost per conversion target could read anywhere from about $37 to about $70 on a $2,000 spend without anything being broken ([G-04 maths page](maths/learning-data-volume.md), Example 6b, computed by script and not Google's method [I]). That is why a single bad day is not evidence of a bad strategy.
+Reading the table with an example [I]: a campaign with 40 conversions in a month falls between the "fewer than 30" and "50" rows, and the table has no row for it, so it gives no figure for 40. As a reference only, the count alone, with nothing else changing, is uncertain by about ±31% at 40 conversions, so on a $2,000 spend, the true cost per conversion that is consistent with 40 conversions is about $37 to about $70 against a $50 target, without anything being broken ([G-04 maths page](maths/learning-data-volume.md), Example 6b, computed by script and not Google's method [I]). That is why a single bad day is not evidence of a bad strategy.
 
 Sources: F917–F920, F914, F913, F976, F912, F2292, F2293
 
