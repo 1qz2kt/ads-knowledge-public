@@ -9,6 +9,7 @@ These pages sit beside the modules, not in the reading order. A module says what
 | Card | Page | What it derives |
 |---|---|---|
 | G-03 | [Ad Rank, price, budget and pacing](ad-rank-pacing.md) | How Ad Rank inputs and thresholds decide who shows, who wins and what the winner pays; how daily and monthly limits and the 1 June 2026 schedule pacing spend a budget; keeps Google's statements apart from theory and from our own reasoning. Google publishes no Ad Rank formula, so every formula there is theory or ours |
+| G-04 | [Learning status and conversion volume](learning-data-volume.md) | What Google's Learning status and conversion-volume table can mean statistically: how precisely a conversion rate and a cost per conversion are known from few conversions, how many conversions a stated precision needs, the chance a period misses its target by chance alone, and when a before-and-after gap is bigger than noise. Google publishes no formula behind its figures, so the statistics are theory and our own arithmetic, laid beside Google's statements |
 
 A page is linked here only when it exists.
 
