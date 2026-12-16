@@ -1,6 +1,6 @@
 # 17 — Running a full project: decision trees, campaign structure and runbook
 
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-16 (source lists added to section 2; statements the facts do not support fixed or marked as ours; the August 2026 bidding update put in the past tense; see section 8)
 
 **Where this sits:** This module comes after [12 — Playbooks](12-playbooks.md). Module 12 gives procedures for single moments (launch, the first weeks, the weekly review, testing, a drop in results); this module answers what comes before and around them: which campaign type, which optimisation event, which goal and structure to choose, and how to run a whole project for six months. It adds no new facts: every rule names its reason, the evidence tag of that reason and the module sub-section that explains it.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [10 — Measurement and attribution](10-measurement.md), [11 — Diagnostics](11-diagnostics.md), [12 — Playbooks](12-playbooks.md), and the objective modules [07 — Catalog and commerce](07-catalog-commerce.md), [08 — Leads](08-leads.md) and [09 — App campaigns](09-app.md).
@@ -62,7 +62,7 @@ T0.3 volume test: events per 30 days, budget multiple, per-campaign split
 
 #### T0.1 What outcome do you buy, and so which campaign type?
 
-The campaign type cannot be changed after the campaign exists, so a wrong choice is rebuilt, not edited (why: [03-campaign-structure, 2.1](03-campaign-structure.md), [M]). The goal chosen at the first step decides which types and bid strategies are offered, and Performance Max is offered only for the Sales, Leads and Local store visits and promotions goals (why: [03, 2.1](03-campaign-structure.md), [M]). A Search campaign needs at least one conversion goal (why: [03, 2.1](03-campaign-structure.md), [M]).
+The campaign type cannot be changed after the campaign exists, so a wrong choice is rebuilt, not edited (why: [03-campaign-structure, 2.1](03-campaign-structure.md), [M]). The goal chosen at the first step decides which campaign types are offered, and the campaign type decides which bid strategies are available; Performance Max is offered for the Sales, Leads and Local store visits and promotions goals on one page; other pages add Website traffic or no goal at all (the pages differ) (why: [03, 2.1](03-campaign-structure.md), [M]). A Search campaign needs at least one conversion goal (why: [03, 2.1](03-campaign-structure.md), [M]).
 
 | Outcome you buy | Campaign type to start with | Optimisation event (primary conversion action) | Bid strategies available | Why |
 |---|---|---|---|---|
@@ -70,9 +70,11 @@ The campaign type cannot be changed after the campaign exists, so a wrong choice
 | Leads by form or phone | Search (with lead form assets and call assets); Performance Max for leads later; pay-per-lead Performance Max only if eligible | One lead stage: submitted lead, qualified lead or converted lead | Maximize conversions or Target CPA; with values, Maximize conversion value or Target ROAS | Google says to use qualified or converted lead goals when offline outcomes are measured [M] ([08, 2.1](08-leads.md)); pay-per-lead needs a US business with a verified Business Profile in an eligible category [M] ([03, 2.5](03-campaign-structure.md)) |
 | App installs, in-app actions, pre-registration | App campaign (ACi for installs, ACe for engagement, ACpre for pre-registration) | Install, in-app action or in-app value | Target CPI or Maximize conversions for installs; Target CPA for in-app actions; Target ROAS or Maximize conversion value for value | Three subtypes with different requirements [M] ([09, 2.1](09-app.md)); ACe needs an app with at least 50,000 installs [M] ([09, 2.1](09-app.md)) |
 | Reach, visual demand creation, YouTube engagement | Demand Gen or Video | Outside the three businesses here | See [04, 2.12](04-bidding-budget.md) | Demand Gen runs image and video ads across YouTube, Discover and Gmail [M] ([03, 2.7](03-campaign-structure.md)) |
-| Store visits, local actions | Performance Max for store goals, Local or Smart | Offline or local conversions | See [03, 2.9](03-campaign-structure.md) | Store goals need a minimum of 10 business locations [M] ([03, 2.3](03-campaign-structure.md)) |
+| Store visits, local actions | Performance Max for store goals, Local or Smart [I] | Offline or local conversions | See [03, 2.9](03-campaign-structure.md) | Store goals need a minimum of 10 business locations [M] ([03, 2.3](03-campaign-structure.md)) |
 
 The three businesses: Mara's shop is the first row, Tomas's cleaning company the second, Ines's app the third. None of them needs the last two rows at the start.
+
+Sources: F1–F26
 
 #### T0.2 Which event do you optimise?
 
@@ -87,6 +89,8 @@ How the three ladders look, with the expected count per 30 days if the whole mon
 | App | Install | **Trial start**: $15,000 ÷ $12 = 1,250 | Paid subscription (35% of trials): 1,250 × 0.35 = 437.5, at $12 ÷ 0.35 = $34.29 each | Trial start [I] |
 
 Why the early events are not chosen where a later one passes: a bid strategy buys more of whatever you count, so counting every form fill finds people who submit forms, including those who never become customers (why: [08, 2.1](08-leads.md), [I] reasoning on a [M] mechanism).
+
+Sources: F27–F35
 
 #### T0.3 The volume test
 
@@ -113,9 +117,9 @@ The platform's figures, each with its scope as the pages give it (none of them i
 | Greater than 20 × (average conversion value ÷ tROAS) | Daily budget for value-based bidding | [M] [04, 2.4](04-bidding-budget.md) |
 | 3 to 5 times target CPA | A practitioner suggestion | [P] [04, 3](04-bidding-budget.md) |
 
-How fast results settle at a given multiple, from the page that gives the 15 times figure: above 15 times, 7 to 8 days; 10 to 15 times, 2 weeks; 5 to 10 times, 3 weeks (why: [04, 2.3](04-bidding-budget.md), [M]). How far cost per conversion may swing at a given volume: fewer than 30 conversions, up to 100%; 50, up to 50%; 100, up to 20%; 500, less than 20%; the period over which those are counted is not stated (why: [04, 2.5](04-bidding-budget.md), [M]). The Learning status itself never lasts more than 7 days and ads keep running during it (why: [01, 2.5](01-system-model.md), [M]). Google's guidance on an unchanged first period is still at least 2 weeks (why: [12, 2.7](12-playbooks.md), [M]).
+How fast results settle at a given multiple, from the page that gives the 15 times figure: above 15 times, 7 to 8 days; 10 to 15 times, 2 weeks; 5 to 10 times, 3 weeks (why: [04, 2.3](04-bidding-budget.md), [M]). How far cost per conversion may swing at a given volume: fewer than 30 conversions, up to 100%; 50, up to 50%; 100, up to 20%; 500, less than 20%; the period over which those are counted is not stated (our reading from silence, [I]) (why: [04, 2.5](04-bidding-budget.md), [M]). The Learning status itself never lasts more than 7 days and ads keep running during it (why: [01, 2.5](01-system-model.md), [M]). Google's guidance on an unchanged first period is still at least 2 weeks (why: [12, 2.7](12-playbooks.md), [M]).
 
-Where the modules give no figure: no page gives a minimum conversion count for Target CPA on Search (why: [04, 2.3](04-bidding-budget.md) and section 5, [M] silence). Our rule for Search lead campaigns, used in Tree L: at least 30 conversions per 30 days for each unit that has its own strategy, so that the lead goal's 15 is cleared twice over [I].
+Where the modules give no figure: no page found for Search gives a minimum conversion count for Target CPA (why: [04, 2.3](04-bidding-budget.md) and section 5, our reading from silence, [I]); other pages say to use Maximize Conversions or Maximize Clicks without a target until 15 to 30 conversions, and that campaigns under 15 leads a month stay on Maximize Conversions rather than Target CPA. Our rule for Search lead campaigns, used in Tree L: at least 30 conversions per 30 days for each unit that has its own strategy, so that the lead goal's 15 is cleared twice over [I].
 
 **Worked: Shop.** The daily budget is $9,000 ÷ 30.4 = $296. At the $30 target that is 300 purchases a month, about 69 a week (300 × 7 ÷ 30.4). Tests: 15 in 30 days passes (300); 50 a week passes for one campaign (69), but two campaigns each at half would see about 35 a week and fail; the 10× multiple needs $300 and the budget is 9.9×, within $4 of the bar (treated as met, [I]); the 15× multiple needs $450 (fail); the value-bidding rule needs 20 × ($80 ÷ 2.667) = 20 × $30 = $600 (fail). **Decision S0: purchase is the event, and the shop runs as one value-bid campaign, not two [I]**, because the budget clears the 10× and 50-a-week bars once but not twice.
 
@@ -123,11 +127,13 @@ Where the modules give no figure: no page gives a minimum conversion count for T
 
 **Worked: App.** The daily budget is $15,000 ÷ 30.4 = $493. A trial at $12 gives 15,000 ÷ 12 = 1,250 a month, about 41 a day. Tests: the chosen in-app action should be done by at least 10 different users a day (why: [09, 2.3](09-app.md), [M]): 41 passes; Google's budget multiple for in-app actions is 10 times the target CPA, and one page says 10 to 15 times (why: [09, 2.3](09-app.md), [M]); at the $12 target that is $120 and $180 [I], and $493 clears both (4.1 times the $120). With 60% of installs on iOS, a 60/40 split gives 25 trials a day on iOS and 16 on Android, each above 10. Paid subscriptions: 437.5 a month, 14.4 a day, above 10 a day, but a 7-day free trial means every paid event arrives at least 7 days after the install, while the pages prefer delays under 7 days where possible (why: [04, 2.1](04-bidding-budget.md), [M]). **Decision A0: trial start is the event; paid subscription is tracked as a secondary action and watched [I].**
 
+Sources: F36–F75
+
 #### T0.4 If the volume test fails: options in order
 
 | Order | Option | What it costs you | When to prefer it |
 |---|---|---|---|
-| 1 | Raise the budget | Money. Move in steps of about 5 to 15% with a week between steps; the pages give 20%, 5 to 10% (no more than 15% a week) and 15% for leaving budget-constrained mode, and no page says which governs (why: [04, 2.11](04-bidding-budget.md), [M]; the safe reading, small steps with at least a week between, is [I]) | The business case supports it: the cost per event is below its value |
+| 1 | Raise the budget | Money. Move in steps of about 5 to 15% with a week between steps; the pages give 20%, 5 to 10% (no more than 15% a week) and 15% for leaving budget-constrained mode (why: [04, 2.11](04-bidding-budget.md), [M]; that no page says which governs is our reading from silence [I]; the safe reading, small steps with at least a week between, is [I]) | The business case supports it: the cost per event is below its value |
 | 2 | Fewer campaigns, ad groups or asset groups | Less control and less reporting detail. Learning belongs to the campaign that collected it, so splitting gives each half less data and a fresh start; this is our inference, Google gives no consolidation rule (why: [03, 2.14](03-campaign-structure.md), [I]) | Always before option 3, because it costs nothing |
 | 3 | An event earlier in the funnel | The event is a weaker proxy for the outcome. Counting form fills lets bidding chase leads that do not become customers (why: [02, 2.1](02-signals.md), [M]) | The late event has under 15 in 30 days or delays over 7 days (the 15 in 30 days is stated in [04, 2.5](04-bidding-budget.md) and the under-7-day delay is preferred in [04, 2.1](04-bidding-budget.md), [M]; using them as a switch point is our rule [I]). Then upload the later outcomes anyway as secondary data [I] |
 | 4 | Accept limited learning, knowingly | Wider swings (up to 100% below about 30 conversions) and slower settling (up to 4 weeks of initial learning below 30 conversions; 3 weeks at a budget of 5 to 10 times the target CPA) (why: [04, 2.5](04-bidding-budget.md) and [2.3](04-bidding-budget.md), [M]) | Options 1 to 3 are used up. Write the decision down (the decision record in 2.8) |
@@ -141,6 +147,8 @@ Where the modules give no figure: no page gives a minimum conversion count for T
 - the later event's delay falls under 7 days or its volume passes 30 in 30 days (then move down the ladder);
 - the platform changes which campaign types a goal offers (03, 2.1).
 
+Sources: F27, F35, F66, F76–F79
+
 ### 2.2 Tree S: Sales
 
 Tree S is for a business that sells products online and has a product feed. It is worked for Mara's shop: average order value $80, gross margin 45%, so the break-even cost per purchase is $80 × 0.45 = $36; target $30; budget $9,000 a month; 400 products [I]. Break-even return on ad spend is $80 ÷ $36 = 2.22 (222%); the target return is $80 ÷ $30 = 2.67 (267%) [I] (formulas: maximum cost per conversion = order value × margin; break-even return = 1 ÷ margin, [00-foundations, 2.7](00-foundations.md), [I]). Launch procedure: [12, 2.1](12-playbooks.md) and [12, 2.3](12-playbooks.md).
@@ -149,22 +157,26 @@ Tree S is for a business that sells products online and has a product feed. It i
 
 | Condition | Choice | Why |
 |---|---|---|
-| Purchase action exists, primary, with value and ISO currency | Keep exactly one Purchase action primary; set older duplicates to secondary | Two primary Purchase actions after a migration is a listed common mistake [M] ([02, 2.1](02-signals.md)); that it double counts the sale is our reading [I]; value bidding needs values and a valid currency code [M] ([02, 2.6](02-signals.md), [04, 2.2](04-bidding-budget.md)) |
+| Purchase action exists, primary, with value and ISO currency | Keep exactly one Purchase action primary; set older duplicates to secondary | Google says to keep only one Purchase action primary and set older duplicates to secondary [M] ([02, 2.1](02-signals.md)); that two primary Purchase actions after a migration is a common mistake, and that it double counts the sale, is our reading [I]; value bidding needs two or more different values, and a tag currency code that is not a 3-letter ISO 4217 code is ignored in favour of the default value's currency [M] ([02, 2.6](02-signals.md), [04, 2.2](04-bidding-budget.md)) |
 | Count setting | Every, with a transaction ID on each order | Every is meant for sales; the transaction ID, not the Count setting, is the recommended guard against double counting [M] ([10, 2.4](10-measurement.md), [02, 2.6](02-signals.md)) |
 | Platform integration in place | Use the platform's own connector, remove legacy tags | A legacy tag left after adding a new one double counts [M] ([02, 2.1](02-signals.md), [2.16](02-signals.md)) |
 | Click ID and matching | Auto-tagging on; decide enhanced conversions for web now (terms accepted in settings) | The GCLID is required for website conversion tracking; enhanced conversions add a second matching path [M] ([12, 2.1](12-playbooks.md)) |
 
 **Shop S1: one primary Purchase action, Count = Every, transaction ID from the order number, auto-tagging on, enhanced conversions on, legacy tags removed [M rules, [I] bundle].**
 
+Sources: F80–F92
+
 **S2. Where does the conversion happen?**
 
 | Condition | Choice | Why |
 |---|---|---|
-| Checkout is on your site | Web conversion action from the tag | Tag-based tracking is the default route [M] ([02, 2.1](02-signals.md)) |
+| Checkout is on your site | Web conversion action from the tag | Tag-based tracking is one of two set-up routes, and the Google tag with an event snippet is the recommended tag [M] ([02, 2.1](02-signals.md)); that it is the default route is our reading [I] |
 | Some sales close in a store or by phone | Add store sales or offline import as a separate action | Offline outcomes need an import and an identifier [M] ([02, 2.11](02-signals.md), [08, 2.5](08-leads.md)) |
 | Checkout is on a marketplace you cannot tag | You cannot optimise on it; use the nearest event you own | Google counts only where tracking is configured [M] ([09, 2.4](09-app.md) states this for apps; the same logic applies to web [I]) |
 
 **Shop S2: web checkout only.**
+
+Sources: F93–F98
 
 **S3. Is the catalog ready?**
 
@@ -173,19 +185,23 @@ Tree S is for a business that sells products online and has a product feed. It i
 | Merchant Center account not yet linked | Link the intended account before creating the campaign | The account cannot be changed after the campaign is created [M] ([12, 2.3](12-playbooks.md)) |
 | Account-level issues open | Fix before launch | They must be resolved before a Shopping campaign can serve [M] ([07, 2.7](07-catalog-commerce.md)) |
 | Product-level issues | Launch when at least 90% of the products you want advertised show no issues | Disapproved or out-of-stock products cannot serve [M] ([07, 2.7](07-catalog-commerce.md)); the 90% bar is our own [I] |
-| Item IDs in the conversion tag | Must equal the feed id exactly | Mismatched IDs are flagged for comparison with Merchant Center IDs [M] ([07, 2.10](07-catalog-commerce.md)); the module says mismatches break reports [07, 2.2](07-catalog-commerce.md) |
+| Item IDs in the conversion tag | Must equal the feed id exactly | Mismatched IDs are flagged for comparison with Merchant Center IDs [M] ([07, 2.10](07-catalog-commerce.md)); that mismatches break reports is our reading [I] ([07, 2.2](07-catalog-commerce.md)) |
 
 **Shop S3: link first; 0 account-level issues; at least 360 of 400 products (400 × 0.9) clean at launch; sale prices in the feed [I].**
+
+Sources: F99–F105
 
 **S4. Which goal and bid strategy?**
 
 | Condition | Choice | Why |
 |---|---|---|
 | New campaign, no conversion history | Maximize conversions without a target first | Suggested start for a new campaign; value bidding needs at least 30 conversions in the previous 30 days [M] ([04, 2.2](04-bidding-budget.md)) |
-| Baseline known, values differ, at least 30 conversions in 30 days and 3 to 4 weeks of value history | Maximize conversion value with a Target ROAS from your own history | Target ROAS needs history; first target from at least 30 days of data, relaxed; a target set too high limits traffic [M] ([04, 2.5](04-bidding-budget.md)) |
+| Baseline known, values differ, at least 30 conversions in 30 days and 3 to 4 weeks of value history | Maximize conversion value with a Target ROAS from your own history | Target ROAS needs history; first target from at least 30 days of data, relaxed (our reading, [I]); a target set too high limits traffic [M] ([04, 2.5](04-bidding-budget.md)) |
 | Switching strategy later | Do it once, not repeatedly | Do it once is our rule [I]; a new bid strategy can show Learning for up to 7 days, and the biggest reset comes from changing the conversion goal [M] ([04, 2.5](04-bidding-budget.md), [01, 2.5](01-system-model.md)) |
 
 **Shop S4: weeks 1 to 4 on Maximize conversions (about 300 purchases a month clears 30); week 5, one switch to Maximize conversion value with Target ROAS 250% [I].** Arithmetic: if the 4-week ROAS observed is 280%, a relaxed target about 10% lower is 252%, rounded to 250%. It sits between break-even (222%) and target (267%); 250% implies $80 ÷ 2.5 = $32 per purchase. The 10% is ours; Google gives no percentage (why: [04, section 5](04-bidding-budget.md), [M] silence).
+
+Sources: F106–F115
 
 **S5. Automated or manual?**
 
@@ -193,12 +209,14 @@ Tree S is for a business that sells products online and has a product feed. It i
 |---|---|---|
 | You want one goal, no keyword or product-group management | Performance Max with the feed: targets are measured across the whole campaign, not per channel | [M] ([12, 2.3](12-playbooks.md), [03, 2.3](03-campaign-structure.md)) |
 | You need separate budgets or inventory targets | Standard Shopping for that subset | [M] ([07, 2.10](07-catalog-commerce.md)) |
-| Same products in both | Google allows it, Ad Rank decides, and advises avoiding overlap; priority (Low, Medium, High) acts only between Shopping campaigns | [M] ([03, 2.3](03-campaign-structure.md), [2.4](03-campaign-structure.md), [2.6](03-campaign-structure.md)) |
+| Same products in both | Google allows it, Ad Rank decides (our reading, [I]), and advises avoiding overlap; priority (Low, Medium, High) acts only between Shopping campaigns | [M] ([03, 2.3](03-campaign-structure.md), [2.4](03-campaign-structure.md), [2.6](03-campaign-structure.md)) |
 | Brand queries deserve their own control | Search brand campaign, plus a brand exclusion on Performance Max | [M] ([05, 2.7](05-audiences.md)) |
 
 **Shop S5: one Performance Max campaign with the feed; no Standard Shopping at launch [I]**, because a second campaign on the same products creates the overlap Google advises avoiding and splits the 69 purchases a week.
 
-**S6. How many campaigns, by budget tier?** The platform gives no number of campaigns per account (why: [03, 2.14](03-campaign-structure.md), [M] silence), so tiers come from the 50-a-week figure ([04, 2.1](04-bidding-budget.md), [M]): a value-bid campaign needs 50 × $30 = $1,500 a week, or $1,500 × 30.4 ÷ 7 = $6,514 a month [I].
+Sources: F9, F116–F125
+
+**S6. How many campaigns, by budget tier?** The platform gives no number of campaigns per account (why: [03, 2.14](03-campaign-structure.md), our reading from silence, [I]), so tiers come from the 50-a-week figure for Target ROAS ([04, 2.1](04-bidding-budget.md), [M]): a Target ROAS campaign needs 50 × $30 = $1,500 a week, or $1,500 × 30.4 ÷ 7 = $6,514 a month [I].
 
 | Monthly budget | Structure | Why |
 |---|---|---|
@@ -207,6 +225,8 @@ Tree S is for a business that sells products online and has a product feed. It i
 | Above about $13,000 | Two or more value-bid campaigns, each above 50 a week, split by margin or product family, plus brand Search | Each campaign is a learning unit [I] ([03, 2.14](03-campaign-structure.md)) |
 
 **Shop S6: tier 2, one campaign; four asset groups by product family (400 ÷ 4 = 100 products each), no product in two groups [I].** Different product sets avoid listing group overlap, and each group may hold up to 1,000 listing groups (why: [03, 2.4](03-campaign-structure.md), [M]).
+
+Sources: F46, F126–F129
 
 **S7. Budget and targets.**
 
@@ -218,7 +238,11 @@ Tree S is for a business that sells products online and has a product feed. It i
 | Change steps | At most about 15% a week: $296 to $340 | Pages differ (20%; 5 to 10%, 15% a week); the overlap is [I] ([04, 2.11](04-bidding-budget.md)) |
 | Sale days | 3 × expected spend (2 × without history); seasonality adjustment at least 2 business days ahead, only for events shorter than the page's limit (7 days on most pages, 14 on one) | [M] ([04, 2.7](04-bidding-budget.md), [2.8](04-bidding-budget.md), [12, 2.7](12-playbooks.md)) |
 
-**S8. Creative.** Performance Max asset groups need at least 7 images including one 1200 × 1200, or 4 or more unique images on another page; use the higher number (why: [03, 2.4](03-campaign-structure.md), [M], pages differ). A campaign can include up to 20 images [M] ([12, 2.3](12-playbooks.md)). Add video: Google reports an average 12% conversion uplift with at least one video, its own average, not a promise [M] ([07, 2.10](07-catalog-commerce.md)). Wait about 2 to 3 weeks before reading Ad strength; upload new assets at least 3 days before a sale [M] ([03, 2.4](03-campaign-structure.md)). Module [06](06-creative.md) covers asset quality. **Shop S8: 8 images, 2 logos, 3 videos in 3 shapes (horizontal, vertical, square) [I]**, because the horizontal-vertical-square mix is Google's own suggestion [M] ([07, 2.10](07-catalog-commerce.md)).
+Sources: F48, F77, F130–F141
+
+**S8. Creative.** Performance Max asset groups need at least 7 images including one 1200 × 1200, or 4 or more unique images on another page; use the higher number (why: [03, 2.4](03-campaign-structure.md), [M], pages differ). An asset group can include up to 20 images on one page (others say 15) [M] ([12, 2.3](12-playbooks.md)). Add video: Google reports an average 12% conversion uplift with at least one video, its own average, not a promise [M] ([07, 2.10](07-catalog-commerce.md)). Wait about 2 to 3 weeks before reading Ad strength; upload new assets at least 3 days before a sale [M] ([03, 2.4](03-campaign-structure.md)). Module [06](06-creative.md) covers asset quality. **Shop S8: 8 images, 2 logos, 3 videos in 3 shapes (horizontal, vertical, square) [I]**, because the horizontal-vertical-square mix is Google's own suggestion [M] ([07, 2.10](07-catalog-commerce.md)).
+
+Sources: F142–F149
 
 **S9. Audiences and exclusions.**
 
@@ -230,6 +254,8 @@ Tree S is for a business that sells products online and has a product feed. It i
 | Irrelevant queries | Negative keyword list (up to 10,000 per campaign); account-level negatives block other campaigns too | [M] ([03, 2.3](03-campaign-structure.md), [07, 2.10](07-catalog-commerce.md)) |
 
 **Shop S9: signal = site visitors and the first purchaser list; New Customer Acquisition off for 8 weeks, then review; starter negatives (free, used, DIY, jobs) [I].**
+
+Sources: F150–F158
 
 **S10. Measurement checks before launch.** All must pass; each is read in the account.
 
@@ -250,6 +276,8 @@ Tree S is for a business that sells products online and has a product feed. It i
 - a purchaser list reaches 1,000 (S9);
 - Google publishes a campaign count or consolidation rule (03, 2.14).
 
+Sources: F80, F159–F169
+
 ### 2.3 Tree L: Leads
 
 Tree L is for a business where a person leaves contact details or calls, and the sale happens later outside Google. It is worked for Tomas's cleaning company: first-year contract value $1,800, gross margin 40% (gross profit $1,800 × 0.40 = $720); 50% of leads qualify and 20% of qualified leads sign; value per lead = 0.5 × 0.2 × $720 = $72; break-even cost per lead $72; target $30; budget $4,500 a month; a CRM and customer list exist; not a restricted or special category [I]. Launch procedure: [12, 2.2](12-playbooks.md) and [12, 2.6](12-playbooks.md).
@@ -258,8 +286,8 @@ Tree L is for a business where a person leaves contact details or calls, and the
 
 | Stage | Share | Count per 150 leads | Cost per stage at $30 per lead | Why it matters |
 |---|---|---|---|---|
-| Lead (form or call) | 100% | 150 | $30 | Raised a hand; quality varies [M] ([08, 2.1](08-leads.md)) |
-| Qualified lead | 50% | 75 | $30 ÷ 0.5 = $60 | Your team judged it worth pursuing [M] ([08, 2.1](08-leads.md)) |
+| Lead (form or call) | 100% | 150 | $30 | Raised a hand; quality varies [I] ([08, 2.1](08-leads.md)) |
+| Qualified lead | 50% | 75 | $30 ÷ 0.5 = $60 | Your team judged it worth pursuing [I] ([08, 2.1](08-leads.md)) |
 | Signed contract | 50% × 20% = 10% | 15 | $30 ÷ 0.10 = $300 | The business outcome; gross profit $720 each |
 
 **Cleaning L1: value per lead $72; at $30 per lead the month returns 150 × $72 = $10,800 of expected gross profit for $4,500 of spend, a surplus of $6,300 [I].** Rule: value per lead = qualify rate × sign rate × gross profit per customer (formula [I], see [00-foundations, 2.7](00-foundations.md) for the same logic on sales). A target above break-even is what leaves profit.
@@ -272,7 +300,9 @@ Tree L is for a business where a person leaves contact details or calls, and the
 | Lead form asset | You want the form inside the ad | Search or Performance Max with a Leads goal and a conversion-based strategy toward a Google lead form goal; only one lead form asset per account; leads stored 60 days, CSV covers 30; webhook for near-real-time delivery | [M] ([08, 2.2](08-leads.md), [2.3](08-leads.md)) |
 | Phone call | The sale is closed by phone | Call assets with call reporting on; see 2.5 | [M] ([08, 2.7](08-leads.md)) |
 
-**Cleaning L2: website form with a hidden GCLID field, plus call assets (2.5) [I]. The lead form asset is not used at launch: it is allowed only once per account, needs its own delivery route (webhook) and a form approval, and adds a second capture path before the first is verified [I].** Revisit it as an experiment after week 8 ([12, 2.9](12-playbooks.md)).
+**Cleaning L2: website form with a hidden GCLID field, plus call assets (2.5) [I]. The lead form asset is not used at launch: it is allowed only once per account, needs its own delivery route (a CRM webhook, email notifications or download) and terms-of-service acceptance before the first form goes live (some edits then trigger a policy review), and adds a second capture path before the first is verified [I].** Revisit it as an experiment after week 8 [I] ([12, 2.9](12-playbooks.md)).
+
+Sources: F16, F94, F170–F181
 
 **L3. How do outcomes return to Google?**
 
@@ -282,9 +312,11 @@ Tree L is for a business where a person leaves contact details or calls, and the
 | GCLID stored with the lead, no hashed data | GCLID offline conversion import; one method per action, not both | [M] ([12, 2.6](12-playbooks.md)) |
 | Sales cycle longer than 90 days | Upload an earlier stage (qualified lead) | A GCLID is kept for 90 days only [M] ([12, 2.6](12-playbooks.md), [08, 2.5](08-leads.md)) |
 | Uploads | Daily, through Data Manager (since 15 June 2026 uploads no longer run through the Google Ads API) | [M] ([12, 2.6](12-playbooks.md), [08, 2.5](08-leads.md)) |
-| New outcome actions | Create as secondary for the first 2 to 3 weeks, then promote ([08, 2.4](08-leads.md)); lower-funnel actions in the wrong category are recategorized and tracked 2 to 3 conversion cycles before bidding uses them ([08, 2.1](08-leads.md)) | [M] ([08, 2.1](08-leads.md), [2.4](08-leads.md)) |
+| New outcome actions | Create as secondary for the first 2 to 3 weeks (Google's advice for the new enhanced conversions for leads action), then promote after the longer of 1 to 3 conversion cycles or 4 weeks, pages differ ([08, 2.4](08-leads.md)); lower-funnel actions in the wrong category are recategorized and tracked 2 to 3 conversion cycles before bidding uses them ([08, 2.1](08-leads.md)) | [M] ([08, 2.1](08-leads.md), [2.4](08-leads.md)) |
 
 **Cleaning L3: enhanced conversions for leads on; three actions in the account: Lead (primary, from the tag), Qualified lead (secondary, uploaded when sales marks it) and Signed contract (secondary, uploaded when signed) [I].** Signed contracts take about 21 days from lead (invented), well inside 90. A 90% valid-row grade ("Excellent") is the upload quality bar (why: [02, 2.18](02-signals.md), [M]).
+
+Sources: F182–F198
 
 **L4. Which goal and bid strategy?**
 
@@ -295,7 +327,9 @@ Tree L is for a business where a person leaves contact details or calls, and the
 | Moving to qualified leads | Recategorize if needed, mark primary but do not yet use for bid optimization, track at least 2 to 3 conversion cycles, then switch and raise the CPA target to match (30 ÷ 0.5 = $60 [I]) | Google's published procedure; it may hurt performance temporarily [M] ([08, 2.1](08-leads.md)) |
 | Both lead and qualified lead primary in bidding | Do not | Avoid goals from several Lead Journey Mapping stages [M] ([08, 2.1](08-leads.md)) |
 
-**Cleaning L4: weeks 1 to 8 on Maximize conversions for Lead; then a new campaign with Target CPA on Qualified lead, started after 2 to 3 cycles and at least 15 qualified in the last 30 days, with the target at lead cost ÷ 0.5 [I].** Google's pages give two routes here: switch the goal on the live campaign after tracking 2 to 3 cycles ([08, 2.1](08-leads.md)) [M], or start a new campaign with the new goal, because changing the goal of a live campaign causes the biggest reset of learning ([04, 2.5](04-bidding-budget.md)) [M]. We take the new-campaign route [I]: the old campaign stays on Lead until the new one has left learning, then is paused; the project in 2.10 follows this route. The worked pitfall is in the platform's own example: leaving a $30 target on a stage one fifth as frequent asks for a result five times cheaper than is realistic (why: [08, 2.1](08-leads.md), [I] arithmetic on [M]).
+**Cleaning L4: weeks 1 to 8 on Maximize conversions for Lead; then a new campaign with Target CPA on Qualified lead, started after 2 to 3 cycles and at least 15 qualified in the last 30 days, with the target at lead cost ÷ 0.5 [I].** Google's pages give two routes here: switch the goal on the live campaign after tracking 2 to 3 cycles ([08, 2.1](08-leads.md)) [M], or start a new campaign with the new goal, because changing the goal of a live campaign causes the biggest reset of learning ([04, 2.5](04-bidding-budget.md)) [M]. We take the new-campaign route [I]: the old campaign stays on Lead until the new one has left learning, then is paused; the project in 2.10 follows this route. The pitfall, our example [I]: leaving a $30 target on a stage one fifth as frequent asks for a result five times cheaper than is realistic (why: [08, 2.1](08-leads.md), [I] arithmetic on [M]).
+
+Sources: F115, F197, F199–F209
 
 **L5. Automated or manual?**
 
@@ -303,10 +337,12 @@ Tree L is for a business where a person leaves contact details or calls, and the
 |---|---|---|
 | Default Search build | Broad match with Smart Bidding; no match-type buckets | 62% of Smart Bidding advertisers use broad match as primary; splitting by match type adds little [M], mechanism [I] ([12, 2.2](12-playbooks.md), [05, 2.2](05-audiences.md)) |
 | Need to steer queries | Negative keywords and, for brand traffic, brand lists | [M] ([05, 2.3](05-audiences.md), [2.7](05-audiences.md)) |
-| Performance Max for leads | A later test, not the start | No page gives a lead-specific Performance Max setup (why: [08, 2.9](08-leads.md), [M] silence); no keyword control; no portfolio strategies (why: [03, 2.3](03-campaign-structure.md), [04, 2.7](04-bidding-budget.md), [M]) |
-| Pay-per-lead Performance Max | Only for US businesses with a verified Business Profile in an eligible category; a lead cannot be redefined as a form fill | [M] ([03, 2.5](03-campaign-structure.md)) |
+| Performance Max for leads | A later test, not the start | Pages list lead goals for Performance Max (Contact, Submit lead form, Book appointment, Sign-up, Request Quote, Qualified lead, Converted lead) and allow lead forms there; that no page gives a full lead-specific setup is our reading from silence [I] (why: [08, 2.9](08-leads.md), [M]); keywordless targeting, not manual keywords; no portfolio strategies (why: [03, 2.3](03-campaign-structure.md), [04, 2.7](04-bidding-budget.md), [M]) |
+| Pay-per-lead Performance Max | Only for US businesses with a verified Business Profile in an eligible category; a lead cannot be redefined as a form fill (our reading, [I]) | [M] ([03, 2.5](03-campaign-structure.md)) |
 
-**Cleaning L5: one Search campaign, broad match plus Smart Bidding [I].** Pay-per-lead is not chosen because the lead definition is fixed to calls and messages and our form leads would not count (why: [03, 2.5](03-campaign-structure.md), [M]).
+**Cleaning L5: one Search campaign, broad match plus Smart Bidding [I].** Pay-per-lead is not chosen because it requires phone calls as a primary conversion goal and pays for valid leads such as phone calls and messages, and our form leads are not named among them (our reading, [I]) (why: [03, 2.5](03-campaign-structure.md), [M]).
+
+Sources: F11–F13, F16, F210–F221
 
 **L6. How many campaigns and ad groups, by budget tier?** Using the 15-in-30-days bar and the 30-a-month-per-ad-group guidance ([04, 2.5](04-bidding-budget.md), [2.2](04-bidding-budget.md), [M]); the tiers are [I].
 
@@ -319,6 +355,8 @@ Tree L is for a business where a person leaves contact details or calls, and the
 
 **Cleaning L6: 150 leads a month would allow 5 ad groups; we run 3 (recurring cleaning, cleaning service prices, maid service), about 50 leads each, because the daily budget multiple is under 5 and fewer units learn faster [I].** When the event becomes qualified lead (75 a month), the same arithmetic allows 75 ÷ 30 = 2.5, so merge to 2 ad groups at that switch.
 
+Sources: F42, F75, F222
+
 **L7. Budget and targets.**
 
 | Item | Value and arithmetic | Why |
@@ -327,10 +365,14 @@ Tree L is for a business where a person leaves contact details or calls, and the
 | Limits | $296 on one day; $4,499 a month | [M] ([04, 2.11](04-bidding-budget.md)) |
 | Multiple | $148 ÷ $30 = 4.9× | The 10× bar fails; accepted knowingly (T0.4) |
 | Floor | At or above $100 a day for Maximize conversions | [M] ([04, 2.2](04-bidding-budget.md)) |
-| First target | From 30 days of history: if observed cost per lead is $34, first Target CPA $38 (12% above, our choice; no percentage is published) | [I] on [M] ([04, 2.5](04-bidding-budget.md)) |
+| First target | From 30 days of history: if observed cost per lead is $34, first Target CPA $38 (12% above, our choice; pages give other figures for other settings: 20% above observed CPA for in-app events, within 15% of actual historical performance when adjusting a target) | [I] on [M] ([04, 2.5](04-bidding-budget.md)) |
 | Change steps | At most about 15% a week, so $148 to $170 | [I] ([04, 2.11](04-bidding-budget.md)) |
 
+Sources: F36, F60, F130, F200, F224–F228
+
 **L8. Creative and landing page.** Every ad group should have at least one responsive search ad (one page says it is required only when text ads are selected), each with its own unique final URL, an ad will not serve in an ad group with no keywords, and headlines are limited to 30 characters with 3 to 15 used and 11 or more recommended (why: [12, 2.2](12-playbooks.md), [03, 2.2](03-campaign-structure.md), [M]). Add a call asset (2.5) and qualifying questions or checks at capture: reCAPTCHA, server-side validation (why: [12, 2.2](12-playbooks.md), [M]). **Cleaning L8: 12 headlines per ad group; the form asks postcode and cleaning frequency so the 50% that qualify can be told apart [I].** Module [06](06-creative.md) covers assets.
+
+Sources: F229–F234
 
 **L9. Audiences and exclusions.**
 
@@ -338,9 +380,11 @@ Tree L is for a business where a person leaves contact details or calls, and the
 |---|---|---|
 | Existing customers | Upload the customer list (at least 100 records; processing up to 48 hours) and use it as Observation or Exclusion; Exclusion is available to accounts with good policy and payment history | [M] ([05, 2.10](05-audiences.md)) |
 | Search audiences for a new campaign | Observation, not Targeting | Google advises it for new Search campaigns to avoid restricting reach [M] ([05, 2.8](05-audiences.md)) |
-| Negatives | Starter list from non-buyers (jobs, free, DIY, training, commercial) grown weekly from the search terms report | [M] mechanism, list [I] ([12, 2.2](12-playbooks.md), [2.8](12-playbooks.md)) |
+| Negatives | Starter list from non-buyers (jobs, free, DIY, training, commercial) grown weekly from the search terms report | [M] mechanism, list and weekly pace [I] ([12, 2.2](12-playbooks.md), [2.8](12-playbooks.md)) |
 | Location | A service area, not a tiny radius | Very small targets cause intermittent delivery [M] ([03, 2.1](03-campaign-structure.md)) |
 | Schedule | Call assets only when phones are answered | [M] ([08, 2.7](08-leads.md)) |
+
+Sources: F235–F246
 
 **L10. Measurement checks before launch.**
 
@@ -349,9 +393,9 @@ Tree L is for a business where a person leaves contact details or calls, and the
 | 1 | Test lead through the form | One Lead conversion, correct category, Recording | [M] ([02, 2.18](02-signals.md)) |
 | 2 | GCLID reaches the CRM | The CRM record shows the click ID or hashed email | [M] ([08, 2.5](08-leads.md)) |
 | 3 | Dummy outcome upload | A Qualified lead upload row is accepted and shows in secondary conversions within the documented delay | Wait 4 hours after creating the action before the first upload [M] ([08, 2.5](08-leads.md)) |
-| 4 | Enhanced conversions for leads diagnostics | No red items after 72 hours | [M] ([12, 2.1](12-playbooks.md)) |
+| 4 | Enhanced conversions for leads diagnostics | No red items after 72 hours (what counts as red is our check, [I]) | [M] ([12, 2.1](12-playbooks.md)) |
 | 5 | Lead handling | Email or webhook alert to sales within minutes, a phone owner named | Speed matters because a lead is worth $72 only if contacted [I] |
-| 6 | Call tracking | With call reporting on, test calls placed from a call asset or call-only ad on a Google forwarding number appear as Calls from ads (2.5); the pages give a minimum call length you set but no value, so the 3 calls of 90 seconds are our test design [I] | [M] ([08, 2.7](08-leads.md)) |
+| 6 | Call tracking | With call reporting on, test calls placed from a call asset or call-only ad on a Google forwarding number appear as Calls from ads (2.5); the pages give a minimum call length you set but no value (our reading of the silence, [I]), so the 3 calls of 90 seconds are our test design [I] | [M] ([08, 2.7](08-leads.md)) |
 
 **Revisit this tree if...**
 - cost per lead passes $72 for 3 conversion cycles, or the qualify rate drifts under 35% (the break-even moves: 0.35 × 0.2 × $720 = $50.40);
@@ -360,6 +404,8 @@ Tree L is for a business where a person leaves contact details or calls, and the
 - the business becomes eligible for pay-per-lead (L5);
 - the lead form asset test beats the website form by more than the noise at 30+ leads each (2.8);
 - Google publishes a lead-specific Performance Max setup or a Search minimum for Target CPA.
+
+Sources: F166, F168, F179, F247–F256
 
 ### 2.4 Tree A: App promotion
 
@@ -370,11 +416,13 @@ Tree A is for a business whose product is a mobile app. It is worked for Ines's 
 | Condition | Choice | Why |
 |---|---|---|
 | App published, payment method linked, admin access | Required before creating the campaign | [M] ([09, 2.2](09-app.md)) |
-| Measurement route | Firebase or a Google-approved AAP; advertisers on an AAP should use Google Analytics as a complement | [M] ([12, 2.5](12-playbooks.md)) |
+| Measurement route | Firebase or a Google-approved AAP; advertisers on an AAP should use Google Analytics as a complement (module 12's reading, [I]) | [M] ([12, 2.5](12-playbooks.md)) |
 | Value bidding wanted later | Target ROAS in App campaigns needs the Google Analytics for Firebase SDK | [M] ([09, 2.3](09-app.md), [2.5](09-app.md)); one advisor answer says an integrated partner may suffice [A], unconfirmed |
 | iOS | ATT prompt before first_open; SKAdNetwork conversion value schema; on-device measurement | [M] ([09, 2.7](09-app.md)) |
 
 **Fitness A1: keep the partner as the main measurement source and also install the Firebase SDK (version 6.32.2 or newer) so that value bidding stays possible [I].**
+
+Sources: F257–F266
 
 **A2. Which subtype?**
 
@@ -386,11 +434,13 @@ Tree A is for a business whose product is a mobile app. It is worked for Ines's 
 
 **Fitness A2: ACi, one per operating system; ACe is out until 50,000 installs (20,000 now) [I].** The type cannot be changed after launch; a different goal is a new campaign (why: [09, 2.2](09-app.md), [M]).
 
+Sources: F1, F267–F273
+
 **A3. Which event, goal and bid strategy?**
 
 | Condition | Choice | Why |
 |---|---|---|
-| The action is done by at least 10 different users a day | Eligible for tCPA | Below that it is not usable [M] ([09, 2.3](09-app.md)) |
+| The action is done by at least 10 different users a day | Usable for App campaign optimization | Below that it is not usable [M] ([09, 2.3](09-app.md)) |
 | Event delay under 7 days | Prefer it for bidding | [M] ([04, 2.1](04-bidding-budget.md)) |
 | More than one candidate action | Pick one | Selecting several for tCPA is not recommended [M] ([04, 2.3](04-bidding-budget.md)) |
 | Target ROAS | At least 10 conversions every day or 300 in 30 days, and Firebase | [M] ([04, 2.4](04-bidding-budget.md), [09, 2.3](09-app.md)) |
@@ -400,28 +450,36 @@ The pages disagree on tCPA in App campaigns: one lists it for installs and engag
 
 **Fitness A3: goal = in-app actions, event = trial start (41 a day), strategy = target cost per action [I].** Paid subscription (14.4 a day, delay at least 7 days) stays secondary; it is read as the outcome check (35% of trials). Trial start also fits better with iOS reporting limits: SKAdNetwork reports are aggregated, delayed and limited to 64 conversion values (why: [09, 2.7](09-app.md), [M]); that an early event fits the windows better than a day-7 event is our reasoning, because the windows are not stated [I].
 
+Sources: F28, F47, F262, F274–F284
+
 **A4. Measurement per operating system.**
 
 | Item | Android | iOS | Why |
 |---|---|---|---|
 | Install attribution | AAP and Firebase | SKAdNetwork, on-device measurement, modeled conversions | [M] ([09, 2.7](09-app.md)) |
 | On-device measurement | n/a | Implement both variants (first-party data and event data); inactive in the EEA, UK and Switzerland | [M] ([09, 2.7](09-app.md)) |
-| Campaign count | Not limited on the pages | At most 8 install campaigns per iOS app without on-device event data (a recommendation, not a hard limit) | [M] ([09, 2.7](09-app.md)) |
-| Web clicks | n/a | gbraid (iOS 14.5 and later clicks) and wbraid (web) are used where the GCLID is not sent; auto-tagging on | [M] ([09, 2.7](09-app.md)) |
+| Campaign count | Not limited on the pages (our reading of silence, [I]) | At most 8 install campaigns per iOS app without on-device event data (a recommendation, not a hard limit) | [M] ([09, 2.7](09-app.md)) |
+| Web clicks | n/a | gbraid (iOS 14.5 and later clicks) and wbraid (iOS conversions) are used where the GCLID is not sent; auto-tagging on | [M] ([09, 2.7](09-app.md)) |
 
 **Fitness A4: both partner and Firebase live; trial start mapped to its own SKAdNetwork conversion value; on-device measurement with event data implemented; at most 3 iOS install campaigns planned [I].**
 
+Sources: F266, F285–F299
+
 **A5. Split by operating system?** Separate campaigns carry the operating system in the name; picking the wrong operating system in an engagement campaign causes no error but ads may not serve (why: [09, 2.2](09-app.md) and [2.1](09-app.md), [M]). **Fitness A5: one campaign for iOS, one for Android [I]**, because reporting, SKAdNetwork limits and cost per trial differ by system and budget is easier to move between two than within one.
+
+Sources: F300
 
 **A6. How many campaigns, by volume?** Using the 10-a-day bar and 100 conversions before changing bids ([09, 2.3](09-app.md), [M]); tiers are [I].
 
 | Trials per day (all campaigns) | Structure | Why |
 |---|---|---|
-| Under 10 | One campaign; consider an earlier event such as registration, or the install goal at 50 × target CPI | Below 10 a day tCPA is unusable [M] ([09, 2.3](09-app.md)) |
-| 10 to 40 | One campaign per operating system | Each OS needs its own 10 |
+| Under 10 | One campaign; consider an earlier event such as registration, or the install goal (daily budget at least 50 × target CPI) | Below 10 a day the in-app action is not usable for App campaign optimization [M] ([09, 2.3](09-app.md)) |
+| 10 to 40 | One campaign per operating system | Each OS needs its own 10 [I] |
 | Above 40 | Add one test campaign per OS (for Video Testing or a second event) | Video Testing works only for App campaigns for installs (ACi) [M] ([12, 2.9](12-playbooks.md)); the 40 threshold, one test campaign per OS and the need for volume are our rule, the pages give no figure [I] |
 
 **Fitness A6: 41 trials a day sits at the edge of the 10 to 40 tier; two campaigns at launch, and a test campaign per OS only once volume holds above 40 (week 9 at the earliest) [I].** At 60/40: iOS 25 a day, Android 16, each above 10. Concurrent campaigns in the same location compete with each other, so a test campaign must not target the same people and place as a campaign under test (why: [09, 2.1](09-app.md), [M]).
+
+Sources: F56, F274, F302–F306
 
 **A7. Budget and targets.**
 
@@ -431,12 +489,16 @@ The pages disagree on tCPA in App campaigns: one lists it for installs and engag
 | Split | iOS 60% = $296, Android 40% = $197 | Start by install share [I] |
 | Multiples | $296 ÷ $12 = 24.7×; $197 ÷ $12 = 16.4× | Above 10× the target CPA for in-app actions (one page says 10 to 15×) [M] ([09, 2.3](09-app.md)) |
 | Day-one target | $14 (17% above $12), from $13.50 average on other paid sources (invented) | A relaxed first target [I] ([09, 2.3](09-app.md)) |
-| Lowering the target | After at least 100 conversions; steps up to 20% of the target; wait 1 to 2 conversion cycles or 14 days | [M] ([09, 2.3](09-app.md)) |
+| Lowering the target | After at least 100 conversions; steps up to 20% of the target (our reading, [I]); wait 1 to 2 conversion cycles or 14 days | [M] ([09, 2.3](09-app.md)) |
 | Budget steps | About 15% a week [I] | [M] pages differ: 20% is the page's bid-change limit and an experiment guide says budget changes over 20% trigger new learning; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md)) |
 
 **Fitness A7: tCPA $14 in both campaigns, budgets $296 and $197, first review at day 14 and at least 100 conversions [I].** At $12 the value is $21 and the return per trial is $21 ÷ $12 = 1.75 (175%); at $14 it is 1.50 (150%) [I].
 
+Sources: F36, F54, F77, F135, F307
+
 **A8. Creative.** An ad group needs at least 2 headline ideas and 1 description idea; Google recommends up to 5 of each, and as many unique assets as you can (why: [09, 2.2](09-app.md), [M]). Video Testing works only for ACi and the campaign cannot already be in another experiment (why: [12, 2.9](12-playbooks.md), [M]). **Fitness A8: 5 headlines, 5 descriptions, 6 images, 3 videos per campaign, none with logos or buttons laid over images [I]**, per [09, 2.2](09-app.md) ([M], layout advice). Module [06](06-creative.md) covers assets.
+
+Sources: F304, F309–F312
 
 **A9. Audiences and exclusions.**
 
@@ -445,7 +507,9 @@ The pages disagree on tCPA in App campaigns: one lists it for installs and engag
 | Existing subscribers in install campaigns | Exclude using an AAP or Firebase segment or a Customer Match list | Supported exclusion lists for ACi; campaign level only, never account level [M] ([09, 2.1](09-app.md), [12, 2.5](12-playbooks.md)) |
 | Languages and locations | Only languages your ads are written in; avoid over-restricting | Google does not translate ads [M] ([09, 2.2](09-app.md)) |
 | Ad scheduling | Not available | [M] ([09, 2.1](09-app.md)) |
-| Geographic changes while learning | Avoid before 100 conversions | [M] ([09, 2.2](09-app.md)) |
+| Geographic changes while learning | Avoid major geographic changes before 100 conversions | [M] ([09, 2.2](09-app.md)) |
+
+Sources: F313–F320
 
 **A10. Measurement checks before launch.**
 
@@ -453,10 +517,10 @@ The pages disagree on tCPA in App campaigns: one lists it for installs and engag
 |---|---|---|---|
 | 1 | Test install and trial on Android and iOS devices | first_open and trial start appear in the partner and in Google Ads | first_open: [M] ([09, 2.4](09-app.md)); trial start is our own check [I] |
 | 2 | Event counting | Trial start counts once per user; paid subscription is secondary | [I] on [M] ([09, 2.2](09-app.md)) |
-| 3 | Primary set | Only trial start primary in the campaign's goals | [M] ([02, 2.1](02-signals.md)) |
+| 3 | Primary set | Only trial start primary in the campaign's goals | [I] on [M] ([02, 2.1](02-signals.md)) |
 | 4 | iOS schema | Conversion value schema saved; the ATT prompt is shown before first_open | [M] ([09, 2.7](09-app.md)) |
 | 5 | Deep link (if used) | Validated in the Deep link validator | [M] ([12, 2.5](12-playbooks.md)) |
-| 6 | Learning expectation | No change before day 14 and 100 conversions | [M] ([09, 2.3](09-app.md), [12, 2.7](12-playbooks.md)) |
+| 6 | Learning expectation | No change before 100 conversions; allow 1 to 2 conversion cycles or 14 days before evaluating | [M] ([09, 2.3](09-app.md), [12, 2.7](12-playbooks.md)) |
 
 **Revisit this tree if...**
 - trials a day fall under 10 in either campaign (A3, A6);
@@ -465,6 +529,8 @@ The pages disagree on tCPA in App campaigns: one lists it for installs and engag
 - iOS campaigns exceed 8 or on-device event data is not available (A4);
 - the partner stops supporting Google Ads postbacks or Google changes SKAdNetwork support (09, 2.7);
 - cost per trial passes $21 for 3 conversion cycles.
+
+Sources: F31, F264, F307, F321–F327
 
 ### 2.5 Calls and messages as the conversion
 
@@ -478,16 +544,20 @@ A short tree, used inside Tree S or Tree L. It answers: when should a call or a 
 | Shop | Rarely | Do not make calls primary. If you show a number, track calls from ads as secondary so they appear in All conversions without steering bidding | Primary actions steer bidding; more than one primary stage is discouraged [M] ([02, 2.1](02-signals.md)) |
 | App | No | Skip | Not an app route [I] |
 
+Sources: F31, F207, F324
+
 **C2. Which route counts the call?**
 
 | Route | What it counts | Needs | What it cannot do |
 |---|---|---|---|
 | Calls from ads | Calls placed from the call button of a call ad or call asset | A call asset or call-only ad on a Google forwarding number; call reporting on at account level | Not available on Display call assets; manual dialing on a desktop or tablet counts only in All conversions and cannot be used for bidding [M] ([08, 2.7](08-leads.md), [2.8](08-leads.md)) |
-| Calls to a number on your site | A visitor who clicked your Search ad, landed, then called the number shown | Google tag plus a phone snippet; exact number match with the page; verified domain; counted for up to 60 days after the click | Only Search ad clicks; other sources need your own tracking [M] ([08, 2.7](08-leads.md)) |
+| Calls to a number on your site | A visitor who clicked your Search ad, landed, then called the number shown | Google tag plus a phone snippet; exact number match with the page; counted for up to 60 days after the click | Only Search ad clicks; other sources need your own tracking [M] ([08, 2.7](08-leads.md)) |
 | Clicks on a number on a mobile site | The tap, not the call | Tag and an on-click snippet | It cannot tell whether anyone answered [M] ([08, 2.7](08-leads.md)) |
 | Imported call conversions | Outcomes of calls your own system tracked | Caller number and start time; calls match only if forwarding numbers were on and the call came from click-to-call or call-only ads | Manually dialed calls to the number in the ad are not counted [M] ([08, 2.7](08-leads.md)) |
 
 Phone systems that play a menu or recording before the call is answered ("early media") are incompatible with call tracking and can cause missed calls to be reported (why: [08, 2.7](08-leads.md), [M]).
+
+Sources: F255, F328–F344
 
 **C3. What makes a call count?**
 
@@ -497,15 +567,19 @@ Phone systems that play a menu or recording before the call is answered ("early 
 | Recording is off or unavailable | The call counts if it lasts at least the minimum duration you set | Conversions fall back to call duration [M] ([08, 2.8](08-leads.md)) |
 | Choosing the minimum length | Your own judgement; no page says what length is best | [M] silence ([08, section 5](08-leads.md)); choice [I] |
 
-**C4. How is the call action set up for bidding?** Set Calls from ads as the primary conversion action for the campaign so call conversions are tracked (why: [08, 2.7](08-leads.md), [M]); after call reporting is on, new calls count under the default "Calls from ads" action and appear in the Conversions column automatically (why: [08, 2.8](08-leads.md), [M]). If several actions track the same calls, include only one in Conversions (why: [08, 2.1](08-leads.md), [M]). Turning call reporting off stops the tracking and can affect Smart Bidding (why: [08, 2.8](08-leads.md), [M]). A call lead is one stage with the form lead, so the two can both be primary at the "lead" stage without mixing funnel stages [I] (the platform warns against mixing stages, not against two routes to the same stage, [08, 2.1](08-leads.md)).
+Sources: F345–F353
+
+**C4. How is the call action set up for bidding?** Set Calls from ads as the primary conversion action for the campaign so call conversions are tracked (why: [08, 2.7](08-leads.md), [M]); after call reporting is on, new calls count under the default "Calls from ads" action and appear in the Conversions column automatically (why: [08, 2.8](08-leads.md), [M]). If several actions track the same calls, include only one in Conversions (why: [08, 2.1](08-leads.md), [M]). Turning call reporting off stops the tracking and can affect Smart Bidding (why: [08, 2.8](08-leads.md), [M]). A call lead is one stage with the form lead, so the two can both be primary at the "lead" stage without mixing funnel stages [I] (the platform warns against mixing stages, not against two routes to the same stage, our reading [I], [08, 2.1](08-leads.md)).
+
+Sources: F207, F254, F354–F357
 
 **C5. What can you not optimise, and what do you do about it?**
 
 | You cannot | Because | Do instead |
 |---|---|---|
-| See that a call became a sale | Google sees the call, not your contract | Record the caller number and start time in the CRM and upload them as an imported call conversion so Google matches them to the calls it tracked [M] ([08, 2.7](08-leads.md)); uploading the outcome (qualified or signed) is our design, the cited lines do not say it [I] |
+| See that a call became a sale | Google sees the call, not your contract [I] | Record the caller number and start time in the CRM and upload them as an imported call conversion so Google matches them to the calls it tracked [M] ([08, 2.7](08-leads.md)); uploading the outcome (qualified or signed) is our design, the cited lines do not say it [I] |
 | Judge quality outside recording markets | The AI qualification is limited to US or Canada calls | Use a minimum duration and the CRM outcome [M] ([08, 2.8](08-leads.md)) |
-| Count on pay-per-lead for form leads | The lead is fixed to calls and messages there | Keep forms in Search [M] ([03, 2.5](03-campaign-structure.md)) |
+| Count on pay-per-lead for form leads | The pages name phone calls and messages as paid leads (such as) and list submitted lead forms only as a biddable conversion action, so a paid form lead is not confirmed (our reading, [I]) | Keep forms in Search (our advice, [I]) [M] ([03, 2.5](03-campaign-structure.md)) |
 | Bid on messages as sales | Messages are a communication lead; the sale is later | Treat a message as a lead and upload the outcome [I] on [M] ([08, 2.2](08-leads.md): message leads are a biddable communication conversion) |
 
 **Cleaning C-decisions: use Calls from ads on a call asset (scheduled to the hours phones are answered) and the website-number route; set the minimum call duration to 60 seconds, because a booking enquiry takes longer than a misdial or a wrong number [I] (no platform guidance exists, section 5 of module 08); record the caller number and start time in the CRM so call outcomes can be uploaded; use AI qualification if both numbers are in the United States or Canada, otherwise duration alone (why: [08, 2.8](08-leads.md), [M]).** Weeks 1 to 8: form leads and calls are both "Lead" stage actions and both primary; at the switch to qualified lead, call outcomes join the same Qualified lead action by upload.
@@ -515,6 +589,8 @@ Phone systems that play a menu or recording before the call is answered ("early 
 - call recording becomes available or unavailable for the business's country or category;
 - the call asset stops matching the number on the page (calls go unreported);
 - shop phone orders pass 10% of orders, then reconsider C1 for the shop.
+
+Sources: F220, F245, F341, F343, F351, F358–F363
 
 ### 2.6 One account, several objectives
 
@@ -527,9 +603,11 @@ The three businesses are separate, but the situation is common: one owner or age
 | Different legal entities, currencies or billing | Separate accounts under a manager account | Currency and time zone are account properties; a campaign can be pasted only into an account with the same currency [M] ([00, 2.1](00-foundations.md), [03, 2.14](03-campaign-structure.md)) |
 | Same brand, same currency, different objectives | One account is possible, with campaign-specific goals | Smart Bidding learns across all conversion actions reported in the Conversions column, even across goals, so the primary set is account-wide knowledge [M] ([02, 2.1](02-signals.md)) |
 | Conversion tracking spans the manager and its children | Keep it at one level | Mixed manager-level and child-level tracking is not supported [M] ([02, 2.1](02-signals.md), [12, 2.1](12-playbooks.md)) |
-| A shop platform's own connector | It links one Google Ads account only and cannot tag across a manager account | [M] ([02, 2.16](02-signals.md)) |
+| A shop platform's own connector | It links one Google Ads account only (Shopify's Google & YouTube app connects only one account of each product type) and cannot tag across a manager account (our reading, [I]) | [M] ([02, 2.16](02-signals.md)) |
 
 **Decision for the three businesses as one owner's portfolio: three accounts under one manager account [I].** The reasons are in the rows above (different margins, different currencies of value, and the shared-learning effect). The rest of this sub-section applies when objectives share an account.
+
+Sources: F30, F364–F370
 
 #### Goals: account-level or campaign-level
 
@@ -538,10 +616,12 @@ New campaigns select all account-default goals automatically; a campaign-specifi
 | Rule | Why |
 |---|---|
 | The account default holds only the main business outcome (for a mixed account, the objective with the most spend is our choice [I]; the pages give no rule) | One funnel stage per default [M] ([08, 2.1](08-leads.md)) |
-| Every campaign of another objective uses campaign-specific goals | Otherwise it silently optimises toward the default [M] ([02, 2.1](02-signals.md)) |
+| Every campaign of another objective uses campaign-specific goals | Otherwise it optimises toward the default [M] ([02, 2.1](02-signals.md)) |
 | App campaigns set conversion actions at campaign level anyway; account-default goals do not apply to them | [M] ([09, 2.1](09-app.md)) |
 | Check the Conversions column against All conversions after any goal edit | A goal not applied to a campaign shows only in All conversions [M] ([09, 2.1](09-app.md), [10, 2.4](10-measurement.md)) |
 | Do not change the goal of a live campaign; start a new campaign | The biggest reset of learning [M] ([04, 2.5](04-bidding-budget.md)) |
+
+Sources: F115, F367, F371–F378
 
 #### Overlap and priority: who serves when two campaigns could
 
@@ -549,44 +629,50 @@ New campaigns select all account-default goals automatically; a campaign-specifi
 |---|---|---|---|
 | Search exact keyword identical to the query vs Performance Max | The exact-match Search keyword is prioritised over Performance Max | Put queries you want served as Search in exact keywords, not in Performance Max themes | [M] ([03, 2.2](03-campaign-structure.md)) |
 | Search broad or phrase keyword vs Performance Max search theme | If identical, Ad Rank; if neither is identical, AI prioritisation then Ad Rank | Do not rely on keywords to hold queries; use brand controls for brand | [M] ([03, 2.4](03-campaign-structure.md)) |
-| Performance Max vs Standard Shopping on the same products | Ad Rank; Google advises avoiding overlap; campaign priority (Low, Medium, High) acts only between Shopping campaigns | One of the two per product set, split by product (inventory filter) if both are needed [I]; the pages give no such rule | [M] ([03, 2.3](03-campaign-structure.md), [2.4](03-campaign-structure.md), [2.6](03-campaign-structure.md)); the pages differ on tone, the Shopping page treats shared products as allowed |
+| Performance Max vs Standard Shopping on the same products | Ad Rank (our reading, [I]); Google advises avoiding overlap; campaign priority (Low, Medium, High) acts only between Shopping campaigns | One of the two per product set, split by product (inventory filter) if both are needed [I]; the pages give no such rule | [M] ([03, 2.3](03-campaign-structure.md), [2.4](03-campaign-structure.md), [2.6](03-campaign-structure.md)); the pages differ on tone, the Shopping page treats shared products as allowed |
 | Two Performance Max campaigns on the same products | Highest Ad Rank serves | Do not run them on the same products | [M] ([03, 2.3](03-campaign-structure.md)) |
 | Brand searches | Brand exclusions on the campaign that should not serve them; brand inclusions in the Search campaign that should | Exclusions take priority when both exist | [M] ([05, 2.7](05-audiences.md)) |
 | Two App campaigns for one app in one location | They can compete | Raise the bid and budget of the one that meets the immediate goal; do not run a second campaign in the same location as one under test | [M] ([09, 2.1](09-app.md)) |
 
-About Standard Shopping priority: the module says the priority rules are described on one page (the highest-priority campaign places the bid) while another section notes that the help pages found do not describe in detail how priority orders campaigns containing the same product (why: [03, 2.4](03-campaign-structure.md) and [2.6](03-campaign-structure.md), [M], the pages differ). We therefore avoid relying on priority and prefer product separation [I].
+About Standard Shopping priority: the module says the priority rules are described on one page (the highest-priority campaign places the bid) while another section notes that the help pages found do not describe in detail how priority orders campaigns containing the same product (our reading of silence, [I]) (why: [03, 2.4](03-campaign-structure.md) and [2.6](03-campaign-structure.md), [M], the pages differ). We therefore avoid relying on priority and prefer product separation [I].
 
 Negative keywords need one more rule. Account-level negatives block those queries in all other campaigns (why: [07, 2.10](07-catalog-commerce.md), [M]). In a mixed account, a word added to protect the shop (for example "cleaning" in "carpet cleaning") would silently block the lead campaign. **Rule: negatives are campaign-level or list-level per objective; account-level negatives only for words no campaign in the account ever wants [I].**
+
+Sources: F121, F124, F305, F379–F388
 
 #### Shared budgets and portfolio bid strategies
 
 | Item | Where allowed | Where not | Why |
 |---|---|---|---|
 | Shared budget | Search, Shopping, Display, Video | App, Performance Max, Demand Gen, Hotel (Commission), Smart Shopping; not with campaign total budgets | [M] ([04, 2.7](04-bidding-budget.md), [2.11](04-bidding-budget.md)) |
-| Portfolio bid strategy | Search and other listed types, cross-account if owned by the manager | Performance Max; Target ROAS for App installs, Shopping, Demand Gen; Promotion Mode | [M] ([04, 2.7](04-bidding-budget.md)) |
+| Portfolio bid strategy | Search, Display and Shopping campaigns, cross-account if owned by the manager | Performance Max; Target ROAS for App installs, Shopping, Demand Gen; Promotion Mode | [M] ([04, 2.7](04-bidding-budget.md)) |
 | A standard strategy on a campaign inside a shared budget | Flagged as "misconfigured" | Put all sharing campaigns in one portfolio strategy, or remove the shared budget | [M] ([04, 2.7](04-bidding-budget.md)) |
 | Experiments | Not available for campaigns on a shared budget until it is removed; such campaigns also lack the Value-Based Bidding and Performance Max Ad Strength levers | | [M] ([04, 2.7](04-bidding-budget.md), [12, 2.9](12-playbooks.md)) |
 
-Google recommends portfolio strategies with shared budgets mainly for a collection of Search campaigns, and reports about 13% more conversions on average for Search advertisers using both (Google internal data, global, January 2024 to March 2025); this is an average, not a promise (why: [03, 2.2](03-campaign-structure.md), [04, 2.7](04-bidding-budget.md), [M]). No page says how a shared budget divides spend among its campaigns day by day (why: [04, section 5](04-bidding-budget.md), [M] silence).
+Google recommends portfolio strategies with shared budgets mainly for a collection of Search campaigns, and reports about 13% more conversions on average for Search advertisers using both (Google internal data, global, January 2024 to March 2025); this is an average, not a promise (why: [03, 2.2](03-campaign-structure.md), [04, 2.7](04-bidding-budget.md), [M]). No page says how a shared budget divides spend among its campaigns day by day (why: [04, section 5](04-bidding-budget.md), our reading of silence, [I]).
 
 **Rules [I]:** (1) never share a budget or a portfolio strategy across objectives: a pool that moves money to the cheapest conversions would feed the objective with the cheapest event, not the most valuable; (2) share only among Search campaigns with the same event and a similar target; (3) a campaign in a test cell never shares. **In our three projects none shares a budget:** the shop has one Performance Max campaign, the cleaning company has one Search campaign, and App campaigns cannot use shared budgets.
 
+Sources: F218, F389–F403
+
 #### Audiences shared across objectives
 
-- Customer Match lists are uploaded once and reused; a list needs at least 100 records and, to serve, 100 active users; expect a 29% to 62% match rate; Exclusion needs good policy and payment history (why: [05, 2.10](05-audiences.md), [M]). Accounts flagged for sensitive content may be restricted from Customer Match (why: [05, 2.10](05-audiences.md), [M]).
+- Customer Match lists are uploaded and reused (our reading, [I]); a list needs at least 100 records and, to serve, 100 active users (for lists uploaded or refreshed on or after 1 February 2024); expect a 29% to 62% match rate; Customer Match needs a good policy and payment history (why: [05, 2.10](05-audiences.md), [M]). Accounts flagged for sensitive content may be restricted from Customer Match (why: [05, 2.10](05-audiences.md), [M]).
 - Use each list for one clear purpose and label it in the name: a purchasers list is a signal for Sales, an exclusion for App install and Lead campaigns.
 - Firebase audiences work in Google Ads only if the accounts are linked, and unlinking stops ad groups that target them (why: [12, 2.5](12-playbooks.md), [M]).
 - Lifecycle goals and their lists must be configured in the manager account when cross-account conversion tracking is used; the stricter size is 1,000 active members for new-customer bidding (why: [03, 2.12](03-campaign-structure.md), [M]).
 - Lead form audiences keep people 30 days by default (maximum 540); set the duration near the sales cycle (why: [08, 2.2](08-leads.md), [M]).
 
+Sources: F153, F238, F404–F412
+
 #### Budget split by marginal return
 
-Performance Max and the other automated types optimise for the next dollar, not the average (why: [07, 2.10](07-catalog-commerce.md), [M]), so the split of a fixed total should follow the next dollar too [I]. Procedure:
+Performance Max optimises for the next dollar, not the average (why: [07, 2.10](07-catalog-commerce.md), [M]); we assume the other automated types do the same [I], so the split of a fixed total should follow the next dollar too [I]. Procedure:
 
 1. For each objective, compute the value of one event and its break-even cost (Shop $36 per purchase; Cleaning $72 per lead; App $21 per trial, all [I]).
 2. Measure the marginal cost: the extra spend divided by the extra events when the budget was last raised by one step [I]; Google's budget panel offers up to 3 budget levels with forecasts, and Performance Planner needs at least a week of live data and changes nothing until applied ([04, 2.11](04-bidding-budget.md), [M]).
 3. Marginal surplus per dollar = (extra events × value − extra spend) ÷ extra spend.
-4. Move money from the lowest surplus to the highest in steps of 5 to 15% with at least a week between steps (why: [04, 2.11](04-bidding-budget.md), [M] pages differ, safe reading [I]), then rerun the volume test (T0.3) on the objective you took money from.
+4. Move money from the lowest surplus to the highest in steps of 5 to 10% and never above 15% with at least a week between steps (why: [04, 2.11](04-bidding-budget.md), [M] pages differ, safe reading [I]), then rerun the volume test (T0.3) on the objective you took money from.
 
 Worked example, all numbers [I]. The owner raised each budget one step:
 
@@ -597,6 +683,8 @@ Worked example, all numbers [I]. The owner raised each budget one step:
 | App | $500 | +30 trials | $500 ÷ 30 = $16.67 (break-even $21) | 30 × $21 = $630 | ($630 − $500) ÷ $500 = +0.26 |
 
 Order of attractiveness: Cleaning (+0.44), App (+0.26), Shop (−0.16). A cut to the shop of 5% is $296 × 0.95 = $281 a day (a $15 saving), which keeps the shop at $281 ÷ $30 = 9.4 times the target, close to the 10× bar; a cut of 15% to $252 would give 8.4× and fail it. So the first move is $15 a day from Shop to Cleaning ($148 to $163, +10%); the total stays at $296 + $148 + $493 = $937 a day. A bigger move needs a fresh volume test first.
+
+Sources: F77, F413–F418
 
 #### Account limits to design around
 
@@ -610,7 +698,9 @@ Order of attractiveness: Cleaning (+0.44), App (+0.26), Shop (−0.16). A cut to
 | Merchant Center | The linked account cannot be changed after a Performance Max campaign is created; one Google Account signs up one Merchant Center account | [M] [12, 2.3](12-playbooks.md), [07, 2.1](07-catalog-commerce.md) |
 | Shopping campaign budget type | Cannot be changed after creation | [M] [03, 2.6](03-campaign-structure.md) |
 | Campaign copies | History and bid learning do not transfer; paste only into the same currency | [M] [03, 2.14](03-campaign-structure.md) |
-| Campaigns or ad groups per account | No figure on any page | [M] silence, [03, 2.14](03-campaign-structure.md); our tiers in S6, L6, A6 are [I] |
+| Campaigns or ad groups per account | No figure on any page (our reading of silence, [I]) | [03, 2.14](03-campaign-structure.md); our tiers in S6, L6, A6 are [I] |
+
+Sources: F99, F129, F156, F175, F293, F364, F419–F426
 
 #### Naming convention and change log
 
@@ -630,7 +720,7 @@ A_ACI_IOS_TRIAL_TCPA14_2612
 
 Rules [I]: (1) the event and bid are in the name, so a change of strategy is a rename and a log entry, never a silent edit; (2) never reuse a name for a different campaign; (3) test campaigns carry a test id that matches the decision record.
 
-Change log: every change to bids, budgets, goals, targeting, assets, feeds or conversion actions gets a line before it is saved, with date, who, campaign (by name), what, why, the number expected, the date the result will be read, and the rule that allowed it (for example "2.2 S7: budget step of at most 15%"). The platform keeps its own change history and lets you undo an applied recommendation within 30 days (why: [11, 2.8](11-diagnostics.md), [M]); our log adds the reason and the check date, which the platform does not. Separating your changes from outside effects is the stated purpose of the weekly review's last step (why: [12, 2.8](12-playbooks.md), [I]). A copy-ready template is in 2.8 (part 2 of this module).
+Change log: every change to bids, budgets, goals, targeting, assets, feeds or conversion actions gets a line before it is saved, with date, who, campaign (by name), what, why, the number expected, the date the result will be read, and the rule that allowed it (for example "2.2 S7: budget step of at most 15%"). The platform keeps its own change history and lets you undo an applied recommendation within 30 days (why: [11, 2.8](11-diagnostics.md), [M]); our log adds the reason and the check date, which the platform does not (our reading, [I]). Separating your changes from outside effects is the stated purpose of the weekly review's last step (why: [12, 2.8](12-playbooks.md), [I]). A copy-ready template is in 2.8 (part 2 of this module).
 
 **Revisit this tree if...**
 - two objectives start to share an audience or a landing page, so one conversion can be credited to two campaigns;
@@ -638,6 +728,8 @@ Change log: every change to bids, budgets, goals, targeting, assets, feeds or co
 - Google publishes how a shared budget allocates spend, or a campaign count per account;
 - a goal or default-goal rule changes in Google Ads settings (08, 2.1);
 - an account is merged under a new manager account (the tracking level rule).
+
+Sources: F300, F427
 
 ### 2.7 The project in phases
 
@@ -673,11 +765,13 @@ Weeks are counted from the day the first ad is allowed to serve, so "week 1" beg
 **Exit when.** Every number on the one-page sheet has its arithmetic beside it.
 **The usual mistake.** Skipping step 3 because "the platform will work it out". The cleaning company fails the multiple by half; that is a decision for Tree 0, not a reason to hide it. The conversion rates behind the USD 72 (50% and 20%) are assumed; plan to replace them with measured ones by week 8 (incident 23).
 
+Sources: F43, F48, F62, F64–F66, F73, F274, F429–F438
+
 #### Phase 1: Tracking and data
 
 **Enter when.** Phase 0 is signed off. No ad is allowed to serve before this phase exits.
 
-1. Turn on conversion tracking at one level (account or manager) and create the actions the trees call for. Mark only the action you will bid on as primary; everything else is secondary. Why: only primary actions in the campaign's goal drive bidding, and mixed-level tracking is not supported. [M] (why: [12-playbooks, 2.1](12-playbooks.md); [10-measurement, 2.4](10-measurement.md))
+1. Turn on conversion tracking at one level (account or manager) and create the actions the trees call for. Mark only the action you will bid on as primary; everything else is secondary (a secondary action steers bidding only if you place it in a custom goal). Why: only primary actions in the campaign's goal drive bidding, and mixed-level tracking is not supported. [M] (why: [12-playbooks, 2.1](12-playbooks.md); [10-measurement, 2.4](10-measurement.md))
 2. Install the Google tag (or Google Tag Manager), then open the tag coverage summary and Tag Diagnostics. The coverage summary can take up to 24 hours to update; clear anything rated urgent. [M] (why: [12-playbooks, 2.1](12-playbooks.md); [02-signals, 2.18](02-signals.md))
 3. Turn on auto-tagging so every click carries the GCLID, and set up enhanced conversions (for web on the shop's checkout; for leads on the cleaning company's form). Diagnostics appear after about 48 to 72 hours, so plan the longer. [M] [I] (why: [12-playbooks, 2.1](12-playbooks.md); [02-signals, 2.7 and 2.8](02-signals.md))
 4. Send a value and currency with every purchase, and a unique transaction ID that is not a placeholder. An ID starting with GG_ means the page is sending none. [M] (why: [02-signals, 2.6](02-signals.md))
@@ -698,6 +792,8 @@ Weeks are counted from the day the first ad is allowed to serve, so "week 1" beg
 **Exit when.** Every row passes and one full day of real orders, leads or installs matches the outside record within the gap you accept (write the gap down; the platform sets none [I]).
 **The usual mistake.** Treating "the tag is installed" as "the tests passed". Most losses in the simulated projects began as a release that changed a page or an event name after this phase (incidents 1, 2 and 21; rule 3).
 
+Sources: F159, F162, F165, F168–F170, F187, F191, F247, F251, F264, F325, F369, F439–F458
+
 #### Phase 2: Account health and policy pre-check
 
 **Enter when.** Phase 1 has passed.
@@ -711,6 +807,8 @@ Weeks are counted from the day the first ad is allowed to serve, so "week 1" beg
 **Exit when.** The account can be charged, verification is done or scheduled, and a policy reader has signed off every ad and page.
 **The usual mistake.** One card, no backup, no owner for notifications (incident 8).
 
+Sources: F99–F101, F459–F478
+
 #### Phase 3: Build
 
 **Enter when.** Phases 0 to 2 are signed off.
@@ -723,16 +821,20 @@ Weeks are counted from the day the first ad is allowed to serve, so "week 1" beg
 **Exit when.** Every campaign shows Eligible, the Ad preview and diagnosis tool shows the ad for a test search, and the change log has its first entry.
 **The usual mistake.** Editing ads under review, which restarts the review clock.
 
+Sources: F115, F479–F485
+
 #### Phase 4: Launch and learning
 
 **Enter when.** Phase 3 has exited. Follow [12-playbooks, 2.2 to 2.5 and 2.7](12-playbooks.md) for the launch of the chosen campaign type; this module adds only the project view.
 
 1. Launch on a Monday so the first full week is a calendar week. Why: weekly reviews compare whole weeks. [I]
-2. Make no edit for 2 weeks except to fix a fault. The bid strategy status "Learning" never lasts more than 7 days and a new campaign needs about 50 conversions, but Google still asks for 2 weeks unchanged. During the learning period avoid changes to conversion settings, bids, optimization goals and location targeting; Google says CPA and ROAS targets can be changed as often as you like, though large changes still move spend. [M] Adding negative keywords from the search terms report is our allowance; the pages do not cover it [I]. (why: [12-playbooks, 2.7](12-playbooks.md); [04-bidding-budget, 2.5](04-bidding-budget.md))
+2. Make no edit for 2 weeks except to fix a fault. The bid strategy status "Learning" never lasts more than 7 days and a new campaign needs about 50 conversions, but Google still asks for 2 weeks unchanged. During the learning period avoid changes to conversion settings, bids, optimization goals and location targeting; Google says CPA and ROAS targets can be changed as often as you like, though large changes still move spend (our reading, [I]). [M] Adding negative keywords from the search terms report is our allowance; the pages do not cover it [I]. (why: [12-playbooks, 2.7](12-playbooks.md); [04-bidding-budget, 2.5](04-bidding-budget.md))
 3. Run only the daily fault check of [2.8](#28-operating-cadence).
 4. On day 14, write the verdict: out of Learning or not, conversions counted, cost per result against break-even, gap against the outside record (the cleaning company judges at day 21 and about 50 conversions, decision L0a; the app waits for day 14 and at least 100 conversions, Tree A7). Do not move targets on this verdict. [I]
 
 **Exit when.** The verdict is written. **The usual mistake.** Reacting to week 1, which is the most expensive and least informative week (incident 22; rule 6).
+
+Sources: F43, F73, F486–F490
 
 #### Phase 5: Stabilise (weeks 3 and 4)
 
@@ -746,25 +848,31 @@ Weeks are counted from the day the first ad is allowed to serve, so "week 1" beg
 **Exit when.** Two consecutive complete weeks have cost per result within 15% of each other (the Demand Gen page expects performance within about 15% of the effective target [M] ([03-campaign-structure, 2.7](03-campaign-structure.md)); using 15% as our exit test is a choice [I]) and the ratio is known.
 **The usual mistake.** A first target above history (incident 9; rule 5).
 
+Sources: F200, F491–F499
+
 #### Phase 6: Creative engine
 
 **Enter when.** Phase 5 is running (from week 3).
 
 1. Plan one batch of new assets every 3 to 4 weeks and add it in one grouped edit on the same weekday. Why: Google says low-performing assets can be replaced after 3 to 4 weeks, but frequent changes cause fluctuations. [M] (why: [06-creative, 2.8](06-creative.md); [12-playbooks, 2.10](12-playbooks.md))
 2. Add; do not delete everything. Never pause all assets of an ad group at once. [M] (why: [12-playbooks, 2.10](12-playbooks.md))
-3. Read Ad Strength as a checklist of inputs, not a result; read asset performance ratings over at least the last 14 days (app). [M] (why: [06-creative, 2.3](06-creative.md); [09-app, 2.7](09-app.md))
+3. Read Ad Strength as a checklist of inputs, not a result (our reading, [I]); read asset performance ratings over at least the last 14 days (app). [M] (why: [06-creative, 2.3](06-creative.md); [09-app, 2.7](09-app.md))
 
 **Exit when.** A batch has gone in on schedule at least twice. **The usual mistake.** Replacing creative at the first dip instead of reading the signature of fatigue (incident 18; rule 23).
 
+Sources: F500–F503
+
 #### Phase 7: Scale (months 2 and 3)
 
-**Enter when.** Phase 5 has exited and the campaign is budget-constrained: it spends more than about 80% of its budget most days, or lost impression share (budget) is above zero (the pages' signal is lost impression share (budget) above zero [M]; the 80% bar is our figure [I]) (why: [11-diagnostics, 2.4](11-diagnostics.md)). If it is not constrained, more budget cannot help; look at the target (incident 9).
+**Enter when.** Phase 5 has exited and the campaign is budget-constrained: it spends more than about 80% of its budget most days, or lost impression share (budget) is above zero (lost impression share (budget) above zero as the signal is our reading of the pages, and the 80% bar is our figure [I]) (why: [11-diagnostics, 2.4](11-diagnostics.md)). If it is not constrained, more budget cannot help; look at the target (incident 9).
 
 1. Step the daily budget by about 10%, never more than 15% a week, and wait one to two conversion cycles before the next step. Why: Google's pages give 5 to 10%, 15% a week and 20% as limits and do not say which governs, so the safe overlap is used. [M] [I] (why: [04-bidding-budget, 2.11](04-bidding-budget.md))
 2. Compute the marginal cost over two weeks: extra spend ÷ extra results, against the same weeks before the step. Keep the step only if it is under break-even. Shop example: a step from 296 to 326 a day adds USD 210 a week; if two weeks buy 9 more purchases than two weeks before, 420 ÷ 9 = USD 46.67 is above the USD 36 break-even, so step back. [I] (why: [00-foundations, section 5](00-foundations.md#5-what-is-not-known))
-3. Change a target by about 20% at most, once, and wait a week. [M] (why: [04-bidding-budget, 2.3](04-bidding-budget.md))
+3. Change a target by about 20% at most, once, and wait a week (our rule [I]: the pages give 20% at most and a week between changes for bids, and for targets say to change them gradually, within 15 to 20% of historical averages; one page also says CPA and ROAS targets can be changed as often as you like, so one change and then a wait is stricter than Google asks). [M] (why: [04-bidding-budget, 2.3](04-bidding-budget.md))
 
 **Exit when.** The last step's two-week marginal cost is under break-even, or the stop rule fired and the budget is back. **The usual mistake.** Judging a step on one week (incident 24; rule 8).
+
+Sources: F77, F135, F490, F504–F509
 
 #### Phase 8: Validate incrementality
 
@@ -778,6 +886,8 @@ Weeks are counted from the day the first ad is allowed to serve, so "week 1" beg
 
 **Exit when.** A measured lift is entered in the targets, or the reason is recorded. **The usual mistake.** Setting targets from attributed cost per result and never asking how much of it would have happened anyway (incident 25).
 
+Sources: F510–F521
+
 #### Phase 9: Peak season
 
 **Enter when.** A known peak is 6 to 8 weeks away.
@@ -789,6 +899,8 @@ Weeks are counted from the day the first ad is allowed to serve, so "week 1" beg
 5. Freeze structure and targets two weeks before the peak except for the planned budget change. [I]
 
 **Exit when.** The peak plan is logged. **The usual mistake.** A structure edit inside the last fortnight (incident 22).
+
+Sources: F137–F139, F141, F431, F522–F527
 
 #### Phase 10: Steady state
 
@@ -803,34 +915,42 @@ A project runs on four rhythms: a daily fault check that looks for breakage and 
 Look at yesterday and today so far. Never read cost per result as a verdict here: today's conversions are incomplete because Google Ads dates a conversion to the ad interaction (one page says the click date, another the impression date), so the newest days keep filling in. [M] (why: [11-diagnostics, 2.8](11-diagnostics.md); [24-reporting, 2.8](24-reporting.md))
 
 1. Spend against plan for each campaign. For most campaigns a day can reach 2 times the average daily budget by design; read the week and the month, not the day. [M] (why: [04-bidding-budget, 2.11](04-bidding-budget.md))
-2. Statuses at three levels: campaign (for example Eligible (limited) or Not eligible), bid strategy (for example Limited or Misconfigured) and ad (Disapproved, Under review); for the shop, the Merchant Center Products tab and its Issues column, where product issues show. [M] (why: [11-diagnostics, 2.3](11-diagnostics.md); [13-policy-privacy, 2.1](13-policy-privacy.md); [07-catalog-commerce, 2.7](07-catalog-commerce.md))
-3. Billing: the red bar at the top of the account and the Billing summary for a declined payment. [M] (why: [25-admin-billing, 2.4](25-admin-billing.md))
+2. Statuses at three levels: campaign (for example Eligible (limited) or Not eligible), bid strategy (for example Limited or Misconfigured) and ad (Disapproved, Under review); for the shop, the Needs attention tab of Merchant Center Products and the Product Issues column of the Products tab in Google Ads, where product issues show. [M] (the campaign status Not eligible and the ad status Under review are our wording, [I]) (why: [11-diagnostics, 2.3](11-diagnostics.md); [13-policy-privacy, 2.1](13-policy-privacy.md); [07-catalog-commerce, 2.7](07-catalog-commerce.md))
+3. Billing: the red bar at the top of the account (critical alerts such as no ads running appear there; that it shows a declined payment is our reading, [I]) and the Billing summary for a declined payment. [M] (why: [25-admin-billing, 2.4](25-admin-billing.md))
 4. Events arriving: the primary conversion action reads Active or Recording and today's count is not zero and not wildly off the same hours yesterday; compare with the store's, the CRM's or the back end's count for the same hours. [I] (why: [02-signals, 2.18](02-signals.md))
 5. Custom notifications: set one that fires when "conversions" fall below a floor you choose (about half the normal day is our figure [I]) and one for a status change such as Limited by budget, so the fault finds you. A custom notification fires when a chosen value rises above or falls below a threshold you set, and push notifications must be turned on first. [M] (why: [11-diagnostics, 2.3 and 2.8](11-diagnostics.md))
 
 Stop there. If something is wrong, open an incident record (template 3) and go to [2.9](#29-incident-playbooks); do not edit what is not a fault. [I]
 
+Sources: F224, F398, F435, F451, F463, F528–F540
+
 #### Weekly: the review
 
 Follow [12-playbooks, 2.8](12-playbooks.md) in full (measurement alive, spend and statuses, search terms, Auction insights, recommendations, write down), on the same weekday, using complete days only. Add three project rules. First, compute the reconciliation ratio (Google Ads Conversions ÷ outside record) and do not take a scaling or target decision from a week where it moved. [I] (why: [10-measurement, 2.5](10-measurement.md)) Second, after any budget step, compute the marginal cost. [I] (why: [04-bidding-budget, 2.11](04-bidding-budget.md)) Third, read Change history for anything you did not do yourself, such as an applied recommendation (it can be undone within 30 days). [M] (why: [11-diagnostics, 2.8](11-diagnostics.md)) Template 2 is the form.
+
+Sources: F427
 
 #### Monthly
 
 | Check | What to do | Reason |
 |---|---|---|
-| Reconcile | Compare the month's Conversions with store orders, CRM leads and sales, or the subscription back end and the measurement partner; read the trend of the ratio, not its size | The platform sets no acceptable gap; a drifting ratio means a counting change [M] [I] ([10, 2.5](10-measurement.md)) |
+| Reconcile | Compare the month's Conversions with store orders, CRM leads and sales, or the subscription back end and the measurement partner; read the trend of the ratio, not its size | One page says to contact Support when the gap between reporting sources is above 15-20%, after checking the common causes [M]; a drifting ratio means a counting change (our reading, [I]) ([10, 2.5](10-measurement.md)) |
 | Quality, not count | Cleaning company: follow one week's leads to qualified and signed (a cohort). App: follow one week's trials to paid | Cost per lead or trial is not the business result [I] ([08, 2.10](08-leads.md), [09, 2.4](09-app.md)) |
 | Creative audit | List assets by age and rating; check the share of spend in the oldest | Low-performing assets can be replaced after 3 to 4 weeks, but frequent changes cause fluctuations [M] ([06, 2.8](06-creative.md), [12, 2.10](12-playbooks.md)); grouping the changes in batches is our practice [I] |
 | Account health | Billing history, users and two-step verification, verification tasks, Policy manager, Merchant Center issues, the optimization score recommendations (decide each one) | Suspensions have documented triggers; the optimization score does not have to reach 100% (the Partner badge asks 70%), and an applied recommendation can be undone within 30 days [M] ([25, 2.13](25-admin-billing.md), [11, 2.1 and 2.8](11-diagnostics.md)) |
-| Policy and product changes | Read [15-sources-changelog](15-sources-changelog.md) for anything dated since the last check, and the help pages that touch your copy and set-up | Dated changes can move numbers without the business moving [I]; examples inside this module: the limited-by-budget bidding update starts August 17, 2026, the combined enhanced conversions setting from April 2026, and Data Manager API uploads from June 15, 2026 [M] ([04, 2.3](04-bidding-budget.md), [12, 2.1 and 2.6](12-playbooks.md)) |
+| Policy and product changes | Read [15-sources-changelog](15-sources-changelog.md) for anything dated since the last check, and the help pages that touch your copy and set-up | Dated changes can move numbers without the business moving [I]; examples inside this module: the limited-by-budget bidding update that started on August 17, 2026, the combined enhanced conversions setting from April 2026, and Data Manager API uploads from June 15, 2026 [M] ([04, 2.3](04-bidding-budget.md), [12, 2.1 and 2.6](12-playbooks.md)) |
 | Targets and budgets | Recompute month-to-date cost per result against break-even; check the month's billed spend against the 30.4 limit | For most campaigns the monthly limit is the daily budget × 30.4 [M] ([04, 2.11](04-bidding-budget.md)) |
+
+Sources: F130, F191, F427, F500, F541–F550
 
 #### Quarterly
 
-1. **Structure review.** Re-run the volume test of 2.1 with actual costs; merge campaigns that cannot feed their bid strategy. Performance generally improves when an account runs fewer, larger campaigns that gather more conversions [M]; the help pages give no rule for when to merge campaigns and no volume test, so the merge rule and the volume test are our own [I]. (why: [04-bidding-budget, 2.4](04-bidding-budget.md); [03-campaign-structure, 2.14](03-campaign-structure.md))
+1. **Structure review.** Re-run the volume test of 2.1 with actual costs; merge campaigns that cannot feed their bid strategy. Target ROAS performance generally improves when an account runs fewer, larger campaigns that gather more conversions [M]; the help pages give no rule for when to merge campaigns, so the merge rule is our own, and the volume test is our own use of the platform's budget multiples [I]. (why: [04-bidding-budget, 2.4](04-bidding-budget.md); [03-campaign-structure, 2.14](03-campaign-structure.md))
 2. **Incrementality.** Run or read the phase 8 study and enter the result in the targets. (why: [10-measurement, 2.6](10-measurement.md))
 3. **Targets reset.** Recompute break-even and target from measured margins and rates (phase 0), and write the new numbers beside the old. [I]
 4. **Trees.** Read each "Revisit this tree if..." line of 2.1 to 2.5 and write a decision record (template 4). [I]
+
+Sources: F48, F62, F551
 
 #### Copy-ready templates
 
@@ -922,13 +1042,17 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** repeat the phase 1 acceptance tests after every release; daily check item 4; a "conversions fall below" notification.
 - **Link:** [02-signals, 2.18](02-signals.md); [04-bidding-budget, 2.8](04-bidding-budget.md); [12-playbooks, 2.10](12-playbooks.md); [11-diagnostics, 2.3](11-diagnostics.md).
 
+Sources: F247, F456, F458, F506, F552–F557
+
 **2. Double counting (Google Ads reports more than the store, CRM or back end)**
 - **Symptom:** Conversions run 25 to 30% above the outside record (shop: 84 against 66, ratio 1.27) and cost per result looks too good.
 - **First check:** compare Conversions with All conversions and the outside record; in Tag Assistant count how many times the tag fires on one order; read the transaction ID.
-- **Likely causes:** two tags for one event (an app or plugin on top of the manual tag); a refreshed thank-you page with the count setting Every and no transaction ID; an imported Analytics action and a native action both primary; an old Universal Analytics action not set to secondary. [M] (why: [10-measurement, 2.9](10-measurement.md); [02-signals, 2.1](02-signals.md))
+- **Likely causes:** two tags for one event (a plugin on top of the manual tag; an app is our example [I]); a refreshed thank-you page with the count setting Every and no transaction ID; an imported Analytics action and a native action both primary; an old Universal Analytics action not set to secondary. [M] (why: [10-measurement, 2.9](10-measurement.md); [02-signals, 2.1](02-signals.md))
 - **Action:** keep one source per event; add the transaction ID; set the duplicate to secondary; mark the dates; do not scale on those weeks; expect value-based bids to recalibrate and review the target after two weeks.
 - **Prevention:** weekly reconciliation (it found this in the simulated shop); one tag per event; transaction ID on every purchase.
 - **Link:** [02-signals, 2.1 and 2.6](02-signals.md); [10-measurement, 2.5 and 2.9](10-measurement.md).
+
+Sources: F444, F558–F563
 
 **3. Enhanced conversions data quality drops**
 - **Symptom:** the status reads "No recent data" (nothing recorded for 7 days), a missing-address-fields alert, or a low match rate. [M]
@@ -938,6 +1062,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** acceptance test of the enhanced conversions row; keep the parameter list in the build sheet.
 - **Link:** [02-signals, 2.7, 2.8 and 2.18](02-signals.md); [12-playbooks, 2.1](12-playbooks.md).
 
+Sources: F168, F564–F568
+
 **4. Offline or CRM upload errors**
 - **Symptom:** the offline diagnostics grade falls (Excellent at 90% or more valid rows, Good 70 to 90%, Needs attention below 70%); a "Review row errors" alert (Needs attention when more than 25% and under 75% fail; Urgent at 75% or more). [M]
 - **First check:** download the Results file and read the reason per row.
@@ -945,6 +1071,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Action:** correct the file and re-upload with one extra day of data (duplicates are not counted); upload daily.
 - **Prevention:** the pre-upload checklist of 02, 2.10; a test row at launch; keep the sales cycle under the window or upload an earlier stage.
 - **Link:** [02-signals, 2.10 and 2.18](02-signals.md); [08-leads, 2.5](08-leads.md).
+
+Sources: F193, F198, F569–F579
 
 **5. Product disapprovals and feed errors**
 - **Symptom:** the Products tab shows Not eligible or Disapproved for many products; Performance Max or Shopping spend concentrates on fewer products; purchases fall within days of a feed or price change.
@@ -954,6 +1082,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** daily check item 2; test every feed or theme change on a small set first; keep price identical across feed, page and structured data.
 - **Link:** [07-catalog-commerce, 2.4 and 2.7](07-catalog-commerce.md); [11-diagnostics, 2.5 and 2.6](11-diagnostics.md).
 
+Sources: F101, F527, F534, F580–F587
+
 **6. Account or Merchant Center suspension**
 - **Symptom:** a Suspended notice; ads stop in every location; a banner in Google Ads that Shopping cannot serve. [M]
 - **First check:** the reason in the notice, the Billing summary, Policy manager, Merchant Center account issues.
@@ -961,6 +1091,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Action:** use the allowed actions (pay, add a payment method, appeal, complete verification); one appeal at a time with the 10-digit account ID, at most 3 a week; do not open a new account (it can be suspended too); after clearing a balance allow 24 to 48 hours. [M]
 - **Prevention:** no chargebacks; one owner for notices; ad and feed pre-checks (phase 2).
 - **Link:** [25-admin-billing, 2.13](25-admin-billing.md); [07-catalog-commerce, 2.1 and 2.8](07-catalog-commerce.md).
+
+Sources: F474, F477, F543, F588–F603
 
 **7. Ad disapproval**
 - **Symptom:** an ad or asset shows Disapproved or Eligible (limited) and stops or narrows serving.
@@ -970,6 +1102,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** phase 2 pre-check; test robots.txt after every site release.
 - **Link:** [13-policy-privacy, 2.2](13-policy-privacy.md).
 
+Sources: F471, F485, F533, F604–F615
+
 **8. Payment failure**
 - **Symptom:** ads stop; the red bar says no ads are running; the Billing summary shows a declined payment. [M]
 - **First check:** the decline details and reason on the Billing summary.
@@ -978,37 +1112,47 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** a backup method (charged only when the primary declines); a reminder before card expiry; weekly look at notices.
 - **Link:** [25-admin-billing, 2.4](25-admin-billing.md); [11-diagnostics, 2.8](11-diagnostics.md).
 
+Sources: F460, F463, F536, F591, F616–F624
+
 **9. Under-delivery: the target is too tight**
 - **Symptom:** spend well under budget for days; no "Limited by budget"; impressions and click-through rate flat; conversions fall. A target set too high may limit traffic and total conversion value [M]; the rest of the signature is our reading [I].
-- **First check:** was a target changed (Change history) and how does it compare with achieved cost or return over the last 30 days, leaving out the delay window.
+- **First check:** was a target changed (Change history; that it records target edits is our reading, [I]) and how does it compare with achieved cost or return over the last 30 days, leaving out the delay window.
 - **Likely causes:** a Target ROAS above history or a Target CPA far below it (shop week 10: ROAS 400% against 259% achieved).
 - **Action:** relax the target by about 20% in one step and wait a week or 1 to 2 conversion cycles; or remove the target. [M]
 - **Prevention:** first target at or below history (rule 5).
 - **Link:** [04-bidding-budget, 2.3 and 2.4](04-bidding-budget.md).
 
+Sources: F135, F200, F495, F625–F632
+
 **10. Under-delivery: budget or targeting too narrow**
-- **Symptom:** Eligible (limited), Limited by budget, lost impression share (budget) above zero; or low volume with budget unspent.
+- **Symptom:** Eligible (limited), Limited by budget, lost impression share (budget) above zero (our reading, [I]); or low volume with budget unspent.
 - **First check:** Budget pacing or the Status column; then keywords, locations, languages and audience size.
 - **Likely causes:** a budget below the recommended amount, so ads do not show for every search [M]; a very narrow audience, location or keyword list (our reading [I]; the pages give no rule); Search keywords on low search volume status, which are inactive until traffic rises [M] (why: [01-system-model, 2.8](01-system-model.md)).
 - **Action:** if limited by budget and the cost is reasonable, raise it by no more than 15%; if budget is unspent, widen keywords or locations. [M]
 - **Prevention:** phase 0 volume test; quarterly structure review.
 - **Link:** [11-diagnostics, 2.4 and 2.5](11-diagnostics.md); [04-bidding-budget, 2.11](04-bidding-budget.md); [01-system-model, 2.8](01-system-model.md).
 
+Sources: F78, F531, F633–F640
+
 **11. Spend above the average daily budget**
 - **Symptom:** one day shows about twice the daily budget (cleaning company: USD 287 on a USD 148 budget).
 - **First check:** the month-to-date total against the daily budget × 30.4 (148 × 30.4 = USD 4,499).
-- **Likely causes:** by design, for most campaigns a day may reach 2 times the average and you are not billed above the monthly limit. [M] Other causes: a shared budget used by several campaigns [M], or a budget changed on the same day (that day's limit uses the higher figure) [M] (why: [25-admin-billing, 2.11](25-admin-billing.md)); a second campaign is our guess [I].
+- **Likely causes:** by design, for most campaigns a day may reach 2 times the average and you are not billed above the monthly limit. [M] Other causes: a shared budget used by several campaigns (our reading, [I]), or a budget changed on the same day (that day's limit uses the higher figure) [M] (why: [25-admin-billing, 2.11](25-admin-billing.md)); a second campaign is our guess [I].
 - **Action:** none if the month is inside the limit; compare weekly, not daily.
 - **Prevention:** rule 20; set the daily figure to monthly ÷ 30.4 if the ceiling is firm.
 - **Link:** [04-bidding-budget, 2.11](04-bidding-budget.md); [25-admin-billing, 2.11](25-admin-billing.md).
+
+Sources: F130, F224, F431, F641
 
 **12. Bid strategy stuck on Learning**
 - **Symptom:** the status says Learning for days and performance swings.
 - **First check:** Change history for recent edits (our rule [I]; the pages give no window); the status page says Learning never lasts more than 7 days at a time. [M]
 - **Likely causes:** repeated edits (budget over 20%, goal, bid strategy, pause and resume, a copy); a new conversion action; too few conversions (a new campaign needs about 50).
-- **Action:** stop editing; wait to 2 weeks or 50 conversions; if conversions are under 30 a month, consider fewer campaigns or an earlier event (Tree 0, 2.1).
+- **Action:** stop editing; wait to 2 weeks or 50 conversions; if conversions are under 30 a month (our figure, [I]), consider fewer campaigns or an earlier event (Tree 0, 2.1).
 - **Prevention:** rule 6.
 - **Link:** [12-playbooks, 2.7](12-playbooks.md); [11-diagnostics, 2.3](11-diagnostics.md).
+
+Sources: F43, F73, F136, F486, F643–F648
 
 **13. Bid strategy Limited or Misconfigured**
 - **Symptom:** a Limited or Misconfigured label.
@@ -1018,6 +1162,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** the status notification; phase 1.
 - **Link:** [11-diagnostics, 2.3 and 2.4](11-diagnostics.md).
 
+Sources: F78, F552, F649–F652
+
 **14. Sudden rise in cost per result**
 - **Symptom:** cost per result up more than 20% for several complete days.
 - **First check:** the Explanations tool, which names reasons for large changes (open it before manual searching), then the order of 12, 2.10: measurement, your changes, learning, budget limits, narrow targeting, competition (Auction insights), feed, payment. [M] The order itself is this knowledge base's arrangement [I].
@@ -1025,6 +1171,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Action:** act only on the first cause found; write it in the incident record.
 - **Prevention:** weekly review with the reference week.
 - **Link:** [11-diagnostics, 2.8](11-diagnostics.md); [12-playbooks, 2.10](12-playbooks.md).
+
+Sources: F492, F653–F655
 
 **15. Reporting lag mistaken for a drop**
 - **Symptom:** yesterday's conversions look 40% low.
@@ -1034,6 +1182,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** rule 10; do not set alerts on the last 2 days.
 - **Link:** [11-diagnostics, 2.8](11-diagnostics.md); [24-reporting, 2.8](24-reporting.md).
 
+Sources: F436, F656
+
 **16. Search terms that waste budget**
 - **Symptom:** the search terms report shows terms about jobs, free, do-it-yourself or other cities with spend and no result.
 - **First check:** the search terms report sorted by cost, last 14 days.
@@ -1041,6 +1191,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Action:** add negatives at campaign or account level (up to 10,000 per campaign); keep broad match with Smart Bidding (Google recommends it; you need not split keywords by match type). [M] (why: [05-audiences, 2.2](05-audiences.md))
 - **Prevention:** a starter list; weekly review step 3.
 - **Link:** [12-playbooks, 2.2 and 2.8](12-playbooks.md); [05-audiences, 2.2](05-audiences.md).
+
+Sources: F156, F211, F658
 
 **17. Performance Max takes brand traffic from Search**
 - **Symptom:** Performance Max returns look very strong while Search brand impressions and conversions fall; the search term categories show brand names.
@@ -1050,6 +1202,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** phase 3 step 3; avoid overlap of Shopping and Performance Max where possible. [M]
 - **Link:** [03-campaign-structure, 2.2 and 2.3](03-campaign-structure.md); [12-playbooks, 2.3](12-playbooks.md).
 
+Sources: F120, F125, F379, F660–F663
+
 **18. Creative or asset fatigue**
 - **Symptom:** click-through rate falls and asset ratings turn Low while impression share and prices are steady.
 - **First check:** ratings over the last 14 days; asset age.
@@ -1058,13 +1212,17 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** phase 6 cadence.
 - **Link:** [12-playbooks, 2.10](12-playbooks.md); [06-creative, 2.3](06-creative.md).
 
+Sources: F500–F502
+
 **19. A policy, product or scheduled platform change**
 - **Symptom:** a step change on a date with no edit of yours.
 - **First check:** [15-sources-changelog](15-sources-changelog.md) for that date; Change history for applied recommendations.
-- **Likely causes:** dated platform changes, for example the limited-by-budget bidding update starting August 17, 2026 (Google does not change budgets or targets automatically; review budget-limited campaigns that beat their targets); the combined enhanced conversions setting from April 2026; the Data Manager API route for offline conversion import and enhanced conversions for leads uploads from June 15, 2026. [M]
+- **Likely causes:** dated platform changes, for example the limited-by-budget bidding update that started on August 17, 2026 and finished rolling out worldwide on August 27, 2026 (Google says it does not change budgets or targets automatically because of the update; reviewing budget-limited campaigns that beat their targets is our advice, [I]); the combined enhanced conversions setting from April 2026; the Data Manager API route for offline conversion import and enhanced conversions for leads uploads from June 15, 2026. [M]
 - **Action:** write the date in the change log; hold targets for one conversion cycle; read the help page.
 - **Prevention:** the monthly check.
 - **Link:** [04-bidding-budget, 2.3](04-bidding-budget.md); [11-diagnostics, 2.4](11-diagnostics.md); [12-playbooks, 2.1 and 2.6](12-playbooks.md).
+
+Sources: F191, F427, F546–F549, F628, F664
 
 **20. App measurement gap on iOS**
 - **Symptom:** iOS trials in Google Ads are far below the back end (app example: 76 reported against 126 true in week 2), so iOS looks twice as expensive.
@@ -1074,13 +1232,17 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** rule 1; phase 1 step 6; Google recommends 8 or fewer install campaigns per iOS app without on-device event data (not a hard limit). [M]
 - **Link:** [09-app, 2.3, 2.4 and 2.7](09-app.md).
 
+Sources: F264, F283, F293, F325, F666
+
 **21. Partner, Firebase and Google Ads disagree**
 - **Symptom:** the attribution partner reports 15 to 20% fewer trials than Google Ads.
 - **First check:** conversion windows on each side and the date each uses.
-- **Likely causes:** different counting windows (our reading [I]); Google counts modeled conversions that partners do not receive; dating by click against by conversion date. [M]
+- **Likely causes:** different counting windows (our reading [I]); Google counts modeled conversions that partners do not receive [M]; dating by click against by conversion date (our reading, [I]).
 - **Action:** align windows (not mandatory but it reduces gaps); compare trends; use the back end as judge.
 - **Prevention:** write the window and the judge in phase 0 step 5.
 - **Link:** [09-app, 2.7](09-app.md); [10-measurement, 2.5](10-measurement.md); [24-reporting, 2.8](24-reporting.md).
+
+Sources: F529, F667–F669
 
 **22. Unplanned learning restart**
 - **Symptom:** a dip with a Learning label right after a copy, a pause and resume, a goal or bid strategy change, or a budget change above 20%.
@@ -1090,6 +1252,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** rule 6; the change-log field "Learning risk".
 - **Link:** [12-playbooks, 2.7](12-playbooks.md); [04-bidding-budget, 2.11](04-bidding-budget.md).
 
+Sources: F136, F486, F643, F645–F647, F670–F672
+
 **23. Lead quality collapses**
 - **Symptom:** leads stay at USD 30 each but the qualified share falls (assumed 50%, measured 42%) or junk and spam calls rise.
 - **First check:** cohort by week from the CRM; call recording status; search terms.
@@ -1097,6 +1261,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Action:** import the qualified event offline and choose Qualified lead in the goal dropdown [M]; bid on it in a new campaign (our set-up [I]); check call recording, which is on by default [M]; add reCAPTCHA and server-side validation. [M]
 - **Prevention:** phase 5 cohort; rule 2.
 - **Link:** [08-leads, 2.8 and 2.10](08-leads.md); [12-playbooks, 2.2 and 2.6](12-playbooks.md).
+
+Sources: F171, F352, F673
 
 **24. A budget step did not scale**
 - **Symptom:** spend up 10%, results up by a few.
@@ -1113,6 +1279,8 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Action:** compare incremental cost with break-even; reset the attributed target so that incremental cost sits where the business is content.
 - **Prevention:** phase 8; rule 22.
 - **Link:** [10-measurement, 2.6 and 2.7](10-measurement.md).
+
+Sources: F512, F675
 
 ### 2.10 Three simulated six-month projects
 
@@ -1151,19 +1319,31 @@ Each project runs 26 weeks, Monday 1 June to Sunday 29 November 2026, with the p
 | 25 | 2,072 | 62 | 33.42 | Seasonality adjustment +20% created Tuesday for Thursday to Monday | Rule 18 |
 | 26 | 2,692 | 88 | 30.59 | Budget 592 Thursday to Sunday (twice the 296 normal spend); marginal 620 ÷ 26 = 23.85 | Worth it (rule 8) |
 
+Sources: F677
+
 **Narratives of the six incidents.**
 
 *Weeks 7 and 8: brand traffic (incident 17).* The weekly search-terms review showed brand names in Performance Max's search term categories. With one campaign, every purchase was credited to it: 70 × 80 ÷ 2,072 = 2.70 (270%). The brand request was approved in week 7; the next Monday the exclusion went on Performance Max and a brand Search campaign took USD 29 of the USD 296 a day (under 10%, Tree S6), leaving Performance Max USD 267. In week 8 Performance Max reported 50 purchases on USD 1,869 (50 × 80 ÷ 1,869 = 2.14, below the break-even 2.22) and Search 16 on USD 203 (USD 12.69 each). Total purchases barely moved (70 to 66); the brand buyers now showed up in Search, which cost far less per purchase. The 2.70 had been flattered by customers who would have found the shop anyway [I] (our reading; the pages say brand exclusions keep cross-channel campaigns off brand traffic that belongs to Search). (why: [03-campaign-structure, 2.2 and 2.3](03-campaign-structure.md); [05-audiences, 2.7](05-audiences.md))
 
+Sources: F480, F662
+
 *Week 10: the target set above history (bad decision, incident 9).* Seeing a 259% return, the owner "protected the margin" by moving Target ROAS from 250% to 400%, 54% above anything achieved. Spend ran at 490 against 888 planned from Monday to Wednesday, with the click-through rate flat: the signature of a target that limits traffic (a target set too high can limit impressions and conversions [M] ([04-bidding-budget, 2.4](04-bidding-budget.md)); the signature is our reading [I]). The daily check caught it on Tuesday and the owner agreed on Wednesday; the target went to 250% on Thursday. Weeks 10 and 11 earned 49 × 36 − 1,540 = USD 224 and 61 × 36 − 2,000 = USD 196, against 67 × 36 − 2,072 = USD 340 in week 9: a loss of 116 + 144 = USD 260 and 24 fewer purchases. The rule: first target at or below history (rule 5).
+
+Sources: F626
 
 *Week 16: the feed (incident 5).* A change to the feed export altered the price format, so 148 products no longer matched their pages. Eight purchases fewer than a normal week (66 − 58) at USD 36 each is about USD 288, and two fewer the next week about USD 72. The daily check (item 2) saw the issue on Tuesday; products returned over about 3 days as the re-crawl ran (24 to 48 hours after a corrected feed, more for status). [M] (why: [07-catalog-commerce, 2.4 and 2.7](07-catalog-commerce.md); [11-diagnostics, 2.6](11-diagnostics.md))
 
+Sources: F584, F678
+
 *Week 19: the tag (incident 1).* The new theme replaced the confirmation page, so Wednesday to Friday no purchase reached Google Ads: 40 reported against 60 true, a reported 1,960 ÷ 40 = USD 49.00 against a true 1,960 ÷ 60 = USD 32.67. The daily check saw the count at about a third of normal against unchanged store orders. The tag was restored on Saturday and a data exclusion was set for Monday 5 to Friday 9 October (the outage started on Wednesday 7; with a conversion delay of 2 days the exclusion starts 2 days earlier) [M] (why: [04-bidding-budget, 2.8](04-bidding-budget.md)). No target or budget was touched. Spend dipped to 1,960 and recovered by week 20 (invented figures [I]).
+
+Sources: F556
 
 *Weeks 21 and 22: the second tag (incident 2).* An app added its own Google tag; Conversions read 84 against 66 store orders, a ratio of 84 ÷ 66 = 1.27 instead of 1.0, and a reported USD 24.67 against a true USD 31.39. Only the weekly reconciliation could see it. The duplicate went, the transaction ID was confirmed, and the owner did not act on week 21 (rule 4).
 
 *Weeks 23 to 26: the peak.* Offer ads were submitted at least 48 hours ahead; structure was frozen from 9 November; in week 24 competition raised cost to USD 34.53 (above the USD 30 target but under the USD 36 break-even) and the shop held. A seasonality adjustment of +20% (an [I] guess, since the shop has no previous season) covered Thursday 26 to Monday 30 November (5 days, inside the 1 to 7 days the pages describe); it was created 9 days ahead (the minimum is 2 business days). [M] (why: [04-bidding-budget, 2.8](04-bidding-budget.md)) Week 26 bought 88 purchases for 2,692; the extra 620 bought 26 more than week 25's 62, USD 23.85 each, under break-even.
+
+Sources: F138
 
 **What the shop's six months added up to.**
 
@@ -1213,19 +1393,33 @@ Check: 1,673 × 80 = USD 133,840 of value; 133,840 ÷ 54,174 = 2.47; 1,673 × 36
 | 25 | 1,141 | 36 | 31.69 | Back at 163 | Hold |
 | 26 | 1,141 | 35 | 32.60 | Cost drifting up with seasonal competition | Quarterly review planned |
 
+Sources: F225, F641, F679–F681
+
 **Narratives of the six incidents.**
 
 *Week 5: the high day (incident 11).* Wednesday spent USD 287, 1.94 times the USD 148 budget, and the owner phoned. For most campaigns a day may reach 2 times the average by design, and the month's total was inside 148 × 30.4 = USD 4,499. Nothing was changed. [M] (why: [04-bidding-budget, 2.11](04-bidding-budget.md))
 
+Sources: F224, F431, F641
+
 *Week 7: the upload (incident 4).* The CRM export had no time zone, so 38% of rows read as before the click and were rejected; the diagnostics grade fell below Good (62% valid is under 70%). The Results file named the reason; a time zone was added and the next upload passed. [M] (why: [02-signals, 2.10](02-signals.md))
+
+Sources: F571, F682–F684
 
 *Weeks 9 to 14: the goal (bad decision, incident 22).* At week 8 the measured rates were 42% qualified and 20% signed (value per lead 0.42 × 0.2 × 720 = USD 60.48), and 140 leads in 4 weeks at 42% gives about 59 qualified a month, well over the 15. The right move, a new campaign with the qualified-lead goal (Target CPA USD 71, lead cost 30 ÷ the measured 0.42), was made in week 9: changing the goal of a live campaign is a common mistake that causes the biggest learning reset, and the pages suggest starting a new campaign with the new goal. [M] (why: [04-bidding-budget, 2.5](04-bidding-budget.md)) In week 12 the owner, wanting "only contracts", changed the live campaign's goal to signed contracts: about 15 a month, with a delay of weeks. Spend fell to 770 and leads to 17. The review found the change in Change history; the goal went back on Monday of week 13. Weeks 12 to 14 earned 17 × 60.48 − 770 + 24 × 60.48 − 888 + 31 × 60.48 − 987 = USD 1,710 against 3 × 1,081 = USD 3,243 for three normal weeks (35 leads × 60.48 − 1,036): a loss of USD 1,533. Rules 2 and 11.
 
+Sources: F115, F679, F685
+
 *Week 14: the lag (incident 15).* Qualified leads reach the account 3 to 10 days after the click, so the last 7 days showed 6 qualified leads against a usual 15 (35 leads × 42%). The owner waited; the number filled in. No edit. [M] (why: [11-diagnostics, 2.8](11-diagnostics.md); [24-reporting, 2.8](24-reporting.md))
+
+Sources: F529
 
 *Week 18: AdsBot (incident 7).* A site migration set robots.txt to block crawlers; the ads were disapproved for the destination. The daily check saw spend stop on Wednesday; robots.txt was corrected on Thursday, and review took one business day. Spend 632, leads 20.
 
+Sources: F686–F688
+
 *Week 20: the card (incident 8).* The only card expired; ads stopped Wednesday and Thursday (815 spent, 26 leads). A backup card was added the same day. [M] (why: [25-admin-billing, 2.4](25-admin-billing.md))
+
+Sources: F463, F689
 
 **What the cleaning company's six months added up to.** Value per lead 60.48 throughout (measured in week 8; the first eight weeks only assumed).
 
@@ -1270,17 +1464,27 @@ Check: 841 × 60.48 = USD 50,864; 50,864 − 27,017 = USD 23,847. The margin is 
 | 25 | 3,650 | 246 | 14.84 | Spend below budget at the tighter target | Hold |
 | 26 | 3,640 | 250 | 14.56 | New Year plan drafted | Phase 9 starts |
 
+Sources: F274, F325, F691
+
 **Narratives of the incidents.**
 
 *Weeks 1 to 5: iOS (bad decision, incidents 20 and 1).* In week 1 iOS counted 47 of 104 true trials and in week 2 76 of 126 true. With 2,072 of the spend on iOS (296 a day), reported iOS cost per trial was 2,072 ÷ 76 = USD 27.26 against 1,379 ÷ 104 = 13.26 on Android. The owner paused iOS and moved the whole USD 493 to Android, where more budget bought trials at a worsening price (150 trials for 3,451: USD 23.01). The back-end reconciliation in week 4 showed 126 true iOS trials. iOS was restarted in week 5 (pausing and resuming starts learning, so week 5 gave only 170) and the schema and on-device measurement went live in week 6. Cost: 2 × 230 − (150 + 165) = 145 trials in weeks 3 and 4, plus 230 − 170 = 60 in week 5: 205 trials, 205 × 21 = USD 4,305 of value at unchanged spend. [M] [I] (why: [09-app, 2.7](09-app.md))
 
+Sources: F647
+
 *Weeks 9 and 10: the budget step.* A +15% step (493 to 567) in week 9 bought 22 more trials for USD 518 more (USD 23.55 each, above 21). Two weeks later the figure was 1,036 ÷ 52 = 19.92, under break-even, so the step was kept and no further steps were taken.
 
-*Week 11 to 12: assets and the event.* Image assets with the word "Install" laid over them were disapproved; other assets kept serving, and the images were replaced (not all assets were paused). In week 12 an app release renamed the trial event on Android; for four days no Android trial was recorded (reported 120 against 215 true) and bids fell (spend 3,540). The daily check saw "no recent conversions"; the event name was restored, a data exclusion covered the outage, and Target CPA was left alone. [M] (why: [04-bidding-budget, 2.8](04-bidding-budget.md); [02-signals, 2.18](02-signals.md))
+*Week 11 to 12: assets and the event.* Image assets with the word "Install" laid over them were disapproved; other assets kept serving, and the images were replaced (not all assets were paused; that other assets keep serving is our reading, [I]). In week 12 an app release renamed the trial event on Android; for four days no Android trial was recorded (reported 120 against 215 true) and bids fell (spend 3,540). The daily check saw no Android trials recorded; the event name was restored, a data exclusion covered the outage, and Target CPA was left alone. [M] (why: [04-bidding-budget, 2.8](04-bidding-budget.md); [02-signals, 2.18](02-signals.md))
+
+Sources: F564, F692
 
 *Week 14: three counters (incident 21).* The attribution partner showed about 15% fewer trials than Google Ads. Windows differed; aligning them is not mandatory but reduces gaps, and Google counts modeled conversions the partner does not receive. The back end remained the judge. [M] (why: [09-app, 2.7](09-app.md); [10-measurement, 2.5](10-measurement.md))
 
-*Weeks 16 to 23: the lift study (incident 25).* A geo-based Conversion Lift study (app campaigns may use geo studies on both iOS and Android without personal data; one country) ran for 6 weeks with 70% of geos treated. Before the study the account made 262 trials a week, 183.4 in treated and 78.6 in control geos. Treated geos made 1,100 trials on USD 16,668 (6 × 2,778). Control geos, without ads, made 118 (above the 65 minimum; treatment 1,100 is above 150). Scaled 70 ÷ 30, the control implies 118 × 70 ÷ 30 = 275 treated-geo trials without ads, so 825 were incremental (75%). Attributed cost per trial 16,668 ÷ 1,100 = USD 15.15; incremental 16,668 ÷ 825 = USD 20.20, just under break-even 21. Certainty of lift was 85% (a good chance). The test itself cost almost nothing: 354 trials not made (about 472 − 118) are worth 354 × 21 = 7,434 against 7,144 not spent (0.3 × 3,969 × 6): USD 290. The decision was to tighten Target CPA by 10% (14 to 12.6; Tree A7 allows steps up to 20% after at least 100 conversions), the result in week 26 (spend 3,640 for 250 trials, USD 14.56). [M] [I] (why: [10-measurement, 2.6](10-measurement.md); [09-app, 2.3](09-app.md))
+Sources: F667, F669
+
+*Weeks 16 to 23: the lift study (incident 25).* A geo-based Conversion Lift study (app campaigns may use geo studies on both iOS and Android; one country; that no personal data is needed is our reading, [I]) ran for 6 weeks with 70% of geos treated. Before the study the account made 262 trials a week, 183.4 in treated and 78.6 in control geos. Treated geos made 1,100 trials on USD 16,668 (6 × 2,778). Control geos, without ads, made 118 (above the 65 minimum; treatment 1,100 is above 150). Scaled 70 ÷ 30, the control implies 118 × 70 ÷ 30 = 275 treated-geo trials without ads, so 825 were incremental (75%). Attributed cost per trial 16,668 ÷ 1,100 = USD 15.15; incremental 16,668 ÷ 825 = USD 20.20, just under break-even 21. Certainty of lift was 85% (a good chance). The test itself cost almost nothing: 354 trials not made (about 472 − 118) are worth 354 × 21 = 7,434 against 7,144 not spent (0.3 × 3,969 × 6): USD 290. The decision was to tighten Target CPA by 10% (14 to 12.6; Tree A7 allows steps up to 20% after at least 100 conversions), the result in week 26 (spend 3,640 for 250 trials, USD 14.56). [M] [I] (why: [10-measurement, 2.6](10-measurement.md); [09-app, 2.3](09-app.md))
+
+Sources: F302, F512, F515, F694
 
 **What the app's six months added up to.**
 
@@ -1308,7 +1512,7 @@ Twenty-eight rules, ordered by how much money they saved or would have saved in 
 6. **Make no edit for 2 weeks after a launch or restart, and never pause and resume to reset.** Learning lasts up to 7 days; about 50 conversions are needed. [M] ([12-playbooks, 2.7](12-playbooks.md); [04-bidding-budget, 2.11](04-bidding-budget.md))
 7. **Move a budget or target one step (about 5 to 15%), then wait a week or one to two conversion cycles.** The pages differ on step size (5 to 10%, 15% a week; bid changes at most 20% per change); the overlap is our reading [M] [I]. ([04-bidding-budget, 2.11](04-bidding-budget.md))
 8. **Judge every step by two-week marginal cost (extra spend ÷ extra results) against break-even.** The shop's step cost USD 96 net. [I] ([04-bidding-budget, 2.11](04-bidding-budget.md))
-9. **Apply a data exclusion within a day of a conversion outage, starting earlier by the conversion delay.** Do not backfill and do not remove it. [M] ([04-bidding-budget, 2.8](04-bidding-budget.md))
+9. **Apply a data exclusion as soon as a conversion outage is identified, starting earlier by the conversion delay.** Do not backfill and do not remove it. [M] ([04-bidding-budget, 2.8](04-bidding-budget.md))
 10. **Never read the last few days; compare complete days only.** Conversions are dated to the ad interaction (one page says the click, another the impression), so the newest days are often incomplete. [M] ([11-diagnostics, 2.8](11-diagnostics.md); [24-reporting, 2.8](24-reporting.md))
 11. **Bid on one funnel stage with at least 15 conversions in 30 days and a short delay.** [M] ([04-bidding-budget, 2.5](04-bidding-budget.md))
 12. **Upload offline conversions daily, with a time zone, within 90 days (63 for enhanced conversions for leads), and read the Results file.** [M] ([02-signals, 2.10](02-signals.md))
@@ -1321,13 +1525,15 @@ Twenty-eight rules, ordered by how much money they saved or would have saved in 
 19. **Compare the daily budget with the platform's multiple of the target (10 times the target CPA for Smart Bidding with Target CPA or Target ROAS and for Demand Gen; 15 times for app campaigns for engagement) [M] and plan slower learning if you fall short [I].** ([04-bidding-budget, 2.3](04-bidding-budget.md))
 20. **For most campaigns a day may reach twice the daily budget; read the month against daily budget × 30.4.** [M] ([04-bidding-budget, 2.11](04-bidding-budget.md))
 21. **Fix, then appeal once; wait 24 hours between appeals (an ad can be appealed up to 3 times); one suspension appeal at a time, at most 3 a week for the account.** [M] ([13-policy-privacy, 2.2](13-policy-privacy.md); [25-admin-billing, 2.13](25-admin-billing.md))
-22. **Run a lift study only when feasibility is not Low (Google does not recommend a study at Low) [M]; compare incremental cost with break-even, not with the attributed target [I].** The pages warn against comparing incremental CPA with an attribution-based target but give no break-even rule. ([10-measurement, 2.6](10-measurement.md))
+22. **Run a lift study only when feasibility is not Low (Google does not recommend a study at Low) [M]; compare incremental cost with break-even, not with the attributed target [I].** The pages give no break-even rule, and a warning against comparing incremental CPA with an attribution-based target is our reading, [I]. ([10-measurement, 2.6](10-measurement.md))
 23. **Replace low-performing assets after 3 to 4 weeks [M], in batches [I]; add, do not delete; never pause all assets of a group [M].** ([06-creative, 2.8](06-creative.md); [12-playbooks, 2.10](12-playbooks.md))
 24. **Judge a strategy at the level it optimises, not by segments inside a campaign.** [M] ([04-bidding-budget, 2.5](04-bidding-budget.md))
 25. **Use Google's own tools first: Explanations, custom notifications and Change history.** [M] ([11-diagnostics, 2.8](11-diagnostics.md))
 26. **Treat a recommendation as a suggestion with a decision; the optimization score does not have to reach 100% [M].** An applied recommendation can be undone from Change history for 30 days. [M] ([12-playbooks, 2.8](12-playbooks.md); [11-diagnostics, 2.1 and 2.8](11-diagnostics.md))
 27. **Log every change with its trigger, expected result and review date.** [I] ([12-playbooks, 2.8](12-playbooks.md))
 28. **Every quarter recompute break-even and target from measured rates, not assumed ones.** The cleaning company's value per lead fell from USD 72 to USD 60.48. [I] ([08-leads, 2.10](08-leads.md))
+
+Sources: F29, F43, F50, F53, F73, F77, F79, F84–F86, F113, F115, F121, F126, F131, F135, F138, F193, F202, F225, F283, F419, F444, F451, F462, F486, F492, F495, F501, F511, F529, F554, F575, F592, F601, F612, F631, F647, F662, F680, F683, F686, F689, F695–F718
 
 ## 3. Practitioner evidence
 
@@ -1421,3 +1627,25 @@ Where the platform's pages do not settle a point, the tree or phase had to decid
 - [24-reporting](24-reporting.md): lag, discrepancies and scheduled reports.
 - [20-awareness-reach](20-awareness-reach.md), [22-placements-brand-safety](22-placements-brand-safety.md): awareness and placement controls when a project adds them.
 - [15-sources-changelog](15-sources-changelog.md): dated platform changes for the monthly check.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. F numbers are resolved in `research/source-maps/17-project-runbook.json`.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-16 | Added a Sources line (F numbers) to each tree node, tree part, phase, cadence part, incident, project paragraph and the rules list that rests on a platform fact, and a source map of 718 facts that were already in the library. A list covers the whole block above it, not one sentence. The templates, the week-by-week tables and the closing tables of the three projects hold only our own design and invented arithmetic and have no Sources line | 2 |
+| 2026-12-16 | Statements that no recorded fact supports are now marked `[I]` or "our reading" instead of `[M]`: for example the Ad Rank rule between Performance Max and Standard Shopping, that "Ad strength is a checklist", the lost impression share (budget) signal for a budget limit, the weekly pace of adding negatives, the per-system split of App campaigns, "only trial start primary", the 3 to 10 day lag of qualified-lead uploads and the "no page gives a minimum" claims | 2.1 to 2.11 |
+| 2026-12-16 | The limited-by-budget bidding update was written as "starting August 17, 2026". It began on that date and Google finished the global rollout on 27 August 2026 ([Google answer 17125145](https://support.google.com/google-ads/answer/17125145?hl=en), read 2026-12-16); Google says it does not change budgets or targets automatically because of the update | 2.8 Monthly, 2.9 incident 19 |
+| 2026-12-16 | Performance Max was said to be offered only for the Sales, Leads and Local store visits and promotions goals, and the goal was said to decide the bid strategies. One page gives that list; other pages add Website traffic or no goal, and the campaign type decides which strategies are offered | 2.1 T0.1 |
+| 2026-12-16 | "No page gives a minimum conversion count for Target CPA on Search" is now our reading: pages give 15 leads a month for staying on Maximize conversions and 15 to 30 conversions before a target in other settings | 2.1 T0.3 |
+| 2026-12-16 | Two primary Purchase actions being a "listed common mistake", and tag-based tracking being the "default route", are our reading: Google says to keep one primary Purchase action, and tag-based tracking is one of two set-up routes | 2.2 S1, S2 |
+| 2026-12-16 | The 50 conversions a week figure is stated for Target ROAS only, not for all value bidding; "up to 20 images" is an asset-group figure on one page and others say 15 | 2.2 S6, S8 |
+| 2026-12-16 | The lead form asset needs delivery by CRM webhook, email notification or download, and terms-of-service acceptance before the first form goes live, with a policy review after some edits (earlier: a webhook and a form approval). New outcome actions are promoted after the longer of the conversion cycles or 4 weeks, and "2 to 3 weeks as secondary" is Google's advice for the enhanced conversions for leads action | 2.3 L2, L3 |
+| 2026-12-16 | "No page gives a lead-specific Performance Max set-up, no keyword control" is now our reading: pages list lead goals for Performance Max and allow lead forms there. Pay-per-lead names calls and messages "such as" valid leads, so "fixed to calls and messages" and "forms do not count" are our reading | 2.3 L5, 2.5 C5 |
+| 2026-12-16 | "No percentage is published" for a first Target CPA was wrong: pages give 20% above the observed CPA for in-app events and within 15% of historical performance when adjusting a target | 2.3 L7 |
+| 2026-12-16 | App campaigns: the 10-users-a-day rule is for using an in-app action for App campaign optimization (the pages do not name tCPA there); wbraid is tied to iOS conversions, not web; only major geographic changes are to be avoided while learning; the 14 days is for evaluating after 1 to 2 conversion cycles | 2.4 A3, A4, A6, A9, A10 |
+| 2026-12-16 | The call route "calls to a number on your site" no longer lists a verified domain, which no fact states | 2.5 C2 |
+| 2026-12-16 | "Silently optimises toward the default" lost "silently"; the portfolio bid strategy row now lists Search, Display and Shopping; Customer Match lists are no longer "uploaded once" (the 100 active users rule applies to lists uploaded or refreshed on or after 1 February 2024); only Performance Max is stated to optimise for the next dollar; budget steps between objectives are 5 to 10%, never above 15% a week | 2.6 |
+| 2026-12-16 | "Change a target by about 20% at most" is our rule: the 20% and a week between changes apply to bids, and one page says CPA and ROAS targets can be changed as often as you like | 2.7 Phase 7 |
+| 2026-12-16 | "The platform sets no acceptable gap" between Google Ads and the outside record was wrong: one page says to contact Support when the gap is above 15 to 20%. The quarterly claim that fewer, larger campaigns perform better is limited to Target ROAS, and the pages do give budget multiples | 2.8 Monthly, Quarterly |
