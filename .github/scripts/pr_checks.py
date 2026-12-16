@@ -8,7 +8,7 @@ new contribution. Python 3.9+, standard library only, no AI.
 
 Blocking (exit 1):
   structure   research-kit/tools/check_kb.py on each platform folder touched must report problems: 0
-  links       relative links in changed Markdown files must point to files that exist
+  links       relative links in changed Markdown files must point to files that exist (links shown as code are skipped)
   anchors     a "#section" link must name a heading or <a id> of its Markdown target: checked on links in changed files
               and on links from any Markdown file into a changed one, so a renamed heading is caught. A link that was already
               broken at --base is only a note, so old text does not block
@@ -46,6 +46,7 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 # Any quoted span, paired left to right. (The old pattern asked for 20 characters inside the quotes, so a short quoted
 # phrase was skipped and its closing quote then opened a "quotation" that ran to the next quote mark.)
 QUOTE = re.compile(r"[\"“]([^\"“”]*)[\"”]")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 FNUM = re.compile(r"\bF(\d+)\b")
 FRANGE = re.compile(r"\bF(\d+)(?:\s*[–-]\s*F?(\d+))?\b")
 V1REF = re.compile(r"\b(T\d\d)(?:-[A-Z])?\s+([a-z][a-z0-9-]*)#((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+)")
@@ -126,9 +127,20 @@ def check_structure(platforms):
             fails.append(f"structure: {p}: check_kb.py says '{last.strip()}' (run it to see the list)")
 
 
-def check_links(path):
-    text = open(os.path.join(ROOT, path), encoding="utf-8").read()
-    base = os.path.dirname(os.path.join(ROOT, path))
+def without_code(text):
+    """The text with fenced blocks and code spans blanked, line numbers kept: a link shown as code is no link."""
+    out, fence = [], None
+    for line in text.split("\n"):
+        mark = re.match(r"\s{0,3}(```|~~~)", line)
+        if mark:
+            fence = None if fence == mark.group(1) else fence or mark.group(1)
+        out.append("" if mark or fence else CODE_SPAN.sub("", line))
+    return "\n".join(out)
+
+
+def check_links(path, root=ROOT):
+    text = without_code(open(os.path.join(root, path), encoding="utf-8").read())
+    base = os.path.dirname(os.path.join(root, path))
     for m in LINK.finditer(text):
         target = m.group(1).split("#")[0]
         if not target or re.match(r"[a-z]+:", target) or target.startswith("/"):

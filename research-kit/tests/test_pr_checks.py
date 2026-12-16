@@ -184,6 +184,23 @@ class MathsCitationsTest(unittest.TestCase):
 KB_TOOL = os.path.join(HERE, "..", "tools", "check_kb.py")
 
 
+class LinkTest(unittest.TestCase):
+    """A link shown as code (a code span or a fenced block) is no link; a real one that points nowhere still blocks."""
+
+    def test_links_in_code_are_ignored(self):
+        pc.fails.clear()
+        page = ("Write `[x](in-span.md)` and ``[y](in-`double`.md)``.\n\n"
+                "```markdown\n[z](in-fence.md)\n```\n\n"
+                "[`code` as link text](real.md)\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "a.md"), "w", encoding="utf-8") as fh:
+                fh.write(page)
+            pc.check_links("a.md", root=tmp)
+        self.assertEqual(len(pc.fails), 1, pc.fails)
+        self.assertIn("a.md:7: 'real.md'", pc.fails[0])
+        pc.fails.clear()
+
+
 class AnchorTest(unittest.TestCase):
     """A '#section' link must name a heading or anchor of its target."""
 
