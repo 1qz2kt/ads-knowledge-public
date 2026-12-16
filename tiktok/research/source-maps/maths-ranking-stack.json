@@ -646,5 +646,23 @@
   "url": "https://ads.tiktok.com/resources/help/article/bidding-methods?lang=en",
   "tier": "M",
   "src": "official"
+ },
+ "F109": {
+  "fid": "t13-20261217-107",
+  "url": "https://arxiv.org/html/2508.20582",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F110": {
+  "fid": "t13-20261217-108",
+  "url": "https://arxiv.org/html/2501.08695",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F111": {
+  "fid": "t13-20261217-109",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
  }
 }

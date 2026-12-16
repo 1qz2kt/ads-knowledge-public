@@ -64,7 +64,7 @@ Tags on every claim:
 | Tag | Meaning |
 |---|---|
 | [M] | TikTok's own help pages, policies, developer docs or announcements |
-| [E] | TikTok's own engineering or research work: engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see |
+| [E] | TikTok's own engineering or research work, including ByteDance research papers (the entry then names the system the paper itself names, which may be Douyin or another ByteDance product, not TikTok): engineering blog posts, research papers, patent filings, earnings-call remarks, official videos. It shows what was built and tested (a patent shows a design, not proof that it was built), not what one advertiser will see |
 | [P] | Practitioners: agencies, tool makers, trade press (with sample and method where given) |
 | [S] | Creator videos (read through NotebookLM): a hypothesis to test, not a rule |
 | [A] | An answer from the platform's AI advisor: a lead, checked against [M] where possible |

@@ -28,7 +28,7 @@ BASE_VALUE = 10_000                            # units of "advertiser value" bef
 ADS_REL_AUC = (("DIN", 0.20), ("MHA", 0.12), ("CAN", 0.14))     # Adaptive Domain Scaling (SIGIR 2025), relative AUC gain in % (AUC minus 0.5)
 GAINS = (  # (paper, system the paper names, metric, reported relative change in %)
     ("Adaptive Domain Scaling", "Douyin Advertisement Platform", "ADVV", 1.00),
-    ("RankMixer", "an unnamed advertising scenario at Douyin", "ADVV", 3.90),
+    ("RankMixer", "an unnamed advertising scenario (the paper's system is Douyin feed recommendation)", "ADVV", 3.90),
     ("GEAR", "Douyin Ads platform", "ADVV", 0.658),
     ("GEAR", "Douyin Ads platform", "ADSS", 0.563),
     ("TokenMixer-Large", "Douyin feed advertising", "ADSS", 2.0),
@@ -92,7 +92,7 @@ def compute():
     # --- reported gains applied to an illustrative base
     rows = []
     for paper, system, metric, g in GAINS:
-        rows.append([paper, system, metric, spct(g, 3).rstrip("0").rstrip(".") + "%" if False else spct(g, 3 if g < 1 else 2),
+        rows.append([paper, system, metric, spct(g, 3 if g < 1 else 2),
                      num(BASE_VALUE * (1 + g / 100), 1 if g < 1 else 0)])
     T["gains"] = table(["Paper", "System the paper names", "Metric", "Reported relative change", f"{num(BASE_VALUE)} units would become"], rows)
     # --- scale and hardware use (RankMixer Table 6)
@@ -114,7 +114,7 @@ def compute():
         rows.append(["SUMMA", f"{name} (offline test set)", f"{a:.{d}f}{'' if a < 1 else '%'} embedding baseline", f"{b:.{d}f}{'' if a < 1 else '%'}",
                      f"{spct(100 * (b / a - 1), 1)} relative"])
     for name, g in UG:
-        rows.append(["UG-Sep", f"Serving latency, {name}", "100% of its old latency", f"{100 - g:.1f}%", f"{pct(g, 1)} lower"])
+        rows.append(["UG-Sep", f"Serving latency, {name} (offline)", "100% of its old latency", f"{100 - g:.1f}%", f"{pct(g, 1)} lower"])
     T["speed"] = table(["Paper", "Quantity", "Before or baseline", "After", "Change we compute"], rows)
     V["ads_train"] = spct(100 * (ADS_TRAIN[1] / ADS_TRAIN[0] - 1), 1)
     V["summa_sum"] = pct(sum(SUMMA_TASKS), 1)
