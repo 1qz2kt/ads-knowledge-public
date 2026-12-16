@@ -5,6 +5,7 @@ Look-up pages built from the recorded facts. Use them to find a figure fast; use
 | Page | What it holds |
 |---|---|
 | [limits.md](limits.md) | Every threshold, minimum, maximum, spec, time window, account limit and policy limit that a recorded fact states, one row each, with the date checked and the cited facts. Where two Google pages give different figures, both are kept and marked **Pages disagree**. |
+| [search-matching.md](search-matching.md) | Which searches your ads can enter, as one ordered flow: match types, close variants, negative keywords, search themes, AI Max and Performance Max, and which keyword or campaign wins when several match. Every step cites a recorded fact. |
 
 ## How the pages are made
 
