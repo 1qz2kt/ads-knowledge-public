@@ -15,7 +15,7 @@ Three kinds of tool answer three different questions `[I]`:
 | Tool | Question it answers | What it uses | Where to read |
 |---|---|---|---|
 | Attribution | Which ad gets the credit for this counted conversion? | Events tied to a person's contacts with ads | [Attribution](attribution.md) |
-| Lift test | Did this campaign cause extra results? | A random comparison with a group held back | `lift-tests.md` (card M-08) |
+| Lift test | Did this campaign cause extra results? | A random comparison with a group held back | [lift-test statistics](lift-tests.md) (card M-08) |
 | Media mix model (MMM) | How much of total sales does each channel explain, and how does each respond to more money? | Totals over time, channel by channel | this page |
 
 Robyn's guide says an MMM uses aggregated data, covers online and offline channels together with price, promotion and season, and can answer questions such as sales and return per channel, how to split a budget and where the next money should go. It contrasts this with multi-touch attribution, which relies on online signals, and says that for some questions an incrementality study or attribution fits better `[E]`. Robyn's homepage says it needs no personal data, cookies or Meta Pixel `[E]`. It reads patterns in totals and never observes who saw which ad, so on its own it shows association, not proof of cause `[I]`.
@@ -378,14 +378,14 @@ Sources: F65, F66, F68.
 
 ### Step 7. Calibration with experiment results
 
-An MMM can fit the history well and still give a channel's effect to another one, especially where spends move together or ads follow demand `[I]`. A good experiment measures one channel's effect over one period without that problem (how experiments are run belongs to card M-08, `lift-tests.md`). Robyn takes such results as an input `[E]`:
+An MMM can fit the history well and still give a channel's effect to another one, especially where spends move together or ads follow demand `[I]`. A good experiment measures one channel's effect over one period without that problem (how lift studies are sized and read is in [lift-test statistics](lift-tests.md), card M-08). Robyn takes such results as an input `[E]`:
 
 - Each study is a row with `channel`, `liftStartDate`, `liftEndDate`, `liftAbs` (the extra result the test measured), `spend`, `confidence`, `metric` and `calibration_scope` (immediate or total).
 - A study must lie inside the modelling window and measure the dependent variable. Robyn warns if its spend differs from the data by more than 10% or its confidence is below 0.8.
 - For each study, Robyn takes the model's effect for that channel over the study dates, scales it to the study's length and compares it with the measured lift. In "immediate" scope, what carried over from spend before the study is removed first. The demo script recommends "immediate" for lift experiments, and Weibull PDF adstock when calibrating.
 - The estimate must match the spend in the data. The demo's example: a channel usually spends USD 100K a week and the experimental holdout is 70%; enter the estimate for the USD 30K, not the USD 70K.
 
-Robyn's guide recommends calibrating with Meta Conversion Lift or GeoLift, run regularly, and says Robyn takes only point estimates (one number, no range), since an experiment measures one period and not the whole window `[E]`.
+Robyn's guide recommends calibrating with Meta Conversion Lift or [GeoLift](lift-tests.md#step-8-geolift-when-you-cannot-split-people), run regularly, and says Robyn takes only point estimates (one number, no range), since an experiment measures one period and not the whole window `[E]`. What Meta itself reports about how certain a lift result is can be read in [Step 4 of the lift-test page](lift-tests.md#step-4-what-meta-reports-about-certainty).
 
 Sources: F71, F67, F72, F50, F73.
 
@@ -583,7 +583,7 @@ We also found no Meta business or Help page that adds method detail; that search
 
 - [10 Measurement](../10-measurement.md): mix modelling within measurement as a whole, experiments and geo tests.
 - [Attribution and modelled conversions](attribution.md): how credit for a conversion is assigned.
-- Lift-test statistics (`lift-tests.md`, card M-08): how experiments are sized and read.
+- [Lift-test statistics](lift-tests.md) (card M-08): how experiments are sized and read.
 
 ## 8. Sources
 
