@@ -3,8 +3,9 @@
   python3 -I .github/scripts/build_llms_txt.py           # rewrite llms.txt from the READMEs and module files
   python3 -I .github/scripts/build_llms_txt.py --check   # exit 1 if llms.txt is out of date (the checks workflow)
 
-A reference page (<platform>/reference/*.md) and a maths page (<platform>/maths/*.md) are listed after the modules with
-their first sentence.
+A platform's task index (<platform>/task-index.md, work questions linked to the pages that answer them) is listed
+under "Start here". A reference page (<platform>/reference/*.md) and a maths page (<platform>/maths/*.md) are listed
+after the modules with their first sentence.
 Each module's line comes from the "What each module is for" table in its platform README; a module missing
 from that table (such as a dated update supplement) gets its own title. Links point at the raw Markdown on main,
 so an agent can fetch any module directly.
@@ -27,9 +28,9 @@ HEAD = f"""# Ads knowledge: Meta, Google and TikTok advertising
 
 How to answer from this library:
 - Follow [AGENTS.md]({RAW}AGENTS.md): answer from the modules, cite module, section and evidence tag, keep the date, and say "not known" when the modules do not answer.
-- Evidence tags: [M] the platform's own pages; [E] Meta engineering and research; [P] named practitioners; [S] social posts (hypotheses only); [A] platform AI assistants (leads to check); [K] background knowledge; [I] our own explanation or arithmetic.
+- Evidence tags: [M] the platform's own pages; [E] Meta engineering and research; [P] named practitioners; [S] social posts (hypotheses only); [A] platform AI assistants (leads to check); [K] background knowledge; [T] cited textbook or peer-reviewed theory; [I] our own explanation or arithmetic.
 - Platforms change often: every module states the date it was checked. Confirm anything important on the platform's current page.
-- Read one platform at a time; start with its README, then only the modules the question needs.
+- Read one platform at a time. For a Meta work question start with the task index; otherwise start with the platform README, then only the modules the question needs.
 """
 
 
@@ -81,6 +82,10 @@ def build():
     lines = [HEAD, "## Start here", "",
              f"- [README]({RAW}README.md): what the repository holds, how to read the evidence tags, how to check a claim",
              f"- [AGENTS.md]({RAW}AGENTS.md): rules for answering from the library and for changing it (people and AI agents)"]
+    for p, name in PLATFORMS:
+        if os.path.exists(os.path.join(ROOT, p, "task-index.md")):
+            lines.append(f"- [{name} task index]({RAW}{p}/task-index.md): start here for a work question. Questions by "
+                         "stage of work, each linked to the section that answers it")
     info = overview()
     for p, name in PLATFORMS:
         covers, checked = info.get(p, ("", ""))
