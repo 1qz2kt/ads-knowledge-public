@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
 
 **Where this sits:** Module 01 explains how an ad wins an auction and gets delivered; this module covers the two numbers you control in that auction, the bid and the budget. It comes after campaign structure (module 03) and before the commerce, measurement and diagnostic modules that depend on those settings.
 **Read first:** [01 — How delivery works](01-system-model.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -602,10 +602,6 @@ Out of Phone campaigns need 3 to 4 weeks after the signed IO, retail pop-ups may
 Meet the signal prerequisites first; start with a single cell for baseline learnings and ensure enough spend and reach for multi-cell setups. [M] (A Conversion Lift Study is a measurement test that compares exposed and unexposed groups; the pages do not give a minimum budget.) [I]
 
 Sources: F409, F410, F411, F412, F413, F386, F387, F333, F156, F129, F209, F352, F356, F54
-
-### 2.11 Supplementary rules that affect budget and delivery
-
-The sections before this one explain how bids and budgets work. The rules below are separate platform statements that decide whether a budget is actually spent, whether a campaign can be copied to scale it, and what a campaign needs before certain goal types work. They are grouped by the question they answer.
 
 ## 3. Practitioner evidence
 

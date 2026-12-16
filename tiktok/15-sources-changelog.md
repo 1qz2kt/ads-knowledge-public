@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-16 (2027-01-01 API change clarified; GMV Max 2027 changes pending)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -430,6 +430,65 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module's own statements after its first check, newest first. Platform changes are in section 2.
+
+### 2026-12-17: catch-all blocks folded into their topics (T-15)
+
+Modules 04, 06, 07, 13, 21 and 25 had blocks appended late: a catch-all sub-section (in 13, an unnumbered block) held rules that belong with other sections, and in 25 sections 2.9 and 2.10 sat inside section 5 (What is not known), after 2.11. Each sub-section below moved to the section it belongs with. No sentence, number or tag changed; only headings did, where shown. No section number changed. Where a section has one closing Sources line for all its sub-sections, the moved sub-section follows that line, so no Sources line was split from what it covers. The headings 04 2.11, 06 2.12, 07 2.13, 13 "Supplementary rules and details" and 21 2.11 no longer exist; their lead-in paragraphs, which only described the block, were removed with them. The six links into these modules from this module use the anchor #5-what-is-not-known, which is unchanged. One pointer in module 17 (04, 2.5 and 2.11) now reads 04, 2.5; see that module's own changelog.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 04: Why a budget may not be spent: the account balance | 2.11 Supplementary rules that affect budget and delivery | Section 2.5, after "Common mistakes" | none: moved, text unchanged |
+| 04: Protection and compensation programs need an uninterrupted campaign | 2.11 Supplementary rules that affect budget and delivery | Section 2.7, after "Common mistakes" | none: moved, text unchanged |
+| 04: Requirements before some goal types work | 2.11 Supplementary rules that affect budget and delivery | Section 2.4, after "Common mistakes" | none: moved, text unchanged |
+| 04: Smart+ outperforming criterion | 2.11 Supplementary rules that affect budget and delivery | Section 2.2, after "Common mistakes" | none: moved, text unchanged |
+| 04: Copying and editing campaigns when scaling in bulk | 2.11 Supplementary rules that affect budget and delivery | Section 2.5, after "Why a budget may not be spent: the account balance" | none: moved, text unchanged |
+| 06: Managing comments on ads | 2.12 Further details from the platform's pages | Section 2.4, after "Managing comments on ads"; heading now "Managing comments on ads: actions in Ads Manager" | none: moved, text unchanged |
+| 06: Disclaimers: link title limit | 2.12 Further details from the platform's pages | Section 2.6, after "Translate and dub" | none: moved, text unchanged |
+| 06: Spark Ads: caption is locked | 2.12 Further details from the platform's pages | Section 2.3, after "Common errors and fixes" | none: moved, text unchanged |
+| 06: Symphony Creative Studio: content limits and tips | 2.12 Further details from the platform's pages | Section 2.5, after "Symphony Agent" | none: moved, text unchanged |
+| 06: BytePlus tokens and Dreamina Seedance | 2.12 Further details from the platform's pages | Section 2.6, after "Disclaimers: link title limit" | none: moved, text unchanged |
+| 06: Dedicated iOS 14.5+ campaigns | 2.12 Further details from the platform's pages | Section 2.10, after "How to read results" | none: moved, text unchanged |
+| 06: Smart Multi Ad Text preview | 2.12 Further details from the platform's pages | Section 2.7, after "Smart Multi Ad Text (Search campaigns)" | none: moved, text unchanged |
+| 06: Instant Pages speed | 2.12 Further details from the platform's pages | Section 2.8, after "Instant Pages" | none: moved, text unchanged |
+| 06: Case-study details not placed elsewhere | 2.12 Further details from the platform's pages | Section 2.11, after "Lead generation cases"; heading now "Other case-study details" | none: moved, text unchanged |
+| 07: Extending 2.2: general product fields and event parameters | 2.13 Supplementary field rules, limits and account details | Section 2.2, after "Common mistakes"; heading now "General product fields and event parameters: exact rules" | none: moved, text unchanged |
+| 07: Extending 2.2: GTIN | 2.13 Supplementary field rules, limits and account details | Section 2.2, after "General product fields and event parameters: exact rules"; heading now "GTIN" | none: moved, text unchanged |
+| 07: Extending 2.2 and 2.4: event parameters and the content_id spelling | 2.13 Supplementary field rules, limits and account details | Section 2.4, after "Common mistakes"; heading now "Event parameters and the content_id spelling" | none: moved, text unchanged |
+| 07: Extending 2.4: purchase counting in reports | 2.13 Supplementary field rules, limits and account details | Section 2.4, after "Event parameters and the content_id spelling"; heading now "Purchase counting in reports" | none: moved, text unchanged |
+| 07: Extending 2.5: Travel catalogs (flights, hotels, destinations) | 2.13 Supplementary field rules, limits and account details | Section 2.5, after "Common mistakes"; heading now "Travel catalogs: field rules (flights, hotels, destinations)" | none: moved, text unchanged |
+| 07: Extending 2.5: Automotive catalogs | 2.13 Supplementary field rules, limits and account details | Section 2.5, after "Travel catalogs: field rules (flights, hotels, destinations)"; heading now "Automotive catalogs: field rules" | none: moved, text unchanged |
+| 07: Extending 2.5: Streaming catalogs and Media Cards | 2.13 Supplementary field rules, limits and account details | Section 2.5, after "Automotive catalogs: field rules"; heading now "Streaming catalogs: field rules and Media Cards" | none: moved, text unchanged |
+| 07: Extending 2.7: Video Shopping Ads add-ons, Spark Ads and budgeting | 2.13 Supplementary field rules, limits and account details | Section 2.7, after "Common mistakes [I]"; heading now "Video Shopping Ads: add-ons, Spark Ads and budgeting (further rules)" | none: moved, text unchanged |
+| 07: Extending 2.8: accounts, linking and Business Pages | 2.13 Supplementary field rules, limits and account details | Section 2.8, after "Legacy: TikTok Storefront"; heading now "Accounts, linking and Business Pages (further rules)" | none: moved, text unchanged |
+| 07: Extending 2.9: Product GMV Max settings and ROI | 2.13 Supplementary field rules, limits and account details | Section 2.9, after "ROI target, budget and delivery"; heading now "Product GMV Max settings and ROI (further rules)" | none: moved, text unchanged |
+| 13: Ad review: timing, checklist and account warnings (extends 2.2) | Supplementary rules and details | Section 2.2, after "Ad account health"; heading now "Ad review: timing, checklist and account warnings" | none: moved, text unchanged |
+| 13: Ad account health: customer feedback (extends 2.2) | Supplementary rules and details | Section 2.2, after "Ad review: timing, checklist and account warnings"; heading now "Ad account health: customer feedback" | none: moved, text unchanged |
+| 13: Intellectual property reports (extends 2.3) | Supplementary rules and details | Section 2.3, after "Intellectual property and misuse of identity"; heading now "Intellectual property reports" | none: moved, text unchanged |
+| 13: Alcohol, drugs and weight management (extends 2.4 and 2.5) | Supplementary rules and details | Section 2.4, after "Alcohol"; heading now "Alcohol, drugs and weight management: further rules" | none: moved, text unchanged |
+| 13: Financial services (extends 2.4) | Supplementary rules and details | Section 2.4, after "Financial services"; heading now "Financial services: disclosure, NFT and P2P rules" | none: moved, text unchanged |
+| 13: Healthcare and pharmaceuticals by country (extends 2.5) | Supplementary rules and details | Section 2.5, after "Other age-gated categories filed with this policy"; heading now "Healthcare and pharmaceuticals by country" | none: moved, text unchanged |
+| 13: Licence and certificate requirements in Asia (extends 2.5 and 2.10) | Supplementary rules and details | Section 2.8, after "Out of Phone ads"; heading now "Licence and certificate requirements in Asia" | none: moved, text unchanged |
+| 13: Minors and age targeting (extends 2.7 and 2.11) | Supplementary rules and details | Section 2.7, after "Age targeting"; heading now "Minors and age targeting: further rules" | none: moved, text unchanged |
+| 13: Destination, location and placement rules (extends 2.7) | Supplementary rules and details | Section 2.7, after "Out-of-phone creative and Instant Pages"; heading now "Destination, location and placement rules" | none: moved, text unchanged |
+| 13: Interactive add-ons: specifications (extends 2.7) | Supplementary rules and details | Section 2.7, after "Interactive add-ons"; heading now "Interactive add-ons: specifications" | none: moved, text unchanged |
+| 13: Messaging, Promote and shop terms (extends 2.8) | Supplementary rules and details | Section 2.8, after "Licence and certificate requirements in Asia"; heading now "Messaging, Promote and shop terms: further rules" | none: moved, text unchanged |
+| 13: Credits, coupons and payment methods (extends 2.9) | Supplementary rules and details | Section 2.9, after "Healthcare and legal services (market-specific terms)"; heading now "Credits, coupons and payment methods" | none: moved, text unchanged |
+| 13: Tracking and cookies: dated platform changes (extends 2.11) | Supplementary rules and details | Section 2.11, after "Sensitive subject matter and transparency"; heading now "Tracking and cookies: dated platform changes" | none: moved, text unchanged |
+| 21: Comments on ads and Blocked Words (next to 2.5 Community Interaction) | 2.11 Supplementary rules and settings that apply across this module | Section 2.5, after "Business Account Audience"; heading now "Comments on ads and Blocked Words" | none: moved, text unchanged |
+| 21: Cost per view and the budget types (next to 2.3 Bidding methods) | 2.11 Supplementary rules and settings that apply across this module | Section 2.3, after "Bid strategies (not the same as bidding methods)"; heading now "Cost per view and the budget types" | none: moved, text unchanged |
+| 21: Landing-page links, UTM and deeplinks (next to 2.4 Engaged Session and UTM tracking) | 2.11 Supplementary rules and settings that apply across this module | Section 2.4, after "UTM parameters"; heading now "Landing-page links, UTM and deeplinks" | none: moved, text unchanged |
+| 21: Converting to an Organization Account (next to 2.6) | 2.11 Supplementary rules and settings that apply across this module | Section 2.6, after "Upgrade process and the 15-day trial"; heading now "Converting to an Organization Account" | none: moved, text unchanged |
+| 21: Spark Ads eligibility (next to 2.7) | 2.11 Supplementary rules and settings that apply across this module | Section 2.7, after "Rules and limits"; heading now "Spark Ads eligibility" | none: moved, text unchanged |
+| 21: Publishing through an e-commerce partner platform (next to 2.8) | 2.11 Supplementary rules and settings that apply across this module | Section 2.8, after "What it is"; heading now "Publishing through an e-commerce partner platform" | none: moved, text unchanged |
+| 21: Lead delivery troubleshooting (applies to lead forms in 2.1) | 2.11 Supplementary rules and settings that apply across this module | Section 2.1, after "Features that are limited to some objectives"; heading now "Lead delivery troubleshooting" | none: moved, text unchanged |
+| 21: Placements and keyword quality (next to 2.2) | 2.11 Supplementary rules and settings that apply across this module | Section 2.2, after "Landing page rules and preloading"; heading now "Placements and keyword quality" | none: moved, text unchanged |
+| 21: LIVE GMV Max extras (next to 2.10) | 2.11 Supplementary rules and settings that apply across this module | Section 2.10, after "Pointer to module 07"; heading now "LIVE GMV Max extras" | none: moved, text unchanged |
+| 21: Content restrictions (next to 2.9) | 2.11 Supplementary rules and settings that apply across this module | Section 2.9, after "Adult content limits"; heading now "Content restrictions" | none: moved, text unchanged |
+| 25: 2.9 After Conversion Experience policy | Inside section 5 (What is not known), after its open-question list | Section 2.9, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
+| 25: Other account rules that arrived with this section | 2.9 After Conversion Experience policy | Section 2.6, after "Other account rules in the roles pages"; heading now "Other account rules and Seller Center roles" | none: moved, text unchanged |
+| 25: 2.10 Teen safety, catalog and micro-series publishing | Inside section 5 (What is not known), after its open-question list | Section 2.10, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
+| 25: Value-added tax on ads | 2.10 Teen safety, catalog and micro-series publishing | Section 2.2, after "Tax on invoices" | none: moved, text unchanged |
+| 25: TikTok One creative services | 2.10 Teen safety, catalog and micro-series publishing | Section 2.1, after "TikTok One payments (creator collaborations)" | none: moved, text unchanged |
 
 ### 2026-12-17: Conversion Lift page in module 10
 

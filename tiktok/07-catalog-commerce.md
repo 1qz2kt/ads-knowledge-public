@@ -1,6 +1,6 @@
 # 07 — Catalog and commerce
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
 
 **Where this sits:** This module is where the campaign you built in the earlier modules gets something to sell. It sits after the modules on signals, campaign structure, bidding, audiences and creative, because catalog and shop ads reuse all of them, and it feeds the diagnostics module when numbers look wrong.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -1159,9 +1159,6 @@ Sources: F876, F946, F1026, F1027, F1037, F1038
 - A Spark Ad can pull a post from a TikTok account authorized through Business Center [M].
 
 Sources: F818, F846, F872, F1044–F1046
-
-### 2.13 Supplementary field rules, limits and account details
-This part collects exact rules that belong with the sections above but were not placed in them. Each sub-section names the section it extends.
 
 ## 3. Practitioner evidence
 

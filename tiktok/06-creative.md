@@ -1,6 +1,6 @@
 # 06 — Creative
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
 
 **Where this sits:** This module covers the part of an ad people actually see. It comes after the setup modules (how delivery works, how campaigns are built) and feeds the commerce, awareness and creator modules that depend on good ads.
 **Read first:** [01 — How delivery works](01-system-model.md) and [03 — Campaign structure](03-campaign-structure.md)
@@ -595,9 +595,6 @@ Sources: F1, F2, F3, F4, F5, F6, F405
 These are the platform's own showcased results; no page found gives the budgets or the comparison used.
 
 Sources: F410–F412
-
-### 2.12 Further details from the platform's pages
-This sub-section collects details that sit between the numbered sections above: comment management, disclaimers, Symphony limits, Spark Ads captions, and a few other rules. Each one is stated as the platform's help pages give it, as of December 2026.
 
 ## 3. Practitioner evidence
 

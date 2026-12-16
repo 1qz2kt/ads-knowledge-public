@@ -1,6 +1,6 @@
 # 21 — Traffic and engagement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
 
 **Where this sits:** This module covers the Consideration objectives, the middle of the funnel, where the goal is to get people to visit a page you own or to join your TikTok account, rather than to buy straight away. It builds on how campaigns and bids are set up and leads into creators, branded content and reporting.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -570,10 +570,6 @@ Sources: F326–F333
 Glams Jewel ran Spark Ads with the Community Interaction objective to grow followers, reporting 3.6K+ new followers, 92K+ impressions and CTR above 11.2% in 8 days. [M] Implied clicks: at least about 10,300 [I]. TikTok states, from internal data, that brand accounts with at least 1M followers have a 15% higher engagement rate than smaller ones. [M] The case study does not report spend, so cost per follower cannot be calculated.
 
 Sources: F140–F142
-
-### 2.11 Supplementary rules and settings that apply across this module
-
-This block collects platform rules that did not fit the main sections but affect traffic and engagement campaigns. Each sub-section names the main section it belongs next to. The facts are the platform's own help-page statements; the platform does not publish the reasoning behind most of them, so only the stated rules are given. All statements are as of December 2026.
 
 ## 3. Practitioner evidence
 

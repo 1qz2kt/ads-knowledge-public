@@ -1,6 +1,6 @@
 # 13 — Policy and privacy
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (8 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
 
 **Where this sits:** Every other module assumes your ad is allowed to run. This module sits upstream of them: it covers the checks that decide whether an account, an ad or a product gets to deliver at all, and what data you may send to TikTok.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -1300,9 +1300,6 @@ Sources: F912–F947
 From February 28, 2022, the TikTok Pixel uses first- and third-party cookies, and pixels created after that date have cookies on by default. [M] Other items in the January 2022 release notes: TikTok Instant Pages became available globally from January 25, 2022; Video Shopping Ads (product cards in ads) were in Beta for allow-listed accounts only; and from January 18, 2022 each iOS 14 Dedicated Campaign supports 2 ad groups. [M] These are history; check the current help pages before relying on them (as of December 2026).
 
 Sources: F1020, F1014, F1015, F1017
-
-### Supplementary rules and details
-This part collects rules and settings that belong to several sections of the module (ad review, regulated industries, formats, Promote terms, credits, privacy) but were not covered in the earlier parts. Each topic below names the section it extends.
 
 ## 3. Practitioner evidence
 

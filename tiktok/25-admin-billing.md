@@ -1,6 +1,6 @@
 # 25 — Admin and billing
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see the changelog in 15)
 
 **Where this sits:** This module covers the business side of advertising on TikTok: how you pay, who may touch the money, and what happens when TikTok stops or questions an account. It builds on the account structure in module 00, and it is the practical companion to the rules on policy (13), leads (08) and creators (23).
 **Read first:** [00 — Foundations](00-foundations.md), [13 — Policy and privacy](13-policy-privacy.md)
@@ -1668,11 +1668,9 @@ Sources: F1434, F1383
 - Whether the balance of a suspended account is frozen while an appeal is pending; the platform's pages describe only the separate refund route.
 - What the ad content appeals quota number is; no page found gives a count.
 - Whether TikTok's appeal timing (two business days) lengthens in busy periods; only practitioners say so.
-
 - Whether the review scale is 1 to 5 or 0 to 5; the platform's own pages disagree (Customer Review Guidelines, July 2025, versus About Ad Account Health, November 2026).
 - The exact trigger thresholds for an ACE Evaluation; no page found states them.
 - Why the pages show 3 days to appeal an ACE rejection but 180 days for account suspensions; the relation is not explained.
-
 - Micro-series publishing: no platform page found covers it, so nothing is stated here.
 - Which countries are on the under-13 list beyond the four named.
 - No page found explains the VAT rate in Egypt, South Korea or Australia beyond what is shown above.
