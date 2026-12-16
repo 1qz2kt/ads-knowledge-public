@@ -1,6 +1,6 @@
 # 17 — Running a full project: decision trees, campaign structure and runbook
 
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-16 (source lists added; statements corrected, see the changelog)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (one section pointer updated, see the changelog)
 
 **Where this sits:** This module comes after [12 — Playbooks](12-playbooks.md). Module 12 gives the procedure for single moments (readiness, launch, the first 14 days, the weekly review, testing, scaling); this module answers what comes before and around them: which objective, which optimization event, which goal and which structure suit a given business, and how to run the whole project for six months without surprises. It rests on the other modules: every rule names its reason, the evidence tag of that reason and the sub-section that explains it, and the Sources line under each part lists the facts behind it.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [10 — Measurement](10-measurement.md), [11 — Diagnostics](11-diagnostics.md), [12 — Playbooks](12-playbooks.md), and the objective modules [07 — Catalog and commerce](07-catalog-commerce.md), [08 — Leads and messaging](08-leads.md) and [09 — App promotion](09-app.md).
@@ -677,7 +677,7 @@ Sources: F151, F152, F153, F154, F155, F156, F414, F415, F416, F417, F418, F419,
 | Situation | Rule | Why |
 |---|---|---|
 | Copy an ad group | Only after it passed review; one at a time, up to 20 copies | [M] (why: [03-campaign-structure, 2.6](03-campaign-structure.md)) |
-| Copy a campaign | Allowed for auction campaigns of 20 ad groups or fewer; a draft is saved at once; not for Product Sales or sunset objectives; an iOS dedicated campaign cannot be copied as a whole campaign (F431, F434) | [M] (why: [04-bidding-budget, 2.5 and 2.11](04-bidding-budget.md)); module 03 says no page describes copying a whole campaign, so we follow the more specific page 04 [I] |
+| Copy a campaign | Allowed for auction campaigns of 20 ad groups or fewer; a draft is saved at once; not for Product Sales or sunset objectives; an iOS dedicated campaign cannot be copied as a whole campaign (F431, F434) | [M] (why: [04-bidding-budget, 2.5](04-bidding-budget.md)); module 03 says no page describes copying a whole campaign, so we follow the more specific page 04 [I] |
 | A copy under CBO | The goal-based budget increase starts on: switch it off before activating | [M] (why: [03-campaign-structure, 2.4 and 2.6](03-campaign-structure.md)) |
 | Smart+ and manual | Not in the same copy action; up to 30 ad groups into a Smart+ campaign | [M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md)) |
 | What a copy is for | Testing one change next to the original, or a different placement | [I] A copy keeps targeting, budget, bid and goal; whether it keeps learning is not stated, so treat it as a new learning start |
@@ -1534,6 +1534,14 @@ Each line is something the trees and projects had to decide without the platform
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading behind the replacement and its source (F numbers are resolved in `research/source-maps/17-project-runbook.json`).
+
+### 2026-12-17: section pointer updated
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.6, copying campaigns | The copy limits were pointed to 04-bidding-budget, 2.5 and 2.11 | Pointed to 04-bidding-budget, 2.5: the former 2.11 sub-section on copying campaigns moved into 2.5 (T-15), text unchanged | none: pointer only |
 
 ### 2026-12-16: source lists and corrections
 

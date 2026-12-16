@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** Module 01 explains how an ad wins an auction and gets delivered; this module covers the two numbers you control in that auction, the bid and the budget. It comes after campaign structure (module 03) and before the commerce, measurement and diagnostic modules that depend on those settings.
 **Read first:** [01 — How delivery works](01-system-model.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -136,6 +136,11 @@ Confirm the payment method is valid with no error notification, and check balanc
 
 Sources: F3, F11, F19, F31, F32, F33, F29, F28, F30, F34, F35, F36, F37, F38, F39, F43, F44, F45, F46, F47, F49, F50, F53, F58, F56, F57, F40, F66, F67, F68, F69, F65, F64, F113
 
+#### Smart+ outperforming criterion
+The Smart+ playbook gives one criterion for an outperforming creative as at least 10 conversions over the past 28 days. [M] The playbook text available does not say which report or setting uses this threshold beyond that statement.
+
+Sources: F433
+
 ### 2.3 Value-based optimization for web
 
 #### What it is and how it differs from volume optimization
@@ -215,6 +220,18 @@ Phase one: run a D0 ad revenue VBO campaign on Highest Value for the first 3 to 
 - Assuming one MMP list applies to every app feature. [I]
 
 Sources: F13, F48, F55, F96, F128, F142, F143, F144, F145, F146, F147, F149, F150, F151, F152, F153, F154, F155, F157, F158, F159, F160, F161, F163, F165, F166, F299, F342, F364, F365, F16
+
+#### Requirements before some goal types work
+- **Attribution source optimization** (letting the system optimize toward conversions credited by a chosen measurement source): the help page requires a complete and active signal postback integration with TikTok (the measurement partner or SDK reports each conversion back to TikTok). The Events API (a server-to-server way to send events) is supported on Android and not recommended for iOS. [M]
+- **Google Analytics optimization for web campaigns**: Google Analytics must already be connected to TikTok Events Manager and mapped to an eligible TikTok Pixel. [M]
+- **Custom events for app campaigns**: the event must be posted back to TikTok successfully through a mobile measurement partner (MMP), the SDK or the Events API. TikTok recommends at least 6 creatives per custom-event campaign. [M]
+- **Value-based optimization with ad revenue for apps**: a real-time impression-level ad revenue postback must be shared with the MMP so that value reaches TikTok. [M]
+- **Value-based optimization for mini games**: create separate campaigns for each target market and data center, and include at least 10 unique creatives per campaign. [M]
+- **Value-based optimization for websites**: the option to choose products from a catalog during ad creation is available only for Manual campaigns. [M]
+
+If the required signal is not arriving, the system has no conversion or value data to optimize toward, so a Cost Cap or minimum ROAS goal cannot be met however the number is set. [I]
+
+Sources: F434–F436, F443, F444, F476, F484–F486
 
 ### 2.5 Budget types and Campaign Budget Optimization
 
@@ -309,6 +326,20 @@ Bulk import can edit the campaign name and campaign budget at campaign level. Do
 - Ending a lifetime budget early because daily spend varies. [M]
 
 Sources: F7, F10, F51, F114, F115, F167, F168, F169, F170, F171, F172, F173, F174, F176, F177, F178, F179, F180, F181, F182, F183, F184, F185, F186, F187, F188, F189, F190, F198, F199, F200, F201, F202, F205, F206, F207, F208, F209, F210, F211, F212, F213, F215, F216, F217, F218, F219, F220, F221, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F237, F242, F326, F327, F334, F335, F8, F106, F235, F239, F240
+
+#### Why a budget may not be spent: the account balance
+A **daily budget** (the most a campaign may spend per day) is only a ceiling. Money must also exist in the account. The platform's help pages say that if ads are not spending, the first check is whether the account balance has fallen to $0. They also say to add money when the balance drops below three days of average spending. [M] With monthly invoicing (the platform bills later instead of drawing down a prepaid balance), the account must still have enough credit balance. [M]
+
+Worked example [I]: a campaign averages $200 of spend per day. Three days of average spending is 3 x $200 = $600, so a balance under $600 is the point at which the platform advises topping up. A common mistake is to raise the daily budget while the balance is nearly empty: the budget rises but delivery stops when the balance reaches $0.
+
+Shopping ads have a related delivery tip: keep at least one active campaign that uses All Products, to maximize the chance that the ad is shown. [M]
+
+Sources: F448–F450, F487
+
+#### Copying and editing campaigns when scaling in bulk
+Copying a campaign is one way to test a new budget or bid without changing the original. The help pages set these limits: the duplicate feature is available for Auction and Reach and Frequency ads; campaigns with more than 20 ad groups, drafted campaigns and deleted campaigns cannot be duplicated; livestreaming ad groups are skipped (only the other ad groups are copied); and a campaign with split-test ad groups can be copied but publishes as a normal campaign with no split test. [M] Bulk Edit can update up to 200 campaigns, ad groups or ads at once. [M] Deleting required fields, deleting columns or changing headers in an exported bulk import file prevents it from importing. [M]
+
+Sources: F451–F455, F468, F469, F488
 
 ### 2.6 Smart+ budget strategy and scheduling
 
@@ -441,6 +472,13 @@ GPM can differ between LIVE hosts and livestream periods depending on host engag
 
 Sources: F40, F41, F97, F98, F99, F100, F101, F102, F103, F104, F105, F112, F191, F192, F193, F194, F195, F196, F203, F204, F208, F300, F301, F302, F303, F304, F305, F306, F307, F308, F309, F310, F311, F312, F313, F314, F315, F316, F317, F318, F319, F321, F324, F325, F346, F347, F348, F349, F350, F351, F354, F355
 
+#### Protection and compensation programs need an uninterrupted campaign
+For GMV Max (the TikTok Shop campaign type that automates budget and bidding for sales value), the help page on ROI protection and compensation rules says a campaign must not be stopped, paused or terminated during the 7-day cycle to qualify. Its worked example gives a compensation of 100 only when the campaign was not paused or terminated during the cycle. [M] The practical consequence: pausing a campaign midweek for a creative or budget change can remove it from protection for that cycle.
+
+A similar condition appears for incentive ad credits (credits granted by an offer): the campaign must stay live for the whole coverage period. The credits can only be used in the same ad account, cannot be withdrawn or transferred, and can be revoked for unusual behavior, fraud or terms violations. [M]
+
+Sources: F439, F440, F490–F492
+
 ### 2.8 Learning phase and budget changes
 
 #### What the learning phase is
@@ -564,48 +602,6 @@ Out of Phone campaigns need 3 to 4 weeks after the signed IO, retail pop-ups may
 Meet the signal prerequisites first; start with a single cell for baseline learnings and ensure enough spend and reach for multi-cell setups. [M] (A Conversion Lift Study is a measurement test that compares exposed and unexposed groups; the pages do not give a minimum budget.) [I]
 
 Sources: F409, F410, F411, F412, F413, F386, F387, F333, F156, F129, F209, F352, F356, F54
-
-### 2.11 Supplementary rules that affect budget and delivery
-
-The sections before this one explain how bids and budgets work. The rules below are separate platform statements that decide whether a budget is actually spent, whether a campaign can be copied to scale it, and what a campaign needs before certain goal types work. They are grouped by the question they answer.
-
-#### Why a budget may not be spent: the account balance
-A **daily budget** (the most a campaign may spend per day) is only a ceiling. Money must also exist in the account. The platform's help pages say that if ads are not spending, the first check is whether the account balance has fallen to $0. They also say to add money when the balance drops below three days of average spending. [M] With monthly invoicing (the platform bills later instead of drawing down a prepaid balance), the account must still have enough credit balance. [M]
-
-Worked example [I]: a campaign averages $200 of spend per day. Three days of average spending is 3 x $200 = $600, so a balance under $600 is the point at which the platform advises topping up. A common mistake is to raise the daily budget while the balance is nearly empty: the budget rises but delivery stops when the balance reaches $0.
-
-Shopping ads have a related delivery tip: keep at least one active campaign that uses All Products, to maximize the chance that the ad is shown. [M]
-
-Sources: F448–F450, F487
-
-#### Protection and compensation programs need an uninterrupted campaign
-For GMV Max (the TikTok Shop campaign type that automates budget and bidding for sales value), the help page on ROI protection and compensation rules says a campaign must not be stopped, paused or terminated during the 7-day cycle to qualify. Its worked example gives a compensation of 100 only when the campaign was not paused or terminated during the cycle. [M] The practical consequence: pausing a campaign midweek for a creative or budget change can remove it from protection for that cycle.
-
-A similar condition appears for incentive ad credits (credits granted by an offer): the campaign must stay live for the whole coverage period. The credits can only be used in the same ad account, cannot be withdrawn or transferred, and can be revoked for unusual behavior, fraud or terms violations. [M]
-
-Sources: F439, F440, F490–F492
-
-#### Requirements before some goal types work
-- **Attribution source optimization** (letting the system optimize toward conversions credited by a chosen measurement source): the help page requires a complete and active signal postback integration with TikTok (the measurement partner or SDK reports each conversion back to TikTok). The Events API (a server-to-server way to send events) is supported on Android and not recommended for iOS. [M]
-- **Google Analytics optimization for web campaigns**: Google Analytics must already be connected to TikTok Events Manager and mapped to an eligible TikTok Pixel. [M]
-- **Custom events for app campaigns**: the event must be posted back to TikTok successfully through a mobile measurement partner (MMP), the SDK or the Events API. TikTok recommends at least 6 creatives per custom-event campaign. [M]
-- **Value-based optimization with ad revenue for apps**: a real-time impression-level ad revenue postback must be shared with the MMP so that value reaches TikTok. [M]
-- **Value-based optimization for mini games**: create separate campaigns for each target market and data center, and include at least 10 unique creatives per campaign. [M]
-- **Value-based optimization for websites**: the option to choose products from a catalog during ad creation is available only for Manual campaigns. [M]
-
-If the required signal is not arriving, the system has no conversion or value data to optimize toward, so a Cost Cap or minimum ROAS goal cannot be met however the number is set. [I]
-
-Sources: F434–F436, F443, F444, F476, F484–F486
-
-#### Smart+ outperforming criterion
-The Smart+ playbook gives one criterion for an outperforming creative as at least 10 conversions over the past 28 days. [M] The playbook text available does not say which report or setting uses this threshold beyond that statement.
-
-Sources: F433
-
-#### Copying and editing campaigns when scaling in bulk
-Copying a campaign is one way to test a new budget or bid without changing the original. The help pages set these limits: the duplicate feature is available for Auction and Reach and Frequency ads; campaigns with more than 20 ad groups, drafted campaigns and deleted campaigns cannot be duplicated; livestreaming ad groups are skipped (only the other ad groups are copied); and a campaign with split-test ad groups can be copied but publishes as a normal campaign with no split test. [M] Bulk Edit can update up to 200 campaigns, ad groups or ads at once. [M] Deleting required fields, deleting columns or changing headers in an exported bulk import file prevents it from importing. [M]
-
-Sources: F451–F455, F468, F469, F488
 
 ## 3. Practitioner evidence
 
@@ -744,3 +740,19 @@ Sources: F24, F25, F26, F79, F80, F81, F82, F83, F84, F85, F255, F256, F257, F25
 - [10 — Measurement](10-measurement.md): attribution windows and sources decide which results your bid strategy steers toward.
 - [11 — Diagnostics](11-diagnostics.md): when spend stops or cost rises, the checks here are the first items on the fix list.
 - [12 — Playbooks](12-playbooks.md): recipes reuse these strategy, budget and scaling steps.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 04: Why a budget may not be spent: the account balance | 2.11 Supplementary rules that affect budget and delivery | Section 2.5, after "Common mistakes" | none: moved, text unchanged |
+| 04: Protection and compensation programs need an uninterrupted campaign | 2.11 Supplementary rules that affect budget and delivery | Section 2.7, after "Common mistakes" | none: moved, text unchanged |
+| 04: Requirements before some goal types work | 2.11 Supplementary rules that affect budget and delivery | Section 2.4, after "Common mistakes" | none: moved, text unchanged |
+| 04: Smart+ outperforming criterion | 2.11 Supplementary rules that affect budget and delivery | Section 2.2, after "Common mistakes" | none: moved, text unchanged |
+| 04: Copying and editing campaigns when scaling in bulk | 2.11 Supplementary rules that affect budget and delivery | Section 2.5, after "Why a budget may not be spent: the account balance" | none: moved, text unchanged |

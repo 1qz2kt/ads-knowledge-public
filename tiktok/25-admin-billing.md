@@ -1,6 +1,6 @@
 # 25 — Admin and billing
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the business side of advertising on TikTok: how you pay, who may touch the money, and what happens when TikTok stops or questions an account. It builds on the account structure in module 00, and it is the practical companion to the rules on policy (13), leads (08) and creators (23).
 **Read first:** [00 — Foundations](00-foundations.md), [13 — Policy and privacy](13-policy-privacy.md)
@@ -272,13 +272,28 @@ TikTok One is TikTok's marketplace for working with creators. Its payments follo
 
 Sources: F18, F19, F20, F21, F22, F23, F50, F51, F52, F53, F54, F55, F56, F57, F58, F164, F165, F166, F167
 
+#### TikTok One creative services
+
+TikTok One is where you order creator content. The rules in these pages [M]:
+- You order by creating a project or selecting a package; TikTok alone decides whether to accept a Creative Brief; paying by Monthly Invoicing or by order needs TikTok approval.
+- An agent for another client must create a separate TikTok One account used only for that client.
+- Creative content may be used only for the related project and during the usage period in the Creative Brief. Publishing it on other platforms is outside the service scope and you alone must obtain clearances; your direct distribution must follow TikTok policies and applicable laws. The content may stay publicly accessible indefinitely, even after the relationship ends.
+- You warrant the information in a Creative Brief is complete and accurate; TikTok warrants it has the right to license or sell the content.
+- You must tell creators who are Creative Partners how you process their data; data obtained through TikTok One may be used only for TikTok One Creative Products.
+- TikTok may end your participation or a brief at any time, effective on notice (email is enough), and may discontinue the platform without liability.
+- Asset payouts are creative assets used on TikTok One and TikTok Creative Exchange (TTCX) through the Get creatives button.
+
+Project content: content you receive for a Project may only be used for that Project; unless the Project says otherwise TikTok's rights are non-exclusive, royalty-free, transferable, sub-licensable and worldwide; with no stated period the licence lasts an initial 2 years from submission, after which you can end it by turning off the ad authorization toggle in video settings; TikTok may end your participation if content fails policies, requirements or quality standards or if you miss a submission deadline; these termination and refund rules do not apply to Creator Content at Scale campaigns [M].
+
+Sources: F1420–F1427, F1460, F1480–F1493
+
 ### 2.2 Billing, invoices and prepayment
 
 [**Billing**](14-glossary.md#billing) is the process by which the platform collects money from you for the ads it delivers. An [**invoice**](14-glossary.md#invoice) is the document that records what you were charged (or must pay), for what, and to whom it is addressed. This section explains the three ways TikTok collects payment, how the balance and the billing threshold work, how invoices are produced and found, what taxes appear on them, and what happens to unspent money. How to add a card or other payment method is covered in section 2.1; credit lines and ad credits are covered in 2.4; Billing Sharing is covered in 2.3.
 
 Currency codes in this section are the standard three-letter codes [I]: USD US dollar, EUR euro, GBP pound sterling, CAD Canadian dollar, AUD Australian dollar, NZD New Zealand dollar, JPY yen, KRW won, IDR rupiah, MYR ringgit, PHP peso, SGD Singapore dollar, THB baht, VND dong, KHR riel, AED dirham (UAE), BHD Bahraini dinar, CZK Czech koruna, DKK Danish krone, EGP Egyptian pound, HUF forint, ILS shekel, KWD Kuwaiti dinar, MAD Moroccan dirham, NOK Norwegian krone, PLN zloty, QAR Qatari riyal, RON leu, SAR Saudi riyal, SEK Swedish krona, TRY lira, ZAR rand, BRL real. "Bankcards" is the term the help pages use for payment cards issued by banks, meaning credit and debit cards [I].
 
-#### The three billing options
+#### The three billing options (billing and invoices)
 A [**billing option**](14-glossary.md#billing-option) is the rule that decides when and how you pay for ads: before delivery, after delivery in automatic charges, or after delivery on a monthly invoice. TikTok lists three: manual payment, automatic payment and monthly invoicing [M]. A billing option has to be selected when the Ads Manager account is created, and manual payment is chosen as the option when the account is created in the manual case [M]. Self-serve customers can choose automatic payment at creation, but automatic payment is not available to all advertisers [M]. Once a billing option is selected, some later changes are not available [M].
 
 | | Manual payment (prepayment) | Automatic payment | Monthly invoicing |
@@ -389,7 +404,7 @@ For prepaying or autopaying invoices, one page says Finance Analyst can only vie
 
 Sources: F196, F197, F246–F252, F188–F194, F261–F268, F332–F337, F339, F348–F352, F354–F357, F180, F184, F185, F250, F251, F426, F427, F509–F511, F249
 
-#### Payment methods by region
+#### Payment methods by region (billing and invoices)
 A [**payment method**](14-glossary.md#payment-method) is the card, wallet or bank route used to pay. Which ones you can use depends on billing country or region, billing option and currency [M]. Without a Payment Portfolio, methods are added from Settings next to Available balance in Business Center Payment management [M]. The tables below list the entries found on TikTok's regional pages; countries absent from them were not found, not necessarily unsupported. "Pre-Pay" is manual payment; "Autopay" is automatic payment [M].
 
 ##### North America and Oceania
@@ -495,6 +510,28 @@ In Ads Manager the Tax ID field is added or updated in the billing information e
 
 Sources: F201, F215, F216, F253–F259, F260, F269–F271, F273–F276, F281–F287, F328, F256, F329, F330, F413–F425, F439, F445, F450, F455–F457, F471–F475, F480, F483, F484, F507, F508, F512, F415–F417, F472
 
+#### Value-added tax on ads
+
+[**VAT**](14-glossary.md#vat) (value-added tax) is a sales tax. When you buy ads, TikTok collects and remits it in some countries. Adding a VAT number is optional but can change how the transaction is taxed [M].
+
+| Country | Rule |
+|---|---|
+| Australia | 10% GST collected on ad purchases [M] |
+| Bahrain | 10% VAT; added if you are not VAT-registered and have not given a valid VAT number [M] |
+| Chile | 19% VAT on digital services if tax information is invalid or inaccurate [M] |
+| Costa Rica | 13% VAT on digital services if tax information is invalid or inaccurate [M] |
+| Egypt | TikTok is registered as a non-resident services supplier and must collect VAT on ads [M] |
+| Norway | 25% VAT added if you are not a registered business or have not given a valid organisation number; TikTok also collects and remits 25% on ads to private individuals [M] |
+| Oman | 5% VAT; added if you are not VAT-registered and have not given a valid VAT number [M] |
+| Slovakia | E-Services VAT rate 23%, effective 1 January 2025 [M] |
+| South Korea | TikTok must determine, collect and remit VAT on cross-border digital services sold to customers [M] |
+| Switzerland | Rate on ad services rose to 8.1% from 7.7% as of 1 January 2024 [M] |
+| Turkey | TikTok collects and remits VAT on Ad Services from 1 November 2021; added if you are not VAT-registered there and have not given a valid number [M] |
+
+Worked example [I]: in Oman, a 1,000 unit ad purchase by a business with no VAT number gets 5% added: 1,000 × 0.05 = 50, for a total of 1,050.
+
+Sources: F1215, F1441–F1443, F1449, F1455–F1457, F1468–F1473, F1494, F1495
+
 #### Refunds, closing and failed payments
 Advertisers on manual or automatic payment in good standing can request a refund of unspent balance, excluding taxes paid [M]. Closing the ad account through Account and Refund is permanent and cannot be reopened [M]. On closing, the balance is refunded to the original payment method within 60 calendar days [M]. Refunds go back in the agreed billing currency and to the original payment method unless otherwise agreed [M]. A deactivated Business Center refunds remaining balance within 15 to 60 days depending on region and deactivation date; if the displayed balance or expected refund looks wrong, contact customer support [M]. In a cross-company transfer of an ad account, remaining balance returns to the original Payment Portfolio or Business Center via the standard refund process [M].
 
@@ -546,7 +583,7 @@ A **Bill-To** request is a different route to the same goal: a Business Center a
 
 Sources: F568, F569, F570, F571
 
-#### Payment Portfolio
+#### Payment Portfolio (Business Center)
 A **Payment Portfolio** is the advanced billing setup in which cash balance and credit line are shared across ad accounts under the same entity name. Spending caps for ad accounts can be set in Business Center with Budget Manager. [M] Only a Business Center admin, or a member with the Finance Manager role, can manage each ad account's budget. [M]
 
 The upgrade prompt appears in Business Center depending on the billing option. With fewer than 3 Business Centers, any Business Center Admin or Finance Manager can start the upgrade. With more than 3 Business Centers, only an Admin or Finance Manager with access to all of them can proceed. The upgrade takes longer the more ad accounts the Business Center owns. [M] A Payment Portfolio must be enabled on the recipient Business Center before an ad account can be transferred into it. [M]
@@ -910,6 +947,34 @@ GMV Pay is a payment option for TikTok Shop sellers. When an agency manages the 
 
 Sources: F924–F926, F930–F932, F937–F943, F944–F966, F968–F971, F973–F975, F979, F984, F985, F999, F1047–F1054, F1096–F1098, F1110, F1089, F1121, F1129
 
+#### Other account rules and Seller Center roles
+
+| Topic | Rule |
+|---|---|
+| Self-serve scope | The account setup steps in these pages apply only to self-serve customers; others contact their client service team or account manager [M] |
+| Deleting an Organization Account | Permanent; removes the account and all its content [M] |
+| Business entity qualification verification | Mandatory before signing agreements, uploading content or receiving payments [M] |
+| SGI-T&L payout | Needs an additional form with details about the Test & Learn campaign [M] |
+| Bulk top-up template | Needs columns for ad account ID, top-up currency and top-up amount [M] |
+| Autofill opt-out | Opting an Ads Manager account out removes Autofill from web pages linked in that account's ads [M] |
+| VAT | Amounts payable by the customer exclude VAT and similar taxes, which stay the customer's responsibility [M] |
+| Tracking | TikTok recommends tracking View Content on key pages such as product comparison, announcement or release pages [M] |
+| Creators | Creators seeking help with non-advertising content should use the Creator Academy [M] |
+
+Seller Center roles listed in these pages [M]:
+
+| Role | Can view and edit |
+|---|---|
+| Main Administrator | Almost all Seller Center pages except sensitive and private store information |
+| Affiliate Manager | Affiliate Marketing plus general pages |
+| Advertising Manager | All Ads pages plus the main Seller Center pages |
+| Marketing Specialist | All Promotions pages plus the main pages |
+| Customer Service Agent | Customer messaging, Products, Orders and Shipping pages plus the main pages |
+| Order Fulfillment Specialist | Orders and Shipping pages plus the main pages |
+| Product Management Specialist | All Products pages plus the main pages |
+
+Sources: F1374–F1383, F1390–F1397
+
 ### 2.7 Business verification and account approval
 
 Two checks are easy to confuse. **Account approval** is TikTok's review that a new ad account and its promoted website or business are allowed to advertise; ads do not run until it passes [M]. [**Business verification**](14-glossary.md#business-verification) is a separate check that the business is a real, legally registered entity, done by submitting official documents [M]. The help pages state plainly that an Approved status on a Business Center account does not mean the business is verified; documents must still be submitted [M].
@@ -1162,6 +1227,110 @@ Sources: F1168–F1173, F1221, F1222, F1239–F1251, F1259
 
 Sources: F1199, F1206, F1216–F1218, F1308, F1316, F1317, F1458
 
+### 2.9 After Conversion Experience policy
+
+[**After Conversion Experience**](14-glossary.md#after-conversion-experience) (ACE) is TikTok's set of rules about what happens after a person clicks an ad and buys: whether the landing page is acceptable, whether the products are genuine, whether the order is delivered and supported, and what customers say about the experience. TikTok checks it with manual reviews or automated tools [M]. It matters because breaches lead to the enforcement ladder described in 2.8.
+
+#### What ACE requires of the landing page
+
+A landing page is the web page a person reaches after clicking the ad. Account review can reject the promotion link if the page:
+- has no Privacy Policy [M];
+- is not optimised for mobile devices [M];
+- requires sensitive personal information before the site can be accessed [M];
+- uses a language that is not acceptable in the targeted country or region [M].
+
+Ad content and landing pages must not display or promote counterfeit products, and must not make malicious comparisons with other brands [M]. TikTok regularly compares your product data with your landing page by web-scraping, so the page and the data you gave must stay consistent [M]. Promotions must disclose restrictions such as user eligibility or minimum spend [M], products must be safe and any potential safety risks clearly disclosed [M], and all campaigns must comply with legal restrictions on personalised advertising [M].
+
+Sources: F1357, F1360–F1366, F1464, F1478, F1479
+
+#### ACE fulfilment verification
+
+ACE Fulfilment Verification is a check that an e-commerce advertiser really supplies what it sells. It applies only to e-commerce advertisers; non-e-commerce advertisers select Non E-commerce in the form [M]. Rules:
+
+| Rule | Detail |
+|---|---|
+| Deadline | Submit all required materials within 7 days of the notification [M] |
+| Consequence of missing it | Insufficient documents or a missed deadline suspends your ACE ticket or application [M] |
+| If rejected | You can submit an appeal within 3 days [M] |
+| Document upkeep | Keep documents up to date, accurate and matching the information given during validation [M] |
+| Banner lag | If Ads Manager still shows a suspended banner after approval, the page says you can continue advertising, because the banner can lag a manual unblock [M] |
+
+The kinds of evidence (factory video, order screenshots, shipping lists) are listed in 2.8.
+
+Sources: F1351–F1356
+
+#### Brand Check in ACE verification
+
+[**Brand Check**](14-glossary.md#brand-check) verifies that an advertiser is entitled to promote genuine branded products. It requires documentation or an explanation that proves the advertiser is entitled or authorised [M]. It fails if proof of purchase does not match the products in the ad or landing page [M]. After Brand Check is submitted, no additional materials can be submitted [M]. Missing the deadline suspends the account, and a failed check rejects the ad and may suspend the account (2.8).
+
+Sources: F1161–F1164, F1358, F1359
+
+#### Monitoring, violations and deadlines
+
+TikTok may run an ACE Evaluation of an advertiser's performance, and significant negative feedback showing non-compliance can cost an account its ability to advertise [M]. The handling of a violation:
+
+| Event | Rule |
+|---|---|
+| ACE violation found | The advertiser has 48 hours to amend similar content to prevent further violations; the original violation still applies [M] |
+| Low or medium ACE risk | Ad restrictions may apply and the account status is not changed [M] |
+| User complaint | Violative content must be removed within 24 hours [M] |
+| IP Owner complaint | Violative content must be removed within 48 hours [M] |
+| Service promised in ad or landing page | Must be delivered as promised [M] |
+| Post-purchase support | Advertisers must offer clear refund policies, accessible customer service, reasonable response times and product guarantees; customer inquiries left unanswered for several days may count as a violation [M] |
+| False promotion | No fraud with products, prices, gifts or after-sales services that differ from the ad or contract; after-sales services such as delivery must be prompt [M] |
+| Malicious ads | In-app and other promoted ads count as malicious if they break advertising laws, manipulate users or significantly disrupt the experience [M] |
+
+Recommended practices: state door-to-door shipping times that include processing, availability and shipping costs; state any app feature or service expenses upfront; avoid implying guaranteed outcomes or unrealistic delivery timelines [M]. Follow all legal rules for selling and promoting in the jurisdiction where the ads run [M].
+
+Sources: F1367–F1373, F1416–F1419, F1450–F1454, F1477
+
+#### Customer review programme
+
+After a conversion, TikTok sends review surveys to a random sample of customers, 3 to 14 days after the transaction [M]. Customers rate their overall experience on a 1 to 5 star scale [M]. One platform page gives 1 to 5 stars (1 Poor to 5 Perfect); another page, the Account Health page of November 2026, says a 0 to 5 scale. The pages disagree; this text uses 1 to 5.
+
+- All reviews that give feedback on the advertiser's products or services are displayed, positive or negative; reviews about unrelated products or services are not shown [M].
+- Automated moderation removes reviews that are spam, irrelevant, inappropriate or break the Community Guidelines [M].
+- Advertisers cannot edit or delete reviews, even negative ones [M].
+- A review may be appealed if it contains content not about the advertiser's product or service, abusive or unrelated content such as curse words, or anything else breaking the Community Guidelines [M].
+
+Sources: F1398–F1405, F1474, F1475
+
+### 2.10 Teen safety and catalog best practice
+
+#### Teen safety restrictions
+
+TikTok defines teens as people under 18 [M]. Ad and landing-page rules:
+
+| Rule | Detail |
+|---|---|
+| Harm | Content must not put minors under 18 at risk of sexual, physical or emotional harm [M] |
+| Abuse material | Sexual abuse material with real or non-real minors, including AI-generated content, is not allowed [M]; physical and emotional abuse of minors must not be shown [M] |
+| Fiction | Fictional content about abuse, such as movie trailers, may be allowed if handled with a duty of care [M] |
+| Exposure | Inappropriate skin exposure of real or non-real minors that could lead to sexual harm or objectification is not allowed [M] |
+| Illegal acts | No minors shown drinking alcohol, gambling or smoking [M] |
+| Age-inappropriate | No minors in activities that are dangerous, inappropriate or unethical for their age [M] |
+| Exploitation | Ads must not exploit teens' credulity, loyalty, vulnerability or lack of experience [M] |
+| Under-13 products | Might be allowed only if listed requirements are met, in the listed markets (including Argentina, Canada, France and Germany); creative must not be particularly childish [M] |
+| Appearance | Appearance differences from the advertised description are not allowed, even if function or appeal is unaffected [M] |
+
+An age restriction that does not apply can be appealed during linking with a photo ID showing the registrant's birth date [M].
+
+Sources: F1304–F1306, F1319, F1320, F1406–F1415, F1476
+
+#### Catalog best practice
+
+A catalog is the feed of products you sell, which TikTok uses to build product ads.
+1. Adding items or creating product sets needs the Catalog Management role [M].
+2. All images must be JPEG or PNG [M].
+3. Refresh the catalog daily so prices and availability match your website [M].
+4. Enhanced Catalog Review must be enabled for the catalog [M].
+5. Brand Promotion product sets are recommended for a large catalog when promoting the brand without naming products [M].
+6. For Mercado Shops connections, the e-commerce catalog must be synced with TikTok [M].
+7. Catalog carousel editor: create the campaign and ad group first, then in Ad details turn on Use catalog creative; the editor is available while creating ad details [M].
+8. Product appeals: see 2.8 (50 products a month) [M].
+
+Sources: F1444–F1448, F1458–F1463, F1216–F1218
+
 ### 2.11 Getting started guide
 
 This section walks a new advertiser through a first campaign in the order the platform's help pages make things matter: get the account approved, set the clock and tax details, set up payment, prepare proof documents, claim any incentive, build the campaign, and then stay inside the policies that apply once a customer has clicked. Each stage points back to the section of this module that explains the mechanism in full. Everything here is a checklist of the platform's own rules, with the reason behind each rule where the help pages give one. Rules that vary by country are marked as such; check the page for your own country before relying on a figure.
@@ -1307,6 +1476,12 @@ Sources: F1512, F1513, F1514, F1515, F1550, F1551, F1552, F1553, F1555, F1556, F
 **If you use TikTok One or Creator Programs.** You must be at least 18 and live where the program is offered; Project Requirements are binding; Project Content must be your original work unless it uses provided or properly licensed materials; payouts already include taxes including VAT. [M] The licence renews automatically for further 2-year periods unless ended. [M] TikTok may end a Project after notice, may suspend access for material or repeated breach, and a withdrawal date may bar later exit. [M] Creative content is for TikTok and third-party sites in affiliated ad networks, and you are solely responsible for third-party sites it links to. [M] If you end a Project after work has started you may owe TikTok its incurred or committed amounts, and the cancellation and refund terms govern refunds. [M] With Pay-by-Order you pay all fees for each order. [M] Where these Terms conflict with the Commercial Terms, these prevail for TikTok One Creative Products. [M] Cross-border collaboration projects exist only in select countries. [M] If you log in to Drama Center with a TikTok account, link an email after first login; legacy-domain users must first use Continue with TikTok on the new domain. [M]
 
 Sources: F1516, F1523, F1526, F1527, F1529, F1530, F1541, F1542, F1559, F1560, F1561, F1562, F1563, F1564, F1565, F1567, F1568, F1569, F1570, F1642, F1651, F1655, F1656, F1657, F1736, F1737, F1738, F1739, F1740, F1741, F1742, F1751, F1687, F1537
+
+#### Other items
+
+The Overview tab shows the status of the TikTok Marketing account and gives access to the product catalog [M]. The Video Editor lets you create, edit, enhance and publish videos within the ad creation process [M]. Sign up for an acquisition promotion as soon as you see it [M].
+
+Sources: F1435–F1437
 
 ## 3. Practitioner evidence
 
@@ -1493,186 +1668,9 @@ Sources: F1434, F1383
 - Whether the balance of a suspended account is frozen while an appeal is pending; the platform's pages describe only the separate refund route.
 - What the ad content appeals quota number is; no page found gives a count.
 - Whether TikTok's appeal timing (two business days) lengthens in busy periods; only practitioners say so.
-
-### 2.9 After Conversion Experience policy
-
-[**After Conversion Experience**](14-glossary.md#after-conversion-experience) (ACE) is TikTok's set of rules about what happens after a person clicks an ad and buys: whether the landing page is acceptable, whether the products are genuine, whether the order is delivered and supported, and what customers say about the experience. TikTok checks it with manual reviews or automated tools [M]. It matters because breaches lead to the enforcement ladder described in 2.8.
-
-#### What ACE requires of the landing page
-
-A landing page is the web page a person reaches after clicking the ad. Account review can reject the promotion link if the page:
-- has no Privacy Policy [M];
-- is not optimised for mobile devices [M];
-- requires sensitive personal information before the site can be accessed [M];
-- uses a language that is not acceptable in the targeted country or region [M].
-
-Ad content and landing pages must not display or promote counterfeit products, and must not make malicious comparisons with other brands [M]. TikTok regularly compares your product data with your landing page by web-scraping, so the page and the data you gave must stay consistent [M]. Promotions must disclose restrictions such as user eligibility or minimum spend [M], products must be safe and any potential safety risks clearly disclosed [M], and all campaigns must comply with legal restrictions on personalised advertising [M].
-
-Sources: F1357, F1360–F1366, F1464, F1478, F1479
-
-#### ACE fulfilment verification
-
-ACE Fulfilment Verification is a check that an e-commerce advertiser really supplies what it sells. It applies only to e-commerce advertisers; non-e-commerce advertisers select Non E-commerce in the form [M]. Rules:
-
-| Rule | Detail |
-|---|---|
-| Deadline | Submit all required materials within 7 days of the notification [M] |
-| Consequence of missing it | Insufficient documents or a missed deadline suspends your ACE ticket or application [M] |
-| If rejected | You can submit an appeal within 3 days [M] |
-| Document upkeep | Keep documents up to date, accurate and matching the information given during validation [M] |
-| Banner lag | If Ads Manager still shows a suspended banner after approval, the page says you can continue advertising, because the banner can lag a manual unblock [M] |
-
-The kinds of evidence (factory video, order screenshots, shipping lists) are listed in 2.8.
-
-Sources: F1351–F1356
-
-#### Brand Check
-
-[**Brand Check**](14-glossary.md#brand-check) verifies that an advertiser is entitled to promote genuine branded products. It requires documentation or an explanation that proves the advertiser is entitled or authorised [M]. It fails if proof of purchase does not match the products in the ad or landing page [M]. After Brand Check is submitted, no additional materials can be submitted [M]. Missing the deadline suspends the account, and a failed check rejects the ad and may suspend the account (2.8).
-
-Sources: F1161–F1164, F1358, F1359
-
-#### Monitoring, violations and deadlines
-
-TikTok may run an ACE Evaluation of an advertiser's performance, and significant negative feedback showing non-compliance can cost an account its ability to advertise [M]. The handling of a violation:
-
-| Event | Rule |
-|---|---|
-| ACE violation found | The advertiser has 48 hours to amend similar content to prevent further violations; the original violation still applies [M] |
-| Low or medium ACE risk | Ad restrictions may apply and the account status is not changed [M] |
-| User complaint | Violative content must be removed within 24 hours [M] |
-| IP Owner complaint | Violative content must be removed within 48 hours [M] |
-| Service promised in ad or landing page | Must be delivered as promised [M] |
-| Post-purchase support | Advertisers must offer clear refund policies, accessible customer service, reasonable response times and product guarantees; customer inquiries left unanswered for several days may count as a violation [M] |
-| False promotion | No fraud with products, prices, gifts or after-sales services that differ from the ad or contract; after-sales services such as delivery must be prompt [M] |
-| Malicious ads | In-app and other promoted ads count as malicious if they break advertising laws, manipulate users or significantly disrupt the experience [M] |
-
-Recommended practices: state door-to-door shipping times that include processing, availability and shipping costs; state any app feature or service expenses upfront; avoid implying guaranteed outcomes or unrealistic delivery timelines [M]. Follow all legal rules for selling and promoting in the jurisdiction where the ads run [M].
-
-Sources: F1367–F1373, F1416–F1419, F1450–F1454, F1477
-
-#### Customer review programme
-
-After a conversion, TikTok sends review surveys to a random sample of customers, 3 to 14 days after the transaction [M]. Customers rate their overall experience on a 1 to 5 star scale [M]. One platform page gives 1 to 5 stars (1 Poor to 5 Perfect); another page, the Account Health page of November 2026, says a 0 to 5 scale. The pages disagree; this text uses 1 to 5.
-
-- All reviews that give feedback on the advertiser's products or services are displayed, positive or negative; reviews about unrelated products or services are not shown [M].
-- Automated moderation removes reviews that are spam, irrelevant, inappropriate or break the Community Guidelines [M].
-- Advertisers cannot edit or delete reviews, even negative ones [M].
-- A review may be appealed if it contains content not about the advertiser's product or service, abusive or unrelated content such as curse words, or anything else breaking the Community Guidelines [M].
-
-Sources: F1398–F1405, F1474, F1475
-
-#### Other account rules that arrived with this section
-
-| Topic | Rule |
-|---|---|
-| Self-serve scope | The account setup steps in these pages apply only to self-serve customers; others contact their client service team or account manager [M] |
-| Deleting an Organization Account | Permanent; removes the account and all its content [M] |
-| Business entity qualification verification | Mandatory before signing agreements, uploading content or receiving payments [M] |
-| SGI-T&L payout | Needs an additional form with details about the Test & Learn campaign [M] |
-| Bulk top-up template | Needs columns for ad account ID, top-up currency and top-up amount [M] |
-| Autofill opt-out | Opting an Ads Manager account out removes Autofill from web pages linked in that account's ads [M] |
-| VAT | Amounts payable by the customer exclude VAT and similar taxes, which stay the customer's responsibility [M] |
-| Tracking | TikTok recommends tracking View Content on key pages such as product comparison, announcement or release pages [M] |
-| Creators | Creators seeking help with non-advertising content should use the Creator Academy [M] |
-
-Seller Center roles listed in these pages [M]:
-
-| Role | Can view and edit |
-|---|---|
-| Main Administrator | Almost all Seller Center pages except sensitive and private store information |
-| Affiliate Manager | Affiliate Marketing plus general pages |
-| Advertising Manager | All Ads pages plus the main Seller Center pages |
-| Marketing Specialist | All Promotions pages plus the main pages |
-| Customer Service Agent | Customer messaging, Products, Orders and Shipping pages plus the main pages |
-| Order Fulfillment Specialist | Orders and Shipping pages plus the main pages |
-| Product Management Specialist | All Products pages plus the main pages |
-
-Sources: F1374–F1383, F1390–F1397
-
 - Whether the review scale is 1 to 5 or 0 to 5; the platform's own pages disagree (Customer Review Guidelines, July 2025, versus About Ad Account Health, November 2026).
 - The exact trigger thresholds for an ACE Evaluation; no page found states them.
 - Why the pages show 3 days to appeal an ACE rejection but 180 days for account suspensions; the relation is not explained.
-
-### 2.10 Teen safety, catalog and micro-series publishing
-
-#### Teen safety restrictions
-
-TikTok defines teens as people under 18 [M]. Ad and landing-page rules:
-
-| Rule | Detail |
-|---|---|
-| Harm | Content must not put minors under 18 at risk of sexual, physical or emotional harm [M] |
-| Abuse material | Sexual abuse material with real or non-real minors, including AI-generated content, is not allowed [M]; physical and emotional abuse of minors must not be shown [M] |
-| Fiction | Fictional content about abuse, such as movie trailers, may be allowed if handled with a duty of care [M] |
-| Exposure | Inappropriate skin exposure of real or non-real minors that could lead to sexual harm or objectification is not allowed [M] |
-| Illegal acts | No minors shown drinking alcohol, gambling or smoking [M] |
-| Age-inappropriate | No minors in activities that are dangerous, inappropriate or unethical for their age [M] |
-| Exploitation | Ads must not exploit teens' credulity, loyalty, vulnerability or lack of experience [M] |
-| Under-13 products | Might be allowed only if listed requirements are met, in the listed markets (including Argentina, Canada, France and Germany); creative must not be particularly childish [M] |
-| Appearance | Appearance differences from the advertised description are not allowed, even if function or appeal is unaffected [M] |
-
-An age restriction that does not apply can be appealed during linking with a photo ID showing the registrant's birth date [M].
-
-Sources: F1304–F1306, F1319, F1320, F1406–F1415, F1476
-
-#### Catalog best practice
-
-A catalog is the feed of products you sell, which TikTok uses to build product ads.
-1. Adding items or creating product sets needs the Catalog Management role [M].
-2. All images must be JPEG or PNG [M].
-3. Refresh the catalog daily so prices and availability match your website [M].
-4. Enhanced Catalog Review must be enabled for the catalog [M].
-5. Brand Promotion product sets are recommended for a large catalog when promoting the brand without naming products [M].
-6. For Mercado Shops connections, the e-commerce catalog must be synced with TikTok [M].
-7. Catalog carousel editor: create the campaign and ad group first, then in Ad details turn on Use catalog creative; the editor is available while creating ad details [M].
-8. Product appeals: see 2.8 (50 products a month) [M].
-
-Sources: F1444–F1448, F1458–F1463, F1216–F1218
-
-#### Value-added tax on ads
-
-[**VAT**](14-glossary.md#vat) (value-added tax) is a sales tax. When you buy ads, TikTok collects and remits it in some countries. Adding a VAT number is optional but can change how the transaction is taxed [M].
-
-| Country | Rule |
-|---|---|
-| Australia | 10% GST collected on ad purchases [M] |
-| Bahrain | 10% VAT; added if you are not VAT-registered and have not given a valid VAT number [M] |
-| Chile | 19% VAT on digital services if tax information is invalid or inaccurate [M] |
-| Costa Rica | 13% VAT on digital services if tax information is invalid or inaccurate [M] |
-| Egypt | TikTok is registered as a non-resident services supplier and must collect VAT on ads [M] |
-| Norway | 25% VAT added if you are not a registered business or have not given a valid organisation number; TikTok also collects and remits 25% on ads to private individuals [M] |
-| Oman | 5% VAT; added if you are not VAT-registered and have not given a valid VAT number [M] |
-| Slovakia | E-Services VAT rate 23%, effective 1 January 2025 [M] |
-| South Korea | TikTok must determine, collect and remit VAT on cross-border digital services sold to customers [M] |
-| Switzerland | Rate on ad services rose to 8.1% from 7.7% as of 1 January 2024 [M] |
-| Turkey | TikTok collects and remits VAT on Ad Services from 1 November 2021; added if you are not VAT-registered there and have not given a valid number [M] |
-
-Worked example [I]: in Oman, a 1,000 unit ad purchase by a business with no VAT number gets 5% added: 1,000 × 0.05 = 50, for a total of 1,050.
-
-Sources: F1215, F1441–F1443, F1449, F1455–F1457, F1468–F1473, F1494, F1495
-
-#### TikTok One creative services
-
-TikTok One is where you order creator content. The rules in these pages [M]:
-- You order by creating a project or selecting a package; TikTok alone decides whether to accept a Creative Brief; paying by Monthly Invoicing or by order needs TikTok approval.
-- An agent for another client must create a separate TikTok One account used only for that client.
-- Creative content may be used only for the related project and during the usage period in the Creative Brief. Publishing it on other platforms is outside the service scope and you alone must obtain clearances; your direct distribution must follow TikTok policies and applicable laws. The content may stay publicly accessible indefinitely, even after the relationship ends.
-- You warrant the information in a Creative Brief is complete and accurate; TikTok warrants it has the right to license or sell the content.
-- You must tell creators who are Creative Partners how you process their data; data obtained through TikTok One may be used only for TikTok One Creative Products.
-- TikTok may end your participation or a brief at any time, effective on notice (email is enough), and may discontinue the platform without liability.
-- Asset payouts are creative assets used on TikTok One and TikTok Creative Exchange (TTCX) through the Get creatives button.
-
-Project content: content you receive for a Project may only be used for that Project; unless the Project says otherwise TikTok's rights are non-exclusive, royalty-free, transferable, sub-licensable and worldwide; with no stated period the licence lasts an initial 2 years from submission, after which you can end it by turning off the ad authorization toggle in video settings; TikTok may end your participation if content fails policies, requirements or quality standards or if you miss a submission deadline; these termination and refund rules do not apply to Creator Content at Scale campaigns [M].
-
-Sources: F1420–F1427, F1460, F1480–F1493
-
-#### Other items
-
-The Overview tab shows the status of the TikTok Marketing account and gives access to the product catalog [M]. The Video Editor lets you create, edit, enhance and publish videos within the ad creation process [M]. Sign up for an acquisition promotion as soon as you see it [M].
-
-Sources: F1435–F1437
-
 - Micro-series publishing: no platform page found covers it, so nothing is stated here.
 - Which countries are on the under-13 list beyond the four named.
 - No page found explains the VAT rate in Egypt, South Korea or Australia beyond what is shown above.
@@ -1713,3 +1711,22 @@ Sources: F1435–F1437
 - [08 — Leads](08-leads.md): lead and messaging campaigns need approved, funded accounts and follow the same billing and appeal rules.
 - [13 — Policy and privacy](13-policy-privacy.md): the policies behind suspensions, Brand Check and ad rejection, and the account review that this module's appeals respond to.
 - [23 — Creators and branded content](23-creators-branded-content.md): TikTok One payments, creator program terms and Business Center security extend the rules here.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 25: 2.9 After Conversion Experience policy | Inside section 5 (What is not known), after its open-question list | Section 2.9, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
+| 25: Other account rules that arrived with this section | 2.9 After Conversion Experience policy | Section 2.6, after "Other account rules in the roles pages"; heading now "Other account rules and Seller Center roles" | none: moved, text unchanged |
+| 25: 2.10 Teen safety, catalog and micro-series publishing | Inside section 5 (What is not known), after its open-question list | Section 2.10, between 2.8 and 2.11, in order; number unchanged | none: moved, text unchanged |
+| 25: Value-added tax on ads | 2.10 Teen safety, catalog and micro-series publishing | Section 2.2, after "Tax on invoices" | none: moved, text unchanged |
+| 25: TikTok One creative services | 2.10 Teen safety, catalog and micro-series publishing | Section 2.1, after "TikTok One payments (creator collaborations)" | none: moved, text unchanged |
+| 25: Other items | 2.10 Teen safety, catalog and micro-series publishing | Section 2.11, after "Stage 8: rejections, security, support and exit" | none: moved, text unchanged |
+| 25: heading 2.10 | 2.10 Teen safety, catalog and micro-series publishing | Retitled "2.10 Teen safety and catalog best practice" (no micro-series text exists; it is only an open question in section 5); number unchanged | none: heading only |
+| 25: repeated headings | Brand Check (2.9), The three billing options, Payment methods by region (2.2), Payment Portfolio (2.3) | Now "Brand Check in ACE verification", "The three billing options (billing and invoices)", "Payment methods by region (billing and invoices)", "Payment Portfolio (Business Center)"; each repeated name was unique-ified | none: headings only |

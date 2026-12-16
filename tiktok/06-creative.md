@@ -1,6 +1,6 @@
 # 06 — Creative
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8)
 
 **Where this sits:** This module covers the part of an ad people actually see. It comes after the setup modules (how delivery works, how campaigns are built) and feeds the commerce, awareness and creator modules that depend on good ads.
 **Read first:** [01 — How delivery works](01-system-model.md) and [03 — Campaign structure](03-campaign-structure.md)
@@ -201,6 +201,11 @@ In non-Spark ads, the call-to-action (CTA) button appears at the bottom of the i
 
 Sources: F29, F31, F36, F67, F76, F95–F110, F113–F118, F120, F121, F124–F129, F138, F140, F141, F142, F144–F147, F221, F222, F228, F229, F230, F338, F360, F377
 
+#### Spark Ads: caption is locked
+A post that is authorized as an ad through [**Spark Ads**](14-glossary.md#spark-ads) (ads that run from an existing organic TikTok post) can no longer have its caption edited after authorization [M]. The mechanism is that the ad points at the live post, so the caption you approved is the caption people see; any wording change must be made before you authorize [I].
+
+Sources: F433
+
 ### 2.4 Account sharing and partner access
 
 #### Identity: who the ad appears to come from
@@ -250,6 +255,21 @@ Common mistake: sharing before the account user has granted permission, then loo
 - Users must be blocked from the TikTok Ads account using their TikTok ID. Blocked users can also be managed in the Block Users section under Assets. [M]
 
 Sources: F38, F39, F41, F82, F122, F123, F132–F137, F156–F168, F170–F179, F289, F310, F311, F339, F380, F406, F407
+
+#### Managing comments on ads: actions in Ads Manager
+Ads that run with comments switched on collect public comments, and Ads Manager (the TikTok tool where ads are built and run) has a comment screen for handling them. These are the actions the help pages describe.
+
+| Action | What happens | Reverse it |
+|---|---|---|
+| View Details | Lets you watch the ad, see its details and its ad group ID, and read the comments and replies [M] | Not applicable |
+| Like a comment | Select the comment and click Like. It then shows a solid heart icon, a Liked status and a "Liked by creator" label [M] | Not stated in the pages found |
+| Block a user | Hides all of that user's new and existing comments on your ads. The blocked user can still comment, but only that user sees the comment [M] | Click Unblock User; their comments become visible again [M] |
+| Blocked word | A comment that contains a blocked word cannot be hidden or unhidden by hand [M] | Not stated in the pages found |
+| Bulk export | Includes all supported comment dimensions (the columns the tool can report) [M] | Not applicable |
+
+Why the block behaves this way: the blocked person is not told. They still see their own comment, so they have no signal to retaliate or retry, while everyone else sees nothing [I]. A common mistake is to try to hide a comment that was caught by a blocked word. The tool does not allow it, because the word filter already decides its visibility [M].
+
+Sources: F424–F431
 
 ### 2.5 Symphony Creative Studio and Symphony Agent
 
@@ -319,6 +339,17 @@ Exporting: Export from the agent page downloads the video or syncs it to Ads Man
 
 Sources: F25, F30, F68, F69, F77, F78, F81, F91, F92, F111, F119, F131, F154, F155, F181–F183, F192–F215, F218–F220, F223–F226, F231–F240, F269, F288, F290, F362, F372, F373, F374, F375, F376, F34, F35
 
+#### Symphony Creative Studio: content limits and tips
+[**Symphony**](14-glossary.md#symphony) is TikTok's set of AI creative tools. The help pages give these limits and behaviours.
+
+- Prompts that name or show public figures or celebrities are rejected [M].
+- Product avatars (AI presenters that show your product) do not support clothing accessories such as shoes, hats, sunglasses or bracelets [M].
+- Someone who believes their likeness or rights were used inappropriately can submit a request through TikTok's privacy webform [M].
+- In Symphony Agent (the assistant that edits and assembles videos), a custom prompt for AI Edit can include up to three reference images so the AI can match a specific appearance [M]. After an AI Edit, the pages advise waiting around 3 to 4 minutes before comparing the new scenes with the original [M].
+- In Auto Mode, the music and voiceover preferences each accept three answers: AI-recommended, Yes or No [M].
+
+Sources: F418–F423
+
 ### 2.6 Dreamina Seedance access and AI video limits
 
 #### Dreamina Seedance: what it is and who gets access
@@ -366,6 +397,16 @@ Translate and dub converts a video's speech into other languages. It is unavaila
 
 Sources: F7, F51, F70–F74, F184–F191, F227, F241–F267, F270–F274, F356, F357
 
+#### Disclaimers: link title limit
+A **disclaimer** ([**disclaimer**](14-glossary.md#disclaimer)) is a short legal or compliance note shown with an ad. When it is clickable, it has three link titles, and the three titles together may use at most 40 characters [M]. Worked example: titles of 12, 14 and 15 characters total 41 and are rejected [I]; shorten any one by a character and they fit.
+
+Sources: F414
+
+#### BytePlus tokens and Dreamina Seedance
+Tokens for the Dreamina Seedance video model are bought on the BytePlus website, which also handles billing and invoices [M]. BytePlus tokens are currently not available in the United States or Canada [M]. Advertisers in those two countries therefore cannot use that route; check the access page for your account before planning around it [I].
+
+Sources: F413, F415
+
 ### 2.7 Auto-fix, Smart Multi Ad Text and destination links
 
 #### Auto-fix
@@ -389,6 +430,11 @@ Smart Multi Ad Text lets you enter up to five headlines (titles) per ad, and Tik
 Why it exists: five headlines gives the system several versions to mix, so you do not choose one wording in advance. [I] See 2.9 for a brand case where multiple headlines reduced fatigue.
 
 Sources: F19, F94, F276, F277, F278, F315
+
+#### Smart Multi Ad Text preview
+When several titles are entered in Smart Multi Ad Text for Search Ads campaigns, the ad preview shows all of them [M]. This helps you check each title before launch, but it does not show which one a viewer will get [I].
+
+Sources: F417
 
 #### Destination Links
 
@@ -454,6 +500,11 @@ Instant Pages support TikTok and TikTok Pangle placements, Non-Spark and Spark A
 
 Sources: F139, F361, F381
 
+#### Instant Pages speed
+An Instant Page (a fast-loading page opened inside TikTok) loads up to 11 times faster on TikTok than a standard web page [M]. This is the platform's own claim; no page found gives the test conditions.
+
+Sources: F432
+
 #### Prime Time
 
 Prime Time is a premium in-feed sponsorship: up to 3 sequential video ads from the same brand to the same user in a selected 15-minute window on a selected day. [M] They are shown in sequence within the first eligible ad experience the user gets in that window, and some users may see fewer than 3 because availability varies by session. [M] It supports video creative and can support Spark Ads, and currently supports broad audiences such as All or 18+. [M] Availability is quota-restricted and depends on market, date and 15-minute slot; it is only for qualified customers in select markets, and may vary by local policy and industry. [M] To reserve, contact a TikTok sales representative. [M]
@@ -508,6 +559,11 @@ Other tools that test creative: Smart Multi Ad Text mixes up to five headlines (
 
 Sources: F40, F363–F371, F381–F399
 
+#### Dedicated iOS 14.5+ campaigns
+A dedicated iOS 14.5+ campaign is a campaign set up specially for iPhone traffic after Apple's privacy changes. At ad group level, its dedicated-campaign toggle cannot be turned off, so a dedicated campaign cannot be converted into a normal one [M]. If you need a normal campaign, create a new one instead [I].
+
+Sources: F416
+
 ### 2.11 Case studies
 
 These are platform-published success stories. They are marketing pages, so treat them as examples of what is possible under stated conditions, not as expected results. The Neonail page itself says it is for information only and that past performance does not predict future results. [M]
@@ -531,66 +587,7 @@ The pages found state no creative details for these cases, so they do not show w
 
 Sources: F1, F2, F3, F4, F5, F6, F405
 
-### 2.12 Further details from the platform's pages
-This sub-section collects details that sit between the numbered sections above: comment management, disclaimers, Symphony limits, Spark Ads captions, and a few other rules. Each one is stated as the platform's help pages give it, as of December 2026.
-
-#### Managing comments on ads
-Ads that run with comments switched on collect public comments, and Ads Manager (the TikTok tool where ads are built and run) has a comment screen for handling them. These are the actions the help pages describe.
-
-| Action | What happens | Reverse it |
-|---|---|---|
-| View Details | Lets you watch the ad, see its details and its ad group ID, and read the comments and replies [M] | Not applicable |
-| Like a comment | Select the comment and click Like. It then shows a solid heart icon, a Liked status and a "Liked by creator" label [M] | Not stated in the pages found |
-| Block a user | Hides all of that user's new and existing comments on your ads. The blocked user can still comment, but only that user sees the comment [M] | Click Unblock User; their comments become visible again [M] |
-| Blocked word | A comment that contains a blocked word cannot be hidden or unhidden by hand [M] | Not stated in the pages found |
-| Bulk export | Includes all supported comment dimensions (the columns the tool can report) [M] | Not applicable |
-
-Why the block behaves this way: the blocked person is not told. They still see their own comment, so they have no signal to retaliate or retry, while everyone else sees nothing [I]. A common mistake is to try to hide a comment that was caught by a blocked word. The tool does not allow it, because the word filter already decides its visibility [M].
-
-Sources: F424–F431
-
-#### Disclaimers: link title limit
-A **disclaimer** ([**disclaimer**](14-glossary.md#disclaimer)) is a short legal or compliance note shown with an ad. When it is clickable, it has three link titles, and the three titles together may use at most 40 characters [M]. Worked example: titles of 12, 14 and 15 characters total 41 and are rejected [I]; shorten any one by a character and they fit.
-
-Sources: F414
-
-#### Spark Ads: caption is locked
-A post that is authorized as an ad through [**Spark Ads**](14-glossary.md#spark-ads) (ads that run from an existing organic TikTok post) can no longer have its caption edited after authorization [M]. The mechanism is that the ad points at the live post, so the caption you approved is the caption people see; any wording change must be made before you authorize [I].
-
-Sources: F433
-
-#### Symphony Creative Studio: content limits and tips
-[**Symphony**](14-glossary.md#symphony) is TikTok's set of AI creative tools. The help pages give these limits and behaviours.
-
-- Prompts that name or show public figures or celebrities are rejected [M].
-- Product avatars (AI presenters that show your product) do not support clothing accessories such as shoes, hats, sunglasses or bracelets [M].
-- Someone who believes their likeness or rights were used inappropriately can submit a request through TikTok's privacy webform [M].
-- In Symphony Agent (the assistant that edits and assembles videos), a custom prompt for AI Edit can include up to three reference images so the AI can match a specific appearance [M]. After an AI Edit, the pages advise waiting around 3 to 4 minutes before comparing the new scenes with the original [M].
-- In Auto Mode, the music and voiceover preferences each accept three answers: AI-recommended, Yes or No [M].
-
-Sources: F418–F423
-
-#### BytePlus tokens and Dreamina Seedance
-Tokens for the Dreamina Seedance video model are bought on the BytePlus website, which also handles billing and invoices [M]. BytePlus tokens are currently not available in the United States or Canada [M]. Advertisers in those two countries therefore cannot use that route; check the access page for your account before planning around it [I].
-
-Sources: F413, F415
-
-#### Dedicated iOS 14.5+ campaigns
-A dedicated iOS 14.5+ campaign is a campaign set up specially for iPhone traffic after Apple's privacy changes. At ad group level, its dedicated-campaign toggle cannot be turned off, so a dedicated campaign cannot be converted into a normal one [M]. If you need a normal campaign, create a new one instead [I].
-
-Sources: F416
-
-#### Smart Multi Ad Text preview
-When several titles are entered in Smart Multi Ad Text for Search Ads campaigns, the ad preview shows all of them [M]. This helps you check each title before launch, but it does not show which one a viewer will get [I].
-
-Sources: F417
-
-#### Instant Pages speed
-An Instant Page (a fast-loading page opened inside TikTok) loads up to 11 times faster on TikTok than a standard web page [M]. This is the platform's own claim; no page found gives the test conditions.
-
-Sources: F432
-
-#### Case-study details not placed elsewhere
+#### Other case-study details
 - A German nail-care brand campaign targeted women of all ages across Germany, using a seasonal approach built on spring products [M].
 - A dental clinic chain in Vietnam reached a 50% qualified lead rate with direct message ads (April 2026) [M].
 - The education consultancy IDP Education gained more than 500 customers through a lead generation campaign (July 2024) [M].
@@ -699,3 +696,23 @@ Sources: F42, F47, F312, F353, F354, F401
 - [07 — Catalog and commerce](07-catalog-commerce.md): catalog, travel and dynamic formats build on the formats and text rules here.
 - [20 — Awareness and reach](20-awareness-reach.md): TopView specifications are covered there.
 - [23 — Creators and branded content](23-creators-branded-content.md): creator posts become ads through Spark Ads and authorization codes.
+
+## 8. Changelog
+
+What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
+
+No sentence, number or tag changed; only headings did, where shown. No section number changed, and the link `15-sources-changelog.md` uses into this module (`#5-what-is-not-known`) still works.
+
+| Where | Earlier place | Now | Source |
+|---|---|---|---|
+| 06: Managing comments on ads | 2.12 Further details from the platform's pages | Section 2.4, after "Managing comments on ads"; heading now "Managing comments on ads: actions in Ads Manager" | none: moved, text unchanged |
+| 06: Disclaimers: link title limit | 2.12 Further details from the platform's pages | Section 2.6, after "Translate and dub" | none: moved, text unchanged |
+| 06: Spark Ads: caption is locked | 2.12 Further details from the platform's pages | Section 2.3, after "Common errors and fixes" | none: moved, text unchanged |
+| 06: Symphony Creative Studio: content limits and tips | 2.12 Further details from the platform's pages | Section 2.5, after "Symphony Agent" | none: moved, text unchanged |
+| 06: BytePlus tokens and Dreamina Seedance | 2.12 Further details from the platform's pages | Section 2.6, after "Disclaimers: link title limit" | none: moved, text unchanged |
+| 06: Dedicated iOS 14.5+ campaigns | 2.12 Further details from the platform's pages | Section 2.10, after "How to read results" | none: moved, text unchanged |
+| 06: Smart Multi Ad Text preview | 2.12 Further details from the platform's pages | Section 2.7, after "Smart Multi Ad Text (Search campaigns)" | none: moved, text unchanged |
+| 06: Instant Pages speed | 2.12 Further details from the platform's pages | Section 2.8, after "Instant Pages" | none: moved, text unchanged |
+| 06: Case-study details not placed elsewhere | 2.12 Further details from the platform's pages | Section 2.11, after "Lead generation cases"; heading now "Other case-study details" | none: moved, text unchanged |
