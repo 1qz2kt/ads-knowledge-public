@@ -1,0 +1,125 @@
+# Generated from google/17-project-runbook.md section 2.5 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "C"
+title: "Calls and messages as the conversion"
+module: "17-project-runbook"
+section: "2.5"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#25-calls-and-messages-as-the-conversion"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: "A short tree, used inside Tree S or Tree L. It answers: when should a call or a message be the conversion, and what can Google optimise on it?"
+start: "C1"
+nodes:
+  - id: "C1"
+    title: "Is the phone (or a message) a main route to the sale?"
+    next: "C2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.7"
+      - module: "02-signals"
+        section: "2.1"
+    text: "[table 1]"
+    tables:
+      - columns: ["Business", "Answer", "Choice", "Why"]
+        rows:
+          - ["Cleaning company", "Yes: contracts are sold by phone after the lead", "Calls are a lead route and run through this tree", "Many leads never fill in a form [M] ([08, 2.7](08-leads.md))"]
+          - ["Shop", "Rarely", "Do not make calls primary. If you show a number, track calls from ads as secondary so they appear in All conversions without steering bidding", "Primary actions steer bidding; more than one primary stage is discouraged [M] ([02, 2.1](02-signals.md))"]
+          - ["App", "No", "Skip", "Not an app route [I]"]
+    sources: "F31, F207, F321"
+    facts: ["official-228666-9d192f", "official-949bee-6f6752", "official-a413ff-7c6bc4"]
+    facts_not_found: []
+  - id: "C2"
+    title: "Which route counts the call?"
+    next: "C3"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.7"
+      - module: "08-leads"
+        section: "2.8"
+    text: |-
+      [table 1]
+
+      Phone systems that play a menu or recording before the call is answered ("early media") are incompatible with call tracking and can cause missed calls to be reported (why: [08, 2.7](08-leads.md), [M]).
+    tables:
+      - columns: ["Route", "What it counts", "Needs", "What it cannot do"]
+        rows:
+          - ["Calls from ads", "Calls placed from the call button of a call ad or call asset", "A call asset or call-only ad on a Google forwarding number; call reporting on at account level", "Not available on Display call assets; manual dialing on a desktop or tablet counts only in All conversions and cannot be used for bidding [M] ([08, 2.7](08-leads.md), [2.8](08-leads.md))"]
+          - ["Calls to a number on your site", "A visitor who clicked your Search ad, landed, then called the number shown", "Google tag plus a phone snippet; exact number match with the page; counted for up to 60 days after the click", "Only Search ad clicks; other sources need your own tracking [M] ([08, 2.7](08-leads.md))"]
+          - ["Clicks on a number on a mobile site", "The tap, not the call", "Tag and an on-click snippet", "It cannot tell whether anyone answered [M] ([08, 2.7](08-leads.md))"]
+          - ["Imported call conversions", "Outcomes of calls your own system tracked", "Caller number and start time; calls match only if forwarding numbers were on and the call came from click-to-call or call-only ads", "Manually dialed calls to the number in the ad are not counted [M] ([08, 2.7](08-leads.md))"]
+    sources: "F254, F325–F341"
+    facts: ["official-f31175-98a8d8", "official-411d85-c4f97a", "official-84582d-17b6ed", "official-1e6c18-578986", "official-1e6c18-028056", "official-f31175-dbf8a2", "official-674f72-37282c", "official-1e6c18-8dd548", "official-1e6c18-78ce0c", "official-4cf1f9-d3140c", "official-daf238-30b61e", "official-056032-d4816e", "official-4cf1f9-64a83b", "official-bdd3a8-00a4f0", "official-bdd3a8-970a9e", "official-bdd3a8-282222", "official-f31175-82e663", "official-84582d-7654ad"]
+    facts_not_found: []
+  - id: "C3"
+    title: "What makes a call count?"
+    next: "C4"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.8"
+      - module: "08-leads"
+        section: "section 5"
+    text: "[table 1]"
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Recording is allowed and on", "Google's AI qualifies the call; only qualified calls count", "Available when both numbers are in the United States or Canada; off by default for healthcare and financial services; callers hear a notice; you must notify and obtain consent from participants [M] ([08, 2.8](08-leads.md))"]
+          - ["Recording is off or unavailable", "The call counts if it lasts at least the minimum duration you set", "Conversions fall back to call duration [M] ([08, 2.8](08-leads.md))"]
+          - ["Choosing the minimum length", "Your own judgement; no page says what length is best", "[M] silence ([08, section 5](08-leads.md)); choice [I]"]
+    sources: "F342–F350"
+    facts: ["official-ee0980-d26508", "official-ee0980-820c70", "official-4a7e64-b750e3", "official-4a7e64-cf3ab8", "official-4a7e64-deefbe", "official-cfe958-49eac8", "official-ee0980-e72f3d", "official-4a7e64-b74ba3", "official-eb19d8-e7d32f"]
+    facts_not_found: []
+  - id: "C4"
+    title: "How is the call action set up for bidding?"
+    next: "C5"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.7"
+      - module: "08-leads"
+        section: "2.8"
+      - module: "08-leads"
+        section: "2.1"
+    text: "Set Calls from ads as the primary conversion action for the campaign so call conversions are tracked (why: [08, 2.7](08-leads.md), [M]); after call reporting is on, new calls count under the default \"Calls from ads\" action and appear in the Conversions column automatically (why: [08, 2.8](08-leads.md), [M]). If several actions track the same calls, include only one in Conversions (why: [08, 2.1](08-leads.md), [M]). Turning call reporting off stops the tracking and can affect Smart Bidding (why: [08, 2.8](08-leads.md), [M]). A call lead is one stage with the form lead, so the two can both be primary at the \"lead\" stage without mixing funnel stages [I] (the platform warns against mixing stages, not against two routes to the same stage, our reading [I], [08, 2.1](08-leads.md))."
+    sources: "F207, F253, F351–F354"
+    facts: ["official-949bee-6f6752", "official-eb19d8-5c794d", "official-bd7938-0a007e", "official-eb19d8-59861a", "official-f31175-5fba3f", "official-ac1f92-356d14"]
+    facts_not_found: []
+  - id: "C5"
+    title: "What can you not optimise, and what do you do about it?"
+    next: null
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.7"
+      - module: "08-leads"
+        section: "2.8"
+      - module: "03-campaign-structure"
+        section: "2.5"
+      - module: "08-leads"
+        section: "2.2"
+    text: |-
+      [table 1]
+
+      **Cleaning C-decisions: use Calls from ads on a call asset (scheduled to the hours phones are answered) and the website-number route; set the minimum call duration to 60 seconds, because a booking enquiry takes longer than a misdial or a wrong number [I] (no platform guidance exists, section 5 of module 08); record the caller number and start time in the CRM so call outcomes can be uploaded; use AI qualification if both numbers are in the United States or Canada, otherwise duration alone (why: [08, 2.8](08-leads.md), [M]).** Weeks 1 to 8: form leads and calls are both "Lead" stage actions and both primary; at the switch to qualified lead, call outcomes join the same Qualified lead action by upload.
+    tables:
+      - columns: ["You cannot", "Because", "Do instead"]
+        rows:
+          - ["See that a call became a sale", "Google sees the call, not your contract [I]", "Record the caller number and start time in the CRM and upload them as an imported call conversion so Google matches them to the calls it tracked [M] ([08, 2.7](08-leads.md)); uploading the outcome (qualified or signed) is our design, the cited lines do not say it [I]"]
+          - ["Judge quality outside recording markets", "The AI qualification is limited to US or Canada calls", "Use a minimum duration and the CRM outcome [M] ([08, 2.8](08-leads.md))"]
+          - ["Count on pay-per-lead for form leads", "The pages name phone calls and messages as paid leads (such as) and list submitted lead forms only as a biddable conversion action, so a paid form lead is not confirmed (our reading, [I])", "Keep forms in Search (our advice, [I]) [M] ([03, 2.5](03-campaign-structure.md))"]
+          - ["Bid on messages as sales", "Messages are a communication lead; the sale is later", "Treat a message as a lead and upload the outcome [I] on [M] ([08, 2.2](08-leads.md): message leads are a biddable communication conversion)"]
+    sources: "F220, F244, F338, F340, F348, F355–F360"
+    facts: ["official-abbd92-b61725", "official-10964c-7f0994", "official-bdd3a8-970a9e", "official-f31175-82e663", "official-ee0980-e72f3d", "official-7fc330-9108d8", "official-bd7938-a05609", "official-eb19d8-813a65", "official-4a7e64-0ec12b", "official-82fbad-acd8e6", "official-4cf1f9-9461bc"]
+    facts_not_found: []
+revisit_if: ["more than 40% of leads arrive by phone and many calls are under 60 seconds (test 45 and 90 seconds against the CRM outcome in a 4-week comparison, [12, 2.9](12-playbooks.md));", "call recording becomes available or unavailable for the business's country or category;", "the call asset stops matching the number on the page (calls go unreported);", "shop phone orders pass 10% of orders, then reconsider C1 for the shop."]
+revisit_sources: "F220, F244, F338, F340, F348, F355–F360"
+revisit_facts: ["official-abbd92-b61725", "official-10964c-7f0994", "official-bdd3a8-970a9e", "official-f31175-82e663", "official-ee0980-e72f3d", "official-7fc330-9108d8", "official-bd7938-a05609", "official-eb19d8-813a65", "official-4a7e64-0ec12b", "official-82fbad-acd8e6", "official-4cf1f9-9461bc"]
+facts: ["official-228666-9d192f", "official-949bee-6f6752", "official-a413ff-7c6bc4", "official-f31175-98a8d8", "official-411d85-c4f97a", "official-84582d-17b6ed", "official-1e6c18-578986", "official-1e6c18-028056", "official-f31175-dbf8a2", "official-674f72-37282c", "official-1e6c18-8dd548", "official-1e6c18-78ce0c", "official-4cf1f9-d3140c", "official-daf238-30b61e", "official-056032-d4816e", "official-4cf1f9-64a83b", "official-bdd3a8-00a4f0", "official-bdd3a8-970a9e", "official-bdd3a8-282222", "official-f31175-82e663", "official-84582d-7654ad", "official-ee0980-d26508", "official-ee0980-820c70", "official-4a7e64-b750e3", "official-4a7e64-cf3ab8", "official-4a7e64-deefbe", "official-cfe958-49eac8", "official-ee0980-e72f3d", "official-4a7e64-b74ba3", "official-eb19d8-e7d32f", "official-eb19d8-5c794d", "official-bd7938-0a007e", "official-eb19d8-59861a", "official-f31175-5fba3f", "official-ac1f92-356d14", "official-abbd92-b61725", "official-10964c-7f0994", "official-7fc330-9108d8", "official-bd7938-a05609", "official-eb19d8-813a65", "official-4a7e64-0ec12b", "official-82fbad-acd8e6", "official-4cf1f9-9461bc"]
+facts_not_found: []

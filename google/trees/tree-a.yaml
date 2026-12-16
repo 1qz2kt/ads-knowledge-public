@@ -1,0 +1,270 @@
+# Generated from google/17-project-runbook.md section 2.4 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "A"
+title: "Tree A: App promotion"
+module: "17-project-runbook"
+section: "2.4"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#24-tree-a-app-promotion"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: "Tree A is for a business whose product is a mobile app. It is worked for Ines's subscription fitness app on iOS and Android: 7-day free trial; a mobile measurement partner (an App Attribution Partner, AAP) is installed; 35% of trials turn into paying users; first-year net revenue per paying user $60; value per trial = 0.35 × $60 = $21; target cost per trial $12; budget $15,000 a month; about 60% of installs on iOS; the app has about 20,000 installs (invented) [I]. Launch procedure: [12, 2.5](12-playbooks.md)."
+start: "A1"
+nodes:
+  - id: "A1"
+    title: "Is the app ready to be measured?"
+    next: "A2"
+    tags: ["M", "I", "A"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.2"
+      - module: "12-playbooks"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.3"
+      - module: "09-app"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.7"
+    text: |-
+      [table 1]
+
+      **Fitness A1: keep the partner as the main measurement source and also install the Firebase SDK (version 6.32.2 or newer) so that value bidding stays possible [I].**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["App published, payment method linked, admin access", "Required before creating the campaign", "[M] ([09, 2.2](09-app.md))"]
+          - ["Measurement route", "Firebase or a Google-approved AAP; advertisers on an AAP should use Google Analytics as a complement (module 12's reading, [I])", "[M] ([12, 2.5](12-playbooks.md))"]
+          - ["Value bidding wanted later", "Target ROAS in App campaigns needs the Google Analytics for Firebase SDK", "[M] ([09, 2.3](09-app.md), [2.5](09-app.md)); one advisor answer says an integrated partner may suffice [A], unconfirmed"]
+          - ["iOS", "ATT prompt before first_open; SKAdNetwork conversion value schema; on-device measurement", "[M] ([09, 2.7](09-app.md))"]
+    sources: "F256–F265"
+    facts: ["official-99e64f-1b9194", "official-99e64f-527f02", "official-844ee2-bc345f", "official-58493c-9c6730", "official-f1fbbd-db3d50", "official-49cce6-b81403", "official-3fd284-837b6a", "official-0870db-38f398", "official-170a07-ce34f5", "official-1a2e1c-41aa7d"]
+    facts_not_found: []
+  - id: "A2"
+    title: "Which subtype?"
+    next: "A3"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.1"
+      - module: "12-playbooks"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.2"
+    text: |-
+      [table 1]
+
+      **Fitness A2: ACi, one per operating system; ACe is out until 50,000 installs (20,000 now) [I].** The type cannot be changed after launch; a different goal is a new campaign (why: [09, 2.2](09-app.md), [M]).
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Want new users", "App campaign for installs (ACi)", "No strict requirements [M] ([09, 2.1](09-app.md))"]
+          - ["Want existing users back", "Engagement (ACe): at least 50,000 installs, deep links, audience lists, tracking", "[M] ([09, 2.1](09-app.md))"]
+          - ["App not yet released", "Pre-registration (ACpre), Android only", "[M] ([09, 2.1](09-app.md), [12, 2.5](12-playbooks.md))"]
+    sources: "F1, F266–F272"
+    facts: ["official-2ad63c-207b53", "official-5bf43e-26d6c4", "official-f1fbbd-f743da", "official-5bf43e-30ef4f", "official-99e64f-0fc12d", "official-3fd284-3b29a2", "official-344966-dc35c8", "official-fe2e17-361008"]
+    facts_not_found: []
+  - id: "A3"
+    title: "Which event, goal and bid strategy?"
+    next: "A4"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.1"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.4"
+      - module: "04-bidding-budget"
+        section: "section 5"
+      - module: "09-app"
+        section: "2.7"
+    text: |-
+      [table 1]
+
+      The pages disagree on tCPA in App campaigns: one lists it for installs and engagement campaigns, another says it is not currently supported (why: [04, section 5](04-bidding-budget.md)); we follow [09, 2.3](09-app.md), which lists it.
+
+      **Fitness A3: goal = in-app actions, event = trial start (41 a day), strategy = target cost per action [I].** Paid subscription (14.4 a day, delay at least 7 days) stays secondary; it is read as the outcome check (35% of trials). Trial start also fits better with iOS reporting limits: SKAdNetwork reports are aggregated, delayed and limited to 64 conversion values (why: [09, 2.7](09-app.md), [M]); that an early event fits the windows better than a day-7 event is our reasoning, because the windows are not stated [I].
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["The action is done by at least 10 different users a day", "Usable for App campaign optimization", "Below that it is not usable [M] ([09, 2.3](09-app.md))"]
+          - ["Event delay under 7 days", "Prefer it for bidding", "[M] ([04, 2.1](04-bidding-budget.md))"]
+          - ["More than one candidate action", "Pick one", "Selecting several for tCPA is not recommended [M] ([04, 2.3](04-bidding-budget.md))"]
+          - ["Target ROAS", "At least 10 conversions every day or 300 in 30 days, and Firebase", "[M] ([04, 2.4](04-bidding-budget.md), [09, 2.3](09-app.md))"]
+          - ["Unknown target CPA", "Start from the CPA of other online campaigns for the app", "[M] ([09, 2.3](09-app.md))"]
+    sources: "F28, F47, F261, F273–F283"
+    facts: ["official-484d2d-a5cf68", "official-744c2e-56d187", "official-49cce6-b81403", "official-344966-09b5fd", "official-121bdb-247c8f", "official-5f9199-d92f93", "official-fb39eb-d83262", "official-2f950a-37af6e", "official-47e395-e534df", "official-344966-c2a8dd", "official-438681-c97910", "official-fd7140-ed045e", "official-a9da8b-7eacd3", "official-a9da8b-fd74f0"]
+    facts_not_found: []
+  - id: "A4"
+    title: "Measurement per operating system"
+    next: "A5"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.7"
+    text: |-
+      [table 1]
+
+      **Fitness A4: both partner and Firebase live; trial start mapped to its own SKAdNetwork conversion value; on-device measurement with event data implemented; at most 3 iOS install campaigns planned [I].**
+    tables:
+      - columns: ["Item", "Android", "iOS", "Why"]
+        rows:
+          - ["Install attribution", "AAP and Firebase", "SKAdNetwork, on-device measurement, modeled conversions", "[M] ([09, 2.7](09-app.md))"]
+          - ["On-device measurement", "n/a", "Implement both variants (first-party data and event data); inactive in the EEA, UK and Switzerland", "[M] ([09, 2.7](09-app.md))"]
+          - ["Campaign count", "Not limited on the pages (our reading of silence, [I])", "At most 8 install campaigns per iOS app without on-device event data (a recommendation, not a hard limit)", "[M] ([09, 2.7](09-app.md))"]
+          - ["Web clicks", "n/a", "gbraid (iOS 14.5 and later clicks) and wbraid (iOS conversions) are used where the GCLID is not sent; auto-tagging on", "[M] ([09, 2.7](09-app.md))"]
+    sources: "F265, F284–F298"
+    facts: ["official-1a2e1c-41aa7d", "official-a9da8b-c2382c", "official-0346a9-a0ca5d", "official-1c9919-1ce50f", "official-99e64f-298e0c", "official-7ac531-16ec49", "official-1c9919-da0362", "official-1c9919-5fd95f", "official-1c9919-14642d", "official-58493c-a29e98", "official-58493c-5f2ae0", "official-d8703d-426361", "official-d8703d-89acc8", "official-f23704-3ad19d", "official-d8703d-7086c5", "official-63bda9-ea4e21"]
+    facts_not_found: []
+  - id: "A5"
+    title: "Split by operating system?"
+    next: "A6"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.2"
+      - module: "09-app"
+        section: "2.1"
+    text: "Separate campaigns carry the operating system in the name; picking the wrong operating system in an engagement campaign causes no error but ads may not serve (why: [09, 2.2](09-app.md) and [2.1](09-app.md), [M]). **Fitness A5: one campaign for iOS, one for Android [I]**, because reporting, SKAdNetwork limits and cost per trial differ by system and budget is easier to move between two than within one."
+    sources: "F299"
+    facts: ["official-f1fbbd-f6c908"]
+    facts_not_found: []
+  - id: "A6"
+    title: "How many campaigns, by volume?"
+    next: "A7"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.3"
+      - module: "12-playbooks"
+        section: "2.9"
+      - module: "09-app"
+        section: "2.1"
+    text: |-
+      Using the 10-a-day bar and 100 conversions before changing bids ([09, 2.3](09-app.md), [M]); tiers are [I].
+
+      [table 1]
+
+      **Fitness A6: 41 trials a day sits at the edge of the 10 to 40 tier; two campaigns at launch, and a test campaign per OS only once volume holds above 40 (week 9 at the earliest) [I].** At 60/40: iOS 25 a day, Android 16, each above 10. Concurrent campaigns in the same location compete with each other, so a test campaign must not target the same people and place as a campaign under test (why: [09, 2.1](09-app.md), [M]).
+    tables:
+      - columns: ["Trials per day (all campaigns)", "Structure", "Why"]
+        rows:
+          - ["Under 10", "One campaign; consider an earlier event such as registration, or the install goal (daily budget at least 50 × target CPI)", "Below 10 a day the in-app action is not usable for App campaign optimization [M] ([09, 2.3](09-app.md))"]
+          - ["10 to 40", "One campaign per operating system", "Each OS needs its own 10 [I]"]
+          - ["Above 40", "Add one test campaign per OS (for Video Testing or a second event)", "Video Testing works only for App campaigns for installs (ACi) [M] ([12, 2.9](12-playbooks.md)); the 40 threshold, one test campaign per OS and the need for volume are our rule, the pages give no figure [I]"]
+    sources: "F56, F273, F300–F304"
+    facts: ["official-344966-4b8b1f", "official-344966-09b5fd", "official-984e8d-faba5b", "official-86afa3-73d7b7", "official-e29432-803c4b", "official-fe2e17-e5b908", "official-e55aed-367304"]
+    facts_not_found: []
+  - id: "A7"
+    title: "Budget and targets"
+    next: "A8"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.11"
+      - module: "09-app"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.6"
+    text: |-
+      [table 1]
+
+      **Fitness A7: tCPA $14 in both campaigns, budgets $296 and $197, first review at day 14 and at least 100 conversions [I].** At $12 the value is $21 and the return per trial is $21 ÷ $12 = 1.75 (175%); at $14 it is 1.50 (150%) [I].
+    tables:
+      - columns: ["Item", "Value and arithmetic", "Why"]
+        rows:
+          - ["Daily budget total", "$15,000 ÷ 30.4 = $493", "[M] ([04, 2.11](04-bidding-budget.md))"]
+          - ["Split", "iOS 60% = $296, Android 40% = $197", "Start by install share [I]"]
+          - ["Multiples", "$296 ÷ $12 = 24.7×; $197 ÷ $12 = 16.4×", "Above 10× the target CPA for in-app actions (one page says 10 to 15×) [M] ([09, 2.3](09-app.md))"]
+          - ["Day-one target", "$14 (17% above $12), from $13.50 average on other paid sources (invented)", "A relaxed first target [I] ([09, 2.3](09-app.md))"]
+          - ["Lowering the target", "After at least 100 conversions; steps up to 20% of the target (our reading, [I]); wait 1 to 2 conversion cycles or 14 days", "[M] ([09, 2.3](09-app.md))"]
+          - ["Budget steps", "About 15% a week [I]", "[M] pages differ: 20% is the page's bid-change limit and an experiment guide says budget changes over 20% trigger new learning; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md))"]
+    sources: "F36, F54, F77, F135, F305"
+    facts: ["official-4ccb25-8dfcac", "official-121bdb-900627", "official-340ebf-cb6e24", "official-5f9199-35f619", "official-7e39f6-a094c1"]
+    facts_not_found: []
+  - id: "A8"
+    title: "Creative"
+    next: "A9"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.2"
+      - module: "12-playbooks"
+        section: "2.9"
+      - module: "06-creative"
+        section: ""
+    text: "An ad group needs at least 2 headline ideas and 1 description idea; Google recommends up to 5 of each, and as many unique assets as you can (why: [09, 2.2](09-app.md), [M]). Video Testing works only for ACi and the campaign cannot already be in another experiment (why: [12, 2.9](12-playbooks.md), [M]). **Fitness A8: 5 headlines, 5 descriptions, 6 images, 3 videos per campaign, none with logos or buttons laid over images [I]**, per [09, 2.2](09-app.md) ([M], layout advice). Module [06](06-creative.md) covers assets."
+    sources: "F302, F306–F309"
+    facts: ["official-e29432-803c4b", "official-f1fbbd-7125bc", "official-a0b405-2963ff", "official-3cccae-c24b5f", "official-121bdb-96f838"]
+    facts_not_found: []
+  - id: "A9"
+    title: "Audiences and exclusions"
+    next: "A10"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.1"
+      - module: "12-playbooks"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.2"
+    text: "[table 1]"
+    tables:
+      - columns: ["Item", "Choice", "Why"]
+        rows:
+          - ["Existing subscribers in install campaigns", "Exclude using an AAP or Firebase segment or a Customer Match list", "Supported exclusion lists for ACi; campaign level only, never account level [M] ([09, 2.1](09-app.md), [12, 2.5](12-playbooks.md))"]
+          - ["Languages and locations", "Only languages your ads are written in; avoid over-restricting", "Google does not translate ads [M] ([09, 2.2](09-app.md))"]
+          - ["Ad scheduling", "Not available", "[M] ([09, 2.1](09-app.md))"]
+          - ["Geographic changes while learning", "Avoid major geographic changes before 100 conversions", "[M] ([09, 2.2](09-app.md))"]
+    sources: "F310–F317"
+    facts: ["official-114adc-36603d", "official-0346a9-154112", "official-1015f7-a0ca5d", "official-1015f7-d30dd2", "official-f1fbbd-6675a8", "official-f58b2f-7d6df2", "official-f1fbbd-1ffb5e", "official-7e39f6-1ffb5e"]
+    facts_not_found: []
+  - id: "A10"
+    title: "Measurement checks before launch"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.4"
+      - module: "09-app"
+        section: "2.2"
+      - module: "02-signals"
+        section: "2.1"
+      - module: "09-app"
+        section: "2.7"
+      - module: "12-playbooks"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.3"
+      - module: "12-playbooks"
+        section: "2.7"
+    text: "[table 1]"
+    tables:
+      - columns: ["#", "Check", "Pass when", "Why"]
+        rows:
+          - ["1", "Test install and trial on Android and iOS devices", "first_open and trial start appear in the partner and in Google Ads", "first_open: [M] ([09, 2.4](09-app.md)); trial start is our own check [I]"]
+          - ["2", "Event counting", "Trial start counts once per user; paid subscription is secondary", "[I] on [M] ([09, 2.2](09-app.md))"]
+          - ["3", "Primary set", "Only trial start primary in the campaign's goals", "[I] on [M] ([02, 2.1](02-signals.md))"]
+          - ["4", "iOS schema", "Conversion value schema saved; the ATT prompt is shown before first_open", "[M] ([09, 2.7](09-app.md))"]
+          - ["5", "Deep link (if used)", "Validated in the Deep link validator", "[M] ([12, 2.5](12-playbooks.md))"]
+          - ["6", "Learning expectation", "No change before 100 conversions; allow 1 to 2 conversion cycles or 14 days before evaluating", "[M] ([09, 2.3](09-app.md), [12, 2.7](12-playbooks.md))"]
+    sources: "F31, F263, F305, F318–F324"
+    facts: ["official-228666-9d192f", "official-0870db-38f398", "official-7e39f6-a094c1", "official-908cbd-5b143c", "official-59c4a0-4c7dea", "official-ad6bfd-27112f", "official-a413ff-7c6bc4", "official-da0e7c-12bf2a", "official-34b188-96e800", "official-0bbc50-c55b0e"]
+    facts_not_found: []
+revisit_if: ["trials a day fall under 10 in either campaign (A3, A6);", "the 7-day delay is cut, or paid events pass 30 a day with a shorter delay (move toward value: A3);", "the app passes 50,000 installs (engagement campaigns: A2);", "iOS campaigns exceed 8 or on-device event data is not available (A4);", "the partner stops supporting Google Ads postbacks or Google changes SKAdNetwork support (09, 2.7);", "cost per trial passes $21 for 3 conversion cycles."]
+revisit_sources: "F31, F263, F305, F318–F324"
+revisit_facts: ["official-228666-9d192f", "official-0870db-38f398", "official-7e39f6-a094c1", "official-908cbd-5b143c", "official-59c4a0-4c7dea", "official-ad6bfd-27112f", "official-a413ff-7c6bc4", "official-da0e7c-12bf2a", "official-34b188-96e800", "official-0bbc50-c55b0e"]
+facts: ["official-99e64f-1b9194", "official-99e64f-527f02", "official-844ee2-bc345f", "official-58493c-9c6730", "official-f1fbbd-db3d50", "official-49cce6-b81403", "official-3fd284-837b6a", "official-0870db-38f398", "official-170a07-ce34f5", "official-1a2e1c-41aa7d", "official-2ad63c-207b53", "official-5bf43e-26d6c4", "official-f1fbbd-f743da", "official-5bf43e-30ef4f", "official-99e64f-0fc12d", "official-3fd284-3b29a2", "official-344966-dc35c8", "official-fe2e17-361008", "official-484d2d-a5cf68", "official-744c2e-56d187", "official-344966-09b5fd", "official-121bdb-247c8f", "official-5f9199-d92f93", "official-fb39eb-d83262", "official-2f950a-37af6e", "official-47e395-e534df", "official-344966-c2a8dd", "official-438681-c97910", "official-fd7140-ed045e", "official-a9da8b-7eacd3", "official-a9da8b-fd74f0", "official-a9da8b-c2382c", "official-0346a9-a0ca5d", "official-1c9919-1ce50f", "official-99e64f-298e0c", "official-7ac531-16ec49", "official-1c9919-da0362", "official-1c9919-5fd95f", "official-1c9919-14642d", "official-58493c-a29e98", "official-58493c-5f2ae0", "official-d8703d-426361", "official-d8703d-89acc8", "official-f23704-3ad19d", "official-d8703d-7086c5", "official-63bda9-ea4e21", "official-f1fbbd-f6c908", "official-344966-4b8b1f", "official-984e8d-faba5b", "official-86afa3-73d7b7", "official-e29432-803c4b", "official-fe2e17-e5b908", "official-e55aed-367304", "official-4ccb25-8dfcac", "official-121bdb-900627", "official-340ebf-cb6e24", "official-5f9199-35f619", "official-7e39f6-a094c1", "official-f1fbbd-7125bc", "official-a0b405-2963ff", "official-3cccae-c24b5f", "official-121bdb-96f838", "official-114adc-36603d", "official-0346a9-154112", "official-1015f7-a0ca5d", "official-1015f7-d30dd2", "official-f1fbbd-6675a8", "official-f58b2f-7d6df2", "official-f1fbbd-1ffb5e", "official-7e39f6-1ffb5e", "official-228666-9d192f", "official-908cbd-5b143c", "official-59c4a0-4c7dea", "official-ad6bfd-27112f", "official-a413ff-7c6bc4", "official-da0e7c-12bf2a", "official-34b188-96e800", "official-0bbc50-c55b0e"]
+facts_not_found: []

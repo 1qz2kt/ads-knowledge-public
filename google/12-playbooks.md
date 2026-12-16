@@ -1,6 +1,6 @@
 # 12 — Playbooks
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the order of 2.10 made the same as in 11 and 17; see 15, section 7)
 
 **Where this sits:** This is the practical module. It takes the mechanisms explained in modules 00 to 11 and turns them into ordered recipes for the jobs you do most often in Google Ads.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -387,20 +387,23 @@ Sources: F156, F181, F401–F448, F429
 
 ### 2.10 When results drop
 
-Work from the cheapest, most likely cause to the least. This order is [I]; each check cites the help-page facts behind it. Module 11 (diagnostics) goes deeper.
+Work from the cheapest cause to confirm to the least, and check what changes nothing in the account before what changes something. This order is [I]: no help page gives an order for diagnosing a drop. The only step whose reason is a platform statement is the first, because conversions are reported by impression date and the newest days are incomplete [M]; putting it first is still our choice [I]. The same sequence, with the reasons for each step, is in [11, 2.8](11-diagnostics.md#28-diagnostic-order) (its Step 7 holds checks 10 and 11 together, and its Step 8, "I cannot make the change", is not a cause of a drop) and in [17, 2.9](17-project-runbook.md#29-incident-playbooks); each check below cites the help-page facts behind it. Module 11 (diagnostics) goes deeper. If clicks and spend are steady and only conversions fell, go straight to check 9.
 
-1. **Is measurement broken?** Add the All conversions column to troubleshoot missing data [M]. Google tags in a Shopify custom pixel can cause data discrepancies and features to stop working [M]. Google does not consider credits for reporting errors or missing data caused by system bugs [M]. With very low traffic, tracking alerts can be false positives [M]. If a real outage happened, apply a data exclusion (2.7) and expect fluctuations to begin stabilizing after a few days; if a week or more of clicks is affected, they may last 1-2 conversion cycles [M].
-2. **Did you change something?** Frequent changes to budget, bid strategy or campaign status during learning can reset learning and cause swings [M]. Changing conversion actions within bidding goals can cause short-term fluctuations [M]. Do not pause all creative assets in an ad group at once [M]. Low-performing assets can be replaced after 3-4 weeks, but frequent changes cause fluctuations [M].
-3. **Is the system still learning?** Automated bidding may show swings or spend changes while it learns [M]. Performance Max Smart Bidding can fluctuate as it optimizes [M]. Sudden changes in conversions or conversion value under conversion-based bidding can cause fluctuations [M].
-4. **Is the budget limiting?** Limited budgets make fluctuations more likely in Performance Max, Search, Smart and other campaigns, including those with channel budget allocations [M].
-5. **Is targeting too narrow?** Very narrow audience, location, language or keyword targeting makes fluctuation more likely [M].
-6. **Did competition change?** Check Auction insights (2.8) [M].
-7. **Feed and product status.** Products with many Google tag visits are reviewed first; low-traffic products may take longer. Preview errors can come from missing feed attributes such as price or image [M].
-8. **Payment.** Google may fail to process a debit authorization if the document is illegible, data is missing or information is incorrect [M].
+1. **Is the drop real, and what do Google's own tools say?** Compare complete days with equally long earlier days: conversions are reported by impression date, so the newest days are incomplete [M], and the help pages say to leave out recent days where less than 90% of conversions have been reported [M]. Then open Explanations, which identifies reasons for large performance changes in one click [M], and the notifications ([11, 2.8](11-diagnostics.md#28-diagnostic-order), Steps 0 and 1). Putting this check first is our choice [I].
+2. **Payment: can the account be charged?** Google may fail to process a debit authorization if the document is illegible, data is missing or information is incorrect [M].
+3. **Status of the campaign and ads.** An Eligible (Limited) status caused by policy must be fixed by editing ads or targeting to comply [M] ([11, 2.8](11-diagnostics.md#28-diagnostic-order), Step 3).
+4. **Feed and product status.** Products with many Google tag visits are reviewed first; low-traffic products may take longer. Preview errors can come from missing feed attributes such as price or image [M].
+5. **Is the budget limiting?** Limited budgets make fluctuations more likely in Performance Max, Search, Smart and other campaigns, including those with channel budget allocations [M].
+6. **Location settings.** The default Location options setting targets people who are in, regularly in, or have shown interest in the included locations [M] ([11, 2.8](11-diagnostics.md#28-diagnostic-order), Step 5).
+7. **Is targeting too narrow?** Very narrow audience, location, language or keyword targeting makes fluctuation more likely [M].
+8. **Did competition change?** Check Auction insights (2.8) [M].
+9. **Is measurement broken?** Add the All conversions column to troubleshoot missing data [M]. Google tags in a Shopify custom pixel can cause data discrepancies and features to stop working [M]. Google does not consider credits for reporting errors or missing data caused by system bugs [M]. With very low traffic, tracking alerts can be false positives [M]. If a real outage happened, apply a data exclusion (2.7) and expect fluctuations to begin stabilizing after a few days; if a week or more of clicks is affected, they may last 1-2 conversion cycles [M].
+10. **Did you change something?** Frequent changes to budget, bid strategy or campaign status during learning can reset learning and cause swings [M]. Changing conversion actions within bidding goals can cause short-term fluctuations [M]. Do not pause all creative assets in an ad group at once [M]. Low-performing assets can be replaced after 3-4 weeks, but frequent changes cause fluctuations [M].
+11. **Is the system still learning?** Automated bidding may show swings or spend changes while it learns [M]. Performance Max Smart Bidding can fluctuate as it optimizes [M]. Sudden changes in conversions or conversion value under conversion-based bidding can cause fluctuations [M].
 
 Mitigation: adjust budget and targets to reduce fluctuations [M]. Note: Keyword Planner data can differ in the same child account depending on whether you logged in directly or via the manager account [M].
 
-Sources: F450–F479, F324, F310, F331, F477
+Sources: F450–F479, F324, F310, F331, F477, F480–F484
 
 ## 3. Practitioner evidence
 
@@ -494,7 +497,7 @@ Sources: F49, F299, F344, F345, F346, F399, F400, F449
    **Answer:** Your impression share is below 10%, where auction insights show nothing. That also means you cannot estimate eligible impressions from it (with 40% share, 6,000 impressions imply about 15,000 eligible).
 
 10. Results drop. In what order do you check, and why does the order matter?
-    **Answer:** Start with the cheapest and most likely cause: broken measurement, then your own recent changes, then learning, then budget limits, narrow targeting, competition, feed and product status, and payment. Many drops are caused by counting or recent changes, which are quick to rule in or out.
+    **Answer:** Is the drop real (complete days, Explanations), then payment, status, feed and product status, budget, location and narrow targeting, competition, then measurement, your own changes and learning. Cheap checks that change nothing in the account come first, so you do not rebuild a strategy over a billing problem [I].
 
 ## 7. Connects to
 

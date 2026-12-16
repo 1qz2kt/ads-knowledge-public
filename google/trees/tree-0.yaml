@@ -1,0 +1,213 @@
+# Generated from google/17-project-runbook.md section 2.1 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "0"
+title: "Tree 0: which objective or campaign type, which optimisation event"
+module: "17-project-runbook"
+section: "2.1"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#21-tree-0-which-objective-or-campaign-type-which-optimisation-event"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: |-
+  Tree 0 is asked once per business, before any other tree. It has four nodes: what outcome you buy (T0.1), which event stands for that outcome (T0.2), whether the budget can buy enough of that event (T0.3, the volume test), and what to do if it cannot (T0.4).
+
+  ```
+  T0.1 outcome you buy
+     |-- products sold online from a feed ------> Tree S (2.2)
+     |-- leads (forms, calls) -----------------> Tree L (2.3)  [+ 2.5 if calls matter]
+     |-- app installs / in-app actions --------> Tree A (2.4)
+     |-- reach, visual demand, store visits ---> outside this module (03, 2.7-2.9; 20)
+          |
+          v
+  T0.2 optimisation event = the conversion closest to the sale
+       that still passes the volume test
+          |
+          v
+  T0.3 volume test: events per 30 days, budget multiple, per-campaign split
+          |-- pass --> choose bid strategy in the tree (S4, L4, A3)
+          |-- fail --> T0.4 options in order: budget, fewer units, earlier event, accept
+  ```
+start: "T0.1"
+nodes:
+  - id: "T0.1"
+    title: "What outcome do you buy, and so which campaign type?"
+    next: "T0.2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.1"
+      - module: "07-catalog-commerce"
+        section: "2.10"
+      - module: "08-leads"
+        section: "2.1"
+      - module: "03-campaign-structure"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.1"
+      - module: "04-bidding-budget"
+        section: "2.12"
+      - module: "03-campaign-structure"
+        section: "2.7"
+      - module: "03-campaign-structure"
+        section: "2.9"
+      - module: "03-campaign-structure"
+        section: "2.3"
+    text: |-
+      The campaign type cannot be changed after the campaign exists, so a wrong choice is rebuilt, not edited (why: [03-campaign-structure, 2.1](03-campaign-structure.md), [M]). The goal chosen at the first step decides which campaign types are offered, and the campaign type decides which bid strategies are available; Performance Max is offered for the Sales, Leads and Local store visits and promotions goals on one page; other pages add Website traffic or no goal at all (the pages differ) (why: [03, 2.1](03-campaign-structure.md), [M]). A Search campaign needs at least one conversion goal (why: [03, 2.1](03-campaign-structure.md), [M]).
+
+      [table 1]
+
+      The three businesses: Mara's shop is the first row, Tomas's cleaning company the second, Ines's app the third. None of them needs the last two rows at the start.
+    tables:
+      - columns: ["Outcome you buy", "Campaign type to start with", "Optimisation event (primary conversion action)", "Bid strategies available", "Why"]
+        rows:
+          - ["Online sales of catalog products", "Performance Max with a Merchant Center feed; Search for brand and non-brand text queries; Standard Shopping only where you need separate budgets or inventory targets", "Purchase with value and currency", "Maximize conversion value, optionally with Target ROAS; or Maximize conversions with optional Target CPA", "A feed is the only way products reach Shopping ads [M] ([07, 2.10](07-catalog-commerce.md)); Standard Shopping is best when you need specific budgets or inventory targets [M] ([07, 2.10](07-catalog-commerce.md))"]
+          - ["Leads by form or phone", "Search (with lead form assets and call assets); Performance Max for leads later; pay-per-lead Performance Max only if eligible", "One lead stage: submitted lead, qualified lead or converted lead", "Maximize conversions or Target CPA; with values, Maximize conversion value or Target ROAS", "Google says to use qualified or converted lead goals when offline outcomes are measured [M] ([08, 2.1](08-leads.md)); pay-per-lead needs a US business with a verified Business Profile in an eligible category [M] ([03, 2.5](03-campaign-structure.md))"]
+          - ["App installs, in-app actions, pre-registration", "App campaign (ACi for installs, ACe for engagement, ACpre for pre-registration)", "Install, in-app action or in-app value", "Target CPI [I] or Maximize conversions for installs; Target CPA for in-app actions; Target ROAS or Maximize conversion value for value", "Three subtypes with different requirements [M] ([09, 2.1](09-app.md)); ACe needs an app with at least 50,000 installs [M] ([09, 2.1](09-app.md))"]
+          - ["Reach, visual demand creation, YouTube engagement", "Demand Gen or Video", "Outside the three businesses here", "See [04, 2.12](04-bidding-budget.md)", "Demand Gen runs image and video ads across YouTube, Discover and Gmail [M] ([03, 2.7](03-campaign-structure.md))"]
+          - ["Store visits, local actions", "Performance Max for store goals, Local or Smart [I]", "Offline or local conversions", "See [03, 2.9](03-campaign-structure.md)", "Store goals need a minimum of 10 business locations [M] ([03, 2.3](03-campaign-structure.md))"]
+    sources: "F1–F26"
+    facts: ["official-2ad63c-207b53", "official-10df00-2279ae", "official-5f9605-592cb6", "official-7d1162-aa9793", "official-ff9287-77099d", "official-ec473b-af7ef2", "official-2a11ca-05b1d5", "official-9d0855-6dfaff", "official-795bad-eccf23", "official-db78ac-0ea196", "official-49e9c2-e515b3", "official-49e9c2-9a4910", "official-49e9c2-197b73", "official-9c21be-87c0f4", "official-5d2b79-87c0f4", "official-a89f73-0bb6cd", "official-048a9d-3f1f3b", "official-5bf43e-d0d1cd", "official-5bf43e-e42135", "official-b9742c-fc8620", "official-121bdb-3d2c0c", "official-831626-075ef5", "official-ebfde7-4da24c", "official-5308d3-8e3bdd", "official-db62fb-85a87a", "official-8414d0-f6432f"]
+    facts_not_found: []
+  - id: "T0.2"
+    title: "Which event do you optimise?"
+    next: "T0.3"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "04-bidding-budget"
+        section: "2.1"
+      - module: "02-signals"
+        section: "2.1"
+      - module: "08-leads"
+        section: "2.1"
+    text: |-
+      One rule governs the choice: pick the conversion closest to a sale or closed deal that still has at least 15 conversions in the last 30 days, bid toward a single stage of the funnel, and keep delay short (under 7 days where possible) (why: [04-bidding-budget, 2.5](04-bidding-budget.md) and [2.1](04-bidding-budget.md), [M]). Two things follow. First, the event must be a primary conversion action in a goal the campaign uses; a secondary action is recorded for observation and does not steer bidding (why: [02-signals, 2.1](02-signals.md), [M]). Second, Smart Bidding learns from every conversion action reported in the Conversions column, even across different goals and strategy types, so the set of primary actions in an account defines what the algorithm sees (why: [02, 2.1](02-signals.md), [M]). A "Website visits" action is for reporting and cannot be bid on (why: [04, 2.5](04-bidding-budget.md), [M]).
+
+      How the three ladders look, with the expected count per 30 days if the whole monthly budget is spent at the target cost [I]:
+
+      [table 1]
+
+      Why the early events are not chosen where a later one passes: a bid strategy buys more of whatever you count, so counting every form fill finds people who submit forms, including those who never become customers (why: [08, 2.1](08-leads.md), [I] reasoning on a [M] mechanism).
+    tables:
+      - columns: ["Business", "Early event", "Middle event", "Late event", "Event chosen first"]
+        rows:
+          - ["Shop", "Add to cart", "Begin checkout", "**Purchase**: $9,000 ÷ $30 = 300", "Purchase [I]"]
+          - ["Cleaning", "**Lead (form or call)**: $4,500 ÷ $30 = 150", "Qualified lead (50% of leads): 150 × 0.5 = 75, at $30 ÷ 0.5 = $60 each", "Signed contract (20% of qualified): 75 × 0.2 = 15, at $4,500 ÷ 15 = $300 each", "Lead, then qualified lead [I]"]
+          - ["App", "Install", "**Trial start**: $15,000 ÷ $12 = 1,250", "Paid subscription (35% of trials): 1,250 × 0.35 = 437.5, at $12 ÷ 0.35 = $34.29 each", "Trial start [I]"]
+    sources: "F27–F35"
+    facts: ["official-1886f2-3602f3", "official-484d2d-a5cf68", "official-1886f2-8edd35", "official-7e4d25-c75934", "official-228666-9d192f", "official-627306-af2a2b", "official-982f8a-539f41", "official-484d2d-ce9b30", "official-3646e4-a0127a"]
+    facts_not_found: []
+  - id: "T0.3"
+    title: "The volume test"
+    next: "T0.4"
+    tags: ["I", "M", "P"]
+    refers_to: ["T0.4"]
+    see:
+      - module: "04-bidding-budget"
+        section: "2.11"
+      - module: "04-bidding-budget"
+        section: "section 5"
+      - module: "04-bidding-budget"
+        section: "2.4"
+      - module: "08-leads"
+        section: "2.1"
+      - module: "07-catalog-commerce"
+        section: "2.10"
+      - module: "04-bidding-budget"
+        section: "2.2"
+      - module: "12-playbooks"
+        section: "2.7"
+      - module: "04-bidding-budget"
+        section: "2.1"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "09-app"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.7"
+      - module: "04-bidding-budget"
+        section: "3"
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "01-system-model"
+        section: "2.5"
+    text: |-
+      The volume test asks: can the budget buy enough of the chosen event for Smart Bidding to learn? Compute three numbers and compare each with the platform's figure for the scope you use.
+
+      1. Events per 30 days = monthly budget ÷ expected cost per event [I].
+      2. Budget multiple = average daily budget ÷ target cost per event, where the daily budget is the monthly budget ÷ 30.4 (why: the platform sets the monthly limit at 30.4 × the daily budget, [04, 2.11](04-bidding-budget.md), [M]).
+      3. Events per strategy = events divided across the campaigns or ad groups that share a strategy [I].
+
+      The platform's figures, each with its scope as the pages give it (none of them is a universal minimum; the modules say no page gives one minimum per strategy and campaign type, see [04, section 5](04-bidding-budget.md)):
+
+      [table 1]
+
+      How fast results settle at a given multiple, from the page that gives the 15 times figure: above 15 times, 7 to 8 days; 10 to 15 times, 2 weeks; 5 to 10 times, 3 weeks (why: [04, 2.3](04-bidding-budget.md), [M]). How far cost per conversion may swing at a given volume: fewer than 30 conversions, up to 100%; 50, up to 50%; 100, up to 20%; 500, less than 20%; the period over which those are counted is not stated (our reading from silence, [I]) (why: [04, 2.5](04-bidding-budget.md), [M]). The Learning status itself never lasts more than 7 days and ads keep running during it (why: [01, 2.5](01-system-model.md), [M]). Google's guidance on an unchanged first period is still at least 2 weeks (why: [12, 2.7](12-playbooks.md), [M]).
+
+      Where the modules give no figure: no page found for Search gives a minimum conversion count for Target CPA (why: [04, 2.3](04-bidding-budget.md) and section 5, our reading from silence, [I]); other pages say to use Maximize Conversions or Maximize Clicks without a target until 15 to 30 conversions, and that campaigns under 15 leads a month stay on Maximize Conversions rather than Target CPA. Our rule for Search lead campaigns, used in Tree L: at least 30 conversions per 30 days for each unit that has its own strategy, so that the lead goal's 15 is cleared twice over [I].
+
+      **Worked: Shop.** The daily budget is $9,000 ÷ 30.4 = $296. At the $30 target that is 300 purchases a month, about 69 a week (300 × 7 ÷ 30.4). Tests: 15 in 30 days passes (300); 50 a week passes for one campaign (69), but two campaigns each at half would see about 35 a week and fail; the 10× multiple needs $300 and the budget is 9.9×, within $4 of the bar (treated as met, [I]); the 15× multiple needs $450 (fail); the value-bidding rule needs 20 × ($80 ÷ 2.667) = 20 × $30 = $600 (fail). **Decision S0: purchase is the event, and the shop runs as one value-bid campaign, not two [I]**, because the budget clears the 10× and 50-a-week bars once but not twice.
+
+      **Worked: Cleaning.** The daily budget is $4,500 ÷ 30.4 = $148. A lead at $30 gives 150 a month, about 35 a week. Tests: 15 in 30 days passes (150); 30 per ad group allows at most 150 ÷ 30 = 5 ad groups; the 5× panel multiple needs $150 and the budget is $148, 4.9×, within $2 of the bar (treated as met, [I]); the 10× multiple needs $300 (fail, 4.9×). A qualified lead (75 a month at $60) passes 15 in 30 days but its daily budget multiple is $148 ÷ $60 = 2.5×; a signed contract (15 a month) sits exactly on the 15 line with a delay of weeks. **Decision L0: lead (form and call, one stage) is the first optimisation event; qualified lead becomes the event after 2 to 3 conversion cycles of tracking [I]**, with the accepted compromise in T0.4.
+
+      **Worked: App.** The daily budget is $15,000 ÷ 30.4 = $493. A trial at $12 gives 15,000 ÷ 12 = 1,250 a month, about 41 a day. Tests: the chosen in-app action should be done by at least 10 different users a day (why: [09, 2.3](09-app.md), [M]): 41 passes; Google's budget multiple for in-app actions is 10 times the target CPA, and one page says 10 to 15 times (why: [09, 2.3](09-app.md), [M]); at the $12 target that is $120 and $180 [I], and $493 clears both (4.1 times the $120). With 60% of installs on iOS, a 60/40 split gives 25 trials a day on iOS and 16 on Android, each above 10. Paid subscriptions: 437.5 a month, 14.4 a day, above 10 a day, but a 7-day free trial means every paid event arrives at least 7 days after the install, while the pages prefer delays under 7 days where possible (why: [04, 2.1](04-bidding-budget.md), [M]). **Decision A0: trial start is the event; paid subscription is tracked as a secondary action and watched [I].**
+    tables:
+      - columns: ["Figure", "Scope the platform gives", "Tag, link"]
+        rows:
+          - ["At least 15 conversions in the past 30 days", "Minimum history for Target ROAS on Search and Shopping, at conversion tracking level; also the bar for a lead goal to work as a bidding signal (account level) and for a Performance Max campaign to perform stably", "[M] [04, 2.4](04-bidding-budget.md); [08, 2.1](08-leads.md); [07, 2.10](07-catalog-commerce.md)"]
+          - ["At least 30 conversions a month per ad group", "\"If hitting your target consistently matters\" (Target ROAS guidance)", "[M] [04, 2.2](04-bidding-budget.md)"]
+          - ["About 50 conversions", "A new campaign getting through its initial learning period; also the amount for the system to build a foundational understanding", "[M] [12, 2.7](12-playbooks.md); [04, 2.1](04-bidding-budget.md)"]
+          - ["At least 50 conversions a week at campaign level per strategy", "Target ROAS (alongside \"give a strategy at least 15 days before evaluating\")", "[M] [04, 2.1](04-bidding-budget.md)"]
+          - ["10 conversions every day or 300 in 30 days", "Minimum history for Target ROAS in App campaigns", "[M] [04, 2.4](04-bidding-budget.md)"]
+          - ["Daily budget at least 10 times target CPA", "Smart Bidding in general with a suggested budget, and Demand Gen", "[M] [04, 2.3](04-bidding-budget.md)"]
+          - ["Daily budget at least 15 times target CPA", "App campaigns for engagement, and one page that also covers video action campaigns", "[M] [04, 2.3](04-bidding-budget.md)"]
+          - ["10 times target CPA (10 to 15 on one page)", "In-app actions in install campaigns", "[M] [09, 2.3](09-app.md)"]
+          - ["50 times target CPI", "App campaigns optimising for install volume", "[M] [09, 2.3](09-app.md)"]
+          - ["Suggested budget at least 5 times the target baseline; at least $100 a day", "Maximize strategies (the budget panel); $100 for Maximize conversions", "[M] [04, 2.7](04-bidding-budget.md); [04, 2.2](04-bidding-budget.md)"]
+          - ["Greater than 20 × (average conversion value ÷ tROAS)", "Daily budget for value-based bidding", "[M] [04, 2.4](04-bidding-budget.md)"]
+          - ["3 to 5 times target CPA", "A practitioner suggestion", "[P] [04, 3](04-bidding-budget.md)"]
+    sources: "F36–F75"
+    facts: ["official-4ccb25-8dfcac", "official-815eb4-e10723", "official-afb62f-bb9d26", "official-744c2e-2b0f0f", "official-949bee-0e2cec", "official-38b3be-ba4d14", "official-f42cb0-4684fd", "official-b9b8cf-8c9871", "official-22ce5d-530c25", "official-7fd26e-80dba9", "official-7fd26e-fa60e4", "official-744c2e-56d187", "official-22ce5d-53f2ea", "official-40542f-4e0100", "official-ed5153-2b3bb6", "official-8f6489-8287af", "official-8303f7-7ea6c2", "official-2f950a-174564", "official-121bdb-900627", "official-344966-148f13", "official-344966-4b8b1f", "official-fe2e17-361be3", "official-121bdb-b11f4e", "official-40542f-caceb0", "official-340ebf-c09a0e", "official-cd6c2c-0d4e0d", "official-5308d3-325622", "practitioner-01bb83-1b14a0", "official-8303f7-13f847", "official-8303f7-773e05", "official-8303f7-05fb98", "official-f42cb0-633e1f", "official-f42cb0-7c5f62", "official-f42cb0-55f7da", "official-f42cb0-9e577f", "official-76430c-f3dade", "official-76430c-aecdb4", "official-f42cb0-aac824", "official-3c9eba-5f5182", "official-5750a7-3ad8f9"]
+    facts_not_found: []
+  - id: "T0.4"
+    title: "If the volume test fails: options in order"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.11"
+      - module: "03-campaign-structure"
+        section: "2.14"
+      - module: "02-signals"
+        section: "2.1"
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "04-bidding-budget"
+        section: "2.1"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.2"
+    text: |-
+      [table 1]
+
+      **Worked: Cleaning.** Option 1: $300 a day is $9,120 a month (30.4 × $300), double the budget. Not available. Option 2: one campaign and no more than 5 ad groups (see above). Option 3: the lead is already the earliest event we would use. Option 4: accepted. **Decision L0a: run one Search campaign with at most 3 ad groups, start on Maximize conversions without a target, expect up to 3 weeks before judging, and set the rule "no judgement before 21 days and not before about 50 conversions" [I]** (21 days from the 5 to 10 times row (why: [04, 2.3](04-bidding-budget.md), [M]); 50 is the platform's figure for a new campaign (why: [04, 2.2](04-bidding-budget.md), [M]), at about 5 leads a day it arrives in about 10 days, so the 21 days is the binding limit). The other two businesses pass.
+    tables:
+      - columns: ["Order", "Option", "What it costs you", "When to prefer it"]
+        rows:
+          - ["1", "Raise the budget", "Money. Move in steps of about 5 to 15% with a week between steps; the pages give 20%, 5 to 10% (no more than 15% a week) and 15% for leaving budget-constrained mode (why: [04, 2.11](04-bidding-budget.md), [M]; that no page says which governs is our reading from silence [I]; the safe reading, small steps with at least a week between, is [I])", "The business case supports it: the cost per event is below its value"]
+          - ["2", "Fewer campaigns, ad groups or asset groups", "Less control and less reporting detail. Learning belongs to the campaign that collected it, so splitting gives each half less data and a fresh start; this is our inference, Google gives no consolidation rule (why: [03, 2.14](03-campaign-structure.md), [I])", "Always before option 3, because it costs nothing"]
+          - ["3", "An event earlier in the funnel", "The event is a weaker proxy for the outcome. Counting form fills lets bidding chase leads that do not become customers (why: [02, 2.1](02-signals.md), [M])", "The late event has under 15 in 30 days or delays over 7 days (the 15 in 30 days is stated in [04, 2.5](04-bidding-budget.md) and the under-7-day delay is preferred in [04, 2.1](04-bidding-budget.md), [M]; using them as a switch point is our rule [I]). Then upload the later outcomes anyway as secondary data [I]"]
+          - ["4", "Accept limited learning, knowingly", "Wider swings (up to 100% below about 30 conversions) and slower settling (up to 4 weeks of initial learning below 30 conversions; 3 weeks at a budget of 5 to 10 times the target CPA) (why: [04, 2.5](04-bidding-budget.md) and [2.3](04-bidding-budget.md), [M])", "Options 1 to 3 are used up. Write the decision down (the decision record in 2.8)"]
+    sources: "F27, F35, F66, F76–F79"
+    facts: ["official-1886f2-3602f3", "official-3646e4-a0127a", "official-8303f7-05fb98", "official-35fce1-40adf0", "official-340ebf-cb6e24", "official-22ce5d-8354c3", "official-a9c38e-89cfa9"]
+    facts_not_found: []
+revisit_if: ["the cost per event doubles or halves from the planned figure: recompute T0.3 (a shop at $60 per purchase sees 150 purchases, 34 a week, and no longer clears 50 a week [I]);", "the budget changes by more than 25% in either direction;", "Google's pages give a minimum per strategy and campaign type (module 04 says none exists today);", "the later event's delay falls under 7 days or its volume passes 30 in 30 days (then move down the ladder);", "the platform changes which campaign types a goal offers (03, 2.1)."]
+revisit_sources: "F27, F35, F66, F76–F79"
+revisit_facts: ["official-1886f2-3602f3", "official-3646e4-a0127a", "official-8303f7-05fb98", "official-35fce1-40adf0", "official-340ebf-cb6e24", "official-22ce5d-8354c3", "official-a9c38e-89cfa9"]
+facts: ["official-2ad63c-207b53", "official-10df00-2279ae", "official-5f9605-592cb6", "official-7d1162-aa9793", "official-ff9287-77099d", "official-ec473b-af7ef2", "official-2a11ca-05b1d5", "official-9d0855-6dfaff", "official-795bad-eccf23", "official-db78ac-0ea196", "official-49e9c2-e515b3", "official-49e9c2-9a4910", "official-49e9c2-197b73", "official-9c21be-87c0f4", "official-5d2b79-87c0f4", "official-a89f73-0bb6cd", "official-048a9d-3f1f3b", "official-5bf43e-d0d1cd", "official-5bf43e-e42135", "official-b9742c-fc8620", "official-121bdb-3d2c0c", "official-831626-075ef5", "official-ebfde7-4da24c", "official-5308d3-8e3bdd", "official-db62fb-85a87a", "official-8414d0-f6432f", "official-1886f2-3602f3", "official-484d2d-a5cf68", "official-1886f2-8edd35", "official-7e4d25-c75934", "official-228666-9d192f", "official-627306-af2a2b", "official-982f8a-539f41", "official-484d2d-ce9b30", "official-3646e4-a0127a", "official-4ccb25-8dfcac", "official-815eb4-e10723", "official-afb62f-bb9d26", "official-744c2e-2b0f0f", "official-949bee-0e2cec", "official-38b3be-ba4d14", "official-f42cb0-4684fd", "official-b9b8cf-8c9871", "official-22ce5d-530c25", "official-7fd26e-80dba9", "official-7fd26e-fa60e4", "official-744c2e-56d187", "official-22ce5d-53f2ea", "official-40542f-4e0100", "official-ed5153-2b3bb6", "official-8f6489-8287af", "official-8303f7-7ea6c2", "official-2f950a-174564", "official-121bdb-900627", "official-344966-148f13", "official-344966-4b8b1f", "official-fe2e17-361be3", "official-121bdb-b11f4e", "official-40542f-caceb0", "official-340ebf-c09a0e", "official-cd6c2c-0d4e0d", "official-5308d3-325622", "practitioner-01bb83-1b14a0", "official-8303f7-13f847", "official-8303f7-773e05", "official-8303f7-05fb98", "official-f42cb0-633e1f", "official-f42cb0-7c5f62", "official-f42cb0-55f7da", "official-f42cb0-9e577f", "official-76430c-f3dade", "official-76430c-aecdb4", "official-f42cb0-aac824", "official-3c9eba-5f5182", "official-5750a7-3ad8f9", "official-35fce1-40adf0", "official-340ebf-cb6e24", "official-22ce5d-8354c3", "official-a9c38e-89cfa9"]
+facts_not_found: []

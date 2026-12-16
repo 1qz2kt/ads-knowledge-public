@@ -1,0 +1,298 @@
+# Generated from google/17-project-runbook.md section 2.2 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "S"
+title: "Tree S: Sales"
+module: "17-project-runbook"
+section: "2.2"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#22-tree-s-sales"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: "Tree S is for a business that sells products online and has a product feed. It is worked for Mara's shop: average order value $80, gross margin 45%, so the break-even cost per purchase is $80 × 0.45 = $36; target $30; budget $9,000 a month; 400 products [I]. Break-even return on ad spend is $80 ÷ $36 = 2.22 (222%); the target return is $80 ÷ $30 = 2.67 (267%) [I] (formulas: maximum cost per conversion = order value × margin; break-even return = 1 ÷ margin, [00-foundations, 2.7](00-foundations.md), [I]). Launch procedure: [12, 2.1](12-playbooks.md) and [12, 2.3](12-playbooks.md)."
+start: "S1"
+nodes:
+  - id: "S1"
+    title: "Is the purchase signal ready?"
+    next: "S2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "02-signals"
+        section: "2.1"
+      - module: "02-signals"
+        section: "2.6"
+      - module: "04-bidding-budget"
+        section: "2.2"
+      - module: "10-measurement"
+        section: "2.4"
+      - module: "02-signals"
+        section: "2.16"
+      - module: "12-playbooks"
+        section: "2.1"
+    text: |-
+      [table 1]
+
+      **Shop S1: one primary Purchase action, Count = Every, transaction ID from the order number, auto-tagging on, enhanced conversions on, legacy tags removed [M rules, [I] bundle].**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Purchase action exists, primary, with value and ISO currency", "Keep exactly one Purchase action primary; set older duplicates to secondary", "Google says to keep only one Purchase action primary and set older duplicates to secondary [M] ([02, 2.1](02-signals.md)); that two primary Purchase actions after a migration is a common mistake, and that it double counts the sale, is our reading [I]; value bidding needs two or more different values, and a tag currency code that is not a 3-letter ISO 4217 code is ignored in favour of the default value's currency [M] ([02, 2.6](02-signals.md), [04, 2.2](04-bidding-budget.md))"]
+          - ["Count setting", "Every, with a transaction ID on each order", "Every is meant for sales; the transaction ID, not the Count setting, is the recommended guard against double counting [M] ([10, 2.4](10-measurement.md), [02, 2.6](02-signals.md))"]
+          - ["Platform integration in place", "Use the platform's own connector, remove legacy tags", "A legacy tag left after adding a new one double counts [M] ([02, 2.1](02-signals.md), [2.16](02-signals.md))"]
+          - ["Click ID and matching", "Auto-tagging on; decide enhanced conversions for web now (terms accepted in settings)", "The GCLID is required for website conversion tracking; enhanced conversions add a second matching path [M] ([12, 2.1](12-playbooks.md))"]
+    sources: "F80–F92"
+    facts: ["official-fae7c2-d54001", "official-7c60a4-966d45", "official-adb0f8-27d8f9", "official-db5014-0e8a67", "official-39928c-b8096d", "official-134de0-09d946", "official-8a3186-c95515", "official-a4da36-e5ccfd", "official-cbf818-d63ee2", "official-c986c0-00d3fb", "official-d0ba82-0e1067", "official-d0ba82-e01fab", "official-59acc0-bcb21c"]
+    facts_not_found: []
+  - id: "S2"
+    title: "Where does the conversion happen?"
+    next: "S3"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "02-signals"
+        section: "2.1"
+      - module: "02-signals"
+        section: "2.11"
+      - module: "08-leads"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.4"
+    text: |-
+      [table 1]
+
+      **Shop S2: web checkout only.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Checkout is on your site", "Web conversion action from the tag", "Tag-based tracking is one of two set-up routes, and the Google tag with an event snippet is the recommended tag [M] ([02, 2.1](02-signals.md)); that it is the default route is our reading [I]"]
+          - ["Some sales close in a store or by phone", "Add store sales or offline import as a separate action", "Offline outcomes need an import and an identifier [M] ([02, 2.11](02-signals.md), [08, 2.5](08-leads.md))"]
+          - ["Checkout is on a marketplace you cannot tag", "You cannot optimise on it; use the nearest event you own", "Google counts only where tracking is configured [M] ([09, 2.4](09-app.md) states this for apps; the same logic applies to web [I])"]
+    sources: "F93–F98"
+    facts: ["official-aca64f-cf92a9", "official-117d4b-3ff37d", "official-3f56f6-7795e8", "official-64a12d-6af9cc", "official-59c4a0-f85124", "official-117d4b-f85124"]
+    facts_not_found: []
+  - id: "S3"
+    title: "Is the catalog ready?"
+    next: "S4"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.7"
+      - module: "07-catalog-commerce"
+        section: "2.10"
+      - module: "07-catalog-commerce"
+        section: "2.2"
+    text: |-
+      [table 1]
+
+      **Shop S3: link first; 0 account-level issues; at least 360 of 400 products (400 × 0.9) clean at launch; sale prices in the feed [I].**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Merchant Center account not yet linked", "Link the intended account before creating the campaign", "The account cannot be changed after the campaign is created [M] ([12, 2.3](12-playbooks.md))"]
+          - ["Account-level issues open", "Fix before launch", "They must be resolved before a Shopping campaign can serve [M] ([07, 2.7](07-catalog-commerce.md))"]
+          - ["Product-level issues", "Launch when at least 90% of the products you want advertised show no issues", "Disapproved or out-of-stock products cannot serve [M] ([07, 2.7](07-catalog-commerce.md)); the 90% bar is our own [I]"]
+          - ["Item IDs in the conversion tag", "Must equal the feed id exactly", "Mismatched IDs are flagged for comparison with Merchant Center IDs [M] ([07, 2.10](07-catalog-commerce.md)); that mismatches break reports is our reading [I] ([07, 2.2](07-catalog-commerce.md))"]
+    sources: "F99–F105"
+    facts: ["official-994103-618e56", "official-c3053f-113d26", "official-5000ce-1d4e81", "official-78578a-7dfcc1", "official-4d8fc1-0782b3", "official-d8caec-f5c1a0", "official-d8caec-9600ee"]
+    facts_not_found: []
+  - id: "S4"
+    title: "Which goal and bid strategy?"
+    next: "S5"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.2"
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "01-system-model"
+        section: "2.5"
+      - module: "04-bidding-budget"
+        section: "section 5"
+    text: |-
+      [table 1]
+
+      **Shop S4: weeks 1 to 4 on Maximize conversions (about 300 purchases a month clears 30); week 5, one switch to Maximize conversion value with Target ROAS 250% [I].** Arithmetic: if the 4-week ROAS observed is 280%, a relaxed target about 10% lower is 252%, rounded to 250%. It sits between break-even (222%) and target (267%); 250% implies $80 ÷ 2.5 = $32 per purchase. The 10% is ours; Google gives no percentage (why: [04, section 5](04-bidding-budget.md), [M] silence).
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["New campaign, no conversion history", "Maximize conversions without a target first", "Suggested start for a new campaign; value bidding needs at least 30 conversions in the previous 30 days [M] ([04, 2.2](04-bidding-budget.md))"]
+          - ["Baseline known, values differ, at least 30 conversions in 30 days and 3 to 4 weeks of value history", "Maximize conversion value with a Target ROAS from your own history", "Target ROAS needs history; first target from at least 30 days of data, relaxed (our reading, [I]); a target set too high limits traffic [M] ([04, 2.5](04-bidding-budget.md))"]
+          - ["Switching strategy later", "Do it once, not repeatedly", "Do it once is our rule [I]; a new bid strategy can show Learning for up to 7 days, and the biggest reset comes from changing the conversion goal [M] ([04, 2.5](04-bidding-budget.md), [01, 2.5](01-system-model.md))"]
+    sources: "F106–F115"
+    facts: ["official-d58cd3-037637", "official-c3be8b-92a1eb", "official-c3be8b-9c2dcd", "official-c3be8b-9c2b02", "official-c3be8b-0bd428", "official-7c60a4-279e50", "official-7fd26e-520ed6", "official-7fd26e-1274b0", "official-76430c-f9696e", "official-22ce5d-2ae43a"]
+    facts_not_found: []
+  - id: "S5"
+    title: "Automated or manual?"
+    next: "S6"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.3"
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.10"
+      - module: "03-campaign-structure"
+        section: "2.4"
+      - module: "03-campaign-structure"
+        section: "2.6"
+      - module: "05-audiences"
+        section: "2.7"
+    text: |-
+      [table 1]
+
+      **Shop S5: one Performance Max campaign with the feed; no Standard Shopping at launch [I]**, because a second campaign on the same products creates the overlap Google advises avoiding and splits the 69 purchases a week.
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["You want one goal, no keyword or product-group management", "Performance Max with the feed: targets are measured across the whole campaign, not per channel", "[M] ([12, 2.3](12-playbooks.md), [03, 2.3](03-campaign-structure.md))"]
+          - ["You need separate budgets or inventory targets", "Standard Shopping for that subset", "[M] ([07, 2.10](07-catalog-commerce.md))"]
+          - ["Same products in both", "Google allows it, Ad Rank decides (our reading, [I]), and advises avoiding overlap; priority (Low, Medium, High) acts only between Shopping campaigns", "[M] ([03, 2.3](03-campaign-structure.md), [2.4](03-campaign-structure.md), [2.6](03-campaign-structure.md))"]
+          - ["Brand queries deserve their own control", "Search brand campaign, plus a brand exclusion on Performance Max", "[M] ([05, 2.7](05-audiences.md))"]
+    sources: "F9, F116–F125"
+    facts: ["official-795bad-eccf23", "official-787e60-839083", "official-38b3be-03b61e", "official-b16bb0-0989c4", "official-35382f-6a3039", "official-ec6457-e77ce1", "official-a0202d-a33a2b", "official-86e272-129d9c", "official-86e272-f8854d", "official-b0b7af-5348d5", "official-5b06c8-2bbc15"]
+    facts_not_found: []
+  - id: "S6"
+    title: "How many campaigns, by budget tier?"
+    next: "S7"
+    tags: ["I", "M"]
+    refers_to: ["T0.4"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.14"
+      - module: "04-bidding-budget"
+        section: "2.1"
+      - module: "07-catalog-commerce"
+        section: "2.10"
+      - module: "03-campaign-structure"
+        section: "2.4"
+    text: |-
+      The platform gives no number of campaigns per account (why: [03, 2.14](03-campaign-structure.md), our reading from silence, [I]), so tiers come from the 50-a-week figure for Target ROAS ([04, 2.1](04-bidding-budget.md), [M]): a Target ROAS campaign needs 50 × $30 = $1,500 a week, or $1,500 × 30.4 ÷ 7 = $6,514 a month [I].
+
+      [table 1]
+
+      **Shop S6: tier 2, one campaign; four asset groups by product family (400 ÷ 4 = 100 products each), no product in two groups [I].** Different product sets avoid listing group overlap, and each group may hold up to 1,000 listing groups (why: [03, 2.4](03-campaign-structure.md), [M]).
+    tables:
+      - columns: ["Monthly budget", "Structure", "Why"]
+        rows:
+          - ["Under about $6,500", "One Performance Max campaign; accept fewer than 50 a week knowingly", "Consolidate so the AI has data and history [M] ([07, 2.10](07-catalog-commerce.md)); T0.4 option 4"]
+          - ["About $6,500 to $13,000", "One value-bid Performance Max campaign; brand Search added when brand queries justify it, under 10% of budget", "Two value campaigns would each fall under 50 a week [I]"]
+          - ["Above about $13,000", "Two or more value-bid campaigns, each above 50 a week, split by margin or product family, plus brand Search", "Each campaign is a learning unit [I] ([03, 2.14](03-campaign-structure.md))"]
+    sources: "F46, F126–F129"
+    facts: ["official-7fd26e-fa60e4", "official-a3ae45-e066a9", "official-970eec-3bef09", "official-16c632-de0f13", "official-ddd13d-9a0a04"]
+    facts_not_found: []
+  - id: "S7"
+    title: "Budget and targets"
+    next: "S8"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.11"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "04-bidding-budget"
+        section: "2.7"
+      - module: "04-bidding-budget"
+        section: "2.8"
+      - module: "12-playbooks"
+        section: "2.7"
+    text: "[table 1]"
+    tables:
+      - columns: ["Item", "Value and arithmetic", "Why"]
+        rows:
+          - ["Daily budget", "$9,000 ÷ 30.4 = $296", "For most campaigns the monthly limit is 30.4 × the daily budget [M] ([04, 2.11](04-bidding-budget.md)); the $296 is our arithmetic [I]"]
+          - ["Spending limits", "$592 on one day (2 × $296); $8,998 a month (30.4 × $296)", "A day can reach 2 times the average and the monthly limit is 30.4 times it [M] ([04, 2.11](04-bidding-budget.md))"]
+          - ["Multiple check", "$296 ÷ $30 = 9.9×", "Google suggests at least 10× the target CPA [M] ([04, 2.3](04-bidding-budget.md)); 9.9× is 0.1× short, so round the budget up to $300 (10×) if the cost allows [I]"]
+          - ["Change steps", "At most about 15% a week: $296 to $340", "Pages differ (20%; 5 to 10%, 15% a week); the overlap is [I] ([04, 2.11](04-bidding-budget.md))"]
+          - ["Sale days", "3 × expected spend (2 × without history); seasonality adjustment at least 2 business days ahead, only for events shorter than the page's limit (7 days on most pages, 14 on one)", "[M] ([04, 2.7](04-bidding-budget.md), [2.8](04-bidding-budget.md), [12, 2.7](12-playbooks.md))"]
+    sources: "F48, F77, F130–F141"
+    facts: ["official-22ce5d-53f2ea", "official-340ebf-cb6e24", "official-72517a-f42e68", "official-747614-0adc8b", "official-547350-e821d7", "official-9a55b6-5a8b28", "official-22ce5d-b075f8", "official-5f9199-35f619", "official-e05ea8-425bcb", "official-3257d4-c169c5", "official-005c67-6ad7d9", "official-30b4a9-6f3c60", "official-005c67-372dee", "official-3257d4-5d567a"]
+    facts_not_found: []
+  - id: "S8"
+    title: "Creative"
+    next: "S9"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.4"
+      - module: "12-playbooks"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.10"
+      - module: "06-creative"
+        section: ""
+    text: "Performance Max asset groups need at least 7 images including one 1200 × 1200, or 4 or more unique images on another page; use the higher number (why: [03, 2.4](03-campaign-structure.md), [M], pages differ). An asset group can include up to 20 images on one page (others say 15) [M] ([12, 2.3](12-playbooks.md)). Add video: Google reports an average 12% conversion uplift with at least one video, its own average, not a promise [M] ([07, 2.10](07-catalog-commerce.md)). Wait about 2 to 3 weeks before reading Ad strength; upload new assets at least 3 days before a sale [M] ([03, 2.4](03-campaign-structure.md)). Module [06](06-creative.md) covers asset quality. **Shop S8: 8 images, 2 logos, 3 videos in 3 shapes (horizontal, vertical, square) [I]**, because the horizontal-vertical-square mix is Google's own suggestion [M] ([07, 2.10](07-catalog-commerce.md))."
+    sources: "F142–F149"
+    facts: ["official-3154ab-d707bd", "official-de3bac-49447f", "official-122c68-776800", "official-5be94a-85de71", "official-970eec-01c5fc", "official-de3bac-ebeb53", "official-31adbb-d6eb6e", "official-d783dc-2395dd"]
+    facts_not_found: []
+  - id: "S9"
+    title: "Audiences and exclusions"
+    next: "S10"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.3"
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "03-campaign-structure"
+        section: "2.12"
+      - module: "05-audiences"
+        section: "2.7"
+      - module: "07-catalog-commerce"
+        section: "2.10"
+    text: |-
+      [table 1]
+
+      **Shop S9: signal = site visitors and the first purchaser list; New Customer Acquisition off for 8 weeks, then review; starter negatives (free, used, DIY, jobs) [I].**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Customer list of past purchasers exists", "Use it as an audience signal", "The most valuable signal; signals are hints, not limits [M] ([12, 2.3](12-playbooks.md), [03, 2.3](03-campaign-structure.md))"]
+          - ["New-customer bidding wanted", "Wait until a purchaser list reaches 1,000 active members", "Lifecycle goals need 100 members; NCA bidding needs 1,000 [M] ([03, 2.12](03-campaign-structure.md))"]
+          - ["Own-brand clicks inside Performance Max", "Brand exclusion, not negatives", "Stated for Performance Max [M] ([05, 2.7](05-audiences.md))"]
+          - ["Irrelevant queries", "Negative keyword list (up to 10,000 per campaign); account-level negatives block other campaigns too", "[M] ([03, 2.3](03-campaign-structure.md), [07, 2.10](07-catalog-commerce.md))"]
+    sources: "F150–F158"
+    facts: ["official-8dce10-97f956", "official-9da5a0-9fdf3d", "official-59435c-c9a4c0", "official-b5faa2-220e83", "official-caaff8-c20f04", "official-0ed617-e0e8d7", "official-4a78b4-9f3559", "official-a876be-3bafb9", "official-e42bbf-0fe55c"]
+    facts_not_found: []
+  - id: "S10"
+    title: "Measurement checks before launch"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.1"
+      - module: "02-signals"
+        section: "2.5"
+      - module: "02-signals"
+        section: "2.6"
+      - module: "02-signals"
+        section: "2.18"
+    text: |-
+      All must pass; each is read in the account.
+
+      [table 1]
+    tables:
+      - columns: ["#", "Check", "Pass when", "Why"]
+        rows:
+          - ["1", "Tag coverage and Tag Diagnostics", "Checkout and thank-you pages listed (allow 24 hours); nothing urgent", "[M] ([12, 2.1](12-playbooks.md), [02, 2.5](02-signals.md))"]
+          - ["2", "Three test orders of $80", "Three conversions, $240 value, distinct transaction IDs, no GG_ prefix", "A GG_ ID means the page sends no ID [M] ([02, 2.6](02-signals.md))"]
+          - ["3", "Refresh a thank-you page", "Count stays at three", "Duplicate IDs are not counted twice [M] ([02, 2.6](02-signals.md))"]
+          - ["4", "Conversion status", "Recording, one primary Purchase", "[M] ([02, 2.18](02-signals.md))"]
+          - ["5", "Enhanced conversions diagnostics", "Clean after 72 hours (pages say 48 and 72; use the longer)", "[M] ([12, 2.1](12-playbooks.md))"]
+          - ["6", "Week-1 reconciliation", "Platform purchases do not exceed store orders in the same dates", "Ad-attributed orders are a subset of all orders; more means double counting [I]"]
+    sources: "F80, F159–F169"
+    facts: ["official-fae7c2-d54001", "official-9aba70-381dbb", "official-4daccc-449eb2", "official-134de0-3a2a15", "official-39928c-998418", "official-e41139-2e541f", "official-39928c-5c9c25", "official-d0d17d-985fbd", "official-ec7a03-b7e711", "official-dbc59d-64120b", "official-eac65f-103ce9", "official-841e49-45da0f"]
+    facts_not_found: []
+revisit_if: ["observed cost per purchase passes $36 for 3 conversion cycles (S4, S7);", "purchases fall under 50 a week for a value-bid campaign (S6);", "the feed's clean share falls under 90% (S3);", "a second sales channel (store, marketplace) appears (S2);", "a purchaser list reaches 1,000 (S9);", "Google publishes a campaign count or consolidation rule (03, 2.14)."]
+revisit_sources: "F80, F159–F169"
+revisit_facts: ["official-fae7c2-d54001", "official-9aba70-381dbb", "official-4daccc-449eb2", "official-134de0-3a2a15", "official-39928c-998418", "official-e41139-2e541f", "official-39928c-5c9c25", "official-d0d17d-985fbd", "official-ec7a03-b7e711", "official-dbc59d-64120b", "official-eac65f-103ce9", "official-841e49-45da0f"]
+facts: ["official-fae7c2-d54001", "official-7c60a4-966d45", "official-adb0f8-27d8f9", "official-db5014-0e8a67", "official-39928c-b8096d", "official-134de0-09d946", "official-8a3186-c95515", "official-a4da36-e5ccfd", "official-cbf818-d63ee2", "official-c986c0-00d3fb", "official-d0ba82-0e1067", "official-d0ba82-e01fab", "official-59acc0-bcb21c", "official-aca64f-cf92a9", "official-117d4b-3ff37d", "official-3f56f6-7795e8", "official-64a12d-6af9cc", "official-59c4a0-f85124", "official-117d4b-f85124", "official-994103-618e56", "official-c3053f-113d26", "official-5000ce-1d4e81", "official-78578a-7dfcc1", "official-4d8fc1-0782b3", "official-d8caec-f5c1a0", "official-d8caec-9600ee", "official-d58cd3-037637", "official-c3be8b-92a1eb", "official-c3be8b-9c2dcd", "official-c3be8b-9c2b02", "official-c3be8b-0bd428", "official-7c60a4-279e50", "official-7fd26e-520ed6", "official-7fd26e-1274b0", "official-76430c-f9696e", "official-22ce5d-2ae43a", "official-795bad-eccf23", "official-787e60-839083", "official-38b3be-03b61e", "official-b16bb0-0989c4", "official-35382f-6a3039", "official-ec6457-e77ce1", "official-a0202d-a33a2b", "official-86e272-129d9c", "official-86e272-f8854d", "official-b0b7af-5348d5", "official-5b06c8-2bbc15", "official-7fd26e-fa60e4", "official-a3ae45-e066a9", "official-970eec-3bef09", "official-16c632-de0f13", "official-ddd13d-9a0a04", "official-22ce5d-53f2ea", "official-340ebf-cb6e24", "official-72517a-f42e68", "official-747614-0adc8b", "official-547350-e821d7", "official-9a55b6-5a8b28", "official-22ce5d-b075f8", "official-5f9199-35f619", "official-e05ea8-425bcb", "official-3257d4-c169c5", "official-005c67-6ad7d9", "official-30b4a9-6f3c60", "official-005c67-372dee", "official-3257d4-5d567a", "official-3154ab-d707bd", "official-de3bac-49447f", "official-122c68-776800", "official-5be94a-85de71", "official-970eec-01c5fc", "official-de3bac-ebeb53", "official-31adbb-d6eb6e", "official-d783dc-2395dd", "official-8dce10-97f956", "official-9da5a0-9fdf3d", "official-59435c-c9a4c0", "official-b5faa2-220e83", "official-caaff8-c20f04", "official-0ed617-e0e8d7", "official-4a78b4-9f3559", "official-a876be-3bafb9", "official-e42bbf-0fe55c", "official-9aba70-381dbb", "official-4daccc-449eb2", "official-134de0-3a2a15", "official-39928c-998418", "official-e41139-2e541f", "official-39928c-5c9c25", "official-d0d17d-985fbd", "official-ec7a03-b7e711", "official-dbc59d-64120b", "official-eac65f-103ce9", "official-841e49-45da0f"]
+facts_not_found: []
