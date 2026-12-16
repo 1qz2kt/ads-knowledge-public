@@ -1,0 +1,265 @@
+# Generated from tiktok/17-project-runbook.md section 2.4 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "A"
+title: "Tree A: App promotion"
+module: "17-project-runbook"
+section: "2.4"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#24-tree-a-app-promotion"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: "Tree A has ten nodes, A1 to A10. The worked business is the subscription fitness app on iOS and Android with a 7-day free trial and a mobile measurement partner already installed; trial-to-paid is 35% and first-year net revenue per paying user is USD 60, so a trial is worth 0.35 × 60 = USD 21; target cost per trial USD 12 (12 ÷ 21 = 57% of the value); budget USD 15,000 a month, about 15,000 ÷ 30 = USD 500 a day, starting 60% on iOS (USD 300) and 40% on Android (USD 200) [I]. Where an install-level figure is needed we assume 25% of installs start a trial (invented), so the target cost per install is 12 × 0.25 = USD 3.00 [I]."
+start: "A1"
+nodes:
+  - id: "A1"
+    title: "Is app measurement ready?"
+    next: "A2"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.1 to 2.4"
+      - module: "09-app"
+        section: "2.2"
+      - module: "12-playbooks"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.3"
+      - module: "09-app"
+        section: "2.1"
+      - module: "10-measurement"
+        section: "2.5"
+    text: |-
+      Nothing else in this tree works without it ([09-app, 2.1 to 2.4](09-app.md)).
+
+      [table 1]
+
+      **Decision (app):** **SAN integration through the existing MMP; one App ID per operating system; Start Trial, Registration and Purchase (with value and currency) postbacked; unattributed events on.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["The app is not yet in Events Manager", "Register it; an Admin of the ad account generates the TikTok App ID, one per operating system; it must match the app ID or the SDK will not initialize", "[M] (why: [09-app, 2.2](09-app.md), [12-playbooks, 2.5](12-playbooks.md))"]
+          - ["New app, or app on an older MMP integration", "SAN integration, which is mandatory for new apps; legacy integrations lost event sharing after 31 March 2025", "[M] (why: [09-app, 2.3](09-app.md))"]
+          - ["In-app events not yet set in the MMP", "Configure them first; without them conversion data is not measured", "[M] (why: [09-app, 2.1](09-app.md))"]
+          - ["Optimizing on organic and other-network behavior", "Turn on unattributed events in the MMP after verifying ownership with the App ID", "[M] TikTok uses them in its models and for retargeting audiences (why: [09-app, 2.3](09-app.md))"]
+          - ["No MMP", "The pages recommend the Traffic objective and click tracking", "[M] (why: [10-measurement, 2.5](10-measurement.md))"]
+    sources: "F89, F294, F295, F296, F297, F298, F299, F300, F301, F302, F303, F304"
+    facts: ["official-0dba84-a9e479", "official-5c67e4-e5c92c", "official-144dee-2ad0e9", "official-144dee-c5b18a", "official-144dee-8e81eb", "official-361619-ef6652", "official-5c67e4-3d1f85", "official-560ecd-9f9008", "official-4895bd-f5a735", "official-4895bd-cef403", "official-4895bd-ef0756", "official-04c32f-e6044a"]
+    facts_not_found: []
+  - id: "A2"
+    title: "Which operating systems, and which campaign types?"
+    next: "A3"
+    tags: ["M"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "09-app"
+        section: "2.7"
+      - module: "09-app"
+        section: "2.1"
+      - module: "09-app"
+        section: "2.6"
+    text: |-
+      [table 1]
+
+      **Decision (app):** **two campaigns, Android Smart+ App and one iOS dedicated campaign, each with one ad group to start.** One ad group per campaign leaves room under the limit of 5 ad groups per campaign (F313); SKAN conversions are modeled only at ad group and ad level (F319) [M] ([09-app, 2.6](09-app.md)).
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Android", "Smart+ App: automatic placement (TikTok, Lemon8, TikTok Ad Network where available); bid strategies Target Cost per Result and Maximum Results", "[M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md))"]
+          - ["iOS 14.5+ users", "A dedicated iOS campaign: App Install or Catalog Sales objective, the dedicated toggle at ad group level, an MMP that supports SKAdNetwork, a verified app", "[M] (why: [09-app, 2.7](09-app.md))"]
+          - ["iOS and eligible for real-time reporting", "Smart+ App is recommended", "[M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md))"]
+          - ["Limits", "Each iOS app: 15 active dedicated campaigns, 5 ad groups per campaign, 72 hours before a freed slot can be reused", "[M] (why: [09-app, 2.7](09-app.md))"]
+          - ["One campaign for both systems", "Do not: one ad tracks one app, so data are lost", "[M] (why: [09-app, 2.1](09-app.md))"]
+    sources: "F96, F305, F306, F307, F308, F309, F310, F311, F312, F313, F314, F315, F316, F317, F318, F319, F320"
+    facts: ["official-008a7c-cb383b", "official-008a7c-6a0dba", "official-008a7c-a2713c", "official-b8936c-9d37d6", "official-5a2d16-9c0c4a", "official-008a55-9d4285", "official-269a51-08172b", "official-269a51-f0a1a3", "official-5a2d16-ad15fb", "official-916141-ff9c44", "official-5a2d16-a7376e", "official-0e742b-4fc192", "official-0e742b-82a0a5", "official-0e742b-bf38fd", "official-5a2d16-422f09", "official-444dd2-208080", "official-444dd2-1cfce8"]
+    facts_not_found: []
+  - id: "A3"
+    title: "Install, App Event Optimization or Value-Based Optimization?"
+    next: "A4"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.1 and 2.5"
+      - module: "09-app"
+        section: "2.4"
+      - module: "09-app"
+        section: "2.5 and 2.6"
+      - module: "09-app"
+        section: "2.5"
+      - module: "12-playbooks"
+        section: "2.5"
+      - module: "10-measurement"
+        section: "2.4"
+      - module: "04-bidding-budget"
+        section: "2.4"
+    text: |-
+      [table 1]
+
+      **Decision (app): AEO on Start Trial, with Registration as the bridge on any system where Start Trial is not yet unlocked.** Value-Based Optimization is not chosen: it reads Day 0 or Day 7 value after install ([04-bidding-budget, 2.4](04-bidding-budget.md)), and the first payment comes only when the 7-day trial ends, so most of the value lands at or after the end of the Day 7 window [I]. Revisit it once purchase postbacks arrive inside the window.
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["First goal", "An early-funnel event such as Registration, no narrow targeting", "[M] (why: [09-app, 2.1 and 2.5](09-app.md))"]
+          - ["The trial event is supported", "Start Trial is supported for event optimization and for retargeting", "[M] (why: [09-app, 2.4](09-app.md))"]
+          - ["iOS dedicated with in-app events", "The event unlocks after at least one corresponding SKAN event at App ID level; the campaign also needs more than 90 installs a day", "[M] (why: [09-app, 2.5 and 2.6](09-app.md))"]
+          - ["Value-Based Optimization", "Needs Purchase with value and currency; availability differs between two pages (Android only, or both systems)", "[M] (why: [09-app, 2.5](09-app.md), [12-playbooks, 2.5](12-playbooks.md)); check Ads Manager"]
+          - ["Custom events", "Only for AEO; Custom Event Optimization needs 9 days of spend and 10 attributed events in 9 days", "[M] (why: [10-measurement, 2.4](10-measurement.md))"]
+    sources: "F22, F39, F40, F41, F321, F322, F323, F324, F325, F326, F327, F328, F329, F330, F331"
+    facts: ["official-2100f5-8041d6", "official-916141-785f83", "official-cf60cf-7191ea", "official-cf60cf-e5e7ff", "official-2100f5-891acc", "official-a73d0a-bdee55", "official-916141-6231da", "official-2100f5-a42a51", "official-62ddd3-5aefcb", "official-8d3f9f-600a76", "official-a14271-aeebec", "official-578161-bb48bd", "official-cf60cf-433806", "official-8c49ae-22dd3f", "official-8c49ae-c4ed0a"]
+    facts_not_found: []
+  - id: "A4"
+    title: "Does the budget feed the event?"
+    next: "A5"
+    tags: ["M", "I"]
+    refers_to: ["0.4"]
+    see:
+      - module: "01-system-model"
+        section: "2.4"
+      - module: "09-app"
+        section: "2.6"
+    text: |-
+      Rerun node 0.4 with the app's figures: Android 200 ÷ 12 = 16.7 trials a day, 116.7 in 7 days against 50; iOS 300 ÷ 12 = 25 a day, 175 in 7 days; the budget needed for 50 in 7 days is 50 × 12 ÷ 7 = USD 85.7 a day. Install-level multiples: install campaign 20 × CPA = 20 × 3 = USD 60 a day; deep event 10 × CPA = 10 × 12 = USD 120 a day [M] (why: [01-system-model, 2.4](01-system-model.md)). Both campaigns clear them.
+
+      [table 1]
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["iOS installs at the target cost per install reach 90 a day", "Keep AEO on iOS: 300 ÷ 3.00 = 100 a day", "[M] (why: [09-app, 2.6](09-app.md)); arithmetic [I]"]
+          - ["Cost per install on iOS rises above 300 ÷ 90 = USD 3.33", "Raise the iOS share of the budget, or optimize on Install until volume returns", "[I] Below 90 installs a day many installs arrive with null conversion values ([09-app, 2.6](09-app.md))"]
+    sources: "F37, F39, F43, F46, F332"
+    facts: ["official-2100f5-756368", "official-916141-785f83", "official-b06f7f-b479a2", "official-b06f7f-8b3537", "official-2100f5-4bdea1"]
+    facts_not_found: []
+  - id: "A5"
+    title: "Which bid strategy?"
+    next: "A6"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.5"
+      - module: "04-bidding-budget"
+        section: "2.2"
+      - module: "09-app"
+        section: "2.5 and 5"
+    text: |-
+      [table 1]
+
+      **Decision (app): Android Target Cost per Result at USD 18, lowered after learning in steps of 10% or less (18, 16.2, 14.6, 13.1, then 12); iOS Maximum Results with the budget as the control.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Android", "Target Cost per Result, bid equal to the target CPA of that event", "[M] (why: [09-app, 2.5](09-app.md), [04-bidding-budget, 2.2](04-bidding-budget.md))"]
+          - ["iOS dedicated", "Check what Ads Manager offers: one page gives Maximum Results only; another gives Target Cost per Result only on cost per install", "[M] The pages disagree (why: [09-app, 2.5 and 5](09-app.md)); [I] we start on Maximum Results if no cap is shown"]
+          - ["Bid changes", "At most 10% during learning; minor afterwards and never above 50%", "[M] (why: [09-app, 2.5](09-app.md))"]
+          - ["No history", "Start the cap near break-even and lower it in steps", "[I] Break-even is USD 21 per trial; a cap of USD 18 is 86% of it (18 ÷ 21 = 0.857)"]
+    sources: "F333, F334, F335, F336, F337, F338"
+    facts: ["official-f49fb3-e8f821", "official-1b58f0-13d1e5", "official-1b58f0-3dff86", "official-916141-3a3df3", "official-1b58f0-827577", "official-1b58f0-8d5edd"]
+    facts_not_found: []
+  - id: "A6"
+    title: "How are budgets and ad groups arranged?"
+    next: "A7"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.6"
+    text: "[table 1]"
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Budget split", "Start at install share, 60% to iOS (300) and 40% to Android (200); review by marginal return in 2.6", "[I]"]
+          - ["Group count", "One ad group each; no CBO with one ad group", "[M] CBO does not work with one active ad group (why: [04-bidding-budget, 2.5](04-bidding-budget.md))"]
+          - ["SKAN changes", "After moving to SKAN 4.0, keep the budget steady for a week; limit changes in the first 7 days", "[M] (why: [09-app, 2.6](09-app.md))"]
+    sources: "F339, F340, F341"
+    facts: ["official-b9292f-178635", "official-871d97-fe77b2", "official-2100f5-8249ae"]
+    facts_not_found: []
+  - id: "A7"
+    title: "Which creative?"
+    next: "A8"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "04-bidding-budget"
+        section: "2.1"
+      - module: "09-app"
+        section: "2.10"
+      - module: "13-policy-privacy"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.7"
+    text: "Smart+ App allows automatic placement only and cannot mix Spark and non-Spark ads [M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md)). The platform recommends 3 to 5 unique creatives per ad group [M] (why: [04-bidding-budget, 2.1](04-bidding-budget.md)); a Playable ad needs at least 6 video assets and an audience at least Fairly Broad [M] (why: [09-app, 2.10](09-app.md)). **Decision (app): 5 videos per ad group at launch (workout in use, trial offer, results in the app), no Playable until week 4; any weight-loss or health claim checked against the restricted lists first** ([13-policy-privacy, 2.5](13-policy-privacy.md)). Deferred deep links are not supported for iOS 14.5+ dedicated campaigns on one page ([09-app, 2.7](09-app.md)), so the iOS onboarding opens at the app's start screen [I]."
+    sources: "F66, F69, F342, F343, F344, F345"
+    facts: ["official-008a7c-0ac2f0", "official-008a7c-e99a04", "official-b23d8b-36b829", "official-562d27-93350c", "official-3e0219-803f8d", "official-562d27-ed66b2"]
+    facts_not_found: []
+  - id: "A8"
+    title: "Which audiences, and retargeting?"
+    next: "A9"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "05-audiences"
+        section: "2.1"
+      - module: "09-app"
+        section: "2.8"
+      - module: "05-audiences"
+        section: "2.8"
+    text: "[table 1]"
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Prospecting", "Broad", "[M] (why: [05-audiences, 2.1](05-audiences.md))"]
+          - ["Retargeting lapsed or trial-only users", "Not at launch; activation in Events Manager cannot be reversed", "[M] (why: [09-app, 2.8](09-app.md)); [I] we wait until week 6"]
+          - ["Audience size when it starts", "Keep audience above 30,000 and matched above 5,000", "[M] (why: [05-audiences, 2.8](05-audiences.md))"]
+    sources: "F346, F347"
+    facts: ["official-233aa7-c5f70d", "official-a87d96-b9c765"]
+    facts_not_found: []
+  - id: "A9"
+    title: "What must pass before launch?"
+    next: "A10"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "09-app"
+        section: "2.4"
+      - module: "10-measurement"
+        section: "2.5"
+      - module: "09-app"
+        section: "2.4 and 2.6"
+      - module: "10-measurement"
+        section: "2.2"
+      - module: "09-app"
+        section: "2.6"
+    text: "[table 1]"
+    tables:
+      - columns: ["Check", "Pass when", "Why"]
+        rows:
+          - ["SDK test (if the SDK is used)", "Test-events mode shows the events; debug mode is off at release; test events are not used for reporting", "[M] (why: [09-app, 2.4](09-app.md))"]
+          - ["MMP test install", "A test install shows in the MMP and TikTok; Start Trial and Purchase arrive with value and currency", "[M] (why: [10-measurement, 2.5](10-measurement.md))"]
+          - ["SKAN", "The MMP's SDK is SKAN 4.0 ready; updated schemas for all three postbacks; Upgrade to SKAN 4.0 selected; one SDK writes the conversion value", "[M] (why: [09-app, 2.4 and 2.6](09-app.md))"]
+          - ["Attribution window and count method", "7-day click, 1-day view; count method Once for Start Trial", "[M] Once is used for Install plus AEO on non-purchase events (why: [10-measurement, 2.2](10-measurement.md)); [I] the day values"]
+          - ["Source of truth", "One named source (the MMP) for weekly reconciliation", "[M] (why: [10-measurement, 2.5](10-measurement.md))"]
+          - ["Monitoring", "The SKAN privacy-withheld metric on the dashboard", "[M] (why: [09-app, 2.6](09-app.md))"]
+    sources: "F325, F348, F349, F350, F351, F352, F353, F354, F355, F356, F357, F358, F359, F360, F361, F362, F363, F364, F365"
+    facts: ["official-62ddd3-5aefcb", "official-5c9b29-e62c68", "official-5c9b29-bdf9ff", "official-5c9b29-3a6fb7", "official-62ddd3-3b61b9", "official-331dbe-afe273", "official-2fe820-08d289", "official-871d97-dedec1", "official-871d97-88043f", "official-871d97-ed5cbe", "official-5c9b29-875ebb", "official-5c9b29-4597fd", "official-bfeb42-7bef7e", "official-6d367c-f709e6", "official-331dbe-f0334a", "official-331dbe-6105ea", "official-0aaf41-adf669", "official-2100f5-f1f6bd", "official-916141-aa3e88"]
+    facts_not_found: []
+  - id: "A10"
+    title: "Decisions summary (app)"
+    next: null
+    tags: ["I"]
+    refers_to: []
+    see: []
+    text: "A summary of the decisions in A2 to A9, with no new claim [I]. Android: Smart+ App, AEO on Start Trial, Target Cost per Result 18 stepping to 12, USD 200 a day. iOS: dedicated campaign (Smart+ App if eligible), AEO on Start Trial or Registration, Maximum Results, USD 300 a day, SKAN 4.0. Both: one ad group, 5 videos, broad, 7-day click and 1-day view."
+    sources: ""
+    facts: []
+    facts_not_found: []
+revisit_if: ["iOS installs fall below 90 a day for three days; cost per trial passes USD 21 for 14 days; Start Trial volume falls below 50 a week on either system; trial-to-paid moves from 35% (recompute: at 28% a trial is worth 0.28 × 60 = USD 16.8); purchase postbacks start arriving within the Day 7 window (reconsider VBO); the MMP or SKAN version changes; the account becomes eligible for Smart+ App on iOS."]
+revisit_sources: ""
+revisit_facts: []
+facts: ["official-0dba84-a9e479", "official-5c67e4-e5c92c", "official-144dee-2ad0e9", "official-144dee-c5b18a", "official-144dee-8e81eb", "official-361619-ef6652", "official-5c67e4-3d1f85", "official-560ecd-9f9008", "official-4895bd-f5a735", "official-4895bd-cef403", "official-4895bd-ef0756", "official-04c32f-e6044a", "official-008a7c-cb383b", "official-008a7c-6a0dba", "official-008a7c-a2713c", "official-b8936c-9d37d6", "official-5a2d16-9c0c4a", "official-008a55-9d4285", "official-269a51-08172b", "official-269a51-f0a1a3", "official-5a2d16-ad15fb", "official-916141-ff9c44", "official-5a2d16-a7376e", "official-0e742b-4fc192", "official-0e742b-82a0a5", "official-0e742b-bf38fd", "official-5a2d16-422f09", "official-444dd2-208080", "official-444dd2-1cfce8", "official-2100f5-8041d6", "official-916141-785f83", "official-cf60cf-7191ea", "official-cf60cf-e5e7ff", "official-2100f5-891acc", "official-a73d0a-bdee55", "official-916141-6231da", "official-2100f5-a42a51", "official-62ddd3-5aefcb", "official-8d3f9f-600a76", "official-a14271-aeebec", "official-578161-bb48bd", "official-cf60cf-433806", "official-8c49ae-22dd3f", "official-8c49ae-c4ed0a", "official-2100f5-756368", "official-b06f7f-b479a2", "official-b06f7f-8b3537", "official-2100f5-4bdea1", "official-f49fb3-e8f821", "official-1b58f0-13d1e5", "official-1b58f0-3dff86", "official-916141-3a3df3", "official-1b58f0-827577", "official-1b58f0-8d5edd", "official-b9292f-178635", "official-871d97-fe77b2", "official-2100f5-8249ae", "official-008a7c-0ac2f0", "official-008a7c-e99a04", "official-b23d8b-36b829", "official-562d27-93350c", "official-3e0219-803f8d", "official-562d27-ed66b2", "official-233aa7-c5f70d", "official-a87d96-b9c765", "official-5c9b29-e62c68", "official-5c9b29-bdf9ff", "official-5c9b29-3a6fb7", "official-62ddd3-3b61b9", "official-331dbe-afe273", "official-2fe820-08d289", "official-871d97-dedec1", "official-871d97-88043f", "official-871d97-ed5cbe", "official-5c9b29-875ebb", "official-5c9b29-4597fd", "official-bfeb42-7bef7e", "official-6d367c-f709e6", "official-331dbe-f0334a", "official-331dbe-6105ea", "official-0aaf41-adf669", "official-2100f5-f1f6bd", "official-916141-aa3e88"]
+facts_not_found: []

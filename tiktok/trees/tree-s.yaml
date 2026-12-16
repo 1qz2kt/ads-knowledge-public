@@ -1,0 +1,324 @@
+# Generated from tiktok/17-project-runbook.md section 2.2 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "S"
+title: "Tree S: Sales"
+module: "17-project-runbook"
+section: "2.2"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#22-tree-s-sales"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: "Tree S has ten nodes, S1 to S10, plus a separate branch (S-Shop) for sellers who sell on TikTok Shop. The worked business is the home-goods web shop: average order value USD 80, gross margin 45%, so break-even cost per purchase is 80 × 0.45 = USD 36 and the target is USD 30; budget USD 9,000 a month, about 9,000 ÷ 30 = USD 300 a day; 400 products [I]."
+start: "S1"
+nodes:
+  - id: "S1"
+    title: "Is the signal ready?"
+    next: "S2"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.1"
+      - module: "02-signals"
+        section: "2.2 and 2.6"
+      - module: "02-signals"
+        section: "2.7"
+      - module: "02-signals"
+        section: "2.12"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.4"
+    text: |-
+      Do this before anything else; module 12 holds the checklist ([12-playbooks, 2.1](12-playbooks.md)).
+
+      [table 1]
+
+      **Decision (shop):** **Pixel and Events API through the e-commerce platform's standard integration; `event_id` is the order number; Complete Payment carries value and currency; Advanced Matching on; install 14 days before launch.** The 14 days are our choice [I]: match rates are computed from events of the last 7 days ([07-catalog-commerce, 2.4](07-catalog-commerce.md)), and organic traffic gives the account an event history before any money is spent.
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Only the Pixel, or only the Events API", "Use both: choose \"TikTok Pixel + Events API\"", "[M] Sending from browser and server maximizes the events sent; Smart+ Web needs both (why: [02-signals, 2.2 and 2.6](02-signals.md), [12-playbooks, 2.1](12-playbooks.md))"]
+          - ["Both channels send the same event", "Send the same `event_id` (for example the order number) from both", "[M] TikTok records the first copy (F103). Its guide for the Adobe Events API extension says a copy arriving within 5 minutes is merged into the first, adding data the first lacked, and a later copy within 48 hours is dropped (F104). We assume the same applies to other setups [I]. TikTok's pages read differently on the first 5 minutes: the main deduplication page describes only the after-5-minutes case, as merged or deduplicated (F106) [M] (why: [02-signals, 2.7](02-signals.md))"]
+          - ["The purchase event has no value or currency", "Send a number above 0 and a valid currency code", "[M] Value-Based Optimization and ROAS need them (why: [02-signals, 2.12](02-signals.md), [04-bidding-budget, 2.3](04-bidding-budget.md))"]
+          - ["Events built only with Event Builder", "Check which parameters arrive; for a catalog, rebuild with custom code, the Events API or the partner integration", "[M] TikTok's pages disagree: the catalog match-rate page (marked last updated February 2025) says Event Builder events send no parameters (F679), while the Event Builder page (April 2025) says it sets value, currency, content ID and content type without code (F680); matching needs those parameters (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md)). We treat the catalog warning as the safer reading [I]"]
+          - ["A shop-platform integration exists", "Use the standard integration at the Enhanced or Maximum data-sharing level, with Advanced Matching on", "[M] Those levels add the Events API and Advanced Matching (why: [02-signals, 2.7](02-signals.md))"]
+    sources: "F34, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F679, F680"
+    facts: ["official-bdfdd1-635bdd", "official-d3b8e3-34db49", "official-6c022f-f37fa8", "official-52f41d-086a99", "official-791f47-deee1e", "t03-20261216-02", "t03-20261216-01", "official-333881-73084a", "official-791f47-705ae2", "official-63951a-ff4b6f", "official-bdfdd1-223a4e", "official-07070f-bd2840", "official-07070f-274e16", "official-60fcc2-e3c62f", "official-d606c5-9cefd4", "official-231fe0-a42483", "official-acb7ff-85a5d0", "official-83c2ba-c2323c", "official-83c2ba-fe305f", "official-07070f-07f98a", "t03-20261216-05", "t03-20261216-06"]
+    facts_not_found: []
+  - id: "S2"
+    title: "Where does the sale happen?"
+    next: "S3"
+    tags: ["M"]
+    refers_to: ["S-Shop"]
+    see:
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.9"
+      - module: "12-playbooks"
+        section: "2.3"
+    text: |-
+      [table 1]
+
+      **Decision (shop):** **own website only.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Orders are placed on your own website", "Sales with Website destination (this tree)", "[M] (why: [03-campaign-structure, 2.3](03-campaign-structure.md))"]
+          - ["Orders are placed inside TikTok Shop", "Branch S-Shop below", "[M] (why: [07-catalog-commerce, 2.9](07-catalog-commerce.md))"]
+          - ["Both", "Run both, keep the same product out of both, and never compare their numbers directly", "[M] A product in an active Product GMV Max campaign pauses Video Shopping Ads on it, and GMV Max counts organic and affiliate orders that paid-only reports do not (why: [12-playbooks, 2.3](12-playbooks.md))"]
+    sources: "F2, F4, F83, F118, F119, F120, F121, F122"
+    facts: ["official-e27ec2-1efe10", "official-488f16-347b86", "official-f8ad32-838ad7", "official-3ec8a9-cd50db", "official-05e51e-a05823", "official-bae5b2-0646be", "official-acceef-4fe521", "official-acceef-038913"]
+    facts_not_found: []
+  - id: "S3"
+    title: "Is a catalog needed, and is it healthy?"
+    next: "S4"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "03-campaign-structure"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.4"
+      - module: "07-catalog-commerce"
+        section: "2.6"
+      - module: "03-campaign-structure"
+        section: "2.2"
+    text: |-
+      [table 1]
+
+      **Decision (shop):** **one catalog of 400 products, in the same Business Center as the pixel, content IDs sent by the integration, match rate above 90% for 7 days before launch; Smart+ Catalog Ads.** The 400 products are above 20, so the product-to-video mapping needs a manual check. Because the platform asks for cohesive selections (same range or complementary items), we use three product sets (kitchen, bedroom, living room) as three asset groups, each with its own videos ([07-catalog-commerce, 2.6](07-catalog-commerce.md), [03-campaign-structure, 2.2](03-campaign-structure.md)) [I]. Modules 07 and 12 contradict here: 12 lists "no target catalog match rate is stated" as unknown, while 07 gives 90% for Video Shopping Ads; we follow 07.
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Many products with their own pages", "Catalog and Smart+ Catalog Ads (Use catalog on); at least 6 videos", "[M] The platform recommends at least 6 videos; above 20 products it matches products to videos and you must check the mapping (why: [03-campaign-structure, 2.3](03-campaign-structure.md))"]
+          - ["One product or a handful", "No catalog; Smart+ Web with page URLs", "[I] The catalog's value is matching many products; with a few, the extra connection adds failure points"]
+          - ["Catalog and pixel sit in different Business Centers", "Move them into one; share by partner access", "[M] They must be owned by the same Business Center (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md))"]
+          - ["Match rate below 90%", "Fix before launch (content ID format, one catalog, parameters on every event)", "[M] The pages say to keep it above 90% for Video Shopping Ads (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md)); for Smart+ Catalog no figure is given, so we use the same gate [I]"]
+    sources: "F79, F111, F123, F124, F125, F126, F127, F128, F129, F130, F131, F132"
+    facts: ["official-a79ddd-598d35", "official-60fcc2-e3c62f", "official-a79ddd-fd0129", "official-a79ddd-fbf1f4", "official-a79ddd-27b2c3", "official-07070f-7a090e", "official-07070f-18a48d", "official-d34909-fb3e89", "official-60fcc2-e44ddd", "official-07070f-0eb0ac", "official-a2d614-25532a", "official-56b47e-543177"]
+    facts_not_found: []
+  - id: "S4"
+    title: "Which goal and which bid strategy?"
+    next: "S5"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "04-bidding-budget"
+        section: "2.2"
+      - module: "04-bidding-budget"
+        section: "2.3"
+      - module: "12-playbooks"
+        section: "2.9"
+      - module: "00-foundations"
+        section: "2.8"
+    text: |-
+      [table 1]
+
+      Shop arithmetic [I]: break-even ROAS = 80 ÷ 36 = 2.22 (the same as 1 ÷ 0.45, the rule in [00-foundations, 2.8](00-foundations.md)); target ROAS = 80 ÷ 30 = 2.67. **Decision (shop): Conversion on Complete Payment, Cost Cap 36 at launch, lowered to 33 and then 30 once the ad group has left learning and shown three stable days; test the Value goal with Minimum ROAS 2.67 in a split test from week 5.** A split test halves the budget per arm, so each arm should still get about 10 times the target a day (USD 300) [I]; at USD 390 a day each arm gets USD 195, and the test may end without a winner, as it does in 2.10.
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Orders are similar in size, or the account is new", "Conversion on Complete Payment with Cost Cap", "[M] For conversion campaigns, set the bid equal to the target CPA; choosing Complete Payment for similar-size orders or new accounts is our rule [I] (why: [04-bidding-budget, 2.2](04-bidding-budget.md))"]
+          - ["Order sizes differ widely, and at least 20 attributed unique Complete Payment events with value and currency occurred in any 7 consecutive days", "Value goal: Minimum ROAS or Highest Value", "[M] (why: [04-bidding-budget, 2.3](04-bidding-budget.md))"]
+          - ["You want to spend the full budget whatever the price", "Lowest Cost (Maximum Delivery)", "[M] Cost per result can rise as spend rises (why: [04-bidding-budget, 2.2](04-bidding-budget.md))"]
+          - ["A ROAS floor is set above what the account achieves", "Do not", "[M] Delivery may stop (why: [04-bidding-budget, 2.3](04-bidding-budget.md))"]
+          - ["No history for the cap", "Start the cap at break-even and lower it in steps", "[I] The platform says to lower the target gradually if a campaign scales without issue ([12-playbooks, 2.9](12-playbooks.md)); a first cap below the market price starves delivery ([04-bidding-budget, 2.2](04-bidding-budget.md))"]
+    sources: "F34, F43, F133, F134, F135, F136, F137, F138, F139, F140"
+    facts: ["official-bdfdd1-635bdd", "official-b06f7f-b479a2", "official-f49fb3-ca857d", "official-9491c3-3dfbc0", "official-f49fb3-a567ee", "official-e65f62-a97c06", "official-abdbf6-078567", "official-197bc0-dca133", "official-197bc0-c5d087", "official-1afe34-2dc528"]
+    facts_not_found: []
+  - id: "S5"
+    title: "Automated or manual campaign?"
+    next: "S6"
+    tags: ["M"]
+    refers_to: ["0.6"]
+    see:
+      - module: "12-playbooks"
+        section: "2.2"
+    text: "Follow node 0.6. **Decision (shop): upgraded Smart+ Web with the catalog.** Facts to keep in view: placements are TikTok, TikTok Pangle (in available markets), Search and Lemon8 (in available markets); Stabilized CPA Delivery does not support Click optimization or VBO, and Hybrid Bidding does not support TikTok Shop or VBO; Spark and non-Spark ads cannot be mixed; run at least 7 days; use a split test to measure its lift against your current setup [M] (why: [12-playbooks, 2.2](12-playbooks.md))."
+    sources: "F70, F141, F142, F143, F144, F145"
+    facts: ["official-aed8dc-193a54", "official-aed8dc-39aa70", "official-faf5d4-b7c4c6", "official-bf9ef2-ec98f4", "official-52f41d-2235ef", "official-52f41d-d71b81"]
+    facts_not_found: []
+  - id: "S6"
+    title: "How many campaigns and ad groups for this budget?"
+    next: "S7"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "01-system-model"
+        section: "2.4"
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "05-audiences"
+        section: "2.8"
+      - module: "01-system-model"
+        section: "2.6"
+    text: |-
+      The platform's multiples let you count how many separately learning units a budget can feed. Units = daily budget ÷ (10 × target CPA), using the deep-conversion multiple of 10 ([01-system-model, 2.4](01-system-model.md)) [I].
+
+      [table 1]
+
+      Shop: 300 ÷ (10 × 30) = 1 unit, so **one Smart+ campaign, one ad group, three asset groups.** Two other pages in the modules pull the other way: 3 to 5 active ad groups per account and 3 to 5 ad versions per ad group ([01-system-model, 2.6](01-system-model.md)), and CBO needing 3 to 5 ad groups at 5 × CPA each ([04-bidding-budget, 2.5](04-bidding-budget.md)). Three ad groups at 5 × 30 = 150 would need USD 450 a day, so at USD 300 they cannot all hold; we chose consolidation [I].
+    tables:
+      - columns: ["Units", "Structure", "Why"]
+        rows:
+          - ["Less than 1 (under 10 × CPA a day)", "One campaign, one ad group; optimize the next shallower event until the multiple is met", "[M] multiples (why: [01-system-model, 2.4](01-system-model.md)); [I] the ordering"]
+          - ["1", "One Smart+ campaign, one ad group, several asset groups (1-1-N)", "[M] TikTok recommends consolidating and a 1-1-N structure (why: [04-bidding-budget, 2.5](04-bidding-budget.md))"]
+          - ["2 to 3", "Add a retargeting campaign: add to cart in 30 days, excluding purchasers of the last 7 days", "[M] The platform's own example of a retargeting audience (why: [05-audiences, 2.8](05-audiences.md)); [I] the split by units"]
+          - ["4 or more", "Add a creative-test campaign (10% to 15% of budget) and one campaign per product line", "[I] Each unit needs its own 10 × CPA a day to learn"]
+    sources: "F43, F49, F53, F54, F146, F147, F148, F149"
+    facts: ["official-b06f7f-b479a2", "official-b9292f-798803", "official-7d033c-b33633", "official-ba99b0-12b288", "official-06b8c8-720490", "official-a87d96-69f39b", "official-ca56b4-ac906f", "official-b9292f-1b0716"]
+    facts_not_found: []
+  - id: "S7"
+    title: "What daily budget, and which automatic features?"
+    next: "S8"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "01-system-model"
+        section: "2.4"
+      - module: "03-campaign-structure"
+        section: "2.4"
+      - module: "04-bidding-budget"
+        section: "2.5"
+      - module: "00-foundations"
+        section: "2.9"
+      - module: "01-system-model"
+        section: "2.6"
+      - module: "12-playbooks"
+        section: "2.9"
+    text: "[table 1]"
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Starting budget", "Daily budget, set at ad group level; 300 here, above the USD 20 minimum and the USD 30 first-campaign figure", "[M] (why: [01-system-model, 2.4](01-system-model.md), [03-campaign-structure, 2.4](03-campaign-structure.md))"]
+          - ["Goal-based automatic budget increase", "Turn it off at launch for a fixed monthly budget", "[M] It is on by default for new and copied campaigns and adds 20% of the original per step, up to 10 times a day: 300 × (1 + 0.2 × 10) = 900 on a good day (why: [03-campaign-structure, 2.4](03-campaign-structure.md)); [I] our decision"]
+          - ["Dynamic daily budget", "Accept it, but remember the daily cap", "[M] A day can reach 125% (375 here) and a week cannot exceed 7 × the daily budget (why: [04-bidding-budget, 2.5](04-bidding-budget.md); [03-campaign-structure, 2.4](03-campaign-structure.md))"]
+          - ["A hard monthly limit is needed", "Budget Manager cap on the ad account", "[M] It pauses all ads at the cap (why: [00-foundations, 2.9](00-foundations.md)); [I] cap 9,500, above the 9,150 that four weeks at 2,100 plus two days at 375 can reach"]
+          - ["Raising spend later", "At most 40% a step in learning and 30% after, not more often than every two days", "[M] (why: [01-system-model, 2.6](01-system-model.md)); follow [12, 2.9](12-playbooks.md)"]
+    sources: "F50, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161"
+    facts: ["official-b8d64f-2e0efd", "official-d60655-6dcc11", "official-438961-420890", "official-438961-407a9b", "official-438961-1f7d2e", "official-438961-68ae34", "official-40100d-63045e", "official-fea034-cbb412", "official-0eb208-f430ad", "official-0eb208-bc48ca", "official-ae127f-81b20f", "official-ae127f-273c58", "official-ae127f-04a4a3"]
+    facts_not_found: []
+  - id: "S8"
+    title: "How many creatives, and which kind?"
+    next: "S9"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.2"
+      - module: "01-system-model"
+        section: "2.6"
+      - module: "12-playbooks"
+        section: "2.8"
+      - module: "13-policy-privacy"
+        section: "2.2"
+    text: |-
+      [table 1]
+
+      **Decision (shop): 8 own videos split across the three asset groups, no Spark in the first campaign; Spark Ads from creators go into a separate campaign when the budget gives a second unit.** Check the common review failures in [13-policy-privacy, 2.2](13-policy-privacy.md) before submitting.
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Smart+ Web or Smart+ Catalog", "At least 6 assets; 8 videos here; the platform recommends 3 to 5 creatives per ad group", "[M] (why: [12-playbooks, 2.2](12-playbooks.md), [01-system-model, 2.6](01-system-model.md)); [I] 8 leaves room when two fail review"]
+          - ["Own ads and creator posts", "One kind per campaign", "[M] Spark and non-Spark cannot mix in Smart+ Web (why: [12-playbooks, 2.2](12-playbooks.md))"]
+          - ["Refresh", "Add 2 to 5 videos when raising the budget or when fatigue shows", "[M] (why: [12-playbooks, 2.8](12-playbooks.md))"]
+    sources: "F70, F123, F148, F162, F163, F164"
+    facts: ["official-aed8dc-193a54", "official-a79ddd-fd0129", "official-ca56b4-ac906f", "official-52f41d-04bac1", "official-56b47e-fd0129", "official-76ff3d-279d89"]
+    facts_not_found: []
+  - id: "S9"
+    title: "Which audiences and exclusions?"
+    next: "S10"
+    tags: ["M", "P", "I"]
+    refers_to: ["S6"]
+    see:
+      - module: "05-audiences"
+        section: "2.1"
+      - module: "05-audiences"
+        section: "2.5"
+    text: |-
+      [table 1]
+
+      Shop: a customer export of 3,000 rows [I] gives 900 to 2,100 matched at 30% to 70%; 1,000 matched needs at least 1,000 ÷ 3,000 = 33.3%. **Decision: upload it, check the matched count; if it is under 1,000, run without the exclusion and rely on the store's returning-customer share to be read in the monthly reconciliation.**
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Starting", "Broad targeting, no interests", "[M] TikTok recommends starting broad and validating each narrowing against a broad baseline (why: [05-audiences, 2.1](05-audiences.md))"]
+          - ["Excluding existing customers", "Upload a customer file as an exclusion if at least 1,000 identifiers match", "[M] (why: [05-audiences, 2.5](05-audiences.md)); [P] a vendor reports match rates of 30% to 70%"]
+          - ["Retargeting", "Only when node S6 gives 2 units", "[I] (see S6)"]
+    sources: "F165, F166, F167, F168, F169"
+    facts: ["official-79048f-9b867d", "official-79048f-293f8b", "official-090836-f079ff", "official-7a5f11-1f3a3d", "practitioner-c54812-f02748"]
+    facts_not_found: []
+  - id: "S10"
+    title: "What must pass before launch?"
+    next: null
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "02-signals"
+        section: "2.12"
+      - module: "02-signals"
+        section: "2.7"
+      - module: "07-catalog-commerce"
+        section: "2.4"
+      - module: "10-measurement"
+        section: "2.2"
+      - module: "10-measurement"
+        section: "2.5"
+      - module: "11-diagnostics"
+        section: "2.8"
+      - module: "00-foundations"
+        section: "2.2"
+      - module: "25-admin-billing"
+        section: "2.7"
+    text: "[table 1]"
+    tables:
+      - columns: ["Check", "Pass when", "Why"]
+        rows:
+          - ["Test purchase (100% coupon or test card)", "One Complete Payment appears in Test Events with value, currency and `event_id`", "[M] (why: [02-signals, 2.12](02-signals.md))"]
+          - ["Pixel Helper and Diagnostics", "The pixel fires; no open errors; test event code removed", "[M] A test code left in place stops events being recorded (why: [02-signals, 2.12](02-signals.md))"]
+          - ["Deduplication", "A real order counted once across browser and server, only when both send the same event_id for the same event", "[M] (why: [02-signals, 2.7](02-signals.md))"]
+          - ["Catalog match rate", "Above 90%", "[M] The pages say to keep it above 90% for optimal Video Shopping Ads performance and give no duration (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md))"]
+          - ["Attribution window", "7-day click and 1-day view, set before publishing because it locks afterwards", "[M] The window cannot be changed once published (why: [10-measurement, 2.2](10-measurement.md)); [I] our values"]
+          - ["Reconciliation sheet", "A daily table of store orders against Ads Manager purchases with the UTM tags on all URLs", "[M] The two count by different rules (why: [10-measurement, 2.5](10-measurement.md), [11-diagnostics, 2.8](11-diagnostics.md))"]
+          - ["Account", "Verified Business Center if the spend threshold applies (the pages give no figure); payment method valid [I] (the cited pages do not address payment methods)", "[M] (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md))"]
+    sources: "F102, F107, F128, F170, F171, F172, F173, F174, F175, F176, F177, F178, F179, F180, F181, F182"
+    facts: ["official-791f47-deee1e", "official-63951a-ff4b6f", "official-d34909-fb3e89", "official-446b2d-ea9d80", "official-fda13f-18a3e4", "official-3e5768-199ff7", "official-498039-36b31c", "official-6553c0-c75f5f", "official-791f47-41f434", "official-3e5768-d24e2c", "official-ad6c11-8c4dbd", "official-7b24ce-2868e1", "official-bfeb42-19a439", "official-bfeb42-d9cc74", "official-276ea3-5280d1", "official-6d91e7-1c35e6"]
+    facts_not_found: []
+  - id: "S-Shop"
+    title: "Branch S-Shop: sellers who sell on TikTok Shop"
+    next: null
+    kind: "branch"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "12-playbooks"
+        section: "2.3"
+      - module: "07-catalog-commerce"
+        section: "2.9"
+      - module: "03-campaign-structure"
+        section: "2.10"
+      - module: "07-catalog-commerce"
+        section: "2.7"
+    text: |-
+      Our shop does not sell on TikTok Shop; the branch is worked with the platform's formulas and invented numbers [I].
+
+      [table 1]
+
+      Worked example [I]: last period non-LIVE GMV 9,600 (120 orders × 80), ad cost 2,400. Recommended ROI = 9,600 ÷ 2,400 = 4.0; recommended budget = 2 × 9,600 ÷ 4.0 = 4,800 for the same period. Break-even ROI on the 45% margin is 1 ÷ 0.45 = 2.22 before Shop fees, which the modules do not give, so a target of 4.0 has headroom. At 120 orders in 30 days the shop has 4 orders a day, far below the 20 that ROI protection needs, so it would not be eligible.
+    tables:
+      - columns: ["Node", "Question", "Choice", "Why"]
+        rows:
+          - ["SS1", "Is the surface open to you?", "Product GMV Max is in Ads Manager for Indonesia, Malaysia, the Philippines, Thailand, Vietnam, Singapore and the United States, and in Seller Center also the United Kingdom", "[M] (why: [12-playbooks, 2.3](12-playbooks.md), [07-catalog-commerce, 2.9](07-catalog-commerce.md))"]
+          - ["SS2", "Is access set?", "Shop connected to the Business Center; Admin or Advertising Manager on the shop; operator or admin on the ad account; the ad account authorized; one primary ad account, and changing it pauses the old campaigns", "[M] (why: [07-catalog-commerce, 2.9](07-catalog-commerce.md))"]
+          - ["SS3", "Which type?", "Product GMV Max for products, LIVE GMV Max for livestreams (it pauses when the room is offline). Shop-destination Video, Product and LIVE Shopping Ads cannot be created", "[M] (why: [03-campaign-structure, 2.10](03-campaign-structure.md), [07-catalog-commerce, 2.7](07-catalog-commerce.md))"]
+          - ["SS4", "ROI target and budget?", "Recommended ROI = historical non-LIVE GMV ÷ historical ad cost; recommended budget = 2 × historical non-LIVE GMV ÷ ROI target. New shop or product: Max Delivery for the first 3 to 5 days", "[M] (why: [07-catalog-commerce, 2.9](07-catalog-commerce.md), [03-campaign-structure, 2.10](03-campaign-structure.md))"]
+          - ["SS5", "What is read and protected?", "Judge by ROI achievement; do not compare with Video or Product Shopping Ads; ROI protection needs more than 20 orders a day and no manual target raises", "[M] (why: [12-playbooks, 2.3](12-playbooks.md))"]
+    sources: "F83, F122, F183, F184, F185, F186, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197"
+    facts: ["official-f8ad32-838ad7", "official-acceef-038913", "official-613f8c-71cdb4", "official-73fcdb-6d78c2", "official-613f8c-ad7e6c", "official-569e44-0e3423", "official-0d184b-afbda3", "official-05e51e-1d16ab", "official-05e51e-d9a7b9", "official-00f789-7710ea", "official-c6a40c-7598a4", "official-0ccd29-ae4e6b", "official-0ccd29-15f72d", "official-8c04a9-fbd7bd", "official-acceef-11f5ba", "official-ca3379-d39172", "official-ca3379-466496"]
+    facts_not_found: []
+revisit_if: ["catalog match rate falls below 90% for 7 days; purchases fall below 50 a week for two weeks (rerun node 0.4); cost per purchase stays above USD 36 for 14 days; average order value moves by 25% or more (reconsider the Value goal); the store counts fewer orders than Ads Manager by more than the usual gap (the incident playbook for double counting is in 2.9); the shop opens a TikTok Shop; or the platform changes a flow named in 0.7."]
+revisit_sources: ""
+revisit_facts: []
+facts: ["official-bdfdd1-635bdd", "official-d3b8e3-34db49", "official-6c022f-f37fa8", "official-52f41d-086a99", "official-791f47-deee1e", "t03-20261216-02", "t03-20261216-01", "official-333881-73084a", "official-791f47-705ae2", "official-63951a-ff4b6f", "official-bdfdd1-223a4e", "official-07070f-bd2840", "official-07070f-274e16", "official-60fcc2-e3c62f", "official-d606c5-9cefd4", "official-231fe0-a42483", "official-acb7ff-85a5d0", "official-83c2ba-c2323c", "official-83c2ba-fe305f", "official-07070f-07f98a", "t03-20261216-05", "t03-20261216-06", "official-e27ec2-1efe10", "official-488f16-347b86", "official-f8ad32-838ad7", "official-3ec8a9-cd50db", "official-05e51e-a05823", "official-bae5b2-0646be", "official-acceef-4fe521", "official-acceef-038913", "official-a79ddd-598d35", "official-a79ddd-fd0129", "official-a79ddd-fbf1f4", "official-a79ddd-27b2c3", "official-07070f-7a090e", "official-07070f-18a48d", "official-d34909-fb3e89", "official-60fcc2-e44ddd", "official-07070f-0eb0ac", "official-a2d614-25532a", "official-56b47e-543177", "official-b06f7f-b479a2", "official-f49fb3-ca857d", "official-9491c3-3dfbc0", "official-f49fb3-a567ee", "official-e65f62-a97c06", "official-abdbf6-078567", "official-197bc0-dca133", "official-197bc0-c5d087", "official-1afe34-2dc528", "official-aed8dc-193a54", "official-aed8dc-39aa70", "official-faf5d4-b7c4c6", "official-bf9ef2-ec98f4", "official-52f41d-2235ef", "official-52f41d-d71b81", "official-b9292f-798803", "official-7d033c-b33633", "official-ba99b0-12b288", "official-06b8c8-720490", "official-a87d96-69f39b", "official-ca56b4-ac906f", "official-b9292f-1b0716", "official-b8d64f-2e0efd", "official-d60655-6dcc11", "official-438961-420890", "official-438961-407a9b", "official-438961-1f7d2e", "official-438961-68ae34", "official-40100d-63045e", "official-fea034-cbb412", "official-0eb208-f430ad", "official-0eb208-bc48ca", "official-ae127f-81b20f", "official-ae127f-273c58", "official-ae127f-04a4a3", "official-52f41d-04bac1", "official-56b47e-fd0129", "official-76ff3d-279d89", "official-79048f-9b867d", "official-79048f-293f8b", "official-090836-f079ff", "official-7a5f11-1f3a3d", "practitioner-c54812-f02748", "official-446b2d-ea9d80", "official-fda13f-18a3e4", "official-3e5768-199ff7", "official-498039-36b31c", "official-6553c0-c75f5f", "official-791f47-41f434", "official-3e5768-d24e2c", "official-ad6c11-8c4dbd", "official-7b24ce-2868e1", "official-bfeb42-19a439", "official-bfeb42-d9cc74", "official-276ea3-5280d1", "official-6d91e7-1c35e6", "official-613f8c-71cdb4", "official-73fcdb-6d78c2", "official-613f8c-ad7e6c", "official-569e44-0e3423", "official-0d184b-afbda3", "official-05e51e-1d16ab", "official-05e51e-d9a7b9", "official-00f789-7710ea", "official-c6a40c-7598a4", "official-0ccd29-ae4e6b", "official-0ccd29-15f72d", "official-8c04a9-fbd7bd", "official-acceef-11f5ba", "official-ca3379-d39172", "official-ca3379-466496"]
+facts_not_found: []

@@ -1,6 +1,6 @@
 # 17 — Running a full project: decision trees, campaign structure and runbook
 
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (one section pointer updated, see the changelog)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (one section pointer updated and one summary node marked as such, see the changelog)
 
 **Where this sits:** This module comes after [12 — Playbooks](12-playbooks.md). Module 12 gives the procedure for single moments (readiness, launch, the first 14 days, the weekly review, testing, scaling); this module answers what comes before and around them: which objective, which optimization event, which goal and which structure suit a given business, and how to run the whole project for six months without surprises. It rests on the other modules: every rule names its reason, the evidence tag of that reason and the sub-section that explains it, and the Sources line under each part lists the facts behind it.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [10 — Measurement](10-measurement.md), [11 — Diagnostics](11-diagnostics.md), [12 — Playbooks](12-playbooks.md), and the objective modules [07 — Catalog and commerce](07-catalog-commerce.md), [08 — Leads and messaging](08-leads.md) and [09 — App promotion](09-app.md).
@@ -562,7 +562,7 @@ Sources: F346, F347
 
 Sources: F325, F348, F349, F350, F351, F352, F353, F354, F355, F356, F357, F358, F359, F360, F361, F362, F363, F364, F365
 
-**A10 Decisions summary (app).** Android: Smart+ App, AEO on Start Trial, Target Cost per Result 18 stepping to 12, USD 200 a day. iOS: dedicated campaign (Smart+ App if eligible), AEO on Start Trial or Registration, Maximum Results, USD 300 a day, SKAN 4.0. Both: one ad group, 5 videos, broad, 7-day click and 1-day view.
+**A10 Decisions summary (app).** A summary of the decisions in A2 to A9, with no new claim [I]. Android: Smart+ App, AEO on Start Trial, Target Cost per Result 18 stepping to 12, USD 200 a day. iOS: dedicated campaign (Smart+ App if eligible), AEO on Start Trial or Registration, Maximum Results, USD 300 a day, SKAN 4.0. Both: one ad group, 5 videos, broad, 7-day click and 1-day view.
 
 **Revisit Tree A if…** iOS installs fall below 90 a day for three days; cost per trial passes USD 21 for 14 days; Start Trial volume falls below 50 a week on either system; trial-to-paid moves from 35% (recompute: at 28% a trial is worth 0.28 × 60 = USD 16.8); purchase postbacks start arriving within the Day 7 window (reconsider VBO); the MMP or SKAN version changes; the account becomes eligible for Smart+ App on iOS.
 
@@ -1542,6 +1542,7 @@ What changed in this module after its first check, newest first. A statement the
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
 | 2.6, copying campaigns | The copy limits were pointed to 04-bidding-budget, 2.5 and 2.11 | Pointed to 04-bidding-budget, 2.5: the former 2.11 sub-section on copying campaigns moved into 2.5 (T-15), text unchanged | none: pointer only |
+| 2.4, node A10 | The decisions summary had no evidence tag and no Sources line | It says it summarizes A2 to A9 and adds no claim [I] | none: tag only |
 
 ### 2026-12-16: source lists and corrections
 

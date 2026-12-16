@@ -1,0 +1,135 @@
+# Generated from tiktok/17-project-runbook.md section 2.5 by .github/scripts/build_trees.py. Do not edit by hand:
+# change the module, then run the script. Format and how to walk a tree: README.md in this folder.
+id: "M"
+title: "Calls and messages as the conversion"
+module: "17-project-runbook"
+section: "2.5"
+url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#25-calls-and-messages-as-the-conversion"
+verified_on: "2026-12-06"
+updated_on: "2026-12-17"
+use_when: "Some customers want to talk before they buy: a cleaning contract, a custom order, a high-priced item. For them the result you want is a conversation or a call, not a form. This short tree decides whether that fits, and it ends with what the platform can and cannot optimize on."
+start: "M1"
+nodes:
+  - id: "M1"
+    title: "Do customers want to talk first, and can you answer while ads run?"
+    next: "M2"
+    tags: ["I", "M"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.8"
+    text: "[table 1]"
+    tables:
+      - columns: ["Condition", "Choice", "Why"]
+        rows:
+          - ["Customers buy without talking", "Stay on Tree S, L or A", "[I] A chat adds a step that a form or a checkout does not need"]
+          - ["They want to talk and a person can reply within about 3 minutes", "Messaging or call campaign", "[M] TikTok recommends replying within 3 minutes to keep a conversation going (why: [08-leads, 2.8](08-leads.md))"]
+          - ["Nobody can reply during the ad hours", "Use an Instant Form (Tree L); if you do run messages, set dayparting to your hours", "[M] Dayparting is on by default in the ad group (why: [08-leads, 2.8](08-leads.md))"]
+    sources: "F244, F366"
+    facts: ["official-e63f6b-68b757", "official-39911d-29aa71"]
+    facts_not_found: []
+  - id: "M2"
+    title: "Which channel, and is it open to your account?"
+    next: "M3"
+    tags: ["M", "I"]
+    refers_to: []
+    see:
+      - module: "08-leads"
+        section: "2.2, 2.4 and 2.8"
+      - module: "08-leads"
+        section: "2.8"
+      - module: "08-leads"
+        section: "2.1"
+      - module: "03-campaign-structure"
+        section: "2.2 and 2.7"
+      - module: "03-campaign-structure"
+        section: "2.9"
+      - module: "03-campaign-structure"
+        section: "2.7"
+      - module: "08-leads"
+        section: "5"
+      - module: "10-measurement"
+        section: "2.4"
+    text: |-
+      [table 1]
+
+      The market lists disagree. One page limits the Leads goal for direct messages to six Southeast Asian markets ([03-campaign-structure, 2.7](03-campaign-structure.md)); another lists ten Asia Pacific markets ([08-leads, 5](08-leads.md)); a third gives a long region table for the Lead optimization goal ([10-measurement, 2.4](10-measurement.md)). We take the narrowest list as the rule and accept a wider one only if the account shows the goal [I].
+    tables:
+      - columns: ["Channel", "Conditions the modules state", "Why"]
+        rows:
+          - ["TikTok Direct Messages", "The direct message permission must be Everyone; automatic messages need a Verified Business Account; the Leads goal needs auto lead capture and is limited to listed markets", "[M] (why: [08-leads, 2.2, 2.4 and 2.8](08-leads.md))"]
+          - ["Messaging apps (WhatsApp, Messenger, Zalo, LINE)", "A Messaging Partner for Conversations (the goal is offered for Messenger, WhatsApp and Zalo); a WhatsApp number not used on any other WhatsApp account; partner fees may apply; available in some regions", "[M] (why: [08-leads, 2.8](08-leads.md))"]
+          - ["Phone calls", "Phone Calls is listed as a Lead generation location; Call Ads need the Lead generation objective with the Smart+ toggle off; ads targeting US users need a US-based number", "[M] (why: [08-leads, 2.1](08-leads.md), [03-campaign-structure, 2.2 and 2.7](03-campaign-structure.md))"]
+          - ["Traffic with a phone or messaging location", "Traffic campaigns list Instant Messaging Apps and Phone Call as locations", "[M] (why: [03-campaign-structure, 2.9](03-campaign-structure.md))"]
+    sources: "F6, F201, F202, F367, F368, F369, F370, F371, F372, F373, F374, F375, F376, F377, F378, F379, F380, F381, F382, F383"
+    facts: ["official-f4aa91-429a49", "official-c30c46-164923", "official-6acd5a-c13897", "official-b93181-f9bf8e", "official-c30c46-751503", "official-0e6d29-2e342d", "official-14174c-60709c", "official-14174c-996d9e", "official-c58456-c72a94", "official-39911d-6a3245", "official-39911d-4f0bf7", "official-645aa9-0ed395", "official-39911d-d17ea3", "official-5c17b7-6a1457", "official-5c17b7-b260da", "official-3dc504-cbba8b", "official-14174c-0f4cfc", "official-899152-edfd92", "official-899152-170b73", "official-073633-eed5df"]
+    facts_not_found: []
+  - id: "M3"
+    title: "What can and cannot be optimized?"
+    next: "M4"
+    tags: ["M", "I"]
+    refers_to: ["L6"]
+    see:
+      - module: "08-leads"
+        section: "2.7"
+      - module: "03-campaign-structure"
+        section: "2.2"
+      - module: "08-leads"
+        section: "2.7 and 2.8"
+      - module: "03-campaign-structure"
+        section: "2.7"
+      - module: "02-signals"
+        section: "2.11"
+      - module: "08-leads"
+        section: "2.6"
+    text: |-
+      [table 1]
+
+      What you can do with outcomes the platform cannot optimize on: bring them back as data. Phone and in-store outcomes can be uploaded as offline events (event name plus an email or phone property; results can take a couple of hours; the page cites both 50 MB and 10 MB, so keep CSVs under 10 MB as our safe choice [I]) [M] (why: [02-signals, 2.11](02-signals.md)); outcomes of Instant Form leads go back as CRM signals (L6). Whether offline events also change delivery for a call campaign is not said, so treat them as measurement [I].
+    tables:
+      - columns: ["Result", "Can the system optimize for it?", "Why"]
+        rows:
+          - ["A direct-message lead", "Yes in listed markets (Lead goal); Smart+ Lead offers a Conversations goal for direct messages and messaging apps", "[M] (why: [08-leads, 2.7](08-leads.md), [03-campaign-structure, 2.2](03-campaign-structure.md))"]
+          - ["A click to a chat", "Yes: Clicks, for all instant messaging apps", "[M] (why: [08-leads, 2.7](08-leads.md))"]
+          - ["A conversation started in Messenger, WhatsApp or Zalo", "Yes: Conversations, after the Messaging Partner is integrated", "[M] (why: [08-leads, 2.7 and 2.8](08-leads.md))"]
+          - ["A phone call", "Call Ads support the Click goal only", "[M] (why: [03-campaign-structure, 2.7](03-campaign-structure.md))"]
+          - ["An answered call, call length, a booking or a sale after a call or chat", "Not stated for any call or chat goal", "[M] The modules give no such goal; the pages on offline events and CRM signals describe measurement and quality signals only (why: [02-signals, 2.11](02-signals.md), [08-leads, 2.6](08-leads.md))"]
+    sources: "F7, F23, F373, F381, F382, F383, F384, F385, F386, F387, F388, F389, F390, F391, F392"
+    facts: ["official-68a808-bf7180", "official-4718e6-63a952", "official-39911d-6a3245", "official-899152-edfd92", "official-899152-170b73", "official-073633-eed5df", "official-39911d-cc45eb", "official-39911d-91e12b", "official-e63f6b-d691f8", "official-5c17b7-11ef0e", "official-08afce-1429ef", "official-8bdf79-7ecbf1", "official-24ee60-c9bc19", "official-24ee60-ac6d95", "official-24ee60-28dbe4"]
+    facts_not_found: []
+  - id: "M4"
+    title: "What is the volume test and the quality loop?"
+    next: "M5"
+    tags: ["I"]
+    refers_to: ["0.4"]
+    see:
+      - module: "10-measurement"
+        section: "2.4"
+    text: "Count the conversation (or the call click) as the event and run node 0.4 in 2.1. Then judge the channel by the share of conversations that become qualified in your CRM, not by cost per conversation: a counted lead is contact details someone gave, not yet a customer ([10-measurement, 2.4](10-measurement.md)) [I]."
+    sources: "F292, F393"
+    facts: ["official-899152-12e28c", "official-899152-69462f"]
+    facts_not_found: []
+  - id: "M5"
+    title: "Which rules apply to the content?"
+    next: null
+    tags: ["M"]
+    refers_to: ["0.4"]
+    see:
+      - module: "08-leads"
+        section: "2.8"
+      - module: "13-policy-privacy"
+        section: "2.8"
+      - module: "17-project-runbook"
+        section: "node 0.4"
+    text: |-
+      Messaging ads fall under the policies on harmful products, services and behaviors through direct messages, and the advertiser is responsible for legal compliance and disclosures on regulated goods [M] (why: [08-leads, 2.8](08-leads.md), [13-policy-privacy, 2.8](13-policy-privacy.md)).
+
+      **Decisions.** Cleaning company: **no messaging or call campaign in the first three months.** The form already gives the phone number the sales team wants; the budget is 5 × the lead cost, not the 10 × the platform advises ([2.1, node 0.4](17-project-runbook.md#21-tree-0-which-objective-or-campaign-type-which-optimization-event)); the market lists are unclear; and the owner cannot promise a 3-minute reply on every message. Shop and app: **none**; their customers do not need a conversation.
+    sources: "F394, F395"
+    facts: ["official-5af1fa-9020da", "official-96ff3e-f3896d"]
+    facts_not_found: []
+revisit_if: ["the budget reaches USD 300 a day; the cleaning company can staff a reply within 3 minutes for all ad hours; the account shows the Lead goal for direct messages; sales reports that more than 30% of qualified leads ask to talk by chat first (our trigger [I]); the platform adds a call-outcome goal."]
+revisit_sources: ""
+revisit_facts: []
+facts: ["official-e63f6b-68b757", "official-39911d-29aa71", "official-f4aa91-429a49", "official-c30c46-164923", "official-6acd5a-c13897", "official-b93181-f9bf8e", "official-c30c46-751503", "official-0e6d29-2e342d", "official-14174c-60709c", "official-14174c-996d9e", "official-c58456-c72a94", "official-39911d-6a3245", "official-39911d-4f0bf7", "official-645aa9-0ed395", "official-39911d-d17ea3", "official-5c17b7-6a1457", "official-5c17b7-b260da", "official-3dc504-cbba8b", "official-14174c-0f4cfc", "official-899152-edfd92", "official-899152-170b73", "official-073633-eed5df", "official-68a808-bf7180", "official-4718e6-63a952", "official-39911d-cc45eb", "official-39911d-91e12b", "official-e63f6b-d691f8", "official-5c17b7-11ef0e", "official-08afce-1429ef", "official-8bdf79-7ecbf1", "official-24ee60-c9bc19", "official-24ee60-ac6d95", "official-24ee60-28dbe4", "official-899152-12e28c", "official-899152-69462f", "official-5af1fa-9020da", "official-96ff3e-f3896d"]
+facts_not_found: []

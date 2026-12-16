@@ -108,16 +108,18 @@ def build():
         maths = os.path.join(ROOT, p, "maths")
         for f in sorted(x for x in os.listdir(maths) if x.endswith(".md")) if os.path.isdir(maths) else []:
             lines.append(f"- [maths/{f[:-3]}]({RAW}{p}/maths/{f}): {summary(os.path.join(maths, f))}")
-    trees = os.path.join(ROOT, "meta", "trees")
-    if os.path.isdir(trees):
-        lines += ["", "## Meta decision trees (data)", "",
-                  f"- [How to walk them]({RAW}meta/trees/README.md): format, walking order, and the example businesses"]
-        def section(f):
+    for p, name in PLATFORMS:
+        trees = os.path.join(ROOT, p, "trees")
+        if not os.path.isdir(trees):
+            continue
+        lines += ["", f"## {name} decision trees (data)", "",
+                  f"- [How to walk them]({RAW}{p}/trees/README.md): format, walking order, and the example businesses"]
+        def section(f, trees=trees):
             m = re.search(r'^section: "([\d.]+)"$', open(os.path.join(trees, f), encoding="utf-8").read(), re.M)
             return [int(x) for x in m.group(1).split(".")] if m else [99]
         for f in sorted((x for x in os.listdir(trees) if x.endswith(".yaml")), key=section):
             t = re.search(r'^title: "(.*)"$', open(os.path.join(trees, f), encoding="utf-8").read(), re.M)
-            lines.append(f"- [{f[:-5]}]({RAW}meta/trees/{f}): {t.group(1) if t else f}; nodes, branches, tags and fact IDs "
+            lines.append(f"- [{f[:-5]}]({RAW}{p}/trees/{f}): {t.group(1) if t else f}; nodes, branches, tags and fact IDs "
                          "from 17-project-runbook")
     lines += ["", "## Facts and tools", ""]
     for p, name in PLATFORMS:
