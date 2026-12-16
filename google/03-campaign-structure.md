@@ -454,7 +454,7 @@ When more than one ad group or asset group could show for a search, the help pag
 1. Disapproved: an ad group whose creatives or landing pages are all disapproved cannot match; a keyword cannot serve outside the ad group's targeted location.
 2. First tier: an exact match keyword identical to the search term comes before broad or phrase keywords and before Performance Max campaigns. "Identical" includes a spell-corrected search, but not a plural or a synonym.
 3. Second tier: phrase and broad match keywords (including AI Max) or search themes that are identical to the search term.
-4. If nothing is identical, AI prioritization by relevance picks only the most relevant ad groups; this applies to keyword-based Search campaigns, including AI Max ad groups with keywords, and to Performance Max asset groups with search themes. Relevance comes from the meaning and context of the search, all keywords in the ad group and its landing pages. Searches on Lens, AI Mode, AI Overviews or auto-complete are never treated as identical to a keyword, so this step applies to them. These preference rules do not apply to Shopping or other Google inventory, so a Shopping ad may show beside an exact match ad.
+4. If nothing is identical, AI prioritization by relevance picks only the most relevant ad groups; this applies to keyword-based Search campaigns, including AI Max ad groups with keywords, and to Performance Max asset groups with search themes. Relevance comes from the meaning and context of the search, all keywords in the ad group and its landing pages. Google says searches of this kind (Lens, AI Mode, AI Overviews, auto-complete) are not considered technically identical to a keyword, so keywords may not automatically be prioritized and AI relevance prioritization applies. These preference rules do not apply to Shopping or other Google inventory, so a Shopping ad may show beside an exact match ad.
 5. Ties: when several have equal priority, the highest Ad Rank wins.
 6. Dynamic Search Ads, AI Max ad groups without keywords and asset groups without search themes are selected on highest Ad Rank against other ads in the account.
 
@@ -1709,7 +1709,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
-| 2026-12-17 | The rules for which ad group serves now say that relevance covers AI Max ad groups with keywords and what it is built from. Added that searches on Lens, AI Mode, AI Overviews and auto-complete are never identical to a keyword, and that the rules do not apply to Shopping | 2.4 |
+| 2026-12-17 | The rules for which ad group serves now say that relevance covers AI Max ad groups with keywords and what it is built from. Added that Google says searches on Lens, AI Mode, AI Overviews and auto-complete are not considered technically identical to a keyword, and that the rules do not apply to Shopping | 2.4 |
 | 2026-12-17 | Said that from 1 June 2026 pacing tries to spend up to the monthly figure on a reduced schedule. Pacing aims at 30.4 times the daily budget; with 15 days or fewer the daily limit holds spend lower. Google's $100, 10-day example added | 2.3 |
 | 2026-12-16 | Added the June 2026 rule for ad schedules that turn off whole days beside the monthly cap | 2.3 |
 | 2026-12-16 | Sub-sections 2.6 and 2.11 to 2.14 sat after section 5; moved back into section 2. Their "not known" bullets stay in section 5 under the sub-section name. The move reworded nothing | 2.6, 2.11–2.14, 5 |
