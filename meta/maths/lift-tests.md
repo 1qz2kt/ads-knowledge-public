@@ -21,7 +21,7 @@ A report says your ads got some sales. Would those sales have happened anyway? A
 
 - The audience is split at random into a group that may see the ads and a group that may not. The extra conversions in the first group, after scaling for group size, are the **incremental conversions** `[M]`.
 - Meta reports the probability that the ads added more than zero conversions, and a 90% interval around the number added `[M]`.
-- What a test can see depends mostly on how many conversions it collects, how large the held-back group is and how sure you want to be `[I]`. At 500 conversions with a 10% holdout (the floor on Meta's best-practices page), our textbook calculation gives a smallest reliably detectable lift of about <!--c:bp_mde-->37%<!--/c--> `[I]`.
+- What a test can see depends mostly on how many conversions it collects, how large the held-back group is and how sure you want to be `[I]`. At 500 conversions with a 10% holdout (the floor on Meta's best-practices page), our textbook calculation gives a smallest reliably detectable lift of about <!--c:bp_mde-->37%<!--/c--> (at <!--c:alpha-->10%<!--/c--> two-sided and <!--c:power-->80%<!--/c--> power) `[I]`.
 - Meta's set-up page recommends at least 28 days and a budget of USD 5,000; its best-practices page recommends USD 10,000, a 10% holdout and more than 500 conversions `[M]`.
 - GeoLift compares the test regions with a weighted mix of other regions, a **synthetic control** `[E]`.
 - A result describes the conditions of that test and is not meant to be compared with Ads Manager `[M]`.
@@ -45,6 +45,7 @@ The difficulty is the words "bigger than chance would produce". Two piles that s
 - **Interval**: a range of values that fit the data.
 - **Significance level**: how often you accept calling it an effect when there is none. **Power**: how often the test finds an effect that really is there.
 - **Minimum detectable effect (MDE)**: the smallest true effect the test would find with the chosen power.
+- **Two-sided test**: counts a difference in either direction (the ads helped or hurt) as evidence. **One-sided test**: counts only one direction, so a smaller difference is enough to pass.
 - **Exposed**: a test-group member who was actually shown the ad.
 - **Geo test**: an experiment on regions instead of people.
 
@@ -76,9 +77,13 @@ The difficulty is the words "bigger than chance would produce". Two piles that s
 - Conversion Lift splits the audience into a test group that is eligible to see the ads and a control group that is not. Lift is the difference between them `[M]`.
 - The two groups are created automatically, at random, and a person stays in the same group for the whole test `[M]`. An A/B test is not a lift test, because nobody is held back from the ads `[M]`.
 - The comparison is **intent to treat**: everyone eligible counts in the test group, whether or not they actually saw an ad. Meta calls a member **exposed** when the ad was served and appeared on screen `[M]`.
-- In the Marketing API, a lift study randomises Accounts Center accounts. Each cell's treatment percentage must be at least 10, and the start time and shares cannot be changed once the study has started `[M]`.
+- In the Marketing API, a lift study randomises Accounts Center accounts. Each cell's treatment percentage should be at least 10, and the start time and shares cannot be changed once the study has started `[M]`.
 
 Sources: F1, F8, F3, F37, F38, F40.
+
+**What the shares add to** `[M]`. The Lift Study guide says two things: its parameter table says treatment plus control percentages must equal 100; its text says the sum across test groups normally should equal 100 and can be less, and its own example adds to 100 only across the two groups together. The Ad Study reference says each cell's treatment percentage should be at least 10 and the treatment percentages together at most 100.
+
+Sources: F72, F41.
 
 **How the lot is drawn.** A paper by authors that include Meta employees describes it `[E]`: each test gets its own random key; the key is joined to a user identifier and passed through a hash function (a fixed scrambling rule), and the result places the user in a bucket that belongs to test or control. Control users go through the same ad delivery; the test ad is removed just before display and the next ad takes its place.
 
@@ -115,7 +120,7 @@ So expect Meta's figures to differ from the plain arithmetic, and its lift perce
 Meta's page on holdout results gives <!--c:hold_test-->5,000<!--/c--> conversions in the test group and <!--c:hold_control-->2,000<!--/c--> in the control group, a lift of <!--c:hold_lift-->3,000<!--/c--> conversions `[M]` F17. It also says that in a single-cell holdout test the control group is <!--c:hold_ctrl_size-->10%<!--/c--> of the size of the test group and is scaled up first. So we read the control figure as already scaled; the raw count would be about <!--c:hold_raw-->200<!--/c--> `[I]`. Against that baseline the lift is <!--c:hold_pct-->150%<!--/c-->, and <!--c:hold_share-->60%<!--/c--> of the test group's conversions were added by the ads `[I]`.
 <!-- /worked:holdout -->
 
-The holdout tests that this page describes were paused in the Experiments tool on 26 April 2021 and are no longer offered there; the arithmetic is unchanged, the product is not `[M]`.
+The holdout tests that this page describes were paused in the Experiments tool on 26 April 2021 and are no longer offered there `[M]`. The arithmetic is unchanged; the product is not `[I]`.
 
 Sources: F17, F18.
 
@@ -248,6 +253,8 @@ Sources: F62, F61, F64.
 
 **Which α and power?** Our base case is α = 10% two-sided with 80% power `[I]`: 10% because GeoLift's default level is 0.1 and Meta's glossary bounds form a 90% interval; 80% because Meta suggests an estimated power of 80% or higher. Textbooks often use 5%. The third table below shows what changing them does.
 
+If you only need Meta's lift confidence to pass 90%, our stand-in in Example 5 says that is a one-sided test at 10%: use the third row of the levels table. The base case is the stricter bar of a 90% interval that excludes zero `[I]`.
+
 Sources: F53, F14, F24.
 
 #### Example 6: the textbook check
@@ -318,14 +325,14 @@ Reading them `[I]`:
 - **Smaller effect**: the size needed grows with 1 ÷ *r*². Halving the lift you want to see, from 10% to 5%, needs <!--c:halve-->4<!--/c--> times the accounts. `[I]`
 - **Rarer conversion**: the size needed grows roughly with 1 ÷ *p*. Half the conversion rate needs about twice the accounts. `[I]`
 - **Stricter levels**: a smaller α or a higher power both need more accounts. `[I]`
-- **Held-out share**: for a given total, an even split needs the fewest accounts. A larger holdout makes the test sharper but keeps more people from seeing the ads. `[I]` Meta says lift tests can raise CPM, because control groups do not see the ads `[M]`.
+- **Held-out share**: for a given total, an even split needs the fewest accounts. A larger holdout makes the test sharper but keeps more people from seeing the ads. `[I]` Meta says lift tests can raise CPM (cost per thousand impressions), because control groups do not see the ads `[M]`.
 
 Sources: F35.
 
 #### Example 8: what a test at Meta's recommended floor can see
 
 <!-- worked:floor -->
-Meta recommends a <!--c:bp_h-->10%<!--/c--> holdout and more than <!--c:bp_conv-->500<!--/c--> conversions during the test `[M]` F31. When conversions are rare, precision depends on how many there are, not on how many accounts produced them, so the MDE can be written by conversion count. The control rate used is <!--c:rate_ill-->1%<!--/c--> (illustrative; it barely matters while rates are small). `[I]`
+Meta recommends a <!--c:bp_h-->10%<!--/c--> holdout and more than <!--c:bp_conv-->500<!--/c--> conversions during the test `[M]` F31; we read "total" there as both groups together `[I]`. When conversions are rare, precision depends on how many there are, not on how many accounts produced them, so the MDE can be written by conversion count. The control rate used is <!--c:rate_ill-->1%<!--/c--> (illustrative; it barely matters while rates are small). `[I]`
 
 <!--table:floor-->
 | Conversions in the whole test (both groups) | Smallest detectable lift, 10% held out | Same, 50% held out |
@@ -406,8 +413,8 @@ Meta states figures on several pages. They answer different questions and are no
 | Page | What it says |
 |---|---|
 | About Conversion Lift: budget requirement, "as a guide" | A campaign that started in the past year with spend of USD 5,000 or more and at least 500 conversions on 1-day click, 7-day click or 1-day view; prorated for campaigns longer than 90 days (the page's example: 180 days needs USD 10,000 and 1,000 conversions) (F27) |
-| About Conversion Lift: signals, for self-serve tests | Conversions API with at least one event with an event match quality score above 5, or a low-funnel or mobile app install event from a supported source; the second route is not open to advertisers mainly targeting ePrivacy-directive countries (F28) |
-| How to set up a Conversion Lift test | For advertisers who meet minimum spend (otherwise the create button may be disabled); recommended minimum budget USD 5,000 and at least 28 days, to raise the chance of statistical significance (F30) |
+| About Conversion Lift: signals, for self-serve tests | Conversions API with at least one event with an event match quality score (Meta's score for how well an event can be matched to an account) above 5, or a low-funnel or mobile app install event from a supported source; the second route is not open to advertisers mainly targeting ePrivacy-directive countries (F28) |
+| How to set up a Conversion Lift test | For advertisers who meet minimum ad spend requirements (the create button may be disabled if the spend or conversion requirements are not met); recommended minimum budget USD 5,000 and at least 28 days, to raise the chance of statistical significance (F30) |
 | Best practices to set up a test | All tests: at least USD 10,000 of spend on the measured campaigns, a 10% holdout, more than 500 total conversions during the test (F31) |
 | Testing requirements table | Conversion Lift needs at least one high-quality conversions data source, such as the Conversions API; multi-version tests (more than two versions) need a Meta account representative (F33) |
 
@@ -452,7 +459,7 @@ Sources: F30.
 
 ### Step 8. GeoLift: when you cannot split people
 
-**Which code this describes.** On 16 December 2026 Meta's `facebookincubator/GeoLift` repository returned "not found" (404) and its documentation site asked for a sign-in. The public copy, `GeoLift-Legacy` (package version 2.7.5), calls itself the legacy version. Everything here is read from that copy `[E]`.
+**Which code this describes.** On 16 December 2026 the address `facebookincubator/GeoLift` returned "not found" (404) and its documentation site asked for a sign-in. The public repository, renamed `GeoLift-Legacy` (created 2021; package version 2.7.5), calls itself the legacy version. Its description points to a "current package" that is not public; the link given leads back to the legacy repository itself. Everything here is read from that repository `[E]`. The date of the renaming, around 1 December 2026, is our reading of its commit history `[I]`.
 
 GeoLift is for cases where people-based measurement (Conversion Lift) is not feasible; Meta recommends people-based experiments where possible, because they have higher statistical power `[E]`.
 
@@ -470,15 +477,17 @@ GeoLift's defaults in code are no augmentation, with **fixed effects** on `[E]`.
 
 synthetic(*t*) = (test region's earlier average) + Σ *w_j* × (*Y_jt* − region *j*'s earlier average)
 
-There are options on top. The **augmented** synthetic control corrects the estimate with an outcome model such as ridge regression, and its weights may then be negative `[T]`. GeoLift's methodology page describes the augmented method combined with a generalised synthetic control and a bootstrap, which is not what the code does by default `[E]`.
+There are options on top. The **augmented** synthetic control corrects the estimate with an outcome model such as ridge regression (a regression that holds its weights down so as not to chase noise), and its weights may then be negative `[T]`. GeoLift's methodology page describes the augmented method combined with a generalised synthetic control (a relative that models trends shared by the regions) and a bootstrap (measuring uncertainty from many simulated re-runs) `[E]`. The code's defaults do not use them: no augmentation, and conformal inference (F53) `[I]`.
 
 Sources: F53, F67, F54.
 
 #### Example 11: a synthetic control
 
-Weekly sales in thousands for two untreated regions and one test region, six weeks before the campaign and two during it (illustrative input, not a benchmark). With only two untreated regions there is a single weight to find, by least squares on the weeks before the campaign.
+Weekly sales in thousands for two untreated regions and one test region, six weeks before the campaign and two during it (illustrative input, not a benchmark). With only two untreated regions there is a single weight to find, by least squares (the weight that makes the sum of the squared gaps smallest) on the weeks before the campaign.
 
 <!-- worked:geo -->
+The formula above is used as it stands: each region is measured from its own average over the <!--c:geo_pre-->6<!--/c--> weeks before the campaign (Region A <!--c:geo_ma-->103.3<!--/c-->, Region B <!--c:geo_mb-->200.0<!--/c-->, test region <!--c:geo_mt-->131.3<!--/c-->), and the weight lies between zero and one. `[I]`
+
 <!--table:geo-->
 | Week | Region A | Region B | Test region | Synthetic control | Gap |
 |---|---|---|---|---|---|
@@ -502,7 +511,7 @@ Sources: F55.
 
 #### 8b. Is the gap more than luck?
 
-GeoLift uses **conformal inference** `[T]`: assume the ads did nothing, fit the synthetic control again on **all** periods, take the leftover gaps, and see how unusual the test-period gaps are. The p-value is the share of rearrangements of the gaps that give a value at least as large, using either all rearrangements or only cyclic shifts ("moving block"), which keep neighbouring periods together.
+GeoLift uses **conformal inference** `[E]` (F53), a method from Chernozhukov and co-authors `[T]`: assume the ads did nothing, fit the synthetic control again on **all** periods, take the leftover gaps, and see how unusual the test-period gaps are. The p-value is the share of rearrangements of the gaps that give a value at least as large, using either all rearrangements or only cyclic shifts ("moving block"), which keep neighbouring periods together.
 
 In the code, the two-sided statistic is the sum of the absolute gaps (signs ignored) in the test window, and the default draws 1,000 random ("iid") rearrangements and uses a level of 0.1 `[E]`.
 
@@ -511,7 +520,7 @@ Sources: F68, F56, F53.
 #### Example 12: the p-value of that gap
 
 <!-- worked:conformal -->
-For the data of Example 11, refitted on all <!--c:geo_t-->8<!--/c--> weeks, the gaps are <!--c:geo_resid-->−2.4, −5.4, 0.6, −6.4, −2.4, −6.4, 11.6, 10.6<!--/c-->. The sum of absolute gaps in the test weeks is <!--c:geo_s-->22.3<!--/c-->. `[I]`
+For the data of Example 11, refitted on all <!--c:geo_t-->8<!--/c--> weeks, the gaps are <!--c:geo_resid-->−2.4, −5.4, 0.6, −6.4, −2.4, −6.4, 11.6, 10.6<!--/c-->. The sum of absolute gaps in the test weeks is <!--c:geo_s-->22.3<!--/c--> (the sum of the unrounded gaps). `[I]`
 
 - All choices of two weeks: <!--c:geo_nall-->28<!--/c-->, of which <!--c:geo_nallge-->1<!--/c--> reaches that value: p = <!--c:geo_pall-->3.6%<!--/c-->. `[I]`
 - Cyclic shifts only: <!--c:geo_nshift-->8<!--/c-->, of which <!--c:geo_nshiftge-->1<!--/c--> reaches it: p = <!--c:geo_pshift-->12.5%<!--/c-->. `[I]`
@@ -525,9 +534,11 @@ GeoLift estimates power by simulation, not with the formula of Step 5 `[E]`: in 
 
 Sources: F58, F59.
 
-By default the market-selection function tries effect sizes from −20% to +20% in steps of 5% with one past window, keeps those with power above 0.8 and reports the one nearest zero as the minimum detectable effect. Its rank uses the size of that effect, the power (higher power gets a worse rank number) and a measure called `abs_lift_in_zero` `[E]`.
+By default the market-selection function tries effect sizes from −20% to +20% in steps of 5% with one past window, keeps those with power above 0.8 and reports the one nearest zero as the minimum detectable effect. Its rank uses the size of that effect, the power (higher power gets a worse rank number) and `abs_lift_in_zero`, the gap between the lift the model detected and the lift that was injected `[E]`. A higher power getting a worse rank looks inverted; with the default single past window every row kept has full power, so it changes nothing until `lookback_window` is raised `[I]`.
 
-Sources: F57.
+The walkthrough says the default effect sizes run from 0 to 25% in steps of 5%; the code's default for market selection is −20% to +20% `[E]`. We follow the code.
+
+Sources: F57, F59.
 
 With one past window, a run either succeeds or fails, so power can only be 0 or 1. Set `lookback_window` higher, and read the power column yourself instead of trusting the rank alone `[I]`.
 
@@ -562,7 +573,7 @@ Sources: F3, F8, F9, F10, F11, F13, F14, F16, F22, F24, F27, F30, F31, F52, F53,
 ### 5.2 Standard theory (`[T]`)
 
 - The standard error of a difference of proportions, and the MDE and sample-size formulas.
-- The take-up correction. The economics toolkit states it as: if only shares c and s of the treatment and comparison groups get the treatment, the MDE is multiplied by 1 ÷ (c − s). With s = 0 this is the 1 ÷ *e* of Step 6 `[I]`.
+- The take-up correction. The economics toolkit states it as: if only shares c and s of the treatment and comparison groups get the treatment, the MDE is multiplied by 1 ÷ (c − s). With s = 0 the MDE grows by 1 ÷ *e*, so the sample size grows by 1 ÷ *e*², the first factor in Step 6 `[I]`.
 - The synthetic control, the augmented version, conformal inference and ghost ads.
 
 Sources: F60, F61, F62, F63, F64, F66, F67, F68, F69.
@@ -610,7 +621,7 @@ Sources: F9, F47, F71, F8.
 - [24 Reporting and brand measurement](../24-reporting-brand-measurement.md): Brand Lift.
 - [Attribution and modelled conversions](attribution.md): how credited conversions are counted, which is not the same as caused ones.
 - [Statistics of the learning phase](learning-phase-stats.md): why small counts are noisy.
-- Media mix modelling with Robyn (card M-09 in the [maths index](README.md)): a different method, which can use lift results for calibration.
+- Media mix modelling with Robyn (card M-09 in the [maths index](README.md)): a different method, which Meta's Robyn guide recommends calibrating with experiments such as Conversion Lift and GeoLift `[E]` F73.
 
 ## 8. Sources
 

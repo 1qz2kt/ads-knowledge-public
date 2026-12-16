@@ -424,5 +424,17 @@
   "url": "https://exp-platform.com/Documents/controlledExperimentDMKD.pdf",
   "tier": "T",
   "src": "reference"
+ },
+ "F72": {
+  "fid": "m08-20261216-41",
+  "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lift-studies.md",
+  "tier": "M",
+  "src": "official-dev"
+ },
+ "F73": {
+  "fid": "v1-T10-engineering-F40-S11",
+  "url": "https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/",
+  "tier": "E",
+  "src": "engineering"
  }
 }

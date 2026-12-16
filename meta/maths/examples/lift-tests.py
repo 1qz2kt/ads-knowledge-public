@@ -156,7 +156,7 @@ def compute():
     lift = HOLD_TEST - HOLD_CONTROL
     V.update(hold_test=num(HOLD_TEST), hold_control=num(HOLD_CONTROL), hold_lift=num(lift),
              hold_pct=pct(lift / HOLD_CONTROL, 0), hold_share=pct(lift / HOLD_TEST, 0),
-             hold_ctrl_size=pct(HOLD_CONTROL_SHARE_OF_TEST, 0), hold_scale=num(1 / HOLD_CONTROL_SHARE_OF_TEST),
+             hold_ctrl_size=pct(HOLD_CONTROL_SHARE_OF_TEST, 0),
              hold_raw=num(HOLD_CONTROL * HOLD_CONTROL_SHARE_OF_TEST))
 
     # Meta's two-cell sample
@@ -167,7 +167,7 @@ def compute():
                      f"USD {c['cost']:.2f}", f"USD {num(c['cost'] * c['lift'])}"])
     T["cells"] = table(["Cell (Meta's sample)", "Exposed", "Not exposed", "Conversion lift", "Lift ÷ not exposed (ours)",
                         "Cost per conversion lift", "Spend this implies (ours)"], rows)
-    V.update(cell_win=num(CELL1["win"]) + "%", cell_cost_ratio=num(CELL2["cost"] / CELL1["cost"], 1),
+    V.update(cell_win=num(CELL1["win"]) + "%",
              cell_spend_ratio=num(CELL1["cost"] * CELL1["lift"] / (CELL2["cost"] * CELL2["lift"]), 1))
 
     # Illustrative test: counts, lift, uncertainty
@@ -181,7 +181,7 @@ def compute():
     z95, z90 = z(0.975), z(0.95)
     V.update(ill_n=num(ILL_N), ill_h=pct(ILL_H, 0), ill_nt=num(nt), ill_nc=num(nc), ill_xt=num(xt), ill_xc=num(xc),
              ill_pt=pct(ILL_PT, 2), ill_pc=pct(ILL_PC, 2), ill_ratio=num(nt / nc), ill_base=num(base),
-             ill_inc=num(inc), ill_lift=pct(inc / base, 1), ill_share=pct(inc / xt, 1),
+             ill_inc=num(inc), ill_lift=pct(inc / base, 1),
              ill_total=num(xt + xc), ill_delta=num(100 * delta, 2), ill_se=num(100 * se, 3), ill_z=num(zz, 2),
              z95=num(z95, 2), z90=num(z90, 3), ci95=pct(0.95, 0), ci90=pct(0.90, 0))
     for tag, zc in (("95", z95), ("90", z90)):
@@ -191,10 +191,10 @@ def compute():
         V[f"ill_llo{tag}"] = spct(lo / ILL_PC)
         V[f"ill_lhi{tag}"] = spct(hi / ILL_PC)
     prob = N01.cdf(zz)
-    V.update(ill_prob=pct(prob, 1), ill_p1=pct(1 - prob, 1), ill_p2=pct(2 * (1 - prob), 1),
+    V.update(ill_prob=pct(prob, 1), ill_p2=pct(2 * (1 - prob), 1),
              meta_conf=pct(META_CONF, 0), thr_prob=num(z(META_CONF), 2), thr_int=num(z(0.95), 3),
              thr_int_prob=pct(N01.cdf(z(0.95)), 0))
-    cpic_spend = SETUP_BUDGET * 2
+    cpic_spend = BP_SPEND
     V.update(ill_spend=num(cpic_spend), ill_cpic=num(cpic_spend / inc, 2),
              ill_cpic_lo=num(cpic_spend / ((delta + z90 * se) * nt), 2), ill_cpr=num(cpic_spend / xt, 2))
 
@@ -211,8 +211,7 @@ def compute():
                       + [f"Control-group conversions (rate {pct(ILL_PC, 0)})"],
                       [[pct(r, 0)] + [num(n_total(p, r, ILL_H)) for p in rates]
                        + [num(n_total(ILL_PC, r, ILL_H) * ILL_H * ILL_PC)] for r in lifts])
-    V.update(need_10=num(n_total(ILL_PC, 0.10, ILL_H)), need_5=num(n_total(ILL_PC, 0.05, ILL_H)),
-             halve=num(n_total(ILL_PC, 0.05, ILL_H) / n_total(ILL_PC, 0.10, ILL_H), 0))
+    V.update(halve=num(n_total(ILL_PC, 0.05, ILL_H) / n_total(ILL_PC, 0.10, ILL_H), 0))
     levels = (("5% two-sided (textbook habit)", 0.05, True), ("10% two-sided (our base case)", 0.10, True),
               ("10% one-sided", 0.10, False))
     T["levels"] = table(["Significance level", "Multiplier at 80% power", "Accounts needed, 80% power",
@@ -230,7 +229,7 @@ def compute():
                         "Same, 50% held out"],
                        [[num(c), pct(mde_rel(ILL_PC, c / ILL_PC, BP_HOLDOUT), 1), pct(mde_rel(ILL_PC, c / ILL_PC, 0.5), 1)]
                         for c in totals])
-    V.update(bp_spend=num(BP_SPEND), bp_h=pct(BP_HOLDOUT, 0), bp_conv=num(BP_CONVERSIONS),
+    V.update(bp_h=pct(BP_HOLDOUT, 0), bp_conv=num(BP_CONVERSIONS),
              bp_mde=pct(mde_rel(ILL_PC, BP_CONVERSIONS / ILL_PC, BP_HOLDOUT), 0),
              bp_ctrl=num(BP_CONVERSIONS * BP_HOLDOUT), rate_ill=pct(ILL_PC, 0))
 
@@ -265,8 +264,7 @@ def compute():
         rows.append([pct(r, 0), num(total), num(total * ILL_H), num(days), num(max(days, SETUP_DAYS))])
     T["days"] = table(["True lift to detect", "Conversions needed, both groups", "of which in the control group",
                        "Days at the illustrative rate", "Days to plan, not under Meta's 28"], rows)
-    V.update(daily=num(ILL_DAILY), daily_ctrl=num(ILL_DAILY * ILL_H), setup_days=num(SETUP_DAYS),
-             setup_budget=num(SETUP_BUDGET))
+    V.update(daily=num(ILL_DAILY), daily_ctrl=num(ILL_DAILY * ILL_H), setup_days=num(SETUP_DAYS))
 
     # geo example
     pre, post = range(GEO_PRE), range(GEO_PRE, len(GEO_TEST))
@@ -280,8 +278,10 @@ def compute():
     actual = sum(GEO_TEST[i] for i in post)
     cf = sum(pred[i] for i in post)
     V.update(geo_w=num(w, 2), geo_w2=num(1 - w, 2), geo_actual=num(actual), geo_cf=num(cf, 1),
-             geo_inc=num(actual - cf, 1), geo_att=num((actual - cf) / len(post), 1), geo_lift=pct(actual / cf - 1, 1),
-             geo_pre=num(GEO_PRE), geo_post=num(len(post)), geo_t=num(len(GEO_TEST)))
+             geo_inc=num(actual - cf, 1), geo_lift=pct(actual / cf - 1, 1),
+             geo_pre=num(GEO_PRE), geo_t=num(len(GEO_TEST)),
+             geo_mt=num(mean(GEO_TEST[:GEO_PRE]), 1), geo_ma=num(mean(GEO_A[:GEO_PRE]), 1),
+             geo_mb=num(mean(GEO_B[:GEO_PRE]), 1))
     c = conformal(GEO_TEST, GEO_A, GEO_B, list(post))
     V.update(geo_s=num(c["obs"], 1), geo_pall=pct(c["p_all"], 1), geo_nall=num(c["n_all"]), geo_nallge=num(c["n_all_ge"]),
              geo_pshift=pct(c["p_shift"], 1), geo_nshift=num(c["n_shift"]), geo_nshiftge=num(c["n_shift_ge"]),
