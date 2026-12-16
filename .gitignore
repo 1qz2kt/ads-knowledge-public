@@ -9,3 +9,4 @@ __pycache__/
 .env
 .env.*
 research-kit/social/
+_site/
