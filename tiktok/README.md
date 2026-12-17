@@ -99,3 +99,5 @@ Each sub-section of a module ends with a line such as `Sources: F181, F7, F198`.
 3. Open the source URL to read the page itself.
 
 The section packs, audit reports and crawled pages behind each module stay in the owner's working copy and are not shared.
+
+- `reference/`: look-up pages built from the facts; see [reference/README.md](reference/README.md). Settings: [reference/settings.md](reference/settings.md).
