@@ -25,7 +25,7 @@ Sources: F1, F2, F3, F42.
 1. **An ad keeps working after its week.** This week's spend still moves sales next week. Meridian calls this the **lagged effect**, and models it with an **adstock** function (F9).
 2. **Money has shrinking returns.** The first part of a budget reaches new people; later parts mostly reach the same people again. Meridian calls this **saturation** and models it with a **Hill function** (F9).
 
-**Many regions help.** Regions share one model but are allowed to differ a little in how strongly each channel works. Those small differences are drawn from a common distribution, which lets the regions lend each other strength; this is what "hierarchical" means (F5, F8). Google says geo-level data therefore gives more reliable estimates and tighter credible intervals than one national series, provided the regions respond alike (F19).
+**Many regions help.** Regions share one model but are allowed to differ a little in how strongly each channel works. Those small differences are drawn from a common distribution, which lets the regions lend each other strength; this is what "hierarchical" means `[I]` (F5, F8; Google's default-priors page says the spread prior "encourages pooling across geos", F22). Google says geo-level data therefore gives more reliable estimates and tighter credible intervals than one national series, provided the regions respond alike (F19).
 
 **Beliefs first, then data.** Meridian is Bayesian. Before it sees the data, every unknown (a channel's ROI, how fast its effect fades, where it saturates) has a **prior**: a curve that says which values you think are plausible. The data then reshape each prior into a **posterior**, which is the answer, with its uncertainty built in (F4). Google's default priors are "moderately informative", and the page on calibration says to set channel priors from experiments and domain knowledge where you can (F25).
 
@@ -228,7 +228,7 @@ Sources: F9, F10, F22, F41.
 
 ### 4.6 Priors, and the choice of ROI as the parameter
 
-**Google states `[M]`.** Priors are given for each parameter and the default joint prior treats them as independent (F21). The page prints the defaults: Normal(0, 5) for knot values, geo effects and control coefficients; HalfNormal for the media coefficient, η, ξ and σ; Uniform(0, 1) for α; a truncated normal for `ec` with a mean "near one"; a fixed slope of 1 (F22). For channels with reach and frequency data, `ec` and `slope` carry LogNormal(0.7, 0.4) priors chosen together so the prior optimal frequency has a mean of 2.1 and a 90% interval of 1.0 to 4.4 (F23). When the KPI is not revenue and revenue per KPI is unknown, one ROI prior is shared so the paid-media share of the KPI has a prior mean of 40% and a standard deviation of 20% (F23).
+**Google states `[M]`.** Priors are given for each parameter and the default joint prior treats them as independent (F21). The page prints the defaults: Normal(0, 5) for knot values, geo effects and control coefficients; HalfNormal for the media coefficient, η, ξ and σ; Uniform(0, 1) for α; a truncated normal for `ec` with a mean "near one"; a fixed slope of 1 (F22). For channels with reach and frequency data, `ec` has a LogNormal(0.7, 0.4) prior shifted up by 1 and `slope` a LogNormal(0.7, 0.4) prior, chosen together so the prior optimal frequency has a mean of 2.1 and a 90% interval of 1.0 to 4.4 (F23). When the KPI is not revenue and revenue per KPI is unknown, one ROI prior is shared so the paid-media share of the KPI has a prior mean of 40% and a standard deviation of 20% (F23).
 
 **ROI as the parameter `[M]`.** Meridian can be re-parameterised so that a channel's ROI, marginal ROI or contribution is itself a parameter with a prior. ROI is the channel's incremental outcome, summed over geos and periods, divided by its spend; the contribution prior differs only by dividing by the total observed outcome; mROI is the effect of a 1% spend increase divided by 1% of spend. Putting the same prior on every channel's ROI treats channels equally, and a common mROI prior also regularises the budget shifts the optimiser recommends (F24). The default for paid media is a ROI prior of LogNormal(0.2, 0.9) (F21). Setting a prior on ROI induces a prior on β that is no longer independent of α, slope and `ec`, but any prior on ROI can be used (F24).
 
@@ -393,12 +393,13 @@ Inputs: illustrative input, not a benchmark. One geo, 12 periods of steady media
 | Posterior predictive p-value (on the total outcome) | 0.05 or more | none | below 0.05 | Whether the data look like a draw from the model |
 | R-squared | above 0 | 0 or below | none | Fit for comparison; REVIEW often means an informative prior is in conflict with the data |
 | Prior-posterior shift of ROI (bootstrap, 0.05 level) | all channels shift | any channel with no shift | none | Whether the data taught the model anything for that channel |
+| ROI consistency (posterior mean ROI against the 1st to 99th percentile of its custom prior) | all channels inside | any channel outside | none | Whether the posterior sits in the extreme tail of what you believed |
 
-`[M]` for every threshold in the table (F37, F38). Google adds that fit measures are for comparison, that the best fit is not always the best causal model (organic growth that rises with spend can be fitted and wrongly credited to the ads), and that when a channel's posterior equals its prior the data were weak or the prior strong, in which case merging low-spend channels is the first remedy (F37, F38).
+`[M]` for every threshold in the table (F37, F38, F55). The table lists the six checks Google runs on these pages; the prior-posterior shift and ROI-consistency checks run only when ROI priors are used (and ROI consistency only for custom priors) and are skipped otherwise (F55). Google calls an R-hat below 1.2 a guide, "not a strict threshold" (F55). Google adds that fit measures are for comparison, that the best fit is not always the best causal model (organic growth that rises with spend can be fitted and wrongly credited to the ads), and that when a channel's posterior equals its prior the data were weak or the prior strong, in which case Google says the best remedy is often to merge a low-signal channel with a related one, and, failing that, to keep it with a reasonable prior rather than drop it (F54) `[M]`.
 
 **What to ask of each output `[I]`.** ROI: is it near what your experiments showed? The interval: how wide is it relative to the ROI? mROI against ROI: is the channel saturating? The baseline: is it plausible, and is it ever negative? The prior-posterior shift: where the posterior sits on the prior, the answer is the prior.
 
-Sources: F35, F36, F37, F38.
+Sources: F35, F36, F37, F38, F54, F55.
 
 ### 4.10 Budget optimisation
 
@@ -408,7 +409,7 @@ Sources: F35, F36, F37, F38.
 - A budget b_i for a channel scales its historical media units by b_i / c_i, in every period including the lag window before the start. The objective is the **posterior mean of the expected outcome** over the MCMC draws. The outcome includes lagged effects from media before the window starts and excludes lagged effects beyond its end.
 - A **fixed-budget** scenario maximises the expected outcome for a given total. A **flexible** scenario lets the total vary, subject to either a target ROI on the total or a minimum marginal ROI on every channel.
 - Channel bounds are written as the non-optimised spend times a lower bound between 0 and 1, up to the same times an upper bound above 1.
-- In a fixed-budget scenario the optimised ROI is at least the current ROI.
+- Google's interpretation page says that, in general, the optimised ROI will always be at least as high as the current ROI (F34).
 
 The documentation's outputs are a scenario summary, the change in spend per channel, the optimised allocation, the incremental outcome by channel, response curves marking current and optimised spend, and, for reach-and-frequency channels, an optimal frequency plot (F34). Optimal frequency does not depend on the budget allocation in Meridian's specification (F34).
 
@@ -424,17 +425,17 @@ Inputs: illustrative input, not a benchmark. Channel A spends 20 a period and B 
 | Current | 240 | 120 | 787.8 | 2.188 | 0.912 | 1.218 |
 | Best fixed-budget split | 217 | 143 | 791.2 | 2.198 | 1.012 | 1.006 |
 
-- The total of 360 is held fixed and each channel stays between 0.5 and 2.0 times its current spend (F33; the bounds are ours). The optimised outcome is at least the current one, as the documentation says it must be (F33) `[I]`.
+- The total of 360 is held fixed and each channel stays between 0.5 and 2.0 times its current spend (F33; the bounds are ours). The optimised outcome is at least the current one here because the current split is inside the search `[I]`; Google says that, in general, the optimised ROI is at least the current ROI (F34).
 - Where no bound binds, the best split has equal mROI across channels: otherwise a unit moved from the lower to the higher would add outcome `[I]`. Here A's bounds are 120 to 480 and B's 60 to 240, the optimum A = 217 sits inside both, and mROI A is 1.012 against B 1.006 `[I]`.
 - Flexible scenario with a minimum mROI of 1.0 on every channel (our threshold): the largest spend meeting it is A 219.6 and B 143.8, a total of 363.3 against 360, with an outcome of 794.6. A flexible plan can ask for more or less money than you have `[I]` (F33).
-- Averaging the outcome over the draws is not the same as using the average draw: at current spend the mean over draws is 787.8 and the outcome from the mean draw is 795.5, because the curve is not a straight line in ec `[I]`.
+- Averaging the outcome over the draws is not the same as using the average draw: at current spend the mean over draws is 787.8 and the outcome from the mean draw is 795.5. Two things differ between them: beta and ec rise together across these draws (big effects come with late saturation), and the curve is not straight in ec. With beta held at its mean and only ec varying the figure would be 802.9, above the mean-draw figure, so the bend of the curve alone pushes the average up and the co-movement of beta and ec pulls it down `[I]`.
 <!-- /example:optimiser -->
 
 Sources: F32, F33, F34.
 
 ### 4.11 Two options: reach and frequency, and paid search
 
-**Reach and frequency `[M]`.** For any channel with reach and frequency data, Meridian can model the channel from them instead of one media metric: Hill is applied to average frequency, the result is weighted by reach and then adstocked, which allows an S shape in frequency and so an optimal frequency above one (F39). Reach and frequency must be at the same geo and time granularity as the KPI, and the MMM Data Platform supplies them for YouTube (F39). The default priors on `ec` and `slope` are set so the prior optimal frequency is about 2.1 (F23).
+**Reach and frequency `[M]`.** For any channel with reach and frequency data, Meridian can model the channel from them instead of one media metric: Hill is applied to average frequency, the result is weighted by reach and then adstocked, which allows an S shape in frequency; our reading is that the best average reach for cost can then be above one `[I]` (F39). Reach and frequency must be at the same geo and time granularity as the KPI, and the MMM Data Platform supplies them for YouTube (F39). The default priors on `ec` and `slope` are set so the prior optimal frequency is about 2.1 (F23).
 
 **Paid search `[M]`.** Google Query Volume is often a confounder between paid search and sales: demand drives both queries and ad volume, and not controlling for it can overstate paid search. Meridian takes it as a control variable, scaled by geo population, with brand and generic searches as separate channels and separate query controls; the page says there is no consistent view on whether clicks or impressions are the better media unit (F40).
 
@@ -511,4 +512,4 @@ Fact numbers resolve through [`../research/source-maps/maths-meridian-mmm.json`]
 - Gelman, Carlin, Stern, Dunson, Vehtari and Rubin, *Bayesian Data Analysis*, 3rd edition (CRC Press, 2013), sections 2.4 and 2.5, read from the authors' electronic edition.
 - Meta's counterpart page on Robyn, linked above, for the comparison in section 5.4 only.
 
-Sources: F1–F53 (F49–F53 are reused from the G-08 and G-09 fact lists).
+Sources: F1–F55 (F49–F53 are reused from the G-08 and G-09 fact lists).

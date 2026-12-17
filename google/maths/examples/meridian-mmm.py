@@ -491,15 +491,21 @@ def ex_optimiser():
         beta, ec = mean_draw[ch]
         return beta * sum(hill_adstock(x, "geometric", alpha, L, ec, 1.0))
     cur_md = outcome_meandraw("A", hist["A"]) + outcome_meandraw("B", hist["B"])
+    # beta held at its mean while ec still varies across the draws: isolates the bend of the curve in ec
+    def outcome_betamean(ch, b):
+        x = [v * b / hist[ch] for v in flight[ch]]
+        bm = sum(bt for bt, _ in draws[ch]) / len(draws[ch])
+        return sum(bm * sum(hill_adstock(x, "geometric", alpha, L, ec, 1.0)) for _, ec in draws[ch]) / len(draws[ch])
+    cur_bm = outcome_betamean("A", hist["A"]) + outcome_betamean("B", hist["B"])
     return "\n".join([
         f"Inputs: illustrative input, not a benchmark. Channel A spends {f(flight['A'][0], 0)} a period and B {f(flight['B'][0], 0)} for {T} periods; each has three posterior draws of (beta, ec): A {draws['A']} and B {draws['B']}. Slope 1, geometric decay 0.5 and max lag {L}. Each channel's flighting is kept and scaled by b ÷ historical budget, and the objective is the mean of the expected outcome over the draws, as the documentation describes (F32). We search whole-number splits; this is not Meridian's optimiser.",
         "",
         table(["Plan", "Spend A", "Spend B", "Expected outcome (mean over draws)", "Outcome per unit spent", "mROI A", "mROI B"], rows),
         "",
-        f"- The total of {f(total, 0)} is held fixed and each channel stays between {f(lb, 1)} and {f(ub, 1)} times its current spend (F33; the bounds are ours). The optimised outcome is at least the current one, as the documentation says it must be (F33) `[I]`.",
+        f"- The total of {f(total, 0)} is held fixed and each channel stays between {f(lb, 1)} and {f(ub, 1)} times its current spend (F33; the bounds are ours). The optimised outcome is at least the current one here because the current split is inside the search `[I]`; Google says that, in general, the optimised ROI is at least the current ROI (F34).",
         f"- Where no bound binds, the best split has equal mROI across channels: otherwise a unit moved from the lower to the higher would add outcome `[I]`. Here A's bounds are {f(hist['A'] * lb, 0)} to {f(hist['A'] * ub, 0)} and B's {f(hist['B'] * lb, 0)} to {f(hist['B'] * ub, 0)}, the optimum A = {f(best[1], 0)} sits inside both, and mROI A is {f(mroi('A', best[1]), 3)} against B {f(mroi('B', best[2]), 3)} `[I]`.",
         f"- Flexible scenario with a minimum mROI of {f(thr, 1)} on every channel (our threshold): the largest spend meeting it is A {f(caps['A'], 1)} and B {f(caps['B'], 1)}, a total of {f(flex_total, 1)} against {f(total, 0)}, with an outcome of {f(flex_out, 1)}. A flexible plan can ask for more or less money than you have `[I]` (F33).",
-        f"- Averaging the outcome over the draws is not the same as using the average draw: at current spend the mean over draws is {f(cur, 1)} and the outcome from the mean draw is {f(cur_md, 1)}, because the curve is not a straight line in ec `[I]`.",
+        f"- Averaging the outcome over the draws is not the same as using the average draw: at current spend the mean over draws is {f(cur, 1)} and the outcome from the mean draw is {f(cur_md, 1)}. Two things differ between them: beta and ec rise together across these draws (big effects come with late saturation), and the curve is not straight in ec. With beta held at its mean and only ec varying the figure would be {f(cur_bm, 1)}, above the mean-draw figure, so the bend of the curve alone pushes the average up and the co-movement of beta and ec pulls it down `[I]`.",
     ])
 
 
@@ -525,6 +531,10 @@ def selfcheck():
             bad.append(f"{name}: got {got:.6g}, want {want:.6g}")
     for kind, a in (("geometric", 0.5), ("binomial", 0.25), ("binomial", 0.5), ("binomial", 0.75)):
         close(f"{kind} {a} weights positive", min(decay_weights(kind, a, 8)), 0.0 if kind == "binomial" and False else min(decay_weights(kind, a, 8)), 0)
+    _t = ex_optimiser()
+    for _n in ("787.8", "795.5", "802.9"):
+        if _n not in _t:
+            bad.append(f"optimiser example no longer shows {_n}")
     close("binomial alpha 0.5 is linear", decay_weights("binomial", 0.5, 8)[4], 1 - 4 / 9, 1e-12)
     close("geometric weight at lag 3", decay_weights("geometric", 0.5, 8)[3], 0.125, 1e-12)
     close("steady series stays at its level", adstock([100.0] * 12, "geometric", 0.5, 8)[-1], 100.0, 1e-9)

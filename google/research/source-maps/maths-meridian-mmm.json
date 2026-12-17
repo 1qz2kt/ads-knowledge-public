@@ -316,5 +316,17 @@
   "url": "https://github.com/google/meridian-geox",
   "tier": "E",
   "src": "engineering"
+ },
+ "F54": {
+  "fid": "g10-20261217-49",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/health-checks",
+  "tier": "M",
+  "src": "official"
+ },
+ "F55": {
+  "fid": "g10-20261217-50",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/health-checks",
+  "tier": "M",
+  "src": "official"
  }
 }
