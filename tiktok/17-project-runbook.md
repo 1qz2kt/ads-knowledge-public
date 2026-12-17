@@ -1,6 +1,6 @@
 # 17 — Running a full project: decision trees, campaign structure and runbook
 
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (one section pointer updated and one summary node marked as such, see the changelog)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (one section pointer updated and one summary node marked as such; the 2027 API dates and the deduplication rule restated from TikTok's developer pages, see the changelog)
 
 **Where this sits:** This module comes after [12 — Playbooks](12-playbooks.md). Module 12 gives the procedure for single moments (readiness, launch, the first 14 days, the weekly review, testing, scaling); this module answers what comes before and around them: which objective, which optimization event, which goal and which structure suit a given business, and how to run the whole project for six months without surprises. It rests on the other modules: every rule names its reason, the evidence tag of that reason and the sub-section that explains it, and the Sources line under each part lists the facts behind it.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [10 — Measurement](10-measurement.md), [11 — Diagnostics](11-diagnostics.md), [12 — Playbooks](12-playbooks.md), and the objective modules [07 — Catalog and commerce](07-catalog-commerce.md), [08 — Leads and messaging](08-leads.md) and [09 — App promotion](09-app.md).
@@ -166,7 +166,7 @@ The modules contradict each other on two points here, and we chose as follows. O
 
 Sources: F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79
 
-**0.7 What do the modules say about the future of manual (legacy) campaign flows?** One change is dated, and it concerns the API. TikTok's developer page, as read on 6 December 2026, says that from 1 January 2027 the APIs stop creating and copying legacy manual campaigns for the Sales, App Promotion and Lead Generation objectives, Search campaigns excluded; creating ad groups, standard ads and Smart Creative ads under them stops too, and such requests return an error [M] (F80) (why: [15-sources-changelog, 2](15-sources-changelog.md)). The page names the upgraded Smart+ endpoints as the replacement [M]. It lists create and copy endpoints only, so it does not say that existing campaigns stop running or can no longer be edited, and no module reports an end date for manual campaigns in Ads Manager [I]. If your own tool or an agency platform creates or copies manual campaigns through the API, move it before that date [I].
+**0.7 What do the modules say about the future of manual (legacy) campaign flows?** One change is dated, and it concerns the API. TikTok's developer page, read on 17 December 2026, says that from 1 January 2027 five API endpoints (/campaign/create/, /campaign/copy/task/create/, /adgroup/create/, /ad/create/ and /ad/aco/create/) stop creating or copying non-Search legacy manual campaigns for the Sales, App Promotion and Lead Generation objectives; creating ad groups, standard ads and Smart Creative ads under them stops too, and such requests return an error [M] (F682 to F687) (why: [15-sources-changelog, 2](15-sources-changelog.md)). The page names the upgraded Smart+ endpoints as the replacement [M]. It lists create and copy endpoints only, so it does not say that existing campaigns stop running or can no longer be edited, and it gives no end date for manual campaigns in Ads Manager [M] (F682 to F687). If your own tool or an agency platform creates or copies manual campaigns through the API, move it before that date [I].
 
 Apart from that date, what the modules report is a pattern in which specific older flows are retired while the automated flow takes their place:
 
@@ -183,7 +183,7 @@ From the pattern, and only as our own reading [I]: a retired flow stops being cr
 
 **Decisions.** Shop: **upgraded Smart+ Web with the catalog on**. Cleaning company: **Smart+ Lead Generation with an Instant Form**. Fitness app: **Smart+ App on Android; on iOS a Smart+ App campaign with the iOS dedicated toggle if the account is eligible for real-time reporting, otherwise a manual dedicated campaign** [I] (why: [03-campaign-structure, 2.2](03-campaign-structure.md), [09-app, 2.7](09-app.md)). All three are the main campaign; no manual campaign is needed yet.
 
-Sources: F4, F59, F67, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97
+Sources: F4, F59, F67, F682, F683, F684, F685, F686, F687, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97
 
 **Revisit this tree if…** the cost per event rises by 50% or more for two weeks (rerun 0.4); the budget changes by 30% or more; an event you did not have becomes available (for example VBO after 20 purchases with value in 7 days); a split test of Smart+ against a manual setup shows a difference larger than its stated significance (10 and 12 explain how to read it: [10-measurement, 2.7](10-measurement.md)); the account gains or loses the upgraded experience; a platform notice retires a flow named in 0.7.
 
@@ -198,14 +198,14 @@ Tree S has ten nodes, S1 to S10, plus a separate branch (S-Shop) for sellers who
 | Condition | Choice | Why |
 |---|---|---|
 | Only the Pixel, or only the Events API | Use both: choose "TikTok Pixel + Events API" | [M] Sending from browser and server maximizes the events sent; Smart+ Web needs both (why: [02-signals, 2.2 and 2.6](02-signals.md), [12-playbooks, 2.1](12-playbooks.md)) |
-| Both channels send the same event | Send the same `event_id` (for example the order number) from both | [M] TikTok records the first copy (F103). Its guide for the Adobe Events API extension says a copy arriving within 5 minutes is merged into the first, adding data the first lacked, and a later copy within 48 hours is dropped (F104). We assume the same applies to other setups [I]. TikTok's pages read differently on the first 5 minutes: the main deduplication page describes only the after-5-minutes case, as merged or deduplicated (F106) [M] (why: [02-signals, 2.7](02-signals.md)) |
+| Both channels send the same event | Send the same `event_id` (for example the order number) from both | [M] TikTok's developer page says that events with the same event source, event name and `event_id` are kept as the first copy, that later copies arriving within 48 hours of the first are dropped, and that a copy arriving within 5 minutes is merged into the first where it can, for example adding an email the first lacked (F694, F695). Its guide for the Adobe Events API extension says the same (F104). The help-centre deduplication page words the window differently: it says events are merged or deduplicated when they arrive after 5 minutes and within 48 hours (F106); we follow the developer page, which states both cases [I] (why: [02-signals, 2.7](02-signals.md)) |
 | The purchase event has no value or currency | Send a number above 0 and a valid currency code | [M] Value-Based Optimization and ROAS need them (why: [02-signals, 2.12](02-signals.md), [04-bidding-budget, 2.3](04-bidding-budget.md)) |
 | Events built only with Event Builder | Check which parameters arrive; for a catalog, rebuild with custom code, the Events API or the partner integration | [M] TikTok's pages disagree: the catalog match-rate page (marked last updated February 2025) says Event Builder events send no parameters (F679), while the Event Builder page (April 2025) says it sets value, currency, content ID and content type without code (F680); matching needs those parameters (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md)). We treat the catalog warning as the safer reading [I] |
 | A shop-platform integration exists | Use the standard integration at the Enhanced or Maximum data-sharing level, with Advanced Matching on | [M] Those levels add the Events API and Advanced Matching (why: [02-signals, 2.7](02-signals.md)) |
 
 **Decision (shop):** **Pixel and Events API through the e-commerce platform's standard integration; `event_id` is the order number; Complete Payment carries value and currency; Advanced Matching on; install 14 days before launch.** The 14 days are our choice [I]: match rates are computed from events of the last 7 days ([07-catalog-commerce, 2.4](07-catalog-commerce.md)), and organic traffic gives the account an event history before any money is spent.
 
-Sources: F34, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F679, F680
+Sources: F34, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F679, F680, F694, F695
 
 **S2 Where does the sale happen?**
 
@@ -323,9 +323,11 @@ Sources: F102, F107, F128, F170, F171, F172, F173, F174, F175, F176, F177, F178,
 | SS4 | ROI target and budget? | Recommended ROI = historical non-LIVE GMV ÷ historical ad cost; recommended budget = 2 × historical non-LIVE GMV ÷ ROI target. New shop or product: Max Delivery for the first 3 to 5 days | [M] (why: [07-catalog-commerce, 2.9](07-catalog-commerce.md), [03-campaign-structure, 2.10](03-campaign-structure.md)) |
 | SS5 | What is read and protected? | Judge by ROI achievement; do not compare with Video or Product Shopping Ads; ROI protection needs more than 20 orders a day and no manual target raises | [M] (why: [12-playbooks, 2.3](12-playbooks.md)) |
 
+**API dates for GMV Max.** Only for a tool or script that calls TikTok's API [M] (F688 to F693): from 15 January 2027 campaign-level customized posts end for GMV Max, so a tool must stop sending `custom_anchor_video_list` with GMV Max campaigns and use shop-level customized posts instead (F688 to F691); from 28 February 2027 the legacy `/campaign/status/update/` endpoint no longer enables, disables or deletes GMV Max campaigns, so a tool must use `/campaign/gmv_max/status/update/` (F692, F693). Nothing in Ads Manager is changed by these two dates as far as the page says [I]. Check any such tool before those dates [I].
+
 Worked example [I]: last period non-LIVE GMV 9,600 (120 orders × 80), ad cost 2,400. Recommended ROI = 9,600 ÷ 2,400 = 4.0; recommended budget = 2 × 9,600 ÷ 4.0 = 4,800 for the same period. Break-even ROI on the 45% margin is 1 ÷ 0.45 = 2.22 before Shop fees, which the modules do not give, so a target of 4.0 has headroom. At 120 orders in 30 days the shop has 4 orders a day, far below the 20 that ROI protection needs, so it would not be eligible.
 
-Sources: F83, F122, F183, F184, F185, F186, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197
+Sources: F83, F122, F183, F184, F185, F186, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F688, F689, F690, F691, F692, F693
 
 **Revisit Tree S if…** catalog match rate falls below 90% for 7 days; purchases fall below 50 a week for two weeks (rerun node 0.4); cost per purchase stays above USD 36 for 14 days; average order value moves by 25% or more (reconsider the Value goal); the store counts fewer orders than Ads Manager by more than the usual gap (the incident playbook for double counting is in 2.9); the shop opens a TikTok Shop; or the platform changes a flow named in 0.7.
 
@@ -1534,6 +1536,16 @@ Each line is something the trees and projects had to decide without the platform
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading behind the replacement and its source (F numbers are resolved in `research/source-maps/17-project-runbook.json`).
+
+### 2026-12-17: 2027 API dates and the deduplication rule from TikTok's developer pages (T-03, part 2)
+
+**Statements replaced**
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.1, node 0.7 | The 1 January 2027 API change rests on the developer page as read on 6 December 2026 | The same change, restated from the page read on 17 December 2026; it lists create and copy endpoints only and gives no end date for Ads Manager | [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3), read 2026-12-17; F682 to F687 |
+| 2.2, branch S-Shop | No dated GMV Max API change | Added: 15 January 2027 (campaign-level customized posts end; use shop-level posts) and 28 February 2027 (the legacy status-update endpoint stops handling GMV Max; use the GMV Max one), for tools that call the API | the same page; F688 to F693 |
+| 2.2, node S1 | The 5-minute and 48-hour rule is TikTok's statement for the Adobe extension guide, and using it for other setups is our assumption | TikTok's developer page states the rule generally: the first copy is kept, later copies within 48 hours are dropped, and a copy within 5 minutes is merged where it can be. The assumption wording is removed; the help-centre page that words the window differently is still named | [deduplication developer page](https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3), read 2026-12-17; F694, F695 |
 
 ### 2026-12-17: section pointer updated
 

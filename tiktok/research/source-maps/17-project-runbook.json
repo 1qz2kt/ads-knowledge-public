@@ -4093,5 +4093,89 @@
   "url": "https://ads.tiktok.com/resources/help/article/about-daily-budgets?lang=en",
   "tier": "M",
   "src": "official"
+ },
+ "F682": {
+  "fid": "t02-20261217-001",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F683": {
+  "fid": "t02-20261217-002",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F684": {
+  "fid": "t02-20261217-003",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F685": {
+  "fid": "t02-20261217-004",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F686": {
+  "fid": "t02-20261217-005",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F687": {
+  "fid": "t02-20261217-006",
+  "url": "https://business-api.tiktok.com/portal/docs/about-the-guide/v2.0",
+  "tier": "M",
+  "src": "official"
+ },
+ "F688": {
+  "fid": "t02-20261217-007",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F689": {
+  "fid": "t02-20261217-008",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F690": {
+  "fid": "t02-20261217-009",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F691": {
+  "fid": "t02-20261217-010",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F692": {
+  "fid": "t02-20261217-011",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F693": {
+  "fid": "t02-20261217-012",
+  "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F694": {
+  "fid": "t02-20261217-072",
+  "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F695": {
+  "fid": "t02-20261217-073",
+  "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
+  "tier": "M",
+  "src": "official"
  }
 }

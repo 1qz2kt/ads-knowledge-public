@@ -4,8 +4,8 @@ Generated from [17-project-runbook](../17-project-runbook.md) section 2 by `.git
 
 | Tree | What it decides | Module section | Nodes | Facts cited | Start at |
 |---|---|---|---|---|---|
-| [0](tree-0.yaml) | Tree 0: which objective or campaign type, which optimization event | 2.1 | 7 | 98 | 0.1 |
-| [S](tree-s.yaml) | Tree S: Sales | 2.2 | 10 + 1 branch | 112 | S1 |
+| [0](tree-0.yaml) | Tree 0: which objective or campaign type, which optimization event | 2.1 | 7 | 103 | 0.1 |
+| [S](tree-s.yaml) | Tree S: Sales | 2.2 | 10 + 1 branch | 120 | S1 |
 | [L](tree-l.yaml) | Tree L: Leads | 2.3 | 10 | 109 | L1 |
 | [A](tree-a.yaml) | Tree A: App promotion | 2.4 | 10 | 83 | A1 |
 | [M](tree-m.yaml) | Calls and messages as the conversion | 2.5 | 5 | 37 | M1 |
