@@ -1,6 +1,6 @@
 # 12 — Playbooks
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (deduplication field and window corrected from TikTok's developer page; 3 statements that said something was not known corrected from platform pages on 2026-12-05)
 
 **Where this sits:** This module is where the earlier modules turn into action. Each recipe combines the mechanics of delivery, signals, structure, bidding, audiences, creative, commerce, leads and apps into an ordered list of steps.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -98,7 +98,7 @@ What the platform says, as of December 2026:
 - Shopify and Salesforce Commerce Cloud are among the platforms with a supported integration; the Salesforce setup can create or link your TikTok For Business account, Ads Manager and Business Center, install the Pixel and Events API, and sync your catalog [M].
 - The Events API access token (a secret key that proves requests come from you) is found in the Settings tab of the pixel, at the bottom under Events API [M].
 
-[**Event deduplication**](14-glossary.md#event-deduplication) is the step that stops one real purchase being counted twice when both the browser and the server report it. If both channels send the same event and nothing links them, TikTok sees two purchases where one happened, so reported conversions, cost per result and the signal the system learns from are all distorted [I]. TikTok recommends using Pixel and Events API together with deduplication for web conversions [M]. Setting up both needs extra time to configure deduplication [M]. Deduplication is not needed when the Pixel and the Events API send different events with no overlap [M].
+[**Event deduplication**](14-glossary.md#event-deduplication) is the step that stops one real purchase being counted twice when both the browser and the server report it. If both channels send the same event and nothing links them, TikTok sees two purchases where one happened, so reported conversions, cost per result and the signal the system learns from are all distorted [I]. TikTok recommends using Pixel and Events API together with deduplication for web conversions [M]. Setting up both needs extra time to configure deduplication [M]. Deduplication is not needed when the Pixel and the Events API send different events with no overlap [M]. The field that links the two copies is the `event_id`: send the same value from the browser and the server for the same action, with the same event name and event source ID [M]. TikTok's developer page says the first copy received is kept, a later copy within 48 hours is discarded, and a copy arriving within 5 minutes is merged into the first (the Help Center page words the window differently; why: [02-signals, 2.7](02-signals.md)) [M].
 
 [**Advanced Matching**](14-glossary.md#advanced-matching) means sending customer details (such as a hashed email) with an event so TikTok can match the event to a TikTok user more often. TikTok recommends both manual and automatic Advanced Matching, for the Pixel and the Events API [M]. First-party cookies can be passed through a dual Pixel and Events API setup to improve matching [M]. The Enhanced data-sharing level uses the Pixel, the Events API and Advanced Matching [M].
 
@@ -106,7 +106,7 @@ Decision this drives: choose "Pixel + Events API", plan the deduplication work, 
 
 Common mistake: switching on both channels for the same events with no deduplication [I].
 
-Sources: F3, F4, F6, F7, F8, F9, F12, F13, F14, F15, F16, F17, F18, F21, F23, F29, F31, F33, F35, F37, F40, F41, F42
+Sources: F3, F4, F6, F7, F8, F9, F12, F13, F14, F15, F16, F17, F18, F21, F23, F29, F31, F33, F35, F37, F40, F41, F42, F408, F409, F410, F411, F412
 
 #### Step 4: Catalog readiness
 
@@ -558,7 +558,7 @@ Sources: F284, F405, F406, F407
 ## 5. What is not known
 
 - The spend threshold at which business verification becomes mandatory is not stated on the pages consulted.
-- How event deduplication is configured (which field links a browser event to its server twin) is not described; only the need for it.
+- Event deduplication is configured by sending the same `event_id` from the Pixel and the Events API (section 2.7 of module 02). TikTok's Help Center page and developer page word the 5-minute window differently; the developer page covers the first 5 minutes [M] ([source](https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3)).
 - No target catalog match rate is stated.
 - The Smart+ Web bid recommendations for Target CPA and Minimum ROAS are referred to but not given.
 - The screens for linking a Shop in Seller Center to an ad account and creating a GMV Max campaign are not described; neither is what the Growth Investment tiers mean in numbers, or a first-review window for GMV Max.
