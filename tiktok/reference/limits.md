@@ -35,7 +35,7 @@ The numbers TikTok sets, in one place: minimums, maximums, thresholds, file and 
 | [Leads, calls and messaging](#leads-calls-and-messaging) | 46 |
 | [App campaigns](#app-campaigns) | 27 |
 | [Policy and review](#policy-and-review) | 213 |
-| [Accounts, access and API limits](#accounts-access-and-api-limits) | 151 |
+| [Accounts, access and API limits](#accounts-access-and-api-limits) | 150 |
 
 ## Learning period and start-up thresholds
 
@@ -44,10 +44,10 @@ The numbers TikTok sets, in one place: minimums, maximums, thresholds, file and 
 | Ad spend recorded every day before starting, minimum | 9 days | Custom Event Optimization; spend from any campaign in the account counts | 2026-12-05 | F1, F2 |
 | Attributed custom events required, minimum | 10 events | Custom Event Optimization, selected custom event | 2026-12-05 | F3 |
 | Attribution window for custom event count | 9 days | Custom Event Optimization, selected custom event | 2026-12-05 | F3 |
-| Budget or bid increase per adjustment, recommended maximum | 20% | Budget and bid changes; TikTok pages give different caps. **Pages disagree**; this figure: TikTok page `best-practices-for-gross-revenue-optimization-for-tiktok-sho` | 2026-12-05 | F4–F6 |
-| Budget or bid increase per adjustment, recommended maximum | 30% | Budget and bid changes; TikTok pages give different caps. **Pages disagree**; this figure: TikTok page `best-practices-for-max-delivery-optimization, best-practices` | 2026-12-05 | F7–F11 |
+| Budget or bid increase per adjustment, recommended maximum | 20% | Budget and bid changes; TikTok pages give different caps. **Pages disagree**; this figure: TikTok page `best-practices-for-gross-revenue-optimization-for-tiktok-shop-ads, best-practices-value-based-optimization-for-tiktok-mini-games-ads, tiktok-works-does-attention-on-tiktok-translate-to-business-impact` | 2026-12-05 | F4–F6 |
+| Budget or bid increase per adjustment, recommended maximum | 30% | Budget and bid changes; TikTok pages give different caps. **Pages disagree**; this figure: TikTok page `best-practices-for-max-delivery-optimization, best-practices-for-video-shopping-ads-with-tiktok-shop, budget, campaign-budget-optimization, considerations-for-product-shopping-ads` | 2026-12-05 | F7–F11 |
 | Budget or bid increase per adjustment, recommended maximum | 40% | Budget and bid changes; TikTok pages give different caps. **Pages disagree**; this figure: TikTok page `budget` | 2026-12-05 | F12 |
-| Budget or bid increase per adjustment, recommended maximum | 50% | Budget and bid changes; TikTok pages give different caps. **Pages disagree**; this figure: TikTok page `available-bid-strategies-for-app-event-optimization, best-pr` | 2026-12-05 | F13, F14 |
+| Budget or bid increase per adjustment, recommended maximum | 50% | Budget and bid changes; TikTok pages give different caps. **Pages disagree**; this figure: TikTok page `available-bid-strategies-for-app-event-optimization, best-practices-for-smart-lead-generation-campaigns` | 2026-12-05 | F13, F14 |
 | Campaign adjustment limit during first days of SKAN campaign | 7 days | SKAN deep conversion campaigns with Pangle placement | 2026-12-05 | F15 |
 | Campaign budget multiple of average CPA to exit learning | 40 times average CPA | Live shopping ads campaigns | 2026-12-05 | F16 |
 | Campaign conversions to wait after each adjustment | 20 conversions | Web Value-Based Optimization campaigns | 2026-12-05 | F17 |
@@ -82,7 +82,7 @@ The numbers TikTok sets, in one place: minimums, maximums, thresholds, file and 
 | Learning phase conversion events, upper figure | 50 conversion events | Smart+ App campaigns | 2026-12-05 | F45 |
 | Learning phase length, minimum | 7 days | Smart+ App campaigns | 2026-12-05 | F45, F46 |
 | Learning phase length, minimum | 7 days | Value-Based Optimization app campaigns | 2026-12-05 | F47 |
-| Maximum bid change during Learning Phase | 10% | App event optimization bid strategies | 2026-12-05 | F48 |
+| Bid change during Learning Phase, recommended maximum | 10% | App event optimization bid strategies | 2026-12-05 | F48 |
 | Minimum run length for Video Shopping Ads | 7 days | Video Shopping Ads with TikTok Shop; use a daily budget | 2026-12-05 | F49 |
 | Outperforming criterion: CPA comparison window | 7 days | Smart+ campaigns, CPA lower than 7-day average for the same location and optimisation event | 2026-12-05 | F50 |
 | Outperforming criterion: minimum conversions | 10 conversions | Smart+ campaigns, conversions over the past 28 days | 2026-12-05 | F51 |
@@ -151,7 +151,7 @@ Sources: F1–F67
 | Billing Sharing cancellation response window | 7 days | Billing Sharing requests; withdrawn and must be resent if not answered | 2026-12-05 | F114, F115 |
 | Billing Sharing future start date, maximum lead | 1 month | Billing Sharing set to a valid future date | 2026-12-05 | F116 |
 | Branded Mission payout finalization time | 14 days | Branded Mission payouts, roughly, after the Mission completes | 2026-12-05 | F117 |
-| Budget change per adjustment after learning phase, maximum | 30% | Campaign budget after the learning phase. **Pages disagree**; this figure: TikTok page `budget` | 2026-12-05 | F9 |
+| Budget change per adjustment after learning phase, maximum | 30% | Campaign budget after the learning phase; same figure as the 30% row near the top of the budget group. Pages disagree with the next row | 2026-12-05 | F9 |
 | Budget change per adjustment after learning phase, maximum | 50% | Campaign budget after the learning phase. **Pages disagree**; this figure: TikTok page `budget-best-practices` | 2026-12-05 | F118 |
 | Budget consumption ceiling before raising budgets | 80% | Product GMV Max, keep budget consumption below this | 2026-12-05 | F119 |
 | Budget for first use of Video Shopping Ads on a product, multiple of target CPA | 50 times target CPA | Video Shopping Ads, ad group budget for a product's first use | 2026-12-05 | F120 |
@@ -615,8 +615,8 @@ Sources: F1–F67
 | Verification charge refund window | 15 days | Payment method verification charge | 2026-12-05 | F334 |
 | Wait before new CBO adjustments | three | Campaign budget optimization; alternatively wait for 50 conversions | 2026-12-05 | F201 |
 | Wait before retrying a blocked transaction, minimum | 24 hours | Payments blocked from another transaction | 2026-12-05 | F426 |
-| Window to dispute a payment | 30 days | Promote payment disputes, raised via ticket in app order history | 2026-12-05 | F427 |
-| Window to dispute a payment | 7 days | Promote payment disputes | 2026-12-05 | F428 |
+| Window to dispute a payment | 30 days | Promote payment disputes, raised via ticket in app order history. **One page gives two figures**; the page itself says the figures conflict | 2026-12-05 | F427 |
+| Window to dispute a payment | 7 days | Promote payment disputes. **One page gives two figures**; the page itself says the figures conflict | 2026-12-05 | F428 |
 | Window to reach minimum spend for ad credits | 30 days | New merchants using HubSpot, Zapier, Klaviyo or Shopify to qualify for ad credits | 2026-12-05 | F429, F430 |
 | Withholding tax rate on TikTok advertising fees | 0% | Indonesia advertising fees from TikTok Pte. Ltd.; Article 26 exemption under Singapore-Indonesia treaty | 2026-12-05 | F431 |
 | Withholding tax slip deadline after payment | 30 days | Indonesia; or when reported on tax returns | 2026-12-05 | F432 |
@@ -781,7 +781,7 @@ Sources: F5, F7–F13, F68–F432
 | Maximum bid price, VND | 300,000 / 1,200,000 / 1,200,000 / 15,000,000 / 300,000 / 15,000,000 VND | Bid price for CPC / CPM / CPV / OCPC / GD / OCPM billing events, in that order (Vietnamese Dong) | 2026-12-17 | F495 |
 | Maximum bid price, ZAR | 300 / 1,200 / 1,200 / 15,000 / 300 / 15,000 ZAR | Bid price for CPC / CPM / CPV / OCPC / GD / OCPM billing events, in that order (South African Rand) | 2026-12-17 | F496 |
 | Maximum budget or bid change per adjustment | 20% | Campaigns after first 3 days, one change at a time (TikTok Works and GRO guidance) | 2026-12-05 | F4, F6 |
-| Maximum intraday bid increase, multiple of bid at start of day | 5 times bid | Auction ad groups; bid raised during the day | 2026-12-05 | F539 |
+| Intraday bid increase, recommended maximum, multiple of bid at start of day | 5 times bid | Auction ad groups; bid raised during the day | 2026-12-05 | F539 |
 | Maximum start time earlier than now | 12 hours | Schedule start time in /adgroup/create/, UTC+0 | 2026-12-17 | F529 |
 | Minimum ROAS bid, share of 7-day account ROAS | 80% | Value-Based Optimization Minimum ROAS bid | 2026-12-05 | F540 |
 | Minimum wait between targeting, bid or budget changes | 2 days | Targeting, bid or budget changes; GRO campaigns allow at most one change every 2 days | 2026-12-05 | F6, F541 |
@@ -1081,7 +1081,7 @@ Sources: F437, F582–F704
 | Cover images for video ads, required count | 1 cover image | Video ads with TT_USER or BC_AUTH_TT identity; cover matches video aspect ratio | 2026-12-17 | F816 |
 | Creative assets at setup, minimum | 6 creative assets | Smart+ Web campaigns | 2026-12-05 | F817 |
 | Creative assets at setup, range | 4 to 6 creative assets | Smart+ App campaigns when creating | 2026-12-05 | F818 |
-| Creatives added at once, maximum | 10 creatives | Smart lead generation campaigns | 2026-12-05 | F819 |
+| Creatives added at once, recommended maximum | 10 creatives | Smart lead generation campaigns | 2026-12-05 | F819 |
 | Creatives from one video, Quick Optimization | 12 creatives | Quick Optimization, one video asset | 2026-12-05 | F820 |
 | Creatives per ad, maximum | 50 creatives | Smart+ asset groups and upgraded Smart+ ad groups | 2026-12-05 | F821, F822 |
 | Creatives per campaign, minimum | 10 creatives | Growth Max Mini Games and Mini Drama campaigns | 2026-12-05 | F708, F709 |
@@ -1090,13 +1090,13 @@ Sources: F437, F582–F704
 | Creatives received at once or weekly, maximum | 30 creatives | Creator content at scale | 2026-12-05 | F826 |
 | Creator edit requests after platform review, maximum | 5 edit requests | TikTok One creator marketing projects | 2026-12-05 | F827 |
 | CTA background color appears after this time | 2 seconds | Reservation and Reach and Frequency in-feed video ads; CTA content is persistent | 2026-12-05 | F828 |
-| CTA background color appears after this time | 4, 5, 6 or 7 seconds | Auction oCPM ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-co` | 2026-12-05 | F829 |
-| CTA background color appears after this time | 4 to 8 seconds | Auction Cost per View ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-co` | 2026-12-05 | F830 |
+| CTA background color appears after this time | 4, 5, 6 or 7 seconds | Auction oCPM ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-color` | 2026-12-05 | F829 |
+| CTA background color appears after this time | 4 to 8 seconds | Auction Cost per View ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-color` | 2026-12-05 | F830 |
 | CTA background color appears after this time | 5 seconds | Reservation and Reach and Frequency TopView ads | 2026-12-05 | F831 |
 | CTA background color appears after this time | 5 seconds | Auction CPM and CPC ad groups; CTA content is persistent | 2026-12-05 | F832 |
 | CTA content appears after this time | 3 seconds | Reservation and Reach and Frequency TopView ads | 2026-12-05 | F831 |
-| CTA content appears after this time | 3, 4 or 5 seconds | Auction oCPM ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-co` | 2026-12-05 | F829 |
-| CTA content appears after this time | 5 or 6 seconds | Auction Cost per View ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-co` | 2026-12-05 | F830 |
+| CTA content appears after this time | 3, 4 or 5 seconds | Auction oCPM ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-color` | 2026-12-05 | F829 |
+| CTA content appears after this time | 5 or 6 seconds | Auction Cost per View ad groups. **Similar rows give different figures**; this figure: TikTok page `available-timing-of-call-to-action-content-and-background-color` | 2026-12-05 | F830 |
 | Custom app description length | 1 to 49 characters | Download Card custom app description | 2026-12-05 | F833 |
 | Custom label cutoff, Primary position | 24 characters | Streaming ads custom labels in Primary position | 2026-12-05 | F834 |
 | Custom label cutoff, Secondary position | 22 characters | Streaming ads custom labels in Secondary position | 2026-12-05 | F834 |
@@ -1193,8 +1193,8 @@ Sources: F437, F582–F704
 | Maximum auto disclaimer types, automotive carousel inventory ads | 1 disclaimer type | Automotive carousel ads for inventory, auto_disclaimer_types | 2026-12-17 | F902 |
 | Maximum campaign name length | 512 characters | Campaign names in /campaign/create/ and Ads Manager, no emoji | 2026-12-17 | F903, F904 |
 | Maximum creatives per asset group | 50 creatives | Smart+ asset groups | 2026-12-05 | F905 |
-| Maximum images in a carousel | 20 images | Carousel ads. **One page gives two figures** (`specifications-for-carousel-ads`) | 2026-12-05 | F906 |
-| Maximum images in a carousel | 35 images | Carousel ads. **One page gives two figures** (`specifications-for-carousel-ads`) | 2026-12-05 | F907 |
+| Maximum images shown in a carousel | 20 images | Carousel ads. **One page gives two figures** (`specifications-for-carousel-ads`) | 2026-12-05 | F906 |
+| Images needed in a carousel ad, maximum | 35 images | Carousel ads; the page says a carousel needs between 2 and 35 images | 2026-12-05 | F907 |
 | Maximum images in a carousel ad | 35 images | Carousel ads in Ads Manager and standard API carousel ads (CAROUSEL_ADS) | 2026-12-17 | F803, F908 |
 | Maximum images in an Instant Page carousel | 10 images | Instant Page carousel | 2026-12-05 | F909 |
 | Maximum images when randomization is on | 10 images | Quick Effect with randomization on;  applies to the alpha stage | 2026-12-05 | F910–F912 |
@@ -1248,7 +1248,7 @@ Sources: F437, F582–F704
 | Product images in VSA Carousel | 2 to 20 images | Video Shopping Ads carousel | 2026-12-05 | F950 |
 | Product information selling point length | 0 to 25 characters | Product information in ad format variations | 2026-12-05 | F951 |
 | Product main image candidates | 1 to 10 images | Product information in ad format variations | 2026-12-05 | F952 |
-| Profile image size, key element must stay centred | 66px by 66px pixels | Profile image in in-feed ads; key element must not be cropped | 2026-12-05 | F953 |
+| Profile image size, key element must stay centred | 66px by 66px | Profile image in in-feed ads; key element must not be cropped | 2026-12-05 | F953 |
 | Profile photo centre safe area | 66px*66px pixels | TopView profile photo key element in centre so it is not cropped. **Similar rows give different figures**; this figure: TikTok page `tiktok-reservation-topview` | 2026-12-05 | F954 |
 | Profile photo centre safe area | 66x66 pixels | Profile photo key part kept in centre so it is not cropped. **Similar rows give different figures**; this figure: TikTok page `tiktok-reservation-in-feed-ads-reach-frequency` | 2026-12-05 | F955 |
 | Profile photo file size maximum | 50 KB | Profile photos for reservation in-feed and TopView ads | 2026-12-05 | F721, F956 |
@@ -1304,7 +1304,7 @@ Sources: F437, F582–F704
 | Recommended proposition introduction, within first | 3 seconds | Recommended for ads (creative best practice) | 2026-12-05 | F1002 |
 | Recommended Quick Effect beta image aspect ratio | 1:1 | Quick Effect beta thumbnail and image files | 2026-12-05 | F915 |
 | Recommended Quick Effect beta image resolution | 720x720 pixels | Quick Effect beta thumbnail and image files | 2026-12-05 | F915 |
-| Recommended ratio and minimum size, horizontal non-Spark ads | 16:9, 960*540 pixels | TikTok in-feed horizontal non-Spark ads | 2026-12-05 | F1003 |
+| Ratio and minimum size, horizontal non-Spark ads | 16:9, 960*540 pixels | TikTok in-feed horizontal non-Spark ads | 2026-12-05 | F1003 |
 | Recommended ratio and minimum size, multi-link ad images | 1:1, 750 x 750 pixels | Multi-link ad images | 2026-12-05 | F1004 |
 | Recommended ratio and minimum size, square non-Spark ads | 1:1, 640*640 pixels | TikTok in-feed square non-Spark ads | 2026-12-05 | F1005 |
 | Recommended ratio and minimum size, vertical non-Spark ads | 9:16, 540*960 pixels | TikTok in-feed vertical non-Spark ads | 2026-12-05 | F1006 |
@@ -1469,10 +1469,10 @@ Sources: F71, F295, F575, F705–F1106
 | Conversion attribution wait | 7 days | IAA tROAS bid protection compensation timing | 2026-12-05 | F1141 |
 | Cookie expiry after last set or use | 13 months | TikTok Pixel cookies in a browser | 2026-12-05 | F1142 |
 | Cookie-based deduplication window | 5 minutes | Cookie-based deduplication using pixel code, event and _ttp only | 2026-12-17 | F1143 |
-| Core metrics selectable in Summary maximum | 4 metrics | Summary in view report; Cost is included by default. **Similar rows give different figures**; this figure: TikTok page `about-summary-in-view-report` | 2026-12-05 | F1144 |
+| Core metrics selectable in Summary maximum | 4 metrics | Summary in view report; Cost is included by default | 2026-12-05 | F1144 |
 | CRM events needed before funnel is created, minimum | 30 CRM events | Automatic CRM funnel creation in Events Manager | 2026-12-05 | F1145 |
-| Currency code standard for currency parameter | ISO 4127 | Currency code fields in TikTok parameters and catalog price fields. **Pages disagree**; this figure: TikTok page `about-parameters` | 2026-12-05 | F1146 |
-| Currency code standard for currency parameter | ISO 4217 | Currency code fields in TikTok parameters and catalog price fields. **Pages disagree**; this figure: TikTok page `available-catalog-fields-for-travel-ads` | 2026-12-05 | F1147, F1148 |
+| Currency code standard, as one TikTok page writes it | ISO 4127 | Currency code fields in TikTok parameters. The page text reads "must be an ISO 4127 code"; this looks like a typo for ISO 4217 (next row) | 2026-12-05 | F1146 |
+| Currency code standard for currency parameter, ISO 4217 | ISO 4217 | Currency code fields in TikTok parameters and catalog price fields; the standard is ISO 4217 | 2026-12-05 | F1147, F1148 |
 | Custom event name length, maximum | 50 characters | Custom events | 2026-12-05 | F1149 |
 | Custom events before Events Manager table paginates | 100 events | Events Manager Events table and Overview tab; paginates above this count | 2026-12-05 | F1150, F1151 |
 | Custom metric description length, maximum | 180 characters | Custom metrics in TikTok Ads reporting; description is optional | 2026-12-05 | F1152 |
@@ -1500,7 +1500,7 @@ Sources: F71, F295, F575, F705–F1106
 | Engaged session minimum time on page, more than | 10 seconds | Web sessions; or a move to a secondary page | 2026-12-05 | F1176 |
 | Engaged view 15-second metric watch threshold | 15 seconds | Basic report engaged_view_15s metric | 2026-12-17 | F1177 |
 | Engaged view metric watch threshold | 6 seconds | Basic report engaged_view metric | 2026-12-17 | F1177 |
-| Engaged view watch time, minimum | at least 6 seconds | Engaged view-through attribution (EVTA). **Pages disagree**; this figure: TikTok page `about-engaged-view-through-attribution, how-to-view-engaged-` | 2026-12-05 | F1178, F1179 |
+| Engaged view watch time, minimum | at least 6 seconds | Engaged view-through attribution (EVTA). **Pages disagree**; this figure: TikTok page `about-engaged-view-through-attribution, how-to-view-engaged-view-through-attribution-evta-conversions` | 2026-12-05 | F1178, F1179 |
 | Engaged view watch time, minimum | more than six seconds | Engaged view-through attribution (EVTA). **Pages disagree**; this figure: TikTok page `about-self-attribution-transition` | 2026-12-05 | F1180 |
 | Engaged view-through attribution window options | 1, 7 days | App campaigns | 2026-12-05 | F1181 |
 | Engaged view-through minimum watch time for credit | 6 seconds | Engaged view-through attribution on video ads; shorter videos need full duration | 2026-12-17 | F1178, F1179, F1182 |
@@ -1554,7 +1554,7 @@ Sources: F71, F295, F575, F705–F1106
 | MMM paid data history length | 4 years | Media mix modeling, paid data including Pangle | 2026-12-05 | F1237 |
 | MMP click-through lookback window range | 1 to 30 days | Most mobile measurement partners (MMPs) | 2026-12-05 | F1238 |
 | MMP view-through conversion window range | 1 to 24 hours | Most mobile measurement partners (MMPs), view-through. **Pages disagree**; this figure: TikTok page `about-view-through-attribution-vta` | 2026-12-05 | F1239 |
-| MMP view-through conversion window range | 1 to 48 hours | Most mobile measurement partners (MMPs), view-through. **Pages disagree**; this figure: TikTok page `about-reporting-discrepancies-between-tiktok-ads-manager-and` | 2026-12-05 | F1238 |
+| MMP view-through conversion window range | 1 to 48 hours | Most mobile measurement partners (MMPs), view-through. **Pages disagree**; this figure: TikTok page `about-reporting-discrepancies-between-tiktok-ads-manager-and-mmps` | 2026-12-05 | F1238 |
 | Net Cost (Delayed) report delay, maximum | 11 hours | Net Cost (Delayed) metric; report shows 0 until populated | 2026-12-05 | F1240–F1242 |
 | New ad group click-through window options after SAN move | 1, 7 days | New ad groups after moving to Self-Attributing Network | 2026-12-05 | F1243 |
 | New ad group engaged view-through window options after SAN move | 1, 7 days | New ad groups after moving to Self-Attributing Network | 2026-12-05 | F1243 |
@@ -1601,8 +1601,8 @@ Sources: F71, F295, F575, F705–F1106
 | Shop visitor inactivity period counted | 90 days | Attribution shop visitor metric; visitors who saw ads within 28 days. **One page gives two figures** (`attribution`) | 2026-12-05 | F1123 |
 | SKAN 0-2 day window reporting release time | 4 days | SKAN 4.0 campaigns on the 0 to 2 day window; only postback 1 shown | 2026-12-05 | F1279 |
 | SKAN 3.0 postback delay for iOS 14 dedicated campaigns, maximum | 72 hours | iOS 14 or later dedicated campaigns | 2026-12-05 | F1280 |
-| SKAN 4.0 attribution window | 35 days | Campaigns on SKAN 4.0. **Similar rows give different figures**; this figure: TikTok page `how-to-transition-to-skan-4-0` | 2026-12-05 | F1281 |
-| SKAN 4.0 attribution windows | 0 to 2, 3 to 7, 8 to 35 days | SKAN 4.0 app campaigns. **Similar rows give different figures**; this figure: TikTok page `about-automated-rules-attribution-settings-for-skan-4-app-ca` | 2026-12-05 | F1282, F1283 |
+| SKAN 4.0 attribution window | 35 days | Campaigns on SKAN 4.0 | 2026-12-05 | F1281 |
+| SKAN 4.0 attribution windows | 0 to 2, 3 to 7, 8 to 35 days | SKAN 4.0 app campaigns | 2026-12-05 | F1282, F1283 |
 | SKAN 4.0 default window used by automated rules | 0 to 2 days | SKAN 4.0 app campaigns turned off by automated rules with no window chosen | 2026-12-05 | F1284–F1286 |
 | SKAN 4.0 fine-grained conversion value size | 6 bits | SKAN 4.0 conversion value; 64 combinations | 2026-12-05 | F1287 |
 | SKAN 4.0 maximum postback delay from install, postback 1 | 4 days | SKAN 4.0 in-app event postbacks | 2026-12-05 | F1288 |
@@ -1631,7 +1631,7 @@ Sources: F71, F295, F575, F705–F1106
 | Split test schedule, minimum for a useful sample | 7 days | Split tests in Ads Manager | 2026-12-17 | F1304–F1307 |
 | Standard web attribution window, post-click, no Advanced Matching | 1 day | Web campaigns without Advanced Matching, post-click | 2026-12-05 | F1308 |
 | Status update delay after TikTok receives event data, maximum | 2 hours | Data connection and optimization event statuses | 2026-12-05 | F1309 |
-| Summary core metrics selectable, maximum | 4 core metrics | View Report Summary; Spend always included. **Similar rows give different figures**; this figure: TikTok page `how-to-use-view-report-in-tiktok-ads-manager` | 2026-12-05 | F1310 |
+| Summary core metrics selectable, maximum | 4 core metrics | View Report Summary; Spend always included | 2026-12-05 | F1310 |
 | Summary date range length | 3 to 30 days | Summary in view report date range | 2026-12-05 | F1311 |
 | Summary report date range | 3 to 30 days | View Report Summary tab at campaign level | 2026-12-05 | F1312, F1313 |
 | Synchronous report date range, daily dimension | 30 days | Reporting API v2.0 synchronous reports with stat_time_day | 2026-12-17 | F1314 |
@@ -1646,7 +1646,7 @@ Sources: F71, F295, F575, F705–F1106
 | utm_source coverage, recommended level | 100% | Google Analytics identification of TikTok ad traffic | 2026-12-05 | F1322 |
 | View attribution window | 1 day | VSA and PSA shop-level reporting; Tokopedia Product Shopping Ads | 2026-12-05 | F1136, F1137 |
 | View-through window offered by MMPs, maximum | 24 hours | Mobile measurement partners (MMPs) view-through attribution window. **Pages disagree**; this figure: TikTok page `about-view-through-attribution-vta` | 2026-12-05 | F1239 |
-| View-through window offered by MMPs, maximum | 48 hours | Mobile measurement partners (MMPs) view-through attribution window. **Pages disagree**; this figure: TikTok page `about-reporting-discrepancies-between-tiktok-ads-manager-and` | 2026-12-05 | F1238 |
+| View-through window offered by MMPs, maximum | 48 hours | Mobile measurement partners (MMPs) view-through attribution window. **Pages disagree**; this figure: TikTok page `about-reporting-discrepancies-between-tiktok-ads-manager-and-mmps` | 2026-12-05 | F1238 |
 | Wait after postback window, mode 1 | 4 days | IOS14_CAMPAIGN created as DISABLE, postback_window_mode POSTBACK_WINDOW_MODE1 (first postback) | 2026-12-17 | F1258 |
 | Wait after postback window, mode 2 | 13 days | IOS14_CAMPAIGN created as DISABLE, postback_window_mode POSTBACK_WINDOW_MODE2 | 2026-12-17 | F1258 |
 | Wait after postback window, mode 3 | 41 days | IOS14_CAMPAIGN created as DISABLE, postback_window_mode POSTBACK_WINDOW_MODE3 | 2026-12-17 | F1258 |
@@ -1669,7 +1669,7 @@ Sources: F1107–F1329
 | Additional image links per destination or product, maximum | 10 image links | Travel destinations and catalog products, comma separated or image URLs | 2026-12-05 | F1330, F1331 |
 | Additional image links per flight, maximum | 20 image links | Travel flights, comma separated | 2026-12-05 | F1332 |
 | Additional videos or images per catalog creative, maximum | 30 videos or images | Smart+ Catalog campaigns | 2026-12-05 | F1333 |
-| Affiliate commission rate after GMV grows | 5 or 1% | TikTok Shop affiliate commission as TikTok Shop GMV grows | 2026-12-05 | F1334 |
+| Affiliate commission rate to lower to as GMV grows, recommended | 5% or 1% | TikTok Shop affiliate commission: start at 10% with no benchmarks, then lower as GMV grows | 2026-12-05 | F1334 |
 | Affiliate commission rate range set by seller | 1 to 80% | Affiliate commissions in Seller Center: open, target collaborations and Shop Ads | 2026-12-05 | F1335–F1337 |
 | Affiliate cost estimate lookback window | 14 days | Affiliate cost estimate, average commission rate of selected products | 2026-12-05 | F1338 |
 | Agency GMV Max authorization lead time, S-level promotions | 2 days | Agency GMV Max authorization before S-level promotions | 2026-12-05 | F1339 |
@@ -1695,9 +1695,9 @@ Sources: F1107–F1329
 | Catalog product image link accepted file types | .jpeg or .png | Catalog product image links | 2026-12-05 | F1365 |
 | Catalog product image minimum size | 500 x 500 pixels | Catalog product images | 2026-12-05 | F1366 |
 | Catalog product-volume change that can indicate misconfiguration | 20% | Catalog match rate after replacing catalog or large product-volume changes | 2026-12-05 | F1367 |
-| Catalog update and delete endpoints rate limit, Basic level (QPS / QPM / QPD) | 2 / 120 / 172,800 | /catalog/product/update/ and /catalog/product/delete/ | 2026-12-17 | F1368 |
+| Catalog update and delete endpoints rate limit by level (QPS / QPM / QPD) | Basic 2 / 120 / 172,800; Advanced 2 / 120 / 172,800; Premium 5 / 300 / 432,000; Ultimate 5 / 300 / 432,000 | /catalog/product/update/ and /catalog/product/delete/. Partial list: only some endpoints are recorded; the rate-limits page has more. | 2026-12-17 | F1368 |
 | Catalog update time after triggered event, maximum | 15 minutes | Pixel Upload catalog updates | 2026-12-05 | F1369 |
-| Catalog upload endpoints rate limit, Basic level (QPS / QPM / QPD) | 5 / 300 / 432,000 | /catalog/product/file/ and /catalog/product/upload/ | 2026-12-17 | F1370 |
+| Catalog upload endpoints rate limit by level (QPS / QPM / QPD) | Basic 5 / 300 / 432,000; Advanced 5 / 300 / 432,000; Premium 10 / 600 / 864,000; Ultimate 10 / 600 / 864,000 | /catalog/product/file/ and /catalog/product/upload/. Partial list: only some endpoints are recorded; the rate-limits page has more. | 2026-12-17 | F1370 |
 | Catalogs managed per user, maximum | 100 catalogs | Each Business Center user managing catalogs | 2026-12-05 | F1347 |
 | Catalogs per Business Center, maximum | 2,000 catalogs | Business Centers managing catalogs | 2026-12-05 | F1371 |
 | Creative upload window before each Key LIVE event day | 7 days | Key LIVE benefits | 2026-12-05 | F1372 |
@@ -1767,9 +1767,9 @@ Sources: F1107–F1329
 | Product sync time, Amazon Buy with Prime or Multi-Channel Fulfillment | 24 to 48 hours | Amazon Buy with Prime and Multi-Channel Fulfillment product sync | 2026-12-05 | F1439, F1440 |
 | Product title length, maximum | 150 characters | Catalog products | 2026-12-05 | F1434 |
 | Products chosen with Specific products, maximum | 20 products | Catalog ads with Specific products: app sales, website conversions, Smart+ app | 2026-12-05 | F1441–F1443 |
-| Products chosen with Specific products, maximum | 300 products | Product Shopping Ads in the Seller Center app. **Similar rows give different figures**; this figure: TikTok page `how-to-create-product-shopping-ads-in-the-seller-center-app` | 2026-12-05 | F1444 |
+| Products chosen with Specific products, maximum | 300 products | Product Shopping Ads in the Seller Center app | 2026-12-05 | F1444 |
 | Products chosen with Specific products, maximum | 300 products | Product Shopping Ads on Tokopedia placement | 2026-12-05 | F304 |
-| Products chosen with Specific products, maximum | 50 products | Product Shopping Ads, Specific products from your shop (not Seller Center app or Tokopedia). **Similar rows give different figures**; this figure: TikTok page `how-to-create-product-shopping-ads` | 2026-12-05 | F1445 |
+| Products chosen with Specific products, maximum | 50 products | Product Shopping Ads, Specific products from your shop (not Seller Center app or Tokopedia) | 2026-12-05 | F1445 |
 | Products in broad product sets, recommended | 100+ products | Streaming ads product sets | 2026-12-05 | F1446 |
 | Products in stock, approved and activated, minimum | 4 products | Smart+ Catalog app prospecting and website and app campaigns | 2026-12-05 | F1447, F1448 |
 | Products needed to launch TikTok Shopping, minimum | 1 product | TikTok Ecwid store setup | 2026-12-05 | F1449 |
@@ -1787,7 +1787,7 @@ Sources: F1107–F1329
 | Products used for automatic commission optimization | 30% of products | Open collaboration automatic commission, based on top products | 2026-12-05 | F1461 |
 | Promotion days turned on before event, lead time | 3 to 5 days | Promotion days for GMV Max | 2026-12-05 | F1462 |
 | Promotional offers per ad, maximum | 35 promotional offers | Smart Traffic ads | 2026-12-05 | F1463 |
-| Recommended budget relative to historical non-LIVE GMV | 2× times historical non-LIVE GMV | Product GMV Max campaigns | 2026-12-05 | F1464 |
+| Recommended budget relative to historical non-LIVE GMV | 2× historical non-LIVE GMV | Product GMV Max campaigns | 2026-12-05 | F1464 |
 | Recommended creative exploration videos per round | 50 to 70 videos | LIVE GMV Max campaigns | 2026-12-05 | F1465 |
 | Recommended custom label length | 20 characters | Travel destination and hotel custom_label fields | 2026-12-05 | F1466, F1467 |
 | Recommended daily livestream hours, minimum | 8 hours per day | LIVE GMV Max; more than 8 hours recommended for larger single-session GMV increase | 2026-12-05 | F1468 |
@@ -1810,8 +1810,8 @@ Sources: F1107–F1329
 | Shop Ads commission rate allowed range | 1 to 80% | Shop Ads commission rates set for products in Seller Center | 2026-12-05 | F1481 |
 | Specific products in a Smart+ Catalog campaign, maximum | 20 products | Smart+ Catalog campaigns | 2026-12-05 | F1482 |
 | Starting affiliate commission rate with no benchmarks | 10% | TikTok Shop affiliate commission, before benchmarks exist | 2026-12-05 | F1334 |
-| Streaming genres per title, maximum | 2 genres | Streaming catalog titles, comma separated | 2026-12-05 | F1483 |
-| Streaming genres per title, maximum | 5 genres | Streaming catalog titles, per the genres statement on the same page | 2026-12-05 | F1484 |
+| Streaming genres per title, maximum | 2 genres | Streaming catalog titles, comma separated. **One page gives two figures**; the page itself says the figures conflict | 2026-12-05 | F1483 |
+| Streaming genres per title, maximum | 5 genres | Streaming catalog titles, per the genres statement on the same page. **One page gives two figures**; the page itself says the figures conflict | 2026-12-05 | F1484 |
 | Streaming title name length, recommended for Media Card | 35 characters | Streaming title names shown on Media Card | 2026-12-05 | F1485 |
 | Streaming title name length, recommended maximum | 150 characters | Streaming catalog title names | 2026-12-05 | F1485 |
 | Synced products needed for a Storefront, minimum | 1 product | TikTok Storefront | 2026-12-05 | F1471 |
@@ -1894,7 +1894,7 @@ Sources: F1515–F1560
 
 | Limit | Value | Applies to | Checked | Source |
 |---|---|---|---|---|
-| Ad groups per dedicated iOS 14.5+ campaign, maximum | 5 ad groups | Dedicated iOS 14.5+ campaigns per iOS app. **Similar rows give different figures**; this figure: TikTok page `about-campaign-objectives-for-ios-14-5, bidding-optimization` | 2026-12-05 | F1561, F1562 |
+| Ad groups per dedicated iOS 14.5+ campaign, maximum | 5 ad groups | Dedicated iOS 14.5+ campaigns per iOS app | 2026-12-05 | F1561, F1562 |
 | Ad groups per iOS dedicated campaign, maximum | 5 ad groups | Multi-ad group feature in iOS 14+ dedicated campaigns, per campaign | 2026-12-05 | F1563, F1564 |
 | Ad revenue postback configured, minimum | 1 postback | Value-Based Optimization app, needed to unlock D7 VBO | 2026-12-05 | F1565 |
 | Ad revenue postbacks needed to unlock IAA D7 VBO | 1 postback | IAA D7 VBO, postbacks with value and currency parameters | 2026-12-05 | F1566 |
@@ -1909,8 +1909,8 @@ Sources: F1515–F1560
 | Daily impressions to qualify, Mini Games, minimum | 300 impressions | Smart+ bid protection for Mini Games | 2026-12-05 | F1575 |
 | Daily purchases to qualify, Mini Dramas, minimum | 1 purchase | Smart+ bid protection for Mini Dramas, in-app purchase (IAP) | 2026-12-05 | F1574 |
 | Days of recent IAA event callbacks for SDK binding | 7 days | TikTok SDK binding for IAA D7 campaigns | 2026-12-05 | F1572 |
-| Dedicated iOS 14.5+ campaign quota per app, maximum | 11 campaigns | Dedicated iOS 14.5+ campaigns per iOS app (App Installs and Catalog Sales). **One page gives two figures** (`about-campaign-objectives-for-ios-14-5`) | 2026-12-05 | F1576 |
-| Dedicated iOS 14.5+ campaign quota per app, maximum | 15 campaigns | Dedicated iOS 14.5+ campaigns per iOS app (App Installs and Catalog Sales). **One page gives two figures** (`about-campaign-objectives-for-ios-14-5, bidding-optimization`) | 2026-12-05 | F1561, F1562 |
+| Dedicated iOS 14.5+ campaign quota per app, maximum | 11 campaigns | Dedicated iOS 14.5+ campaigns per iOS app (App Installs and Catalog Sales). **One page gives two figures** (`about-campaign-objectives-for-ios-14-5`). Three figures appear across these rows (11, 15 and 30 campaigns); read all four rows | 2026-12-05 | F1576 |
+| Dedicated iOS 14.5+ campaign quota per app, maximum | 15 campaigns | Dedicated iOS 14.5+ campaigns per iOS app (App Installs and Catalog Sales). **One page gives two figures** (`about-campaign-objectives-for-ios-14-5, bidding-optimization-considerations-ios14`). Three figures appear across these rows (11, 15 and 30 campaigns); read all four rows | 2026-12-05 | F1561, F1562 |
 | Lookback window for IAP VBO purchase event | 365 days | App VBO for in-app purchases, on TikTok or TikTok Ad Network | 2026-12-05 | F1577 |
 | Maximum active ad groups, iOS 14 Dedicated Campaign | 2 ad groups | iOS 14 Dedicated Campaigns; ad groups must set ios14_targeting to IOS14_PLUS | 2026-12-17 | F1578 |
 | Maximum app_config entries, WEB_AND_APP sales | 2 apps | WEB_AND_APP sales ad groups; an Android app, an iOS app, or one of each | 2026-12-17 | F1579 |
@@ -2148,8 +2148,7 @@ Sources: F1587–F1815
 
 | Limit | Value | Applies to | Checked | Source |
 |---|---|---|---|---|
-| /ad/create/ rate limit, Basic level (QPS / QPM / QPD) | 5 / 150 / 86,400 | Basic-level developer apps | 2026-12-17 | F1816 |
-| /ad/create/ rate limit, Ultimate level (QPS / QPM / QPD) | 15 / 300 / 86,400 | Ultimate-level developer apps | 2026-12-17 | F1816 |
+| /ad/create/ rate limit by level (QPS / QPM / QPD) | Basic 5 / 150 / 86,400; Advanced 10 / 200 / 86,400; Premium 10 / 300 / 86,400; Ultimate 15 / 300 / 86,400 | Developer apps at each level. Partial list: only some endpoints are recorded; the rate-limits page has more. | 2026-12-17 | F1816 |
 | Account Optimization Score range | 0 to 100% | Account Optimization Score for ad accounts | 2026-12-05 | F1817 |
 | Account review completion time, most reviews | 24 hours | Ad account approval; ads run only after approval | 2026-12-05 | F1818, F1819 |
 | Account review dispute ticket window | 3 working days | Disagreement with account review decision; ticket under TikTok Business Support | 2026-12-05 | F1820 |
@@ -2158,7 +2157,7 @@ Sources: F1587–F1815
 | Ad export maximum rows per export | 999 rows | Ad export troubleshooting; limit each export | 2026-12-05 | F1823 |
 | Ad group drafts per drafted campaign maximum | 1 ad group draft | Drafted campaign in draft mode | 2026-12-05 | F1824 |
 | Ad group drafts per published campaign maximum | 20 ad group drafts | Published campaign in draft mode | 2026-12-05 | F1825 |
-| Ad groups per iOS 14.5+ dedicated campaign, maximum | 1 ad group | iOS 14.5+ dedicated campaigns. **Similar rows give different figures**; this figure: TikTok page `how-to-copy-an-ad-group-from-an-ios-14-5-dedicated-campaign` | 2026-12-05 | F1826 |
+| Ad groups per iOS 14.5+ dedicated campaign, maximum | 1 ad group | iOS 14.5+ dedicated campaigns | 2026-12-05 | F1826 |
 | Ad link browsing history retention | 30 days | TikTok in-app browser ad link history | 2026-12-05 | F1827 |
 | Admins per Business Center, maximum | 20 admins | Single Business Center account | 2026-12-05 | F1828 |
 | Ads created from one TikTok account, maximum | 2,000 ads | Posts of one TikTok account used across owned and other authorized Identities | 2026-12-05 | F1829, F1830 |
@@ -2174,7 +2173,7 @@ Sources: F1587–F1815
 | API QPD limit reset time | 00:00:00 UTC+0 | Daily query limits for developer apps | 2026-12-17 | F1838 |
 | Async report task creation rate limit | 1 queries per second per app | Async report endpoint, Ad Reports only | 2026-12-17 | F1839 |
 | Async report task creations per ad account per hour | 500 task creations per hour | Async report task creation for the token's user | 2026-12-17 | F1839 |
-| Asynchronous report creation rate limit (QPS / QPM / QPD) | 2 / 60 / 4,500 | /report/task/create/ with POST; same at every level | 2026-12-17 | F1840 |
+| Asynchronous report creation rate limit (QPS / QPM / QPD) | 2 / 60 / 4,500 | /report/task/create/ with POST; same at every level. Partial list: only some endpoints are recorded; the rate-limits page has more | 2026-12-17 | F1840 |
 | Automated rule check interval | 30 minutes | Automated rules check at most every 30 minutes | 2026-12-05 | F1841 |
 | Base quota of active ad groups | 1,000 active ad groups | Ad accounts at Tier 3 (monthly spend of $150,000 or more). **Similar rows give different figures**; this figure: TikTok page `ad-account-limits` | 2026-12-05 | F1842 |
 | Base quota of active ad groups | 200 active ad groups | Ad accounts at Tier 2 (monthly spend $1,500 to under $150,000). **Similar rows give different figures**; this figure: TikTok page `ad-account-limits` | 2026-12-05 | F1843 |
@@ -2198,7 +2197,7 @@ Sources: F1587–F1815
 | Classic tier creative requests per week, maximum | 50 creatives per week | TikTok One Creator Content at Scale, Classic tier | 2026-12-05 | F1859 |
 | Continuous automated rule check interval | 30 minutes | Automated rules with Continuously schedule | 2026-12-05 | F1860 |
 | Copies of a non-dedicated ad group to a dedicated campaign, maximum | 1 copy | iOS 14.5+ dedicated campaigns | 2026-12-05 | F1861 |
-| Creative endpoints rate limit, Basic level (QPS / QPM / QPD) | 1 / 30 / 5,000 | /creative/quick_optimization/create/, /creative/smart_video/create/ and /video_template/task/create/ | 2026-12-17 | F1862 |
+| Creative endpoints rate limit by level (QPS / QPM / QPD) | Basic 1 / 30 / 5,000; Advanced 2 / 60 / 10,000; Premium 3 / 180 / 15,000; Ultimate 3 / 180 / 15,000 | /creative/quick_optimization/create/, /creative/smart_video/create/ and /video_template/task/create/. Partial list: only some endpoints are recorded; the rate-limits page has more. | 2026-12-17 | F1862 |
 | Creator response window for TikTok One project invitation | 7 days | Creators; invitation must be accepted or rejected or it expires | 2026-12-05 | F1863 |
 | Cross-entity authorization relationships, maximum | 20 relationships | Organization Account, held at the same time | 2026-12-05 | F1864 |
 | Data Security Verification validity period | 10 days | Access to advertising data after identity verification; new code needed after expiry | 2026-12-05 | F1865, F1866 |
@@ -2210,7 +2209,7 @@ Sources: F1587–F1815
 | Enterprise tiers in hierarchy, range | 1 to 4 Enterprise tiers | Enterprise Business Center hierarchy, plus 1 Standard tier | 2026-12-05 | F1871 |
 | Essential tier creative requests per week, maximum | 10 creatives per week | TikTok One Creator Content at Scale, Essential tier | 2026-12-05 | F1872 |
 | Events API 2.0 rate limit per advertiser account or developer app | 1,000 queries per second | Events API 2.0; per advertiser account if token from Events Manager, per developer app otherwise | 2026-12-17 | F1873, F1874 |
-| Events API endpoints rate limit (QPS / QPM / QPD) | 1,000 / 600,000 / 86,400,000 | /event/track/, /app/track/, /app/batch/, /pixel/track/, /pixel/batch/, /offline/track/; same at every level | 2026-12-17 | F1875 |
+| Events API endpoints rate limit (QPS / QPM / QPD) | 1,000 / 600,000 / 86,400,000 | /event/track/, /app/track/, /app/batch/, /pixel/track/, /pixel/batch/, /offline/track/, /offline/batch/; same at every level. Partial list: only some endpoints are recorded; the rate-limits page has more | 2026-12-17 | F1875 |
 | Hours with no active campaigns before ad account can close | 72 hours | Closing an ad account in a Business Center | 2026-12-05 | F1876 |
 | Identity verification accepted file formats | JPEG, PNG, PDF or JPG | Individual identity verification documents | 2026-12-05 | F1877 |
 | Identity verification file size, maximum | 10 MB | Individual identity verification documents | 2026-12-05 | F1877 |
@@ -2219,7 +2218,7 @@ Sources: F1587–F1815
 | iOS dedicated campaigns for TikTok placement, maximum | 15 campaigns | Within the 30 iOS dedicated campaigns, those for TikTok placement | 2026-12-05 | F1880 |
 | Items per category covered by an automated rule | 500 items | Automated rules when a category has more than 500 items, most recent items only | 2026-12-05 | F1881 |
 | Linked Organization Accounts shown at login, maximum | 20 accounts | Login with member phone or email in TikTok app | 2026-12-05 | F1882 |
-| LIVE rewards balance that blocks account update | 1 USD | Converting personal or business account to Organization Account | 2026-12-05 | F1883 |
+| LIVE rewards balance that blocks account update | 1 USD or more | Converting personal or business account to Organization Account | 2026-12-05 | F1883 |
 | LIVE rewards forfeited at trial end, below threshold | 1 USD | Organization Account conversion, after trial ends | 2026-12-05 | F1884 |
 | Lookback for base ad group quota, highest monthly spend | 12 months | Every ad account's base active ad group quota | 2026-12-05 | F1885 |
 | Marketing accounts linked per shop, maximum | 4 marketing accounts | TikTok Shop linking in Seller Center | 2026-12-05 | F1886 |
@@ -2290,8 +2289,8 @@ Sources: F1587–F1815
 | TikTok One Support response time | 1-2 business days | TikTok One Support requests; target response time | 2026-12-05 | F1944 |
 | Time to accept marketing account invitation | 48 hours | Marketing account invitations to a TikTok Shop | 2026-12-05 | F1945 |
 | Times a marketing account can be linked, maximum | 10 times | Marketing account linking to a TikTok Shop | 2026-12-05 | F1946 |
-| Total iOS dedicated campaigns per iOS app, maximum | 15 campaigns | Each iOS app, all iOS dedicated campaigns in total. **Pages disagree**; this figure: TikTok page `performance-reporting-considerations-ios14-dedicated-campaig` | 2026-12-05 | F1563, F1947 |
-| Total iOS dedicated campaigns per iOS app, maximum | 30 campaigns | Each iOS app, all iOS dedicated campaigns in total. **Pages disagree**; this figure: TikTok page `about-ios-14-dedicated-campaign-quota-updates` | 2026-12-05 | F1948 |
+| Total iOS dedicated campaigns per iOS app, maximum | 15 campaigns | Each iOS app, all iOS dedicated campaigns in total. **Pages disagree**; this figure: TikTok page `performance-reporting-considerations-ios14-dedicated-campaigns`. Three figures appear across these rows (11, 15 and 30 campaigns); read all four rows | 2026-12-05 | F1563, F1947 |
+| Total iOS dedicated campaigns per iOS app, maximum | 30 campaigns | Each iOS app, all iOS dedicated campaigns in total. **Pages disagree**; this figure: TikTok page `about-ios-14-dedicated-campaign-quota-updates`. Three figures appear across these rows (11, 15 and 30 campaigns); read all four rows | 2026-12-05 | F1948 |
 | Unlink count cap for Organization Account in Seller Center | 3 times | Unlinking Organization Account in Seller Center; not allowed once already unlinked 3 times | 2026-12-05 | F1949 |
 | Verification code length | 6 digits | Account verification by email or phone | 2026-12-05 | F1950 |
 | Video Management link expiry | 3 days | Link from sales representative to open Branded Mission Video Management | 2026-12-05 | F1951 |
