@@ -669,7 +669,7 @@ Used in: [02 — Signals](02-signals.md)
 
 <a id="event-match-quality"></a>
 ### event match quality
-How well the identifiers on your events let TikTok link each event to a TikTok account. No platform page found publishes a score scale or formula. [I] *(from [02](02-signals.md))*
+How well the identifiers on your events let TikTok link each event to a TikTok account. Events Manager shows an EMQ Score, which its help page describes as a weighted average of the coverage values of all match keys; no page found gives a scale or the weights. [M] *(from [02](02-signals.md))*
 Used in: [02 — Signals](02-signals.md)
 
 <a id="events-api"></a>

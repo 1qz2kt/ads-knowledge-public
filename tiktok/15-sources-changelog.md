@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -230,7 +230,7 @@ Full list: [01, section 5](01-system-model.md#5-what-is-not-known).
 - Auto Event Setup is in beta, offered to a limited number of advertisers and being phased out [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-enable-auto-event-setup?lang=en)). If you do not see it, you may not have access.
 - Pages disagree on the recommended web setup path: Event Builder on one, custom code with the Pixel and Events API on another.
 - Pages disagree on the cookie default: first-party cookies on by default with the pixel [M] ([source](https://ads.tiktok.com/resources/help/article/using-cookies-with-tiktok-pixel?lang=en)), or first- and third-party cookies on another page.
-- No platform page publishes a formula or target for event match quality, or says how much the Events API raises conversions or ROAS. Figures you see come from vendors and videos.
+- The Events Manager help page describes the EMQ Score as a weighted average of match key coverage, but no page gives its weights, scale or a target; no platform page says how much the Events API raises conversions or ROAS. Figures you see come from vendors and videos.
 - The offline events page states two file-size limits, 50 MB and 10 MB, and no page reconciles them.
 - Allowlisting for Google Analytics campaign optimisation, and the minimum spend for a Conversion Lift Study, are not published.
 
@@ -434,6 +434,18 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
+
+### 2026-12-17: Pixel and Events API in depth, deduplication window corrected (T-10)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [02, 2.7](02-signals.md#27-deduplication-and-event-match-quality), timing table and the line under it | A Pixel and Events API pair is deduplicated "after 5 minutes and within 48 hours"; the first 5 minutes are not described | Two pages, two wordings. Help Center: merged or deduplicated later than 5 minutes and within 48 hours, nothing said about the first 5 minutes. Developer page: the first event is kept, later ones within 48 hours are discarded, one within 5 minutes is merged into the first; cookie-based deduplication is a separate 5-minute window [M]. Caveat: the Help Center page's embedded data holds a second version that says the same as the developer page, so the gap may be one of page versions. Also written down: the key (event source ID) and event_id marked recommended on one page, required on others |  `t02-20261217-072` to `-076`; `t10-20261217-040` to `-042` |
+| 02, section 5 and check-yourself answer 4 | The 5-minute case is not described | Described by the developer page; the answer now says 48 hours, with the 5-minute merge | the same facts |
+| [12, section 5](12-playbooks.md#5-what-is-not-known) and the deduplication paragraph | The field that links browser and server copies is not described | The `event_id` (with event name and event source ID); first copy kept | `t02-20261217-070`, `-072`, `-073` |
+| 02, 2.7 normalization, event match quality, section 5; glossary "event match quality" | No page gives the normalization steps or defines an event match quality score | Developer documentation gives the email and phone recipes; the Events Manager help page defines the EMQ Score as a weighted average of match key coverage, with no scale | `t10-20261217-008`, `-009`, `-043` |
+| 02, new sub-sections | not in the module | 2.6: Events API 2.0 request fields, supported events, responses and errors, from Events API 1.0 to 2.0. 2.7: matching keys, ttclid, _ttp and external ID in practice, how deduplication decides, what lowers match quality. 2.8: limited data use. Pages disagree on the `ad` object scope and on CRM event names; both views are written | `t02-20261217-020` to `-081`; `t10-20261217-001` to `-051` |
+
+Developer pages read in a browser on 2026-12-17 for this card: the web setup guide, the ttclid, _ttp and external ID guides, the limited data use guide and the web verification guide. Not read: the Events API 2.0 app setup guide and Authentication page. The Help Center pages were read by web fetch; its event match quality article was not found.
 
 ### 2026-12-17: the three 2027 API changes read from the breaking-changes page (T-03, part 2)
 

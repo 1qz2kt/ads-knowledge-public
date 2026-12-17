@@ -1,6 +1,6 @@
 # 02 — Signals
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (deduplication window corrected from TikTok's developer page; Events API 2.0 fields, matching keys, match quality and limited data use added from the developer documentation and Help Center; 6 statements that said something was not known corrected from platform pages on 2026-12-05)
 
 **Where this sits:** Module 01 shows how TikTok decides which ad to show to whom. This module covers the raw material that decision runs on: the records your website, app, shop or till send back to TikTok about what people did.
 **Read first:** [01 — How delivery works](01-system-model.md)
@@ -526,6 +526,56 @@ These platform-specific facts come from the platform's per-partner help pages an
 
 Sources: F427, F428, F434, F444, F445, F413, F435, F410, F436, F409, F437, F446, F447, F448, F440, F441, F442, F521, F756, F650
 
+#### Events API 2.0: the request, field by field
+
+Events API 2.0 is TikTok's current version. One endpoint, `/event/track/`, takes web, app, offline and CRM events, one at a time or in a batch, and replaces the six older Events API 1.0 endpoints [M]. A call is a POST to `https://business-api.tiktok.com/open_api/v1.3/event/track/` with an `Access-Token` header and the content type `application/json` [M]. The access token can be made in Events Manager, which TikTok recommends, or with your own developer app [M].
+
+| Field | Needed? | What it holds |
+|---|---|---|
+| `event_source` | Required | Where the events happened: `web` (measured by a Pixel Code), `app` (a TikTok App ID), `offline` (an Offline Event Set ID) or `crm` (a CRM Event Set ID) [M] |
+| `event_source_id` | Required | The ID that matches the source, for example the Pixel Code for web events [M] |
+| `data` | Required | The list of events. Up to 1,000 per request; a request with more is rejected whole. TikTok highly recommends sending one event at a time, as soon as your server sees it [M] |
+| `event` (in each item) | Required | A standard or custom event name for web and app events, only a standard name for offline events, and only a custom name for CRM events on the Parameters page [M]. Names are case-sensitive [M] |
+| `event_time` | Required | When it happened, as a whole-number Unix timestamp in seconds, UTC+0 [M] |
+| `event_id` | Needed in some cases | Required when web events come from both the Pixel and the Events API, or CRM events from both the Events API and a CSV upload; used in deduplication (section 2.7) [M] |
+| `user` | Matching keys | The customer details and identifiers of section 2.7 [M] |
+| `properties` | Optional | Product, order and value details. `content_ids`, `contents`, `content_type`, `currency` and `value` are needed to report ROAS or use value-based optimization; the first three are also required for Video Shopping Ads [M] |
+| `page` | Required for web events | `url` is required and should be the full URL with its parameters; `referrer` is optional [M] |
+| `app` | Required for app events | `app_id` is required (the App Store ID number on iOS, the package name on Android); `app_name` and `app_version` are optional [M] |
+| `lead` | Required for CRM events | `lead_id`, the ID TikTok gave the lead when it was exported, for example from Leads Center; `lead_event_source` may name your CRM [M] |
+| `ad` | Optional | Attribution details that a partner worked out (see below) [M] |
+| `limited_data_use` | Optional | A true-or-false flag, supported for web and app events only (section 2.8) [M] |
+
+Inside `properties`: `value` is the total order value and `price` is the price of one item, so two items sold at ten dollars each give price 10.00 and value 20.00; `value` must be a plain number with no currency sign or comma [M]. `content_type` is `product` when the content ID is a SKU ID and `product_group` when it is an item group ID [M]. `currency` takes ISO 4217 codes and is recommended for revenue events; the Parameters page lists 63 entries, PHP twice, so 62 different codes [M]. The object also takes `num_items`, `search_string`, `description`, `order_id`, `shop_id` and `customer_type` (`new` or `returning`) [M]. Each item in `contents` can carry `price`, `content_id`, `content_category`, `content_name` and `brand` [M].
+
+Limits and access. The rate limit is 1,000 queries per second per advertiser account when the token comes from Events Manager, or per developer app when it comes from your own app; higher limits go through a TikTok representative [M]. Reporting app events through Events API 2.0 is allowlist-only, so you must ask your TikTok representative [M].
+
+**Where TikTok's pages disagree: the ad object.** The Events API 2.0 overview calls the `ad` object a way to report app events only. The Parameters page says it is for app and web events. The web setup guide lists the ad parameters in its web events section [M]. Which scope TikTok intends is not settled by the pages; the Parameters page is the fuller reference [I]. The object carries information your own attribution system computed: `attribution_share` (a credit score you assign, 0.0 for none, 0.5 for partial, 1.0 for full), `attribution_value` (the conversion value times that share; the page's example is a 120 dollar order credited 25 percent under a linear model, giving 30.0), `attribution_model` (examples: even_weight, first_click, first_touch, last_click, last_touch, linear), `touchpoint_type` (click, view, engaged_view, engaged_click, click_to_store, hybrid, other), `attribution_method` (pixel, PPS, deeplink, modeled, SKAN, shop), the click and view windows in hours (examples: 1, 24, 168 and 720), and a `decline_reason` for cases where you gave TikTok no credit [M]. The web guide also lists `utm_id`, `utm_source`, `utm_medium` and `utm_campaign`, and describes `ad_id` as the TikTok ad group ID and `creative_id` as the TikTok ad ID, which is not the usual naming [M].
+
+Sources: F782, F783, F784, F785, F786, F787, F788, F789, F790, F791, F792, F773, F793, F794, F795, F796, F797, F798, F799, F800, F801, F802, F803, F804, F805, F806, F807, F808, F809, F810, F811, F812, F813, F814, F815
+
+#### Events API 2.0: supported events
+
+TikTok separates standard events (pre-defined names that work with all its integration tools for reporting, optimization and audiences) from custom events (names you define). Custom events can be used for reporting and for building audiences, but optimization is not supported for them at this time [M]. The web standard events are AddPaymentInfo, AddToCart, AddToWishlist, ApplicationApproval, CompleteRegistration, Contact, CustomizeProduct, Download, FindLocation, InitiateCheckout, Lead, Purchase, Schedule, Search, StartTrial, SubmitApplication, Subscribe and ViewContent [M]. For AddToCart, Purchase and ViewContent TikTok recommends the properties `content_type`, `quantity`, `description`, `content_id`, `currency` and `value`; for StartTrial it recommends `currency` and `value` [M].
+
+Where TikTok's pages disagree: CRM event names. The Supported events page says the offline and CRM sources use the same 18 standard events as web. The Parameters page says CRM events can be only custom events. The CRM setup guide says CRM events can be standard or custom [M]. If your CRM events are rejected, check this first [I].
+
+App events use their own names, and the name in an Events API event differs from the `optimization_event` value used when you create an ad group through the API. For example Purchase maps to ACTIVE_PAY, InstallApp to ACTIVE, Registration to ACTIVE_REGISTER, Checkout to IN_APP_ORDER, AddToCart to IN_APP_CART and ViewContent to IN_APP_DETAIL_UV [M].
+
+Sources: F816, F817, F818, F819, F820, F791, F821, F822
+
+#### Events API 2.0: responses and errors
+
+A successful call returns HTTP 200 with API code 0; a failure returns a 4XX or 5XX status with an error code and a message [M]. The response has `code`, `message`, `request_id` and `data`; on success `data` is empty, and on failure it is not returned [M]. When you send several events in one call, the error message gives the position of the first invalid event, counting from zero, for example `data.2.event_id` for the third event [M]. Three codes the page lists: 40002 (HTTP 400, invalid payload) is caused by invalid JSON, a missing required field, a wrong field type, an unhashed value in a field that needs SHA-256, or more than 1,000 events in one request; 40001 (HTTP 400) means no permission to operate the advertiser account; 40100 (HTTP 401) means the rate limit was reached; 40104 (HTTP 401) means the access token is empty [M].
+
+Sources: F823, F824, F825, F826, F827
+
+#### From Events API 1.0 to 2.0
+
+Events API 1.0 had separate endpoints for web (`/pixel/track/`, `/pixel/batch/`), offline (`/offline/track/`, `/offline/batch/`) and app (`/app/track/`, `/app/batch/`) events [M]. As listed on 17 December 2026, TikTok's changelog says version 1.0 was introduced on 15 August 2022 with availability ending in the second half of 2024, a period that has passed, while the pages are still published; version 2.0 was introduced on 18 July 2023, and no end date is announced [M]. In 1.0 the web call needed a pixel code, an event and a `context` (used to attribute events to campaigns); the click ID lived in `context.ad.callback` and the cookie in `context.user.ttp` [M]. In 2.0 these became top-level `event_source`, `event_source_id` and `data`, with the click ID in `user.ttclid` and the cookie in `user.ttp` [M]. Build new work on 2.0; the older pages are useful mainly for reading an integration that still calls them [I].
+
+Sources: F828, F782, F829, F830, F831, F832, F787, F833, F834
+
 ### 2.7 Deduplication and event match quality
 
 #### Why one purchase can arrive twice
@@ -536,19 +586,25 @@ The platform says deduplication is required when an advertiser uses both channel
 
 #### How deduplication works: the event ID
 
-The key is the [**event ID**](14-glossary.md#event-id) (`event_id`): a label you generate for each action, such as an order number. The platform's rule is that the `event_id` must be sent as a parameter through both the Pixel and the Events API for deduplication to happen [M]. Browser and server copies of an event must carry the same event ID so TikTok can de-duplicate them [M]. The platform's Adobe guide adds that both copies must use the same Pixel Code and event name [M].
+The key is the [**event ID**](14-glossary.md#event-id) (`event_id`): a label you generate for each action, such as an order number. The platform's rule is that the `event_id` must be sent as a parameter through both the Pixel and the Events API for deduplication to happen [M]. Browser and server copies of an event must carry the same event ID so TikTok can de-duplicate them [M]. The platform's Adobe guide adds that both copies must use the same Pixel Code and event name [M]. The developer page states the full key: the event source ID (the Pixel Code, for web events), the event name and the `event_id` together [M]. For Events API 2.0, `event_id` may be hashed or unhashed, and it is required when web events come from both the Pixel and the Events API, or when CRM events come from both the Events API and a CSV upload in Events Manager [M].
 
 A random number can serve as the event ID, but it must be the same value in the browser event and the server event for deduplication to work [M]. This is the hard part in practice: the browser creates the ID, and your server has to receive the same ID, not make up its own [I].
 
 | Case | What the platform says about timing |
 |---|---|
 | Two Pixel events with the same event and `event_id` | Deduplicated when the second arrives within 48 hours of the first [M] |
-| A Pixel event and an Events API event with the same event and `event_id` | Merged or deduplicated when the second arrives after 5 minutes and within 48 hours of the first [M] |
+| Two Events API events with the same event and `event_id` | Deduplicated when the second arrives within 48 hours of the first (Help Center) [M] |
+| A Pixel event and an Events API event with the same event and `event_id`: Help Center wording | Merged or deduplicated when the second arrives more than 5 minutes after the first and within 48 hours; the page does not say what happens in the first 5 minutes [M] |
+| The same case: developer page wording | The first event received is kept. Later events with the same event source ID, event name and `event_id` that arrive within 48 hours of the first are discarded. A duplicate arriving within 5 minutes of the first is merged into it where possible, for example adding an email the first copy lacked [M] |
 | Adobe extension | A duplicate arriving within 5 minutes is merged into the first event if the first event lacks the data field; a duplicate arriving within 48 hours of the first is dropped [M] |
 
-The help pages as found do not say what happens to a Pixel and server pair that arrives within 5 minutes of each other, apart from the Adobe rule above [I].
+The two TikTok pages describe one rule, and only the developer page states the first 5 minutes. The Help Center page gives the Pixel-plus-server window as later than 5 minutes and within 48 hours, and says nothing about an earlier arrival; the developer page says an arrival inside 5 minutes is merged into the first copy and a later one inside 48 hours is discarded [M]. This module follows the developer page, because it covers both cases [I]. The Help Center page as rendered on 17 December 2026 also does not mention cookie-based deduplication or how to check the result; the developer page covers both (see "How deduplication decides, step by step" below) [M]. Caveat: the Help Center page's own embedded data holds a second version of the article that does describe the 5-minute merge and cookie-based deduplication, so TikTok may serve both versions and the gap may be one of page versions rather than of rules [M]. Two further differences: the Help Center page names the event name and `event_id` as the match, while the developer page also includes the event source ID (the Pixel Code for web); and the developer deduplication page labels `event_id` as recommended, while the Parameters page and the web setup guide call it required when web events come from both channels [M]. Treat `event_id` as required in that case [I].
 
-Worked example [I]. Order 10482 is placed at 14:00 on a shop that sends both channels. The Pixel sends a Purchase with `event_id` `order-10482` and value 50.00 USD. At 14:20 the server sends a Purchase for the same order, also with `event_id` `order-10482`. Same event, same ID, second arrival 20 minutes after the first (after 5 minutes, within 48 hours): TikTok treats them as one purchase worth 50.00 USD. Now suppose the server had generated its own ID, `srv-9931`. The IDs differ, so TikTok keeps both. Across 100 orders of 50.00 USD each, the account would show 200 purchases and 10,000 USD of value instead of 100 purchases and 5,000 USD: double the true figure. A server copy arriving more than 48 hours after the first would also fall outside the stated window [I].
+Sources: F767, F768, F769, F770, F771, F772, F872, F776
+
+Worked example [I]. Order 10482 is placed at 14:00 on a shop that sends both channels. The Pixel sends a Purchase with `event_id` `order-10482` and value 50.00 USD. At 14:20 the server sends a Purchase for the same order, also with `event_id` `order-10482`. Same event, same ID, second arrival 20 minutes after the first (after 5 minutes, within 48 hours): TikTok treats them as one purchase worth 50.00 USD. Now suppose the server had generated its own ID, `srv-9931`. The IDs differ, so TikTok keeps both. Across 100 orders of 50.00 USD each, the account would show 200 purchases and 10,000 USD of value instead of 100 purchases and 5,000 USD: double the true figure. A server copy arriving more than 48 hours after the first would also fall outside the stated window [I]. If the server copy had instead arrived within 5 minutes of the Pixel copy, the developer page says TikTok would try to merge its data into the first copy, for example adding an email the first copy lacked [M]; the order would still count once [I].
+
+Sources: F770, F771
 
 Where this appears in the product and in partner tools:
 
@@ -566,7 +622,7 @@ A related cause of double counting is not channel overlap but a single channel f
 
 Common mistakes [I]: a server ID that differs from the browser ID; setting up the mapping on only one of two destinations; and treating every event type the same. The platform's example is that the Purchase event applies when placing an order and paying are the same step [M].
 
-Sources: F484, F485, F486, F487, F488, F512, F513, F517, F510, F511, F514, F499, F530, F531, F532, F533, F534, F535, F536, F526, F407, F516, F509, F508, F573, F574
+Sources: F484, F485, F486, F487, F488, F512, F513, F517, F510, F511, F514, F499, F530, F531, F532, F533, F534, F535, F536, F526, F407, F516, F509, F508, F573, F574, F773, F774, F775, F776
 
 #### Advanced Matching: giving TikTok more to match on
 
@@ -574,7 +630,7 @@ When an event arrives, TikTok tries to link it to a TikTok user. Cookies help (s
 
 **Hashing** means turning a value into a fixed-length string with a one-way function. The platform uses SHA-256, and Advanced Matching data (such as email and phone) is SHA-256 hashed before it is sent to TikTok, over HTTPS [M]. For the Events API, email and phone must be hashed before they are sent, and external IDs must be hashed too [M]. TikTok's postback page says to always hash email and phone before sending [M]. The partner tools (mParticle, RudderStack, Hightouch) hash for you under the settings described on their pages [M]. IP address and user agent are the exceptions: they are sent non-hashed [M].
 
-A vendor guide adds that match quality depends on sending a hash of a valid, normalized email address rather than the raw address or a malformed one [P]. The help pages found here do not list the normalization steps, so check the current Events API documentation before building the hash [I].
+A vendor guide adds that match quality depends on sending a hash of a valid, normalized email address rather than the raw address or a malformed one [P]. The developer documentation gives the steps: for email, trim spaces at both ends, lowercase, then hash with SHA-256; for phone, convert to E.164 (a plus sign, the country code, and no spaces, parentheses, letters or other symbols), then hash with SHA-256 [M]. The Advanced Matching help page adds that Manual mode needs code for each tracked event, while Automatic mode detects form fields on pixel pages [M].
 
 | | Manual Advanced Matching | Automatic Advanced Matching |
 |---|---|---|
@@ -587,11 +643,11 @@ TikTok recommends using both Manual and Automatic together when possible, for th
 
 Data-sharing levels in shop integrations show how these pieces stack: Standard uses the Pixel with Advanced Matching off and shares browsing behaviour only; Enhanced uses the Pixel, Events API and Advanced Matching; Maximum combines all data-sharing options, including server-side APIs and the Pixel [M].
 
-Sources: F466, F467, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F493, F494, F495, F496, F497, F498, F500, F502, F503, F507, F523, F525, F527, F482, F483, F415, F559, F560, F563, F584, F546
+Sources: F466, F467, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F493, F494, F495, F496, F497, F498, F500, F502, F503, F507, F523, F525, F527, F482, F483, F415, F559, F560, F563, F584, F546, F777, F778, F779, F780
 
 #### Event match quality: what it measures and how to raise it
 
-[**Event match quality**](14-glossary.md#event-match-quality) (EMQ) is the name partner guides use for how well the identifiers on your events let TikTok link each event to a TikTok account [I]. The more identifiers you send, and the cleaner they are, the more events can be matched. No platform page found defines a score scale or publishes a formula for EMQ, so this section covers only the levers the pages name [I].
+[**Event match quality**](14-glossary.md#event-match-quality) (EMQ) is the name partner guides use for how well the identifiers on your events let TikTok link each event to a TikTok account [I]. The more identifiers you send, and the cleaner they are, the more events can be matched. TikTok's Events Manager help page shows an EMQ Score on each data connection's Overview tab and describes it as a weighted average of the coverage values of all match keys; it gives no scale and no thresholds, and mentions no separate match rate figure [M]. The page does not define coverage; the likely reading is the share of your events that carry each key [I]. No page found gives the weights, so this section covers the levers the pages name [I].
 
 Levers the platform names:
 
@@ -604,7 +660,68 @@ Levers the platform names:
 
 Offline events, audiences and Match Booster also use matching, with their own field lists. Segment mode custom audience matching fields are IDFA_SHA256, IDFA_MD5, GAID_SHA256, GAID_MD5, EMAIL_SHA256 and PHONE_SHA256, and enabling Match Booster in TikTok is the way the Hightouch page says to raise audience match rates [M]. Section 2.11 covers offline matching.
 
-Sources: F490, F519, F576, F474, F480, F560, F589, F583, F429, F527, F720, F522, F524
+Sources: F490, F519, F576, F474, F480, F560, F589, F583, F429, F527, F720, F522, F524, F781
+
+#### Matching keys, one by one
+
+A **match key** is a piece of information on an event that helps TikTok link that event to a TikTok user or to an ad click. An event with no key is still received, but TikTok has little to tie it to a person or a click [I]. TikTok recommends including several kinds of matching data, for example Advanced Matching fields, the click ID and cookies, to improve targeting and optimization accuracy [M]. The table shows each key as the Events API 2.0 pages state it, and whether it is hashed.
+
+| Key (field) | What it is | Hashed? | Rules the pages give |
+|---|---|---|---|
+| ttclid (`user.ttclid`) | The TikTok Click ID: added to your landing page address when someone clicks a TikTok ad, and unique to that click | No | Web only. It stays valid for the click-through window set in Attribution Manager. It can be up to 1,000 characters long, so do not cut it [M] |
+| ttp (`user.ttp`) | The value of the `_ttp` first-party cookie that the Pixel saves on your domain when first-party cookies are on | No | Web only [M] |
+| email (`user.email`) | The customer's email address, as one value or a list | Yes, SHA-256 | Trim spaces, lowercase, then hash. Web, app, offline and CRM events [M] |
+| phone (`user.phone`) | The customer's phone number, as one value or a list | Yes, SHA-256 | Convert to E.164 first (for example +12133734253), then hash [M] |
+| external_id (`user.external_id`) | Your own identifier for the person, such as a loyalty ID or user ID | Yes, SHA-256 | Web and CRM events on the Parameters page [M] |
+| ip and user_agent | The public IP address and the browser or app description of the device | No | IPv4 and IPv6 both work. TikTok recommends sending both together. The Pixel shares them by default; for the Events API you set them up yourself [M] |
+| first_name, last_name, zip_code | Name and postcode | Yes, SHA-256 | Lowercase first; US zip codes use the first 5 digits. Web only, listed on the Parameters page but not in the web setup guide's user table [M] |
+| city, state, country | Place | No | Lowercase; US states as two-letter codes; country as a lowercase two-letter ISO 3166-1 code such as us. Web only [M] |
+| idfa, idfv, gaid | Device advertising IDs, for app events | Raw or SHA-256 | Raw IDFAs uppercase, raw GAIDs lowercase, SHA-256 values lowercase [M] |
+| att_status | Whether the iOS user allowed app tracking | Not applicable | If it is DENIED, TikTok does not use personal data such as email or phone in that event for user-level matching [M] |
+
+So the hashed keys are email, phone, external_id, first_name, last_name and zip_code; the others are sent as they are [M]. Hash first and send the hash, never the raw value: an unhashed value in a field that needs SHA-256 can make the whole request fail with error 40002 [M]. The Help Center matching page lists five keys in plain words: Click ID, hashed email and phone, hashed external ID, IP address with user agent, and the first-party cookie value [M].
+
+Sources: F835, F836, F837, F838, F839, F840, F841, F842, F843, F844, F826, F845, F846, F777, F778, F847, F848, F849, F850
+
+#### The ttclid, the _ttp cookie and the external ID in practice
+
+- **ttclid.** TikTok strongly recommends sending it back with every web event [M]. There are three ways to keep it during a visit: leave it on the address and send the full URL in `page.url`, which the API backend reads; let the Pixel store it in a first-party cookie, also named ttclid, on your domain; or read it from the landing address yourself and keep it in a cookie, session storage or local storage [M]. If you store it yourself, the guide suggests a lifetime of 28 days or more and overwriting the value whenever a new ttclid appears, because TikTok applies the expiry from your attribution window [M]. To tie a later visit on another device to the click, you can keep it in your own database against the customer once they are identified, again replacing it on each new click [M]. You may remove the ttclid from visible addresses with a short script, as you would other parameters [M].
+- **_ttp.** With first-party cookies on in the Pixel settings, TikTok stores a unique ID in a first-party cookie named `_ttp` on your domain. If you also run the Pixel, read it from the cookie request header on your server and send it as `user.ttp` [M].
+- **External ID.** It represents a person on your side, such as a customer ID or loyalty card number [M]. TikTok's example: a visitor views a product and the Pixel sends the hashed external ID with hashed email or phone; TikTok uses the hashed details to find a match; days later the Events API sends a purchase carrying only the external ID, and TikTok can tie it to the earlier browsing [M]. TikTok says it improves match rates, optimization and cross-device measurement, and that you should also set up Manual and Automatic Advanced Matching [M]. To stop TikTok using it, remove the `external_id` field from your setup [M].
+
+Sources: F833, F851, F852, F853, F854, F855, F834, F856, F857, F858, F859, F860
+
+#### How deduplication decides, step by step
+
+1. **Build the key.** TikTok compares the event source ID (the Pixel Code for web events), the event name and the `event_id`. Events that share all three are copies of one event [M].
+2. **Keep the first.** The first copy received is kept [M].
+3. **A copy within 5 minutes is merged.** The developer page says TikTok tries to merge its data into the first copy; an email missing from the first copy can be added from the later one [M]. The Help Center page as rendered does not describe this window; its embedded data does (see the caveat under the table).
+4. **A later copy within 48 hours is discarded.** Copies with the same key received within 48 hours of the first are dropped [M]. A copy after 48 hours is outside the stated window, so it can count again [I].
+5. **No `event_id` from the Events API but `_ttp` sent: cookie-based deduplication.** TikTok tries to deduplicate using the Pixel Code, the event name and the `_ttp` value; after the first unique event, matching events in the next 5 minutes are dropped. It drops only Events API events, never browser Pixel events, and only when the Events API payload has no `event_id`, so leave `event_id` out of the payload if you want to rely on it. First-party cookies must be on in the pixel settings [M]. This is a separate 5-minute window from the one in step 3 [M].
+6. **No `event_id` and no cookie.** Nothing links the two copies, so both count [I].
+
+To check the result, the pixel detail page shows Browser (Pixel only), Server (Events API only) and Server & Browser (the same event from both channels, counted once) figures, and an Event Health page covers events connected both ways [M]. TikTok's verification guide says to set up deduplication whenever both channels are used so that measurement and reporting do not double count [M].
+
+Sources: F775, F770, F771, F772, F861, F862, F863, F864, F767
+
+#### What lowers match quality
+
+Match quality is how well your events can be tied to TikTok users (see above). These are the causes the pages support, with our own reading marked [I]:
+
+- **Few or no keys.** Each key you leave out removes something TikTok could match on; TikTok recommends several kinds together [M]. Its guide asks for both email and phone on all visitor events, captured early in the funnel, for example at login [M].
+- **Missing IP address and user agent on server events.** The Events API does not share them by default; TikTok recommends both [M].
+- **First-party cookies off.** There is then no `_ttp` to send, and a diagnostic card in Events Manager gives this as an example issue, with the action Enable first-party cookies [M].
+- **A lost or cut ttclid.** It is a web matching key tied to the click; if your site drops it on redirects or truncates it past 1,000 characters, it cannot match [I]. TikTok's guide lists ways to keep it [M].
+- **Wrong formatting before hashing.** A value that is not trimmed, lowercased or in E.164 form gives a different hash from the one TikTok expects, so it is unlikely to match [I]. The guides give the exact recipe [M].
+- **Unhashed values in hashed fields.** These can get the request rejected [M].
+- **iOS tracking denied.** If `att_status` is DENIED, TikTok does not use email or phone in that event for matching [M].
+- **Limited data use.** Events flagged for LDU are not used for optimization (section 2.8) [M].
+- **Only external IDs with nothing to match them to.** TikTok matches an external ID through earlier events that carried hashed email or phone or cookie data, so an external ID alone, with no earlier match, has less to work with [I].
+- **Missing metadata that Diagnostics flags.** Examples the help page names are missing parameter data and a missing content ID [M].
+
+The EMQ Score summarizes key coverage but is not a list of faults; read Diagnostics for named issues, and Test Events for payload problems [I]. The Events Manager help page also says that Event Status is Active when an event was shared in the last 7 days and No recent activity otherwise, that Connection Method shows browser only, server only or both, and that Last Received is not real time [M].
+
+Sources: F835, F860, F840, F865, F848, F826, F844, F866, F856, F867, F868, F778, F777
 
 ### 2.8 Cookies and first-party data
 
@@ -652,6 +769,12 @@ Cookies and consent are linked by law, and the platform places the duty on you:
 Other facts that affect whether events arrive: if your site uses a Content Security Policy (CSP, a browser rule listing which domains a page may talk to), review the developer documentation for extra setup steps [M]. IPv6 support is on by default for all Pixels, and CSP users may need minimal action [M]. Sites with restrictive CSP headers may need to allow the new IPv6 domain to avoid console errors, and the `script-src`, `img-src` and `connect-src` directives should include `anlytics-ipv6.tiktokw.us` (spelling as the help page gives it) [M]. If the CSP blocks that endpoint, analytics events may not reach TikTok [M].
 
 Sources: F565, F556, F566, F571, F597, F553, F554, F555, F570, F578, F586, F572, F557, F562, F736, F737, F602, F603
+
+#### Limited data use (US state opt-outs)
+
+**Limited data use** (LDU) lets you flag events so that TikTok limits how it processes them. It exists to help advertisers honour a person's opt-out of the sale or sharing of personal data under certain US state privacy laws, and TikTok applies it only when the event happened in an eligible location [M]. The guide lists 19 states: California, Colorado, Connecticut, Utah, Virginia, Iowa, Minnesota, Tennessee, Maryland, Delaware, Florida, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Texas, Indiana and Kentucky [M]. To flag an event in Events API 2.0, add `limited_data_use` set to true to that event; the IP address must be included in the data you send [M]. TikTok warns that LDU may reduce audience sizes in those states and campaign effectiveness, because LDU data is not used for optimization [M]. The guide tells businesses to consult their own legal advisors [M]. Do not treat the flag as a substitute for the consent steps above [I].
+
+Sources: F869, F870, F871, F866, F793
 
 ### 2.9 Connecting Google Analytics and other sources
 
@@ -922,13 +1045,13 @@ Sources: F85, F86, F87, F248
 | Same video | Advanced matching sends user parameters such as email either SHA-256 hashed or as plain-text data layer variables | Do not test with real customer data in plain text; check what leaves the browser in the Test Events payload | Contradicts the platform: official pages say email and phone reach TikTok only as SHA-256 hashes and to always hash before sending. Treat hashing as required |
 | Same video | Server GTM setup uses the Stape tag template, mapping event name, data source, access token, pixel ID, test code and event ID | Follow it on a test property and confirm events in Test Events | A vendor template route; the platform's pages describe the fields, not this template |
 | Video: TikTok Events API Setup On Kajabi 2026 | Server-side tracking needs a browser GTM with a GA4 tag, a Server GTM container, a Pixel ID and an access token; the Stape template sends lead conversions from Kajabi thank-you pages | Fire a test lead and check it with a test event code | The Pixel ID and access token parts match the platform; the GA4 and GTM structure is the creator's route |
-| Video: TikTok Events API Setup: Get 30-50% More Conversions (Complete 2026 Guide) | Events API recovers 30% to 50% of conversion data lost to ad blockers and Safari restrictions; the purchase payload sends event name, unique event ID, timestamp, value, currency, product contents and hashed user data; deduplication matches by identical event ID, prioritizes the pixel context and discards duplicate server events | Compare events that arrive only through the server with the total over a few weeks | The payload list matches the platform's parts; no platform page found gives a recovery figure or says which copy is kept; treat those as unverified |
+| Video: TikTok Events API Setup: Get 30-50% More Conversions (Complete 2026 Guide) | Events API recovers 30% to 50% of conversion data lost to ad blockers and Safari restrictions; the purchase payload sends event name, unique event ID, timestamp, value, currency, product contents and hashed user data; deduplication matches by identical event ID, prioritizes the pixel context and discards duplicate server events | Compare events that arrive only through the server with the total over a few weeks | The payload list matches the platform's parts; no platform page found gives a recovery figure; the developer page says the first copy received is kept and later ones within 48 hours are discarded, not that the Pixel copy always wins; treat the figure and the pixel-priority claim as unverified |
 | Same video | Sending the TikTok click ID (TT_CLID) in a first-party cookie gives near 100% conversion matching confidence | Compare match rate in Test Events with and without the click ID | No platform page found gives a figure; the click ID is supported on the platform's pages, but "near 100%" is unverified |
 | Same video | Verification in Test Events should show an Event Match Rate of 80% or higher | Watch the match figure after go-live and note what it is on your account | No platform page found sets a target |
 | Video: How To Set Up A TikTok Ads Manager & Business Center (in 2026) | Pixel setup can connect data sources such as websites (Shopify, WordPress, Wix), apps or CRM systems | Open the data-connection setup and see which sources it offers | Partly supported: official pages list shop platforms as partners |
 | Video: TikTok Events API Setup On Kajabi 2026 | The Test Events tab checks that server-side lead form events arrive, using a Test Event Code | Send a test lead with the code and confirm it appears | Matches the platform's Test Events procedure |
 
-Sources: F460, F461, F462, F463, F548, F549, F550, F551, F552, F598, F663, F733, F734
+Sources: F460, F461, F462, F463, F548, F549, F550, F551, F552, F598, F663, F733, F734, F770
 
 ## 5. What is not known
 
@@ -942,14 +1065,15 @@ Sources: F460, F461, F462, F463, F548, F549, F550, F551, F552, F598, F663, F733,
 - The "Smart+" and "Smart Performance" campaign setup claims come from videos only; no platform page in this set confirms the fields.
 - The creator-video claim of a test event code requirement for the Events API is unverified here; it is covered in the Events API section (2.6).
 - The vendor claim of "some hours" for data to appear after parallel tracking has no exact figure.
-- No platform page found publishes a formula, scale or target for event match quality, or for the match rate of Events API events. Figures in this part come from vendors and videos.
+- TikTok's Events Manager help page describes the EMQ Score as a weighted average of match key coverage, but no page found gives the weights, a score scale or a target, or a match rate for Events API events [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-events-manager-monitor-and-diagnose?lang=en)). Figures in this part come from vendors and videos.
 - No platform page found says how much the Events API raises conversions or return on ad spend, or how many conversions it recovers.
-- The platform's pages as found do not say how a Pixel and server pair arriving within 5 minutes of each other is handled, except in the Adobe extension rule.
+- The Help Center deduplication page as rendered does not say how a Pixel and server pair arriving within 5 minutes of each other is handled (its embedded data carries a second version that does); the developer page does (merged into the first copy) [M] ([source](https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3)). The two pages' wording differs and TikTok does not say which governs; section 2.7 follows the developer page.
 - A platform cookie help page states first-party cookies are on by default with the pixel and can be turned off in pixel settings [M] ([source](https://ads.tiktok.com/resources/help/article/using-cookies-with-tiktok-pixel?lang=en)); another page says the default setting uses both first- and third-party cookies [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-use-cookies-with-tiktok-pixel?lang=en)). Check the pixel's settings.
 - The platform's offline events page states two file-size limits, 50 MB and 10 MB, and no page found reconciles them.
 - Whether your account is allowlisted for Google Analytics campaign optimization, and the minimum ad spend for a Conversion Lift Study, are not published.
 - Which events each shop integration includes differs by partner (for example Cafe24, Haravan); check the partner's own events page.
-- The exact email and phone normalization steps before hashing are not spelled out in the help pages found.
+- The email and phone normalization steps are spelled out in the developer documentation (section 2.7), not in the Help Center pages found [M] ([source](https://business-api.tiktok.com/portal/docs/setup-guide-for-web/v1.3)).
+- TikTok's own pages disagree on three points: the scope of the Events API 2.0 `ad` object (app only, or app and web), whether CRM events may use standard event names, and the 5-minute rule for deduplication (sections 2.6 and 2.7). Not read: the Events API 2.0 app setup guide and the Authentication page.
 
 ## 6. Check yourself
 
@@ -963,7 +1087,7 @@ Sources: F460, F461, F462, F463, F548, F549, F550, F551, F552, F598, F663, F733,
    **Answer:** Not necessarily. The count can take up to 10 minutes, full processing for campaign creation up to 2 hours, and data population up to 24 hours or slightly more. Wait the full 24 hours before troubleshooting further. Also, pixel activation only works for an actual purchase or lead submission, not from the test event tab.
 
 4. A shop sends Purchase from both the Pixel and the Events API. In one setup the server creates its own ID for each order. What does the account show after 100 orders, and why?
-   **Answer:** About 200 purchases and double the true value, because the browser and server IDs differ, so TikTok treats them as two events. Deduplication needs the same event_id, event name and Pixel Code in both copies, and works when the second copy arrives within the stated window (after 5 minutes and within 48 hours of the first).
+   **Answer:** About 200 purchases and double the true value, because the browser and server IDs differ, so TikTok treats them as two events. Deduplication needs the same event_id, event name and Pixel Code in both copies, and works when the second copy arrives within 48 hours of the first (the developer page also merges a copy arriving within 5 minutes into the first).
 
 5. When is deduplication not needed?
    **Answer:** When the two channels send different events with no overlap, for example the browser sends page views and the server sends only purchases.
