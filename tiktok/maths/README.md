@@ -10,6 +10,7 @@ These pages sit beside the modules, not in the reading order. A module says what
 |---|---|---|
 | T-12 | [Split-test and lift-study statistics](lift-tests.md) | Confidence, power, smallest detectable effect, sample size and duration for TikTok split tests and Conversion Lift Studies, from TikTok's stated 90% confidence, 80% power and 7 to 60 days; states that no minimum spend figure or conversion count was found |
 | T-13 | [Retrieval and ranking in ByteDance research](ranking-stack.md) | What 15 ByteDance papers report about retrieving and ranking ads and recommendations, each tagged with the system the paper names (Douyin, Douyin Ads, Douyin Search and others; one TikTok-platform bidding paper); no paper is presented as TikTok's ad ranking |
+| T-06 | [Auction ranking, price, pacing and budget allocation](auction-pacing.md) | What TikTok states about the auction's inputs (bid, quality, context), the billing events, standard and accelerated delivery, daily, lifetime and dynamic daily budgets, the 125% day cap and weekly cap, the partial-day rule, CBO and a spent budget; textbook ranking and pacing theory kept apart, with script-checked examples; states that no formula or price rule was found |
 
 A page is linked here only when it exists.
 

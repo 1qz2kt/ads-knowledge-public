@@ -1,6 +1,6 @@
 # 01 — How delivery works
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (auction inputs named by the glossary and bidding page; three answered items taken out of section 5; dynamic daily budget and pace setting added, T-06); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module explains what happens between pressing "publish" and an ad reaching a viewer: the auction, budget spending, the learning phase and ad review. It builds on the account and campaign basics in module 00 and feeds the structure, bidding and diagnostic modules that follow.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -57,7 +57,7 @@ The pages describe four inputs that you control and that shape what happens in t
 4. **An optimization goal** (for example Conversion) tells the system which user action to look for. [M]
 
 #### What decides the outcome
-The platform's help pages say that actual results depend on real-time auction dynamics, campaign settings and user behaviour, and not on the estimate shown in the planning tool (the estimate is called Estimated Delivery Results, "EDR", and is explained in 2.2). [M] That sentence is the most the pages say about the mechanism. No platform page found states how a bid and the platform's predictions about a viewer are combined into a ranking, what price the winner pays, or how ad quality enters. The plain-language walk-through below therefore uses only the parts the pages do name, and it should be read as an outline, not as the scoring formula. [I]
+The platform's help pages say that actual results depend on real-time auction dynamics, campaign settings and user behaviour, and not on the estimate shown in the planning tool (the estimate is called Estimated Delivery Results, "EDR", and is explained in 2.2). [M] Two other pages name the inputs: the Ads Manager glossary says the system evaluates an auction ad on its bid, its quality and the context of the user's view, compares all available auction ads, shows those it finds likely to succeed and does not show non-competitive ones, and the bidding methods page says the auction ranks ads on bid price and the relevance an ad might have to people. [M] No platform page found states how these inputs are combined into a ranking, what quality is made of, or what price the winner pays. The plain-language walk-through below therefore uses only the parts the pages do name, and it should be read as an outline, not as the scoring formula. [I] Auction theory that fills the gap, kept apart and labelled as theory, is on [the auction and pacing page](maths/auction-pacing.md). [I]
 
 #### A walk-through of one campaign's auction life
 Suppose a shop wants website purchases at about 20 USD each. [I]
@@ -78,7 +78,7 @@ Suppose a shop wants website purchases at about 20 USD each. [I]
 - Judging an ad group after one or two days, before 50 conversions have arrived. [M]
 - Treating the planning estimate (EDR) as a promise. [M]
 
-Sources: F12, F20, F21, F22, F23, F24, F61, F62, F84, F197
+Sources: F12, F20, F21, F22, F23, F24, F61, F62, F84, F197, F414, F415, F416, F417
 
 ### 2.2 Bidding strategies in the auction
 
@@ -189,6 +189,11 @@ Turning off a campaign, ad group or ad stops it appearing and stops budget use. 
 - Setting a budget that is only a few multiples of the bid. [M]
 - Changing budget mode or amounts repeatedly during delivery. [M]
 - Choosing a lifetime budget before knowing the daily rhythm. [M]
+
+#### Dynamic daily budget, pace setting and a spent budget
+A dynamic daily budget is the average daily budget over a week: a day can spend up to 125% of it and a week no more than 7 times it. [M] The Help Center says the week runs from Sunday to Saturday and gives 50 USD as its example, with daily spend from 37.50 to 62.50 USD and at most 350 USD a week. [M] In the developer documentation the pace is a setting: smooth spreads the budget evenly in the scheduled time (the standard pace) and fast spends as soon as possible; with Campaign Budget Optimization on, the setting is ignored and set to smooth. [M] When an ad group reaches its budget its delivery pauses, and a campaign stops at its campaign budget; a lifetime budget stays paused until more is added. [M] The arithmetic of these caps, with a script, is on [the auction and pacing page](maths/auction-pacing.md). [I]
+
+Sources: F419, F418, F420, F427, F426, F421, F105, F425, F423, F424
 
 Sources: F79, F82, F84, F85, F86, F87, F88, F89, F91, F92, F93, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F141, F142, F144, F179, F173, F218, F257, F261, F262, F49, F50, F83
 
@@ -424,17 +429,14 @@ Sources: F252, F349, F371, F250
 
 ## 5. What is not known
 
-- The scoring rule of the auction (how a bid and predicted outcomes combine, what the winner pays, how ad quality enters) is not on any platform page found. ByteDance's research papers describe retrieval and ranking for Douyin, Douyin Ads and other ByteDance systems, not for TikTok's ad auction, so they do not fill this gap; see [the ranking-stack page](maths/ranking-stack.md). [I]
+- The auction's inputs are named (bid, quality and the context of the user's view; bid price and relevance), but the scoring rule (how they combine, what quality is made of, what the winner pays) is not on any platform page found. ByteDance's research papers describe retrieval and ranking for Douyin, Douyin Ads and other ByteDance systems, not for TikTok's ad auction, so they do not fill this gap; see [the ranking-stack page](maths/ranking-stack.md). [I]
 - What the platform does when it flags suspicious auction behavior (reduced delivery, warning, account action) is not stated.
 - The definitions of "deep" and "shallow" conversion campaigns, and whether Maximum Delivery and Maximum Results are separate strategies, are not stated.
 - The Budget best practices page and the About Budget page disagree on post-learning budget increases (50% versus 30%); the two search learning-phase pages disagree on duration (3 to 7 days versus about 5 days).
-- The campaign budget must be at least 10% of the total budget of its ad groups [M] ([source](https://ads.tiktok.com/resources/help/article/avoid-suspicious-behaviors-auctions?lang=en)); another page advises keeping it at or above the total of the ad group budgets to avoid unstable delivery [M] ([source](https://ads.tiktok.com/resources/help/article/best-practices-for-video-shopping-ads-with-tiktok-shop?lang=en)).
-- Reach & Frequency campaigns cannot be paused, withdrawn or terminated [M] ([source](https://ads.tiktok.com/resources/help/article/reach-frequency-campaigns-manage?lang=en)).
 - The second booking condition for a Reach & Frequency reservation is not stated.
 - Which exact edits retrigger the learning phase is not listed; only a sudden large budget increase is named.
 - A platform page states that certain edits to already approved ads or ad groups trigger a new review [M] ([source](https://ads.tiktok.com/resources/help/article/changes-trigger-review-process?lang=en)); the full list of edits is not shown here, and ad review duration is not published on any page found; only one creator video gives a rough figure.
-- Whether the proportional-hours budget rule for partial days applies beyond Max Delivery on Product GMV Max is not stated.
-- Target cost per result aims for your target CPA, but actual CPA can be slightly above or below it, and the average stays around the bid amount [M] ([source](https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en)).
+- Whether the proportional-hours budget rule for partial days applies beyond Max Delivery on Product GMV Max is not stated; the LIVE GMV Max Max Delivery page, read on 2026-12-17, describes a daily time window and no proportional rule. [M] (F278)
 
 ## 6. Check yourself
 

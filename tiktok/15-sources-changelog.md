@@ -435,6 +435,18 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
 
+### 2026-12-17: auction inputs, dynamic daily budget and spent budgets (T-06)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [01, 2.1](01-system-model.md#21-how-the-tiktok-auction-works), "What decides the outcome" and section 5 | No page states how a bid, predictions and ad quality enter the ranking | The glossary names the inputs (the ad's bid, quality and the context of the user's view) and the bidding page says the auction ranks on bid price and the relevance an ad might have to people [M]. Still not stated: how they combine, what quality is made of, what the winner pays | `t06-20261217-01`, `-02`, `-03`, `-05` |
+| 01, section 5 | Three items listed as not known: campaign budget at least 10% of its ad groups' total; Reach & Frequency cannot be paused; Target cost per result "slightly above or below" the target | Taken out: each is a stated [M] fact already written in 2.4, 2.7 and 2.2 (the two Reach & Frequency pause statements and the two campaign-budget statements are shown there as unreconciled) | `official-67878b-a0b21e`, `official-913f33-c9ce71`, `official-125d14-95a9ab` |
+| 01, section 5, proportional hours | Not stated beyond Max Delivery on Product GMV Max | Stays: the LIVE GMV Max Max Delivery page, read 2026-12-17, gives a daily time window and no proportional rule | `official-e0ab7b-1b5481` |
+| 01, 2.4, new sub-section; 04, 2.5, new sub-section | Dynamic daily budget and the pace setting not explained | Average over a week, 125% day cap, 7 times weekly cap, Sunday to Saturday week, 50 USD example, smooth and fast pace (ignored with CBO) [M] | `t02-20261217-101`, `-212`, `-226`; `official-fea034-*` |
+| [maths/auction-pacing](maths/auction-pacing.md) | not in the library | New page with six script-checked examples; textbook theory (Varian 2007; Balseiro, Lu and Mirrokni 2023) kept apart from TikTok's statements | `t06-20261217-01` to `-14`; theory facts keep `g03-20261217-20` to `-22`, `-24`, `-25` |
+
+TikTok pages read by web fetch on 2026-12-17: the Ads Manager glossary, the bidding methods page, the best practices for bidding strategies page, the scaling page and the LIVE Max Delivery page. No developer page was opened in a browser.
+
 ### 2026-12-17: Pixel and Events API in depth, deduplication window corrected (T-10)
 
 | Where | Earlier statement | Now | Source |
