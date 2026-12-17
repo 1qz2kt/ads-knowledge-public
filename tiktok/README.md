@@ -21,6 +21,8 @@ Read the modules in the order below. The teaching modules come to about 363,000 
 | 7. Diagnosis and action | Finding out why results changed; step-by-step recipes that combine the modules; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 48,000 |
 | Reference | Look things up; do not read end to end | [14-glossary](14-glossary.md), [15-sources-changelog](15-sources-changelog.md) for where the facts come from and what changed when, then [16-learning-resources](16-learning-resources.md) for what to read or watch next | — |
 
+Reference page: [limits and rules](reference/limits.md) lists the numbers TikTok sets (minimums, maximums, specs, time windows, account, API rate and policy limits), one row each with the date checked and the fact behind it.
+
 ### What each module is for
 
 | Module | Purpose |
