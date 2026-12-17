@@ -1,6 +1,6 @@
 # 05 — Audiences
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (API availability, September 2026 upgrade, relevance step; see section 8); earlier on 2026-12-16 (one link and one unknown corrected)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (Google's own account of broad match and AI Max matching added by card G-07; API availability, September 2026 upgrade, relevance step; see section 8); earlier on 2026-12-16 (one link and one unknown corrected)
 
 **Where this sits:** Modules 01 to 04 explain how an ad wins an auction, how conversions are measured, how campaigns are structured and how bids are set. This module covers the inputs you give the system about who and what to reach: keywords, negatives, search themes, audience signals and customer lists.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -151,6 +151,11 @@ Google has a campaign-level setting called **Broad match keywords**. The facts b
 
 Sources: F38, F39, F40, F41, F42, F43, F44, F45, F46, F48, F49, F50, F51, F52, F53, F186, F35, F1250
 
+#### How broad match reads a search
+Google's engineers wrote in March 2023 that broad match began as hand-written synonym lists, which matched irrelevant searches and missed relevant ones, and that large language models trained on billions of pieces of text now let it interpret the intent of a search, including word order ("London to Paris" against "Paris to London") and users who switch languages [E]. The same article says broad match is most effective with Smart Bidding [E], and that when two ads from one advertiser match a query, the system used to rely on Ad Rank and now also weighs the other keywords in the ad group and the ad's landing page [E]. Point 2 above, from the help page, describes the highest Ad Rank only; no page says which describes the system today. Google has not published how the language model chooses searches.
+
+Sources: F1255–F1258
+
 #### One keyword, several match types
 Using the same keyword in several match types splits the data Smart Bidding works with and can reduce performance; with Smart Bidding, using multiple match types gives no additional benefit. [M] Smart Bidding already accounts for device, so separate device campaigns add nothing. [M] Google also advises moving ad groups that hold a single keyword into themed ad groups so the account suits Google's AI. [M]
 
@@ -284,9 +289,11 @@ A **search term** is the exact words a person typed. With ordinary keywords, a s
 
 Worked example [I]: a campaign got 2,000 clicks last month. Filtering for the expansion pattern above returns 400 clicks. Expansion share = 400 ÷ 2,000 = 20%. The other 1,600 clicks (80%) came through your keywords the normal way. Compare cost per conversion for the two groups before deciding whether the expansion traffic is worth keeping.
 
+Google's 6 May 2025 post says search term matching expands your keywords through broad match and keywordless technology, that Google AI learns from your existing keywords, creative assets and URLs to decide which extra searches to show on, and that keyword and keywordless matches are prioritised as in Search and Performance Max [M]. The post says advertisers who activate AI Max in Search campaigns typically see 14% more conversions or conversion value at a similar CPA or ROAS, without a baseline, sample size, period or method [M]. It gives 27% for campaigns where more than 70% of conversions or value came from exact or phrase match keywords, from Google internal data in 2025 for non-Retail advertisers [M]. It does not say how queries are chosen or how keywordless matching works [M]. The [G-07 maths page](maths/ranking-stack.md) works the 14% into units.
+
 Search term matching can be turned on or off per ad group, and when you build an experiment you can set it (and asset optimization) differently for individual ad groups in the treatment arm [M]. The experiment itself is explained below.
 
-Sources: F489, F491, F519, F520
+Sources: F489, F491, F519, F520, F1259–F1263
 
 #### Lever 2: text customization
 **Text customization** lets the campaign read your landing page and generate extra Search text assets (headlines and descriptions) for the ad. It is on by default [M]. An AI Max ad may also reuse your existing ad copy when that copy is relevant to the query and to the ad's URL [M]. Some assets, such as grammar fixes or special offers, are fully automated: you cannot create, edit or customize them [M].
@@ -963,6 +970,7 @@ Sources: F1081–F1087
 
 ## 5. What is not known
 
+- The method behind the AI Max figures of 14% (typical uplift) and 27% (campaigns mostly on exact and phrase match): Google's post gives no baseline, sample or period for the first and says the second comes from internal 2025 data for non-Retail advertisers; and how keywordless matching works. Sources: F1260, F1261, F1263.
 - No page found gives the date the broad match modifier was retired; they describe it as no longer a separate match type.
 - Pages disagree on whether plural/singular versions need adding for broad keywords: one advises adding both; the close-variant page says all match types include plurals.
 - On the "Search terms report" page, negatives cannot be added directly; other pages say tick the term and choose Add as negative keyword. No page reconciles this.
@@ -1036,6 +1044,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-07: section 2.2 described only what the help page says about broad match with Smart Bidding. Added Google's March 2023 engineers' statement that broad match now reads intent with language models, and its statement that two ads from one advertiser used to be routed by Ad Rank and are now also weighed on the ad group's other keywords and landing page, stated beside the help page's Ad Rank rule. Section 2.5 said search term matching can serve for searches no keyword matches, with no source from Google; it now cites Google's 6 May 2025 AI Max post, including its 14% and 27% figures and what the post leaves out | 2.2, 2.5, 5 |
 | 2026-12-17 | AI Max and the API: one help page says not available (and says support was expected in 2025), the developer page describes it. Both now stated. Added the September 2026 upgrade of the Broad match keywords setting, the language limit on close variants and the relevance step in the keyword-or-theme order. New page: [which searches your ads can enter](reference/search-matching.md) | 2.1, 2.2, 2.5, 2.7 |
 | 2026-12-16 | The pointer for Ad Rank named module 03; it now names and links module 01 | 2.5 |
 | 2026-12-16 | Said no page found describes ranks below the two identical-match tiers. Google gives relevance prioritisation, then Ad Rank | 5 |

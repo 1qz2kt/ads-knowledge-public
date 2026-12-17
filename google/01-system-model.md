@@ -1,6 +1,6 @@
 # 01 — System model
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the simulators section completed by card G-05; earlier that day: the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected, and the learning durations table completed; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the matching and one-ad-per-advertiser steps of the auction reworded, and what is unpublished added, by card G-07; the simulators section completed by card G-05; earlier that day: the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected, and the learning durations table completed; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
 
 **Where this sits:** This is the second module in the chain. It builds on the account basics in module 00 and explains the machinery (auction, quality, price, budget, learning) that the structure, bidding, audience, creative and diagnostics modules all rely on.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -54,9 +54,9 @@ When something looks wrong, you do not have to guess. There are tools that repla
 Every time someone searches on Google, the system has to decide which advertisers' ads appear, how many, and in what order. It does this with an [**auction**](14-glossary.md#auction): an automatic, per-search contest that every eligible ad enters each time it could appear for that search [M]. The auction is run again for the next search, so the same ad can win, lose or sit in a different position from one search to the next [M]. An **impression** is one showing of an ad; a **click** is a person selecting it; a **keyword** is the word or phrase an advertiser chooses to make an ad eligible for searches [I].
 
 The sequence for one search, as the help pages describe it:
-1. **Matching.** The system starts by finding all ads whose keywords match the search [M].
+1. **Matching.** The system starts by finding the ads that match the search. In keyword-based Search that means ads whose keywords match [M]. Google's engineers wrote in March 2023 that broad match now uses language models to read the intent of a search, including word order [E], and Google's May 2025 AI Max post says search term matching can reach searches through keywordless technology as well as through keywords [M]. How that matching chooses queries is not published.
 2. **Eligibility checks.** Campaigns and ad groups must pass checks on budget, geotargeting (the places you chose to reach), audience targeting, negative keywords (words you chose to exclude), an approved ad and landing page, and time-of-day restrictions [M]. Ads aimed at a different country, or disapproved for a policy violation, are ignored in the auction [M]. An ad also cannot show when its daily budget is used up or it was disapproved [M].
-3. **One ad per advertiser.** Each advertiser's single highest-ranking ad enters the auction [M]. Keywords from the same account that match the same search term do not compete with each other [M], and an advertiser never bids against itself, in either the top or the bottom auction [M].
+3. **One ad per advertiser.** Each advertiser's single highest-ranking ad enters the auction [M]. The March 2023 engineers' article says that when two ads from one advertiser match a query, the system used to rely on Ad Rank and now also weighs the other keywords in the ad group and the ad's landing page [E]. The help pages say Ad Rank only; both are stated, and no page says which is current. Keywords from the same account that match the same search term do not compete with each other [M], and an advertiser never bids against itself, in either the top or the bottom auction [M].
 4. **The contest.** The auction runs and the ads with the highest Ad Rank across all advertisers are shown [M].
 
 Google runs a separate auction for each ad location on the results page (for example above the organic results and below them), not one auction for the whole page [M].
@@ -112,7 +112,7 @@ B wins the top location despite bidding half as much, because its score is highe
 - Mistake: raising bids when the real problem is quality. A low Ad Rank can come from quality, bids or targeting, so check which one it is first [M].
 - A help page about a top/bottom auction change states that the unfair advantage policy still applies within a single ad location and that the change does not loosen query matching or change how many top ads are shown [M].
 
-Sources: F829, F5, F8–F10, F14, F15, F20–F24, F26–F28, F32–F34, F41–F51, F55, F74–F76, F78, F79, F82–F88, F93, F95, F96, F98, F149, F175, F196, F201, F209, F280, F298, F362
+Sources: F829, F5, F8–F10, F14, F15, F20–F24, F26–F28, F32–F34, F41–F51, F55, F74–F76, F78, F79, F82–F88, F93, F95, F96, F98, F149, F175, F196, F201, F209, F280, F298, F362, F848–F853
 
 ### 2.2 Quality Score and ad quality
 
@@ -598,6 +598,8 @@ Sources: F564, F574, F683
 
 ## 5. What is not known
 
+- No Google publication found describes the current end-to-end design for ranking ads. Google's research papers cover the search ads click model as it was in 2013 and in 2022 and a conversion model tested on app-install ads in 2021, and none says it is the model behind Ad Rank, Smart Bidding or any campaign type today [E] (see the [G-07 maths page](maths/ranking-stack.md)). The papers also leave the combination of predictions and bids unstated. Sources: F854, F855.
+
 - No platform page found gives a formula, point scale or weighting for Ad Rank, or lists the six Ad Rank factors in one place; the "set of six" is reassembled from several pages.
 - The numeric thresholds (0 and 40) are labeled illustrations; actual thresholds are set dynamically per auction and are not published.
 - No page found says how Quality Score's three components are weighted into the 1–10 number, or what values separate each rating.
@@ -663,6 +665,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-07: the first step of the auction said the system finds all ads whose keywords match the search. Google's March 2023 engineers' article says broad match now uses language models to read intent, and its May 2025 AI Max post says search term matching also uses keywordless technology; the step now says so. The one-ad-per-advertiser step now also states that article's statement that the system used to rely on Ad Rank and now also weighs the ad group's other keywords and the landing page, beside the help pages that say Ad Rank. Section 5 says no publication describes the current end-to-end ranking design | 2.1, 5 |
 | 2026-12-17 | Card G-05 review: the lines saying Enhanced CPC remains for hotel campaigns now say what Google's hotel page says: it describes Enhanced CPC for hotel campaigns on Manual CPC or CPC%, and announces their migration to Search campaigns for Travel from Q4 2026, where it is not available. Matches module 04 section 2.6 | 2.3, 6 |
 | 2026-12-17 | Card G-05: the simulators section covered only the bid simulators and listed the conditions where they do not work without one Google gives: a campaign that reached or nearly reached its average daily budget in the last 7 days may get no estimate. Added the Smart Bidding simulators (targets and budgets), Google's advice to use the Target CPA and Target ROAS simulators, and that active bid adjustments are taken into account | 2.7 |
 | 2026-12-17 | Card G-04: the table of learning durations listed the 7-day Learning label, convergence, evaluation and experiment times but not the initial learning period that Google gives by conversion volume (up to 4 weeks below 30 conversions, down to 2 weeks at 100 and 500). Added as a row, and the G-04 maths page explains the statistics | 2.5 |
