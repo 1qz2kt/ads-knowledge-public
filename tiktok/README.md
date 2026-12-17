@@ -6,6 +6,8 @@ This folder teaches TikTok advertising across the whole funnel: from awareness a
 
 ## 1. How to read it
 
+Have a work question? Start at the [task index](task-index.md): questions grouped by stage of work, each linked to the part of the library that answers it.
+
 Read the modules in the order below. The teaching modules come to about 363,000 words, so expect many sittings. A shorter route: read section 1 ("The idea in plain words") of every module in this order, then go back for section 2.
 
 | Stage | What you learn | Modules, in order | Words |

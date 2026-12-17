@@ -30,7 +30,7 @@ How to answer from this library:
 - Follow [AGENTS.md]({RAW}AGENTS.md): answer from the modules, cite module, section and evidence tag, keep the date, and say "not known" when the modules do not answer.
 - Evidence tags: [M] the platform's own pages; [E] Meta engineering and research; [P] named practitioners; [S] social posts (hypotheses only); [A] platform AI assistants (leads to check); [K] background knowledge; [T] cited textbook or peer-reviewed theory; [I] our own explanation or arithmetic.
 - Platforms change often: every module states the date it was checked. Confirm anything important on the platform's current page.
-- Read one platform at a time. For a work question on a platform with a task index (Meta, Google) start with that index; otherwise start with the platform README, then only the modules the question needs.
+- Read one platform at a time. For a work question on a platform with a task index (Meta, Google, TikTok) start with that index; otherwise start with the platform README, then only the modules the question needs.
 """
 
 
