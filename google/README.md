@@ -6,7 +6,9 @@ This folder teaches Google advertising across the whole funnel: from awareness a
 
 ## 1. How to read it
 
-Read the modules in the order below. The teaching modules come to about 462,000 words, so expect many sittings. A shorter route: read section 1 ("The idea in plain words") of every module in this order, then go back for section 2.
+Have a work question? Start at the [task index](task-index.md): questions grouped by stage of work, each linked to the part of the library that answers it.
+
+To learn the subject, read the modules in the order below. The teaching modules come to about 462,000 words, so expect many sittings. A shorter route: read section 1 ("The idea in plain words") of every module in this order, then go back for section 2.
 
 | Stage | What you learn | Modules, in order | Words |
 |---|---|---|---|
@@ -85,6 +87,7 @@ Tags on every claim:
 ## 4. Files
 
 - `NN-*.md`: the modules.
+- `task-index.md`: work questions by stage of work, each linked to the sections, maths pages, reference rows and decision tree nodes that answer it.
 - `research/facts.jsonl`: every fact, one per line, with its fact ID (`fid`), source URL, claim, tier (tag) and the date it was checked.
 - `reference/`: look-up pages built from the facts; see [reference/README.md](reference/README.md).
 - `maths/`: derivations with scripts that recompute every worked example; see [maths/README.md](maths/README.md).
