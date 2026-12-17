@@ -26,7 +26,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-NUMBER = r"\d[\d,]*(?:\.\d+)?"
+NUMBER = r"\d(?:[\d,]*\d)?(?:\.\d+)?"   # no trailing comma: "1, 2" is the numbers 1 and 2
 # (pattern, how to find numbers inside a match): "all" = every number in group 1; "values" = numbers after "=" in group 1
 REGIONS = [
     (re.compile(r"<!-- example:([a-z0-9-]+) -->(.*?)<!-- /example:\1 -->", re.S), 2, "all"),

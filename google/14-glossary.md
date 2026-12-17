@@ -960,7 +960,7 @@ Used in: [00 — Foundations](00-foundations.md)
 
 <a id="marketing-mix-model"></a>
 ### marketing mix model
-A statistical model that estimates what each channel contributed to sales from aggregate historical data, without tracking individual people. [I] *(from [10](10-measurement.md))*
+A statistical model that estimates what each channel contributed to sales from aggregate historical data, without tracking individual people. [I] Google's open-source one is [Meridian](#meridian). *(from [10](10-measurement.md))*
 Used in: [10 — Measurement and attribution](10-measurement.md)
 
 <a id="masthead"></a>
@@ -998,7 +998,7 @@ Used in: [07 — Catalog and commerce](07-catalog-commerce.md)
 
 <a id="meridian"></a>
 ### Meridian
-Google's marketing mix modelling product. No page found describes how it works, so only that definition is given. [M] *(from [10](10-measurement.md))*
+Google's open-source marketing mix model: a Bayesian, geo-level model with carry-over (adstock), saturation (Hill), priors that can be set from experiments, and a budget optimiser. Its formulas and defaults are on the [Meridian maths page](maths/meridian-mmm.md). [M] *(from [10](10-measurement.md))*
 Used in: [10 — Measurement and attribution](10-measurement.md)
 
 <a id="modeled-conversion"></a>

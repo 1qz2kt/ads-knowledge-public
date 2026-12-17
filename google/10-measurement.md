@@ -597,7 +597,7 @@ Sources: F784, F785
 
 ### 2.10 Meridian and marketing mix modelling
 
-A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's open-source marketing mix model ([**Meridian**](14-glossary.md#meridian)). Google's Meridian page says it takes campaign data from Google Ads and Display & Video 360 through Google's MMM Data Platform, offers reach and frequency modelling for video and search query volume for paid search, and that Meridian GeoX turns experiment results into priors so the model can be calibrated with incrementality tests. [M] How it is run and what it outputs in detail is not covered here.
+A **marketing mix model (MMM)** is a statistical model that relates total spend in each channel over time to total outcomes such as sales, so it can estimate each channel's contribution without tracking individual people ([**marketing mix model**](14-glossary.md#marketing-mix-model)) [I]. **Meridian** is Google's open-source marketing mix model ([**Meridian**](14-glossary.md#meridian)). Google says it is built to answer three questions: each channel's historical ROI and contribution, each channel's response curve, and how to allocate a future budget. [M] It is a Bayesian geo-level hierarchical model: each channel's effect is a coefficient times a carry-over (adstock) curve and a saturation (Hill) curve of its media, every parameter has a prior, and the model is fitted by MCMC sampling, so the answer is a posterior distribution shown as ROI estimates with credible intervals, response curves and budget recommendations. [M] Google's Meridian page says it takes campaign data from Google Ads and Display & Video 360 through Google's MMM Data Platform, offers reach and frequency modelling for video and search query volume for paid search, and that Meridian GeoX turns experiment results into priors so the model can be calibrated with incrementality tests. [M] Meridian's CalibrationBuilder merges experiments after widening each for differences in spend, age and duration. [M] Its code is on GitHub (Apache-2.0, active; the older LightweightMMM repository is archived). [E] The formulas, defaults and worked examples are on the [Meridian maths page](maths/meridian-mmm.md); a step-by-step run guide is not covered here.
 
 What the platform's pages do say:
 - Incrementality test results can be used to calibrate and validate a marketing mix model [M]. The mechanism [I]: an experiment gives a causal figure for one channel in one period; the model, which is based on correlations over time, can be adjusted until its estimate for that channel agrees with the experiment.
@@ -608,7 +608,7 @@ How they complement each other [I]: experiments are precise but cover one channe
 
 A practitioner point about break-even returns, which a mix model could be used to test, is under Evidence below [I].
 
-Sources: F729–F731, F935, F936
+Sources: F729–F731, F935, F936, F948, F949, F950, F951, F952, F953, F954, F955, F956, F957, F958, F959, F960, F961
 
 ## 3. Practitioner evidence
 
@@ -781,7 +781,7 @@ No video or AI-assistant claims were supplied for these sections.
 - What "attribution reports process only conversions within the last 7 days" means exactly is terse in the source.
 - Which models Model comparison offers now that only two remain is not stated.
 - Whether the 3-day engaged-view maximum on lead form actions generally applies is unconfirmed.
-- Meridian and marketing mix modelling: the Meridian page names its data sources and the GeoX calibration route (section 2.10); no page read gives its outputs in detail or a step-by-step run guide.
+- Meridian and marketing mix modelling: Google's documentation gives its model, inputs, default priors, calibration, outputs and optimiser (section 2.10 and the [maths page](maths/meridian-mmm.md)). Not found: a tested accuracy figure against experiments, and default channel bounds for the optimiser. A step-by-step run guide was not read.
 - A platform page states that Google Ads reports conversions on the ad impression date, while other reporting tools use the conversion date, a difference called conversion delay [M] ([source](https://support.google.com/google-ads/answer/7457111?hl=en)); official pages still disagree on the average conversion-rate gain from deep linking (2.8 times on most pages, two times on one).
 - Pages differ at exactly 50% certainty of lift (shown at "50% or higher" versus "above 50%").
 - The exact thresholds for store visit reporting are not publicly disclosed.
@@ -832,6 +832,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-10: said how Meridian is run and what it outputs is not covered, and that no page read gives its outputs in detail or a run guide. Meridian's documentation gives its model (geo-level, adstock, Hill), inputs, default priors, calibration with experiments, outputs and budget optimiser, so section 2.10 states them and links the new maths page; the open question is narrowed to accuracy against experiments and the optimiser's default bounds | 2.10, 5 |
 | 2026-12-17 | Card G-09: said the Conversion Lift holdback range, duration and 1,000-conversion minimum came only from an AI assistant. The set-up page states them (holdback 1% to 50%, 30% with Brand and Search Lift; as short as 7 days, more than 14 recommended; up to 56 days; 1,000 conversions a month; $5,000), so the requirements table now holds them and five hypotheses rows are marked confirmed, partly contradicted or not stated. Certainty of lift now carries Google's definition (1 minus the p-value). The 1.3 to 3.5 interval and the 56-day extension are tied to the geo and user-based pages. The retailer example is labelled illustrative and its closing share corrected (1,100 of 1,900 credited conversions, about 58%, not 1,200 of 2,000) | 2.6, 4, 5 |
 | 2026-12-17 | Said Google does not publish how data-driven attribution divides credit. Google's methodology PDF (linked from the Help article) describes two parts, survival analysis, holdback training and the features used; only the formula and numeric weights are unpublished. Glossary and changelog wording changed to match | 1, 2.1 |
 | 2026-12-17 | Said no page describes Meridian. Google's Meridian page gives its data sources, reach and frequency modelling and GeoX calibration | 1, 2.10, 5 |
