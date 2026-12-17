@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the June 2026 names, Enhanced CPC for hotel campaigns and the bid-shortcut floors corrected by card G-05; earlier that day: the 1 June 2026 pacing sentence made exact, and the conversion-volume table, a 40-conversion example and the Learning status wording corrected; see section 8); earlier on 2026-12-16 (one sub-section moved; Enhanced CPC, the August 2026 change, ad-schedule pacing and stale unknowns corrected; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (10 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (what Google has published on the prediction behind Smart Bidding added by card G-07; the June 2026 names, Enhanced CPC for hotel campaigns and the bid-shortcut floors corrected by card G-05; earlier that day: the 1 June 2026 pacing sentence made exact, and the conversion-volume table, a 40-conversion example and the Learning status wording corrected; see section 8); earlier on 2026-12-16 (one sub-section moved; Enhanced CPC, the August 2026 change, ad-schedule pacing and stale unknowns corrected; see section 8)
 
 **Where this sits:** This module comes after the machinery (01), the signals (02) and the campaign structure (03). It turns them into decisions: how much to pay, how much to spend, and how to protect what the system has learned.
 **Read first:** [01 — System model](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -65,6 +65,10 @@ Sources: F145, F146, F147, F31, F188
 [**Smart Bidding**](14-glossary.md#smart-bidding) is the group of bid strategies in which Google's machine learning sets the bid for each individual auction, aiming at conversions or conversion value. Google trains it on hundreds of billions of search queries and combinations of signals, and it uses those signals at auction time to set the bid [M]. It is one of several bidding methods in Google Ads [M]. Strategies named in the help pages include Target ROAS and Maximize conversion value (both optimize for value), and enhanced CPC (ECPC), which has since ended for Search and Display campaigns (section 2.6) [M]. The other strategies (Maximize conversions, Target CPA) are defined in the next sections.
 
 Why it works this way: the system decides at the moment of each auction. A human cannot set a different bid for every combination of device, place, time and person. The algorithm can, so you give it a goal (a target or a "get the most" instruction) rather than a bid [I].
+
+What Google's research says about the prediction behind it: Google authors have published papers on predicting the click-through rate of search ads (2013 and 2022) and on predicting conversions that arrive late (2021, tested on app-install ads) [E], and a March 2023 article by two Google engineers on Think with Google says Smart Bidding builds a predictive model of who is likely to convert [M]. None of the papers names Smart Bidding as the system it describes. Among the sources we read, we found no Google publication of which model Smart Bidding uses, the full list of signals it weighs, or how its prediction becomes a bid (see the [G-07 maths page](maths/ranking-stack.md)).
+
+Sources: F2304–F2308, F2310
 
 Smart Bidding is not the only way to bid. [**Manual CPC**](14-glossary.md#manual-cpc) means you set the maximum cost per click yourself; it is covered in section 2.6.
 
@@ -1468,6 +1472,7 @@ Sources: F2281
 
 ## 5. What is not known
 
+- Which prediction model Smart Bidding uses, in the sources we read: Google's papers describe click and conversion prediction for the systems they name (search ads in 2013 and 2022, app-install ads in 2021), not Smart Bidding by name. Sources: F2307, F2308.
 - No platform page found gives one canonical table of all Smart Bidding strategies with their data requirements; the table above is assembled from names on separate pages.
 - The platform's pages disagree on strategy availability: one says availability depends on the campaign type or ad group, another says all bidding strategies are compatible with all campaign types. Section 2.1 follows the first.
 - The platform's pages do not state the minimum conversion volume for each strategy and campaign type; they say only that it varies. They give 50 conversions for foundational learning, and 50 per week and 15 days for Target ROAS.
@@ -1560,6 +1565,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-17 | Card G-07: the Smart Bidding overview explained the auction-time bid but not what Google has published about the prediction behind it. Added what Google's papers (2013, 2021, 2022) and its March 2023 Think with Google article say, and that none of the papers names Smart Bidding, in 2.1 and in section 5 | 2.1, 5 |
 | 2026-12-17 | Card G-05: the lines that built Target CPA and Target ROAS on top of Maximize conversions and Maximize conversion value now carry the June 2026 labels. Target CPA and Target ROAS are standalone options with the same behavior, and the old labels appear during the transition | 2.2, 2.3 |
 | 2026-12-17 | Card G-05: the open question on what the June 2026 label change relabelled is answered by Google's page, and the entry now says so | 5 |
 | 2026-12-17 | Card G-05: the shortcuts "bid is about the target times the predicted chance" and "about predicted value divided by the target ratio" are now called floors when only the target limits spending (a binding budget can push the bid below them). The research model's multiplier is at least the target in that case, and the toy auctions of the maths page give a multiplier of twice the target. Both stay our own reasoning, not Google's formula | 2.3, 2.4 |
