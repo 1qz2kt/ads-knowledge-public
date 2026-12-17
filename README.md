@@ -21,7 +21,7 @@ All three knowledge bases were researched and verified between 1 and 5 December 
 2. Read the modules in that order. Every term is explained the first time it appears, and again in the glossary (`14-glossary.md`).
 3. In a hurry? Read only section 1 ("The idea in plain words") of each module first, then come back for the detail.
 
-Have a work question about Meta or Google? Start at the task index ([Meta](meta/task-index.md), [Google](google/task-index.md)): questions grouped by stage of work, each linked to the part of the library that answers it.
+Have a work question about Meta, Google or TikTok? Start at the task index ([Meta](meta/task-index.md), [Google](google/task-index.md), [TikTok](tiktok/task-index.md)): questions grouped by stage of work, each linked to the part of the library that answers it.
 
 Each module has the same seven sections: the idea in plain words; mechanics (how the platform works, from its own pages); practitioner evidence; field hypotheses (untested); what is not known; check yourself (a quiz); and connects to (related modules). Meta modules 00–11 and 13 end with one more, a changelog.
 
