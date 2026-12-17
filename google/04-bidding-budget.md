@@ -66,7 +66,7 @@ Sources: F145, F146, F147, F31, F188
 
 Why it works this way: the system decides at the moment of each auction. A human cannot set a different bid for every combination of device, place, time and person. The algorithm can, so you give it a goal (a target or a "get the most" instruction) rather than a bid [I].
 
-What Google's research says about the prediction behind it: Google engineers have published papers on predicting the click-through rate of search ads (2013 and 2022) and on predicting conversions that arrive late (2021, tested on app-install ads), and a March 2023 engineers' article says Smart Bidding builds a predictive model of who is likely to convert [E]. None of these papers names Smart Bidding as the system it describes, and Google has not published which model Smart Bidding uses, which signals it weighs, or how its prediction becomes a bid [E] (see the [G-07 maths page](maths/ranking-stack.md)).
+What Google's research says about the prediction behind it: Google authors have published papers on predicting the click-through rate of search ads (2013 and 2022) and on predicting conversions that arrive late (2021, tested on app-install ads) [E], and a March 2023 article by two Google engineers on Think with Google says Smart Bidding builds a predictive model of who is likely to convert [M]. None of the papers names Smart Bidding as the system it describes. Among the sources we read, we found no Google publication of which model Smart Bidding uses, the full list of signals it weighs, or how its prediction becomes a bid (see the [G-07 maths page](maths/ranking-stack.md)).
 
 Sources: F2304–F2308, F2310
 
@@ -1472,7 +1472,7 @@ Sources: F2281
 
 ## 5. What is not known
 
-- Which prediction model Smart Bidding uses: Google's papers describe click and conversion prediction for the systems they name (search ads in 2013 and 2022, app-install ads in 2021), not Smart Bidding by name. Sources: F2307, F2308.
+- Which prediction model Smart Bidding uses, in the sources we read: Google's papers describe click and conversion prediction for the systems they name (search ads in 2013 and 2022, app-install ads in 2021), not Smart Bidding by name. Sources: F2307, F2308.
 - No platform page found gives one canonical table of all Smart Bidding strategies with their data requirements; the table above is assembled from names on separate pages.
 - The platform's pages disagree on strategy availability: one says availability depends on the campaign type or ad group, another says all bidding strategies are compatible with all campaign types. Section 2.1 follows the first.
 - The platform's pages do not state the minimum conversion volume for each strategy and campaign type; they say only that it varies. They give 50 conversions for foundational learning, and 50 per week and 15 days for Target ROAS.
@@ -1565,7 +1565,7 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
-| 2026-12-17 | Card G-07: the Smart Bidding overview explained the auction-time bid but not what Google has published about the prediction behind it. Added what Google's engineering papers (2013, 2021, 2022) and its March 2023 article say, and that none names Smart Bidding, in 2.1 and in section 5 | 2.1, 5 |
+| 2026-12-17 | Card G-07: the Smart Bidding overview explained the auction-time bid but not what Google has published about the prediction behind it. Added what Google's papers (2013, 2021, 2022) and its March 2023 Think with Google article say, and that none of the papers names Smart Bidding, in 2.1 and in section 5 | 2.1, 5 |
 | 2026-12-17 | Card G-05: the lines that built Target CPA and Target ROAS on top of Maximize conversions and Maximize conversion value now carry the June 2026 labels. Target CPA and Target ROAS are standalone options with the same behavior, and the old labels appear during the transition | 2.2, 2.3 |
 | 2026-12-17 | Card G-05: the open question on what the June 2026 label change relabelled is answered by Google's page, and the entry now says so | 5 |
 | 2026-12-17 | Card G-05: the shortcuts "bid is about the target times the predicted chance" and "about predicted value divided by the target ratio" are now called floors when only the target limits spending (a binding budget can push the bid below them). The research model's multiplier is at least the target in that case, and the toy auctions of the maths page give a multiplier of twice the target. Both stay our own reasoning, not Google's formula | 2.3, 2.4 |
