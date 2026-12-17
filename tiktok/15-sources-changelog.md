@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -98,12 +98,16 @@ These matter to anyone whose tools or agency platform use the API, because a ver
 | Events API | 1.0 | August 15, 2022 | H2 2024 | | [M] ([source](https://business-api.tiktok.com/portal/docs/changelog/v1.3)) |
 | Reporting API | v2.0 (separate "v2.0" documentation set) | October 23rd, 2026 | not shown | Basic, Audience and DSA reports merged into one Ad Report; advertisers per request 5 → 20; weekly and monthly time dimensions added | [M] ([source](https://business-api.tiktok.com/portal/docs/changelog/v2.0)) |
 
-The Marketing API timetable page was read in a browser on 2026-12-06; the other developer pages were read the same day.
+The Marketing API timetable page was read in a browser on 2026-12-06; the other developer pages were read the same day. The breaking-changes page was read again in a browser on 2026-12-17, and the three 2027 rows above (1 January, 15 January and 28 February) are stated as it gave them that day.
+
+Sources: F682, F683, F684, F685, F686, F687, F688, F689, F690, F691, F692, F693
 
 | Date | Change | Who it affects | Source |
 |---|---|---|---|
+| 2027-02-28 (upcoming) | The legacy /campaign/status/update/ endpoint no longer enables, disables or deletes GMV Max campaigns; use /campaign/gmv_max/status/update/ | Tools that switch GMV Max campaigns on, off or delete them | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
 | 2027-02-01 (upcoming) | The legacy industry field for ad account creation and industry retrieval is deprecated; use industry_id and /bc/industry/get/ | Agencies and tools that create ad accounts | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
-| 2027-01-01 (upcoming) | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation, including creating their ad groups, standard ads and Smart Creative ads; requests return an error. The page as read lists create and copy endpoints only. Migrate to the Upgraded Smart+ endpoints | Tools that build or copy manual campaigns | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2027-01-15 (upcoming) | Campaign-level customized posts end for GMV Max: the custom_anchor_video_list request parameter can no longer be used in GMV Max campaign endpoints, the campaign_custom_anchor_video_id and custom_anchor_video_list response parameters are removed, and /gmv_max/custom_anchor_video_list/get/ is fully deprecated. Use shop-level customized posts (/gmv_max/creation/custom_anchor_video_list/create/) | Tools that attach customized posts to GMV Max campaigns | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
+| 2027-01-01 (upcoming) | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation, including creating their ad groups, standard ads and Smart Creative ads; requests return an error. The page lists create and copy endpoints only; it gives no end date for Ads Manager [I]. Migrate to the Upgraded Smart+ endpoints | Tools that build or copy manual campaigns | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
 | 2026-12-07 (upcoming) | Upgraded Smart+ App Install and App Retargeting ad groups for apps eligible for Attribution Source Optimization must set app_attribution_source and app_data_source explicitly | App advertisers and their tools | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
 | 2026-12-01 (in effect) | The sandbox environment and all sandbox accounts are fully deprecated; create test accounts in production | Developers testing integrations | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
 | 2026-11-21 (in effect) | All ad accounts targeting Singapore must complete business verification; ad group creation, change and copy requests targeting Singapore are blocked otherwise | Advertisers targeting Singapore | [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)) |
@@ -167,19 +171,23 @@ Read these as leads: each row is what one author or channel says, and "Status" s
 - Two pages failed for technical reasons: www.wordstream.com (1 page, a secure-connection error) and www.sprinklr.com (1 page, an incomplete download).
 - 76 pages came back as short pages (under the length threshold). They were kept, so a few may hold less than a full article.
 - LinkedIn could not be read, and Reddit blocks automated reading. X and Threads were left out by the owner's choice. The platform's AI assistant was not used, so no answer from it appears anywhere in this knowledge base.
-- The developer pages (the Marketing API version timetable, Events API versions, breaking changes and What's New) load only in a browser and were read that way on 6 December 2026. In the What's New text, each line was cut at about 220 characters, so long entries may lack detail, and no 2024 entries were captured.
+- The developer pages (the Marketing API version timetable, Events API versions, breaking changes and What's New) load only in a browser and were read that way on 6 December 2026; the breaking-changes page was read again on 17 December 2026. In the What's New text, each line was cut at about 220 characters, so long entries may lack detail, and no 2024 entries were captured.
 - No scheduled change dated after 2026-12-06 was found on the help pages; the upcoming items in section 5 all come from the developer documentation or from wording on help pages.
 
 ## 5. What is most likely to change next
 
 - **2026-12-07:** Upgraded Smart+ App Install and App Retargeting ad groups for eligible apps must set the attribution source and data source explicitly in the API [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)).
-- **2027-01-01:** Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)). If a tool still builds manual campaigns this way, plan the move to Upgraded Smart+ [I]. This is an API change; the page does not say that Ads Manager stops offering manual campaigns [I].
+- **2027-01-01:** Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)). If a tool still builds manual campaigns this way, plan the move to Upgraded Smart+ [I]. This is an API change; the page gives no end date for Ads Manager and does not say that it stops offering manual campaigns [I].
+- **2027-01-15:** Campaign-level customized posts end for GMV Max; use shop-level customized posts [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)). If a tool sends custom_anchor_video_list with GMV Max campaigns, change it before that date [I].
 - **2027-02-01:** The legacy industry field for ad account creation is deprecated; use industry_id [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)).
+- **2027-02-28:** The legacy /campaign/status/update/ endpoint stops handling GMV Max campaigns; use /campaign/gmv_max/status/update/ [M] ([source](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)). If a tool switches GMV Max campaigns on, off or deletes them through the old endpoint, move it before that date [I].
 - **2027 (no day given):** ClickButton and PlaceAnOrder events are sunset [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-adopt-tiktoks-updated-standard-events?lang=en)). Check event names in [03-campaign-structure](03-campaign-structure.md).
 - **API version sunsets:** Marketing API v1.3 and Events API 2.0 both show "TBD" as the end date, so no sunset is announced yet [M] ([source](https://business-api.tiktok.com/portal/docs/timelines/v1.3)). A separate v2.0 documentation set already exists, with Reporting API v2.0 launched on 2026-10-23 [M] ([source](https://business-api.tiktok.com/portal/docs/changelog/v2.0)); watch for the older reporting endpoints to be retired [I].
 - **In beta:** TikTok One Content Suite is in Global Beta, with access through a TikTok rep (announced 2026-05-13) [M] ([source](https://ads.tiktok.com/business/en-US/blog/tiktok-one-creative-platform)).
 - **Rolling out:** one practitioner reports GMV Max Pro is still rolling out to some advertisers [P] ([source](https://www.pattern.com/blog/tiktok-gmv-max)); no platform page in the sources confirms this.
 - **Planned, status unknown:** a help page said advertisers would be able to respond to buyer reviews by the end of 2025, and still described it as not yet possible [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-ad-after-conversion-experience-customer-review-guidelines?lang=en)). The Search Ads API was launched in Closed Beta on 2025-08-01 [M] ([source](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)); its current status is not shown, though later notes add Search Ads support to Upgraded Smart+.
+
+Sources for the 2027-01-01, 2027-01-15 and 2027-02-28 items: F682, F683, F684, F685, F686, F687, F688, F689, F690, F691, F692, F693
 
 The platform's pages win over this module whenever they differ; check the date on the page.
 
@@ -193,10 +201,6 @@ These are the questions the platform's public pages do not answer, or answer in 
 |---|---|---|---|---|
 | Buyer rating scale for an advertised product | Buyers can rate their experience on a 0 to 5 scale. | Customers rate their overall experience on a 1 to 5 star scale. | Neither page is dated, so the current scale is unclear. Do not build reporting that depends on one scale; check what Ads Manager shows for your account [I]. | [M] ([source](https://ads.tiktok.com/resources/help/article/about-ad-account-health-in-tiktok-ads-manager?lang=en)); [M] ([source](https://ads.tiktok.com/resources/help/article/tiktok-ad-after-conversion-experience-customer-review-guidelines?lang=en)) |
 | Genre field limit in streaming ad catalogs | A streaming title can have at most 2 genres, comma separated. | The genre field is required and allows at most 5 comma-separated values. | Neither page is dated, so the current limit is unclear. Send no more than 2 genres per title, which fits both readings [I]. | [M] ([source](https://ads.tiktok.com/resources/help/article/available-fields-for-streaming-ads-catalogs?lang=en)); [M] ([source](https://ads.tiktok.com/resources/help/article/creative-specifications-for-streaming-ads?lang=en)) |
-
-### Dated changes not yet recorded here
-
-- TikTok's [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3) also lists GMV Max changes dated 15 January and 28 February 2027. They are not yet recorded in this library, so read the page before you plan GMV Max work around those dates [I].
 
 ### Foundations ([00](00-foundations.md))
 
@@ -431,6 +435,15 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
 
+### 2026-12-17: the three 2027 API changes read from the breaking-changes page (T-03, part 2)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2 and 5, row 2027-01-01 | The change was stated from the page as read on 2026-12-06 | The same change, restated from the page read on 2026-12-17: five endpoints (/campaign/create/, /campaign/copy/task/create/, /adgroup/create/, /ad/create/, /ad/aco/create/) stop creating or copying non-Search Legacy Manual Flow campaigns for the Sales, App Promotion and Lead Generation objectives, or creating ad groups or ads under them; requests return an error; the page names the Upgraded Smart+ endpoints as the replacement and gives no end date for Ads Manager [I] | [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3), read 2026-12-17; facts `t02-20261217-001` to `-006` |
+| 2 and 5, new rows | GMV Max change of 15 January 2027 not recorded | Added: campaign-level customized posts end for GMV Max, and the replacement is shop-level customized posts [M] | the same page; facts `t02-20261217-007` to `-010` |
+| 2 and 5, new rows | GMV Max change of 28 February 2027 not recorded | Added: /campaign/status/update/ stops handling GMV Max campaigns; use /campaign/gmv_max/status/update/ [M] | the same page; facts `t02-20261217-011` and `-012` |
+| 6, open questions | A "Dated changes not yet recorded here" item said the two GMV Max dates were not in the library | Removed: both are recorded | the same page |
+
 ### 2026-12-17: catch-all blocks folded into their topics (T-15)
 
 Modules 04, 06, 07, 13, 21 and 25 had blocks appended late: a catch-all sub-section (in 13, an unnumbered block) held rules that belong with other sections, and in 25 sections 2.9 and 2.10 sat inside section 5 (What is not known), after 2.11. Each sub-section below moved to the section it belongs with. No sentence, number or tag changed; only headings did, where shown. No section number changed. Where a section has one closing Sources line for all its sub-sections, the moved sub-section follows that line, so no Sources line was split from what it covers. The headings 04 2.11, 06 2.12, 07 2.13, 13 "Supplementary rules and details" and 21 2.11 no longer exist; their lead-in paragraphs, which only described the block, were removed with them. The six links into these modules from this module use the anchor #5-what-is-not-known, which is unchanged. One pointer in module 17 (04, 2.5 and 2.11) now reads 04, 2.5; see that module's own changelog.
@@ -510,4 +523,4 @@ Modules 04, 06, 07, 13, 21 and 25 had blocks appended late: a catch-all sub-sect
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
 | 2 and 5, row 2027-01-01 | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation | The same, and this includes creating their ad groups, standard ads and Smart Creative ads; the page as read lists create and copy endpoints only, and does not say that Ads Manager stops offering manual campaigns | [developer page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3), read 2026-12-06 |
-| 6, open questions | Nothing about GMV Max changes dated 2027 | Noted as not yet recorded: the changes of 15 January and 28 February 2027 [I] | [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3); those two entries are not yet read into this library |
+| 6, open questions | Nothing about GMV Max changes dated 2027 | Noted as not yet recorded: the changes of 15 January and 28 February 2027 [I] | [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3); those two entries were not yet read into this library on that day; superseded by the 2026-12-17 rows above |
