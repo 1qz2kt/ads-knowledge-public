@@ -2242,7 +2242,7 @@ Total: 1833 rows.
 | Device selection (seasonality adjustment) | Not stated | — | Not stated | Device selection does not apply to App campaigns in a seasonality adjustment. | Not seen on screen | 2026-12-05 | F2890 |
 | Include Display Network (Search campaign) | Google Ads Editor > Include Display Network dropdown | Enabled | Not stated | Selecting Enabled turns on Display Expansion for a Search campaign. | Not seen on screen | 2026-12-05 | F2891 |
 | Include non-skippable video ad formats | Conversions settings in Google Ads | On | Not stated | Opts in to bumper ads on in-stream YouTube and AdMob rewarded and interstitial inventory; other short video formats are not controlled by it. | Not seen on screen | 2026-12-05 | F2892–F2895 |
-| Location Manager | Tools > Shared library > Location Manager | — | Not stated | Holds the locations you can use; a group built with attribute filters automatically includes future matching locations. | Not seen on screen | 2026-12-05 | F2896–F2898 |
+| Location Manager | Tools > Shared library > Location Manager | — | Not stated | Holds the locations you can use; a group built with attribute filters automatically includes future matching locations. | Menu entry seen on screen | 2026-12-05 | F2896–F2898 |
 | Video partners on the Display Network (GVP) | Forecast page | Included; Excluded | Included | Includes or excludes Google video partners in a media plan or ad format; removing them on the plan page limits targeting to selected lineups. | Not seen on screen | 2026-12-05 | F2899–F2901 |
 
 ### Tools: Account settings
