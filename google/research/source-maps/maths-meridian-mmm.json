@@ -1,0 +1,320 @@
+{
+ "F1": {
+  "fid": "g10-20261217-01",
+  "url": "https://developers.google.com/meridian/docs/basics/meridian-introduction",
+  "tier": "M",
+  "src": "official"
+ },
+ "F2": {
+  "fid": "g10-20261217-02",
+  "url": "https://developers.google.com/meridian/docs/basics/meridian-introduction",
+  "tier": "M",
+  "src": "official"
+ },
+ "F3": {
+  "fid": "g10-20261217-03",
+  "url": "https://developers.google.com/meridian/docs/basics/meridian-introduction",
+  "tier": "M",
+  "src": "official"
+ },
+ "F4": {
+  "fid": "g10-20261217-04",
+  "url": "https://developers.google.com/meridian/docs/causal-inference/bayesian-inference",
+  "tier": "M",
+  "src": "official"
+ },
+ "F5": {
+  "fid": "g10-20261217-05",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/model-spec",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "g10-20261217-06",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/model-spec",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "g10-20261217-07",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/model-spec",
+  "tier": "M",
+  "src": "official"
+ },
+ "F8": {
+  "fid": "g10-20261217-08",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/model-spec",
+  "tier": "M",
+  "src": "official"
+ },
+ "F9": {
+  "fid": "g10-20261217-09",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/media-saturation-lagging",
+  "tier": "M",
+  "src": "official"
+ },
+ "F10": {
+  "fid": "g10-20261217-10",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/media-saturation-lagging",
+  "tier": "M",
+  "src": "official"
+ },
+ "F11": {
+  "fid": "g10-20261217-11",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-adstock-decay-spec-parameter",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "g10-20261217-12",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-max-lag-parameter",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "g10-20261217-13",
+  "url": "https://developers.google.com/meridian/docs/user-guide/configure-model",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "g10-20261217-14",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/input-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "g10-20261217-15",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/input-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F16": {
+  "fid": "g10-20261217-16",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/collect-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "g10-20261217-17",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/collect-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "g10-20261217-18",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/amount-data-needed",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "g10-20261217-19",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/geo-selection-national-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "g10-20261217-20",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/national-models",
+  "tier": "M",
+  "src": "official"
+ },
+ "F21": {
+  "fid": "g10-20261217-21",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/default-prior-distributions",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "g10-20261217-22",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/default-prior-distributions",
+  "tier": "M",
+  "src": "official"
+ },
+ "F23": {
+  "fid": "g10-20261217-23",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/default-prior-distributions",
+  "tier": "M",
+  "src": "official"
+ },
+ "F24": {
+  "fid": "g10-20261217-24",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/roi-mroi-contribution-parameterizations",
+  "tier": "M",
+  "src": "official"
+ },
+ "F25": {
+  "fid": "g10-20261217-25",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/roi-priors-and-calibration",
+  "tier": "M",
+  "src": "official"
+ },
+ "F26": {
+  "fid": "g10-20261217-26",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/roi-priors-and-calibration",
+  "tier": "M",
+  "src": "official"
+ },
+ "F27": {
+  "fid": "g10-20261217-27",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-custom-priors-past-experiments",
+  "tier": "M",
+  "src": "official"
+ },
+ "F28": {
+  "fid": "g10-20261217-28",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-custom-priors-past-experiments",
+  "tier": "M",
+  "src": "official"
+ },
+ "F29": {
+  "fid": "g10-20261217-29",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-custom-priors-past-experiments",
+  "tier": "M",
+  "src": "official"
+ },
+ "F30": {
+  "fid": "g10-20261217-30",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/set-custom-priors-past-experiments",
+  "tier": "M",
+  "src": "official"
+ },
+ "F31": {
+  "fid": "g10-20261217-31",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/roi-priors-and-calibration",
+  "tier": "M",
+  "src": "official"
+ },
+ "F32": {
+  "fid": "g10-20261217-32",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/optimization-without-reach-frequency",
+  "tier": "M",
+  "src": "official"
+ },
+ "F33": {
+  "fid": "g10-20261217-33",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/optimization-without-reach-frequency",
+  "tier": "M",
+  "src": "official"
+ },
+ "F34": {
+  "fid": "g10-20261217-34",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/interpret-optimizations",
+  "tier": "M",
+  "src": "official"
+ },
+ "F35": {
+  "fid": "g10-20261217-35",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/roi-mroi-response-curves",
+  "tier": "M",
+  "src": "official"
+ },
+ "F36": {
+  "fid": "g10-20261217-36",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/roi-mroi-response-curves",
+  "tier": "M",
+  "src": "official"
+ },
+ "F37": {
+  "fid": "g10-20261217-37",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/health-checks",
+  "tier": "M",
+  "src": "official"
+ },
+ "F38": {
+  "fid": "g10-20261217-38",
+  "url": "https://developers.google.com/meridian/docs/post-modeling/health-checks",
+  "tier": "M",
+  "src": "official"
+ },
+ "F39": {
+  "fid": "g10-20261217-39",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/reach-frequency",
+  "tier": "M",
+  "src": "official"
+ },
+ "F40": {
+  "fid": "g10-20261217-40",
+  "url": "https://developers.google.com/meridian/docs/advanced-modeling/paid-search-modeling",
+  "tier": "M",
+  "src": "official"
+ },
+ "F41": {
+  "fid": "g10-20261217-41",
+  "url": "https://developers.google.com/meridian/docs/migrate",
+  "tier": "M",
+  "src": "official"
+ },
+ "F42": {
+  "fid": "g10-20261217-42",
+  "url": "https://github.com/google/meridian",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F43": {
+  "fid": "g10-20261217-43",
+  "url": "https://github.com/google/meridian/blob/main/README.md",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F44": {
+  "fid": "g10-20261217-44",
+  "url": "https://github.com/google/lightweight_mmm",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F45": {
+  "fid": "g10-20261217-45",
+  "url": "https://github.com/google/meridian/blob/main/meridian/model/prior_distribution.py",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F46": {
+  "fid": "g10-20261217-46",
+  "url": "https://sites.stat.columbia.edu/gelman/book/BDA3.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F47": {
+  "fid": "g10-20261217-47",
+  "url": "https://sites.stat.columbia.edu/gelman/book/BDA3.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F48": {
+  "fid": "g10-20261217-48",
+  "url": "https://sites.stat.columbia.edu/gelman/book/BDA3.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F49": {
+  "fid": "g08-20261217-18",
+  "url": "https://developers.google.com/meridian",
+  "tier": "M",
+  "src": "official"
+ },
+ "F50": {
+  "fid": "g08-20261217-19",
+  "url": "https://developers.google.com/meridian",
+  "tier": "M",
+  "src": "official"
+ },
+ "F51": {
+  "fid": "g09-20261217-22",
+  "url": "https://developers.google.com/meridian/geox",
+  "tier": "M",
+  "src": "official"
+ },
+ "F52": {
+  "fid": "g09-20261217-23",
+  "url": "https://developers.google.com/meridian/geox/intro-to-geox",
+  "tier": "M",
+  "src": "official"
+ },
+ "F53": {
+  "fid": "g09-20261217-26",
+  "url": "https://github.com/google/meridian-geox",
+  "tier": "E",
+  "src": "engineering"
+ }
+}
