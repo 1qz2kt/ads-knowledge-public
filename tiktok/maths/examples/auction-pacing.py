@@ -61,16 +61,22 @@ def ex_theory_rank():
     res = varian(ADS)
     rows = []
     for pos, (n, b, e, sc, pr) in enumerate(res, 1):
-        rows.append([pos, n, f(b), f(e, 1), f(sc), "no one below, so the minimum applies" if pr is None else f(pr)])
+        rows.append([pos, n, f(b), f(e, 1), f(sc), "none shown (no ad below)" if pr is None else f(pr)])
     bid_order = [a[0] for a in sorted(ADS, key=lambda a: a[1], reverse=True)]
     score_order = [r[0] for r in res]
     a_n, a_b, a_e, a_s, a_p = res[0]
+    pos = {r[0]: i for i, r in enumerate(res)}
+    d_score, c_score = ADS[3][1] * ADS[3][2], ADS[2][1] * ADS[2][2]
+    verb = "above" if pos["D"] < pos["C"] else "below"
+    assert (d_score > c_score) == (verb == "above"), "ranking sentence disagrees with the computed order"
+    quality_line = (f"- Ad D bids {f(ADS[3][1])}, the lowest bid; its quality index {f(ADS[3][2], 1)} lifts its score to {f(d_score)}, "
+                    f"which still ranks {verb} ad C at {f(c_score)}. Quality moves a score, and does not always change the place.")
     return "\n".join([
         "Inputs: illustrative input, not a benchmark. Bids and quality indices are round numbers we chose; TikTok publishes neither a quality scale nor a price rule.", "",
         table(["Place", "Ad", "Bid", "Quality index", "Score (bid × quality)", "Price to keep the place (next score ÷ own quality)"], rows), "",
         f"- Order by bid alone: {', '.join(bid_order)}. Order by score: {', '.join(score_order)}.",
         f"- The top ad bids {f(a_b)} and would pay {f(a_p)}: the second score {f(res[1][3])} divided by its own quality {f(a_e, 1)}.",
-        f"- The lowest-bid ad D ranks above C because its quality index {f(ADS[3][2], 1)} lifts its score to {f(ADS[3][1] * ADS[3][2])}, against {f(ADS[2][1] * ADS[2][2])} for C.",
+        quality_line,
     ])
 
 

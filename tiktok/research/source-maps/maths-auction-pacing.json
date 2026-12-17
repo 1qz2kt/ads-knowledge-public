@@ -300,7 +300,7 @@
   "src": "official"
  },
  "F51": {
-  "fid": "official-e0ab7b-1b5481",
+  "fid": "t06-20261217-15",
   "url": "https://ads.tiktok.com/resources/help/article/how-to-turn-on-max-delivery-optimization-for-your-live-gmv-max-campaign?lang=en",
   "tier": "M",
   "src": "official"
@@ -494,6 +494,12 @@
  "F83": {
   "fid": "official-60b11b-ce7a4d",
   "url": "https://ads.tiktok.com/resources/help/article/about-video-metrics-for-live-gmv-max-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F84": {
+  "fid": "official-ae127f-273c58",
+  "url": "https://ads.tiktok.com/resources/help/article/budget?lang=en",
   "tier": "M",
   "src": "official"
  }

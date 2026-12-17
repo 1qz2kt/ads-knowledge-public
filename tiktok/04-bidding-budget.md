@@ -341,7 +341,7 @@ Copying a campaign is one way to test a new budget or bid without changing the o
 
 Sources: F451–F455, F468, F469, F488
 
-#### Dynamic daily budget, CBO and the pace setting (T-06)
+#### Dynamic daily budget, CBO and the pace setting
 **Dynamic daily budget.** The developer documentation defines it as the average daily budget over a week: daily cost will not exceed 125% of the average and weekly cost will not exceed 7 times it. [M] The Help Center says the week runs from Sunday to Saturday, that a day can spend up to 25% more where delivery is better, and gives 50 USD as its example (daily spend 37.50 to 62.50 USD, at most 350 USD a week). [M] It is generally available for Traffic, App Promotion, Web Conversions, Lead Generation and Product Sales (Video Shopping Ads only), and allowlist-only for Reach, Video Views and Engagement. [M] With CBO on, the campaign budget can be total, dynamic daily or daily, and the ad group budget settings are ignored. [M]
 
 **CBO split.** The pages say it is normal for most of a CBO campaign's spend to come from one or two ad groups, because budget goes to predicted better performers. [M] They give no allocation rule. In the developer documentation the pace setting is ignored with CBO on and set to smooth. [M] The arithmetic of the caps and a toy allocation, labelled as theory and illustration, are on [the auction and pacing page](maths/auction-pacing.md). [I]

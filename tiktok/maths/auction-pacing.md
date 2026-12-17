@@ -78,11 +78,11 @@ Inputs: illustrative input, not a benchmark. Bids and quality indices are round 
 | 1 | B | 3.00 | 1.5 | 4.50 | 2.67 |
 | 2 | A | 4.00 | 1.0 | 4.00 | 2.50 |
 | 3 | C | 2.50 | 1.0 | 2.50 | 2.00 |
-| 4 | D | 1.00 | 2.0 | 2.00 | no one below, so the minimum applies |
+| 4 | D | 1.00 | 2.0 | 2.00 | none shown (no ad below) |
 
 - Order by bid alone: A, B, C, D. Order by score: B, A, C, D.
 - The top ad bids 3.00 and would pay 2.67: the second score 4.00 divided by its own quality 1.5.
-- The lowest-bid ad D ranks above C because its quality index 2.0 lifts its score to 2.00, against 2.50 for C.
+- Ad D bids 1.00, the lowest bid; its quality index 2.0 lifts its score to 2.00, which still ranks below ad C at 2.50. Quality moves a score, and does not always change the place.
 <!-- /example:theory-rank -->
 
 Two things to notice `[I]`. The ad that bids most (A) is not first: the ad that bids less but has a higher quality index is, which is the sense in which "quality can substitute for bid". And the first ad's price is below its bid, as the table shows, because the price depends on the ad below and not on its own bid. Whether TikTok's price falls below the bid is exactly what its pages do not say.
@@ -96,10 +96,10 @@ T-08 owns the full maths of each bid strategy; this section stays at the pacing 
 **TikTok states `[M]`.**
 - Maximum Results aims for the highest conversion volume within the budget and does not aim at a target CPA, so CPA fluctuates (F14, F15). Maximum Delivery needs no bid amount (F20); in the developer enumeration it is BID_TYPE_NO_BID, which disables bid control to spend the budget fully (F22).
 - Target Cost per Result keeps the average cost per result at or below the amount you set, and also aims at it with actual CPA slightly above or below; it varies day to day while the average stays near the bid (F16 to F18). The glossary defines Cost Cap as a bid strategy that gives the system an average cost per result to achieve (F19), and the enumeration names BID_TYPE_CUSTOM "Cost Cap" and recommends it for cost stability although the budget may not be used effectively (F22, F23). Bid Cap is defined as a maximum amount the system can spend to achieve a result (F21). The two pages on Target Cost per Result differ on "at or below" against "slightly above or below"; both are given here.
-- A Target Cost per Result ad group that fails to spend usually has a CPA bid that is too low; the pages say to raise the bid or switch to Maximum Results (F67). With low budget utilisation, raise the bid by at least 20% (F63). Lowering a bid at once when results miss target leads to a drastic spending drop, and a bid entered high performs better than one raised gradually from low (F64, F65). Raising a budget often raises cost per result (F61), and Maximum Results shows more cost volatility when competition is high (F66).
+- A Target Cost per Result ad group that fails to spend usually has a CPA bid that is too low; the pages say to raise the bid or switch to Maximum Results (F67). With low budget utilisation, raise the bid by at least 20% (F63). For Target Cost per Result with Reach and Video views objectives on auction, lowering a bid at once when results miss target leads to a drastic spending drop, and a bid entered high performs better than one raised gradually from low (F64, F65). After the learning phase, the same page says to raise a Maximum Results ad group budget by at least 20% at a time, for conversion events only (F60), while the budget page says to limit increases to no more than 30% per adjustment (F84): page A says at least 20%, page B says no more than 30%, and the pages do not reconcile them (see the [limits reference](../reference/limits.md#learning-period-and-start-up-thresholds), which lists the 30% figure and the disagreement). Raising a budget often raises cost per result (F61), and Maximum Results shows more cost volatility when competition is high (F66).
 - The pages give budget-to-bid ratios: a Maximum Results daily budget of 10 times the average daily CPA of the past 7 days (F59); a Target Cost per Result budget of at least 10 times the CPA bid (F62); an ad group daily budget of at least 20 times the bid (F69). The minimums and steps themselves are in the [limits reference](../reference/limits.md) and are not repeated.
 
-**Our reading `[I]`.** A cap limits the price the system may offer in an auction, so a cap below the going price means fewer wins and lower spend; a loose cap means the cap does not bind and spend follows the budget. This is why the same budget can be fully spent under Maximum Delivery and left unspent under a tight cap, and why a budget-to-bid ratio exists: the budget must cover enough wins at the capped price to feed learning.
+**Our reading `[I]`.** The glossary defines Cost Cap and Bid Cap as limits on cost per result, not as a rule for the bid in each auction, and how a cap becomes a bid per auction is not stated (section 5). If a cap acts on the bid placed in each auction, a cap below the going price would mean fewer wins and lower spend, and a loose cap would not bind, so spend would follow the budget. That would explain why the same budget can be fully spent under Maximum Delivery and left unspent under a tight cap, but it is a reading, not a statement.
 
 <!-- example:ratios -->
 Inputs: illustrative input, not a benchmark: a bid of 2.00, a target CPA of 12.00, 4 ad groups.
@@ -112,7 +112,7 @@ Inputs: illustrative input, not a benchmark: a bid of 2.00, a target CPA of 12.0
 | Campaign budget room for the ad groups in that last row (our sum) | 4 × 60.00 | 240.00 |
 <!-- /example:ratios -->
 
-Sources: F14–F23, F59, F61–F67, F69
+Sources: F14–F23, F59–F67, F69, F84
 
 ### 4.5 Pacing as a price on the budget (theory)
 
@@ -177,7 +177,7 @@ Inputs: TikTok's example, a daily budget of 50.00; the stated daily range 37.50 
 - Seven days at the highest would total 437.50, 87.50 over the weekly cap, so the cap and not the daily limit decides.
 <!-- /example:dynamic -->
 
-**Partial days and fixed rules `[M]`.** If fewer than 24 hours remain in the schedule day, the daily budget is spent in proportion to the hours remaining; the page that says so covers Max Delivery for a product in GMV Max (F50). The LIVE GMV Max page we read says only that the Max Delivery budget is spent in the chosen window each day (F51); no page found says the proportional rule applies beyond the product page. The lifetime minimum is the scheduled days times the daily minimum (F72), with 620 for 31 days as the page's own example (F71); a 1 bid over 30 days needs 600 (F70); and an unspent 3,000 over 30 days counts as 100 a day (F73).
+**Partial days and fixed rules `[M]`.** If fewer than 24 hours remain in the schedule day, the daily budget is spent in proportion to the hours remaining; the page that says so covers Max Delivery for a product in GMV Max (F50). The LIVE GMV Max page we read gives two cases and no proportional rule: with a start time and continuous run the Max Delivery budget is spent from the start time onward each day, and with a start and end time between them (F51); no page found says the proportional rule applies beyond the product page. The lifetime minimum is the scheduled days times the daily minimum (F72), with 620 for 31 days as the page's own example (F71); a 1 bid over 30 days needs 600 (F70); and an unspent 3,000 over 30 days counts as 100 a day (F73).
 
 <!-- example:lifetime -->
 | Rule | Inputs | Result | Inputs from |
@@ -258,7 +258,7 @@ Where pages seem to differ, this page says so: Target Cost per Result "at or bel
 
 Only where the sources support it:
 - Judge price by what you were charged per billing event, not by the bid: the pages give the bid as a price per unit, with no statement that the winner always pays it (F6 to F12) `[I]`.
-- If a Target Cost per Result ad group is not spending, the pages point at a low CPA bid first (F67); lowering a bid at once is said to cut spend sharply (F64).
+- If a Target Cost per Result ad group is not spending, the pages point at a low CPA bid first (F67); for Target Cost per Result with Reach and Video views objectives on auction, lowering a bid at once is said to cut spend sharply (F64).
 - A budget is not always spent in full: standard delivery spreads it, a dynamic daily budget averages it over a Sunday-to-Saturday week with a 125% day cap, and a lifetime budget varies by day (F26, F32, F39, F46).
 - With CBO, read results at campaign level, and expect one or two ad groups to take most of the spend (F53).
 
@@ -281,4 +281,4 @@ Theory read in full:
 
 Not read: TikTok developer pages beyond those already in the library (a plain fetch returns only a title; no browser was used for this card).
 
-Sources: F1–F83
+Sources: F1–F84
