@@ -1,12 +1,12 @@
 # Google Ads settings reference
 
-Facts read on: 2026-12-05 to 2026-12-17 · Tags: see [README](../README.md#evidence-tags)
+Facts read on: 2026-12-05 to 2026-12-18 · Tags: see [README](../README.md#evidence-tags)
 
 The settings in Google Ads and the tools around it (Merchant Center, Analytics, Tag Manager, Editor, the API), one row each where a recorded fact gives a place, a choice or a default: the level, where it is, the choices, the default and what it changes. Use this page to find a control and its choices. Use the numbered modules to decide what to choose, and [limits.md](limits.md) for the numbers Google sets, which are not repeated here.
 
 ## How to read it
 
-- **A language model sorted these rows from recorded help-page facts.** No person wrote or checked a row against a screen. Almost every row (919 of 925) was not seen on screen: the only account available had no active campaign, so no campaign, ad group, keyword or ad settings page could be read, and no new help pages were added for settings the recorded facts miss. Only 6 rows say a place was seen.
+- **A language model sorted these rows from recorded help-page facts.** No person wrote or checked a row against a screen. Almost every row (961 of 967) was not seen on screen: the only account available had no active campaign, so no campaign, ad group, keyword or ad settings page could be read. On 2026-12-18 a second pass fetched about 40 Google Ads Help pages (creation flows and settings pages for Search, Performance Max, Demand Gen, Display, Video, Shopping and App, plus pages that call a value a default) and added 75 rows and 88 facts (fids `g12b-20261218-NNN`); it also merged 33 repeated rows and filled defaults only where a page calls the value a default. Only 6 rows say a place was seen.
 - Every row is `[M]`: it comes from Google's own help pages, policies or developer documentation.
 - **Level** is the heading the row sits under: account, campaign, ad group (keywords, targeting and bids), ad (ads, assets and asset groups), or tools (Audience manager, goals, shared library, Merchant Center, Analytics, reports, experiments and other screens outside the campaign tree). The model chose the level and the section from the wording of the facts, and a script did not check them. Where a source names a campaign type, it is in the setting name or in "What it changes".
 - **Where** is the path as a source names it. **Not stated** means no recorded source names it.
@@ -22,7 +22,7 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 - Rows were cut by rule from a first draft of 1,833: rows with no place, choice or default were kept only if their effect text was at least 140 characters and cited two facts; rows with only a default were kept only if the effect text was at least 110 characters; report columns, prerequisites, navigation entries, one-off actions and the settings of third-party tools (Shopify, Kochava, AppsFlyer, Termly and similar) were dropped; rows for the same control were merged, keeping every cited fact.
 - It describes the interface and its help pages, not the API's wire format, except where a page ties a field to a setting, and then the screen name comes first.
 - A script checked that every option and default appears in a fact the row cites, and that every number is in a cited fact. It cannot check the wording of "What it changes" or the level, so before a decision that costs money, read the fact and Google's current page.
-- Some controls may still appear twice under different names where two pages name them differently.
+- Some controls may still appear twice under different names where two pages name them differently. Where Google's pages give different defaults for one control (the engaged-view conversion window, for example), the rows are kept apart rather than merged.
 - Google renames and moves controls often.
 
 ## Contents

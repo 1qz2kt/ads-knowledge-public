@@ -478,3 +478,8 @@ What changed in this module after its first check, newest first.
 | 2026-12-16 | Said every listed date is after 6 December 2026. The Travel migration's Q3 2026 start had already passed | 5 |
 | 2026-12-16 | Updated open questions that Google's pages do answer: the August 2026 change, the 700-click modelling threshold, calibrating a mix model and the June 2026 pacing change | 6 |
 | 2026-12-16 | Added three rows to the table of contradicting pages: Demand Gen view-through default, video frequency cap, campaign total budget types | 6 |
+
+### 2026-12-18: settings reference gaps (G-12 part 2)
+
+Card G-12 part 2 filled gaps in [reference/settings.md](reference/settings.md). It read about 40 Google Ads Help pages by web fetch (creation flows and settings pages for Search, Performance Max, Demand Gen, Display, Video, Shopping and App, and pages that call a value a default), added 75 rows with 88 new facts (`g12b-20261218-NNN`), filled 14 defaults on existing rows and 17 on new rows, each where a page calls the value a default, and merged 33 repeated rows without dropping a cited fact. No module text changed. Where two Google pages give different defaults for one control (the engaged-view conversion window: 3 days, 1 day and 2 days in three rows), the rows were left apart.
+
