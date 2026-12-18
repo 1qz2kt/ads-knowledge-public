@@ -474,6 +474,7 @@ Internal check of the front pages (the root README, this folder's README, the ma
 | 2026-12-18 | README: the maths line named only Ad Rank and pacing, learning status and conversion volume, and bid strategies; it now names all seven pages (adds how Google predicts and matches, attribution, lift tests and experiments, and Meridian). The reference line named the limits page only; it now names the settings and search-matching pages and the reference index | README 1 |
 | 2026-12-18 | README: the Files list gains `trees/`; the source maps are listed as 00 to 13, 17, 20, 22, 24 and 25 (17 was missing), plus the reference and maths maps | README 4 |
 | 2026-12-18 | Module 16: pointer to the look-up and maths pages, a note that modules 12 and 17 have no section, and a changelog row; no resource changed | 16 |
+| 2026-12-18 | Reference README: the settings row said the rows were sorted from help-page facts; the page now also holds Google Ads API rows (G-12 part 3), so it says help-page and Google Ads API facts | reference/README |
 | 2026-12-18 | Root README, size row: 22 module files, about 494,000 words; now about 508,000 | Root README |
 
 ### 2026-12-18: runbook freshness

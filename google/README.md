@@ -23,7 +23,7 @@ To learn the subject, read the modules in the order below. The teaching modules 
 
 Maths pages: [the maths behind Google advertising](maths/README.md) derives Ad Rank, price, budget and pacing, the statistics of learning status and conversion volume, the maths of each bid strategy, how Google predicts and matches (its research papers), attribution and modelled conversions, lift tests and experiments, and the Meridian media mix model, with every worked example computed by a script.
 
-Reference pages: [limits and rules](reference/limits.md) lists the numbers Google sets (minimums, maximums, specs, time windows, account and policy limits), one row each with the date checked and the fact behind it; [settings](reference/settings.md) lists the settings by level, with the options and the default where a source states one; [search matching](reference/search-matching.md) sets out which searches your ads can enter, as one ordered flow. See the [reference index](reference/README.md).
+Reference pages: [limits and rules](reference/limits.md) lists the numbers Google sets (minimums, maximums, specs, time windows, account and policy limits), one row each with the date checked and the fact behind it; [settings](reference/settings.md) lists the settings by level (Google Ads, its tools and the Google Ads API), with the options and the default where a source states one; [search matching](reference/search-matching.md) sets out which searches your ads can enter, as one ordered flow. See the [reference index](reference/README.md).
 
 ### What each module is for
 
