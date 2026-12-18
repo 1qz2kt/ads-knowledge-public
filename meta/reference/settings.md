@@ -432,7 +432,7 @@ Sources: F457, F588, F594, F597, F605, F612, F615, F616, F633, F634, F667, F772�
 | Advantage+ audience | Ad set > Audience | Switch to original audience options; Switch to Advantage+ audience | Advantage+ on | Uses audience suggestions while allowing ads to reach other audiences when likely to improve performance. |  | 2026-12-05 | F596, F598, F600, F799–F807 |
 | Use as a suggestion | Ad set > Audience | — | Not stated | Unticking this checkbox stops Meta from targeting beyond your chosen age, gender, detailed targeting, or custom audience inclusion. |  | 2026-11-30 | F801, F808–F810 |
 | Locations | Ad set > Audience > Controls | countries; regions; cities; postal codes; Comscore Markets; congressional districts | From the ad account settings; home, recent (Marketing API location_types) | Targets people who live in, recently spent time in, or often visit selected locations, or sets a city with a radius for local events. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-18 | F20, F22, F804, F811–F813, F1099 |
-| Minimum age | Ad set > Audience > Controls > Show more controls | — | From the ad account settings (default 18+) | Sets an audience control limiting ad delivery to people at or above the chosen age, except WhatsApp users of unknown age. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-05 | F17, F20, F804, F814–F816 |
+| Minimum age | Ad set > Audience > Controls > Show more controls | — | From the ad account settings (default 18+) | Sets an audience control limiting ad delivery to people at or above the chosen age, except WhatsApp users of unknown age. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-18 | F17, F20, F804, F814–F816, F1119 |
 | Age | Ad set > Audience > Suggest an audience | — | audience suggestions | Suggests an age group for ad delivery by default unless restricted as an audience control. | [picture](../assets/ui/48-adset-audience-saved-locations-age-custom-detailed-language.png) | 2026-12-05 | F808–F810, F814, F817, F818 |
 | Gender | Ad set > Audience > Suggest an audience | — | audience suggestions | Suggests a gender for ad delivery by default unless restricted as an audience control. |  | 2026-12-05 | F808–F810, F814, F817, F818 |
 | Languages | Ad set > Audience > Controls > Show more controls | — | Not stated | Restricts ad delivery to people using the chosen languages. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-05 | F20, F804, F815, F819 |
@@ -450,7 +450,7 @@ Sources: F457, F588, F594, F597, F605, F612, F615, F616, F633, F634, F667, F772�
 | Install state | Ad set > install state | — | Not stated | Targets people who have already installed the app for re-engagement campaigns. |  | 2026-11-30 | F519 |
 | Travel retargeting audience | Ad set > Audience | Use info from your pixel or app to create a retargeting audience | Not stated | Creates a travel retargeting audience from pixel or app visitor activity. |  | 2026-11-30 | F835 |
 
-Sources: F17, F20, F22, F26, F519, F596, F598, F600, F798–F835, F1099, F1100
+Sources: F17, F20, F22, F26, F519, F596, F598, F600, F798–F835, F1099, F1100, F1119
 
 ### Placements, devices and brand safety
 
