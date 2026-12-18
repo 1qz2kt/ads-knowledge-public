@@ -45,7 +45,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Ad group | [Leads](#ad-group-leads) | 7 |
 | Ad group | [Measurement and events](#ad-group-measurement-and-events) | 17 |
 | Ad group | [Placements and brand safety](#ad-group-placements-and-brand-safety) | 36 |
-| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 58 |
+| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 62 |
 | Ad group | [Other](#ad-group-other) | 4 |
 | Ad | [Ads and creative](#ad-ads-and-creative) | 123 |
 | Ad | [App promotion](#ad-app-promotion) | 3 |
@@ -61,7 +61,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 610 rows.
+Total: 614 rows.
 
 ## Account level
 
@@ -480,6 +480,10 @@ Total: 610 rows.
 | Operating system versions (choices from /tool/os_version/) | /tool/os_version/ | ANDROID; IOS | Not stated | Lists the operating system versions; you choose the os_type (ANDROID or IOS) and each version comes back with an os_id, os_type, version and name. | 2026-12-18 | F1079 |
 | Device model levels (choices from /tool/device_model/) | /tool/device_model/ | BRAND; SERIES; MODEL | Not stated | Lists the device models by brand, series and model for Android and iOS; only models marked active (is_active) can be targeted. | 2026-12-18 | F978, F1080 |
 | Internet service providers `isp_ids` (choices from /tool/targeting/list/) | /adgroup/create/; /tool/targeting/list/ with scene ISP | — | Not stated | ISP choices are returned per country or region location ID (up to 1000 IDs); a returned tag is ENABLED or DISABLED, and a disabled one gives the reason OFFLINE or NOT_SUPPORTED. Pass the returned IDs as isp_ids. | 2026-12-18 | F1081, F1082 |
+| Minimum Android version `min_android_version` | /adgroup/create/; /smart_plus/adgroup/create/ | NONE | Not stated | Sets the lowest Android version to reach; the values are NONE (no limitation) or a version from 4.0 up to 13.0, and /tool/os_version/ gives the latest list. | 2026-12-18 | F1096, F1097 |
+| Minimum iOS version `min_ios_version` | /adgroup/create/; /smart_plus/adgroup/create/ | NONE | Not stated | Sets the lowest iOS version to reach; the values are NONE (no limitation) or a version from 8.0 up to 16.4, and /tool/os_version/ gives the latest list. | 2026-12-18 | F1097, F1098 |
+| Operating systems `operating_systems` (enumeration) | Enumerations | ANDROID; IOS; PC | Not stated | The operating system values; PC is marked deprecated. | 2026-12-18 | F1099 |
+| Upgraded Smart+ device targeting | /smart_plus/adgroup/create/ | — | Not stated | Operating systems, minimum OS versions, device models, connection types, carriers, ISPs and device price ranges are available only under custom targeting; automatic targeting without suggestions allows operating_systems among its audience controls. | 2026-12-18 | F1097, F1100, F1101 |
 
 ### Ad group: Other
 
