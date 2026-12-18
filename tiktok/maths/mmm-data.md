@@ -5,11 +5,11 @@ Verified on: 2026-12-18 (TikTok Help Center pages, one TikTok blog post and one 
 This page asks what TikTok hands to someone who builds a media mix model (MMM): who can ask for the data and how, which fields, at what grain (day, country, US market area, campaign), how far back it goes, what "paid" and "earned" mean in it, and how it differs from the numbers in Ads Manager reports and from attribution. It does **not** explain the model itself: that stays on [Meta's Robyn page](../../meta/maths/robyn-mmm.md) and [Google's Meridian page](../../google/maths/meridian-mmm.md), which this page links wherever it says what TikTok's data would give them. The only maths here is counting: how long the history is in days and weeks, and what a choice of week start does to a daily file.
 
 **Read this first.**
-- **TikTok describes the data request in words, not columns.** The two Help Center pages (both "Last updated: August 2025") list the request form (report name, advertiser IDs, date range, country code, media type) and name a few measures (impressions, spend, with campaign and US market-area levels) F1, F2, F3. A TikTok blog post and a one-pager add clicks, conversions and video views only as examples, and name no column list F4, F5, F6. **No page read links a view-only sheet of columns**, so no column list from TikTok is recorded here F7, F8.
-- **The column names that do exist come from a vendor, not from TikTok.** One data-integration vendor lists 7 metrics and 34 dimensions for its TikTok MMM connector `[P]` F9, F10. They show the grain (date, campaign, ad group, ad, country, US market area, paid or earned) but are a third party's list, not TikTok's, and the vendor says other fields may exist.
-- **The history claim is "up to four years", with two different limits.** The Help Center says paid data (including Pangle) covers four years and earned data starts on 1 July 2023 F11; the blog post says "up to four years" of "complete, MMM-ready" history from Ads Manager and does not mention the earned start F12. Section 4.3 counts both.
-- **Paid and earned are not two kinds of paid media.** Earned is non-paid impressions and video views from Branded Mission and Branded Effect campaigns F13; the one-pager adds Hashtag Challenge and lists GMV Max organic data as a separate item F14.
-- **The data is the platform's own count of delivery, not a result.** It carries what TikTok delivered and spent; the sales or other results the model explains come from the advertiser's own records `[I]`. TikTok's page mentions no sales column F1, F7.
+- **TikTok describes the request in words on its Help Center pages, and the columns in a linked sheet.** The two Help Center pages (both "Last updated: August 2025") list the request form (report name, advertiser IDs, date range, country code, media type) and name a few measures (impressions, spend, with campaign and US market-area levels) F1, F2, F3. The developer page for the MMM API links "MMM templated data schema", a **view-only sheet hosted by ByteDance on a Lark (Feishu) host, not on Google Sheets**, last modified 26 February 2025 F4. <!--c:sent_sheet-->The sheet's header row has 46 columns: 7 counts or costs and 39 others. The vendor's list (41 names) shares 41 names with it, has 0 that the sheet lacks, and the sheet has 5 the vendor's list lacks (product_level1, product_level2, product_level3, product_level4, product_breaker); the sheet is longer than the vendor's list. None of its names is a rate (0) and none names a conversion, sale or order (0).<!--/c--> F5
+- **The sheet gives names and possible values, not definitions, and its one sample row leaves the id columns empty.** No page read says which columns are filled at which level F5, F6. A vendor's connector page lists names that the sheet contains, so it adds nothing TikTok does not already state `[P]` F7, F8.
+- **The history claim is "up to four years", with two different limits.** The Help Center says paid data (including Pangle) covers four years and earned data starts on 1 July 2023 F9; the blog post says "up to four years" of "complete, MMM-ready" history from Ads Manager and does not mention the earned start F10; the API says the start date of a request cannot be earlier than four years ago F11. Section 4.3 counts both.
+- **Paid and earned are not two kinds of paid media.** Earned is non-paid impressions and video views from Brand Mission and Brand Effect campaigns on the Help Center page F12; the one-pager adds Hashtag Challenge and lists GMV Max organic data as a separate item F13.
+- **The data is the platform's own count of delivery, not a result.** It carries what TikTok delivered and spent; the sales or other results the model explains come from the advertiser's own records `[I]`. The linked sheet has no conversion, sale or order column F5, although the blog's list of paid measures names conversions F14.
 - **Every toy number is an illustrative input, not a benchmark and not TikTok data.** Where TikTok, Robyn or Meridian state a figure the page says so.
 
 ## 1. The question this page answers
@@ -28,15 +28,16 @@ This page asks what TikTok hands to someone who builds a media mix model (MMM): 
 - <!--c:short_hist-->Four years back from 18 December 2026 is 1,461 days, or 208 whole weeks; the earned history is 1,266 days, shorter than the paid history by 195 days.<!--/c-->
 - <!--c:short_need-->208 paid weeks are 2.00 times Robyn's 104-week minimum and 1.33 times Meridian's 156-week national rule.<!--/c-->
 - <!--c:short_weeks-->The same 14 toy days give 2 whole weeks when weeks start on Sunday and 1 whole week plus two part weeks when they start on Monday.<!--/c-->
+- <!--c:short_sheet-->The sheet's header row has 46 columns: 7 counts or costs and 39 others. The vendor's list (41 names) shares 41 names with it, has 0 that the sheet lacks, and the sheet has 5 the vendor's list lacks (product_level1, product_level2, product_level3, product_level4, product_breaker); the sheet is longer than the vendor's list. None of its names is a rate (0) and none names a conversion, sale or order (0).<!--/c-->
 - TikTok's pages state the "23x higher than last-click" figure as another party's MMM result F15, F16; Example 4 shows that the words allow two readings and the pages do not say which is meant.
 
 ## 2. The idea in plain words
 
-**An MMM runs on totals over time.** It needs, for each period, how much each channel delivered or cost and what the business achieved, and it looks for the pattern linking them; it needs no information about single users `[I]` F17. The model itself is on the Robyn and Meridian pages. This page is about the first column of that table: what TikTok can give.
+**An MMM runs on totals over time.** It needs, for each period, how much each channel delivered or cost and what the business achieved, and it looks for the pattern linking them; it needs no information about single users `[I]` F17. The model itself is on the Robyn and Meridian pages. This page is about the input side: what TikTok can give.
 
 **TikTok's request is a file request, not a report.** You name a report, choose advertiser IDs, dates, countries and a media type, and TikTok prepares a file in a Past requests tab F18, F19. It is a different thing from a report built in Ads Manager's reporting tab `[I]`; section 4.6 lists what the pages say about that difference.
 
-**History is counted in rows.** A daily file for four years is about a thousand and a half rows per cut of the data; a weekly model wants about two hundred of them. Example 1 counts the rows and Example 3 shows why the day a week starts on matters when daily rows are added up.
+**History is counted in rows.** A daily file for four years has far more rows per cut of the data than a weekly model wants. Example 1 counts the days and weeks and Example 3 shows why the day a week starts on matters when daily rows are added up.
 
 **"Paid" and "earned" are TikTok's own labels.** Paid is the delivery of ads you bought; earned is delivery from certain non-paid programmes. What TikTok's pages say about each, and what they leave out, is in sections 4.4 and 5.
 
@@ -44,8 +45,8 @@ This page asks what TikTok hands to someone who builds a media mix model (MMM): 
 
 | Symbol | Meaning | Unit | Source |
 |---|---|---|---|
-| H_paid | Length of the paid history counted back from the date the page was written | days or whole weeks | `[M]` F11, counted `[I]` |
-| H_earned | Length of the earned history, from its start date to that date | days or whole weeks | `[M]` F11, counted `[I]` |
+| H_paid | Length of the paid history counted back from the date the page was written | days or whole weeks | `[M]` F9, counted `[I]` |
+| H_earned | Length of the earned history, from its start date to that date | days or whole weeks | `[M]` F9, counted `[I]` |
 | W_min | History a tool's page asks for, as weeks (years times 52) | weeks | `[E]` F20 Robyn; `[M]` F21 Meridian |
 | r | Observations per independent variable | no unit | `[E]` F22 |
 | n_v | Variables the history can carry at ratio r, H divided by r | variables | `[I]` |
@@ -61,27 +62,37 @@ This page asks what TikTok hands to someone who builds a media mix model (MMM): 
 
 **The steps.** In Ads Manager open the Tools tab and click MMM Data Request in the Management section F18. Fill in the request form: a report name (no special characters or spaces F32); advertiser IDs, from a dropdown of those you can reach at user level F33; a date range, where the data granularity is daily F34; a country code, default All F35; and a media type, default All, with Earned, Paid or all media as options F36. After Submit the tab changes to Past requests, which shows the fields, the time of submission and a download option when the report is ready F19. The status is In progress while it is processed and Completed when it can be downloaded F37, F38.
 
-**What the page leaves out `[M]` and `[I]`.** The how-to page states no processing time, no file format, no column list and no limit on how many requests you can make F8. The blog's Q and A says an Ads Manager pull is "MMM-ready" and designed for speed, and gives no schema, refresh frequency or price F6.
+**What the page leaves out `[M]` and `[I]`.** The how-to page states no processing time, no file format, no column list and no limit on how many requests you can make F6. The blog's Q and A says an Ads Manager pull is "MMM-ready" and designed for speed, and gives no schema, refresh frequency or price F39.
 
-Sources: F24, F25, F26, F27, F28, F29, F30, F31, F18, F32, F33, F34, F35, F36, F19, F37, F38, F8, F6
+Sources: F24, F25, F26, F27, F28, F29, F30, F31, F18, F32, F33, F34, F35, F36, F19, F37, F38, F6, F39
 
 ### 4.2 What the data contains, and at which grain
 
-**TikTok states `[M]`.** TikTok provides detailed metrics including impressions and spend at campaign level and at DMA level, which is a US-only level (a DMA is a US television market area) F3. The date range comes with daily granularity F34. The country code can be All or chosen countries F35. The pipeline is described as having "tailored and granular" dimensions and metrics, with more segmentation and metrics added continuously F39, and the one-pager says the data has granular dimensions across ad format, buying type and audience segment F40. Both endpoints give a standard file output that includes US DMA data F41. The one-pager lists paid media data as impression, click, spend "and so on" F5, and the blog lists ad spend, impressions, clicks and conversions F4.
+**TikTok's Help Center states `[M]`.** TikTok provides detailed metrics including impressions and spend at campaign level and at DMA level, which is a US-only level (a DMA is a US television market area) F3. The date range comes with daily granularity F34. The country code can be All or chosen countries F35. The pipeline is described as having "tailored and granular" dimensions and metrics, with more segmentation and metrics added continuously F40, and the one-pager says the data has granular dimensions across ad format, buying type and audience segment F41. Both endpoints give a standard file output that includes US DMA data F42. The one-pager lists paid media data as impression, click, spend "and so on" F43, and the blog lists ad spend, impressions, clicks and conversions F14.
 
-**What a vendor's connector lists `[P]`.** Adverity's page for its TikTok MMM connector lists these metrics F9: <!--c:vend_metrics-->7<!--/c--> metrics (2_sec_video_views, advertiser_currency_code_cost, clicks, impressions, usd_cost, video_views, video_views_100percent). It also lists <!--c:vend_dims-->34<!--/c--> dimensions F10, including date, advertiser_id, campaign_id and name, ad_group_id, ad_id, country_code and name, dma_id and name, impression_type (paid or earned) F42, pricing_type, advertising_objective, is_spark and several targeted-audience fields. The vendor says other fields might also be available and does not date the page. This is a third party's list of what its connector most often imports, not a statement from TikTok, so it is kept apart from the rest of the page `[I]`. The names match TikTok's published level words (campaign, DMA, country, date) but nothing on a TikTok page confirms the full list `[I]`.
+**The linked schema sheet states `[M]`.** The Sample Output tab has a header row of <!--c:sheet_n-->46<!--/c--> columns F5:
+- identifiers and names: advertiser_id, campaign_id, ad_group_id, ad_id, advertiser_name, customer_name, campaign_name, ad_group_name, ad_id_name, brand, sub_brand;
+- counts and costs (<!--c:sheet_counts-->7<!--/c-->): usd_cost, advertiser_currency_code_cost, impressions, clicks, video_views, 2_sec_video_views, video_views_100percent (this last name was cut off on screen and is read as the vendor's name for it);
+- time and place: date, country_code, country_name, dma_id, dma_name, currency_code;
+- how the delivery was bought: impression_type, pricing_type, advertising_objective, campaign_category, ad_product_position, aeo_type, aco_type, is_spark, dpa_local_audience, custom_audience, lookalike_audience;
+- who was targeted: targeted_audience_age, targeted_audience_gender, targeted_audience_provinces, targeted_audience_platform_type, targeted_audience_language, targeted_audience_interest;
+- TikTok's own product labels: product_level1 to product_level4 and product_breaker.
 
-**What TikTok does not state `[I]`.** No TikTok page read lists the columns, gives a sample file, says which measures exist at which level (for example whether conversions or clicks come by DMA), says how DMA rows are produced for countries other than the US, or says whether the file is long (one row per cut) or wide F7, F8, F6.
+The second tab lists possible values for the coded columns F44, F45, F46, F47, F48: for example pricing_type takes OCPM, CPV, CPM, GD, CPC, OCPC or CPT; impression_type takes Paid or Earned; campaign_category takes Performance Auction, Brand Auction, Reach & Frequency or Brand Reservation. The sample row shows the date as a number written year, month, day F47. Our count of the header, set against the vendor's list `[I]`: <!--c:sent_sheet-->The sheet's header row has 46 columns: 7 counts or costs and 39 others. The vendor's list (41 names) shares 41 names with it, has 0 that the sheet lacks, and the sheet has 5 the vendor's list lacks (product_level1, product_level2, product_level3, product_level4, product_breaker); the sheet is longer than the vendor's list. None of its names is a rate (0) and none names a conversion, sale or order (0).<!--/c-->
 
-Sources: F3, F34, F35, F39, F40, F41, F5, F4, F9, F10, F42, F7, F8, F6
+**What a vendor's connector lists `[P]`.** Adverity's page for its TikTok MMM connector lists <!--c:vend_metrics-->7<!--/c--> metrics F7 and <!--c:vend_dims-->34<!--/c--> dimensions F8, with impression_type described as paid or earned F49. It does not date its page and says other fields might be available. Its names all appear in TikTok's sheet, so it is a consistent but secondary list `[I]`.
+
+**What TikTok does not state `[I]`.** No page read says which measures are filled at which level (the sample row leaves the id and name columns empty), whether a row is one ad, one campaign or one cut of several, how DMA rows are produced for countries other than the US, whether the audience columns split the rows, or what the spend columns hold for earned rows F6, F39, F5.
+
+Sources: F3, F34, F35, F40, F41, F42, F43, F14, F5, F44, F45, F46, F47, F48, F7, F8, F49, F6, F39
 
 ### 4.3 How far back it goes
 
-**TikTok states `[M]`.** The Help Center's page says the available data is paid (including Pangle) for 4 years and earned since 1 July 2023, for both the API and the interface F11. The October 2025 blog post says the interface lets clients and partners pull "up to four years of complete, MMM-ready historical data" F12, and its Q and A says the same F12. The Help Center's two pages carry the line "Last updated: August 2025" F1, F2; the blog post is dated 7 October 2025 F43. The pages do not say whether four years is counted from the request date or from a fixed date, and do not say how the earned start date moves, if at all `[I]`.
+**TikTok states `[M]`.** The Help Center's page says the available data is paid (including Pangle) for 4 years and earned since 1 July 2023, for both the API and the interface F9. The October 2025 blog post says the interface lets clients and partners pull "up to four years of complete, MMM-ready historical data" F10, and its Q and A says the same F10. The Help Center's two pages carry the line "Last updated: August 2025" F1, F2; the blog post is dated 7 October 2025 F50. The developer pages for creating a request and for the request history both say the start date cannot be earlier than four years ago F11, F51, which reads as four years before the day of the request `[I]`; they do not mention the earned start date, and no page says how that date moves, if at all `[I]`.
 
 **Our counting `[I]`.** Take the date this page was written, <!--c:read_date-->18 December 2026<!--/c-->, as the request date and count calendar years back from it.
 
-**Worked example 1: how long four years and the earned history are** `[I]` (the 4 years and the 1 July 2023 start are TikTok's F11; counting from the page's date is our choice)
+**Worked example 1: how long four years and the earned history are** `[I]` (the 4 years and the 1 July 2023 start are TikTok's F9; counting from the page's date is our choice)
 
 <!--c:sent_hist-->Counted back from 18 December 2026, four years of paid history start on 18 December 2022: 1,461 days, 208 whole weeks and 5 days over. Earned history starts on 1 July 2023: 1,266 days, 180 whole weeks and 6 days over. The earned history is shorter than the paid history, by 195 days (27.9 weeks), and covers 87% of it.<!--/c-->
 
@@ -90,31 +101,33 @@ Sources: F3, F34, F35, F39, F40, F41, F5, F4, F9, F10, F42, F7, F8, F6
 
 What this shows `[I]`: the "four years" and the "since 1 July 2023" limits are different lengths on today's date, so a request that spans both gives paid rows that start earlier than the earned rows, and a model that uses both starts on the later date for any variable that needs both `[I]`.
 
-Sources: F11, F12, F1, F2, F43
+Sources: F9, F10, F1, F2, F50, F11, F51
 
 ### 4.4 Paid and earned
 
-**TikTok states `[M]`.** The Help Center says earned data includes non-paid impressions and video views from Brand Mission and Brand Effect campaigns F13. The blog post says earned data from Branded Mission and Branded Effect packages can now be added to MMM alongside paid metrics such as ad spend, impressions, clicks and conversions F4. The one-pager lists earned media as Branded Mission, Branded Effect and Hashtag Challenge F14, and lists "organic media data (GMV Max)" as its own line F14. The blog adds that GMV Max clients can feed full media data, paid and non-paid, into the pipeline F44. The Help Center page says paid and earned data capabilities are accessible only from the MMM pipeline F45. The request form's media type options are Earned, Paid or all media F36.
+**TikTok states `[M]`.** The Help Center says earned data includes non-paid impressions and video views from Brand Mission and Brand Effect campaigns F12. The blog post says earned data from Branded Mission and Branded Effect packages can now be added to MMM alongside paid metrics such as ad spend, impressions, clicks and conversions F14. The one-pager lists earned media as Branded Mission, Branded Effect and Hashtag Challenge F13, and lists "organic media data (GMV Max)" as its own line F13. The blog adds that GMV Max clients can feed full media data, paid and non-paid, into the pipeline F52. The Help Center page says paid and earned data capabilities are accessible only from the MMM pipeline F53. The request form's media type options are Earned, Paid or all media F36.
 
-**Where the pages differ `[I]`.** The Help Center and the blog write "Brand Mission" and "Branded Mission" for what appears to be one programme, and the one-pager adds Hashtag Challenge, which the other two pages do not name; this page keeps each page's wording and does not decide whether they are the same set. The Help Center describes earned data as "non-paid impressions and video views", while the blog lists paid measures that include clicks and conversions without saying whether earned rows carry them F4, F13.
+**The developer pages `[M]`.** The create endpoint's media type takes All (recommended, both paid and earned), Paid (advertising you have paid for directly, such as TV commercials and social media ads) or Earned (advertising gained through organic means, such as social media mentions), default All F54. The schema sheet's impression_type column takes Paid or Earned F44. Those examples are the developer page's own words; the Help Center ties earned to Brand Mission and Brand Effect campaigns F12, so the two descriptions do not match word for word `[I]`.
 
-**For the two tools `[I]`.** Robyn's guide calls media variables with a clear spend paid media variables and marketing activity without a clear spend organic variables F46. Meridian says paid media needs spend plus an exposure measure, and organic media has no spend but needs an exposure measure F47. Earned rows, which TikTok describes as non-paid impressions and video views, look like the second kind, but neither TikTok nor the tools say how to classify them, and a spend-free variable is only possible if the file gives earned rows no spend; TikTok does not say what the spend column shows for them `[I]`.
+**Where the pages differ `[I]`.** The Help Center and the blog write "Brand Mission" and "Branded Mission" for what appears to be one programme, and the one-pager adds Hashtag Challenge, which the other two pages do not name; this page keeps each page's wording and does not decide whether they are the same set. The Help Center describes earned data as "non-paid impressions and video views", while the blog lists paid measures that include clicks and conversions without saying whether earned rows carry them F14, F12.
 
-Sources: F13, F4, F14, F44, F45, F36, F46, F47
+**For the two tools `[I]`.** Robyn's guide calls media variables with a clear spend paid media variables and marketing activity without a clear spend organic variables F55. Meridian says paid media needs spend plus an exposure measure, and organic media has no spend but needs an exposure measure F56. Earned rows, which TikTok describes as non-paid impressions and video views, look like the second kind, but neither TikTok nor the tools say how to classify them, and a spend-free variable is only possible if the file gives earned rows no spend; TikTok does not say what the spend columns, usd_cost and advertiser_currency_code_cost, hold for them F5 `[I]`.
+
+Sources: F12, F14, F13, F52, F53, F36, F54, F44, F55, F56, F5
 
 ### 4.5 Partners and programmes
 
-**TikTok states `[M]`.** The Help Center page says TikTok works with leading MMM providers such as Nielsen, MetricWorks and Sellforte F48. The blog post names <!--c:partner_n-->15<!--/c--> badged MMM partners, a list that includes all <!--c:help_in_blog-->3<!--/c--> of the <!--c:help_partner_n-->3<!--/c--> the Help Center names, and says they meet "rigorous criteria" F49. It points to partners.tiktok.com for the full list, under measurement and cross-channel F50, and invites MMM providers to ask their TikTok representative about badged measurement partner status F50. The blog lists no criteria. The one-pager says questions go to your CSM or BPM and gives MMM experts for deep-dives F40.
+**TikTok states `[M]`.** The Help Center page says TikTok works with leading MMM providers such as Nielsen, MetricWorks and Sellforte F57. The blog post names <!--c:partner_n-->15<!--/c--> badged MMM partners, a list that includes all <!--c:help_in_blog-->3<!--/c--> of the <!--c:help_partner_n-->3<!--/c--> the Help Center names, and says they meet "rigorous criteria" F58. It points to partners.tiktok.com for the full list, under measurement and cross-channel F59, and invites MMM providers to ask their TikTok representative about badged measurement partner status F59. The blog lists no criteria. The one-pager says questions go to your CSM or BPM and gives MMM experts for deep-dives F41.
 
-**What the pages do not say `[I]`.** No page read gives the badge criteria, a fee, whether partners get data you have not authorised, or whether using a badged partner changes the data you get F6. The access section above says the MMM partner is given Business Center access by the advertiser or agency F29.
+**What the pages do not say `[I]`.** No page read gives the badge criteria, a fee, whether partners get data you have not authorised, or whether using a badged partner changes the data you get F39. The access section above says the MMM partner is given Business Center access by the advertiser or agency F29.
 
-Sources: F48, F49, F50, F40, F6, F29
+Sources: F57, F58, F59, F41, F39, F29
 
 ### 4.6 How this differs from Ads Manager reporting and from attribution
 
-**TikTok states `[M]`.** The Help Center says paid and earned data are accessible only from the MMM pipeline F45, so earned rows are not an Ads Manager report option. The data is requested through its own form and file, not through custom reports F18. Attribution in Ads Manager credits a conversion to one touch by a rule (see [Attribution and modelled conversions](attribution.md)); the MMM request carries no attribution setting, window or conversion date field on any page read F18, F7, F6. The blog frames MMM as a way to measure beyond last-click attribution and says to start with Assisted Conversions in Attribution Analytics if you rely mainly on TikTok, TikTok Shop and one other channel, and with a media mix model if you have a broader mix F51.
+**TikTok states `[M]`.** The Help Center says paid and earned data are accessible only from the MMM pipeline F53, so earned rows are not an Ads Manager report option. The data is requested through its own form and file, not through custom reports F18. Attribution in Ads Manager credits a conversion to one touch by a rule (see [Attribution and modelled conversions](attribution.md)); the MMM request form carries no attribution setting or window F18, and the linked sheet has no conversion column at all F5, so the file cannot be attributed by any rule on TikTok's side `[I]`. The blog frames MMM as a way to measure beyond last-click attribution and says to start with Assisted Conversions in Attribution Analytics if you rely mainly on TikTok, TikTok Shop and one other channel, and with a media mix model if you have a broader mix F60.
 
-**The 23x claim `[M]`, reported as another party's.** The blog attributes "23x higher than last-click" to an Ovative Group MMM analysis from 2024 F15; the Help Center states it as a benefit of the data endpoints F16. It also reports a Nielsen study commissioned by TikTok, US only, covering <!--c:nielsen_n-->7<!--/c--> retail advertisers from February 2021 to January 2023 F52, and says case-study claims are brand-reported and not verified by TikTok F53. The pages give no sample size for the Ovative figure and say what it compares only as "last-click models".
+**The 23x claim `[M]`, reported as another party's.** The blog attributes "23x higher than last-click" to an Ovative Group MMM analysis from 2024 F15; the Help Center states it as a benefit of the data endpoints F16. It also reports a Nielsen study commissioned by TikTok, US only, covering <!--c:nielsen_n-->7<!--/c--> retail advertisers from February 2021 to January 2023 F61, and says case-study claims are brand-reported and not verified by TikTok F62. The pages give no sample size for the Ovative figure and say what it compares only as "last-click models".
 
 **Worked example 4: two readings of "23x higher"** `[I]` (the 23 is TikTok's F16; the last-click return of 1.00 is an illustrative input, not a benchmark)
 
@@ -124,23 +137,23 @@ What this shows `[I]`: the figure compares an MMM estimate with a last-click rep
 
 **What the data does not do `[I]`.** A pull of delivery and spend is an input to a model. It is not itself an estimate of lift, incrementality or return: those come from the model or from a [split test or lift study](lift-tests.md).
 
-Sources: F45, F18, F7, F6, F51, F15, F16, F52, F53
+Sources: F53, F18, F5, F60, F15, F16, F61, F62
 
 ### 4.7 What TikTok's data supplies to Robyn and to Meridian, as far as their pages state it
 
-**What the tools' pages ask for `[E]`, `[M]`.** Robyn's guide asks for at least two years of weekly data (and more than two years for monthly-only data), weekly as best practice with daily acceptable if extra checks are done, and market level (DMA or state) as best practice with national data acceptable F20, F54. It prefers impressions as model input over spend, and still wants spend to work out return F55. It suggests one variable per <!--c:rows_per_var-->10<!--/c--> observations F22 and asks you to agree up front which weekday a weekly model starts on F23. Its section on Meta's own feed says the feed can be split by day, country, region, placement, objective, format, campaign and ad set F56. Meridian's page asks for weekly data as best practice, daily acceptable, monthly risky, at least two years of weekly data for a geo model and three years for a national one F57, F21. It needs media and spend to have the same dimensions, dates in 7-day steps for weekly data, rows grouped by week start and geo and summed F58, no missing values (missing media filled with 0) and no summing of rates F59.
+**What the tools' pages ask for `[E]`, `[M]`.** Robyn's guide asks for at least two years of weekly data (and more than two years for monthly-only data), weekly as best practice with daily acceptable if extra checks are done, and market level (DMA or state) as best practice with national data acceptable F20, F63. It prefers impressions as model input over spend, and still wants spend to work out return F64. It suggests one variable per <!--c:rows_per_var-->10<!--/c--> observations F22 and asks you to agree up front which weekday a weekly model starts on F23. Its section on Meta's own feed says the feed can be split by day, country, region, placement, objective, format, campaign and ad set F65. Meridian's page asks for weekly data as best practice, daily acceptable, monthly risky, at least two years of weekly data for a geo model and three years for a national one F66, F21. It needs media and spend to have the same dimensions, dates in 7-day steps for weekly data, rows grouped by week start and geo and summed F67, no missing values (missing media filled with 0) and no summing of rates F68.
 
 **What TikTok's request supplies against that `[I]`:**
 
 | Need (Robyn or Meridian) | What TikTok's pages state | Gap or unknown |
 |---|---|---|
-| Time grain: weekly best, daily acceptable | Daily granularity F34 | Weekly totals are made by the user; week start is the user's choice (Example 3) |
-| History: two years weekly, three nationally | Four years paid, earned since July 2023 F11 | Counted in Example 2 |
-| Market: DMA or state, or national | Country code and US-only DMA F3, F35 | No DMA outside the US; no state level stated |
-| Exposure plus spend for paid media | Impressions and spend F3; clicks and conversions named in the blog F4 | Column names and which level carries which measure not stated |
-| Organic or unpaid media with an exposure measure | Earned impressions and video views F13 | What the spend field holds for earned rows is not stated |
-| The result being explained (sales, leads) | None in TikTok's file as described F7 | Comes from the advertiser's own data `[I]` |
-| Summable measures, no rates | Counts such as impressions, spend named F3 | Whether the file carries rates (click-through rate) is not stated |
+| Time grain: weekly best, daily acceptable | Daily granularity F34; a date column F5 | Weekly totals are made by the user; week start is the user's choice (Example 3) |
+| History: two years weekly, three nationally | Four years paid, earned since July 2023 F9 | Counted in Example 2 |
+| Market: DMA or state, or national | country_code, country_name, dma_id and dma_name F5; DMA is US only F3 | No DMA outside the US; no state level stated |
+| Exposure plus spend for paid media | impressions, clicks, video views, usd_cost and advertiser_currency_code_cost F5 | Which level fills which column not stated |
+| Organic or unpaid media with an exposure measure | Earned impressions and video views F12; impression_type Paid or Earned F44 | What the spend field holds for earned rows is not stated |
+| The result being explained (sales, leads) | None: no conversion, sale or order column F5 | Comes from the advertiser's own data `[I]` |
+| Summable measures, no rates | Seven counts or costs and no rate column F5 | None |
 | No missing values | Not stated | A user check |
 
 **Worked example 2: the history against what the two pages ask for** `[I]` (the two-year, two-year and three-year figures are Robyn's F20 and Meridian's F21; the 10 observations per variable is Robyn's F22; the counts are from Example 1)
@@ -153,7 +166,7 @@ Sources: F45, F18, F7, F6, F51, F15, F16, F52, F53
 
 What this shows `[I]`: on the page's date the claimed history is longer than either page's rule of thumb, for paid by a wide margin; it says nothing about whether the data has enough variation, which both pages say matters more than length `[I]`. The earned start date is fixed on the page, so the earned history only grows with time.
 
-**Worked example 3: the same daily rows, two week starts** `[I]` (the daily grain is TikTok's F34; the 14 rows are an illustrative input, not a benchmark and not TikTok data; the advice to agree the start weekday is Robyn's F23 and the 7-day steps are Meridian's F58)
+**Worked example 3: the same daily rows, two week starts** `[I]` (the daily grain is TikTok's F34; the 14 rows are an illustrative input, not a benchmark and not TikTok data; the advice to agree the start weekday is Robyn's F23 and the 7-day steps are Meridian's F67)
 
 <!--table:weekly-->
 | Weeks start on | Week begins | Days present | Impressions | Spend |
@@ -169,13 +182,19 @@ What this shows `[I]`: on the page's date the claimed history is longer than eit
 
 What this shows `[I]`: the file gives days; a weekly model needs a rule for the week, and that rule belongs to the person building the model. Different week starts give different weekly series from the same rows, and part weeks at the edges need a decision (drop them or keep them).
 
-Sources: F20, F54, F55, F22, F23, F56, F57, F21, F58, F59, F34, F11, F3, F35, F4, F13, F7
+Sources: F20, F63, F64, F22, F23, F65, F66, F21, F67, F68, F34, F5, F9, F3, F12, F44
 
 ### 4.8 What the developer documentation adds
 
-(not yet read)
+**TikTok states `[M]`.** The MMM API has four endpoints: create a request (/mmm/api/create/), check its status, get a download URL, and list past requests F69. A developer app needs the permission scope MMM Data Report under Reporting, the ad accounts must be in a Business Center, and the advertiser role on each must be Admin, Operator or Analyst F70.
 
-Sources: none yet
+**The request.** Required: advertiser IDs (TikTok recommends no more than 5) and, inside request_info, the targets, from_date and to_date, in YYYY-MM-DD in UTC+0, where the start cannot be earlier than four years ago F71, F11. Optional: campaign IDs (all campaigns if none are given), brand and sub_brand (copied into the file's Brand and Sub-brand columns), country codes (all countries if none are given) and media type (All, Paid or Earned, default All), plus an email address for the ready notice F71, F72, F73, F54. After creating a request, wait up to 24 hours for processing F74.
+
+**The file.** The status is request received, in progress, completed - ready for download, or failed with a reason F75. The download endpoint returns a URL to a compressed CSV file, valid for seven days; after that you ask for a new URL F76. The history endpoint returns past requests and uses numbers for media type (0 All, 1 Earned, 2 Paid) and for status (1 received, 3 in progress, 5 completed, 2 or 4 failed) F51.
+
+**What the pages leave out `[I]`.** No limit on the number of requests or on the file size, no row count, no sample beyond one row, and no statement of how the Ads Manager route's processing time compares with the API's 24 hours F6, F74, F5.
+
+Sources: F69, F70, F71, F11, F72, F73, F54, F74, F75, F76, F51, F6, F5
 
 ## 5. What TikTok states, what the vendor lists, what is not stated
 
@@ -183,31 +202,35 @@ Sources: none yet
 
 - Two endpoints (the MMM API and the Ads Manager interface) and a third, Partner Center, in the one-pager only F24, F25.
 - A request form with report name, advertiser IDs, date range, country code and media type; daily granularity; a Past requests tab F18, F34, F19.
-- Impressions and spend at campaign and US-only DMA levels; clicks, conversions and video views as examples elsewhere F3, F4.
-- Paid data (including Pangle) for 4 years and earned data since 1 July 2023 on the Help Center page; "up to four years" on the blog F11, F12.
-- Earned means non-paid impressions and video views from Brand Mission and Brand Effect campaigns on the Help Center page; the one-pager adds Hashtag Challenge F13, F14.
-- Named partners and a directory F48, F49, F50.
+- Four API endpoints, a permission scope, a processing time of up to 24 hours, a compressed CSV file and a download link valid for seven days F69, F70, F74, F76.
+- A header row of columns and the possible values of the coded ones, in a view-only sheet linked from the developer page F4, F5, F44.
+- Impressions and spend at campaign and US-only DMA levels on the Help Center pages F3.
+- Paid data (including Pangle) for 4 years and earned data since 1 July 2023 on the Help Center page; "up to four years" on the blog and a start date no earlier than four years ago in the API F9, F10, F11.
+- Earned means non-paid impressions and video views from Brand Mission and Brand Effect campaigns on the Help Center page; the one-pager adds Hashtag Challenge; the developer page gives "social media mentions" as an example F12, F13, F54.
+- Named partners and a directory F57, F58, F59.
 
 ### 5.2 What a vendor lists (`[P]`)
 
-- The 7 metrics and 34 dimensions of one vendor's connector F9, F10. Not TikTok's list.
+- The 7 metrics and 34 dimensions of one vendor's connector; all appear in TikTok's sheet, so the list adds nothing new F7, F8.
 
 ### 5.3 What is not stated (we looked and did not find it, `[I]`)
 
-- **Any column list, sample file or file format for the request.** No page read links a spreadsheet of columns F7, F8.
-- **Which measures exist at which level, and whether DMA rows exist outside the US.**
-- **What the spend field holds for earned rows,** and whether earned rows carry clicks or conversions.
-- **From which day "four years" is counted,** and whether the earned start date ever moves.
+- **A definition of any column,** a full sample file, or which columns are filled at which level; the sample row leaves the ids empty F5.
+- **Whether DMA rows exist outside the US.**
+- **What the spend columns hold for earned rows,** and whether earned rows carry clicks.
+- **How the "conversions" in the blog's list of paid measures reach the file,** since the sheet has no conversion column F14, F5.
+- **Whether the earned start date ever moves,** and whether the Ads Manager route has the same 24-hour processing as the API F74.
 - **A sales or result column.** The data is delivery and spend; results are the advertiser's.
-- **Processing time, request limits, refresh frequency and price** F8, F6.
-- **The badge criteria for partners** F6.
+- **Request limits, file size, refresh frequency and price** F6, F39.
+- **The badge criteria for partners** F39.
 - **How the 23x figure was computed,** its sample and what "higher" is measured against F15.
 
 ## 6. What this means in practice
 
-- **Ask for the request, then read the file before planning the model.** TikTok's pages give no column list, so the first job is to pull a small request and read the actual header row `[I]`.
+- **Request a small file and read its header against the sheet before planning the model.** The sheet gives the column names, but not how they fill at each level `[I]`.
 - **Plan for daily rows and your own week rule.** Agree the week start with whoever builds the model, as Robyn's guide advises F23 `[I]`.
-- **Treat paid and earned as separate variables,** and check what the spend column holds for earned rows before using it `[I]`.
+- **Take the result column from your own records.** TikTok's file has delivery and spend only `[I]`.
+- **Treat paid and earned as separate variables,** and check what the spend columns hold for earned rows before using them `[I]`.
 - **A long history is not the same as a good one.** Four years is longer than both pages' rules of thumb, but both pages also ask for spend that varies; check the history for that `[I]`.
 - **Do not read the 23x figure as a property of your account.** It is another party's average, defined only as "higher than last-click models" `[I]`.
 
@@ -221,4 +244,6 @@ Sources: none yet
 
 ## 8. Sources
 
-(to be filled when the page is complete)
+TikTok Help Center pages read on 2026-12-18 (both "Last updated: August 2025"): About Media Mix Modeling in TikTok Ads Manager; How to pull Media Mix Modeling (MMM) data in TikTok Ads Manager. TikTok For Business blog post "Measure TikTok more effectively with media mix modeling" (7 October 2025) and the one-pager PDF it links (undated). TikTok API for Business pages read in Chrome on 2026-12-18: Media Mix Modeling data request; Create an MMM data request; Check the status of an MMM data request; Obtain the download URL for MMM data; Get the MMM data request history. The view-only sheet "MMM templated data schema" linked from the developer page (last modified 26 February 2025), read on screen only, nothing copied or downloaded. One vendor page (Adverity, TikTok MMM connector, undated, `[P]`). Robyn's analyst's guide at the pinned commit and Meridian's data-collection page, re-read on 2026-12-18. Facts of 2026-12-05 from the two Help Center pages.
+
+Sources: F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76

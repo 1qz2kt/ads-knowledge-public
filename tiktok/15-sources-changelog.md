@@ -1,5 +1,6 @@
 # 15 — Sources and changelog
 Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -464,6 +465,14 @@ Contradictions between modules settled from the library's own facts; where two d
 | Settings reference, Upgraded Smart+ campaign, ad group and ad | Rows thin, defaults Not stated | Create-page fields and defaults added, for example CBO default true, targeting mode default AUTOMATIC, comment, share and download toggles default false | `t05b-20261218-016` to `-027`, `-031` to `-055`, `-073` to `-080` |
 | Settings reference, pixel setup | Pixel setup choices not read | Pixel create and update defaults added: first-party cookies and expanded data sharing true, manual advanced matching true, automatic advanced matching false | `t05b-20261218-062` to `-067`, `-072` |
 | Settings reference, inventory filter | Default tier not stated | Still not stated on the Brand Safety Hub pages; the older ad group create page defaults to NO_BRAND_SAFETY (already recorded) | `t05b-20261218-056` to `-061` |
+### 2026-12-18: data for media mix models (T-14)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [24, 2.7](24-reporting-brand-measurement.md) | The help pages did not describe the model and described only an MMM partner pulling the data | The Help Center pages (August 2025) define MMM in a sentence and say both the MMM API and Ads Manager are open to all advertisers and partners with Ads Manager access, so an advertiser can pull the data too | `official-51ce42-293cd8`, `t14-20261218-012` |
+| [24, 2.7 and 5](24-reporting-brand-measurement.md) | The pages found did not list the columns, file format or processing time | True of the Help Center pages; the developer documentation gives the format (compressed CSV, link valid for seven days), the API processing time (up to 24 hours) and links a view-only schema sheet on a ByteDance Lark host (last modified 26 February 2025) with a 46-column header row and possible values; no definition of each column and no Ads Manager processing time were found | `t14-20261218-053`, `-055`, `-062`, `-064`, `-065`, `-066` |
+| [24, 2.7](24-reporting-brand-measurement.md) | No history, contents, earned-data or partner statements | Added at the end of 2.7: three routes (API, Ads Manager, Partner Center in a one-pager), impressions and spend at campaign and US-only DMA levels, paid data for 4 years and earned data since 1 July 2023 (blog: "up to four years"; API: start no earlier than four years ago), earned meaning non-paid impressions and video views from Brand Mission and Brand Effect (one-pager adds Hashtag Challenge), named partners | `official-51ce42-293cd8`, `-84544c`, `-7a3d35`, `-aa6eef`, `t14-20261218-008`, `-017`, `-022`, `-033`, `-035`, `-057` |
+| [10, 2.1](10-measurement.md) | Media mix modeling not mentioned except the survey multiplier | A short section placing MMM beside attribution and lift tests, with the Help Center history figures and the blog's first-step advice (Assisted Conversions), pointing to 24 section 2.7 and the new maths page | `official-51ce42-7a3d35`, `t14-20261218-005`, `-024` |
 
 ### 2026-12-18: attribution and modelled conversions (T-11)
 

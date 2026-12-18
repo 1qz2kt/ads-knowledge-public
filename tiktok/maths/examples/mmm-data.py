@@ -84,6 +84,16 @@ VENDOR_DIMS = ["aco_type", "ad_group_id", "ad_group_name", "ad_id", "ad_id_name"
                "currency_code", "custom_audience", "customer_name", "date", "dma_id", "dma_name", "dpa_local_audience", "impression_type", "is_spark",
                "lookalike_audience", "pricing_type", "sub_brand", "targeted_audience_age", "targeted_audience_gender", "targeted_audience_interest",
                "targeted_audience_language", "targeted_audience_platform_type", "targeted_audience_provinces"]
+# ---- TIKTOK: header row of the Sample Output tab of the "MMM templated data schema" sheet linked from the developer page (read 2026-12-18);
+# the name of the 14th column was cut off on screen and is taken to be video_views_100percent, the vendor's name
+SHEET_COLS = ["advertiser_id", "campaign_id", "ad_group_id", "ad_id", "custom_audience", "lookalike_audience", "currency_code", "usd_cost",
+              "advertiser_currency_code_cost", "impressions", "clicks", "video_views", "2_sec_video_views", "video_views_100percent",
+              "targeted_audience_age", "targeted_audience_gender", "targeted_audience_provinces", "targeted_audience_platform_type",
+              "targeted_audience_language", "targeted_audience_interest", "advertiser_name", "customer_name", "campaign_name", "ad_group_name",
+              "ad_id_name", "country_code", "ad_product_position", "campaign_category", "dpa_local_audience", "advertising_objective", "brand",
+              "sub_brand", "aeo_type", "aco_type", "is_spark", "date", "dma_id", "dma_name", "country_name", "impression_type", "product_level1",
+              "product_level2", "product_level3", "product_level4", "product_breaker", "pricing_type"]
+SHEET_COUNTS = ["usd_cost", "advertiser_currency_code_cost", "impressions", "clicks", "video_views", "2_sec_video_views", "video_views_100percent"]
 # ---- TIKTOK: the blog post's Nielsen study covers 7 retail advertisers
 NIELSEN_ADVERTISERS = 7
 # ---- GUIDE: Robyn analyst's guide: at least two years of weekly data; one variable per ten observations
@@ -143,6 +153,28 @@ def compute():
     V["vend_dims"] = m(len(VENDOR_DIMS), 0)
     assert len(set(VENDOR_DIMS)) == len(VENDOR_DIMS) and len(set(VENDOR_METRICS)) == len(VENDOR_METRICS)
     V["nielsen_n"] = m(NIELSEN_ADVERTISERS, 0)
+    # the sheet's columns against the vendor's list
+    assert len(set(SHEET_COLS)) == len(SHEET_COLS) and all(c in SHEET_COLS for c in SHEET_COUNTS)
+    vend_all = set(VENDOR_METRICS) | set(VENDOR_DIMS)
+    shared = [c for c in SHEET_COLS if c in vend_all]
+    sheet_only = [c for c in SHEET_COLS if c not in vend_all]
+    vend_only = [c for c in vend_all if c not in SHEET_COLS]
+    V["sheet_n"] = m(len(SHEET_COLS), 0)
+    V["sheet_counts"] = m(len(SHEET_COUNTS), 0)
+    V["sheet_other"] = m(len(SHEET_COLS) - len(SHEET_COUNTS), 0)
+    V["shared_n"] = m(len(shared), 0)
+    V["vend_n"] = m(len(vend_all), 0)
+    V["sheet_only_n"] = m(len(sheet_only), 0)
+    V["sheet_only_names"] = ", ".join(sheet_only)
+    V["vend_only_n"] = m(len(vend_only), 0)
+    rate_cols = [c for c in SHEET_COLS if re.search(r"rate|ctr|ratio|share", c)]
+    conv_cols = [c for c in SHEET_COLS if re.search(r"conver|sale|revenue|order|purchase|gmv|lead", c)]
+    V["rate_cols"] = m(len(rate_cols), 0)
+    V["conv_cols"] = m(len(conv_cols), 0)
+    assert not rate_cols and not conv_cols, (rate_cols, conv_cols)
+    V["sent_sheet"] = (f"The sheet's header row has {m(len(SHEET_COLS), 0)} columns: {m(len(SHEET_COUNTS), 0)} counts or costs and {m(len(SHEET_COLS) - len(SHEET_COUNTS), 0)} others. "
+                       f"The vendor's list ({m(len(vend_all), 0)} names) shares {m(len(shared), 0)} names with it, has {m(len(vend_only), 0)} that the sheet lacks, and the sheet has {m(len(sheet_only), 0)} the vendor's list lacks ({', '.join(sheet_only)}); "
+                       f"the sheet is {word(len(SHEET_COLS), len(vend_all), 'longer', 'shorter')} than the vendor's list. None of its names is a rate ({m(len(rate_cols), 0)}) and none names a conversion, sale or order ({m(len(conv_cols), 0)}).")
     V["partner_n"] = m(len(PARTNERS), 0)
     V["help_partner_n"] = m(len(HELP_PARTNERS), 0)
     both = [p for p in HELP_PARTNERS if p in PARTNERS]
@@ -239,6 +271,7 @@ def compute():
                        f"{word(earned_days, paid_days, 'longer', 'shorter')} than the paid history by {m(gap, 0)} days.")
     V["short_need"] = (f"{m(paid_weeks, 0)} paid weeks are {m(paid_weeks / r_wk, 2)} times Robyn's {m(r_wk, 0)}-week minimum and {m(paid_weeks / n_wk, 2)} times Meridian's {m(n_wk, 0)}-week national rule.")
     V["short_weeks"] = (f"The same {m(len(TOY_ROWS), 0)} toy days give {len(full_sun)} whole weeks when weeks start on Sunday and {len(full_mon)} whole week plus two part weeks when they start on Monday.")
+    V["short_sheet"] = V["sent_sheet"]
     return V, T
 
 
@@ -246,7 +279,7 @@ def compute():
 INLINE = re.compile(r"<!--c:([a-z0-9_]+)-->(.*?)<!--/c-->", re.S)
 BLOCK = re.compile(r"(<!--table:([a-z0-9_]+)-->\n)((?:(?!<!--/?table).)*?)(\n<!--/table-->)", re.S)
 # figures TikTok's pages state or that name a date, a count of pages or an ordinal; they may be typed in the "what is stated" section
-ALLOWED = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "14", "15", "18", "20", "23", "25", "34", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027", "0", "100", "0.7", "2.5", "1.4", "30", "60", "45"}
+ALLOWED = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "14", "15", "18", "20", "23", "24", "25", "34", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027", "0", "100", "0.7", "2.5", "1.4", "30", "60", "45"}
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
 
 
