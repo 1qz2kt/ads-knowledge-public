@@ -1,0 +1,356 @@
+{
+ "F1": {
+  "fid": "t14-20261218-001",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F2": {
+  "fid": "t14-20261218-002",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F3": {
+  "fid": "official-51ce42-84544c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F4": {
+  "fid": "t14-20261218-020",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F5": {
+  "fid": "t14-20261218-034",
+  "url": "https://ads.tiktok.com/business/library/Media_Mix_Modelling_One_Pager.pdf",
+  "tier": "M",
+  "src": "official"
+ },
+ "F6": {
+  "fid": "t14-20261218-028",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F7": {
+  "fid": "t14-20261218-011",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F8": {
+  "fid": "t14-20261218-015",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F9": {
+  "fid": "t14-20261218-050",
+  "url": "https://www.adverity.com/docs/reference/connectors/connector-tiktok-mmm.html",
+  "tier": "P",
+  "src": "practitioner"
+ },
+ "F10": {
+  "fid": "t14-20261218-051",
+  "url": "https://www.adverity.com/docs/reference/connectors/connector-tiktok-mmm.html",
+  "tier": "P",
+  "src": "practitioner"
+ },
+ "F11": {
+  "fid": "official-51ce42-7a3d35",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "t14-20261218-017",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "t14-20261218-008",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "t14-20261218-035",
+  "url": "https://ads.tiktok.com/business/library/Media_Mix_Modelling_One_Pager.pdf",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "t14-20261218-025",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F16": {
+  "fid": "official-51ce42-c69fd9",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "t14-20261218-037",
+  "url": "https://ads.tiktok.com/business/library/Media_Mix_Modelling_One_Pager.pdf",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "official-63859e-7e7717",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "t14-20261218-014",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "t14-20261218-038",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F21": {
+  "fid": "t14-20261218-046",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/collect-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "t14-20261218-042",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F23": {
+  "fid": "t14-20261218-043",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F24": {
+  "fid": "official-51ce42-293cd8",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F25": {
+  "fid": "t14-20261218-033",
+  "url": "https://ads.tiktok.com/business/library/Media_Mix_Modelling_One_Pager.pdf",
+  "tier": "M",
+  "src": "official"
+ },
+ "F26": {
+  "fid": "t14-20261218-018",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F27": {
+  "fid": "t14-20261218-019",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F28": {
+  "fid": "official-63859e-d683f5",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F29": {
+  "fid": "official-63859e-70b47d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F30": {
+  "fid": "official-63859e-7c53fd",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F31": {
+  "fid": "official-63859e-9fe664",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F32": {
+  "fid": "official-63859e-c22e0f",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F33": {
+  "fid": "t14-20261218-013",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F34": {
+  "fid": "official-63859e-b18a52",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F35": {
+  "fid": "official-63859e-acc837",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F36": {
+  "fid": "official-63859e-0740cb",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F37": {
+  "fid": "official-63859e-545467",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F38": {
+  "fid": "official-63859e-9f25b0",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-pull-media-mix-modeling-mmm-data-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F39": {
+  "fid": "t14-20261218-006",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F40": {
+  "fid": "t14-20261218-036",
+  "url": "https://ads.tiktok.com/business/library/Media_Mix_Modelling_One_Pager.pdf",
+  "tier": "M",
+  "src": "official"
+ },
+ "F41": {
+  "fid": "t14-20261218-007",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F42": {
+  "fid": "t14-20261218-052",
+  "url": "https://www.adverity.com/docs/reference/connectors/connector-tiktok-mmm.html",
+  "tier": "P",
+  "src": "practitioner"
+ },
+ "F43": {
+  "fid": "t14-20261218-016",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F44": {
+  "fid": "t14-20261218-021",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F45": {
+  "fid": "t14-20261218-005",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F46": {
+  "fid": "t14-20261218-041",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F47": {
+  "fid": "t14-20261218-048",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/collect-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F48": {
+  "fid": "official-51ce42-aa6eef",
+  "url": "https://ads.tiktok.com/resources/help/article/about-media-mix-modeling-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F49": {
+  "fid": "t14-20261218-022",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F50": {
+  "fid": "t14-20261218-023",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F51": {
+  "fid": "t14-20261218-024",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F52": {
+  "fid": "t14-20261218-026",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F53": {
+  "fid": "t14-20261218-027",
+  "url": "https://ads.tiktok.com/business/en-US/blog/media-mix-modeling-program",
+  "tier": "M",
+  "src": "official"
+ },
+ "F54": {
+  "fid": "t14-20261218-039",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F55": {
+  "fid": "t14-20261218-040",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F56": {
+  "fid": "t14-20261218-044",
+  "url": "https://github.com/facebookexperimental/Robyn/blob/5915aa9d/website/docs/analysts-guide-to-MMM.mdx",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F57": {
+  "fid": "t14-20261218-045",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/collect-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F58": {
+  "fid": "t14-20261218-047",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/collect-data",
+  "tier": "M",
+  "src": "official"
+ },
+ "F59": {
+  "fid": "t14-20261218-049",
+  "url": "https://developers.google.com/meridian/docs/pre-modeling/collect-data",
+  "tier": "M",
+  "src": "official"
+ }
+}
