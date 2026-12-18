@@ -1,6 +1,6 @@
 # 24 — Reporting and brand measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-11: modeled conversions entry given its scope, date and what the page leaves unstated; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module turns the numbers your campaigns produce into reports you can build, schedule and read. It sits after the measurement and diagnostics modules and alongside the awareness and traffic modules, whose results you will report on.
 **Read first:** [00 — Foundations](00-foundations.md), [10 — Measurement](10-measurement.md), [11 — Diagnostics](11-diagnostics.md)
@@ -77,7 +77,7 @@ Details that matter when reading it:
 - **CPC (cost per click) and CPM (cost per 1,000 impressions)**: the platform's cross-account help page groups Cost, CPC and CPM as "finance metrics" [M]. Cost divided by clicks gives CPC; cost divided by impressions times 1,000 gives CPM. For example, 60 USD spent for 20,000 impressions and 300 clicks gives CPC = 60 / 300 = 0.20 USD and CPM = 60 / 20,000 x 1,000 = 3.00 USD [I].
 - **2-second video views** in TikTok One is the percentage of views lasting more than 2 seconds [M].
 - **Conversions**: what counts depends on the optimization goal. For ads optimized for Gross Revenue or Purchases, Conversions count Purchases attributed to the ad; for ads optimized for Initiate Checkouts, they count Initiate Checkouts attributed to the ad [M]. Conversions are not reported for ads optimized for Product Clicks in LIVE, Viewer Retention or Clicks [M].
-- **Modeled conversions**: TikTok may report modeled conversions (estimated, not directly observed) when actual conversions cannot be observed, and only when confidence is high that the conversion came from ad interactions [M].
+- **Modeled conversions**: TikTok may report modeled conversions (estimated, not directly observed) when actual conversions cannot be observed, and only when confidence is high that the conversion came from ad interactions [M]. The page covers campaigns optimized for website events and was last updated February 2025; it gives no number or threshold and does not say how modeled conversions are labelled in reporting [M]. See the [attribution maths page](maths/attribution.md).
 - **Last-touch and assisted conversion**: last-touch gives 100% of conversion credit to the last touchpoint before the purchase; assisted conversion gives credit to every brand touchpoint before a purchase, not only the last [M]. Example: a shopper sees a brand ad, then a product ad, then buys. Last-touch credits the product ad with 1 conversion and the brand ad with 0; assisted conversion credits both [I].
 
 #### Custom metrics
@@ -103,7 +103,7 @@ For Shop Ads, performance must be judged only with Shop events; using ad credits
 - Comparing TikTok reach with another audience measurement; the methods differ [M].
 - Expecting every ad group to carry the Landing Page View metric. After a custom report is set up, Landing Page View can be checked for all ad groups, not only those optimizing for it [M]. Landing Page View needs Auction buying; Split Test cannot be used at campaign level with this goal; the default goal for a website ad group is Clicks unless you change it [M].
 
-Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313
+Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313, F318, F319, F126
 
 ### 2.2 Custom reports
 

@@ -1,6 +1,6 @@
 # 10 — Measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-11: page dates added to the three flagged wording differences; modeled web and SKAN conversions, Google Analytics causes and AdAttributionKit added at the end of sections 2.5 and 2.6; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
 
 **Where this sits:** Signals (module 02) feed conversions into TikTok, and bidding and delivery (modules 01 and 04) act on them. This module asks the next question: how much of what the reports show did your ads actually cause, and why do different reports disagree?
 **Read first:** [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -160,7 +160,7 @@ Conversion Insights (the attribution analytics area) filters by ad impression ti
 #### Windows set in outside tools
 
 - Most MMPs let you set click-through lookback windows from 1 to 30 days and view-through windows from 1 to 48 hours (as stated on the page about reporting discrepancies). [M]
-- The page on view-through attribution says most MMPs offer a view-through window of 1 to 24 hours. [M] These two pages disagree on the upper limit for view-through (48 hours versus 24 hours).
+- The page on view-through attribution says most MMPs offer a view-through window of 1 to 24 hours. [M] These two pages disagree on the upper limit for view-through (48 hours versus 24 hours). The 48-hour page (reporting discrepancies) is dated April 2025 and the 24-hour page (view-through attribution) February 2025; neither says it replaces the other. [M]
 - AppsFlyer view-through attribution can be enabled, including via probabilistic modeling, with the window optionally extended from 1 day to 7 days. [M]
 - The Ads Manager attribution window should match the MMP window to reduce differences (see 2.5). [M]
 
@@ -185,13 +185,13 @@ TikTok recommends a 24-hour (1 day) view-through window to capture conversions w
 - Comparing results across ad groups that use different windows without noting it. [I]
 - Forgetting that an ad group's window cannot be edited after publishing. [M]
 
-Sources: F12, F16, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F42, F43, F48, F50, F51, F52, F53, F54, F56, F57, F58, F59, F63, F64, F73, F74, F75, F86, F92, F118, F119, F122, F123, F124, F223, F224, F225, F243, F261, F262, F263, F264, F270, F282, F23, F305
+Sources: F12, F16, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F42, F43, F48, F50, F51, F52, F53, F54, F56, F57, F58, F59, F63, F64, F73, F74, F75, F86, F92, F118, F119, F122, F123, F124, F223, F224, F225, F243, F261, F262, F263, F264, F270, F282, F23, F305, F343
 
 ### 2.3 Engaged view-through attribution
 
 #### What it is
 
-[**Engaged view**](14-glossary.md#engaged-view) means the person watched at least a minimum amount of the ad. Engaged view-through attribution (EVTA) credits an ad for a conversion when the user watched at least 6 seconds of the ad (or the full duration of videos shorter than 6 seconds), without clicking, and then converted within the attribution window. [M] One help page describes it as watching more than six seconds; the page about EVTA itself says at least 6 seconds. [M] Use "at least 6 seconds" as the more specific statement.
+[**Engaged view**](14-glossary.md#engaged-view) means the person watched at least a minimum amount of the ad. Engaged view-through attribution (EVTA) credits an ad for a conversion when the user watched at least 6 seconds of the ad (or the full duration of videos shorter than 6 seconds), without clicking, and then converted within the attribution window. [M] The Self-Attributing Network page (April 2025) describes it as watching more than six seconds; the page about EVTA itself (November 2026) says at least 6 seconds. [M] Use "at least 6 seconds" as the more specific and newer statement.
 
 Why it exists: plain view-through attribution counts a "view" even when someone scrolled past in a moment. EVTA sets a minimum viewing time, so the credit goes only to people who watched. [I]
 
@@ -219,7 +219,7 @@ Add the EVTA metric in Campaigns > Custom table > Custom columns, search EVTA, s
 - Click, view and engaged view share one credit per conversion. [M]
 - Not a measure of cause (2.1). [I]
 
-Sources: F46, F86, F87, F88, F89, F90, F91, F92, F93, F94
+Sources: F46, F86, F87, F88, F89, F90, F91, F92, F93, F94, F344, F345
 
 ### 2.4 Lead optimization goal and attribution
 
@@ -348,6 +348,16 @@ Recording event means events were recorded within the last 7 days; No recent eve
 
 Sources: F1, F7, F8, F9, F19, F20, F21, F26, F27, F40, F41, F44, F45, F90, F126, F133, F135, F136, F137, F138, F139, F140, F141, F142, F143, F144, F145, F146, F147, F148, F149, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161, F162, F163, F164, F202, F204, F208, F239, F240, F248, F249, F250, F251, F252, F260, F267, F268, F269, F271, F273, F313, F314, F315, F316, F317, F333, F335, F336, F22
 
+#### Modeled conversions and other causes of a gap (added 2026-12-18, T-11)
+
+- **Modeled web conversions.** For campaigns optimized for website events, TikTok may report modeled conversions when actual conversions are unobservable. [M] The page (last updated February 2025) says TikTok analyses ad interaction data and aggregated datasets to find additional conversions that were not observed, bases modeled figures on actual conversion data where the link to ad interactions is strong or the data partial, and refines the models against ground truth datasets. [M] A modeled conversion is reported only when confidence is high that it came from the campaign's interactions. [M] The page gives no number, threshold or confidence level, does not say how modeled conversions are labelled or separated from observed ones, and names no opt-out. [M]
+- **Google Analytics differences, as the conversion-discrepancies page (April 2025) names them.** GA UTM tags are single-session while the TikTok Pixel is multi-session, and TikTok credits a click that converts up to 24 hours later; clicks that open in TikTok's in-app browser can be logged by GA as organic or direct; GA measures all channels with last click as its default while TikTok measures only TikTok ads; ad blocking and browser settings can hide TikTok sessions from GA. [M] The page gives no size for any of these. [M]
+- **The Google Analytics connection** (July 2026) compares attribution results between TikTok and GA for the purchase key event only. [M]
+- **The Self-Attributing Network** (page of April 2025): the legacy MMP integration was discontinued from March 31, 2025; the MMP keeps final attribution, and the page does not describe how SAN deduplicates or how its counts differ from the MMP's. [M]
+- A worked, script-checked version of these causes with toy numbers is in the [attribution maths page](maths/attribution.md). [I]
+
+Sources: F348, F349, F350, F365, F351, F352, F353, F354, F355, F21, F366, F367, F368, F369
+
 ### 2.6 SKAN 4.0 measurement
 
 #### What SKAN is and why it exists
@@ -411,11 +421,20 @@ Decision it drives. [I] If you pause often and want complete 8-35 day data, choo
 
 Sources: F2, F15, F47, F60, F134, F165, F166, F167, F168, F169, F170, F171, F172, F173, F174, F175, F176, F177, F178, F179, F180, F181, F182, F183, F184, F265, F266, F276, F307, F308, F309, F310
 
+#### SKAN conversions are modeled and delayed (added 2026-12-18, T-11)
+
+- On iOS 14 or later dedicated campaigns Ads Manager reports SKAN data only, so it can differ from MMP reports. [M] SKAN conversions for campaigns with more than one ad group are modeled from first-party ad engagement signals and statistical methods, only at ad group and ad level. [M] The page does not say how modeled figures are labelled. [M]
+- SKAN conversions can be delayed by a random period of up to 72 hours and are reported when TikTok receives them; TikTok advises waiting 72 hours after launch and after each adjustment, and 72 more before judging overall performance. [M]
+- SKAN view-through counts only impressions longer than 3 seconds and uses a fixed 24-hour window that cannot be changed. [M] The source_id data improves TikTok's modeling for ad groups and creatives. [M]
+- Apple's AdAttributionKit is not mentioned on the SKAN 4.0 page (February 2025) or the iOS 14 dedicated-campaign page (August 2026), and a search of TikTok's help pages on 2026-12-18 found none that does. [M]
+
+Sources: F356, F361, F362, F359, F360, F363, F364, F357, F358
+
 ### 2.7 Experiment Manager and split tests
 
 #### Attribution tools versus experiments
 
-Performance Comparison, in Conversion Insights, is an attribution view, not a randomized test. It is available at ad account, campaign and ad group level for web, offline, shops and lead gen campaigns. [M] Its lookback window is now 90 days, and data fills in accurately only after June 2 (the page as retrieved gives no year). [M]
+Performance Comparison, in Conversion Insights, is an attribution view, not a randomized test. It is available at ad account, campaign and ad group level for web, offline, shops and lead gen campaigns. [M] Its lookback window is now 90 days, and data fills in accurately only after June 2 (the page, last updated November 2026, gives no year). [M]
 
 An experiment is different. A split test divides the audience or delivery into separate groups that do not overlap, changes one variable, and compares results, so differences are not due to who was in each group. [I] Split Testing can compare targeting, bidding and optimization, and creative. [M]
 
@@ -456,7 +475,7 @@ Whether 15 percent is real or chance is what the tool's statistical significance
 
 Common mistakes. [I] Changing several variables at once; ending before power is sufficient; giving A and B different windows.
 
-Sources: F61, F64, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F203
+Sources: F61, F64, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F203, F347, F346
 
 ### 2.8 Conversion Lift and Brand Lift
 
@@ -627,10 +646,11 @@ Sources: F6, F29, F78
 
 - A platform page on Conversion Lift Study states that eligibility requires meeting minimum ad spend based on your objectives and study scope, and gives no fixed amount [M] ([source](https://ads.tiktok.com/resources/help/article/about-conversion-lift-study?lang=en)); setup steps and minimum sizes are not known from the pages found.
 - Experiment manager: no page found gives minimum conversion counts or the threshold for "sufficient" testing power, and it is described as an Alpha.
-- The pages disagree on view-through options: the reporting-discrepancy page says most MMPs allow 1 to 48 hours, the view-through attribution page says 1 to 24 hours.
+- The pages disagree on view-through options: the reporting-discrepancy page (April 2025) says most MMPs allow 1 to 48 hours, the view-through attribution page (February 2025) says 1 to 24 hours; neither says it replaces the other.
 - Different pages list different window options for ad groups (click 1, 7, 14, 28; view off, 1, 7) and for SAN app ad groups (click 1 or 7; view off or 1; EVTA 1 or 7); a platform page states that after moving to the Self-Attributing Network, new ad groups can set click-through to 1 or 7 days, engaged view-through to 1 or 7 days, and view-through to off or 1 day [M] ([source](https://ads.tiktok.com/resources/help/article/about-the-attribution-window-on-tiktok-ads-manager?lang=en)); the pages do not state when the other options apply.
-- The six-second rule is worded "more than six seconds" on one page and "at least 6 seconds" on the EVTA page.
-- The Performance Comparison page says data is accurate only after June 2 without a year.
+- The six-second rule is worded "more than six seconds" on the Self-Attributing Network page (April 2025) and "at least 6 seconds" on the EVTA page (November 2026).
+- The Performance Comparison page (last updated November 2026) says data is accurate only after June 2 without a year.
+- No TikTok page read mentions Apple's AdAttributionKit or says how modeled web conversions are labelled in reporting, what share they make up, or whether they can be turned off.
 - The assisted conversions page attributes a spend recommendation to Google without explaining it.
 - Triple Whale benchmark: the period label (Nov 2025 to Oct 2026) is later than the page date of 2026-03-24; treat the period as unverified.
 - Post-purchase surveys: no platform page found gives numbered setup steps for each partner, or the number of survey responses needed for reliable shares.

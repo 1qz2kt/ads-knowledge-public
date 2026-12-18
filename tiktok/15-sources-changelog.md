@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -434,6 +434,19 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
+
+### 2026-12-18: attribution and modelled conversions (T-11)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [10, 2.2 and 5](10-measurement.md) | MMP view-through window 48 hours on one page and 24 hours on another, undated | Dated: the 48-hour page (reporting discrepancies) is April 2025, the 24-hour page (view-through attribution) February 2025; neither says it replaces the other | `t11-20261218-014` |
+| [10, 2.3 and 5](10-measurement.md) | "One help page" says more than six seconds | The Self-Attributing Network page (April 2025) says more than six seconds; the EVTA page (November 2026) says at least 6 seconds, the newer and more specific wording | `t11-20261218-007`, `-008` |
+| [10, 2.7 and 5](10-measurement.md) | "June 2" with no year on the Performance Comparison page | Page last updated November 2026; it still gives no year, so the year is not settled | `t11-20261218-005`, `-006` |
+| [10, 2.5](10-measurement.md); [24, 2.1](24-reporting-brand-measurement.md) | Modeled conversions mentioned once, without scope | Web modeled conversions (February 2025): campaigns optimized for website events, only when confidence is high, validated against ground truth datasets, no number, threshold, label or opt-out stated; Google Analytics causes added from the conversion-discrepancies page (April 2025) | `t11-20261218-001` to `-004`, `-009` to `-012`, `-015` to `-020` |
+| [10, 2.6](10-measurement.md) | SKAN postback timing only | SKAN conversions modeled at ad group and ad level from first-party signals, delayed by up to 72 hours; AdAttributionKit not mentioned on the pages read | `t11-20261218-021` to `-023` |
+| [maths/attribution](maths/attribution.md) | not in the library | New page: credit rules, windows, dating and time zones, MMP and Google Analytics differences, deduplication cases, modelled conversions, a toy bridge with refunds, one TikTok-affiliated paper on cannibalization-corrected attribution reported as its own test, GMV Max and Smart+ leftovers | `t11-20261218-001` to `-033` |
+
+TikTok Help Center pages read by web fetch on 2026-12-18: About Web Modeled Conversions, Performance Comparison, Engaged View-Through Attribution, View-through Attribution, reporting discrepancies with MMPs, conversion discrepancies, the Self-Attributing Network page and its best-practices page, Assisted Conversions, Connect Google Analytics, iOS 14 or later dedicated campaigns, SKAN 4.0 and TikTok. Paper: arXiv 2606.26690 (ADKDD 2026). Not readable or not found: a TikTok page on AdAttributionKit.
 
 ### 2026-12-18: GMV Max and Smart+ return figures, protection programmes and dates (T-09)
 
