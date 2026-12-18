@@ -219,7 +219,7 @@ Full list: [00, section 5](00-foundations.md#5-what-is-not-known).
 - Two budget pages disagree on how much you may raise a budget after learning (50% versus 30%), and two search pages disagree on learning duration (3 to 7 days versus about 5 days).
 - One page says the campaign budget must be at least 10% of its ad groups' total budget [M] ([source](https://ads.tiktok.com/resources/help/article/avoid-suspicious-behaviors-auctions?lang=en)); another advises keeping it at or above that total to avoid unstable delivery.
 - Reach and Frequency campaigns cannot be paused, withdrawn or terminated [M] ([source](https://ads.tiktok.com/resources/help/article/reach-frequency-campaigns-manage?lang=en)).
-- Which edits restart learning is not listed; only a sudden large budget increase is named. Some edits to approved ads trigger a new review [M] ([source](https://ads.tiktok.com/resources/help/article/changes-trigger-review-process?lang=en)), but no page gives the full list or the review time.
+- Which edits restart learning is not listed; only a sudden large budget increase is named. Some edits to approved ads trigger a new review [M] ([source](https://ads.tiktok.com/resources/help/article/changes-trigger-review-process?lang=en)), and the platform's field-by-field table is given in [module 22, section 2.9](22-placements-brand-safety.md). Most ads are reviewed within 24 hours, some longer [M] ([source](https://ads.tiktok.com/resources/help/article/ad-review-faq?lang=en)); no page gives a shortest or guaranteed time.
 - What the platform does when it flags suspicious auction behaviour (less delivery, a warning or an account action) is not stated.
 
 Full list: [01, section 5](01-system-model.md#5-what-is-not-known).
@@ -256,7 +256,7 @@ Full list: [03, section 5](03-campaign-structure.md#5-what-is-not-known).
 - Whether an automatic budget increase resets learning is not stated.
 - The ROAS incentive formula gives a negative number in its own example, so its sign convention is unverified.
 - Target cost per result aims for your target CPA, but actual CPA can land slightly above or below it [M] ([source](https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en)).
-- No platform page gives a review time for new ads; only an agency blog does [P]. The 50-conversion learning rule is only a practitioner statement [P].
+- Review time and the 50-conversion rule are no longer open here: see the [01 entry](01-system-model.md#5-what-is-not-known) for review time and [module 04](04-bidding-budget.md) for the 50-conversion statement.
 
 Full list: [04, section 5](04-bidding-budget.md#5-what-is-not-known).
 
@@ -357,7 +357,7 @@ Full list: [12, section 5](12-playbooks.md#5-what-is-not-known).
 - The June 2026 political advertising update lets landing pages reference otherwise prohibited content if their main focus is not prohibited [M] ([source](https://ads.tiktok.com/resources/help/article/update-to-political-advertising-june-2026?lang=en)).
 - What the August 2026 NGO ad policy update requires is not known; only its seven markets are.
 - TikTok Shop availability is listed as 8, 11 and 15 countries on different pages, and no page explains the difference.
-- No page gives an ad review time limit; the 24-hour figure comes from a video only [S].
+- The Ad review FAQ gives about 24 hours (most ads within 24 hours, some longer) [M] ([source](https://ads.tiktok.com/resources/help/article/ad-review-faq?lang=en)); no page gives a guaranteed limit.
 - The Promote terms state both a seven-day and a 30-day dispute window, and which governs is not stated. It is also unclear how a prepayment above the US$2,000 limit is handled.
 - Vietnam rules on skip buttons, closable pop-ups and a reporting channel come from creator videos [S]; no platform page found mentions them. It is not known whether Vietnam prices in Ads Manager already include 10% VAT.
 
