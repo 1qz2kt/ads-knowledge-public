@@ -436,6 +436,16 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
 
+### 2026-12-18: T-02 fact verification
+
+The developer-page facts that had no second reader (`t02-20261217-241` to `-265`, `-266` to `-270`, `-303` to `-317`, `-328`, `-329`, `-344` to `-372`) and every other campaign, ad group and ad create-page fact were re-read against their pages in a browser (docs pages only, no account page, nothing typed). Two were imprecise and are corrected; the rest match their pages.
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [Settings reference](reference/settings.md), creative type `creative_type` | Listed SHOP_PDP and SHOP_PLP as /ad/create/ request values | The request takes SHORT_VIDEO_LIVE, DIRECT_LIVE, PSA, CUSTOM_INSTANT_PAGE and AUTO_INVENTORY_INSTANT_PAGE; SHOP_PDP and SHOP_PLP appear in the response list | `t02-20261217-342` |
+| Settings reference, brand safety and viewability post-bid partners | Listed UNSET as a value to send | The request takes DOUBLE_VERIFY, IAS, ZEFR (brand safety) and MOAT, DOUBLE_VERIFY, IAS, ZEFR (viewability); UNSET appears only in the response | `t02-20261217-340` |
+| [Limits reference](reference/limits.md), SHOP_PLP product links | SHOP_PLP creative type in /ad/create/ | The 6 to 50 range is stated with the SHOP_PLP value in the /ad/create/ response list | `t02-20261217-342` |
+
 ### 2026-12-18: module consistency sweep
 
 Contradictions between modules settled from the library's own facts; where two dated pages differ, both are stated with the advice when unsure marked [I].
