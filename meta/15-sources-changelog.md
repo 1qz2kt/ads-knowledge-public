@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-01 (section 7 added 2026-12-05) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (task-index freshness row in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 ## 1. How this knowledge base was sourced
 
@@ -470,3 +470,11 @@ The [settings reference](reference/settings.md) now fills 19 more defaults and a
 ### 2026-12-18: Help Center screen defaults (M-02 part 3)
 
 39 Meta Business Help Center pages were read in a browser that is not signed in to Meta, looking for sentences that call a setting a default. No new default was found for any row marked "Not stated": the sentences that do say "default" (instant form type, Advantage+ catalogue ads on for promotions, Maximise number of calls for call ads, Advantage+ placements) were already in the library and in their rows. Two rows now also cite the Help Center page itself: Placements (Advantage+ placements selected by default) and Product data (on by default for Sales with a catalogue). Wording such as "automatically" or "pre-selected" did not fill any Default cell. No row contradicted a page. Count of rows with a default stays 54. [M]
+
+### 2026-12-18: task-index freshness
+
+Internal check of the [task index](task-index.md) against the modules and pages merged since it was written. All 75 entries were checked: every link and section anchor resolves (including the renumbered sub-sections of modules 21 and 26), and the settings and limits rows the entries name exist in the sections they link to. No entry needed a corrected answer. No research fact was added.
+
+| Date | Where | Earlier statement | Now |
+|---|---|---|---|
+| 2026-12-18 | Task index, entries 27, 28 and 32 | No pointer to the settings rows filled by M-02 | Settings rows added: Advantage+ creative enhancements, Placements (default Advantage+ placements) and Product data |
