@@ -502,12 +502,12 @@ One US TikTok Shop blog repeats the platform's ROI protection and attribution ru
 | Who and when | What they found or do | Conditions | How it relates to the official rules |
 |---|---|---|---|
 | Pattern blog, November 2026 [P] | ROI protection also requires more than 20 daily orders that day | Product GMV Max, Target ROI campaigns, TikTok Shop US | Same as the platform rule |
-| Pattern blog, November 2026 [P] | ROI protection has applied since February 25, 2026 | Target ROI campaigns, TikTok Shop US | Start date not on the help pages consulted |
+| Pattern blog, November 2026 [P] | ROI protection has applied since February 25, 2026 | Target ROI campaigns, TikTok Shop US | The ROI protection page (December 2026) states the coverage start, 25 February 2026 [M] |
 | Pattern blog, November 2026 [P] | Covers Target ROI campaigns but not Max Delivery campaigns | Product GMV Max, TikTok Shop US | Not stated on the help pages consulted |
 | Pattern blog, November 2026 [P] | No protection on a day you raise the ROI target manually or lower it more than once | Product GMV Max, TikTok Shop US | Same as the platform rule |
 | Pattern blog, November 2026 [P] | Reporting counts every order of an advertised product, including organic and affiliate orders | Product GMV Max dashboard, TikTok Shop US | Same as the platform rule |
 
-Sources: F132, F133, F134, F135, F136
+Sources: F132, F133, F134, F135, F136, F435
 
 #### Learning phase (2.6)
 Practitioner opinion is mostly cautious, and one view conflicts with the official budget rule.

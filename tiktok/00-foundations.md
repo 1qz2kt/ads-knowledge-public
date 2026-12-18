@@ -1,6 +1,6 @@
 # 00 — Foundations
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (bid strategy names, minimum-ROAS rule and bid-change figures, T-08); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (Smart+ Bid Protection thresholds and day rules compared, T-09; bid strategy names, minimum-ROAS rule and bid-change figures, T-08); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This is the first module in the chain. It sets up the accounts, the three levels of a campaign and the metric vocabulary that every later module assumes.
 **Read first:** Nothing. Start here.
@@ -535,11 +535,11 @@ Sources: F586, F588, F594, F680, F566, F567, F681
 
 #### Where Smart+ Bid Protection is calculated
 
-The Smart+ Bid Protection incentive (compensation paid when results cost more than the target) requires a Smart+ campaign, at least 5 conversions per day in the ad group, and, for Sales, a day on which the billing ratio is more than 1.2 times the Target Cost per Result bid. [M] It is computed per payout day, meaning every day the campaign is online. [M] The level at which it is computed differs by page: campaign level for Sales and for CBO Smart+ app campaigns, ad group level for non-CBO flows and for App and Lead objectives on the Minis page, and campaign level for IAA D0 and D7 tROAS protection (which needs a bound TikTok SDK and 50 active conversions per calendar day). [M]
+The Smart+ Bid Protection incentive (compensation paid when results cost more than the target) requires a Smart+ campaign, a minimum number of conversions per day (5 in the ad group for Sales and for app installs and retargeting, 2 for lead generation, and 50 active conversions per calendar day for IAA tROAS, pages of August and October 2026), and, for Sales, a day on which the billing ratio is more than 1.2 times the Target Cost per Result bid. [M] It is computed per payout day, meaning every day the campaign is online. [M] The level at which it is computed differs by page: campaign level for Sales and for CBO Smart+ app campaigns, ad group level for non-CBO flows and for App and Lead objectives on the Minis page, and campaign level for IAA D0 and D7 tROAS protection (which needs a bound TikTok SDK and 50 active conversions per calendar day). [M]
 
-A "negative operation" voids that day's payment: pausing or deleting the campaign, all creatives rejected, insufficient balance, risk control or suspension, decreasing campaign or ad group budget or the ad group minimum budget, and (on some pages) manual bid changes, the Minis page naming more than 2 changes. [M] Practical rule: while a bid-protection programme applies, treat budget cuts and bid edits as costly. [I]
+A "negative operation" voids that day's payment: pausing or deleting the campaign, all creatives rejected, insufficient balance, risk control or suspension, decreasing campaign or ad group budget or the ad group minimum budget, and (on some pages) manual bid changes, the Minis page naming more than 2 changes. [M] Compared on 2026-12-18 (T-09): the Sales page names manual bid modifications and gives no count; the lead and app installs pages do not list bid changes (the app page says a mid-flight change uses the new, less strict bid); the IAA tROAS page says any bid or targeting change from T to T+3 voids the whole lifecycle and a later one voids that day; GMV Max ROI protection voids a day for raising the target, or lowering it more than once (Product) or adjusting it more than 2 times (LIVE). The counts are not the same across programmes. [M] See [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md). Practical rule: while a bid-protection programme applies, treat budget cuts and bid edits as costly. [I]
 
-Sources: F554, F555, F556, F561, F560, F548, F549, F550, F541, F537–F540, F543, F545–F547, F551–F553, F557–F559
+Sources: F554, F555, F556, F561, F560, F548, F549, F550, F541, F537–F540, F543, F545–F547, F551–F553, F557–F559, F1364, F1365, F1366, F1367, F1368, F1369, F1370
 
 #### Copying, duplicating and deleting
 
@@ -1245,14 +1245,14 @@ Sources: F1319–F1323
 - What the primary media agency designation changes in practice; pages explain how to set it, not its consequences.
 - The status label shown for an ad group over the simultaneous-delivery limit; the page describes the meaning without naming it here.
 - One consistent learning phase threshold: help pages give 50, 40, 25 or 20 results depending on context and say which; none is stated as the rule for every campaign type (see the statement in section 2.5). The Learning Phase page, June 2026, gives only about 25 results or 7 days, and it is not the page that gives the 50.
-- Whether the Smart+ Bid Protection day rules (for example how many manual bid changes void a day) are the same across programs; the pages describe different programs and differ.
+- Whether the Smart+ Bid Protection day rules are the same across programs: they are not (compared on 2026-12-18; section 2.7 above and [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md)). Still not stated: how many manual bid changes void a day on the Sales page, and whether bid changes void a day on the lead and app installs pages, which do not list them. (Sources: F1368, F1365, F1366)
 - Two TikTok pages name the same toggle differently (TikTok Shopping Status in the FAQ, Storefront Status in the Product tab steps); not resolved.
 - What "CST" stands for on the support-contact help page.
 - The per-ad creative and text limits of a Smart+ ad built in Ads Manager (see the video table).
 - No platform page found gives numeric thresholds for the Purchase Events and Retention Events that app Value-Based Optimization and Retention Optimization require.
 - The platform's pages differ on learning: CPA becomes steadier after about 50 conversions, while another page says you need enough budget to get 10 conversions. The 10 is a budget remark, not a stated exit count; no page reconciles them.
 - No platform page found states the formulas for CTR, CPC, CVR, CPM or frequency; the formulas here are standard ratios, and some tools use other denominators (for example CVR over impressions).
-- The two ROAS ad-credit formulas for bid protection (with and without the 1.2 factor, and the 1.3 versus 1.33 billing-ratio rounding) come from different pages and no page reconciles them.
+- The two ROAS ad-credit formulas for bid protection (with and without the 1.2 factor, and the 1.3 versus 1.33 billing-ratio rounding) come from different pages and no page reconciles them. A third formula, on the IAA tROAS page (October 2026), is actual spend minus 1.2 times expected spend; on the app page's ROAS example it pays 10 against 25 for the app page's formula [M] [I]. (Sources: F1366, F1367)
 - No page found states whether Budget Manager caps include credit-funded spend (the $300 recommendation implies they do), or whether a monthly cap resumes ads automatically at the start of the next month.
 - Vendor benchmarks conflict: median CPA is $32.74 in one Triple Whale-based article, $15.78 in a Triple Whale page, and clusters from $3.75 to $10.10 in a third vendor's data. Triple Whale material also disagrees on the 2025 ROAS direction. Samples, periods and regions are inconsistently stated, and one page's stated period (to Oct 2026) is later than its date. One article gives two values for Convenience Services CPA ($0.14 and $0.13).
 - The platform publishes no cross-industry benchmark of its own in these sources.

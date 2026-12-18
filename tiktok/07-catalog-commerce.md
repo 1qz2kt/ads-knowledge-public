@@ -1,6 +1,6 @@
 # 07 — Catalog and commerce
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (ROI protection and gross revenue corrected, return figures and LIVE ROI added, T-09; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module is where the campaign you built in the earlier modules gets something to sell. It sits after the modules on signals, campaign structure, bidding, audiences and creative, because catalog and shop ads reuse all of them, and it feeds the diagnostics module when numbers look wrong.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -780,7 +780,7 @@ The GMV Max coupon page says that if Net Sales Access needs approval, the shop o
 #### Paying for ads and reporting
 
 - **GMV Pay** lets you pay for ads out of sales proceeds. It can be set up in Ads Manager or Seller Center, needs a Seller Center login with Finance Specialist permission, and the same email must be signed in to both Business Center and Seller Center [M].
-- **Gross Revenue (Shop)** is the amount people pay for attributed products after sales taxes and platform product discounts are removed [M]. Illustration [I]: if a buyer pays US$54 including US$4 sales tax, the tax part is excluded, leaving US$50 before further discount adjustments.
+- **Gross Revenue (Shop)** is the amount people pay for attributed products, but TikTok's pages word the treatment of platform discounts two ways. The gross revenue page (August 2025) gives the Ads Manager formula as customer payment minus sales taxes plus platform price discount, and the Product GMV Max reporting page (November 2026) words it as minus sales taxes, plus product discounts. The shop ads reporting page (August 2025) and the Maximize Net Sales page (November 2026) word it as less sales taxes and product discounts from the platform, that is, discounts removed [M]. No page reconciles the two readings and neither is settled here [I]; check how your own report defines the figure before comparing it with another [I]. Seller Center GMV is the customer payment [M]. Illustration [I]: if a buyer pays US$54 including US$4 sales tax, the tax part is excluded, leaving US$50 before further discount adjustments.
 - Gross Revenue optimization requires a shop connected to your ad account; choose TikTok Shop as the product source; a published campaign appears in the Shop Ads column of the Campaign tab [M].
 - Shop Ads reporting is viewed in Ads Manager: Custom Columns, then switch to Shop Ads. Est. affiliate commission (Shop) is available only to invited sellers with certain ad settings, is an estimate that can differ from the final payout shown in Affiliate Center, and is unavailable under other settings even though commission may still be incurred [M].
 - A shop-ad ROI is sales divided by ad spend; an ROI of 5 means US$5 of sales per US$1 spent [P]. Example [I]: US$200 spend at ROI 5 gives US$1,000 of sales.
@@ -791,7 +791,7 @@ The GMV Max coupon page says that if Net Sales Access needs approval, the shop o
 
 A Storefront needs at least 1 synced product (5 to 2,000 is recommended). For US-selling storefronts the Product Link shows only to US users while the video is visible globally. Products go through a product review and a content review. Collections in the Product Showcase tab are not yet available; order follows upload order [M]. Former Storefront sellers who moved to TikTok Shop are recommended to unbind their Storefront; to keep Storefront-connected ads running after disconnecting, ask a TikTok ad sales representative to set up the Product Sales objective [M].
 
-Sources: F424, F452, F491–F497, F510–F513, F516–F519, F521–F526, F537, F541–F542, F544, F546, F548–F557, F559–F561, F564–F568, F569–F570, F588, F591–F606, F614–F615, F618–F619, F628–F660, F661–F668, F671–F677, F679–F682, F683, F686–F691, F694, F696–F702, F705–F707, F709, F713–F716, F718–F734, F735–F736, F639–F645, F481–F482
+Sources: F424, F452, F491–F497, F510–F513, F516–F519, F521–F526, F537, F541–F542, F544, F546, F548–F557, F559–F561, F564–F568, F569–F570, F588, F591–F606, F614–F615, F618–F619, F628–F660, F661–F668, F671–F677, F679–F682, F683, F686–F691, F694, F696–F702, F705–F707, F709, F713–F716, F718–F734, F735–F736, F639–F645, F481–F482, F1170, F1170, F1173, F1182, F1183
 
 #### Accounts, linking and Business Pages (further rules)
 | Topic | Rule [M] |
@@ -964,6 +964,16 @@ Meeting the requirements for support programs makes a campaign eligible but does
 
 Sources: F756, F757, F772–F777, F871–F875
 
+#### What the ROI counts, ROI protection and attribution (checked 2026-12-18)
+
+**ROI and gross revenue.** The Product GMV Max reporting page (November 2026) defines gross revenue as the revenue of TikTok Shop orders, both paid and organic, attributed to the campaign, and ROI as gross revenue divided by cost [M]. The gross revenue page (August 2025) gives the Ads Manager formula as customer payment minus sales taxes plus platform price discount; the Seller Center formula for GMV is the customer payment [M]. The shop ads reporting page (August 2025) and the Maximize Net Sales page (November 2026) word gross revenue as less sales taxes and platform product discounts, so the discount treatment differs by page and is not settled [M] [I]. Whether refunds are counted is not stated on the reporting pages; Net Sales is revenue after refunds and belongs to the Maximize Net Sales goal [M].
+
+**Attribution.** The attribution page gives no formal window for Product GMV Max, only examples: a purchase within 1 day of an ad view or click counts, one 3 days later does not, and nothing is said about the days between [M]. The Product GMV Max page says affiliate orders are attributed and uses a one-day window for same-day orders; the attribution page does not mention affiliate orders [M].
+
+**ROI protection** is a daily programme: credit is total cost minus total gross revenue divided by (daily ROI target times 0.9) when the day's ROI is below 90% of the target and the campaign has more than 20 daily orders; the formula, TikTok's example and what voids a day are in [04](04-bidding-budget.md) section 2.7 and [03](03-campaign-structure.md) section 2.4 [M]. The recomputation is in [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md).
+
+Sources: F1173, F1174, F1170, F1175, F1176, F1177, F778, F783, F1171, F1178, F1182, F1183
+
 ### 2.10 LIVE GMV Max and LIVE Shopping Ads
 
 **LIVE** is TikTok's livestream feature; the virtual room where a stream plays and viewers buy is the liveroom [I]. Two ad products promote livestream selling: **LIVE Shopping Ads** (LSA), which add shopping options to LIVE videos to advertise livestreams [M], and **LIVE GMV Max**, the automated version. This section explains both, how they differ, and how they connect to the shop.
@@ -1088,6 +1098,12 @@ An invite-only program, available to sellers who meet the eligibility requiremen
 
 Sources: F875, F992–F996, F1023
 
+#### How LIVE GMV Max counts its return (checked 2026-12-18)
+
+LIVE ROI is total liveroom GMV divided by total ad spend, and LIVE GMV Max optimises liveroom traffic for the highest gross revenue of the event [M]. The page on differences from LIVE Shopping Ads gives the LIVE Shopping Ads ROI as ad gross revenue divided by ad cost, attributed at shop level with a 7-day click and 1-day view window, and the LIVE GMV Max ROI as total liveroom gross revenue divided by ad cost, attributed at liveroom level; the page states a scope rather than a day count: all conversions within the liveroom while the LIVE GMV Max campaign is active count [M]. LIVE GMV Max prioritises ROI and will not scale ad spend unless it can hit an ROI around the target [M]. Not stated on the pages read: a day-count attribution window (only the liveroom scope above), affiliate treatment, refunds, and a definition of gross revenue on the LIVE pages [M]. See [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md).
+
+Sources: F1179, F1180, F1181, F898, F1177
+
 ### 2.11 Practitioner experience with GMV Max
 
 Section 3 of this module collects what agencies and trade writers say about GMV Max. To read that material fairly you need the platform's own baseline: how it says to judge a campaign, where the numbers appear, and which settings it warns about. This sub-section gives that baseline; the practitioner findings follow in the evidence tables after the mechanics.
@@ -1166,10 +1182,10 @@ Sources: F818, F846, F872, F1044–F1046
 Practitioner articles in this part touch campaign overlap and a reported rule on return-on-investment targets; none is a controlled test. GMV (gross merchandise value, the total value of orders) Max is TikTok's automated shop campaign type, covered in a later section.
 | Who and when | What they found or do | Conditions | How it relates to the official rules |
 |---|---|---|---|
-| Pattern (practitioner article, 2 November 2026) [P] | States that ROI protection has applied since 25 February 2026, quoting the platform | Target ROI campaigns, TikTok Shop US | No page used in this part describes ROI protection; treat the date and scope as reported, not confirmed here |
+| Pattern (practitioner article, 2 November 2026) [P] | States that ROI protection has applied since 25 February 2026, quoting the platform | Target ROI campaigns, TikTok Shop US | The ROI protection page (December 2026) describes the programme; the page states that protection covers campaigns created in Seller Center and Ads Manager starting 25 February 2026 [M], which agrees with the article |
 | Influencer Marketing Hub (trade article) [P] | Says not to run a manual Product Shopping campaign and a GMV Max campaign on the same SKU, citing a TikTok warning of algorithm confusion and possible throttling | No test data shown | Only the main point (avoid overlap) is supported; the throttling effect is the author's report |
 
-Sources: F172, F243
+Sources: F172, F243, F1171, F1178
 
 #### Creative timing and disclosure (2.2)
 | Who and when | What they found or do | Conditions | How it relates to the official rules |
@@ -1209,17 +1225,17 @@ Two trade articles repeat platform guidance and add their own rules of thumb. Th
 | Same article [P] | Cites TikTok's measurement tips: do not remove a video just because its early ROI is low | Platform tips as relayed | Partly matches the evaluation guidance |
 | Same article [P] | Says performance volatility typically declines after about 25 results or 7 days of learning | Relayed for automated campaigns of this style | Partly matches: the help pages warn that frequent ROI changes interrupt learning |
 | Same article [P] | With Highest Gross Revenue bidding, raise budget gradually, such as 30% per day, when 80% or more of the budget is regularly used | Highest Gross Revenue bidding | Partly supported; a help page states that with this bid strategy you should increase the budget by 30% once per day and watch the ROAS changes [M] ([source](https://ads.tiktok.com/resources/help/article/considerations-for-product-shopping-ads?lang=en)); no page found gives the 80% budget-use figure |
-| Same article [P] | Describes ROI Protection: if ROI falls below 90% of target, TikTok may issue ad credits for part of the shortfall | Feature as described; no sample or period | No help page in this set describes ROI protection |
+| Same article [P] | Describes ROI Protection: if ROI falls below 90% of target, TikTok may issue ad credits for part of the shortfall | Feature as described; no sample or period | The ROI protection page (December 2026) pays the gap to 90% of the target as ad credit, by a formula; "part of the shortfall" is the article's wording |
 | Same article [P] | Hotana reported 54% more GMV, 62% lower cost per acquisition and a 10x ROI uplift against previous manual campaigns | Platform case study as reported; sample and period not given | No official page confirms it; case studies are selected results |
 | Pattern blog post, 2 November 2026 [P] | ROI protection does not apply on a day you manually raise the ROI target or lower it more than once; nor on days you pause or delete the campaign, edit its products, switch to Max delivery or boost budgets | Product GMV Max, TikTok Shop US, quoting the platform | Matches the platform's warning about ROI changes |
-| Same post [P] | ROI protection covers Target ROI campaigns, not Max delivery campaigns | Product GMV Max, US | Not found on a help page in this set |
+| Same post [P] | ROI protection covers Target ROI campaigns, not Max delivery campaigns | Product GMV Max, US | The ROI protection page lists Max delivery products and liverooms as ineligible |
 | Same post [P] | GMV Max aims for ROI daily, so ROI can fluctuate within a day | Product GMV Max, US | The official page says it optimizes ROI daily |
 | Same post [P] | Target ROI is the default optimization mode: the seller sets the return and GMV Max spends toward it. Max delivery spends the full budget with no guarantee on return | Product GMV Max, US | Partly matches the official ROI-target pages |
 | Same post [P] | For a new shop, run Max delivery with a set daily budget for 5-7 days, then switch to Target ROI if you want steadier ROI. For Video Shopping Ads, use a daily budget and run at least 7 days | New TikTok Shop, US; from the platform page About Max delivery optimization for GMV Max | Both scoped: the first applies to GMV Max in a new shop, the second to Video Shopping Ads |
 | Same post [P] | Rule of thumb: keep an ROI target you can live with, avoid raising it, change it at most once a day, avoid editing products mid-campaign | Practical rule to keep ROI protection | Author opinion built on the platform's stated limits |
 | Same post [P] | Reporting counts every order of an advertised product, including organic and affiliate; an all-products campaign turns off all VSA and PSA in every ad account; authorized affiliate videos are included when video source is Affiliate post; GMV Max Pro is still rolling out | Product GMV Max, US | Each matches the help pages |
 
-Sources: F881–F886, F887–F894, F1004–F1006, F1008, F1032–F1034
+Sources: F881–F886, F887–F894, F1004–F1006, F1008, F1032–F1034, F1171, F1172
 
 #### LIVE GMV Max results and budget guidance (2.10)
 Two advertiser cases and one budget guideline, all relayed by one article.
@@ -1273,7 +1289,6 @@ Sources: F895
 - Platform pages state that flight priority accepts whole values 0 to 5 [M] ([source](https://ads.tiktok.com/resources/help/article/available-catalog-fields-for-travel-ads?lang=en)), that the airline name field accepts only listed names, starting with Delta Air Lines and American Airlines, with the full list continuing beyond what was shown [M] ([source](https://ads.tiktok.com/resources/help/article/available-catalog-fields-for-travel-ads?lang=en)), and that only the Genre and Custom label fields can fill Media Card labels [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-set-up-a-streaming-ads-campaign?lang=en)). The meaning of flight priority, the full airline list, cabin classes, the full loyalty program list and the SPU ID are not explained in the pages used.
 - Which markets have Catalog Listing Ads, and what they look like, is not stated; the page says only "select markets" and that this may change.
 - Which customers get Auto Template and auto-add images is not stated beyond "select".
-- What ROI protection is and how it works is not described in any platform page used here.
 - Which three postback events full Video Shopping Ads (Catalog) integration needs, and the fields inside the contents array: not in the material available.
 - The five steps for Dynamic Showcase Ads and the full country lists for Product Shopping Ads and for the 15-country Shop Ads availability.
 - Whether pages that still describe TikTok Shop as a Video Shopping Ads source have been updated: they conflict with the migration page; the migration page governs new campaigns.
@@ -1287,7 +1302,7 @@ Sources: F895
 - What GMV Max Pro includes beyond the affiliate cost optimization steps; the pages found do not define it (2.9).
 - GMV Max Coupon: how long a claimed coupon stays valid, and the exact formats and values by country (2.9).
 - Commission waiver for GMV Max: the rates or amounts, and the criteria for the extra Black Friday and Cyber Monday benefits (2.9).
-- ROI protection: no help page in the material found states its threshold, credit size or eligibility; the 90% figure and the exclusions come from articles only (2.9).
+- ROI protection: the threshold, credit formula and exclusions are stated on the ROI protection page (December 2026); what is not stated is how a campaign checks its 60-day history, (2.9). The start date, 25 February 2026, is on the ROI protection page [M]. (Sources: F1178)
 - What Video-to-LIVE and LIVE-to-LIVE creative types are, and whether LIVE Shopping Ads are limited to particular markets (2.10).
 - Market availability for GMV Pay, and its cost and settlement terms (2.11).
 - Whether the keyword expansion guidance applies to GMV Max campaigns (2.11).
@@ -1341,6 +1356,15 @@ Sources: F895
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-18: ROI protection and gross revenue corrected, return figures and LIVE ROI added (T-09)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 07, section 2.8 (Gross Revenue (Shop)) | Gross revenue is the payment after sales taxes and platform product discounts are removed | Two wordings, unreconciled: formula page and Product GMV Max reporting page add platform discounts back; shop ads reporting page and Net Sales page word it as removed (corrected twice on 2026-12-18; see 2.8); Seller Center GMV is the customer payment | F1170 | (Sources: F1182, F1183)
+| 07, section 3 evidence tables and section 5 | "No help page describes ROI protection"; "no help page states its threshold, credit size or eligibility" | The ROI protection page (December 2026) states threshold, formula, eligibility and voiding edits | F1171, F1178 |
+| 07, section 2.9, new sub-section at the end | ROI defined as GMV divided by cost "by the platform's own recommended-ROI formula" only | Reporting-page definitions of gross revenue and ROI (discount wording differs by page); attribution examples (1 day counts, 3 days does not); refunds and affiliate-on-the-attribution-page not stated | F1173, F1174, F1176, F1177 |
+| 07, section 2.10, new sub-section at the end | LIVE ROI not defined | LIVE ROI is total liveroom GMV divided by ad spend; differs from LIVE Shopping Ads ROI in numerator and attribution level | F1179, F1180 |
 
 ### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
 
