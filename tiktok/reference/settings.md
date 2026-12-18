@@ -45,7 +45,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Ad group | [Leads](#ad-group-leads) | 7 |
 | Ad group | [Measurement and events](#ad-group-measurement-and-events) | 17 |
 | Ad group | [Placements and brand safety](#ad-group-placements-and-brand-safety) | 36 |
-| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 54 |
+| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 58 |
 | Ad group | [Other](#ad-group-other) | 4 |
 | Ad | [Ads and creative](#ad-ads-and-creative) | 123 |
 | Ad | [App promotion](#ad-app-promotion) | 3 |
@@ -61,7 +61,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 592 rows.
+Total: 596 rows.
 
 ## Account level
 
@@ -462,6 +462,10 @@ Total: 592 rows.
 | Timezone Converter | Ads Manager | — | Not stated | Offers local timezone scheduling and automatic time conversion, and supports dayparting; dayparting should be avoided when using campaign budget optimization. | 2026-12-05 | F348, F371 |
 | TopView targeting categories | Not stated | gender; interest; language; OS; geographic; age | Not stated | Lists the targeting categories available for TopView ads. | 2026-12-05 | F250 |
 | Upgraded Smart+ targeting mode | Audience targeting module | automatic targeting; custom targeting | automatic targeting | Automatic targeting is used unless you switch to custom targeting, which may limit delivery and then offers Location, Age, Gender, Languages, Include Audience, Exclude Audience, Interest & Behavior, Spending Power, Household income and Device settings. | 2026-12-17 | F6 |
+| Carriers `carrier_ids` (choices from /tool/carrier/) | /adgroup/create/; /tool/carrier/ | — | Not stated | The carrier choices are not a fixed list: /tool/carrier/ returns them per country or location, each with a carrier_id, a name and an in_use flag that says whether it can be targeted, plus its HNI IDs (also with an in_use flag). | 2026-12-18 | F1008, F1077, F1078 |
+| Operating system versions (choices from /tool/os_version/) | /tool/os_version/ | ANDROID; IOS | Not stated | Lists the operating system versions; you choose the os_type (ANDROID or IOS) and each version comes back with an os_id, os_type, version and name. | 2026-12-18 | F1079 |
+| Device model levels (choices from /tool/device_model/) | /tool/device_model/ | BRAND; SERIES; MODEL | Not stated | Lists the device models by brand, series and model for Android and iOS; only models marked active (is_active) can be targeted. | 2026-12-18 | F978, F1080 |
+| Internet service providers `isp_ids` (choices from /tool/targeting/list/) | /adgroup/create/; /tool/targeting/list/ with scene ISP | — | Not stated | ISP choices are returned per country or region location ID (up to 1000 IDs); a returned tag is ENABLED or DISABLED, and a disabled one gives the reason OFFLINE or NOT_SUPPORTED. Pass the returned IDs as isp_ids. | 2026-12-18 | F1081, F1082 |
 
 ### Ad group: Other
 
