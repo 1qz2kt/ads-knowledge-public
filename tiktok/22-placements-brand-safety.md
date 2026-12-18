@@ -685,7 +685,7 @@ The platform limits how many iOS dedicated campaigns one app can have, because S
 
 Worked example: with the 15-campaign cap for the TikTok placement, an app that already runs 15 TikTok-placement campaigns cannot create a sixteenth; and since only 15 of the 30 may be TikTok placement, at least 15 of a full quota of 30 must belong to other placements. [I]
 
-The help page titled "Performance & reporting considerations for iOS 14 dedicated campaigns" states a lower figure: up to 15 iOS 14+ dedicated campaigns with up to 5 ad groups each per iOS app. The page "About iOS 14 dedicated campaign quota updates" states 30 in total with 15 for the TikTok placement. The two pages are worded differently; the quota page also states that one iOS dedicated campaign with automatic or eligible placement lowers the remaining quota for that app by one for TikTok and by one for TikTok Ad Network [M] ([source](https://ads.tiktok.com/resources/help/article/about-ios-14-dedicated-campaign-quota-updates?lang=en)), but no page found says which figure applies in every case. [M]
+The help page titled "Performance & reporting considerations for iOS 14 dedicated campaigns" (last updated August 2026) states a lower figure: up to 15 iOS 14+ dedicated campaigns with up to 5 ad groups each per iOS app. The page "About iOS 14 dedicated campaign quota updates" (last updated September 2026) states 30 in total with 15 for the TikTok placement and 15 for the TikTok Ad Network. [M] Neither the quota page nor the other states which applies in every case, so plan on the lower figure (15 campaigns, 5 ad groups) when unsure. [I] The two pages are worded differently; the quota page also states that one iOS dedicated campaign with automatic or eligible placement lowers the remaining quota for that app by one for TikTok and by one for TikTok Ad Network [M] ([source](https://ads.tiktok.com/resources/help/article/about-ios-14-dedicated-campaign-quota-updates?lang=en)), but no page found says which figure applies in every case. [M]
 
 #### Bidding and timing
 
@@ -694,7 +694,7 @@ The help page titled "Performance & reporting considerations for iOS 14 dedicate
 - SKAN 4.0 has 3 attribution windows, reporting up to 35 days. [M]
 - Avoid campaign adjustments for the first 72 hours after launch and after each later adjustment. Then wait an additional 72 hours before judging overall performance, so all SKAN conversion post-backs arrive. [M]
 
-Worked example [I]: launched Monday 09:00, no edits until Thursday 09:00; judging overall performance an additional 72 hours later is Sunday 09:00 (this assumes the extra 72 hours start when the first 72 end; the page does not say). Any edit on Thursday restarts the 72-hour no-adjustment period.
+Worked example [I]: launched Monday 09:00, no edits until Thursday 09:00; judging overall performance an additional 72 hours later is Sunday 09:00 (this assumes the extra 72 hours start when the first 72 end; the page does not say). Any edit on Thursday restarts the 72-hour no-adjustment period. Module 09 cites another page (best practices for in-app event optimization on Pangle) that says to limit changes for the first 7 days; the pages differ, and the longer wait is the safer choice when unsure. [I]
 
 Common mistake: judging a campaign on day one from low SKAN counts. Part of the data has simply not arrived yet. [I]
 
@@ -715,7 +715,7 @@ Common mistake: judging a campaign on day one from low SKAN counts. Part of the 
 - TikTok for Web and TikTok Lite are available only in certain markets. [M]
 - The Creative Library page holds videos, images, Spark Ads, Instant Forms and Add-ons with performance insights. [M]
 
-Sources: F451, F452, F453, F454, F455, F456, F457, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F481, F482, F484, F485, F486, F487, F488, F483, F489, F490, F491, F492, F494, F495, F496, F497, F498, F500, F501, F508, F509, F512, F513, F514, F515, F525, F555, F556, F557, F558, F559, F560, F561, F562
+Sources: F451, F452, F453, F454, F455, F456, F457, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F481, F482, F484, F485, F486, F487, F488, F483, F489, F490, F491, F492, F494, F495, F496, F497, F498, F500, F501, F508, F509, F512, F513, F514, F515, F525, F555, F556, F557, F558, F559, F560, F561, F562, F650, F651
 
 ## 3. Practitioner evidence
 

@@ -491,7 +491,7 @@ When you add a destination URL, a Recommended tab appears in the Add creative wi
 - Music added or refreshed comes from commercially appropriate sources, such as the Commercial Music Library where applicable.
 - Advertisers should review the final creatives before publishing.
 
-Labels: creatives generated for you are labeled as AI-generated and carry watermarks, an invisible one and, where required, a visible label [M].
+Labels: creatives generated for you are labeled as AI-generated and carry watermarks, an invisible one and, where required, a visible label [M]. This is the Recommended Creatives page, about creatives TikTok generates for you; AI content you supply yourself falls under the disclaimer rules in [module 06, Labelling AI content](06-creative.md), where the AI-generated content disclaimer is described as mandatory for AI-generated, synthetic or manipulated media but needed only when the listed conditions are met (Add disclaimers page, read 2026-12-05) [M]. When unsure, label it. [I]
 
 Approval and auto-add controls. Where approval controls are available, the options for suggested assets are Add upon my approval, Auto-add and notify, or Don't Add [M]. The auto-add approval setting is optional and lets you review each creative before it enters delivery; with it on, a daily batch summary lists creatives waiting for review [M]. Auto-add adds new creatives without replacing ones you selected manually, and paused or deleted creatives are not restored automatically [M]. The toggle refreshes creatives during delivery [M]. Replenishment depends on valid product information, related historical assets, account authorization and supported languages [M].
 

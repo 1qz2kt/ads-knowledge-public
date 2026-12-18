@@ -380,7 +380,7 @@ Limit during the first rollout of Seedance 2.0: images or videos with real faces
 
 A [**disclaimer**](14-glossary.md#disclaimer) is an on-ad notice. Facts:
 - The ad disclaimer toggle puts the label at the bottom of the in-feed ad instead of inside the creative, and it shows for the whole ad. [M] It works with both Spark Ads and non-Spark Ads. [M]
-- A disclaimer is mandatory for AI-generated, synthetic or manipulated media, whether images, video or audio. The AI-generated content disclaimer adds a text label saying the ad includes such content. [M]
+- A disclaimer is mandatory for AI-generated, synthetic or manipulated media, whether images, video or audio. The AI-generated content disclaimer adds a text label saying the ad includes such content. [M] The Add disclaimers page (read 2026-12-05) narrows this: an ad needs that disclaimer only when all of the page's listed conditions are met, including being a TikTok ad, and Spark Ads are not covered by the toggle and must disclose AI content under the Community Guidelines instead. [M] The ad policy page says significantly edited or AI-generated content must carry the AIGC label or your own clear disclaimer, caption, watermark or sticker. [M] The pages differ in how broad the duty is, so when unsure label any AI content you supply. [I]
 - TikTok suggests disclaimers for branded drug ads (prescription and safety information) and automobile financing ads (financing terms and rules). [M]
 - A standard disclaimer is text-only, maximum 90 characters. A clickable disclaimer allows at most three links to externally hosted pages, and currently the only data available for it is the Pixel on the web page to track events (the Pixel is TikTok's tracking code placed on a website). [M]
 - The feature may not appear if it is not available to your account. [M]
@@ -395,7 +395,7 @@ Translate and dub converts a video's speech into other languages. It is unavaila
 - Lip-sync matches on-screen speech to the dubbed languages and is rendered when the video is exported. [M] It fails with multiple speakers, covered lips or mouth, poor lighting, or background noise. [M]
 - Only minor script edits such as fixing typos are permitted on the generated translation script; changes that materially alter the substance, message or tone, or misrepresent the people shown, are not permitted. [M]
 
-Sources: F7, F51, F70–F74, F184–F191, F227, F241–F267, F270–F274, F356, F357
+Sources: F7, F51, F70–F74, F184–F191, F227, F241–F267, F270–F274, F356, F357, F434, F435, F436
 
 #### Disclaimers: link title limit
 A **disclaimer** ([**disclaimer**](14-glossary.md#disclaimer)) is a short legal or compliance note shown with an ad. When it is clickable, it has three link titles, and the three titles together may use at most 40 characters [M]. Worked example: titles of 12, 14 and 15 characters total 41 and are rejected [I]; shorten any one by a character and they fit.
@@ -679,7 +679,7 @@ Sources: F42, F47, F312, F353, F354, F401
 5. You generate a 20-second video in Symphony. What does it cost, and what happens if you run out of credits?
    **Answer:** One credit per second, so 20 credits, shown before you start. If the balance is empty, video generation that needs credits is blocked until the weekly refresh on Monday at 12:00 AM UTC. Unused weekly credits do not roll over.
 6. Does the AI-generated label on Symphony exports mean you can skip checking disclaimer rules for your industry?
-   **Answer:** No. The pages found do not say the label replaces those checks. A disclaimer is also mandatory for AI-generated, synthetic or manipulated media.
+   **Answer:** No. The pages found do not say the label replaces those checks. A disclaimer is also mandatory for AI-generated, synthetic or manipulated media, with the narrowing noted in section 2.6 (Spark Ads, listed conditions).
 7. Three clickable disclaimer link titles have 12, 14 and 15 characters. Are they accepted?
    **Answer:** No. They total 41 and the limit for all three together is 40. Shortening any one by a character fits.
 8. What does the platform say marks creative fatigue, and how should you treat a threshold you read elsewhere?
