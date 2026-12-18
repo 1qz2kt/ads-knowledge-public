@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows and task-index freshness row in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows, task-index freshness row and Marketing API limits rows in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 ## 1. How this knowledge base was sourced
 
@@ -457,6 +457,10 @@ On 5 December 2026 the knowledge base was extended to the whole funnel (modules 
 Sixty-two Meta developer documentation pages (for example the affiliate partnership API) show no content even to a signed-in visitor; they appear to be open only to approved partners and are not covered. Meta's business news page had no item newer than 27 October 2026 when checked on 5 December 2026, and the items on Meta's Newsroom since 5 November were consumer news. Dated changes found in this round are listed where they belong: in section 0 ("Changes since 1 December 2026") of each update supplement, and, for trade-press reports of the last four weeks, in [27-recent-changes](27-recent-changes.md). The open questions this round could not settle are in each supplement's "What is still not known" list and in section 5 of each new module.
 
 ## 8. Changelog
+
+### 2026-12-18: Marketing API limits (M-01 part 2)
+
+The [limits reference](reference/limits.md) now carries 71 new rows and 41 re-checked rows from Meta's Marketing API pages (rate limiting, Graph API batch requests, ad account, campaign, ad set, ad, ad creative, ad creative link data, ad image, ad videos, custom audience, the Custom Audiences, Lookalike Audiences and Insights best-practice guides), read by web fetch on 2026-12-18. 59 new facts were added. 35 existing rows agree with the API pages and now cite them with the new check date; 6 rows differ and now show both values, each labelled with its page (ads, ad sets and campaigns per regular ad account: 5,000 on the Help Centre and the ad and ad set references against 6,000 on the ad account reference; carousel child_attachments: 2 to 10 against 2 to 5, or up to 10 with multi_share_optimized; Full Access error rate 10% against 15%; the 1000-request Batch API section against 50 per Graph API batch); the 71 new rows are marked Marketing API. API values can differ from Ads Manager values; check the tool you are using. Meta Help Centre pages could not be read this way, and the fetch tool summarises pages, so doubtful figures (batch size, ad account limits, rate limit scores) were asked twice. [M]
 
 ### 2026-12-18: front-door freshness
 
