@@ -98,7 +98,7 @@ You can build your own metric from existing ones. The name is required and at mo
 For Shop Ads, performance must be judged only with Shop events; using ad credits does not change the reported Shop Ads metrics; and a pixel is not required to see Shop Ads conversions [M].
 
 #### Reports in the developer reporting API (added 2026-12-18, T-02 part 3)
-The developer pages (API version 1.3) split reporting into report types, and each has its own limits; the Ads Manager views above do not carry these rules [M].
+The developer pages (the current API pages) split reporting into report types, and each has its own limits; the Ads Manager views above do not carry these rules [M].
 
 - **Basic reports** group metrics by source: app, website, TikTok on-site, offline, messaging, Shop, attribution (view, click and engaged-view conversions), SKAN and Self-Attributing Network. App rates are out of app installs; website, offline and on-site rates are out of clicks. SKAN metrics show 0 for regular and non-SKAN campaigns [M].
 - **Audience reports** are not real-time (10 to 12 hours of processing latency), have no lifetime metrics in v1.3, and cannot filter by buying type [M].
