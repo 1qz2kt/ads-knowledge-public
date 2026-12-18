@@ -454,15 +454,16 @@ Sources: F313, F314, F318, F319, F320, F321, F324, F325, F331, F332, F333, F334,
 [**Scaling**](14-glossary.md#scaling) means raising spend while keeping cost per result acceptable. Each increase can send the campaign back into learning or raise cost, so the platform gives step sizes and protection tools, each with conditions.
 
 #### Step sizes (manual)
-- Learning phase: at most 40% per adjustment; after exit at most 30%; no more often than every two days (About Budget page, July 2026) [M]. A separate best-practice page says to stay within 50% after learning [M].
+- Learning phase: at most 40% per adjustment; after exit at most 30%; no more often than every two days (About Budget page, July 2026) [M]. A separate best-practice page says to stay within 50% after learning [M]. These two differ and no page says which wins; when unsure use the smaller figure (see the one statement of the budget step sizes above). [I]
+- Bid changes (the same figures as the one statement of bid-change figures in module 00, checked 2026-12-18): for app event optimization, no more than 10% during learning and never over a 50% change (August 2026) [M]; for Smart+ Web, up to 15% every 2 days after the first 7 days (April 2025) [M]; for Gross Revenue, no more than 20% every 2 days after 3 days (February 2025), the same 20% that a TikTok blog page dated 26 June 2022 gives without a campaign type [M]; do not raise a bid during the day above 5 times the bid at the start of that day (August 2026) [M]. These belong to different campaign types and no page reconciles them; when unsure use the smaller figure. [I]
 - After a budget increase, observe ROAS for 2-3 days for stabilization [M].
 - A budget increase can instead be a percentage of the daily budget [M].
 - Scheduled budget increases cannot exceed 8 times (800%) of the base daily budget [M]. With CBO the Schedule budget increase toggle is at campaign level; without it, at ad group level [M].
-- Low daily budgets can limit how far a campaign scales [M]. For search campaigns the daily budget should be at least five times the bid [M].
+- Low daily budgets can limit how far a campaign scales [M]. For search campaigns the pages differ: the Search Ads health module says the daily budget should be at least five times the bid, and the Search ads setup page recommends a budget 20 times the bid [M]; the auction pages say the same 20 times at ad group level (August 2026) [M]. This is a minimum, so when unsure plan on the larger figure. [I]
 
 Worked example [I]: base daily budget 100; the 8x cap is 800. A schedule can raise a day to 800 at most.
 
-Sources: F266, F267, F268, F361, F388, F389, F392, F395, F396, F397, F403
+Sources: F266, F267, F268, F361, F388, F389, F392, F395, F396, F397, F403, F256, F436, F437, F438, F439, F440, F441, F442, F443
 
 #### Bid and bidding strategy choices
 Maximum Results maximizes conversion volume within budget but has no cost controls, so CPA can fluctuate when scaling [M]; Target Cost per Result is recommended when CPA stability matters [M]. You can optionally set a target CPA or CPC cost cap if you prioritize performance over scale [M]. The platform suggests raising the bid of a cost cap campaign or ad group that shows strong scaling potential [M], defined partly as budget utilisation below 30% for Web or 60% for App and Lead [M]. If a campaign scales without issue, incrementally lower the target CPA bid [M]. Smart+ Android Target Cost per Result is intended to keep a target CPA while scaling [M]. Playable ads need an available audience at least Fairly Broad [M].

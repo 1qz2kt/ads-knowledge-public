@@ -962,11 +962,11 @@ A **change log** records changes made in the account. You can export change logs
 Sources: F1070, F1297
 
 #### How much to change at once
-After three days of delivery, change one thing at a time and adjust budget or bid by no more than 20% per change. [M] Worked example: a $50 daily budget can move to at most $60 (or down to $40) in one step. [I] You can change the bid strategy at any time. [M] When you raise the budget of Maximum Delivery or Highest Value ad groups, follow the platform's Auction Ads best practices. [M] For Smart+ Web campaigns, the platform advises letting them run 7 days without significant edits to bid, audience or creative, and using split testing to check the lift. [M] The platform typically advises against manual split tests, because competing campaigns can make the results less accurate. [M] See also the practitioner note below on why frequent edits are risky.
+After three days of delivery, change one thing at a time. A TikTok blog page (published 26 June 2022, no later update date) says to adjust budget or bid by no more than 20% per change [M]; the Gross Revenue best practices page for TikTok Shop ads (February 2025) gives the same 20% for that bid type, with one change every 2 days [M]. The 2026 About Budget page (July 2026) allows up to 40% per adjustment during learning and 30% after, and the Budget best practices page (August 2026) says within 50% after learning [M]; these differ, and the one statement of the budget step sizes above says which figure to use when unsure (the smaller). [I] Worked example under the 20% figure: a $50 daily budget can move to at most $60 (or down to $40) in one step. [I] You can change the bid strategy at any time. [M] When you raise the budget of Maximum Delivery or Highest Value ad groups, follow the platform's Auction Ads best practices. [M] For Smart+ Web campaigns, the platform advises letting them run 7 days without significant edits to bid, audience or creative, and using split testing to check the lift. [M] The platform typically advises against manual split tests, because competing campaigns can make the results less accurate. [M] See also the practitioner note below on why frequent edits are risky.
 
 Unlinking a TikTok account from an ad account may affect existing ads that use that identity, so the platform recommends pausing the relevant campaigns first. [M]
 
-Sources: F1058, F1101, F1112, F1113, F1262–F1264
+Sources: F1058, F1101, F1112, F1113, F1262–F1264, F1336, F1337, F865, F1339
 
 #### Verification and account details
 Only an account admin or owner can edit verification information. [M] To request an account review, go to Tools in the top header bar and click Account setup. [M] Verification documents must show all four corners, and the ID number you type must match the government-issued document. [M] Trying to get around the review system with false or misleading information is prohibited and can lead to enforcement on the account. [M] Changing the client company name later triggers an ad review. [M] In the EU, EEA and Switzerland, TikTok cannot publish an ad without payer information: it must name the person or entity on whose behalf the ad is shown and the person who paid, who can be a different person. [M]
@@ -1296,7 +1296,7 @@ Sources: F1319–F1323
    **Answer:** Every ad on that ad account pauses, even if individual campaign budgets still have room. The cap limits the money the whole ad account spends. The ad group quota limits how many ad groups can be active at once, and it depends on monthly spend tier.
 
 10. You are tempted to edit a new ad group's budget and bid every day. What does the platform advise instead?
-    **Answer:** Avoid judging or editing during the learning period, since edits in the first three days may affect passing it. After three days, change one thing at a time and move budget or bid by no more than 20% per change. Make sure the budget is big enough to produce enough conversions to learn from.
+    **Answer:** Avoid judging or editing during the learning period, since edits in the first three days may affect passing it. After three days, change one thing at a time and keep each step small: a 2022 blog page says no more than 20% per change, the 2026 About Budget page allows up to 30% for the campaign budget after learning (40% during it), and the smaller figure is the safer one when unsure. Make sure the budget is big enough to produce enough conversions to learn from.
 
 ## 7. Connects to
 
