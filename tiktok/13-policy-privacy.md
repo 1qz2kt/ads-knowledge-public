@@ -209,7 +209,9 @@ An [**appeal**](14-glossary.md#appeal) is a request to reverse a review decision
 2. If an ad cannot be edited, or you believe it was rejected by mistake, request a review through Advertiser Support [M]. A re-review can also be requested with an Advertiser Support ticket [M].
 3. A rejected ad group or ad review can be appealed through One Click Appeal [M].
 
-Sources: F36, F37, F38, F83, F84, F85, F86, F90, F119, F120
+These three routes are for rejected ads and ad groups. A suspended account uses a different route: Submit Appeal in Account health, Suspension Details inside Ads Manager, available to all advertisers (June 2026 help page) [M]; an older help page (April 2025) describes a ticket route through Ad Assistant, Submit ticket, Account/Ad Review, Account Suspension Appeal [M]. A suspended account cannot submit One Click Appeals until the suspension is lifted [M]. Module 25 section 2.8 has the full steps and the deadlines. The June 2026 route is the current one for ads policy suspensions; the ticket route is older wording. [I]
+
+Sources: F36, F37, F38, F83, F84, F85, F86, F90, F119, F120, F1136, F1137, F1138, F1139
 
 ### 2.3 Deceptive practices, IP and misleading content
 
@@ -1115,7 +1117,7 @@ Worked example [I]: you hold US$100 of Ad Credits and run a US$130 order. The cr
 - The ad credit icon in the top-right corner shows all eligible new and ongoing credits. [M] To register, click Register on the credit's details. [M] If the credit is already registered or was assigned automatically, the button shows Create campaign instead. [M]
 
 #### Promo codes
-- Promo codes must be activated manually within 14 days of receiving them. [M] They may be activated automatically for new accounts that receive special promotions once the account is created. [M]
+- Promo codes must be activated manually within 14 days of receiving them (How to activate promotional codes page). [M] The promotional codes terms page says to activate a code by its expiration date, and that promotional credit normally expires on 31 March of the year after activation [M]; the two statements are not reconciled on any page, so activate within 14 days and never later than the code's expiry. [I] Module 25 section 2.2 has the coupon terms. They may be activated automatically for new accounts that receive special promotions once the account is created. [M]
 - After activation, a progress bar toward the offer appears on the Ads Manager homepage. [M]
 - The example offer on the help page: after spending 10,000 JPY (excluding taxes) following activation, a 10,000 JPY credit appears within one day. [M] Coupon credits in general appear within several hours after the spend is calculated. [M]
 - The activation article currently applies only to self-service customers in Vietnam, Japan, Taiwan, Malaysia, Indonesia and Thailand. [M]
@@ -1162,7 +1164,7 @@ The financial services policy lists categories that are not allowed: advisory se
 - Ads for criminal law services or legal matters involving children are not allowed. [M]
 - Legal counseling content is not allowed in listed markets, including India, Macau, South Korea and Taiwan. [M] Legal consulting, lawyer hiring and arbitration ads are not allowed in the listed markets from Albania to Uganda. [M] The full lists are not in the material available here.
 
-Sources: F685, F731–F789, F760–F762, F804–F809, F823, F845
+Sources: F685, F731–F789, F760–F762, F804–F809, F823, F845, F1140, F1141
 
 #### Credits, coupons and payment methods
 - **Promo codes.** Spending counts toward a promo code offer only after the code is activated. To activate manually, open Tools in Ads Manager, go to Settings, then Billing, enter the code and click Activate. [M]

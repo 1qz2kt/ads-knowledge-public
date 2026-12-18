@@ -754,7 +754,7 @@ Sources: F704, F705, F706, F707, F708, F709, F710, F711, F712, F713, F714, F715,
 #### Promotional codes and coupon terms
 A **promotional code** is a one-time offer of ad credit that TikTok gives to selected advertisers. The terms the platform states: [M]
 - Promotional codes are offered only to advertisers who pre-load or credit their ad accounts in advance.
-- Activate the code by its expiration date and meet the requirements in the promotional material. You may need to accrue a minimum ad spend and be successfully billed before the credit is applied.
+- Activate the code by its expiration date and meet the requirements in the promotional material (the promotional codes terms page). The How to activate promotional codes page says promo codes must be activated manually within 14 days of receiving them [M]. The expiry date on your code and the 14 days are two separate statements and no page says which is shorter in every case, so activate within 14 days of receiving the code and never later than the stated expiry. [I] You may need to accrue a minimum ad spend and be successfully billed before the credit is applied.
 - Promotional credit normally expires on 31 March of the year after you activate the offer.
 - Spending beyond the credit is charged to you. You can suspend ads before the credit runs out, and you are not notified when it is used up.
 - It cannot be transferred, sold or bartered. TikTok decides the pricing and the amount and type of advertising it buys and may revoke the offer at any time, for any reason.
@@ -772,7 +772,7 @@ Coupons (general terms): [M]
 
 Common mistake: assuming spend on tax counts toward a spend-match offer. It does not.
 
-Sources: F793, F794, F795, F796, F797, F798, F799, F800, F801, F802, F803, F804, F806, F807, F808, F809, F810, F811, F812, F889, F890, F891, F892, F893, F894, F895
+Sources: F793, F794, F795, F796, F797, F798, F799, F800, F801, F802, F803, F804, F806, F807, F808, F809, F810, F811, F812, F889, F890, F891, F892, F893, F894, F895, F1764
 
 ### 2.5 Incentive programs and rebates
 
