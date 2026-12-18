@@ -1,6 +1,6 @@
 # 26 — AI tools and automation
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (7 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (second sub-section headings renumbered, text unchanged); 2026-12-05 (7 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** The earlier modules explain how ads are chosen, built and measured by a person working in Ads Manager. This module covers the newer ways to do that work without a person clicking: an AI assistant or a script that manages ads, and an AI agent that answers customers' messages.
 **Read first:** [01 — The system model](01-system-model.md), [07 — Catalog and commerce ads](07-catalog-commerce.md), [08 — Leads and messaging](08-leads-messaging.md), [13 — Policy, privacy and account health](13-policy-privacy.md)
@@ -877,7 +877,7 @@ The Fix column restates the platform's text where it can and is otherwise the au
 
 Sources: F581, F582, F583, F584, F585, F586, F587, F588, F589, F590, F591, F592, F593, F594, F595, F596, F597, F598, F599, F600, F601, F602, F603, F604, F605, F606, F607, F608, F609, F610, F611, F612, F613, F614, F615, F474, F462
 
-### 2.2 Connect an MCP client: further details
+### 2.15 Connect an MCP client: further details
 
 This sub-section adds the practical points that decide whether a connection works. An **MCP client** is the AI application that connects out; an **MCP server** is the Meta service it connects to (both are defined earlier in this module).
 
@@ -899,7 +899,7 @@ Whether you must sign in again after restarting the client depends on whether th
 
 Sources: F675–F685
 
-### 2.3 Ads AI connectors: rules, write tools and account controls
+### 2.16 Ads AI connectors: rules, write tools and account controls
 
 #### What the write tools do
 Write tools create campaigns, ad sets and ads in a paused state, and the AI client asks you to confirm before anything is activated [M]. The ad-level tools are:
@@ -949,7 +949,7 @@ Common mistakes: treating a paused catalog rule as a missing one; trying to dele
 
 Sources: F648–F674, F999–F1004
 
-### 2.4 Ads CLI: creatives, setup and unattended use
+### 2.17 Ads CLI: creatives, setup and unattended use
 
 The **Ads CLI** (command-line interface) is the `meta ads` command set, installed as the `meta-ads` package. This sub-section covers setup details and creative commands.
 
@@ -979,7 +979,7 @@ Changing an existing creative: `meta ads creative update` accepts a defined list
 
 Sources: F624–F647
 
-### 2.6 Meta Business Agent: eligibility, capabilities and onboarding details
+### 2.18 Meta Business Agent: eligibility, capabilities and onboarding details
 
 #### Eligibility
 Neither the WhatsApp account nor its owning business may be restricted or banned on WhatsApp [M]. Other account and integrity conditions beyond those listed can also affect whether a number is eligible [M]. The eligibility endpoint returns a reason as display text that can change, so code must never branch on its wording [M]. The eligibility endpoint expects the header `X-API-Version: 2.0.0` [M]. Linking a catalog during onboarding is optional [M].
@@ -1011,7 +1011,7 @@ The platform's usage guides tell you to choose the guide whose job is closest to
 
 Sources: F686–F689, F695–F699, F773, F776–F790, F781–F783, F785, F821–F825
 
-### 2.7 Agent configuration: versions and instructions
+### 2.19 Agent configuration: versions and instructions
 
 #### Configuration versions
 A **configuration version** is a saved snapshot of the agent's setup that a phone number can serve. Mechanics:
@@ -1039,7 +1039,7 @@ An agent **instruction** (called a skill in the API) is a written rule set for o
 
 Sources: F700–F707, F708–F719, F853–F854, F877, F884–F895, F896
 
-### 2.8 Agent knowledge sources and connector tools
+### 2.20 Agent knowledge sources and connector tools
 
 A **knowledge source** is content the agent may use to answer. All endpoints need a Bearer access token (a credential sent in the `Authorization` header) [M] and the header `X-API-Version: 2.0.0` [M].
 
@@ -1064,7 +1064,7 @@ A **connector** lets the agent call your own web service; each **tool** is one c
 
 Sources: F720–F775, F749–F772, F829, F839, F905, F947
 
-### 2.9 Conversation routing and thread control: details
+### 2.21 Conversation routing and thread control: details
 
 **Thread control** decides which system (the agent, your app, a human tool) owns a conversation and may reply.
 
@@ -1084,7 +1084,7 @@ Release requires the caller to own an active thread, yet releasing an already id
 
 Sources: F690–F694, F813–F821, F926–F927
 
-### 2.10 Commerce flows: catalog, carts, orders and recommendations
+### 2.22 Commerce flows: catalog, carts, orders and recommendations
 
 These patterns come from the platform's usage guides. They show how to wire the agent to your own services so it states facts only your systems can confirm.
 
@@ -1127,7 +1127,7 @@ A component is created with one POST, and its content is a free-text instruction
 
 Sources: F826–F850, F897–F927, F928–F957, F987–F998
 
-### 2.11 Identity and login flows: details
+### 2.23 Identity and login flows: details
 
 An **OTP** (one-time passcode) flow proves the person chatting controls an account. The platform's guides give these rules.
 
@@ -1153,7 +1153,7 @@ An **OTP** (one-time passcode) flow proves the person chatting controls an accou
 
 Sources: F851–F884, F960–F986
 
-### 2.12 Testing and evaluation: details
+### 2.24 Testing and evaluation: details
 
 - `avg_turn_score` is the average score per turn (one user message and one agent reply) on a 1 to 5 range [M]. `GET /summary` requires `summary_ids`, a comma-separated list [M].
 - Test events (`agent-event`): for WhatsApp, `to` takes an E.164 number or a BSUID, but not a parent BSUID (`parent_user_id`) [M]. For Instagram it takes the Instagram-scoped ID from your webhook or the username, with or without a leading @ [M]. A value of only digits is always treated as a scoped ID, never a username [M]. The event type is a partner-defined identifier of at most 256 characters [M].

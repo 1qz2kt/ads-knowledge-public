@@ -1,6 +1,6 @@
 # 01 — System model
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the matching and one-ad-per-advertiser steps of the auction reworded, and what is unpublished added, by card G-07; the simulators section completed by card G-05; earlier that day: the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected, and the learning durations table completed; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-18 (budgets and the Learning status: the page that says budget changes never trigger it and the geo experiments page that gives a 20% rule are now both stated; see 15, section 7) and 2026-12-17 (the matching and one-ad-per-advertiser steps of the auction reworded, and what is unpublished added, by card G-07; the simulators section completed by card G-05; earlier that day: the six Ad Rank factors, the price, the 1 June 2026 pacing wording and the impression share formula corrected, and the learning durations table completed; see section 8); earlier on 2026-12-16 (August 2026 bidding change, monthly limit and Enhanced CPC)
 
 **Where this sits:** This is the second module in the chain. It builds on the account basics in module 00 and explains the machinery (auction, quality, price, budget, learning) that the structure, bidding, audience, creative and diagnostics modules all rely on.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -290,6 +290,8 @@ The [**learning period**](14-glossary.md#learning-period) is the time after a si
 
 With past conversion data in the account, Smart Bidding does not start from scratch when a strategy is switched [M], and a new experiment builds initial bidding models from similar past campaigns [M]. All Maximize conversions bid strategies have a learning period while models adjust to accumulating data [M].
 
+On budgets, two Google pages differ, and both are kept here. The Smart Bidding learning page (answer 13020501, read 2026-12-05, no date shown on the page) says budget updates take effect in the next auction and never trigger the Learning status [M] ([source](https://support.google.com/google-ads/answer/13020501?hl=en)). The geo experiments setup page (answer 18073432, read 2026-12-18, no date shown) says any budget change over 20% needs a new learning period, but it states this for the campaigns of a geo experiment, not for every campaign [M] ([source](https://support.google.com/google-ads/answer/18073432?hl=en)). A page on App campaigns' Maximize conversions strategies (answer 16550675, read 2026-12-05, no date shown) says significant budget changes may adjust the learning period and delay full budget use [M] ([source](https://support.google.com/google-ads/answer/16550675?hl=en)). The pages measure different things (the status label, experiment campaigns, how fast the budget is used), and none of them says which applies to an ordinary campaign. If unsure: change the budget in small steps and wait before the next step [I]. The same disagreement is set out in 04, sections 2.6 and 2.7, for bid adjustments and experiments.
+
 Since 17 August 2026, Google's bidding systems have treated campaigns limited by budget differently [M] ([source](https://support.google.com/google-ads/answer/12266223?hl=en)). Those that use a target-based bid strategy now stay closer to the target, Google changes no budget or target for you, and the rollout finished on 27 August 2026 [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)). Smart Bidding Exploration is generally not affected [M] ([source](https://support.google.com/google-ads/answer/17125145?hl=en)).
 
 #### How long things take (different clocks)
@@ -319,7 +321,7 @@ Another help page describes a beta test of a feature it calls iCVR as 5 weeks, w
 - Expecting a budget or target change to reset learning: the pages say they do not (the differing practitioner view is in Hypotheses) [M].
 - Judging results in the first days: performance can take up to 1 to 2 conversion cycles to stabilize [M].
 
-Sources: F835, F836, F837–F840, F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420, F822, F825
+Sources: F835, F836, F837–F840, F5, F12, F13, F227, F388, F389, F391, F398–F416, F419–F425, F427, F428, F439, F157, F30, F235, F426, F463, F129, F414, F393–F395, F413, F420, F822, F825, F857
 
 ### 2.6 Impression share and auction insights
 
