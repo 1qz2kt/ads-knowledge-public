@@ -275,7 +275,7 @@ Why it matters [I]: product recommendations, retargeting and product-level repor
 
 Conditions to know:
 - Since 31 May 2024 the rate in Catalog Manager is calculated for the catalog's origin country [M].
-- Connecting multiple catalogs to the same pixel or app can lower the match rate of each catalog [M]. Example [I]: a pixel sends 1,000 Add to Cart events; 600 are for items in catalog A and 400 for items in catalog B. Each catalog, checked alone, appears to match only a part of the events. Keeping all items in one catalog avoids this (2.1).
+- Several catalogs on one pixel or app lower each catalog's match rate (stated in 2.1). Example [I]: a pixel sends 1,000 Add to Cart events; 600 are for items in catalog A and 400 for items in catalog B. Each catalog, checked alone, appears to match only a part of the events. Keeping all items in one catalog avoids this (2.1).
 - Match rates do not show if the pixel or app has passed back no events in the past 7 days [M].
 
 #### Why events fail to match, and the fix

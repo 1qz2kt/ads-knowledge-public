@@ -415,7 +415,7 @@ The action you chose to count after someone sees or clicks your ad, such as a pu
 Used in: [00 — Foundations](00-foundations.md)
 
 <a id="conversion-optimization"></a>
-### Conversion
+### conversion optimization
 Asking the system for the most completed actions. Precisely, optimization toward people likely to complete the chosen event, such as Complete Payment, at the lowest cost it can find. [M] *(from [12](12-playbooks.md))*
 Used in: [12 — Playbooks](12-playbooks.md)
 
@@ -1297,16 +1297,12 @@ Used in: [07 — Catalog and commerce](07-catalog-commerce.md)
 A toggle that starts with your exact targeting and, if performance declines, expands it using only the variables you enabled. It never expands age, gender or excluded audiences. [M] *(from [05](05-audiences.md))*
 Used in: [05 — Audiences](05-audiences.md)
 
-<a id="smart"></a>
-### Smart+
-The platform's automated, AI-powered campaign type (for example Smart+ Catalog, Smart+ Web, Smart+ App). It was formerly called Smart Performance Campaign in creator videos. This module covers its learning, creative and bid-protection rules only; Smart+ itself is taught in module 03. [M] [S] *(from [00](00-foundations.md))*
-Used in: [00 — Foundations](00-foundations.md)
-
 <a id="smart-plus"></a>
 ### Smart+
 The platform's automated campaign type. You supply KPIs, creative assets, and target geography and language, and the system assembles and delivers the ads. [M] *(from [03](03-campaign-structure.md))*
 - In [22](22-placements-brand-safety.md): TikTok's family of automated campaign formats, where the platform's AI chooses more of the audience, creative and delivery. Smart+ Traffic always includes all eligible placements. [M]
-Used in: [03 — Campaign structure](03-campaign-structure.md), [22 — Placements and brand safety](22-placements-brand-safety.md)
+- In [00](00-foundations.md): it was formerly called Smart Performance Campaign in creator videos [S]; module 00 covers only its learning, creative and bid-protection rules, and Smart+ itself is taught in module 03. [M]
+Used in: [00 — Foundations](00-foundations.md), [03 — Campaign structure](03-campaign-structure.md), [22 — Placements and brand safety](22-placements-brand-safety.md)
 
 <a id="smart-plus-catalog"></a>
 ### Smart+ Catalog

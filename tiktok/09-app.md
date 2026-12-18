@@ -110,7 +110,7 @@ Requirements and rules:
 - The ID must match your app, or the SDK will not initialize; an Events API request is rejected if the TikTok App ID and the app ID or access token do not match. [M]
 - The SDK connection shows Verified after live SDK events arrive; test-mode events do not count. [M]
 - With the App ID, unattributed events (events from users TikTok did not bring) can be used to build App Activity custom audiences for retargeting. [M] (2.3, 2.8)
-- Sending unattributed events may be required for accounts that want to run iOS 15 dedicated campaigns. [M]
+- Unattributed events and iOS 15 dedicated campaigns: see 2.7.
 
 #### Registering the app in Ads Manager
 1. Open the app attribution set-up in TikTok Ads Manager and click Create New App from the App Event Manage screen. [M]

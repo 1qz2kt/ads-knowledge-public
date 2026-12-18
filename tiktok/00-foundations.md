@@ -44,7 +44,7 @@ Then you tell the system which result to look for, such as a click or a purchase
 - [**budget**](14-glossary.md#budget): the amount you allow the system to spend, per day or over the whole life of an ad group or campaign. The platform lets you set it at campaign level (CBO) or at ad group level. [M]
 - [**Pixel**](14-glossary.md#pixel): a small piece of tracking code on your website that reports what visitors do after seeing an ad. It must be transferred into a Business Center before it can be shared from there. [I] [M]
 - [**catalog**](14-glossary.md#catalog): a list of the products you sell, used for product ads. It must be in the Business Center before it can be linked to ad accounts. [I] [M]
-- [**Smart+**](14-glossary.md#smart): the platform's automated, AI-powered campaign type (for example Smart+ Catalog, Smart+ Web, Smart+ App). It was formerly called Smart Performance Campaign in creator videos. This module covers its learning, creative and bid-protection rules only; Smart+ itself is taught in module 03. [M] [S]
+- [**Smart+**](14-glossary.md#smart-plus): the platform's automated, AI-powered campaign type (for example Smart+ Catalog, Smart+ Web, Smart+ App). It was formerly called Smart Performance Campaign in creator videos. This module covers its learning, creative and bid-protection rules only; Smart+ itself is taught in module 03. [M] [S]
 - [**role**](14-glossary.md#role): the level of access a person is given. Center members are Admin (full control) or Standard (only assigned accounts and assets); ad accounts add Admin, Operator and Analyst. [M]
 - [**partner**](14-glossary.md#partner): another Business Center (typically an agency or a brand) that you give access to some of your assets, or that gives you access to theirs. [I] [M]
 

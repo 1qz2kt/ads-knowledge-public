@@ -382,7 +382,7 @@ Independent companies can measure how often ads sat next to unsafe content. Inte
 - If a measurement provider does not support a format or placement, impressions or events may be missing from its reports. [M]
 - Third-party coverage of TikTok Ad Network inventory may be limited. [M]
 - Ad formats in CapCut and Lemon8 may not align with standard third-party measurement frameworks. [M]
-- Third-party brand safety and viewability measurement on TikTok Search results may be limited, causing impression or rate discrepancies. [M]
+- Third-party measurement on Search results can be limited; see section 2.2 (Search placements).
 
 Practical meaning: if a vendor reports fewer impressions than Ads Manager, check whether part of the delivery ran on a placement the vendor cannot see before assuming a delivery problem. [I]
 
@@ -479,7 +479,7 @@ The Pulse reservation purchase method is one of Budget, Impressions, Reach or Re
 Sources: F353, F354, F355
 
 #### Brand-safety defaults for reach buys
-Brand Safety Hub account-level defaults cover reach, video views and community interaction objectives by default. [M]
+Account-level Brand Safety Hub defaults for these reach buys: see section 2.5, "Which buys and placements it covers".
 
 Sources: F321
 
