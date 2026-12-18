@@ -1,6 +1,6 @@
 # Meta decision trees as data
 
-Generated from [17-project-runbook](../17-project-runbook.md) section 2 by `.github/scripts/build_trees.py`; do not edit by hand. The module is the source: change it, then run `python3 -I .github/scripts/build_trees.py`. Checked 2026-12-01, updated 2026-12-05 (the module's own dates).
+Generated from [17-project-runbook](../17-project-runbook.md) section 2 by `.github/scripts/build_trees.py`; do not edit by hand. The module is the source: change it, then run `python3 -I .github/scripts/build_trees.py`. Checked 2026-12-01, updated 2026-12-18 (the module's own dates).
 
 | Tree | What it decides | Module section | Nodes | Facts cited | Start at |
 |---|---|---|---|---|---|
@@ -35,4 +35,4 @@ Answer with the node ID and the module section, for example "tree S, node S6 (17
 | Target cost per event | USD 30 per purchase | USD 30 per lead | USD 12 per trial |
 | Budget | USD 9,000 a month = USD 300 a day = USD 2,100 a week | USD 4,500 a month = USD 150 a day = USD 1,050 a week | USD 15,000 a month = USD 500 a day = USD 3,500 a week |
 
-(Monthly budgets are divided by 30 days; weekly = daily × 7. All figures `[I]`.) Every tree ends with **"Revisit this tree if…"**: the concrete evidence that would change a branch, so that the tree is a record of today's reasons and not a permanent rule.
+(Monthly budgets are divided by 30 days; weekly = daily × 7. All figures `[I]`.) For the limits and defaults a step relies on, [reference/limits](reference/limits.md) and [reference/settings](reference/settings.md) hold the full lists; the arithmetic behind the volume test, bids, attribution and lift tests is in [maths/README](maths/README.md). Every tree ends with **"Revisit this tree if…"**: the concrete evidence that would change a branch, so that the tree is a record of today's reasons and not a permanent rule.

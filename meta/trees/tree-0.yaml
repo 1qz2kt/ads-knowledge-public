@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.1"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#21-tree-0-which-objective-which-optimisation-event"
 verified_on: "2026-12-01"
-updated_on: "2026-12-05"
+updated_on: "2026-12-18"
 use_when: "a project starts, and again whenever the business changes what it sells or Meta changes the options. This tree decides three things in order: the objective (and the conversion location inside it), the event the system will optimise for, and whether the budget can feed that event."
 start: "0.1"
 nodes:
@@ -86,7 +86,7 @@ nodes:
       - module: "03-campaign-structure"
         section: "2.6"
     text: |-
-      An ad set usually leaves the learning phase after about 50 results in the week after its last significant edit `[M]` (why: [01-system-model, 2.7](01-system-model.md)). Meta's formula for how many ad sets a budget can feed is weekly budget ÷ (cost per result × 50) `[M]` (why: [04-bidding-budget, 2.6.5](04-bidding-budget.md)). For one ad set:
+      An ad set usually leaves the learning phase after about 50 results in the week after its last significant edit `[M]` (why: [01-system-model, 2.7](01-system-model.md)). Meta's formula for how many ad sets a budget can feed is weekly budget ÷ (cost per result × 50) `[M]` (why: [04-bidding-budget, 2.6.5](04-bidding-budget.md)); the learning thresholds for Shops (17 and 5 purchases) and the other figures are in [reference/limits](reference/limits.md), and the statistics behind the 50 are in [maths/learning-phase-stats](maths/learning-phase-stats.md). For one ad set:
 
       - Results per week = weekly budget ÷ cost per event.
       - The test passes when that figure is at least 50.

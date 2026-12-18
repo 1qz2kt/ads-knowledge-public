@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.2"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#22-tree-s-sales"
 verified_on: "2026-12-01"
-updated_on: "2026-12-05"
+updated_on: "2026-12-18"
 use_when: "the outcome that pays is a purchase (or another sales-type event) on a website, in an app, in a shop or through a catalog. The running example is the shop: USD 9,000 a month, USD 300 a day, target USD 30 per purchase, break-even USD 36. Take the nodes in order; each one uses the answer to the one before."
 start: "S1"
 nodes:
@@ -276,7 +276,7 @@ nodes:
       - The plan in [12, 2.11](12-playbooks.md) ends its 28 days with 8,610 ÷ 246 = USD 35.00 per purchase. Meta's start values would be 38.50 to 42.00, above the USD 36 break-even, so a goal set that way gives no protection.
       - ROAS: the same 28 days give 19,680 ÷ 8,610 = 2.29. Ten to twenty per cent below gives 2.06 to 1.83, below the break-even ROAS of 1 ÷ 0.45 = 2.22. Again no protection.
 
-      Decision `[I]`: stay on highest volume until the 30-day average has fallen to about USD 32.73 or less; or set the goal at the break-even itself (36, which is 2.9% above the average of 35.00, narrower than Meta's advice) and watch for under-spending, which Meta says is the designed behaviour of a goal that is too tight `[M]` (why: [04-bidding-budget, 2.2.7](04-bidding-budget.md)). This rule, "never set a goal above break-even", is ours, and it conflicts with Meta's start value only when history is close to break-even.
+      Decision `[I]`: stay on highest volume until the 30-day average has fallen to about USD 32.73 or less; or set the goal at the break-even itself (36, which is 2.9% above the average of 35.00, narrower than Meta's advice) and watch for under-spending, which Meta says is the designed behaviour of a goal that is too tight `[M]` (why: [04-bidding-budget, 2.2.7](04-bidding-budget.md)). This rule, "never set a goal above break-even", is ours, and it conflicts with Meta's start value only when history is close to break-even. The bid-strategy sums are in [maths/bid-strategy-maths](maths/bid-strategy-maths.md); Meta's budget-change and bid-change limits are in [reference/limits](reference/limits.md).
 
       *Bid cap.* Meta recommends the cost per result goal for controlling cost, and offers the bid cap only to someone who can calculate a bid that does not constrain delivery; a bid cap limits the bid in each auction, not the cost per purchase `[M]` (why: [04-bidding-budget, 2.2.5](04-bidding-budget.md)). Use it only in the case Meta's own example describes: the business can name a hard maximum it will pay per predicted purchase and accepts losing auctions above it `[I]`. None of the three example businesses needs one.
   - id: "S8"
@@ -296,7 +296,7 @@ nodes:
 
       - *Options at ad set level (as of November 2026):* click-through 1-day or 7-day; view-through 1-day; engage-through 1-day. A 28-day click window can be shown only in reporting through "Compare attribution settings". The 7-day and 28-day view windows return no data from 12 January 2026 `[M]`.
       - *Default:* Meta's Help Centre definition of the Results metric names 7-day click, 1-day view and 1-day engagement; the pre-filled value in the creation flow was not observed `[M]`.
-      - *The March 2026 redefinition:* click-through attribution now counts only link clicks; likes, shares, saves, comments and other non-link interactions, and video "engaged views", fall under engage-through (announced 3 March 2026) `[M]`. Numbers compared across that date are not like for like.
+      - *The March 2026 redefinition:* click-through attribution now counts only link clicks; likes, shares, saves, comments and other non-link interactions, and video "engaged views", fall under engage-through (announced 3 March 2026) `[M]`. Numbers compared across that date are not like for like. The attribution sums are in [maths/attribution](maths/attribution.md); the defaults are in [reference/settings](reference/settings.md).
       - *Decision:* record what the ad set shows on day 1 and keep it for the life of the ad set. If you want to choose rather than accept the default, read the delay between click and purchase in the store's own data first: if almost all buyers purchase within a day, 1-day click counts nearly everything; if many buy later, 7-day click is the setting that fits `[I]`. The reasons not to change it mid-flight: results and purchase value are counted under that setting, so any goal calibrated on the old setting means something else after the change `[M]` (why: [04-bidding-budget, 2.2.4 and 2.5](04-bidding-budget.md), [12-playbooks, 2.2](12-playbooks.md) step 10).
   - id: "S9"
     title: "Creative set-up"

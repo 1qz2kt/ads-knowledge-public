@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.5"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#25-messaging-and-calls-as-the-conversion"
 verified_on: "2026-12-01"
-updated_on: "2026-12-05"
+updated_on: "2026-12-18"
 use_when: "the sale, or the first step of it, happens in a chat or on the phone. Messaging and calls are conversion locations inside the Sales and Leads objectives, not objectives of their own `[M]` (why: [03-campaign-structure, 2.2](03-campaign-structure.md)). The question is whether the conversation is the product of the campaign or a detour from it."
 start: "M1"
 nodes:

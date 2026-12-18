@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.4"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#24-tree-a-app-promotion"
 verified_on: "2026-12-01"
-updated_on: "2026-12-05"
+updated_on: "2026-12-18"
 use_when: "the goal is installs, in-app events or in-app value. The running example is the fitness app: USD 500 a day, a 7-day free trial, trial-to-paid 35%, break-even USD 21 per trial (0.35 × 60), target USD 12, about 60% of installs on iOS. The extra work comes before the campaign: the app must report to Meta, and on iPhone the measurement method shapes what you can see."
 start: "A1"
 nodes:
@@ -166,7 +166,7 @@ nodes:
       - module: "09-app"
         section: "2.8"
     text: |-
-      As third-party descriptions of Apple's SKAdNetwork state, results arrive late and coarse: a postback comes 24 to 48 hours after the first window and 24 to 144 hours after later ones, and the data in it depends on how many people share an identifier (crowd anonymity); small campaigns fall into the lower tiers more often `[P]` (why: [09-app, 2.6](09-app.md)). Meta's pages give no delay figure for Ads Manager `[M]`. Aggregated Event Measurement is Meta's own protocol; no page states how quickly its data appears `[M]`.
+      As third-party descriptions of Apple's SKAdNetwork state, results arrive late and coarse: a postback comes 24 to 48 hours after the first window and 24 to 144 hours after later ones, and the data in it depends on how many people share an identifier (crowd anonymity); small campaigns fall into the lower tiers more often `[P]` (why: [09-app, 2.6](09-app.md)). Meta's SKAdNetwork reporting page states delays of at least 24 hours and dates results by when they reach Meta, not when they happened `[M]` (why: [09-app, 2.6](09-app.md)). Aggregated Event Measurement is Meta's own protocol; no page states how quickly its data appears `[M]`.
 
       Rules to read an iOS campaign `[I]` (each follows from the delays above and from [11, 2.5](11-diagnostics.md)):
       1. Do not judge iOS in its first week; take no cost verdict before day 7 and then on weekly totals at campaign level.
