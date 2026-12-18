@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (runbook freshness rows; task-index freshness rows) · Corrected on: 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (runbook freshness rows; task-index freshness rows; Google Ads API defaults in the settings reference) · Corrected on: 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
 
 **Where this sits:** this is the reference module behind all the others. It shows where the knowledge base's facts come from, what changed on Google Ads and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -493,6 +493,16 @@ Internal check of every step and node of the project runbook (module 17) against
 | 2026-12-16 | Said every listed date is after 6 December 2026. The Travel migration's Q3 2026 start had already passed | 5 |
 | 2026-12-16 | Updated open questions that Google's pages do answer: the August 2026 change, the 700-click modelling threshold, calibrating a mix model and the June 2026 pacing change | 6 |
 | 2026-12-16 | Added three rows to the table of contradicting pages: Demand Gen view-through default, video frequency cap, campaign total budget types | 6 |
+
+### 2026-12-18: Google Ads API defaults (G-12 part 3)
+
+Card G-12 part 3 added defaults from the Google Ads API reference and guides to [reference/settings.md](reference/settings.md). It read 49 pages of developers.google.com/google-ads/api by web fetch (resource pages for Campaign, AdGroup, Ad, CampaignBudget, Asset group, Conversion action, Experiment and others, the asset automation enum, and the location targeting and conversion action guides) and filled a Default cell only where a page calls the value a default. Each such cell is labelled "API default" (or "API guide"), because an API default can differ from what the Google Ads screen preselects; where a Help page gave a screen default, both are kept, each labelled. Defaults are now filled in 6 rows that said Not stated and extended in 9 rows that already had a Help default; 20 rows named "(Google Ads API)" were added for fields a beginner sets (18 with a default; for the target CPA and the ad device preference the pages say what happens when the field is left out but do not call it a default, so the Default cell says Not stated). 35 facts were added (`g12c-20261218-NNN`). No module text changed.
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| Settings, 15 existing rows | Default Not stated, or only the Help page default | Default also shows the API default: delivery method, campaign status, campaign end date, Demand Gen location and language level, asset group Final URL expansion, text customization (two rows), image enhancements, primary or secondary, conversion status, count setting, attribution model, conversion category, location options and location exclusion option | reference/settings.md |
+| Settings, 20 new rows | No row for the API field | Budget period, shared budget flag, Maximize conversions target CPA, AI Max search term matching, 10 asset automation rows, age range criteria, exclude demographic expansion, ad device preference, experiment start and end dates, conversion tracking account | reference/settings.md |
+| Settings, API pages with no default | The pages for Campaign network settings, geo target type setting, URL expansion opt-out, AdGroupCriterion, CampaignCriterion, Asset, ConversionGoalCampaignConfig and the experiment arm name no default | Not filled; rows stay Not stated | reference/settings.md |
 
 ### 2026-12-18: task-index freshness
 
