@@ -249,14 +249,14 @@ Sources: F13, F14, F40, F41, F63, F93, F129
 
 #### Bid strategies (not the same as bidding methods)
 - **Maximum Delivery**: needs no bid amount. It uses the available ad group budget to get as many results as possible, so the budget can always be spent. TikTok recommends it to start Traffic campaigns. [M]
-- **Bid Cap**: you enter the maximum cost per result you are willing to bid, and delivery is optimized against that figure. It sets a ceiling on what the system can spend to achieve a specific result. [M]
+- **Bid Cap**: you enter the maximum cost per result you are willing to bid, and delivery is optimized against that figure. It sets a ceiling on what the system can spend to achieve a specific result. [M] This is the glossary entry (November 2025). The strategy pages dated August and September 2026 list only Target Cost per Result and Maximum Results, and the developer `bid_type` field has no Bid Cap value, so check the label shown in the campaign being built; see 04 section 2.2. [M]
 - On TikTok Ad Network (the placement that shows ads in third-party apps), oCPM supports four strategies: Cost Cap, Maximum Delivery, Hybrid Bidding and Target ROAS. The network also offers CPC, CPM and oCPM pricing models, and two delivery types, Standard and Accelerated. [M]
 
 Where it appears: bidding method, delivery type and strategy are ad group settings. [M] The Following Feed placement supports the same objectives and bidding methods as the Profile Feed placement. [M]
 
-Decision it drives: start with Maximum Delivery to learn what results cost, then consider Bid Cap only when you have a known acceptable cost per result. The second half is explanation [I]; the help pages say only to start automated. [M]
+Decision it drives: start with Maximum Delivery to learn what results cost, then consider a cost ceiling (Bid Cap in older notes; Target Cost per Result on the current pages) only when you have a known acceptable cost per result. The second half is explanation [I]; the help pages say only to start automated. [M]
 
-Sources: F8, F76, F77, F80, F85, F88, F96–F100
+Sources: F8, F76, F77, F80, F85, F88, F96–F100, F438, F439, F440
 
 #### Cost per view and the budget types
 Under cost per view (CPV) bidding, a charge can occur when someone interacts with your ad within its first 6 seconds. [M] A campaign budget can be daily, lifetime or no limit. [M]

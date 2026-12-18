@@ -296,7 +296,7 @@ Where the strategy is available on iOS dedicated campaigns, the pages gathered d
 
 Because the pages disagree, check the options Ads Manager actually shows for your campaign.
 
-Changing bids: do not change the bid by more than 10% during the Learning Phase (the early period when the system is still learning); afterwards adjustments should be minor and should never exceed 50%. [M]
+Changing bids: do not change the bid by more than 10% during the Learning Phase (the early period when the system is still learning); afterwards adjustments should be minor and should never exceed 50% (App event optimization page, August 2026). [M] Other campaign types have other bid-change figures, for example up to 15% every 2 days for Smart+ Web; see the statement in 04 section 2.2. [M]
 Worked example: your Purchase CPA history is $20, so you set Target Cost per Result to $20. During learning you may move it only between $18 and $22; later, a single change should stay within $10 to $30 of the then-current $20. [I]
 
 Budget advice for dedicated iOS in-app-event campaigns: add enough budget to minimize the impact of null conversion values in SKAN postbacks. [M]
@@ -322,7 +322,7 @@ TikTok uses unattributed events (2.3) in optimization models to refine campaign 
 #### Cost per View Content
 One help page counts a view of at least 6 seconds (including an accelerated view of an original at least 6 seconds long) as the View Content event for "Cost per View Content". [M] Whether this refers to the in-app View Content event is not stated (see What is not known).
 
-Sources: F7, F11, F12, F13, F14, F15, F16, F17, F21, F52, F60, F72, F73, F74, F89, F100, F178, F179, F180, F181, F182, F183, F184, F185, F188, F189, F190, F191, F192, F193, F194, F195, F196, F175, F176, F177, F197, F198, F200, F201, F202, F203, F225, F264, F270, F278, F292, F38, F39, F4, F356, F170, F266
+Sources: F7, F11, F12, F13, F14, F15, F16, F17, F21, F52, F60, F72, F73, F74, F89, F100, F178, F179, F180, F181, F182, F183, F184, F185, F188, F189, F190, F191, F192, F193, F194, F195, F196, F175, F176, F177, F197, F198, F200, F201, F202, F203, F225, F264, F270, F278, F292, F38, F39, F4, F356, F170, F266, F181, F182, F380
 
 ### 2.6 Measuring on iOS: SKAN
 
