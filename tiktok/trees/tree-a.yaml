@@ -48,7 +48,7 @@ nodes:
   - id: "A2"
     title: "Which operating systems, and which campaign types?"
     next: "A3"
-    tags: ["M"]
+    tags: ["M", "I"]
     refers_to: []
     see:
       - module: "03-campaign-structure"
@@ -69,7 +69,7 @@ nodes:
           - ["Android", "Smart+ App: automatic placement (TikTok, Lemon8, TikTok Ad Network where available); bid strategies Target Cost per Result and Maximum Results", "[M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md))"]
           - ["iOS 14.5+ users", "A dedicated iOS campaign: App Install or Catalog Sales objective, the dedicated toggle at ad group level, an MMP that supports SKAdNetwork, a verified app", "[M] (why: [09-app, 2.7](09-app.md))"]
           - ["iOS and eligible for real-time reporting", "Smart+ App is recommended", "[M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md))"]
-          - ["Limits", "Each iOS app: 15 active dedicated campaigns, 5 ad groups per campaign, 72 hours before a freed slot can be reused", "[M] (why: [09-app, 2.7](09-app.md))"]
+          - ["Limits", "Each iOS app: 15 active dedicated campaigns, 5 ad groups per campaign, 72 hours before a freed slot can be reused; another page says 30 in total (15 for the TikTok placement, 15 for the TikTok Ad Network) and no page says which applies, so plan on 15 and 5", "[M] [I] (why: [09-app, 2.7](09-app.md))"]
           - ["One campaign for both systems", "Do not: one ad tracks one app, so data are lost", "[M] (why: [09-app, 2.1](09-app.md))"]
     sources: "F96, F305, F306, F307, F308, F309, F310, F311, F312, F313, F314, F315, F316, F317, F318, F319, F320"
     facts: ["official-008a7c-cb383b", "official-008a7c-6a0dba", "official-008a7c-a2713c", "official-b8936c-9d37d6", "official-5a2d16-9c0c4a", "official-008a55-9d4285", "official-269a51-08172b", "official-269a51-f0a1a3", "official-5a2d16-ad15fb", "official-916141-ff9c44", "official-5a2d16-a7376e", "official-0e742b-4fc192", "official-0e742b-82a0a5", "official-0e742b-bf38fd", "official-5a2d16-422f09", "official-444dd2-208080", "official-444dd2-1cfce8"]
@@ -173,7 +173,7 @@ nodes:
         rows:
           - ["Budget split", "Start at install share, 60% to iOS (300) and 40% to Android (200); review by marginal return in 2.6", "[I]"]
           - ["Group count", "One ad group each; no CBO with one ad group", "[M] CBO does not work with one active ad group (why: [04-bidding-budget, 2.5](04-bidding-budget.md))"]
-          - ["SKAN changes", "After moving to SKAN 4.0, keep the budget steady for a week; limit changes in the first 7 days", "[M] (why: [09-app, 2.6](09-app.md))"]
+          - ["SKAN changes", "After moving to SKAN 4.0, keep the budget steady for a week; limit changes in the first 7 days", "[M] (why: [09-app, 2.6](09-app.md)). Another page says no adjustments for 72 hours after launch and after each change, then 72 hours more before judging; the pages differ, so wait 7 days when unsure [I] (why: [09-app, 2.6](09-app.md))"]
     sources: "F339, F340, F341"
     facts: ["official-b9292f-178635", "official-871d97-fe77b2", "official-2100f5-8249ae"]
     facts_not_found: []

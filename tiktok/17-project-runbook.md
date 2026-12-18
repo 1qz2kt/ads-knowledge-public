@@ -41,7 +41,7 @@ This module defines nothing new. The terms below are explained where they first 
 
 ## 2. Mechanics
 
-A decision tree here is a list of nodes. Each node is a question in bold. Under it, a table lists the conditions you may find, the choice each leads to, and the reason, written as `(why: module, section)`, linked to that module with the evidence tag of that reason in front of the link. An answer either sends you to the next node or fixes a setting. Where the platform's pages are silent the table says so and gives our own choice tagged [I] with its reasoning, or a practitioner option tagged [P] or [S]. Each tree ends with "Revisit this tree if…", the concrete evidence that should make you walk it again. Decisions for the three shared businesses are written in bold under the table of the node they belong to; module 12 holds the procedures that follow the decisions ([12, 2.1 to 2.9](12-playbooks.md)).
+A decision tree here is a list of nodes. Each node is a question in bold. Under it, a table lists the conditions you may find, the choice each leads to, and the reason, written as `(why: module, section)`, linked to that module with the evidence tag of that reason in front of the link. An answer either sends you to the next node or fixes a setting. Where the platform's pages are silent the table says so and gives our own choice tagged [I] with its reasoning, or a practitioner option tagged [P] or [S]. Each tree ends with "Revisit this tree if…", the concrete evidence that should make you walk it again. Decisions for the three shared businesses are written in bold under the table of the node they belong to; module 12 holds the procedures that follow the decisions ([12, 2.1 to 2.9](12-playbooks.md)). To look up a figure or a setting, use [reference/limits.md](reference/limits.md) (every threshold, minimum, cap and time window, with the date checked) and [reference/settings.md](reference/settings.md) (where a setting sits, its choices and its default; the page warns that a language model sorted the rows and none was seen on screen). The sums behind the tests are on the pages in [maths](maths/README.md).
 
 ### 2.1 Tree 0: which objective or campaign type, which optimization event
 
@@ -106,7 +106,9 @@ Sources: F19, F20, F21, F22, F23, F24, F25
 | About 50 conversions | General auction ads: about 50 conversions within 7 days is the main sign of having passed the learning phase | [M] [01-system-model, 2.6](01-system-model.md), [12-playbooks, 2.6](12-playbooks.md) |
 | At least 50 conversions in a week | Scaling conversion campaigns | [M] [01-system-model, 2.6](01-system-model.md) |
 | 50 conversions | A Smart Performance Campaign, to pass without adjustments | [M] [01-system-model, 2.6](01-system-model.md) |
-| About 25 results or 7 days | Volatility usually starts to decline (general page) | [M] [01-system-model, 2.6](01-system-model.md) |
+| About 25 results or 7 days | Where volatility usually starts to decline (Learning Phase page, June 2026); not a count for passing | [M] [01-system-model, 2.6](01-system-model.md) |
+| 50 installs or 20 deeper-funnel results | A campaign budget optimization (CBO) campaign, where learning is defined at campaign level; the same count again after each campaign adjustment | [M] [01-system-model, 2.6](01-system-model.md) |
+| Over 20 conversions in the first week | A Search Ads web conversion campaign | [M] [04-bidding-budget, 2.8](04-bidding-budget.md) |
 | About 40 per TikTok Shop | Live shopping budgets | [M] [04-bidding-budget, 2.8](04-bidding-budget.md) |
 | 25 conversions | Flights shorter than 7 days | [M] [04-bidding-budget, 2.8](04-bidding-budget.md) |
 | 10 to 20 purchases | Minimum before evaluating product shopping ads | [M] [04-bidding-budget, 2.8](04-bidding-budget.md) |
@@ -114,6 +116,8 @@ Sources: F19, F20, F21, F22, F23, F24, F25
 | More than 50 signal postbacks within 14 days (TikTok recommends this figure, F35) | Stable optimization on CRM signals; the funnel is built after 30 or more CRM events | [M] [08-leads, 2.6](08-leads.md) |
 | More than 90 installs a day per campaign | iOS 14+ campaign meeting Apple's privacy threshold for in-app event postbacks | [M] [09-app, 2.6](09-app.md) |
 | 9 days of spend and 10 attributed events in the past 9 days | Custom Event Optimization for apps (SDK only) | [M] [10-measurement, 2.4](10-measurement.md) |
+
+No page says that one of these is the rule for every campaign type. [04-bidding-budget, 2.8](04-bidding-budget.md) holds one statement of the thresholds and the step sizes, the [learning-phase statistics page](maths/learning-phase-stats.md) shows what each count buys statistically, and [reference/limits.md](reference/limits.md) lists every threshold, minimum and cap with its date [I].
 
 Budget multiples, which the platform gives per context: deep conversion campaign 10 × current CPA (or USD 200 with no CPA yet); shallow or high-funnel campaign 50 × CPA (or USD 100); install campaign 20 × CPA (or USD 200); app with an App Profile Page 20 × estimated cost per install; each ad group in a CBO campaign 5 × target CPA; lead generation 10 × expected cost per result per ad group; custom app events 10 × CPA when CPA is under USD 200; at least USD 30 a day for the ad group of a first e-commerce web campaign [M] (why: [01-system-model, 2.4](01-system-model.md), [03-campaign-structure, 2.4](03-campaign-structure.md), [04-bidding-budget, 2.5](04-bidding-budget.md), [08-leads, 2.1](08-leads.md)). For Smart+ the modules give no minimum conversions or budget; a vendor blog says 50 conversions a week and USD 20 a day [P] (why: [03-campaign-structure, 3](03-campaign-structure.md)). Our working rule where no figure is given is 50 conversions in 7 days, the same working number module 12 uses [I] (why: [12-playbooks, 2.6](12-playbooks.md)).
 
@@ -162,7 +166,7 @@ Sources: F22, F26, F27, F52, F53, F54, F55, F56, F57, F58
 | Niche targeting or creative experiments | Manual | [P] A vendor blog recommends Smart+ for broad reach and manual for these (why: [03-campaign-structure, 3](03-campaign-structure.md)) |
 | Unsure | Smart+ for the main campaign, manual only for a bounded job | [I] The platform reports that fully automated Smart+ campaigns had 2.3 × higher incremental ROAS than Smart+ with manual optimization (why: [04-bidding-budget, 2.6](04-bidding-budget.md)); this is the platform's own figure for its own comparison, not a promise |
 
-The modules contradict each other on two points here, and we chose as follows. On placement: [03-campaign-structure, 2.2](03-campaign-structure.md) says Smart+ does not allow manual placement selection, while [04-bidding-budget, 2.6](04-bidding-budget.md) describes Smart+ as having optional manual controls over placements; we follow module 03, the more specific page, and check the Manual Mode button in the account. On catalog: [03-campaign-structure, 2.3](03-campaign-structure.md) says "only Manual campaigns can turn on a catalog" in one place and describes Smart+ Catalog Ads with a Use catalog toggle in another; we treat Smart+ Catalog Ads as the current route and verify the toggle in the account [I].
+The modules contradict each other on two points here, and we chose as follows. On placement: [03-campaign-structure, 2.2](03-campaign-structure.md) says Smart+ does not allow manual placement selection, while [04-bidding-budget, 2.6](04-bidding-budget.md) describes Smart+ as having optional manual controls over placements; we follow module 03, the more specific page, and check the Manual Mode button in the account. On catalog: [03-campaign-structure, 2.3](03-campaign-structure.md) says that the older Website campaign setup page (April 2025) limits the catalog toggle to Manual campaigns, while the Amazon product set catalog ads page (March 2026) turns on Use catalog for a Smart+ catalog ad; we treat Smart+ Catalog Ads as the current route, because that page is the newer one, and verify the toggle in the account [I].
 
 Sources: F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79
 
@@ -228,7 +232,7 @@ Sources: F2, F4, F83, F118, F119, F120, F121, F122
 | Catalog and pixel sit in different Business Centers | Move them into one; share by partner access | [M] They must be owned by the same Business Center (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md)) |
 | Match rate below 90% | Fix before launch (content ID format, one catalog, parameters on every event) | [M] The pages say to keep it above 90% for Video Shopping Ads (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md)); for Smart+ Catalog no figure is given, so we use the same gate [I] |
 
-**Decision (shop):** **one catalog of 400 products, in the same Business Center as the pixel, content IDs sent by the integration, match rate above 90% for 7 days before launch; Smart+ Catalog Ads.** The 400 products are above 20, so the product-to-video mapping needs a manual check. Because the platform asks for cohesive selections (same range or complementary items), we use three product sets (kitchen, bedroom, living room) as three asset groups, each with its own videos ([07-catalog-commerce, 2.6](07-catalog-commerce.md), [03-campaign-structure, 2.2](03-campaign-structure.md)) [I]. Modules 07 and 12 contradict here: 12 lists "no target catalog match rate is stated" as unknown, while 07 gives 90% for Video Shopping Ads; we follow 07.
+**Decision (shop):** **one catalog of 400 products, in the same Business Center as the pixel, content IDs sent by the integration, match rate above 90% for 7 days before launch; Smart+ Catalog Ads.** The 400 products are above 20, so the product-to-video mapping needs a manual check. Because the platform asks for cohesive selections (same range or complementary items), we use three product sets (kitchen, bedroom, living room) as three asset groups, each with its own videos ([07-catalog-commerce, 2.6](07-catalog-commerce.md), [03-campaign-structure, 2.2](03-campaign-structure.md)) [I]. Modules 07 and 12 now agree: both give 90% for Video Shopping Ads only and state no target for other ad types ([12-playbooks, 5](12-playbooks.md)), so the same gate for Smart+ Catalog is ours.
 
 Sources: F79, F111, F123, F124, F125, F126, F127, F128, F129, F130, F131, F132
 
@@ -236,9 +240,9 @@ Sources: F79, F111, F123, F124, F125, F126, F127, F128, F129, F130, F131, F132
 
 | Condition | Choice | Why |
 |---|---|---|
-| Orders are similar in size, or the account is new | Conversion on Complete Payment with Cost Cap | [M] For conversion campaigns, set the bid equal to the target CPA; choosing Complete Payment for similar-size orders or new accounts is our rule [I] (why: [04-bidding-budget, 2.2](04-bidding-budget.md)) |
+| Orders are similar in size, or the account is new | Conversion on Complete Payment with Cost Cap | [M] For conversion campaigns, set the bid equal to the target CPA; choosing Complete Payment for similar-size orders or new accounts is our rule [I]. The pages of August and September 2026 call the setting Target Cost per Result, and by our reading it is the same setting [I] (why: [04-bidding-budget, 2.2](04-bidding-budget.md); the [bid strategy maths page](maths/bid-strategies.md) settles the names by page and date) |
 | Order sizes differ widely, and at least 20 attributed unique Complete Payment events with value and currency occurred in any 7 consecutive days | Value goal: Minimum ROAS or Highest Value | [M] (why: [04-bidding-budget, 2.3](04-bidding-budget.md)) |
-| You want to spend the full budget whatever the price | Lowest Cost (Maximum Delivery) | [M] Cost per result can rise as spend rises (why: [04-bidding-budget, 2.2](04-bidding-budget.md)) |
+| You want to spend the full budget whatever the price | Lowest Cost (Maximum Results on the 2026 strategy pages, Maximum Delivery on older pages and in the API; by our reading one no-bid setting [I]) | [M] Cost per result can rise as spend rises (why: [04-bidding-budget, 2.2](04-bidding-budget.md)) |
 | A ROAS floor is set above what the account achieves | Do not | [M] Delivery may stop (why: [04-bidding-budget, 2.3](04-bidding-budget.md)) |
 | No history for the cap | Start the cap at break-even and lower it in steps | [I] The platform says to lower the target gradually if a campaign scales without issue ([12-playbooks, 2.9](12-playbooks.md)); a first cap below the market price starves delivery ([04-bidding-budget, 2.2](04-bidding-budget.md)) |
 
@@ -271,7 +275,9 @@ Sources: F43, F49, F53, F54, F146, F147, F148, F149
 | Goal-based automatic budget increase | Turn it off at launch for a fixed monthly budget | [M] It is on by default for new and copied campaigns and adds 20% of the original per step, up to 10 times a day: 300 × (1 + 0.2 × 10) = 900 on a good day (why: [03-campaign-structure, 2.4](03-campaign-structure.md)); [I] our decision |
 | Dynamic daily budget | Accept it, but remember the daily cap | [M] A day can reach 125% (375 here) and a week cannot exceed 7 × the daily budget (why: [04-bidding-budget, 2.5](04-bidding-budget.md); [03-campaign-structure, 2.4](03-campaign-structure.md)) |
 | A hard monthly limit is needed | Budget Manager cap on the ad account | [M] It pauses all ads at the cap (why: [00-foundations, 2.9](00-foundations.md)); [I] cap 9,500, above the 9,150 that four weeks at 2,100 plus two days at 375 can reach |
-| Raising spend later | At most 40% a step in learning and 30% after, not more often than every two days | [M] (why: [01-system-model, 2.6](01-system-model.md)); follow [12, 2.9](12-playbooks.md) |
+| Raising spend later | At most 40% a step in learning and 30% after, not more often than every two days | [M] (why: [01-system-model, 2.6](01-system-model.md)); follow [12, 2.9](12-playbooks.md). Other pages say to make no change until a conversion campaign passes learning and to stay within 50% after it, and no page says which wins, so use the smaller figure [I] (why: [04-bidding-budget, 2.8](04-bidding-budget.md)) |
+
+Every budget minimum, cap and step in one list: [reference/limits.md](reference/limits.md). Where each budget setting sits and its default: [reference/settings.md](reference/settings.md), whose rows were sorted by a language model and none was seen on screen [I].
 
 Sources: F50, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161
 
@@ -309,7 +315,7 @@ Sources: F165, F166, F167, F168, F169
 | Catalog match rate | Above 90% | [M] The pages say to keep it above 90% for optimal Video Shopping Ads performance and give no duration (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md)) |
 | Attribution window | 7-day click and 1-day view, set before publishing because it locks afterwards | [M] The window cannot be changed once published (why: [10-measurement, 2.2](10-measurement.md)); [I] our values |
 | Reconciliation sheet | A daily table of store orders against Ads Manager purchases with the UTM tags on all URLs | [M] The two count by different rules (why: [10-measurement, 2.5](10-measurement.md), [11-diagnostics, 2.8](11-diagnostics.md)) |
-| Account | Verified Business Center if the spend threshold applies (the pages give no figure); payment method valid [I] (the cited pages do not address payment methods) | [M] (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md)) |
+| Account | Verified Business Center if the spend threshold applies (the pages give no figure: it varies by country or region and the notification states it); payment method valid [I] (the cited pages do not address payment methods) | [M] (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md)) |
 
 Sources: F102, F107, F128, F170, F171, F172, F173, F174, F175, F176, F177, F178, F179, F180, F181, F182
 
@@ -325,7 +331,7 @@ Sources: F102, F107, F128, F170, F171, F172, F173, F174, F175, F176, F177, F178,
 
 **API dates for GMV Max.** Only for a tool or script that calls TikTok's API [M] (F688 to F693): from 15 January 2027 campaign-level customized posts end for GMV Max, TikTok says to use shop-level customized posts instead and to leave `custom_anchor_video_list` unspecified when creating or updating campaigns (F688 to F691); from 28 February 2027 the legacy `/campaign/status/update/` endpoint no longer enables, disables or deletes GMV Max campaigns, TikTok says to use `/campaign/gmv_max/status/update/` instead (F692, F693). Nothing in Ads Manager is changed by these two dates as far as the page says [I]. A tool that does either should be changed before those dates [I].
 
-Worked example [I]: last period non-LIVE GMV 9,600 (120 orders × 80), ad cost 2,400. Recommended ROI = 9,600 ÷ 2,400 = 4.0; recommended budget = 2 × 9,600 ÷ 4.0 = 4,800 for the same period. Break-even ROI on the 45% margin is 1 ÷ 0.45 = 2.22 before Shop fees, which the modules do not give, so a target of 4.0 has headroom. At 120 orders in 30 days the shop has 4 orders a day, far below the 20 that ROI protection needs, so it would not be eligible.
+Worked example [I]: last period non-LIVE GMV 9,600 (120 orders × 80), ad cost 2,400. Recommended ROI = 9,600 ÷ 2,400 = 4.0; recommended budget = 2 × 9,600 ÷ 4.0 = 4,800 for the same period. Break-even ROI on the 45% margin is 1 ÷ 0.45 = 2.22 before Shop fees, which the modules do not give, so a target of 4.0 has headroom. At 120 orders in 30 days the shop has 4 orders a day, far below the 20 that ROI protection needs, so it would not be eligible. What the ROI and gross revenue figures count, and how daily ROI protection is worked out, are in [04-bidding-budget, 2.7](04-bidding-budget.md), [07-catalog-commerce, 2.9](07-catalog-commerce.md) and the [GMV Max and Smart+ maths page](maths/gmv-max-smart-plus.md).
 
 Sources: F83, F122, F183, F184, F185, F186, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F688, F689, F690, F691, F692, F693
 
@@ -341,7 +347,7 @@ Tree L has ten nodes, L1 to L10. The worked business is the cleaning company: re
 |---|---|---|
 | You will use automatic messages or auto lead capture | Verify the TikTok account as a Verified Business Account | [M] Verification unlocks those features (F198, F201) and is optional for the account itself (F199). Auto lead capture is offered only to accounts registered in Indonesia, Singapore, Malaysia, Philippines, Thailand or Vietnam (F203) (why: [08-leads, 2.2](08-leads.md)) |
 | You will use an Instant Form only | The pages do not say that verification is needed to run one | [M] In the material reviewed, the pages do not say that an Instant Form campaign requires business verification (why: [08-leads, 2.2 and 5](08-leads.md)) |
-| Spend may pass the Business Center or ad account threshold | Verify the Business Center before launch so a mid-month stop cannot happen | [M] Verification becomes mandatory at a threshold set per market, and the amount is not stated (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md)); [I] our precaution |
+| Spend may pass the Business Center or ad account threshold | Verify the Business Center before launch so a mid-month stop cannot happen | [M] Verification becomes mandatory at a threshold that varies by country or region and is stated in the notification, and no amount is given (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md)); [I] our precaution |
 | A salesperson needs the leads | Give them the CRM, not a TikTok role | [M] Only Admin members can download lead data; Analyst cannot create lead ads (why: [08-leads, 2.2](08-leads.md)) |
 | Privacy policy | A link is required on every lead ad | [M] (why: [08-leads, 2.3](08-leads.md)) |
 
@@ -424,7 +430,7 @@ Sources: F51, F63, F266, F267, F268, F269, F270
 | Condition | Choice | Why |
 |---|---|---|
 | Daily budget | At least 10 × expected cost per result per ad group | [M] The pages set at least 10 × the expected cost per result, per ad group for lead generation, and at least 10 × average daily CPA in the optimization-goal page; the figures are ours [I]: 10 × 30 = USD 300 needed; we have USD 150, which is 5 × (why: [08-leads, 2.1 and 2.7](08-leads.md)) |
-| Cost Cap | Based on the last 7 days of data | [M] (why: [08-leads, 2.7](08-leads.md)); with no data we start at 1.5 × target = USD 45, well under the USD 72 break-even [I] |
+| Cost Cap (by our reading the older name of Target Cost per Result [I]; see [04-bidding-budget, 2.2](04-bidding-budget.md)) | Based on the last 7 days of data | [M] (why: [08-leads, 2.7](08-leads.md)); with no data we start at 1.5 × target = USD 45, well under the USD 72 break-even [I] |
 | Raising budget later | 30% a step after learning, every two days | [M] Another lead page allows 50% a day; we follow the stricter figure (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md)) |
 | New creatives | Add 2 to 5; never more than 10 at once | [M] (why: [08-leads, 2.7](08-leads.md)) |
 
@@ -484,7 +490,7 @@ Sources: F89, F294, F295, F296, F297, F298, F299, F300, F301, F302, F303, F304
 | Android | Smart+ App: automatic placement (TikTok, Lemon8, TikTok Ad Network where available); bid strategies Target Cost per Result and Maximum Results | [M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md)) |
 | iOS 14.5+ users | A dedicated iOS campaign: App Install or Catalog Sales objective, the dedicated toggle at ad group level, an MMP that supports SKAdNetwork, a verified app | [M] (why: [09-app, 2.7](09-app.md)) |
 | iOS and eligible for real-time reporting | Smart+ App is recommended | [M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md)) |
-| Limits | Each iOS app: 15 active dedicated campaigns, 5 ad groups per campaign, 72 hours before a freed slot can be reused | [M] (why: [09-app, 2.7](09-app.md)) |
+| Limits | Each iOS app: 15 active dedicated campaigns, 5 ad groups per campaign, 72 hours before a freed slot can be reused; another page says 30 in total (15 for the TikTok placement, 15 for the TikTok Ad Network) and no page says which applies, so plan on 15 and 5 | [M] [I] (why: [09-app, 2.7](09-app.md)) |
 | One campaign for both systems | Do not: one ad tracks one app, so data are lost | [M] (why: [09-app, 2.1](09-app.md)) |
 
 **Decision (app):** **two campaigns, Android Smart+ App and one iOS dedicated campaign, each with one ad group to start.** One ad group per campaign leaves room under the limit of 5 ad groups per campaign (F313); SKAN conversions are modeled only at ad group and ad level (F319) [M] ([09-app, 2.6](09-app.md)).
@@ -533,7 +539,7 @@ Sources: F333, F334, F335, F336, F337, F338
 |---|---|---|
 | Budget split | Start at install share, 60% to iOS (300) and 40% to Android (200); review by marginal return in 2.6 | [I] |
 | Group count | One ad group each; no CBO with one ad group | [M] CBO does not work with one active ad group (why: [04-bidding-budget, 2.5](04-bidding-budget.md)) |
-| SKAN changes | After moving to SKAN 4.0, keep the budget steady for a week; limit changes in the first 7 days | [M] (why: [09-app, 2.6](09-app.md)) |
+| SKAN changes | After moving to SKAN 4.0, keep the budget steady for a week; limit changes in the first 7 days | [M] (why: [09-app, 2.6](09-app.md)). Another page says no adjustments for 72 hours after launch and after each change, then 72 hours more before judging; the pages differ, so wait 7 days when unsure [I] (why: [09-app, 2.6](09-app.md)) |
 
 Sources: F339, F340, F341
 
@@ -663,14 +669,14 @@ Sources: F126, F157, F408, F409, F410, F411, F412
 
 Sources: F160, F161, F413
 
-**Budget protection and automatic increases** ([03-campaign-structure, 2.4](03-campaign-structure.md)).
+**Budget protection and automatic increases** ([03-campaign-structure, 2.4](03-campaign-structure.md); the pacing sums are on the [auction and pacing maths page](maths/auction-pacing.md)).
 
 | Feature | What the platform says | Decision |
 |---|---|---|
 | Dynamic daily budget | A day can reach 125% (50 becomes 62.50); a week cannot exceed 7 × the daily budget [M] (why: [04-bidding-budget, 2.5](04-bidding-budget.md); [03-campaign-structure, 2.4](03-campaign-structure.md)) | Accept it; judge spend per week |
 | Goal-based budget increase | Needs Target Cost per Result or Target ROAS bidding; both conditions (cost within target, 90% of budget spent) must hold; adds 20% of the original budget per step, up to 10 steps a day; on by default for new and copied campaigns under CBO or at ad group level [M] (why: [03-campaign-structure, 2.4](03-campaign-structure.md)) | Off for Shop and Leads (fixed monthly budgets); off for the app for 30 days, then test on Android: 200 × (1 + 0.2 × 10) = 600 on a very good day [I] |
 | Safe Budget Increase | Optional, for Maximum Results; extra budget is used only when results stay within a target; not every account has it [M] (why: [03-campaign-structure, 2.4](03-campaign-structure.md)) | Not used |
-| Smart+ Bid Protection | Credit when actual cost passes 1.2 × the bid; conditions about budget cuts and changes; wording of its window differs between pages [M] (why: [03-campaign-structure, 2.4](03-campaign-structure.md)) | Read the conditions in the account; do not design around it. Thresholds if present: shop 1.2 × 36 = 43.2; leads 1.2 × 45 = 54; Android app 1.2 × 18 = 21.6 [I] |
+| Smart+ Bid Protection | Credit when actual cost passes 1.2 × the bid; the campaign needs a minimum number of conversions a day (5 in the ad group for Sales and app installs, 2 for lead generation); budget cuts and some bid edits void a day, and the number of bid changes that does so differs by programme; wording of its window differs between pages [M] (why: [03-campaign-structure, 2.4](03-campaign-structure.md), [00-foundations, 2.5](00-foundations.md); the [GMV Max and Smart+ maths page](maths/gmv-max-smart-plus.md) compares the programmes) | Read the conditions in the account; do not design around it. Thresholds if present: shop 1.2 × 36 = 43.2; leads 1.2 × 45 = 54; Android app 1.2 × 18 = 21.6 [I] |
 
 Sources: F151, F152, F153, F154, F155, F156, F414, F415, F416, F417, F418, F419, F420, F421, F422, F423, F424, F425, F426
 
@@ -686,7 +692,7 @@ Sources: F151, F152, F153, F154, F155, F156, F414, F415, F416, F417, F418, F419,
 
 Sources: F82, F151, F427, F428, F429, F430, F431, F432, F433, F434, F435, F436
 
-**Account limits.** The base quota of active Smart+ campaigns and of active ad groups follows the highest monthly spend in the past 12 months: under USD 1,500, 50; USD 1,500 to under USD 150,000, 200; USD 150,000 or more, 1,000; a notice appears at 80% [M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md), [00-foundations, 2.9](00-foundations.md)). A new account has no spend history and so starts in the lowest tier, and every business here would be in the second tier after its first month [I]. Our projects use two to five active ad groups, far below either quota. Other limits: 15 dedicated iOS campaigns per app, 5 ad groups each [M] (why: [09-app, 2.7](09-app.md)); TikTok recommends 3 to 5 active ad groups per account [M] (why: [01-system-model, 2.6](01-system-model.md)).
+**Account limits.** The base quota of active Smart+ campaigns and of active ad groups follows the highest monthly spend in the past 12 months: under USD 1,500, 50; USD 1,500 to under USD 150,000, 200; USD 150,000 or more, 1,000; a notice appears at 80% [M] (why: [03-campaign-structure, 2.2](03-campaign-structure.md), [00-foundations, 2.9](00-foundations.md)). A new account has no spend history and so starts in the lowest tier, and every business here would be in the second tier after its first month [I]. Our projects use two to five active ad groups, far below either quota. Other limits: 15 dedicated iOS campaigns per app, 5 ad groups each, though another page says 30 in total (A2) [M] (why: [09-app, 2.7](09-app.md)); TikTok recommends 3 to 5 active ad groups per account [M] (why: [01-system-model, 2.6](01-system-model.md)).
 
 Sources: F148, F313, F397, F437, F438, F439, F440, F441
 
@@ -821,7 +827,7 @@ Sources: F160, F164, F493, F494
 
 #### Phase 8: Validate incrementality
 - **Entry:** stable spend for at least 4 weeks; reconciliation clean.
-- **Steps:** attribution only credits touches the platform sees, so ask what would have happened anyway. The platform's tools: a split test compares two ways of running ads against each other on non-overlapping audiences (settings: at least 7 days, power of at least 80%, results at 90% confidence [M], [06, 2.10](06-creative.md)); it tells you which setup is better, not whether ads beat no ads. A Conversion Lift Study compares exposed people with a holdout (our definition [I]); the platform says eligibility needs a minimum ad spend that depends on objectives and study scope, gives no figure, and advises starting with a single cell [M] (why: [04, 2.10](04-bidding-budget.md), [10, 5](10-measurement.md)); asking your account manager is our suggestion, since the pages name that route only for Brand Lift [I]. A post-purchase survey (shop sales only) gives the customer's own answer (why: [M], [10, 2.9](10-measurement.md)). For leads and apps, where no lift tool is documented here, use an intake question or an organic-baseline comparison and call it a weak signal [I].
+- **Steps:** attribution only credits touches the platform sees, so ask what would have happened anyway. The platform's tools: a split test compares two ways of running ads against each other on non-overlapping audiences. The Ads Manager toggle, set when you create a campaign, compares two ad groups (at least 7 days and at most 60, estimated power of at least 80%, results at 90% confidence [M], [06, 2.10](06-creative.md)); the campaign-level flow in Experiment Manager (Alpha) compares two campaigns entered by their Campaign IDs, and its page says only that the estimated power must be sufficient, with no figure [M], [10, 2.7](10-measurement.md); the pages do not say whether it is the same as the Custom option [I]. The [split-test and lift-study statistics page](maths/lift-tests.md) sets out the sums. A split test tells you which setup is better, not whether ads beat no ads. A Conversion Lift Study compares exposed people with a holdout (our definition [I]); the platform says eligibility needs a minimum ad spend that depends on objectives and study scope, gives no figure, and advises starting with a single cell [M] (why: [04, 2.10](04-bidding-budget.md), [10, 5](10-measurement.md)); asking your account manager is our suggestion, since the pages name that route only for Brand Lift [I]. A post-purchase survey (shop sales only) gives the customer's own answer (why: [M], [10, 2.9](10-measurement.md)). For leads and apps, where no lift tool is documented here, use an intake question or an organic-baseline comparison and call it a weak signal [I]. A media mix model works on totals over time instead; TikTok offers data for one on request, and [TikTok data for media mix models](maths/mmm-data.md) says what the request offers and what the pages leave unstated (why: [10-measurement, 2.1](10-measurement.md), [24-reporting-brand-measurement, 2.7](24-reporting-brand-measurement.md)).
 - **Exit:** one written number (for example "80% of attributed purchases are extra") and a decision that follows from it.
 - **Usual mistake:** running an underpowered test and treating a gap that is probably noise as a result.
 
@@ -868,13 +874,13 @@ Run the checklist in [12, 2.7](12-playbooks.md) first (saved custom report, last
 - **Decompose the movement.** CPA = (CPM / 1,000) / (CTR x CVR); rank the three changes by size and act on the largest (why: [11, 2.1](11-diagnostics.md) [I]).
 - **Marginal cost** after any budget step: extra spend / extra results. Compare with break-even (why: [I], [2.7](#27-the-project-in-phases), Phase 7).
 - **Funnel table for leads**: leads, qualified, contracts, from the CRM, not only the platform (why: [08, 2.6](08-leads.md)).
-- **Mature cohorts for iOS**: read installs from at least 4 days ago, because the first SKAN postback matures on day 4 and the second on day 14 (why: [M], [10, 2.6](10-measurement.md)).
+- **Mature cohorts for iOS**: read installs from at least 4 days ago, because the first SKAN postback matures on day 4 and the second on day 14, and a conversion can still arrive up to 72 hours late (why: [M], [10, 2.6](10-measurement.md)).
 - **Open incidents and decisions**: close or carry forward each one.
 
 Sources: F522, F523, F524, F525
 
 #### Monthly: reconcile, audit, check changes
-1. **Reconcile** platform results with the store (orders), CRM (leads and contracts) or measurement partner (installs and trials) for the same dates, time zone and attribution window. Differences have structural causes: dating by click or impression time against event time, different windows, last-click models in measurement partners (why: [M], [10, 2.5 and 2.10](10-measurement.md)). Write the gap as a ratio and track it; investigate when it moves by more than 10 percentage points month on month [I].
+1. **Reconcile** platform results with the store (orders), CRM (leads and contracts) or measurement partner (installs and trials) for the same dates, time zone and attribution window. Differences have structural causes: dating by click or impression time against event time, different windows, last-click models in measurement partners, and conversions that TikTok models when it cannot see them (why: [M], [10, 2.5 and 2.10](10-measurement.md); the [attribution maths page](maths/attribution.md) works a bridge from store orders to reported conversions). Write the gap as a ratio and track it; investigate when it moves by more than 10 percentage points month on month [I].
 2. **Creative audit**: age, spend share and cost per result for each creative; keep a pipeline of at least the next 4 to 6 assets ready (our own working size [I]; the platform's Account Optimization recommendations, which not every account gets, give as one example at least 12 videos a month in Smart+ or GMV Max campaigns [M], [00, 2.12](00-foundations.md)).
 3. **Account health**: status, active ad group count against the quota [M], [00, 2.3](00-foundations.md), roles, and the expiry dates of verification documents, cards and Spark authorizations (these checks are our own list [I]), and feed freshness (a feed not updated in 7 days raises an issue [M], [11, 2.5](11-diagnostics.md)).
 4. **Policy and product changes**: read [15-sources-changelog](15-sources-changelog.md) and the Help Center notices; write down any change that touches a setting you use.
@@ -1014,7 +1020,7 @@ Sources: F254, F255, F262, F263, F558
 
 **7. App measurement gaps on iOS.**
 - Symptom: iOS trials near zero or erratic for days; many installs with no conversion value.
-- First check: how many days since the install week (the first postback starts to appear on day 3 and matures on day 4; the second starts day 9 and matures day 14) [M] (why: [10, 2.6](10-measurement.md)); the "SKAN Privacy Withhelds" metric; installs per day for the dedicated campaign.
+- First check: how many days since the install week (the first postback starts to appear on day 3 and matures on day 4; the second starts day 9 and matures day 14; a conversion can also be delayed by up to 72 hours, and TikTok advises waiting 72 hours after launch and after each adjustment) [M] (why: [10, 2.6](10-measurement.md)); the "SKAN Privacy Withhelds" metric; installs per day for the dedicated campaign.
 - Causes: reading data too early; fewer than 90 installs a day, so Apple withholds the conversion value; a schema not ready for SKAN 4.0; a pause that froze the source identifier; the first week after the move to SKAN 4.0 (4 to 5 days of volatility, no budget changes for a week) [M] (why: [09, 2.6 and 2.7](09-app.md), [10, 2.6](10-measurement.md)).
 - Action: wait for maturity; add budget so installs reach 90 a day; confirm the schema with the measurement partner.
 - Prevention: size the budget as installs a day (at USD 3 per install, 90 installs need USD 270 a day [I]); read mature cohorts only.
@@ -1058,7 +1064,7 @@ Sources: F519, F521, F574, F575, F576, F577, F578, F579, F580, F581, F582, F583,
 - Symptom: a notice with a countdown, or a rejected verification, with campaigns at risk of pausing.
 - First check: Account Setup, Basic Information, Account Status, for the stated reason.
 - Causes: wrong document type; the legal name or number not matching the profile exactly; a document already linked to another account; two identical submissions; a document valid for fewer than 30 days from upload [M] (why: [25, 2.7](25-admin-billing.md)).
-- Action: submit one matching document; review takes 1 to 5 business days, so act on the first day of the countdown [M]; finishing before the deadline keeps campaigns running (why: [M], [25, 2.7](25-admin-billing.md)).
+- Action: submit one matching document; review takes 1 to 5 business days on one page and up to two business days on another, so plan for up to 5 and act on the first day of the countdown [M] [I]; finishing before the deadline keeps campaigns running (why: [M], [25, 2.7](25-admin-billing.md)).
 - Prevention: prepare documents in Phase 2; the spend threshold is not stated, so treat it as possible from the first day [I].
 - Link: [25, 2.7](25-admin-billing.md), [00, 2.2](00-foundations.md).
 
@@ -1216,7 +1222,7 @@ Sources: F222, F223, F228, F277, F388, F630, F631
 **27. A split test cannot be read.**
 - Symptom: no winner, or a winner that disappears.
 - First check: the testing-power estimate; whether anyone edited a campaign mid-run; whether both sides used the same attribution window.
-- Causes: low power (the pages give no minimum count; the tool wants at least 80% [M]); edits during the run; unequal windows or budgets (why: [10, 2.7](10-measurement.md), [06, 2.10](06-creative.md)).
+- Causes: low power (the pages give no minimum count; the ad-group tool wants at least 80%, and the campaign-level Experiment Manager page gives no figure [M]); edits during the run; unequal windows or budgets (why: [10, 2.7](10-measurement.md), [06, 2.10](06-creative.md)).
 - Action: do not declare a winner; extend or rerun with more budget.
 - Prevention: check power before starting.
 - Link: [10, 2.7](10-measurement.md).
@@ -1386,7 +1392,7 @@ Thirty rules, one line each, ordered by how much money they usually save (the or
 
 1. **Test tracking end to end before spending, and count test orders.** Weak or wrong signals make optimisation worse (why: [M], [02, 2.1](02-signals.md); the 10-order count test is [I], [2.7](#27-the-project-in-phases) test A5).
 2. **Give the browser copy and the server copy of an event the same event ID.** Otherwise one sale is counted twice (why: [M], [02, 2.7](02-signals.md)).
-3. **After learning, raise a budget by 30% or less per step, at most every two days; during learning 40% or less.** For Shop product ads with Highest Gross Revenue one page says 30% at most once a day (F639), and another says to change budget or bid by no more than 20%, at most once every two days, after the first three days (F641) [M]. Bigger steps can send the ad group back to learning; where pages differ (30% against 50%) taking the stricter is our choice [I] (why: [M], [04, 2.8](04-bidding-budget.md), [01, 2.6](01-system-model.md)).
+3. **After learning, raise a budget by 30% or less per step, at most every two days; during learning 40% or less.** For Shop product ads with Highest Gross Revenue one page says 30% at most once a day (F639), and another says to change budget or bid by no more than 20%, at most once every two days, after the first three days (F641) [M]. Bigger steps can send the ad group back to learning; where pages differ (40% in learning against no change until learning is passed, 30% against 50% after it) taking the stricter is our choice [I] (why: [M], [04, 2.8](04-bidding-budget.md), [01, 2.6](01-system-model.md)).
 4. **Make no edit to bid, audience, creative or budget in the first 7 days, and do not pause.** Edits and pauses can restart learning (why: [M], [01, 2.6](01-system-model.md), [12, 2.6](12-playbooks.md)).
 5. **Never pause a value-based campaign for more than 24 hours; treat 24 hours as the limit for all campaigns.** The pages say a pause over 24 hours sends a value-based campaign back to learning when it restarts, and may send a gross-revenue campaign back; the limit for all other campaigns is our precaution (why: [M] for those two, [I] for the rest, [12, 2.2 and 2.6](12-playbooks.md)).
 6. **Fund the daily budget by the multiple the platform gives for your campaign type, and at least 5 times the target cost per result for each ad group in a campaign-budget (CBO) campaign.** Examples: 10 times the current cost per result for a deep-conversion campaign; 10 times the expected cost per result per ad group for lead generation; 10 times the usual cost per result for app custom events when it is under USD 200. Where no multiple is given, 10 times is our working rule [I]. Fewer results a day leaves the system too little to learn from (why: [M], [01, 2.4](01-system-model.md), [04, 2.5](04-bidding-budget.md), [08, 2.1](08-leads.md)).
@@ -1404,12 +1410,12 @@ Thirty rules, one line each, ordered by how much money they usually save (the or
 18. **Keep all products in one catalog per pixel.** Several catalogs on one pixel lower each match rate (why: [M], [07, 2.4](07-catalog-commerce.md)).
 19. **Do not change the CRM optimisation start stage unless that stage has more than 50 events in 14 days.** The setting is account-wide (why: [M], [08, 2.6](08-leads.md)).
 20. **After any form change, send a test lead and check it reaches the CRM.** Each form has its own page ID and CRM connection (why: [M], [12, 2.4](12-playbooks.md)).
-21. **Read iOS results only from mature cohorts and never pause a dedicated campaign because data is late.** The first postback matures on day 4, the second on day 14 (why: [M], [10, 2.6](10-measurement.md)).
+21. **Read iOS results only from mature cohorts and never pause a dedicated campaign because data is late.** The first postback matures on day 4, the second on day 14, and a conversion can be delayed by up to 72 hours on top, so TikTok advises waiting 72 hours after launch and after each adjustment (why: [M], [10, 2.6](10-measurement.md)).
 22. **Size an iOS dedicated campaign at 90 or more installs a day.** The platform's recommended daily target is 90 or more per iOS 14+ campaign and its SKAN privacy threshold is stated as more than 90, so aim a little above; too few installs lead Apple to withhold some conversion values (why: [M], [09, 2.6](09-app.md)).
 23. **Add a new creative about once a week or when fatigue shows, add 2 to 5 videos when you raise the budget or see fatigue, and keep at least 6 assets in Smart+ Web.** Fatigue lifts cost before you notice (why: [M], [12, 2.8](12-playbooks.md)).
 24. **Request a Spark authorization longer than the flight, and calendar its end.** An authorization that ends before the ad does stops the ad (why: [M], [06, 2.3](06-creative.md)).
 25. **Keep Spark and non-Spark ads in separate Smart+ Web campaigns.** They cannot be mixed in one (why: [M], [12, 2.2](12-playbooks.md)).
-26. **Split-test one variable, at least 7 days, power of at least 80%, and no edits mid-run.** Otherwise the result is noise (why: [M], [06, 2.10](06-creative.md), [10, 2.7](10-measurement.md)).
+26. **Split-test one variable, at least 7 days, power of at least 80% (the ad-group tool; the campaign-level Experiment Manager page gives no figure), and no edits mid-run.** Otherwise the result is noise (why: [M], [06, 2.10](06-creative.md), [10, 2.7](10-measurement.md)).
 27. **Judge GMV Max by its ROI target and never against Video or Product Shopping Ads.** It counts organic orders too (why: [M], [12, 2.3](12-playbooks.md)).
 28. **Plan peaks 4 weeks ahead and keep steps near 30% even though a schedule may go to 8 times.** Large planned jumps can still trigger learning (why: [M] and [I], [04, 2.8](04-bidding-budget.md)).
 29. **Decompose a cost change into CPM, CTR and CVR before acting.** Each term points to a different cause (why: [I], [11, 2.1](11-diagnostics.md)).
@@ -1427,7 +1433,7 @@ These rows come from practitioners and vendors quoted in modules 03, 04, 10, 12 
 | Vendor blog, 16 Jan 2026 [P] ([03, 3](03-campaign-structure.md)) | Campaigns under USD 100 a day often struggle to collect data | Opinion | For daily budgets the platform requires more than USD 50 for a campaign and USD 20 for an ad group (F681, F150); its best-practice page gives USD 100 or 200 as the minimum when there is no cost history, depending on the optimization (F44, F46) [M]; our cleaning project (USD 150 a day) is in this grey zone and accepted limited learning [I] |
 | Agency blog AGrowth, undated [P] ([04, 3](04-bidding-budget.md)) | Concentrate a USD 500 budget in 2 or 3 ad groups, not 10 | Opinion | Same direction as the platform's advice to consolidate and its 5-times figure per ad group |
 | Agency blogs, 2026 [P] ([04, 3](04-bidding-budget.md)) | Raise budgets in 20 to 30% steps, once per 48 hours | Opinion | Inside the platform's 40% and 30% limits; used in all three projects |
-| AGrowth, undated [P] ([04, 3](04-bidding-budget.md)) | Do not raise a budget while an ad group is learning | Opinion | Conflicts with the platform's 40% allowance; we follow the platform but raise only after exit in all three projects as a cautious choice [I] |
+| AGrowth, undated [P] ([04, 3](04-bidding-budget.md)) | Do not raise a budget while an ad group is learning | Opinion | Partly contradicted by the platform's 40% allowance in learning (About Budget, July 2026), though another page says to make no change in a conversion campaign until it passes learning; we raise only after exit in all three projects as a cautious choice [I] |
 | Agency blog, Mar 2026 [P] ([04, 3](04-bidding-budget.md)) | Set a cost cap 20 to 30% above target | No data | Contradicts the platform's "bid equals target"; we follow the platform (rule 12) |
 | AGrowth, undated [P] ([04, 3](04-bidding-budget.md)) | Account instability, not creative or bid, caused 35% of learning-limited cases audited | Agency audits, sample not given | Not covered by the platform; we treat it as a reason to check structure first [I] |
 | Pattern blog, Nov 2026 [P] ([12, 3](12-playbooks.md)) | GMV Max reporting counts every order of an advertised product, including organic and affiliate | TikTok Shop, US | Same as the platform rule (incident 23, rule 27) |
@@ -1467,10 +1473,10 @@ Each line is something the trees and projects had to decide without the platform
 
 - **Minimum conversions for Smart+ Web.** The platform gives none; we used about 50 in 7 days (the general learning figure) [I].
 - **First-review window for GMV Max.** Not stated; we used the general learning guidance [I].
-- **Business verification spend threshold.** Not stated; we assume it can apply from day one and prepare documents early [I].
+- **Business verification spend threshold.** No figure; the About business verification page says it varies by country or region and is stated in the notification you receive, so we assume it can apply from day one and prepare documents early [I].
 - **Conversion Lift Study minimum spend and app or lead support.** Eligibility needs a minimum ad spend not published, and the modules do not show lift tools for lead or app campaigns; we ask the account manager and use a weak fallback (intake question, organic baseline) labelled weak [I].
-- **Split-test sample size.** Only "power must be sufficient" (the tool wants 80%); we do not run tests whose arms have fewer than about 50 conversions in the window [I].
-- **Budget step after learning.** 30% on one page, 50% on another; we use 30% [I].
+- **Split-test sample size.** Only "power must be sufficient" (the ad-group tool wants 80%; the campaign-level Experiment Manager page gives no figure); we do not run tests whose arms have fewer than about 50 conversions in the window [I].
+- **Budget step after learning.** 30% on one page, 50% on another, and a third says no change until learning is passed ([04-bidding-budget, 2.8](04-bidding-budget.md)); we use 30% [I].
 - **Whether missed events are backfilled after a tracking break.** Not stated; we assume not [I].
 - **What a small budget or bid edit does.** The platform says only "significant"; we use step limits [I].
 - **What counts as a safe reconciliation gap.** Not published; we investigate when the platform-to-store ratio moves more than 10 percentage points in a month [I].
@@ -1505,7 +1511,7 @@ Each line is something the trees and projects had to decide without the platform
 6. Stage 4 (customers) had about 8 events in 14 days against the more-than-50 guidance, and the setting applies to the whole account ([08, 2.6](08-leads.md)).
 7. The creator extends or reissues the authorization. Prevention: request 60 days or more, or 365, and calendar the end date ([06, 2.3](06-creative.md)).
 8. 36 x 0.88 = USD 31.68 on the platform's cost per purchase.
-9. SKAN postbacks arrive late: the first starts on day 3 and matures on day 4, the second matures on day 14 ([10, 2.6](10-measurement.md)).
+9. SKAN postbacks arrive late: the first starts on day 3 and matures on day 4, the second matures on day 14, and a conversion can be delayed by up to 72 hours more ([10, 2.6](10-measurement.md)).
 10. Power: 26 paid users per arm are far below the roughly 50 conversions the delivery figure suggests, so a gap would probably be noise ([06, 2.10](06-creative.md)).
 
 </details>
@@ -1532,6 +1538,9 @@ Each line is something the trees and projects had to decide without the platform
 - [23 Creators and branded content](23-creators-branded-content.md): creator posts, disclosure.
 - [24 Reporting and brand measurement](24-reporting-brand-measurement.md): custom reports and scheduled reports for the weekly sheet.
 - [25 Admin and billing](25-admin-billing.md): payment, verification, suspension and appeals.
+- [reference/limits.md](reference/limits.md) and [reference/settings.md](reference/settings.md): every threshold, minimum and cap with its date, and where a setting sits with its default.
+- [maths](maths/README.md): the sums behind the tests, the learning thresholds, the bid strategies, pacing, attribution, GMV Max and Smart+, and the media mix data request.
+- [Task index](task-index.md): which module answers which task.
 
 ## 8. Changelog
 

@@ -84,10 +84,12 @@ nodes:
         section: "2.6"
       - module: "03-campaign-structure"
         section: "2.2"
+      - module: "12-playbooks"
+        section: "5"
     text: |-
       [table 1]
 
-      **Decision (shop):** **one catalog of 400 products, in the same Business Center as the pixel, content IDs sent by the integration, match rate above 90% for 7 days before launch; Smart+ Catalog Ads.** The 400 products are above 20, so the product-to-video mapping needs a manual check. Because the platform asks for cohesive selections (same range or complementary items), we use three product sets (kitchen, bedroom, living room) as three asset groups, each with its own videos ([07-catalog-commerce, 2.6](07-catalog-commerce.md), [03-campaign-structure, 2.2](03-campaign-structure.md)) [I]. Modules 07 and 12 contradict here: 12 lists "no target catalog match rate is stated" as unknown, while 07 gives 90% for Video Shopping Ads; we follow 07.
+      **Decision (shop):** **one catalog of 400 products, in the same Business Center as the pixel, content IDs sent by the integration, match rate above 90% for 7 days before launch; Smart+ Catalog Ads.** The 400 products are above 20, so the product-to-video mapping needs a manual check. Because the platform asks for cohesive selections (same range or complementary items), we use three product sets (kitchen, bedroom, living room) as three asset groups, each with its own videos ([07-catalog-commerce, 2.6](07-catalog-commerce.md), [03-campaign-structure, 2.2](03-campaign-structure.md)) [I]. Modules 07 and 12 now agree: both give 90% for Video Shopping Ads only and state no target for other ad types ([12-playbooks, 5](12-playbooks.md)), so the same gate for Smart+ Catalog is ours.
     tables:
       - columns: ["Condition", "Choice", "Why"]
         rows:
@@ -119,9 +121,9 @@ nodes:
     tables:
       - columns: ["Condition", "Choice", "Why"]
         rows:
-          - ["Orders are similar in size, or the account is new", "Conversion on Complete Payment with Cost Cap", "[M] For conversion campaigns, set the bid equal to the target CPA; choosing Complete Payment for similar-size orders or new accounts is our rule [I] (why: [04-bidding-budget, 2.2](04-bidding-budget.md))"]
+          - ["Orders are similar in size, or the account is new", "Conversion on Complete Payment with Cost Cap", "[M] For conversion campaigns, set the bid equal to the target CPA; choosing Complete Payment for similar-size orders or new accounts is our rule [I]. The pages of August and September 2026 call the setting Target Cost per Result, and by our reading it is the same setting [I] (why: [04-bidding-budget, 2.2](04-bidding-budget.md); the [bid strategy maths page](maths/bid-strategies.md) settles the names by page and date)"]
           - ["Order sizes differ widely, and at least 20 attributed unique Complete Payment events with value and currency occurred in any 7 consecutive days", "Value goal: Minimum ROAS or Highest Value", "[M] (why: [04-bidding-budget, 2.3](04-bidding-budget.md))"]
-          - ["You want to spend the full budget whatever the price", "Lowest Cost (Maximum Delivery)", "[M] Cost per result can rise as spend rises (why: [04-bidding-budget, 2.2](04-bidding-budget.md))"]
+          - ["You want to spend the full budget whatever the price", "Lowest Cost (Maximum Results on the 2026 strategy pages, Maximum Delivery on older pages and in the API; by our reading one no-bid setting [I])", "[M] Cost per result can rise as spend rises (why: [04-bidding-budget, 2.2](04-bidding-budget.md))"]
           - ["A ROAS floor is set above what the account achieves", "Do not", "[M] Delivery may stop (why: [04-bidding-budget, 2.3](04-bidding-budget.md))"]
           - ["No history for the cap", "Start the cap at break-even and lower it in steps", "[I] The platform says to lower the target gradually if a campaign scales without issue ([12-playbooks, 2.9](12-playbooks.md)); a first cap below the market price starves delivery ([04-bidding-budget, 2.2](04-bidding-budget.md))"]
     sources: "F34, F43, F133, F134, F135, F136, F137, F138, F139, F140"
@@ -187,7 +189,12 @@ nodes:
         section: "2.6"
       - module: "12-playbooks"
         section: "2.9"
-    text: "[table 1]"
+      - module: "04-bidding-budget"
+        section: "2.8"
+    text: |-
+      [table 1]
+
+      Every budget minimum, cap and step in one list: [reference/limits.md](reference/limits.md). Where each budget setting sits and its default: [reference/settings.md](reference/settings.md), whose rows were sorted by a language model and none was seen on screen [I].
     tables:
       - columns: ["Condition", "Choice", "Why"]
         rows:
@@ -195,7 +202,7 @@ nodes:
           - ["Goal-based automatic budget increase", "Turn it off at launch for a fixed monthly budget", "[M] It is on by default for new and copied campaigns and adds 20% of the original per step, up to 10 times a day: 300 × (1 + 0.2 × 10) = 900 on a good day (why: [03-campaign-structure, 2.4](03-campaign-structure.md)); [I] our decision"]
           - ["Dynamic daily budget", "Accept it, but remember the daily cap", "[M] A day can reach 125% (375 here) and a week cannot exceed 7 × the daily budget (why: [04-bidding-budget, 2.5](04-bidding-budget.md); [03-campaign-structure, 2.4](03-campaign-structure.md))"]
           - ["A hard monthly limit is needed", "Budget Manager cap on the ad account", "[M] It pauses all ads at the cap (why: [00-foundations, 2.9](00-foundations.md)); [I] cap 9,500, above the 9,150 that four weeks at 2,100 plus two days at 375 can reach"]
-          - ["Raising spend later", "At most 40% a step in learning and 30% after, not more often than every two days", "[M] (why: [01-system-model, 2.6](01-system-model.md)); follow [12, 2.9](12-playbooks.md)"]
+          - ["Raising spend later", "At most 40% a step in learning and 30% after, not more often than every two days", "[M] (why: [01-system-model, 2.6](01-system-model.md)); follow [12, 2.9](12-playbooks.md). Other pages say to make no change until a conversion campaign passes learning and to stay within 50% after it, and no page says which wins, so use the smaller figure [I] (why: [04-bidding-budget, 2.8](04-bidding-budget.md))"]
     sources: "F50, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161"
     facts: ["official-b8d64f-2e0efd", "official-d60655-6dcc11", "official-438961-420890", "official-438961-407a9b", "official-438961-1f7d2e", "official-438961-68ae34", "official-40100d-63045e", "official-fea034-cbb412", "official-0eb208-f430ad", "official-0eb208-bc48ca", "official-ae127f-81b20f", "official-ae127f-273c58", "official-ae127f-04a4a3"]
     facts_not_found: []
@@ -281,7 +288,7 @@ nodes:
           - ["Catalog match rate", "Above 90%", "[M] The pages say to keep it above 90% for optimal Video Shopping Ads performance and give no duration (why: [07-catalog-commerce, 2.4](07-catalog-commerce.md))"]
           - ["Attribution window", "7-day click and 1-day view, set before publishing because it locks afterwards", "[M] The window cannot be changed once published (why: [10-measurement, 2.2](10-measurement.md)); [I] our values"]
           - ["Reconciliation sheet", "A daily table of store orders against Ads Manager purchases with the UTM tags on all URLs", "[M] The two count by different rules (why: [10-measurement, 2.5](10-measurement.md), [11-diagnostics, 2.8](11-diagnostics.md))"]
-          - ["Account", "Verified Business Center if the spend threshold applies (the pages give no figure); payment method valid [I] (the cited pages do not address payment methods)", "[M] (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md))"]
+          - ["Account", "Verified Business Center if the spend threshold applies (the pages give no figure: it varies by country or region and the notification states it); payment method valid [I] (the cited pages do not address payment methods)", "[M] (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md))"]
     sources: "F102, F107, F128, F170, F171, F172, F173, F174, F175, F176, F177, F178, F179, F180, F181, F182"
     facts: ["official-791f47-deee1e", "official-63951a-ff4b6f", "official-d34909-fb3e89", "official-446b2d-ea9d80", "official-fda13f-18a3e4", "official-3e5768-199ff7", "official-498039-36b31c", "official-6553c0-c75f5f", "official-791f47-41f434", "official-3e5768-d24e2c", "official-ad6c11-8c4dbd", "official-7b24ce-2868e1", "official-bfeb42-19a439", "official-bfeb42-d9cc74", "official-276ea3-5280d1", "official-6d91e7-1c35e6"]
     facts_not_found: []
@@ -300,6 +307,8 @@ nodes:
         section: "2.10"
       - module: "07-catalog-commerce"
         section: "2.7"
+      - module: "04-bidding-budget"
+        section: "2.7"
     text: |-
       Our shop does not sell on TikTok Shop; the branch is worked with the platform's formulas and invented numbers [I].
 
@@ -307,7 +316,7 @@ nodes:
 
       **API dates for GMV Max.** Only for a tool or script that calls TikTok's API [M] (F688 to F693): from 15 January 2027 campaign-level customized posts end for GMV Max, TikTok says to use shop-level customized posts instead and to leave `custom_anchor_video_list` unspecified when creating or updating campaigns (F688 to F691); from 28 February 2027 the legacy `/campaign/status/update/` endpoint no longer enables, disables or deletes GMV Max campaigns, TikTok says to use `/campaign/gmv_max/status/update/` instead (F692, F693). Nothing in Ads Manager is changed by these two dates as far as the page says [I]. A tool that does either should be changed before those dates [I].
 
-      Worked example [I]: last period non-LIVE GMV 9,600 (120 orders × 80), ad cost 2,400. Recommended ROI = 9,600 ÷ 2,400 = 4.0; recommended budget = 2 × 9,600 ÷ 4.0 = 4,800 for the same period. Break-even ROI on the 45% margin is 1 ÷ 0.45 = 2.22 before Shop fees, which the modules do not give, so a target of 4.0 has headroom. At 120 orders in 30 days the shop has 4 orders a day, far below the 20 that ROI protection needs, so it would not be eligible.
+      Worked example [I]: last period non-LIVE GMV 9,600 (120 orders × 80), ad cost 2,400. Recommended ROI = 9,600 ÷ 2,400 = 4.0; recommended budget = 2 × 9,600 ÷ 4.0 = 4,800 for the same period. Break-even ROI on the 45% margin is 1 ÷ 0.45 = 2.22 before Shop fees, which the modules do not give, so a target of 4.0 has headroom. At 120 orders in 30 days the shop has 4 orders a day, far below the 20 that ROI protection needs, so it would not be eligible. What the ROI and gross revenue figures count, and how daily ROI protection is worked out, are in [04-bidding-budget, 2.7](04-bidding-budget.md), [07-catalog-commerce, 2.9](07-catalog-commerce.md) and the [GMV Max and Smart+ maths page](maths/gmv-max-smart-plus.md).
     tables:
       - columns: ["Node", "Question", "Choice", "Why"]
         rows:
