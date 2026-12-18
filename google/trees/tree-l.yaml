@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.3"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#23-tree-l-leads"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Tree L is for a business where a person leaves contact details or calls, and the sale happens later outside Google. It is worked for Tomas's cleaning company: first-year contract value $1,800, gross margin 40% (gross profit $1,800 × 0.40 = $720); 50% of leads qualify and 20% of qualified leads sign; value per lead = 0.5 × 0.2 × $720 = $72; break-even cost per lead $72; target $30; budget $4,500 a month; a CRM and customer list exist; not a restricted or special category [I]. Launch procedure: [12, 2.2](12-playbooks.md) and [12, 2.6](12-playbooks.md)."
 start: "L1"
 nodes:
@@ -150,7 +150,7 @@ nodes:
     tables:
       - columns: ["Condition", "Choice", "Why"]
         rows:
-          - ["Default Search build", "Broad match with Smart Bidding; no match-type buckets", "62% of Smart Bidding advertisers use broad match as primary; splitting by match type adds little [M], mechanism [I] ([12, 2.2](12-playbooks.md), [05, 2.2](05-audiences.md))"]
+          - ["Default Search build", "Broad match with Smart Bidding; no match-type buckets", "62% of Smart Bidding advertisers use broad match as primary; splitting by match type adds little [M], mechanism [I] ([12, 2.2](12-playbooks.md), [05, 2.2](05-audiences.md)); Google's page banner says campaigns using the campaign-level broad match setting are upgraded to AI Max automatically from September 2026, so check in the account whether that has happened [M]"]
           - ["Need to steer queries", "Negative keywords and, for brand traffic, brand lists", "[M] ([05, 2.3](05-audiences.md), [2.7](05-audiences.md))"]
           - ["Performance Max for leads", "A later test, not the start", "Pages list lead goals for Performance Max (Contact, Submit lead form, Book appointment, Sign-up, Request Quote, Qualified lead, Converted lead) and allow lead forms there; that no page gives a full lead-specific setup is our reading from silence [I] (why: [08, 2.9](08-leads.md), [M]); keywordless targeting, not manual keywords; no portfolio strategies (why: [03, 2.3](03-campaign-structure.md), [04, 2.7](04-bidding-budget.md), [M])"]
           - ["Pay-per-lead Performance Max", "Only for US businesses with a verified Business Profile in an eligible category; a lead cannot be redefined as a form fill (our reading, [I])", "[M] ([03, 2.5](03-campaign-structure.md))"]

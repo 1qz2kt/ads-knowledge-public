@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.2"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#22-tree-s-sales"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Tree S is for a business that sells products online and has a product feed. It is worked for Mara's shop: average order value $80, gross margin 45%, so the break-even cost per purchase is $80 × 0.45 = $36; target $30; budget $9,000 a month; 400 products [I]. Break-even return on ad spend is $80 ÷ $36 = 2.22 (222%); the target return is $80 ÷ $30 = 2.67 (267%) [I] (formulas: maximum cost per conversion = order value × margin; break-even return = 1 ÷ margin, [00-foundations, 2.7](00-foundations.md), [I]). Launch procedure: [12, 2.1](12-playbooks.md) and [12, 2.3](12-playbooks.md)."
 start: "S1"
 nodes:

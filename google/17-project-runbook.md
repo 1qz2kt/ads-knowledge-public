@@ -1,6 +1,6 @@
 # 17 — Running a full project: decision trees, campaign structure and runbook
 
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-17 (order for a drop in results made the same as in 11 and 12; the trees themselves are unchanged since 2026-12-16); earlier on 2026-12-16 (source lists added to section 2; statements the facts do not support fixed or marked as ours; the August 2026 bidding update put in the past tense; see section 8)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-18 (runbook freshness: budget and Learning statements, the lift-study minimums, the Target CPA and Target ROAS names from June 2026 and the AI Max upgrade brought in line with modules 04, 05 and 10; pointers to the limits, settings, search-matching, maths and task-index pages; see section 8 and 15, section 7); earlier on 2026-12-17 (order for a drop in results made the same as in 11 and 12; the trees themselves are unchanged since 2026-12-16); earlier on 2026-12-16 (source lists added to section 2; statements the facts do not support fixed or marked as ours; the August 2026 bidding update put in the past tense; see section 8)
 
 **Where this sits:** This module comes after [12 — Playbooks](12-playbooks.md). Module 12 gives procedures for single moments (launch, the first weeks, the weekly review, testing, a drop in results); this module answers what comes before and around them: which campaign type, which optimisation event, which goal and structure to choose, and how to run a whole project for six months. It adds no new facts: every rule names its reason, the evidence tag of that reason and the module sub-section that explains it.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md), [10 — Measurement and attribution](10-measurement.md), [11 — Diagnostics](11-diagnostics.md), [12 — Playbooks](12-playbooks.md), and the objective modules [07 — Catalog and commerce](07-catalog-commerce.md), [08 — Leads](08-leads.md) and [09 — App campaigns](09-app.md).
@@ -37,7 +37,7 @@ All terms below are already defined; this module defines nothing new.
 
 ## 2. Mechanics
 
-How to read a tree. Each tree is a list of nodes. A node is a question. Each answer leads to the next node or to a setting. Each answer carries the tag of its reason and a link to where that reason is explained, written as `(why: [04-bidding-budget, 2.5](04-bidding-budget.md))`; in tables the same is shortened to `[04, 2.5]`. Where a node is worked for one of the three businesses, the decision is in bold and carries a tag. Every tree ends with **"Revisit this tree if..."**: the concrete evidence that would change a branch. Trees choose; procedures live in module 12, and each tree points to them ("follow [12, 2.2](12-playbooks.md)").
+How to read a tree. Each tree is a list of nodes. A node is a question. Each answer leads to the next node or to a setting. Each answer carries the tag of its reason and a link to where that reason is explained, written as `(why: [04-bidding-budget, 2.5](04-bidding-budget.md))`; in tables the same is shortened to `[04, 2.5]`. Where a node is worked for one of the three businesses, the decision is in bold and carries a tag. For the limits and defaults a step relies on, [reference/limits](reference/limits.md), [reference/settings](reference/settings.md) and [reference/search-matching](reference/search-matching.md) hold the full lists; the arithmetic behind bids, learning data volume, attribution and lift tests is in [maths/README](maths/README.md). Strategy names: from June 2026 Google Ads shows Target CPA and Target ROAS as standalone options, and the old labels "Maximize conversions with a Target CPA" and "Maximize conversion value with a Target ROAS" function the same and both appear during the transition `[M]` ([04, 2.2](04-bidding-budget.md)). Every tree ends with **"Revisit this tree if..."**: the concrete evidence that would change a branch. Trees choose; procedures live in module 12, and each tree points to them ("follow [12, 2.2](12-playbooks.md)").
 
 ### 2.1 Tree 0: which objective or campaign type, which optimisation event
 
@@ -335,7 +335,7 @@ Sources: F115, F197, F199–F209
 
 | Condition | Choice | Why |
 |---|---|---|
-| Default Search build | Broad match with Smart Bidding; no match-type buckets | 62% of Smart Bidding advertisers use broad match as primary; splitting by match type adds little [M], mechanism [I] ([12, 2.2](12-playbooks.md), [05, 2.2](05-audiences.md)) |
+| Default Search build | Broad match with Smart Bidding; no match-type buckets | 62% of Smart Bidding advertisers use broad match as primary; splitting by match type adds little [M], mechanism [I] ([12, 2.2](12-playbooks.md), [05, 2.2](05-audiences.md)); Google's page banner says campaigns using the campaign-level broad match setting are upgraded to AI Max automatically from September 2026, so check in the account whether that has happened [M] |
 | Need to steer queries | Negative keywords and, for brand traffic, brand lists | [M] ([05, 2.3](05-audiences.md), [2.7](05-audiences.md)) |
 | Performance Max for leads | A later test, not the start | Pages list lead goals for Performance Max (Contact, Submit lead form, Book appointment, Sign-up, Request Quote, Qualified lead, Converted lead) and allow lead forms there; that no page gives a full lead-specific setup is our reading from silence [I] (why: [08, 2.9](08-leads.md), [M]); keywordless targeting, not manual keywords; no portfolio strategies (why: [03, 2.3](03-campaign-structure.md), [04, 2.7](04-bidding-budget.md), [M]) |
 | Pay-per-lead Performance Max | Only for US businesses with a verified Business Profile in an eligible category; a lead cannot be redefined as a form fill (our reading, [I]) | [M] ([03, 2.5](03-campaign-structure.md)) |
@@ -490,7 +490,7 @@ Sources: F56, F273, F300–F304
 | Multiples | $296 ÷ $12 = 24.7×; $197 ÷ $12 = 16.4× | Above 10× the target CPA for in-app actions (one page says 10 to 15×) [M] ([09, 2.3](09-app.md)) |
 | Day-one target | $14 (17% above $12), from $13.50 average on other paid sources (invented) | A relaxed first target [I] ([09, 2.3](09-app.md)) |
 | Lowering the target | After at least 100 conversions; steps up to 20% of the target (our reading, [I]); wait 1 to 2 conversion cycles or 14 days | [M] ([09, 2.3](09-app.md)) |
-| Budget steps | About 15% a week [I] | [M] pages differ: 20% is the page's bid-change limit and an experiment guide says budget changes over 20% trigger new learning; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md)) |
+| Budget steps | About 15% a week [I] | [M] pages differ: 20% is the page's bid-change limit; the geo experiments page says a budget change over 20% needs a new learning period (stated for geo experiment campaigns), while the Smart Bidding learning page says budget changes never trigger the Learning status; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md)) |
 
 **Fitness A7: tCPA $14 in both campaigns, budgets $296 and $197, first review at day 14 and at least 100 conversions [I].** At $12 the value is $21 and the return per trial is $21 ÷ $12 = 1.75 (175%); at $14 it is 1.50 (150%) [I].
 
@@ -879,7 +879,7 @@ Sources: F77, F135, F486, F500–F505
 **Enter when.** The project is stable (phase 5) and has volume enough to be tested.
 
 1. Ask whether the account can run a lift study at all (it is not available for all accounts; contact the account representative), read the feasibility status at set-up, and do not run a study at Low. [M] (why: [10-measurement, 2.6](10-measurement.md))
-2. Check the minimums: results need at least 150 treatment-group and 65 control-group conversions; directional results appear with budgets above USD 5,000 and 1,000 conversions (the pages do not say over what period); a geo study needs a single country and a larger budget than a user-based one. [M] (why: [10-measurement, 2.6](10-measurement.md))
+2. Check the minimums: results need at least 150 treatment-group and 65 control-group conversions; a user-based study needs at least USD 5,000 and 1,000 observed conversions a month, and directional results appear with budgets above USD 5,000 and 1,000 conversions; a geo-based study shows a feasibility label and a minimum detectable iROAS with no number (see [maths/lift-tests](maths/lift-tests.md)); a geo study needs a single country and a larger budget than a user-based one. [M] (why: [10-measurement, 2.6](10-measurement.md))
 3. Include all eligible campaigns, run to the end, and read the certainty of lift: 90% or more very good; 70 to 90% good; 50 to 70% directional; below 50% shown as no lift. [M] (why: [10-measurement, 2.6 and 2.7](10-measurement.md))
 4. Compare incremental cost with break-even, never with the attributed target [I]. Incremental CPA = spend ÷ incremental conversions. [M] (why: [10-measurement, 2.6](10-measurement.md))
 5. If a lift study is not possible, run a campaign experiment (2 to 12 weeks; read Experiment Power) and record why. [M] (why: [03-campaign-structure, 2.15](03-campaign-structure.md))
@@ -1147,7 +1147,7 @@ Sources: F130, F223, F427, F637
 **12. Bid strategy stuck on Learning**
 - **Symptom:** the status says Learning for days and performance swings.
 - **First check:** Change history for recent edits (our rule [I]; the pages give no window); the status page says Learning never lasts more than 7 days at a time. [M]
-- **Likely causes:** repeated edits (budget over 20%, goal, bid strategy, pause and resume, a copy); a new conversion action; too few conversions (a new campaign needs about 50).
+- **Likely causes:** repeated edits (budget over 20%, which only the geo experiments page ties to a new learning period, while the Smart Bidding learning page says budget never triggers the Learning status; goal, bid strategy, pause and resume, a copy); a new conversion action; too few conversions (a new campaign needs about 50).
 - **Action:** stop editing; wait to 2 weeks or 50 conversions; if conversions are under 30 a month (our figure, [I]), consider fewer campaigns or an earlier event (Tree 0, 2.1).
 - **Prevention:** rule 6.
 - **Link:** [12-playbooks, 2.7](12-playbooks.md); [11-diagnostics, 2.3](11-diagnostics.md).
@@ -1245,7 +1245,7 @@ Sources: F263, F282, F292, F322, F659
 Sources: F525, F660–F662
 
 **22. Unplanned learning restart**
-- **Symptom:** a dip with a Learning label right after a copy, a pause and resume, a goal or bid strategy change, or a budget change above 20%.
+- **Symptom:** a dip with a Learning label right after a copy, a pause and resume, a goal or bid strategy change, or a budget change above 20% (the 20% rule is stated for geo experiment campaigns; the Smart Bidding learning page says budget changes never trigger the Learning status, [04, 2.5](04-bidding-budget.md)).
 - **First check:** Change history.
 - **Likely causes:** the edits above; pausing to "reset" spend.
 - **Action:** hold; let it finish (up to 7 days; judge after 2 weeks).
@@ -1576,10 +1576,10 @@ Where the platform's pages do not settle a point, the tree or phase had to decid
 - **A conversion count at which to start Target CPA or Target ROAS.** The pages give 15 in 30 days (Search, Shopping), 30 or 50 for judging, 10 a day or 300 in 30 days (app Target ROAS), but no single start figure. Choice: bid on the stage with at least 15 a month, judge at 30 or 50. ([04, section 5](04-bidding-budget.md))
 - **The size of a "relaxed" first target.** Google gives about 20% below history for ROAS and no percentage for CPA. Choice: relaxed by a few percent up to about 10%, never below break-even (shop Target ROAS 250%, 3.5% under the 259% achieved; app Target CPA USD 14, 17% above the USD 12 target). ([04, section 5](04-bidding-budget.md))
 - **Which step size governs.** Pages give 5 to 10%, 15% a week and 20%. Choice: about 10% a week. ([04, section 5](04-bidding-budget.md))
-- **What restarts learning.** The pages disagree (Smart Bidding status page versus experiment guide versus Demand Gen). Choice: treat a goal change, a bid strategy change, a copy, a pause and a budget change over 20% as restarts. ([04, section 5](04-bidding-budget.md); [11, section 5](11-diagnostics.md))
+- **What restarts learning.** The pages disagree (the Smart Bidding learning page says budget changes never trigger the Learning status; the geo experiments page gives a 20% rule for geo experiment campaigns; Demand Gen differs again). Choice: treat a goal change, a bid strategy change, a copy, a pause and a budget change over 20% as restarts. ([04, section 5](04-bidding-budget.md); [11, section 5](11-diagnostics.md))
 - **How long to report values before Target ROAS** (3 weeks or 1 to 2 cycles against 4 weeks or 3 cycles). Choice: the longer. ([04, section 5](04-bidding-budget.md))
 - **An acceptable gap between Google Ads and the outside record.** No page sets one. Choice: write the ratio at phase 5 and watch its trend. ([10, section 5](10-measurement.md))
-- **Whether a lift study is feasible at a given volume.** Pages give minimums (150 and 65) but not a volume rule. Choice: read the feasibility status; Low means do not run. ([10, section 5](10-measurement.md))
+- **Whether a lift study is feasible at a given volume.** Pages give minimums (150 and 65 conversions; for a user-based study 1,000 observed conversions a month and USD 5,000) but no volume rule for a geo-based study. Choice: read the feasibility status; Low means do not run. ([10, section 5](10-measurement.md))
 - **Which of two upload windows applies** (90 days by GCLID, 63 for enhanced conversions for leads). Choice: plan for 63 when that route is used. ([02, 2.10](02-signals.md))
 - **The effect of the August 17, 2026 update (rollout finished August 27, 2026) and the conversion-cycle length.** Not published. Choice: no automatic action; review budget-limited campaigns that beat targets. ([04, section 5](04-bidding-budget.md); [11, section 5](11-diagnostics.md))
 
@@ -1605,7 +1605,7 @@ Where the platform's pages do not settle a point, the tree or phase had to decid
 4. Monday 5 October (7 October minus the 2-day delay) to Friday 9 October. The exclusion works on click dates, not conversion dates. (rule 9; [04, 2.8](04-bidding-budget.md))
 5. 76 ÷ 126 = 60%. Do not pause or re-bid iOS until measurement is complete; judge by the back end. (rule 1; [09, 2.7](09-app.md))
 6. 420 ÷ 9 = USD 46.67, above USD 36: step back. (rule 8)
-7. About 150 leads a month cannot reach the 150 treated plus 65 control conversions a study needs in a few weeks, and directional results need 1,000 conversions. (rule 22; [10, 2.6](10-measurement.md))
+7. About 150 leads a month cannot reach the 150 treated plus 65 control conversions a study needs in a few weeks, and a user-based study needs 1,000 observed conversions a month. (rule 22; [10, 2.6](10-measurement.md))
 8. Re-crawl corrections take 24 to 48 hours, store data 24 to 72 hours, product status up to 3 to 5 business days. (rule 14; [07, 2.4 and 2.7](07-catalog-commerce.md))
 9. Counterfactual = 118 × 70 ÷ 30 = 275; incremental = 1,100 − 275 = 825; 16,668 ÷ 825 = USD 20.20. (rule 22; [10, 2.6](10-measurement.md))
 10. The tag comes before the bid strategy: the bid strategy (learning) is last. The order is: is the drop real (complete days, Explanations), then payment, status, feed, budget, location, targeting, competition, then the tag (measurement), your own changes and learning. ([12, 2.10](12-playbooks.md); [11, 2.8](11-diagnostics.md))
@@ -1627,6 +1627,9 @@ Where the platform's pages do not settle a point, the tree or phase had to decid
 - [24-reporting](24-reporting.md): lag, discrepancies and scheduled reports.
 - [20-awareness-reach](20-awareness-reach.md), [22-placements-brand-safety](22-placements-brand-safety.md): awareness and placement controls when a project adds them.
 - [15-sources-changelog](15-sources-changelog.md): dated platform changes for the monthly check.
+- [reference/limits](reference/limits.md), [reference/settings](reference/settings.md) and [reference/search-matching](reference/search-matching.md): every limit, default and matching rule the steps rely on, with the pages that state them.
+- [maths/README](maths/README.md): the sums behind the steps: [bid-strategies](maths/bid-strategies.md), [learning-data-volume](maths/learning-data-volume.md), [ad-rank-pacing](maths/ad-rank-pacing.md), [attribution](maths/attribution.md), [lift-tests](maths/lift-tests.md), [meridian-mmm](maths/meridian-mmm.md) and [ranking-stack](maths/ranking-stack.md).
+- [task-index](task-index.md): find the page for a work question.
 
 ## 8. Changelog
 
@@ -1634,6 +1637,7 @@ What changed in this module after its first check, newest first. F numbers are r
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-18 | Runbook freshness pass: the 20% budget rule is now given as the geo experiments page's rule next to the Smart Bidding page that says budget changes never trigger Learning (tree A node A7, incidents 12 and 22, section 5); the lift-study minimums name 1,000 observed conversions a month and USD 5,000 for a user-based study and say a geo study gives no number (phase 8, section 5, quiz 7); the Target CPA and Target ROAS names from June 2026 and the AI Max upgrade from September 2026 are noted; pointers to the limits, settings, search-matching, maths and task-index pages added | 2.1, 2.2, 2.7 phase 8, 2.9, 2.11, 5, 7 |
 | 2026-12-17 | Card G-14: the order for diagnosing a drop in results, named in incident 14, in the 2.9 introduction and in quiz answer 10, now follows the one order shared with 11, 2.8 and 12, 2.10 (it was the old order of 12), and incident 14 names the tracking shortcut of 11, Step 6. Incident 14's likely causes follow it too. The decision trees were also published as data files in `trees/`; no tree text changed | 2.9, 6 |
 | 2026-12-16 | Added a Sources line (F numbers) to each tree node, tree part, phase, cadence part, incident, project paragraph and the rules list that rests on a platform fact, and a source map of 707 facts that were already in the library. A list covers the whole block above it, not one sentence. The templates, the week-by-week tables and the closing tables of the three projects hold only our own design and invented arithmetic and have no Sources line | 2 |
 | 2026-12-16 | Statements that no recorded fact supports are now marked `[I]` or "our reading" instead of `[M]`: for example the Ad Rank rule between Performance Max and Standard Shopping, that "Ad strength is a checklist", the lost impression share (budget) signal for a budget limit, the weekly pace of adding negatives, the per-system split of App campaigns, "only trial start primary", the 3 to 10 day lag of qualified-lead uploads and the "no page gives a minimum" claims | 2.1 to 2.11 |
