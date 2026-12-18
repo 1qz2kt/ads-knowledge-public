@@ -208,6 +208,8 @@ nodes:
         section: "2.7"
       - module: "01-system-model"
         section: "2.6"
+      - module: "04-bidding-budget"
+        section: "2.8"
     text: |-
       [table 1]
 
@@ -217,7 +219,7 @@ nodes:
         rows:
           - ["Daily budget", "At least 10 × expected cost per result per ad group", "[M] The pages set at least 10 × the expected cost per result, per ad group for lead generation, and at least 10 × average daily CPA in the optimization-goal page; the figures are ours [I]: 10 × 30 = USD 300 needed; we have USD 150, which is 5 × (why: [08-leads, 2.1 and 2.7](08-leads.md))"]
           - ["Cost Cap (by our reading the older name of Target Cost per Result [I]; see [04-bidding-budget, 2.2](04-bidding-budget.md))", "Based on the last 7 days of data", "[M] (why: [08-leads, 2.7](08-leads.md)); with no data we start at 1.5 × target = USD 45, well under the USD 72 break-even [I]"]
-          - ["Raising budget later", "30% a step after learning, every two days", "[M] Another lead page allows 50% a day; we follow the stricter figure (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md))"]
+          - ["Raising budget later", "30% a step after learning, every two days", "[M] Another lead page allows 50% a day; we follow the stricter figure. Other pages say to make no change until a conversion campaign passes learning and to stay within 50% after it, so the smaller figure is used [I] (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md), [04-bidding-budget, 2.8](04-bidding-budget.md))"]
           - ["New creatives", "Add 2 to 5; never more than 10 at once", "[M] (why: [08-leads, 2.7](08-leads.md))"]
     sources: "F51, F160, F161, F271, F272, F273, F274, F275"
     facts: ["official-641405-5c794f", "official-ae127f-273c58", "official-ae127f-04a4a3", "official-0c473b-3cc7e4", "official-0c473b-c6fa82", "official-0c473b-641e42", "official-0c473b-10efde", "official-0c473b-3d1618"]

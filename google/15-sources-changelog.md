@@ -470,10 +470,11 @@ Internal check of every step and node of the project runbook (module 17) against
 
 | Date | What changed | Where |
 |---|---|---|
-| 2026-12-18 | The 20% budget rule was quoted as "an experiment guide says budget changes over 20% trigger new learning". It is now given as the geo experiments page's rule, stated for geo experiment campaigns, next to the Smart Bidding learning page that says budget changes never trigger the Learning status (also in incidents 12 and 22 and in section 5) | 17: 2.4 node A7, 2.9, 5 |
-| 2026-12-18 | Lift-study minimums: directional results were tied to USD 5,000 and 1,000 conversions with no period given. Now: a user-based study needs at least USD 5,000 and 1,000 observed conversions a month; a geo-based study shows a feasibility label and a minimum detectable iROAS with no number | 17: 2.7 phase 8, 5, 6 |
-| 2026-12-18 | No mention of the June 2026 names. Now: Target CPA and Target ROAS are standalone options from June 2026; the old labels function the same and both appear during the transition | 17: 2 intro |
-| 2026-12-18 | Default Search build row said broad match with Smart Bidding only. Now adds the page banner: campaigns using the campaign-level broad match setting are upgraded to AI Max automatically from September 2026; check the account | 17: 2.3, default Search build row |
+| 2026-12-18 | The 20% budget rule was quoted as "an experiment guide says budget changes over 20% trigger new learning". It is now given as the geo experiments page's rule, stated for geo experiment campaigns, next to the Smart Bidding learning page that says budget changes never trigger the Learning status (also in incidents 12 and 22 and in section 5; 01 §2.5, 12 §2.7) | 17: 2.4 node A7, 2.9, 5 |
+| 2026-12-18 | Lift-study minimums: directional results were tied to USD 5,000 and 1,000 conversions with no period given. Now: a user-based study needs at least USD 5,000 and 1,000 observed conversions a month; a geo-based study shows a feasibility label and a minimum detectable iROAS at set-up and gives no volume rule (10 §2.6) | 17: 2.7 phase 8, 5, 6 |
+| 2026-12-18 | No mention of the June 2026 names. Now: Target CPA and Target ROAS are standalone options from June 2026; the old labels function the same and both appear during the transition (04 §2.2) | 17: 2 intro |
+| 2026-12-18 | Default Search build row said broad match with Smart Bidding only. Now adds the page banner: campaigns using the campaign-level broad match setting are upgraded to AI Max automatically from September 2026; check the account (05 §2.2) | 17: 2.3, default Search build row |
+| 2026-12-18 | Section 3, vendor table: a vendor's 50 conversions a month was called equal to the platform's 50 for judging. The platform's figure is 50 conversions a week, so the two differ in unit | 17: 3 (04 §2.4) |
 | 2026-12-18 | The runbook linked no limits, settings, search-matching, maths or task-index page. Pointers added in the section 2 intro and in section 7 | 17: 2, 7 |
 
 ### Earlier changes

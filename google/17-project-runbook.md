@@ -490,7 +490,7 @@ Sources: F56, F273, F300–F304
 | Multiples | $296 ÷ $12 = 24.7×; $197 ÷ $12 = 16.4× | Above 10× the target CPA for in-app actions (one page says 10 to 15×) [M] ([09, 2.3](09-app.md)) |
 | Day-one target | $14 (17% above $12), from $13.50 average on other paid sources (invented) | A relaxed first target [I] ([09, 2.3](09-app.md)) |
 | Lowering the target | After at least 100 conversions; steps up to 20% of the target (our reading, [I]); wait 1 to 2 conversion cycles or 14 days | [M] ([09, 2.3](09-app.md)) |
-| Budget steps | About 15% a week [I] | [M] pages differ: 20% is the page's bid-change limit; the geo experiments page says a budget change over 20% needs a new learning period (stated for geo experiment campaigns), while the Smart Bidding learning page says budget changes never trigger the Learning status; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md)) |
+| Budget steps | About 15% a week [I] | [M] pages differ: 20% is the page's bid-change limit; the geo experiments page says a budget change over 20% needs a new learning period (stated for geo experiment campaigns), while the Smart Bidding learning page says budget changes never trigger the Learning status; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md)); the scoping of the 20% rule is in [01, 2.5](01-system-model.md) and [12, 2.7](12-playbooks.md) |
 
 **Fitness A7: tCPA $14 in both campaigns, budgets $296 and $197, first review at day 14 and at least 100 conversions [I].** At $12 the value is $21 and the return per trial is $21 ÷ $12 = 1.75 (175%); at $14 it is 1.50 (150%) [I].
 
@@ -879,7 +879,7 @@ Sources: F77, F135, F486, F500–F505
 **Enter when.** The project is stable (phase 5) and has volume enough to be tested.
 
 1. Ask whether the account can run a lift study at all (it is not available for all accounts; contact the account representative), read the feasibility status at set-up, and do not run a study at Low. [M] (why: [10-measurement, 2.6](10-measurement.md))
-2. Check the minimums: results need at least 150 treatment-group and 65 control-group conversions; a user-based study needs at least USD 5,000 and 1,000 observed conversions a month, and directional results appear with budgets above USD 5,000 and 1,000 conversions; a geo-based study shows a feasibility label and a minimum detectable iROAS with no number (see [maths/lift-tests](maths/lift-tests.md)); a geo study needs a single country and a larger budget than a user-based one. [M] (why: [10-measurement, 2.6](10-measurement.md))
+2. Check the minimums: results need at least 150 treatment-group and 65 control-group conversions; a user-based study needs at least USD 5,000 and 1,000 observed conversions a month, and directional results appear with budgets above USD 5,000 and 1,000 conversions; a geo-based study shows a feasibility label and a minimum detectable iROAS at set-up, and no volume rule (see [maths/lift-tests](maths/lift-tests.md)); a geo study needs a single country and a larger budget than a user-based one. [M] (why: [10-measurement, 2.6](10-measurement.md))
 3. Include all eligible campaigns, run to the end, and read the certainty of lift: 90% or more very good; 70 to 90% good; 50 to 70% directional; below 50% shown as no lift. [M] (why: [10-measurement, 2.6 and 2.7](10-measurement.md))
 4. Compare incremental cost with break-even, never with the attributed target [I]. Incremental CPA = spend ÷ incremental conversions. [M] (why: [10-measurement, 2.6](10-measurement.md))
 5. If a lift study is not possible, run a campaign experiment (2 to 12 weeks; read Experiment Power) and record why. [M] (why: [03-campaign-structure, 2.15](03-campaign-structure.md))
@@ -1147,10 +1147,10 @@ Sources: F130, F223, F427, F637
 **12. Bid strategy stuck on Learning**
 - **Symptom:** the status says Learning for days and performance swings.
 - **First check:** Change history for recent edits (our rule [I]; the pages give no window); the status page says Learning never lasts more than 7 days at a time. [M]
-- **Likely causes:** repeated edits (budget over 20%, which only the geo experiments page ties to a new learning period, while the Smart Bidding learning page says budget never triggers the Learning status; goal, bid strategy, pause and resume, a copy); a new conversion action; too few conversions (a new campaign needs about 50).
+- **Likely causes:** repeated edits (budget over 20%, which only the geo experiments page ties to a new learning period, while the Smart Bidding learning page says budget never triggers the Learning status ([01, 2.5](01-system-model.md)); goal, bid strategy, pause and resume, a copy); a new conversion action; too few conversions (a new campaign needs about 50).
 - **Action:** stop editing; wait to 2 weeks or 50 conversions; if conversions are under 30 a month (our figure, [I]), consider fewer campaigns or an earlier event (Tree 0, 2.1).
 - **Prevention:** rule 6.
-- **Link:** [12-playbooks, 2.7](12-playbooks.md); [11-diagnostics, 2.3](11-diagnostics.md).
+- **Link:** [12-playbooks, 2.7](12-playbooks.md); [01-system-model, 2.5](01-system-model.md); [11-diagnostics, 2.3](11-diagnostics.md).
 
 Sources: F43, F73, F136, F482, F638–F643
 
@@ -1245,7 +1245,7 @@ Sources: F263, F282, F292, F322, F659
 Sources: F525, F660–F662
 
 **22. Unplanned learning restart**
-- **Symptom:** a dip with a Learning label right after a copy, a pause and resume, a goal or bid strategy change, or a budget change above 20% (the 20% rule is stated for geo experiment campaigns; the Smart Bidding learning page says budget changes never trigger the Learning status, [04, 2.5](04-bidding-budget.md)).
+- **Symptom:** a dip with a Learning label right after a copy, a pause and resume, a goal or bid strategy change, or a budget change above 20% (the 20% rule is stated for geo experiment campaigns; the Smart Bidding learning page says budget changes never trigger the Learning status, [01, 2.5](01-system-model.md), [12, 2.7](12-playbooks.md)).
 - **First check:** Change history.
 - **Likely causes:** the edits above; pausing to "reset" spend.
 - **Action:** hold; let it finish (up to 7 days; judge after 2 weeks).
@@ -1545,7 +1545,7 @@ Structures and thresholds that practitioners and trade press describe for this p
 | Budget of 3 to 5 times the target CPA | Vendor article, November 2025 [P] | Opinion; region not stated | The platform gives 10 times for general Smart Bidding and Demand Gen and 15 for app engagement; phase 0 uses the platform's figures ([04, section 3](04-bidding-budget.md)) |
 | Start targets 10 to 15% better than current; first week 30 to 40% worse | Same vendor, November 2025 [P] | Opinion, no sample; the two figures differ within the article | The platform gives no ratio; phase 0 step 6 uses the first-week loss as a planning figure, with the shop's own week 1 ([04, section 3](04-bidding-budget.md)) |
 | A Target ROAS of 4.5 cut budget use to 67%; 3.8 restored full spend | Same vendor, one retailer, holiday period [P] | One account | Matches the platform's warning that a target set too high limits traffic; the shop's week 10 repeats the pattern with an invented 400% ([04, 2.4 and section 3](04-bidding-budget.md)) |
-| At least 50 conversions a month before Target ROAS; wait 21 to 28 days | Same vendor [P] | Opinion | Stricter than the platform's 15 in 30 days for Search and Shopping, and equal to its 50 for judging; used in phase 5 as the judging figure ([04, 2.4](04-bidding-budget.md)) |
+| At least 50 conversions a month before Target ROAS; wait 21 to 28 days | Same vendor [P] | Opinion | Stricter than the platform's 15 in 30 days for Search and Shopping, and equal to the platform's 50 conversions a week for judging, which is a weekly figure against this monthly one; used in phase 5 as the judging figure ([04, 2.4](04-bidding-budget.md)) |
 | Merging similar campaigns needs little learning | Google search ads product manager as reported by PPC Land, February 2026 (page dated 23 September 2026) [P] | Trade-press report of a statement | The help pages say a copy starts learning; merging is a different action. The quarterly structure review relies on it only as an option ([12, section 3](12-playbooks.md)) |
 
 ## 4. Field hypotheses (untested)
@@ -1576,7 +1576,7 @@ Where the platform's pages do not settle a point, the tree or phase had to decid
 - **A conversion count at which to start Target CPA or Target ROAS.** The pages give 15 in 30 days (Search, Shopping), 30 or 50 for judging, 10 a day or 300 in 30 days (app Target ROAS), but no single start figure. Choice: bid on the stage with at least 15 a month, judge at 30 or 50. ([04, section 5](04-bidding-budget.md))
 - **The size of a "relaxed" first target.** Google gives about 20% below history for ROAS and no percentage for CPA. Choice: relaxed by a few percent up to about 10%, never below break-even (shop Target ROAS 250%, 3.5% under the 259% achieved; app Target CPA USD 14, 17% above the USD 12 target). ([04, section 5](04-bidding-budget.md))
 - **Which step size governs.** Pages give 5 to 10%, 15% a week and 20%. Choice: about 10% a week. ([04, section 5](04-bidding-budget.md))
-- **What restarts learning.** The pages disagree (the Smart Bidding learning page says budget changes never trigger the Learning status; the geo experiments page gives a 20% rule for geo experiment campaigns; Demand Gen differs again). Choice: treat a goal change, a bid strategy change, a copy, a pause and a budget change over 20% as restarts. ([04, section 5](04-bidding-budget.md); [11, section 5](11-diagnostics.md))
+- **What restarts learning.** The pages disagree (the Smart Bidding learning page says budget changes never trigger the Learning status; the geo experiments page gives a 20% rule for geo experiment campaigns; Demand Gen differs again). Choice: treat a goal change, a bid strategy change, a copy, a pause and a budget change over 20% as restarts. ([01, 2.5](01-system-model.md); [12, 2.7](12-playbooks.md); [04, section 5](04-bidding-budget.md))
 - **How long to report values before Target ROAS** (3 weeks or 1 to 2 cycles against 4 weeks or 3 cycles). Choice: the longer. ([04, section 5](04-bidding-budget.md))
 - **An acceptable gap between Google Ads and the outside record.** No page sets one. Choice: write the ratio at phase 5 and watch its trend. ([10, section 5](10-measurement.md))
 - **Whether a lift study is feasible at a given volume.** Pages give minimums (150 and 65 conversions; for a user-based study 1,000 observed conversions a month and USD 5,000) but no volume rule for a geo-based study. Choice: read the feasibility status; Low means do not run. ([10, section 5](10-measurement.md))

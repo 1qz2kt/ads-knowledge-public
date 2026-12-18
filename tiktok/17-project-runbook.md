@@ -431,7 +431,7 @@ Sources: F51, F63, F266, F267, F268, F269, F270
 |---|---|---|
 | Daily budget | At least 10 × expected cost per result per ad group | [M] The pages set at least 10 × the expected cost per result, per ad group for lead generation, and at least 10 × average daily CPA in the optimization-goal page; the figures are ours [I]: 10 × 30 = USD 300 needed; we have USD 150, which is 5 × (why: [08-leads, 2.1 and 2.7](08-leads.md)) |
 | Cost Cap (by our reading the older name of Target Cost per Result [I]; see [04-bidding-budget, 2.2](04-bidding-budget.md)) | Based on the last 7 days of data | [M] (why: [08-leads, 2.7](08-leads.md)); with no data we start at 1.5 × target = USD 45, well under the USD 72 break-even [I] |
-| Raising budget later | 30% a step after learning, every two days | [M] Another lead page allows 50% a day; we follow the stricter figure (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md)) |
+| Raising budget later | 30% a step after learning, every two days | [M] Another lead page allows 50% a day; we follow the stricter figure. Other pages say to make no change until a conversion campaign passes learning and to stay within 50% after it, so the smaller figure is used [I] (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md), [04-bidding-budget, 2.8](04-bidding-budget.md)) |
 | New creatives | Add 2 to 5; never more than 10 at once | [M] (why: [08-leads, 2.7](08-leads.md)) |
 
 **Decision (cleaning company): one ad group at USD 150 a day, Cost Cap 45, lowered in steps of about 10% every three days after learning (45, 40, 36, 33, 30), judged from day 10 to 14 as decided in 0.5.**
@@ -1173,7 +1173,7 @@ Sources: F164, F275, F491, F492, F619, F620
 **22. An oversized budget or bid edit resets learning.**
 - Symptom: cost jumps within two days of a large edit; status returns to learning.
 - First check: the change log for the step size.
-- Causes: more than 40% in learning or 30% after it, or, as practitioners report, several small edits in one day [P]; the platform says to avoid frequent budget changes during delivery (F622) [M] (why: [01, 2.6](01-system-model.md), [04, 2.8](04-bidding-budget.md)). For the bid one page goes further: on App Event Optimization, no change above 10% during learning (F337) [M]. Otherwise no figure below those steps was found, only "significant" [M].
+- Causes: more than 40% in learning or 30% after it (other pages say no change until learning passes and within 50% after, [04, 2.8](04-bidding-budget.md)), or, as practitioners report, several small edits in one day [P]; the platform says to avoid frequent budget changes during delivery (F622) [M] (why: [01, 2.6](01-system-model.md), [04, 2.8](04-bidding-budget.md)). For the bid one page goes further: on App Event Optimization, no change above 10% during learning (F337) [M]. Otherwise no figure below those steps was found, only "significant" [M].
 - Action: stop editing; wait through stabilisation; decide whether the loss per day justifies a step back, because a cut is itself an edit (see the Shop project, week 8).
 - Prevention: step size limits in the change-log template.
 - Link: [04, 2.8](04-bidding-budget.md).
@@ -1243,7 +1243,7 @@ Each project runs 26 weeks. All figures are invented [I]; every cost per result 
 | 2 | 2,100 | 52 | 40.38 | Learning; cost above break-even | Hold: cost before exit is not reliable (01/2.6) |
 | 3 | 2,100 | 64 | 32.81 | 152 true purchases so far; exit about day 12 | Hold three more days (12/2.6) |
 | 4 | 2,100 | 68 | 30.88 | Three stable days; first monthly reconciliation (store 190 orders, platform 68, ratio 36%) | Lower the cap 36 to 33 on day 5 (Tree S, S4); raise the budget 30% next week (12/2.9) |
-| 5 | 2,730 | 86 | 31.74 | Budget 300 to 390 a day (+30%); Value-goal split test starts, Cost Cap campaign against Minimum ROAS 2.67, 195 a day each (Tree S, S4) | Observe 2 to 3 days; add 2 videos (12/2.9) |
+| 5 | 2,730 | 86 | 31.74 | Budget 300 to 390 a day (+30%); Value-goal split test starts, Cost Cap campaign against Minimum ROAS 2.67, 195 a day each (Tree S, S4; the flow is not named: the ad-group toggle and the campaign-level Experiment Manager Alpha differ, [06, 2.10](06-creative.md), [10, 2.7](10-measurement.md) [I]) | Observe 2 to 3 days; add 2 videos (12/2.9) |
 | 6 | 2,730 | 90 | 30.33 | Stable; marginal cost vs week 4 = (2,730 - 2,100) / (90 - 68) = 28.64; split test ends after 14 days with no winner at 90% confidence (each arm at 195 is under 10 times the target, 300) | Keep the Cost Cap; below break-even: step again (2.7, Phase 7) |
 | 7 | 3,500 | 114 | 30.70 | Budget 390 to 500 (+28%); marginal = 770 / 24 = 32.08 | Hold at 500 a day |
 | 8 | 4,700 | 102 | 46.08 | **Bad decision:** budget 500 to 900 (+80%) on day 1; cost jumps; learning again | Day 4: cut back to 500 (here 2.9 #22; 04/2.8) |
