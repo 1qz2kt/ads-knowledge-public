@@ -1,6 +1,6 @@
 # 06 — Creative
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (consistency sweep part 2: split-test level scoped to its setup flow); earlier: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8)
 
 **Where this sits:** This module covers the part of an ad people actually see. It comes after the setup modules (how delivery works, how campaigns are built) and feeds the commerce, awareness and creator modules that depend on good ads.
 **Read first:** [01 — How delivery works](01-system-model.md) and [03 — Campaign structure](03-campaign-structure.md)
@@ -535,6 +535,8 @@ Sources: F22, F112, F326, F355, F359
 
 A [**split test**](14-glossary.md#split-test) runs two ad groups against each other where one setting differs, so any difference in results can be pinned on that setting. [I] The platform designs it as an A/B test with a 90% confidence rate. [M] Each audience group sees only one ad group, so the two groups do not compete for the same people. [M]
 
+Level: this section describes the Ads Manager flow of the Create a Split Test page (January 2026). The split test toggle is set when you create a campaign, and the system compares the two ad groups on the Key Metric. [M] The Custom option is a campaign-level test (Split Testing page, January 2026). [M] Experiment Manager (Alpha, April 2026) is a separate flow that tests two campaigns, set up by entering their Campaign IDs; see [10](10-measurement.md) section 2.7. [M] The pages do not say how the flows relate. [I]
+
 #### How to design one
 
 1. Create it with the split test toggle when creating a campaign in Ads Manager. [M] A dedicated iOS 14.5 campaign cannot be edited to add a split test; the option is greyed out. [M] Choose the testing variable (for example the creative). A Custom option tests a combination of variables at campaign level. [M]
@@ -557,7 +559,7 @@ Common mistakes: changing two things at once (the platform's rule is one variabl
 
 Other tools that test creative: Smart Multi Ad Text mixes up to five headlines (2.7); for what creators say about ACO and bid-ladder testing, see the claims tables at the end of this part.
 
-Sources: F40, F363–F371, F381–F399
+Sources: F40, F363–F371, F381–F399, F438, F439, F440
 
 #### Dedicated iOS 14.5+ campaigns
 A dedicated iOS 14.5+ campaign is a campaign set up specially for iPhone traffic after Apple's privacy changes. At ad group level, its dedicated-campaign toggle cannot be turned off, so a dedicated campaign cannot be converted into a normal one [M]. If you need a normal campaign, create a new one instead [I].
@@ -692,7 +694,7 @@ Sources: F42, F47, F312, F353, F354, F401
 ## 7. Connects to
 
 - [01 — How delivery works](01-system-model.md): the creative is one of the things the delivery system works with, alongside audience, budget and bid.
-- [03 — Campaign structure](03-campaign-structure.md): ads live inside ad groups, and split tests are created at campaign level.
+- [03 — Campaign structure](03-campaign-structure.md): ads live inside ad groups; a split test is switched on when you create a campaign and compares two ad groups, while Experiment Manager tests compare two campaigns (section 2.10).
 - [07 — Catalog and commerce](07-catalog-commerce.md): catalog, travel and dynamic formats build on the formats and text rules here.
 - [20 — Awareness and reach](20-awareness-reach.md): TopView specifications are covered there.
 - [23 — Creators and branded content](23-creators-branded-content.md): creator posts become ads through Spark Ads and authorization codes.
