@@ -8,7 +8,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 
 ## How to read it
 
-- **A language model sorted these rows from recorded help-page and developer-page facts.** No person wrote or checked a row against a screen. No row was seen on screen: no account screen was read. Every row comes from TikTok's Business Help Center or its Marketing API documentation. **Coverage is thin:** 504 of 655 rows (77%) have no default stated, 257 have no place, and 228 name no options. Most rows come from facts recorded before this page; this page added 25 facts from 12 help pages and one developer page (the ad group reference), and a second pass on 2026-12-18 added 75 more facts from 15 developer pages.
+- **A language model sorted these rows from recorded help-page and developer-page facts.** No person wrote or checked a row against a screen. No row was seen on screen: no account screen was read. Every row comes from TikTok's Business Help Center or its Marketing API documentation. **Coverage is thin:** 505 of 657 rows (77%) have no default stated, 257 have no place, and 227 name no options. Most rows come from facts recorded before this page; this page added 25 facts from 12 help pages and one developer page (the ad group reference), and a second pass on 2026-12-18 added 80 more facts from 15 developer pages.
 - Every row is `[M]`: it comes from TikTok's own pages.
 - **Level** is the heading the row sits under: account (account, billing, payments, users, Business Center), campaign, ad group (budget, schedule, bidding, optimization, targeting, placements, delivery), ad (creative, identity, text, tracking), or tools (Events Manager, catalogs, audience library, lead forms, creative tools, reports, and other screens outside the campaign tree). The model chose the level and the section from the wording of the facts, and a script did not check them.
 - **Where** is a place, path, endpoint or request field only where a recorded fact says so. **Not stated** means no recorded source names a place, not that there is none.
@@ -45,8 +45,8 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Ad group | [Leads](#ad-group-leads) | 7 |
 | Ad group | [Measurement and events](#ad-group-measurement-and-events) | 24 |
 | Ad group | [Placements and brand safety](#ad-group-placements-and-brand-safety) | 40 |
-| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 69 |
-| Ad group | [Other](#ad-group-other) | 7 |
+| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 70 |
+| Ad group | [Other](#ad-group-other) | 8 |
 | Ad | [Ads and creative](#ad-ads-and-creative) | 123 |
 | Ad | [App promotion](#ad-app-promotion) | 3 |
 | Ad | [Catalog and commerce](#ad-catalog-and-commerce) | 10 |
@@ -61,7 +61,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 655 rows.
+Total: 657 rows.
 
 ## Account level
 
@@ -153,7 +153,7 @@ Total: 655 rows.
 | Realtime API bidding `rta_bid_enabled` | /campaign/create/ | true; false | false | Turns on Realtime API bidding; it can be true only for APP_PROMOTION, WEB_CONVERSIONS or PRODUCT_SALES campaigns that pass rta_id, and it is allowlist-only. | 2026-12-17 | F908 |
 | ROI target | Seller Center's Shop Ads tab or Ads Manager's GMV Max tab | — | Not stated | Lowering the ROI target can help when spending is slower than expected one day after launch; keep each ROI setting at least three full days before adjusting it. | 2026-12-05 | F114, F115, F329, F331, F628 |
 | Schedule budget increase | Not stated | — | Not stated | With CBO this toggle sits at campaign level; a scheduled increase adds a fixed dollar amount to the daily budget, and turning the toggle off deactivates all planned increases. | 2026-12-05 | F615, F617, F618 |
-| Upgraded Smart+ budget mode `budget_mode` | /smart_plus/campaign/create/ | BUDGET_MODE_DYNAMIC_DAILY_BUDGET; BUDGET_MODE_DAY; BUDGET_MODE_TOTAL; BUDGET_MODE_INFINITE | BUDGET_MODE_DYNAMIC_DAILY_BUDGET; BUDGET_MODE_INFINITE | With CBO on the default is dynamic daily budget; with CBO off the budget is a limit across the ad groups and the default is no limit (BUDGET_MODE_INFINITE). | 2026-12-18 | F1089 |
+| Upgraded Smart+ budget mode `budget_mode` | /smart_plus/campaign/create/ | BUDGET_MODE_DYNAMIC_DAILY_BUDGET; BUDGET_MODE_DAY; BUDGET_MODE_TOTAL; BUDGET_MODE_INFINITE | BUDGET_MODE_DYNAMIC_DAILY_BUDGET (when budget_optimize_on is true or not specified); BUDGET_MODE_INFINITE (when budget_optimize_on is false) | With CBO on the default is dynamic daily budget; with CBO off the budget is a limit across the ad groups and the default is no limit (BUDGET_MODE_INFINITE). | 2026-12-18 | F1089 |
 | Upgraded Smart+ budget strategy `budget_auto_adjust_strategy` | /smart_plus/campaign/create/ | AUTO_BUDGET_INCREASE; SCALE_BUDGET; UNSET | Not stated | AUTO_BUDGET_INCREASE is goal-based budget increase and SCALE_BUDGET is safe budget increase; both are allowlist-only. | 2026-12-18 | F1090 |
 
 ### Campaign: Campaign setup
@@ -205,7 +205,7 @@ Total: 655 rows.
 | Upgraded Smart+ campaign type `campaign_type` | /smart_plus/campaign/create/ | REGULAR_CAMPAIGN; IOS14_CAMPAIGN | REGULAR_CAMPAIGN | Chooses a regular campaign or an iOS 14 Dedicated Campaign. | 2026-12-18 | F1086 |
 | Promotion campaign settings `is_promotional_campaign` | /smart_plus/campaign/create/ | true; false | false | Turns on promotion campaign settings for new releases, events and time-bound offers; some uses are allowlist-only. | 2026-12-18 | F1087 |
 | Gaming advertiser compliance agreement `gaming_ad_compliance_agreement` | /smart_plus/campaign/create/ | ON; OFF | OFF | Agrees to the Compliance Assurance Policy for Gaming Advertisers; it is allowlist-only. | 2026-12-18 | F1088 |
-| Upgraded Smart+ app profile page state `campaign_app_profile_page_state` | /smart_plus/campaign/create/ | ON; OFF | OFF | Turns the app profile page on or off for delivery; ON needs the page_id of an App Profile Page. | 2026-12-18 | F1088 |
+| Upgraded Smart+ app profile page state `campaign_app_profile_page_state` | /smart_plus/campaign/create/ | ON; OFF | OFF (valid only for an App Promotion iOS Dedicated Campaign without a catalog) | Turns the app profile page on or off for delivery; ON needs the page_id of an App Profile Page. | 2026-12-18 | F1088 |
 
 ### Campaign: Catalog and commerce
 
@@ -227,7 +227,7 @@ Total: 655 rows.
 |---|---|---|---|---|---|---|
 | App signal strategy | Not stated | MMP; eAPI | Not stated | An app signal strategy must be chosen before creating Smart+ Catalog App campaigns. | 2026-12-05 | F505 |
 | Attribution window (SKAN 4.0 app campaign) | Not stated | 0-2 days | Not stated | Sets the attribution window; automated rules fall back to 0-2 days only if none was chosen and never change a window chosen manually. | 2026-12-05 | F52–F55 |
-| iOS 14 postback window `postback_window_mode` | /campaign/create/ | POSTBACK_WINDOW_MODE1; POSTBACK_WINDOW_MODE2; POSTBACK_WINDOW_MODE3 | POSTBACK_WINDOW_MODE1 | Sets the postback window for IOS14_CAMPAIGN campaigns created as DISABLE (MODE1 first postback, MODE2 3-7 days, MODE3 8-35 days); when it is not passed for an app with SKAN 4.0 enabled it defaults to MODE1; it cannot be updated once set. | 2026-12-18 | F909, F1095 |
+| iOS 14 postback window `postback_window_mode` | /campaign/create/ | POSTBACK_WINDOW_MODE1; POSTBACK_WINDOW_MODE2; POSTBACK_WINDOW_MODE3 | POSTBACK_WINDOW_MODE1 (when not passed, for an iOS 14 campaign created as DISABLE with SKAN 4.0 enabled) | Sets the postback window for IOS14_CAMPAIGN campaigns created as DISABLE (MODE1 first postback, MODE2 3-7 days, MODE3 8-35 days); when it is not passed for an app with SKAN 4.0 enabled it defaults to MODE1; it cannot be updated once set. | 2026-12-18 | F909, F1095 |
 | Upgraded Smart+ Realtime API bidding `rta_bid_enabled` and `rta_product_selection_enabled` | /smart_plus/campaign/create/ | true; false | false | Turns on RTA bidding or RTA product selection; both are limited to set objectives and need an rta_id. | 2026-12-18 | F1093 |
 
 ### Campaign: Other
@@ -357,7 +357,7 @@ Total: 655 rows.
 | Deep funnel optimization `deep_funnel_optimization_status` | /adgroup/create/ | ON; OFF | OFF | Valid for lead generation ad groups; ON optimizes for deeper funnel events as well as the primary event. | 2026-12-17 | F1003 |
 | Deep funnel optimization status `deep_funnel_optimization_status` | /adgroup/create/ | ON; OFF | OFF | Turns deep funnel optimization on or off; it is valid only for lead generation. | 2026-12-17 | F960 |
 | Lead generation form type `promotion_target_type` | /adgroup/create/ | INSTANT_PAGE; EXTERNAL_WEBSITE | Not stated | Sets the lead generation form as an Instant Form or a Website Form. | 2026-12-17 | F954 |
-| Messaging app type `messaging_app_type` | /adgroup/create/ | MESSENGER; WHATSAPP; ZALO; LINE; IM_URL | IM_URL | Sets the messaging app for the ad group; it defaults to IM_URL for the CLICK goal and cannot be updated once set. | 2026-12-17 | F955 |
+| Messaging app type `messaging_app_type` | /adgroup/create/ | MESSENGER; WHATSAPP; ZALO; LINE; IM_URL | IM_URL (for the CLICK goal) | Sets the messaging app for the ad group; it defaults to IM_URL for the CLICK goal and cannot be updated once set. | 2026-12-18 | F955 |
 | Multiple Location Selection | Not stated | Website; Instant form; TikTok direct messages | Not stated | With several destinations selected, AIGC can automate setup across them, such as the website, instant form and TikTok direct messages. | 2026-12-05 | F25 |
 | Optimization location | Optimization locations | TikTok Direct Messages; Support website; instant form; Phone Calls; App; Website; Instant Form; External website | Not stated | Sets the optimization location; selecting Instant Form at the ad group level creates a rich content form during campaign setup. | 2026-12-05 | F24, F26, F74, F182, F360, F380, F574 |
 
@@ -382,13 +382,13 @@ Total: 655 rows.
 | `view_attribution_window` | /adgroup/create/ | OFF; ONE_DAY; SEVEN_DAYS | Not stated | Sets the view-through window for counting conversions; it must be passed together with click_attribution_window. | 2026-12-17 | F997, F1000 |
 | View-through attribution | Not stated | off; 1 day; 7 days | Not stated | Sets the view-through attribution window for the ad group; attribution settings lock after the ad group is published. | 2026-12-05 | F295, F297 |
 | VTA | Not stated | off; 1 day | Not stated | Sets the view-through attribution window for new ad groups after moving to the Self-Attributing Network. | 2026-12-05 | F215 |
-| Upgraded Smart+ deep funnel optimization `deep_funnel_optimization_status` | /smart_plus/adgroup/create/ | ON; OFF | OFF | Valid only for Lead Generation; when ON, the event source is PIXEL, OFFLINE or CRM. | 2026-12-18 | F1111 |
+| Upgraded Smart+ deep funnel optimization `deep_funnel_optimization_status` | /smart_plus/adgroup/create/ | ON; OFF | OFF (valid only for Lead Generation) | Valid only for Lead Generation; when ON, the event source is PIXEL, OFFLINE or CRM. | 2026-12-18 | F1111 |
 | Value window `vbo_window` | /smart_plus/adgroup/create/ | SEVEN_DAYS; ZERO_DAY | SEVEN_DAYS | Sets the time window of the bidding strategy for value-based optimization: the first seven days or the current day; it cannot be updated once set. | 2026-12-18 | F1112 |
 | Engaged-view attribution window `engaged_view_attribution_window` | /smart_plus/adgroup/create/ | OFF; ONE_DAY; SEVEN_DAYS; FOURTEEN_DAYS; TWENTY_EIGHT_DAYS | OFF | Sets the engaged view-through window; FOURTEEN_DAYS and TWENTY_EIGHT_DAYS are valid only in Upgraded Smart+ Ads with Website and App Optimization. | 2026-12-18 | F1113 |
 | Click and view attribution windows `click_attribution_window` and `view_attribution_window` | /smart_plus/adgroup/create/; /tool/attribution_window/ | OFF; ONE_DAY; SEVEN_DAYS; FOURTEEN_DAYS; TWENTY_EIGHT_DAYS | Not stated | Click window takes all five values and view window takes OFF, ONE_DAY or SEVEN_DAYS; if you pass none of the attribution settings, default settings, if any, are used, and /tool/attribution_window/ lists the allowed and default values. | 2026-12-18 | F1114 |
 | Attribution event count `attribution_event_count` | /smart_plus/adgroup/create/ | UNSET; EVERY; ONCE | Not stated | EVERY counts multiple events from someone as separate conversions and ONCE counts them as one. | 2026-12-18 | F1115 |
 | App attribution and data source (Upgraded Smart+) | /smart_plus/adgroup/create/ | MMP; SAN; EVENT_SDK; EVENT_API | Not stated | app_attribution_source takes MMP or SAN and app_data_source takes MMP, EVENT_SDK or EVENT_API; neither can be updated once set. | 2026-12-18 | F1116 |
-| Deep funnel optimization `deep_funnel_optimization_status` (legacy ad group) | /adgroup/create/ | ON; OFF | OFF | Turns deep funnel optimization on or off for the ad group. | 2026-12-18 | F1111, F1136 |
+| Deep funnel optimization `deep_funnel_optimization_status` (legacy ad group) | /adgroup/create/ | ON; OFF | OFF (valid only for Lead Generation) | Turns deep funnel optimization on or off for the ad group. | 2026-12-18 | F1111, F1136 |
 
 ### Ad group: Placements and brand safety
 
@@ -431,7 +431,7 @@ Total: 655 rows.
 | `vertical_sensitivity_id` | /adgroup/create/ | — | Not stated | Sets the vertical sensitivity ID; valid only on TikTok placement with STANDARD_INVENTORY or LIMITED_INVENTORY brand safety. | 2026-12-17 | F981 |
 | Web VBO placements | Not stated | TikTok; TikTok Pangle; Global App Bundle | Not stated | Lists the placements for Web VBO campaigns. | 2026-12-05 | F819 |
 | Upgraded Smart+ ad comments `comment_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disallows comments on your ads on TikTok; it does not apply if the creator has organic or ad comments turned off, and keeping comments on may help increase impressions and conversions. | 2026-12-18 | F1121, F1122 |
-| Upgraded Smart+ organic comments `organic_comment_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disallows organic comments; valid only with automatic placement or normal placement that includes PLACEMENT_TIKTOK, and it does not apply to Spark videos or if the creator has comments off. | 2026-12-18 | F1123 |
+| Upgraded Smart+ organic comments `organic_comment_disabled` | /smart_plus/adgroup/create/ | true; false | false (valid only with automatic placement, or normal placement that includes PLACEMENT_TIKTOK) | true disallows organic comments; valid only with automatic placement or normal placement that includes PLACEMENT_TIKTOK, and it does not apply to Spark videos or if the creator has comments off. | 2026-12-18 | F1123 |
 | Upgraded Smart+ ad sharing `share_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disables sharing of the ad to third-party platforms. | 2026-12-18 | F1121 |
 | Upgraded Smart+ video downloads `video_download_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disallows downloading your video ads on TikTok. | 2026-12-18 | F1121 |
 
@@ -496,18 +496,19 @@ Total: 655 rows.
 | Carriers `carrier_ids` (choices from /tool/carrier/) | /adgroup/create/; /tool/carrier/ | — | Not stated | The carrier choices are not a fixed list: /tool/carrier/ returns them per country or location, each with a carrier_id, a name and an in_use flag that says whether it can be targeted, plus its HNI IDs (also with an in_use flag). | 2026-12-18 | F1008, F1077, F1078 |
 | Operating system versions (choices from /tool/os_version/) | /tool/os_version/ | ANDROID; IOS | Not stated | Lists the operating system versions; you choose the os_type (ANDROID or IOS) and each version comes back with an os_id, os_type, version and name. | 2026-12-18 | F1079 |
 | Device model levels (choices from /tool/device_model/) | /tool/device_model/ | BRAND; SERIES; MODEL | Not stated | Lists the device models by brand, series and model for Android and iOS; only models marked active (is_active) can be targeted. | 2026-12-18 | F978, F1080 |
-| Internet service providers `isp_ids` (choices from /tool/targeting/list/) | /adgroup/create/; /tool/targeting/list/ with scene ISP | — | Not stated | ISP choices are returned per country or region location ID (up to 1000 IDs); a returned tag is ENABLED or DISABLED, and a disabled one gives the reason OFFLINE or NOT_SUPPORTED. Pass the returned IDs as isp_ids. | 2026-12-18 | F1081, F1082 |
-| Minimum Android version `min_android_version` | /adgroup/create/; /smart_plus/adgroup/create/ | NONE | Not stated | Sets the lowest Android version to reach; the values are NONE (no limitation) or a version from 4.0 up to 13.0, and /tool/os_version/ gives the latest list. | 2026-12-18 | F1096, F1097 |
-| Minimum iOS version `min_ios_version` | /adgroup/create/; /smart_plus/adgroup/create/ | NONE | Not stated | Sets the lowest iOS version to reach; the values are NONE (no limitation) or a version from 8.0 up to 16.4, and /tool/os_version/ gives the latest list. | 2026-12-18 | F1097, F1098 |
-| Operating systems `operating_systems` (enumeration) | Enumerations | ANDROID; IOS; PC | Not stated | The operating system values; PC is marked deprecated. | 2026-12-18 | F1099 |
+| Internet service providers `isp_ids` (choices from /tool/targeting/list/) | /adgroup/create/; /tool/targeting/list/ with scene ISP | — | Not stated | ISP choices are returned per country or region location ID, up to a set number of IDs per call; a returned tag is ENABLED or DISABLED, and a disabled one gives the reason OFFLINE or NOT_SUPPORTED. Pass the returned IDs as isp_ids. | 2026-12-18 | F1081, F1082 |
+| Minimum Android version `min_android_version` | /adgroup/create/; /smart_plus/adgroup/create/ | NONE; 4.0 to 13.0 | Not stated | Sets the lowest Android version to reach; the values are NONE (no limitation) or a version from 4.0 up to 13.0, and /tool/os_version/ gives the latest list. | 2026-12-18 | F1096, F1097 |
+| Minimum iOS version `min_ios_version` | /adgroup/create/; /smart_plus/adgroup/create/ | NONE; 8.0 to 16.4 | Not stated | Sets the lowest iOS version to reach; the values are NONE (no limitation) or a version from 8.0 up to 16.4, and /tool/os_version/ gives the latest list. | 2026-12-18 | F1097, F1098 |
+| Operating systems `operating_systems` (enumeration) | Enumerations | ANDROID; IOS; PC | Not stated | The operating system values; the same field as the `operating_systems` row for /adgroup/create/ in this section, and PC is marked deprecated. | 2026-12-18 | F1099 |
 | Upgraded Smart+ device targeting | /smart_plus/adgroup/create/ | — | Not stated | Operating systems, minimum OS versions, device models, connection types, carriers, ISPs and device price ranges are available only under custom targeting; automatic targeting without suggestions allows operating_systems among its audience controls. | 2026-12-18 | F1097, F1100, F1101 |
 | Upgraded Smart+ targeting mode `targeting_optimization_mode` | /smart_plus/adgroup/create/ | AUTOMATIC; MANUAL | AUTOMATIC | AUTOMATIC is automatic targeting and MANUAL is custom targeting, which may limit delivery and campaign performance. | 2026-12-18 | F1102 |
 | Audience suggestions `suggestion_audience_enabled` | /smart_plus/adgroup/create/ | true; false | false | Turns audience suggestions on or off for automatic targeting; it cannot be true if RTA is enabled at campaign level. | 2026-12-18 | F1103 |
-| Upgraded Smart+ audience age `spc_audience_age` | /smart_plus/adgroup/create/ | OVER_EIGHTEEN | OVER_EIGHTEEN | Sets the audience age control for automatic targeting; it is not stated whether other values exist. | 2026-12-18 | F1104 |
-| Shopping ads retargeting `shopping_ads_retargeting_type` | /smart_plus/adgroup/create/ | OFF | OFF | Sets the shopping ads retargeting type; only the default is named. | 2026-12-18 | F1104 |
-| App install status `app_install_status` | /smart_plus/adgroup/create/ | ALL | ALL | Sets which app install status the audience has; only the default is named. | 2026-12-18 | F1104 |
-| App targeting type `app_targeting_type` | /smart_plus/adgroup/create/ | PROSPECT | PROSPECT | Optional with the default PROSPECT for e-commerce catalog campaigns sold to a website or to website and app; iOS 14 dedicated campaigns can use only PROSPECT. | 2026-12-18 | F1105 |
-| HFSS and LHF flags `is_hfss` and `is_lhf_compliance` | /smart_plus/adgroup/create/ | true; false | false | Mark an ad as promoting high fat, salt or sugar products and as meeting the UK Less Healthy Foods regulations. | 2026-12-18 | F1106 |
+| Upgraded Smart+ audience age `spc_audience_age` | /smart_plus/adgroup/create/ | ALL; OVER_EIGHTEEN; OVER_TWENTY_FIVE | OVER_EIGHTEEN | Sets the age group the ad group targets: all ages, 18+ or 25+; ALL is allowlist-only and needs the campaign's smart_plus_adgroup_mode to be MULTIPLE. | 2026-12-18 | F1104, F1144 |
+| Shopping ads retargeting `shopping_ads_retargeting_type` | /smart_plus/adgroup/create/ | LAB1; LAB2; LAB3; OFF | OFF (valid only for e-commerce catalog Website Conversions campaigns with custom targeting) | Sets the retargeting type: LAB1 viewed or added to cart but did not buy, LAB2 added to cart but did not buy, LAB3 custom combination, OFF no retargeting; with app_targeting_type PROSPECT it can only be OFF. | 2026-12-18 | F1104, F1145 |
+| App install status `app_install_status` | /smart_plus/adgroup/create/ | ALL; NOT_INSTALLED | ALL (valid only for e-commerce catalog Website Conversions campaigns sold to an app, with custom targeting) | Targets people by whether they have installed your app: ALL shows ads either way, NOT_INSTALLED targets people who have not installed it; needs app_targeting_type PROSPECT. | 2026-12-18 | F1104, F1146 |
+| App targeting type `app_targeting_type` | /smart_plus/adgroup/create/ | PROSPECT | PROSPECT (optional, for e-commerce catalog campaigns sold to a website, or website and app) | Optional with the default PROSPECT for e-commerce catalog campaigns sold to a website or to website and app; iOS 14 dedicated campaigns can use only PROSPECT. | 2026-12-18 | F1105 |
+| HFSS and LHF flags `is_hfss` and `is_lhf_compliance` | /smart_plus/adgroup/create/ | true; false | false (is_hfss applies only with custom targeting) | Mark an ad as promoting high fat, salt or sugar products and as meeting the UK Less Healthy Foods regulations. | 2026-12-18 | F1106 |
+| Upgraded Smart+ operating systems `operating_systems` | /smart_plus/adgroup/create/ | ANDROID; IOS | ANDROID (when promotion_type is APP_ANDROID); IOS (when promotion_type is APP_IOS) | Sets the one operating system targeted; it is ignored and set from promotion_type for app promotion types. | 2026-12-18 | F1148 |
 
 ### Ad group: Other
 
@@ -517,9 +518,10 @@ Total: 655 rows.
 | `operation_status` | /adgroup/create/ | ENABLE; DISABLE; FROZEN | ENABLE | Turns the ad group on or off; FROZEN means the ad group is terminated and cannot be enabled. | 2026-12-18 | F1001, F1136 |
 | Share disabled `share_disabled` | /adgroup/create/ | true; false | false | Set to true, turns off sharing; true is valid only for certain objectives on TikTok or automatic placement. | 2026-12-17 | F967 |
 | Status of duplicated ad group | Not stated | — | enabled by default | Newly duplicated ad groups are enabled by default. | 2026-12-05 | F377 |
-| Instant messaging app type `messaging_app_type` | /smart_plus/adgroup/create/ | MESSENGER; WHATSAPP; ZALO; LINE; IM_URL | IM_URL | Sets the messaging app for an Instant Messaging ad group; the default IM_URL applies when optimization_goal is CLICK. | 2026-12-18 | F1119 |
-| Search keyword match type and automated keywords | /smart_plus/adgroup/create/ | PRECISE_WORD; PHRASE_WORD; BROAD_WORD | false | match_type sets how a search keyword matches; automated_keywords_enabled (true or false) lets the system find extra keywords and defaults to false. | 2026-12-18 | F1120 |
+| Instant messaging app type `messaging_app_type` | /smart_plus/adgroup/create/ | MESSENGER; WHATSAPP; ZALO; LINE; IM_URL | IM_URL (when optimization_goal is CLICK) | Sets the messaging app for an Instant Messaging ad group; the default IM_URL applies when optimization_goal is CLICK. | 2026-12-18 | F1119 |
+| Search keyword match type and automated keywords | /smart_plus/adgroup/create/ | PRECISE_WORD; PHRASE_WORD; BROAD_WORD | Not stated | match_type sets how a search keyword matches your ad. | 2026-12-18 | F1120 |
 | Creative material mode `creative_material_mode` | /adgroup/create/ | CUSTOM | CUSTOM | Sets the strategy for delivering creatives; only CUSTOM is named. | 2026-12-18 | F1139 |
+| Upgraded Smart+ automated keywords `automated_keywords_enabled` | /smart_plus/adgroup/create/ | true; false | false (valid only for Search Ads Campaigns) | Lets the system find extra relevant keywords to expand reach. | 2026-12-18 | F1120 |
 
 ## Ad level
 
@@ -543,7 +545,7 @@ Total: 655 rows.
 | `affiliate_posts_enabled` | Not stated | — | true | Controls affiliate posts under automatic creative selection in Product GMV Max. | 2026-12-17 | F1016 |
 | AI-generated Content call-to-action (AIGC CTA) | Automatic enhancements | — | Not stated | When turned on for eligible Web Traffic campaigns, AI creates CTA text and applies eligible CTA options during delivery. | 2026-12-05 | F441, F444 |
 | AI-generated content disclaimer | Not stated | This ad contains AI-generated content | Not stated | Checking the toggle labels the ad as AI-generated content. The option shows only with TikTok as the sole placement and locks after submission unless the media changes. | 2026-12-05 | F280–F283 |
-| AI-generated disclosure `aigc_disclosure_type` | /ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED | SELF_DISCLOSURE attaches the advertiser-labeled AI-generated label to the ad; NOT_DECLARED does not; valid only when identity_type is CUSTOMIZED_USER. | 2026-12-18 | F943, F1138 |
+| AI-generated disclosure `aigc_disclosure_type` | /ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED (valid only when identity_type is CUSTOMIZED_USER) | SELF_DISCLOSURE attaches the advertiser-labeled AI-generated label to the ad; NOT_DECLARED does not; valid only when identity_type is CUSTOMIZED_USER. | 2026-12-18 | F943, F1138 |
 | Allow direct messages from | Not stated | Everyone | Not stated | Must be set to Everyone to run TikTok Direct Messaging Ads. | 2026-12-05 | F637, F675–F677 |
 | Asset Authorization | ad level settings when creating or editing a campaign | — | Not stated | A checkbox that appears only for campaigns with TikTok chosen as a placement. | 2026-12-05 | F292, F293 |
 | Authorization duration | ad settings module | 7; 30; 60; 365 | Not stated | Sets the number of days the creator authorizes the post for Spark Ads. | 2026-12-05 | F509, F510 |
@@ -673,7 +675,7 @@ Total: 655 rows.
 | Product specific type `product_specific_type` | /ad/create/ | ALL; PRODUCT_SET; CUSTOMIZED_PRODUCTS | Not stated | For catalog video shopping ads, sets which products show: CUSTOMIZED_PRODUCTS uses sku_ids and PRODUCT_SET uses item_group_ids or product_set_id. | 2026-12-17 | F926 |
 | Shopping ads deeplink type `shopping_ads_deeplink_type` | /ad/create/ | NONE; CUSTOM; SHOPPING_ADS | NONE | Sets the deeplink type used for shopping ads. | 2026-12-17 | F940 |
 | Shopping ads fallback type `shopping_ads_fallback_type` | /ad/create/ | DEFAULT; CUSTOM; SHOPPING_ADS | Not stated | Sets the fallback type used for shopping ads. | 2026-12-17 | F940 |
-| Catalog creative auto-selection `catalog_creative_toggle` | /smart_plus/ad/create/ | true; false | false | Turns on auto-selection of creatives from your catalog; valid only when catalog_enabled is true at campaign level. | 2026-12-18 | F1143 |
+| Catalog creative auto-selection `catalog_creative_toggle` | /smart_plus/ad/create/ | true; false | false (valid only when catalog_enabled is true at campaign level) | Turns on auto-selection of creatives from your catalog; valid only when catalog_enabled is true at campaign level. | 2026-12-18 | F1143 |
 
 ### Ad: Measurement and events
 
@@ -698,9 +700,9 @@ Total: 655 rows.
 | Bulk Edit fields | Not stated | Ad Status; Name; Creative; Text; Destination Link | Not stated | Sets which ad fields can be changed in bulk with Bulk Edit. | 2026-12-05 | F72 |
 | Instant Form | Destination section | — | Not stated | An Instant Form is created or attached at the ad level after the ad group is set up. | 2026-12-05 | F797 |
 | Viewability post-bid partner `viewability_postbid_partner` | /ad/create/ | UNSET; MOAT; DOUBLE_VERIFY; IAS; ZEFR | Not stated | Sets the post-bid viewability partner; TikTok recommends MOAT over vast_moat_enabled. | 2026-12-17 | F946 |
-| Upgraded Smart+ ad status `operation_status` | /smart_plus/ad/create/ | — | ENABLE | Sets whether the ad is on when created. | 2026-12-18 | F1141 |
-| Upgraded Smart+ AI-generated disclosure `aigc_disclosure_type` | /smart_plus/ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED | Declares AI-generated content on the ad; NOT_DECLARED is the default. | 2026-12-18 | F943, F1141 |
-| Ads-only mode `dark_post_status` | /smart_plus/ad/create/ | ON; OFF | ON | Valid only for Spark Ads Push; ON limits your posts to paid traffic. | 2026-12-18 | F1142 |
+| Upgraded Smart+ ad status `operation_status` | /smart_plus/ad/create/ | ENABLE; DISABLE | ENABLE | Sets whether the ad is on when created. | 2026-12-18 | F1141, F1147 |
+| Upgraded Smart+ AI-generated disclosure `aigc_disclosure_type` | /smart_plus/ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED (valid only when identity_type is CUSTOMIZED_USER) | Declares AI-generated content on the ad; NOT_DECLARED is the default. | 2026-12-18 | F943, F1141 |
+| Ads-only mode `dark_post_status` | /smart_plus/ad/create/ | ON; OFF | ON (valid only for Spark Ads Push) | Valid only for Spark Ads Push; ON limits your posts to paid traffic. | 2026-12-18 | F1142 |
 
 ## Tools level
 
@@ -837,7 +839,7 @@ Total: 655 rows.
 | SKAdNetwork support | TikTok SDK | — | Not stated | Sets whether the TikTok SDK supports SKAdNetwork; the choice depends on which SDK updates the conversion value and whether a schema is uploaded to Events Manager. | 2026-12-05 | F547–F549 |
 | TikTok App ID | MMP dashboard | Android; iOS | Not stated | The MMP dashboard has one TikTok App ID input box per operating system, Android or iOS. | 2026-12-05 | F543 |
 | Unattributed events | MMP dashboard | — | Not stated | Must be turned on in the MMP dashboard to pass unattributed events back to TikTok. | 2026-12-05 | F412 |
-| Pixel name `pixel_name` | /pixel/create/ | — | Not stated | Names the pixel; the name must be unique, cannot contain emojis and is limited to 40 characters, and TikTok recommends a name that matches your website and one pixel per website. | 2026-12-18 | F1124 |
+| Pixel name `pixel_name` | /pixel/create/ | — | Not stated | Names the pixel; the name must be unique, cannot contain emojis and has a character limit, and TikTok recommends a name that matches your website and one pixel per website. | 2026-12-18 | F1124 |
 | Pixel category `pixel_category` | /pixel/create/ | ONLINE_STORE; FILLING_FORM; CONTACTS; LANDING_PAGE; CUSTOMIZE_EVENTS | CUSTOMIZE_EVENTS | Sets the pixel data connection category when passed; it no longer decides which events the pixel can measure and is to be deprecated. | 2026-12-18 | F1125 |
 | Manual Advanced Matching `advanced_matching_fields` | /pixel/create/ | phone_number; email | true | Turns on matching with the phone number and email that your site sends; each takes true or false. | 2026-12-18 | F1126 |
 | Automatic Advanced Matching `automatic_advanced_matching_fields` | /pixel/create/ | phone_number; email; name; address; external_id | false | Lets the pixel use customer details it collects, such as email, name and phone number, to improve match rates; each field takes true or false. | 2026-12-18 | F1127 |
