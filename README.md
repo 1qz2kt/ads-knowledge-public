@@ -9,8 +9,8 @@ This repository holds three knowledge bases about paid advertising, written to t
 | Folder | What it covers | Size | Checked |
 |---|---|---|---|
 | [`meta/`](meta/README.md) | Meta (Facebook, Instagram, Messenger, WhatsApp, Threads) across the whole funnel: from awareness to sales, leads and app installs | 27 module files (modules 00–17 and 19–27), about 660,000 words | 1 December 2026, extended 5 December 2026 |
-| [`google/`](google/README.md) | Google Ads across the whole funnel (Search, Performance Max, Shopping, YouTube, Demand Gen, App) | 22 module files, about 494,000 words | 5 December 2026 (modules 15–17: 6 December) |
-| [`tiktok/`](tiktok/README.md) | TikTok Ads across the whole funnel | 24 module files, about 393,000 words | 5 December 2026 (modules 15–17: 6 December) |
+| [`google/`](google/README.md) | Google Ads across the whole funnel (Search, Performance Max, Shopping, YouTube, Demand Gen, App) | 22 module files, about 508,000 words | 5 December 2026 (modules 15–17: 6 December) |
+| [`tiktok/`](tiktok/README.md) | TikTok Ads across the whole funnel | 24 module files, about 430,000 words | 5 December 2026 (modules 15–17: 6 December) |
 | [`research-kit/`](research-kit/README.md) | The tools, agent instructions and method used to build and refresh the knowledge bases | Python tools, briefs, workflows, tests | — |
 
 All three knowledge bases were researched and verified between 1 and 5 December 2026 (the Google and TikTok modules 15–17 on 6 December). Platforms change every few weeks, so treat every number as "true on the date the module states" and check the linked source before a big decision.
@@ -23,7 +23,9 @@ All three knowledge bases were researched and verified between 1 and 5 December 
 
 Have a work question about Meta, Google or TikTok? Start at the task index ([Meta](meta/task-index.md), [Google](google/task-index.md), [TikTok](tiktok/task-index.md)): questions grouped by stage of work, each linked to the part of the library that answers it.
 
-Each module has the same seven sections: the idea in plain words; mechanics (how the platform works, from its own pages); practitioner evidence; field hypotheses (untested); what is not known; check yourself (a quiz); and connects to (related modules). Meta modules 00–11 and 13 end with one more, a changelog.
+Need a figure, a control or a formula rather than a lesson? Each platform folder also has look-up pages in `reference/` (the limits and settings pages: [Meta](meta/reference/limits.md), [Google](google/reference/README.md), [TikTok](tiktok/reference/README.md); Google also has a page on how searches are matched) and maths pages in `maths/` ([Meta](meta/maths/README.md), [Google](google/maths/README.md), [TikTok](tiktok/maths/README.md)): the formulas and statistics behind auctions, pacing, the learning phase, bid strategies, ranking, attribution, lift tests and media mix models, with every worked example computed by a script.
+
+Each module has the same seven sections: the idea in plain words; mechanics (how the platform works, from its own pages); practitioner evidence; field hypotheses (untested); what is not known; check yourself (a quiz); and connects to (related modules). A module that was corrected after its first publication ends with one more, a changelog (on Meta, modules 00–11, 13, 24 and 25).
 
 ## How to read the evidence tags
 
@@ -66,7 +68,7 @@ Tips: keep it to one platform folder per question; ask it to cite module, sectio
 
 **2. Load modules into a Claude Project or NotebookLM.** Upload the platform's `README.md`, `14-glossary.md` and the modules for your question (for example `02-signals.md` and `10-measurement.md` for tracking and attribution). Both tools limit how much you can add, so choose the modules you need rather than everything. Ask the assistant to keep the evidence tags in its answers.
 
-**3. Search the facts directly.** Each platform has `research/facts.jsonl`: every recorded fact (about 60,000 across the three platforms), one per line, with its claim, the source address, its tag and the date it was checked. Search it with the included tool (Python 3.9 or later, nothing to install), from the top folder of this repository:
+**3. Search the facts directly.** Each platform has `research/facts.jsonl`: every recorded fact (about 63,000 across the three platforms), one per line, with its claim, the source address, its tag and the date it was checked. Search it with the included tool (Python 3.9 or later, nothing to install), from the top folder of this repository:
 
 ```bash
 python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl "learning phase 50"
@@ -114,7 +116,7 @@ Contributions are invite-only for now; anyone can read, download and use the lib
 
 ## What is in this repository, and what is not
 
-Included: the teaching modules, glossaries and READMEs; the facts with their source addresses (`research/facts.jsonl`, without the exact quotes); the maps from `Sources:` numbers to facts (`research/source-maps/`); 77 redacted Ads Manager screenshots for Meta module 19 (`meta/assets/ui/`); and the research kit.
+Included: the teaching modules, glossaries and READMEs; the task indexes, the decision trees generated from module 17 (`trees/`), the look-up pages (`reference/`) and the maths pages with their scripts (`maths/`); the facts with their source addresses (`research/facts.jsonl`, without the exact quotes); the maps from `Sources:` numbers to facts (`research/source-maps/`); 77 redacted Ads Manager screenshots for Meta module 19 (`meta/assets/ui/`); and the research kit.
 
 Not included: copies of the web pages that were read, the exact quote kept with each fact, Meta's per-topic evidence notes, working drafts, review packs and logs. Meta module 18 is not included.
 

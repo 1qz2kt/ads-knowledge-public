@@ -8,22 +8,22 @@ This folder teaches Google advertising across the whole funnel: from awareness a
 
 Have a work question? Start at the [task index](task-index.md): questions grouped by stage of work, each linked to the part of the library that answers it.
 
-To learn the subject, read the modules in the order below. The teaching modules come to about 462,000 words, so expect many sittings. A shorter route: read section 1 ("The idea in plain words") of every module in this order, then go back for section 2.
+To learn the subject, read the modules in the order below. The teaching modules come to about 478,000 words, so expect many sittings. A shorter route: read section 1 ("The idea in plain words") of every module in this order, then go back for section 2.
 
 | Stage | What you learn | Modules, in order | Words |
 |---|---|---|---|
 | 1. Vocabulary | What an account, campaign and ad are; the core numbers and their formulas | [00-foundations](00-foundations.md) | 21,000 |
-| 2. Mechanics | How an ad is chosen and priced; how your conversion data reaches the platform; how results are credited | [01-system-model](01-system-model.md) → [02-signals](02-signals.md) → [10-measurement](10-measurement.md) | 70,000 |
-| 3. Building campaigns | The settings you choose, in the order you choose them | [03-campaign-structure](03-campaign-structure.md) → [04-bidding-budget](04-bidding-budget.md) → [05-audiences](05-audiences.md) → [06-creative](06-creative.md) | 127,000 |
+| 2. Mechanics | How an ad is chosen and priced; how your conversion data reaches the platform; how results are credited | [01-system-model](01-system-model.md) → [02-signals](02-signals.md) → [10-measurement](10-measurement.md) | 74,000 |
+| 3. Building campaigns | The settings you choose, in the order you choose them | [03-campaign-structure](03-campaign-structure.md) → [04-bidding-budget](04-bidding-budget.md) → [05-audiences](05-audiences.md) → [06-creative](06-creative.md) | 131,000 |
 | 4. Your kind of business | Read the one that applies first; the others when needed | [07-catalog-commerce](07-catalog-commerce.md) → [08-leads](08-leads.md) → [09-app](09-app.md) | 69,000 |
-| 5. Upper and middle funnel | Awareness, reach, traffic, engagement, placements, creators and brand measurement | [20-awareness-reach](20-awareness-reach.md) → [22-placements-brand-safety](22-placements-brand-safety.md) → [24-reporting](24-reporting.md) | 62,000 |
+| 5. Upper and middle funnel | Awareness, reach, traffic, engagement, placements, creators and brand measurement | [20-awareness-reach](20-awareness-reach.md) → [22-placements-brand-safety](22-placements-brand-safety.md) → [24-reporting](24-reporting.md) | 64,000 |
 | 6. Rules and administration | What you may advertise and how; accounts, access, payments and billing | [13-policy-privacy](13-policy-privacy.md) → [25-admin-billing](25-admin-billing.md) | 61,000 |
-| 7. Diagnosis and action | Finding out why results changed; step-by-step recipes that combine the modules; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 53,000 |
+| 7. Diagnosis and action | Finding out why results changed; step-by-step recipes that combine the modules; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 57,000 |
 | Reference | Look things up; do not read end to end | [14-glossary](14-glossary.md), [15-sources-changelog](15-sources-changelog.md) for where the facts come from and what changed when, then [16-learning-resources](16-learning-resources.md) for what to read or watch next | — |
 
-Maths pages: [the maths behind Google advertising](maths/README.md) derives Ad Rank, price, budget and pacing, the statistics of learning status and conversion volume, and the maths of each bid strategy, with every worked example computed by a script.
+Maths pages: [the maths behind Google advertising](maths/README.md) derives Ad Rank, price, budget and pacing, the statistics of learning status and conversion volume, the maths of each bid strategy, how Google predicts and matches (its research papers), attribution and modelled conversions, lift tests and experiments, and the Meridian media mix model, with every worked example computed by a script.
 
-Reference page: [limits and rules](reference/limits.md) lists the numbers Google sets (minimums, maximums, specs, time windows, account and policy limits), one row each with the date checked and the fact behind it.
+Reference pages: [limits and rules](reference/limits.md) lists the numbers Google sets (minimums, maximums, specs, time windows, account and policy limits), one row each with the date checked and the fact behind it; [settings](reference/settings.md) lists the settings by level, with the options and the default where a source states one; [search matching](reference/search-matching.md) sets out which searches your ads can enter, as one ordered flow. See the [reference index](reference/README.md).
 
 ### What each module is for
 
@@ -91,7 +91,8 @@ Tags on every claim:
 - `research/facts.jsonl`: every fact, one per line, with its fact ID (`fid`), source URL, claim, tier (tag) and the date it was checked.
 - `reference/`: look-up pages built from the facts; see [reference/README.md](reference/README.md).
 - `maths/`: derivations with scripts that recompute every worked example; see [maths/README.md](maths/README.md).
-- `research/source-maps/`: one file for each module that has `Sources:` lines (00 to 13, 20, 22, 24 and 25), turning their numbers (F1, F2, …) into fact IDs and source URLs.
+- `trees/`: the decision trees of module 17 as data, generated from the module by a script; see [trees/README.md](trees/README.md).
+- `research/source-maps/`: one file for each module that has `Sources:` lines (00 to 13, 17, 20, 22, 24 and 25), turning their numbers (F1, F2, …) into fact IDs and source URLs. The reference pages (`limits.json`, `search-matching.json`, `settings.json`) and each maths page (`maths-<page>.json`) have a map too.
 
 ### How to trace a claim
 

@@ -1,7 +1,9 @@
 # 16 — Learning resources
-Verified on: 2026-12-01 · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-01 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (a pointer line, a coverage note and a changelog added; no resource changed)
 
 How to use this list: start with Meta's own pages in the first table, because they set the rules that every other source is describing. Each topic below then gives ranked videos, written practitioner and research reading, and a few public posts. Tiers follow the evidence scheme: [E] is Meta engineering or an official Meta channel, [P] is a named practitioner, agency, vendor or trade-press source, and [S] is a social post or creator opinion without disclosed data. Creator videos and posts are hypotheses to test in your own account, not findings, and any claim about how Meta's system works stays unverified until a Meta page or engineering post confirms it. Items marked (vendor) sell a tool or service, so their data tends to favour their own product. Check the date on every item before you act on it, because Meta changes its auction, attribution and policy rules often and an older video may describe a setting that no longer exists.
+
+Looking up a number, a setting or a formula rather than something to read or watch? Use the [limits](reference/limits.md) and [settings](reference/settings.md) pages and the [maths pages](maths/README.md) in this library.
 
 ## Meta's own pages worth bookmarking
 
@@ -553,3 +555,15 @@ How to use this list: start with Meta's own pages in the first table, because th
 | Hedgie on X: commentary on Meta's commercial terms effective 30 Oct 2026 | Hedgie (@HedgieMarkets) | 2026-10-20 | [P] | Commentary on AI error liability | https://x.com/HedgieMarkets/status/2112688061352235132 |
 | Alex on X: Meta stopped accepting part of a neobank's credit-card BINs (30 Oct 2026) | Alex (@obchakevich_) | 2026-10-30 | [S] | Reported account impact of BIN rules | https://x.com/obchakevich_/status/2116105935798079715 |
 | Brett Fish on X: clarifies H&W categorisation vs Core Setup and custom events | Brett Fish (@brett_fish) | 2025-07-09 | [P] | Categorisation versus custom events | https://x.com/brett_fish/status/1943021325754470891 |
+
+## What this list does not cover
+
+- Modules 00, 12, 17, 19 and 20 to 27 have no section in this list. It was checked on 2026-12-01, before modules 20 to 27 were added on 2026-12-05. For those modules, follow the `Sources:` lines in the module to the pages behind it.
+
+## Changelog
+
+What changed in this module after its first check, newest first.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-18 | Added a pointer to the limits, settings and maths pages and a note on which modules have no section. No resource was added, removed or re-checked | Top, and the end of the page |

@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (runbook freshness rows and task-index freshness row in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows and task-index freshness row in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 ## 1. How this knowledge base was sourced
 
@@ -457,6 +457,17 @@ On 5 December 2026 the knowledge base was extended to the whole funnel (modules 
 Sixty-two Meta developer documentation pages (for example the affiliate partnership API) show no content even to a signed-in visitor; they appear to be open only to approved partners and are not covered. Meta's business news page had no item newer than 27 October 2026 when checked on 5 December 2026, and the items on Meta's Newsroom since 5 November were consumer news. Dated changes found in this round are listed where they belong: in section 0 ("Changes since 1 December 2026") of each update supplement, and, for trade-press reports of the last four weeks, in [27-recent-changes](27-recent-changes.md). The open questions this round could not settle are in each supplement's "What is still not known" list and in section 5 of each new module.
 
 ## 8. Changelog
+
+### 2026-12-18: front-door freshness
+
+Internal check of the front pages (the root README, this folder's README, module 16) against the current files. Every link resolves and every module, maths page and reference page is listed. No research fact was added.
+
+| Date | Where | Earlier statement | Now |
+|---|---|---|---|
+| 2026-12-18 | README 2 and root README | Modules 00–11 and 13 add an eighth section, a changelog | Modules 24 and 25 have one too: 00–11, 13, 24 and 25 |
+| 2026-12-18 | README 4 | The `research/` folder holds one folder per topic (`T00`–`T15`) with a file per kind of source | This shared copy holds only `facts.jsonl` and `source-maps/`; the per-topic notes stay in the owner's working copy, as the root README says |
+| 2026-12-18 | README 4 | The fact counts of the original build and the December extension, with no total | Adds that `facts.jsonl` holds 20,165 facts on 2026-12-18, more than those counts add up to |
+| 2026-12-18 | 16 | No pointer to the look-up and maths pages; no note that modules 00, 12, 17, 19 and 20 to 27 have no section; no changelog | Pointer line, coverage note and a changelog added; no resource changed |
 
 ### 2026-12-18: runbook freshness
 

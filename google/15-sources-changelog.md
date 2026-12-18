@@ -464,6 +464,18 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module after its first check, newest first.
 
+### 2026-12-18: front-door freshness
+
+Internal check of the front pages (the root README, this folder's README, the maths and reference READMEs and module 16) against the current files. Every link resolves, every module, maths page and reference page is listed, and the word counts were recomputed with a script (whitespace-separated words per file). No research fact was added.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-18 | README: the teaching modules were given as about 462,000 words; now about 478,000. Stage cells for stages 2, 3, 5 and 7 (70,000, 127,000, 62,000, 53,000) are now 74,000, 131,000, 64,000 and 57,000 | README 1 |
+| 2026-12-18 | README: the maths line named only Ad Rank and pacing, learning status and conversion volume, and bid strategies; it now names all seven pages (adds how Google predicts and matches, attribution, lift tests and experiments, and Meridian). The reference line named the limits page only; it now names the settings and search-matching pages and the reference index | README 1 |
+| 2026-12-18 | README: the Files list gains `trees/`; the source maps are listed as 00 to 13, 17, 20, 22, 24 and 25 (17 was missing), plus the reference and maths maps | README 4 |
+| 2026-12-18 | Module 16: pointer to the look-up and maths pages, a note that modules 12 and 17 have no section, and a changelog row; no resource changed | 16 |
+| 2026-12-18 | Root README, size row: 22 module files, about 494,000 words; now about 508,000 | Root README |
+
 ### 2026-12-18: runbook freshness
 
 Internal check of every step and node of the project runbook (module 17) against the modules and pages it points to, after the changes since it was last checked (the settings and limits gaps, the lift-test, Meridian and matching cards, the 2026-12-18 budget and Learning change, and the task indexes). Every link and section label resolves. Each step below was corrected only from text already in the library; no new fact and no source-map entry was added. Pointers to the limits, settings and search-matching pages, the maths pages and the task index were added where a reader of that step needs them.
