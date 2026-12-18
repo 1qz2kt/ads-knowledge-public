@@ -995,7 +995,7 @@ Documents "may be required" to show the business or organisation is eligible to 
 
 Creating an ad account requires verifying the business [M]. Verifying at Business Center level passes verified status to every ad account under it [M]. For some businesses, verification is mandatory once spend crosses a threshold: crossing it triggers a notification and starts a countdown to the deadline, and finishing before the deadline keeps campaigns running instead of being paused [M]. The pages do not state the threshold value in the material found here.
 
-Track status in Ads Manager under Account Setup, then Basic Information, then Account Status [M]. Verification is only for users aged 18 or older [M]. Identity is confirmed by SMS or voice call before the application is submitted [M]. Review typically takes 1 to 5 business days [M]. Once verified, the company name and category are added to the Business Profile [M]. Verified Business Accounts (the Blue-V mark) are needed for advanced commercial features such as Destination Links, and a Business Account becomes one only after TikTok verifies it [M].
+Track status in Ads Manager under Account Setup, then Basic Information, then Account Status [M]. Verification is only for users aged 18 or older [M]. Identity is confirmed by SMS or voice call before the application is submitted [M]. Review typically takes 1 to 5 business days [M]; the About business verification page says a Business Center pending status may take up to two business days [M]. The pages differ; plan for up to 5 business days. [I] Once verified, the company name and category are added to the Business Profile [M]. Verified Business Accounts (the Blue-V mark) are needed for advanced commercial features such as Destination Links, and a Business Account becomes one only after TikTok verifies it [M].
 
 #### Document requirements
 
@@ -1054,7 +1054,7 @@ Brand Check is a check that the brand in an ad belongs to the advertiser. The ad
 
 If a TikTok for Business account is compromised, TikTok suspends it; after investigation it notifies you and reimburses charges from unauthorised activity [M]. A locked-out account is recovered after support verifies ownership [M]. After too many code requests, wait at least one hour [M]. Before login troubleshooting, make sure you can reach the linked phone or email, which you change under Account Settings, then User Settings [M]. For failed card payments: check funds or credit, turn off VPN or pop-up blockers, and confirm the card supports 3D Secure (3DS) and that 3DS is correct, or ask the issuing bank [M].
 
-Sources: F987–F989, F991–F998, F1000–F1003, F1008–F1010, F1011–F1017, F1018–F1019, F1024–F1025, F1027–F1028, F1032–F1038, F1040–F1045, F1062–F1069, F1074–F1075, F1077–F1079, F1082–F1083, F1085–F1088, F1092–F1095, F1099–F1107, F1108, F1111–F1112, F1122–F1125, F1131–F1138, F1142–F1149
+Sources: F987–F989, F991–F998, F1000–F1003, F1008–F1010, F1011–F1017, F1018–F1019, F1024–F1025, F1027–F1028, F1032–F1038, F1040–F1045, F1062–F1069, F1074–F1075, F1077–F1079, F1082–F1083, F1085–F1088, F1092–F1095, F1099–F1107, F1108, F1111–F1112, F1122–F1125, F1131–F1138, F1142–F1149, F1765
 
 ### 2.8 Suspension, appeals and transaction appeals
 

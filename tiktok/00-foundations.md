@@ -227,9 +227,9 @@ Sources: F52, F53, F54, F76, F102, F194, F267, F268
 
 #### Why verification matters
 
-Business verification status can affect whether you can post ads at all [M]. Verification becomes required once ad spend reaches a set threshold, measured on the Business Center or on Ads Manager [M]. The pages found give no figure for that threshold (see What is not known). The practical consequence [I]: a center that starts small and unverified can later be stopped by the threshold in the middle of a growing campaign, so verifying early removes that risk. Verification also unlocks features: creating an organization-owned TikTok account needs a center that has passed business verification [M], and the platform recommends verifying all TikTok accounts to avoid disruption when linking them to ad accounts [M].
+Business verification status can affect whether you can post ads at all [M]. Verification becomes required once ad spend reaches a set threshold, measured on the Business Center or on Ads Manager [M]. The About business verification page says the threshold varies by country or region and is stated in the notification; no figure is given in the pages found (see What is not known). A different page (the intellectual property policy page) says creating an ad account requires verifying your business information [M]; the pages are not reconciled, so verify at setup rather than waiting for the threshold. [I] The practical consequence [I]: a center that starts small and unverified can later be stopped by the threshold in the middle of a growing campaign, so verifying early removes that risk. Verification also unlocks features: creating an organization-owned TikTok account needs a center that has passed business verification [M], and the platform recommends verifying all TikTok accounts to avoid disruption when linking them to ad accounts [M].
 
-Sources: F250, F251, F271, F272
+Sources: F250, F251, F271, F272, F1371
 
 #### What gets verified, and by whom
 
@@ -240,9 +240,9 @@ Sources: F250, F251, F271, F272
 | Agency Business Center | Only the center's admin | Agencies must verify it [M] |
 | Legal representative | The center's admin | Mandatory before creating an Organization Account; accepts a Passport, Driver's license or National ID plus the ID number [M] |
 
-The verification code email must go to the same address you registered with on Ads Manager [M]. After submission the status shows Pending while company information is reviewed, which may take up to two business days [M]. Worked example [I]: a submission sent on a Friday afternoon can legitimately still be pending until the following Tuesday.
+The verification code email must go to the same address you registered with on Ads Manager [M]. After submission the status shows Pending while company information is reviewed, which may take up to two business days (About business verification page) [M]; the register-a-business-account page says review typically takes 1 to 5 business days [M]. The pages differ; plan for up to 5 business days. [I] Worked example [I]: a submission sent on a Friday afternoon can legitimately still be pending until the following Tuesday.
 
-Sources: F5, F6, F7, F8, F9, F10, F11, F12, F259, F262
+Sources: F5, F6, F7, F8, F9, F10, F11, F12, F259, F262, F1372
 
 #### Document rules
 

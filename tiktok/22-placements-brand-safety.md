@@ -276,7 +276,7 @@ This section covers four different exclusion tools. They act at different points
 | [**Category exclusion**](14-glossary.md#category-exclusion) | Content in categories you choose (up to 4). | TikTok's own feeds and TikTok Lite. |
 | Video Exclusion List (and a Profile Feed Exclusion List) | Specific videos or profiles you name. | Account level, for brand-safety-eligible placements. |
 | [**Block list**](14-glossary.md#block-list) (TikTok Ad Network) | Specific publisher apps by bundle ID. | TikTok Ad Network only. |
-| Negative keywords | Search queries that match your terms. | Search Ads campaigns, ad group level. |
+| Negative keywords | Search queries that match your terms. | Search Ads campaigns; account, campaign or ad group level. |
 
 #### Category exclusion
 Category Exclusion lets you block up to 4 categories when you set up pre-campaign brand safety controls. [M] It applies to the For You, Following, Profile and Search feeds and to TikTok Lite placements. [M] It works for performance auction traffic, app promotion, web conversion and lead generation objectives, but not for product sales. [M] It supports both Spark Ads (ads built from an organic post) and non-Spark ads. [M]
@@ -330,7 +330,7 @@ Sources: F145, F146, F263, F50, F150, F151, F152, F147, F148, F49, F149, F220, F
 #### Negative keywords (Search Ads)
 Keywords are required for Search Ads campaigns; at least 20 per ad group is recommended, and the same figure is advised when first launching. [M] They can be applied only at ad group level [M] and can be added, removed or edited after the campaign is active. [M] After the learning phase, match types can move from broad to phrase or exact to narrow targeting. [M]
 
-A **negative keyword** blocks delivery to queries that match it. [M] It uses the same three match types as regular keywords:
+A **negative keyword** blocks delivery to queries that match it. [M] Unlike the positive keywords above, negative keywords can be set at account, campaign or ad group level, up to 10,000 at each of the campaign, ad group and ad levels and 30,000 in total; account-level ones are added as broad match by default, and they can be added only after the campaign is built and saved [M] (negative keywords setup page, read 2026-12-05). It uses the same three match types as regular keywords:
 
 | Match type | How you type it | Blocking level | Blocks a search when... |
 |---|---|---|---|
@@ -342,7 +342,7 @@ Official example: adding [brown cat] as an exact negative blocks only the search
 
 Rules to remember: singular and plural forms, misspellings and synonyms are not blocked, so add each variation separately. [M] Capitalization variations are all blocked automatically. [M]
 
-Sources: F228, F231, F227, F230, F232, F229, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242
+Sources: F228, F231, F227, F230, F232, F229, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242, F652, F653, F654
 
 ### 2.5 Brand safety and suitability controls
 

@@ -291,7 +291,7 @@ The pages disagree in scope rather than in value: the custom-events rule carries
 | Objectives supported | Video View, Traffic, Catalog Sales, Lead Generation, Community interaction, App Promotion, Website Conversions, Reach [M]; the copy a campaign page (November 2025) lists catalog sales among "sunset" objectives, in a sentence that also names app install and conversion, which other pages keep as current objectives; the page does not define sunset; the catalog ads page (October 2026) runs Catalog Ads under the Sales objective; no page read gives a sunset date [M] |
 | Optimization | All ad groups must use the same optimization goal and optimization setting [M] |
 | Budget | Daily or lifetime; all ad groups share it [M] |
-| Budget sum | Campaign budget should equal the total of the ad group budgets under it [M] |
+| Budget sum | The undated Smart+ playbook PDF says the campaign budget should equal the total of the ad group budgets under it [M]; the Copy a campaign help page says ad group budgets are removed when CBO is on [M]. No page reconciles the two, and the CBO page says all ad groups share one campaign budget [M]. Treat the help pages as the rule: set the campaign budget, and enter per-ad-group figures only as spend targets. [I] |
 
 **How many ad groups.** CBO needs at least 3 to 5 unique active ad groups, each with 2 to 3 unique creatives. It does not work when only one ad group is active. [M]
 
@@ -358,7 +358,7 @@ Sources: F516, F517, F518, F519, F520, F521, F522, F523, F524
 ### 2.6 Smart+ budget strategy and scheduling
 
 #### How Smart+ handles budget
-Smart+ is TikTok's AI-powered campaign solution with optional manual controls over targeting, creative, placements and budget. [M] You choose a daily or lifetime budget and decide which budget decisions the system manages. [M] It is built for the objectives grow sales (with or without catalog), drive app engagement and generate quality leads. [M] Campaign setup offers three types: Manual, Search or Smart+. [M] TikTok reports that fully automated Smart+ campaigns had 2.3x higher incremental ROAS, 2.2x more unique buyers and 35% average time savings versus Smart+ campaigns with manual optimization. [M] Use one country per Smart+ campaign. [M] The platform also recommends keeping Automatic Placement on. [M]
+Smart+ is TikTok's AI-powered campaign solution with optional manual controls over targeting, creative, placements and budget. [M] The pages for the individual Smart+ types disagree on placements: the Smart+ Lead, App, Traffic and Web pages say Smart+ campaigns do not allow selecting placements and default to automatic placement; to exclude TikTok or Pangle you must use a non-Smart+ campaign (read 2026-12-05). [M] No page reconciles this with the overview's "optional manual controls over placements"; plan on automatic placement in Smart+ and see module 03 sections 2.2 and 2.3. [I] You choose a daily or lifetime budget and decide which budget decisions the system manages. [M] It is built for the objectives grow sales (with or without catalog), drive app engagement and generate quality leads. [M] Campaign setup offers three types: Manual, Search or Smart+. [M] TikTok reports that fully automated Smart+ campaigns had 2.3x higher incremental ROAS, 2.2x more unique buyers and 35% average time savings versus Smart+ campaigns with manual optimization. [M] Use one country per Smart+ campaign. [M] The platform also recommends keeping Automatic Placement on. [M]
 
 When a Smart+ campaign underperforms, the platform suggests a new one with differentiated creatives; if the earlier recommendations were already tried, add at least one new creative to the existing campaign or ad group. [M] Smart+ limits: up to 30 ad groups per campaign, 30 asset groups per ad group and 50 creatives per asset group. [M]
 
@@ -423,7 +423,7 @@ The help pages call this the Smart+ incentive; it works as a [**bid protection**
 - Using Safe Budget Increase together with scheduled increases or budget rules. [M]
 - Scheduling a next-day change after 11:55 PM. [M]
 
-Sources: F14, F15, F59, F60, F61, F63, F130, F131, F132, F133, F175, F214, F243, F244, F245, F262, F263, F264, F265, F266, F267, F270, F271, F272, F273, F274, F276, F277, F278, F279, F280, F281, F282, F283, F284, F285, F286, F287, F288, F289, F295, F341, F343, F344, F345, F358, F359, F360, F361, F362, F363, F366, F367, F395, F164, F167, F238, F241, F247, F248, F421, F4, F235, F236
+Sources: F14, F15, F59, F60, F61, F63, F130, F131, F132, F133, F175, F214, F243, F244, F245, F262, F263, F264, F265, F266, F267, F270, F271, F272, F273, F274, F276, F277, F278, F279, F280, F281, F282, F283, F284, F285, F286, F287, F288, F289, F295, F341, F343, F344, F345, F358, F359, F360, F361, F362, F363, F366, F367, F395, F164, F167, F238, F241, F247, F248, F421, F4, F235, F236, F582, F583, F584
 
 ### 2.7 GMV Max budget and ROI settings
 
