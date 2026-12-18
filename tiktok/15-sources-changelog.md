@@ -435,6 +435,19 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
 
+### 2026-12-18: learning-phase thresholds and budget steps (T-07)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [04, 2.8](04-bidding-budget.md), thresholds table, worked week, evidence rows | 50 conversions called practitioner-only; official figures given as 25 to 40; "Learning Limited" given as a definition | Seven TikTok pages state about 50 conversions in 7 days for general conversion campaigns; "Learning Limited" is not on any TikTok page read, among the pages read (the About Learning Phase page, June 2026, names no such status) [I] | `official-90832a-f4db2d`, `official-76ff3d-3883b6`, `official-ce4cb4-1f6eb2`, `official-1afe34-563361`, `official-16d838-497041`, `t07-20261218-002` |
+| 00, 2.5 and 2.6; 01, 2.6; 04, 2.8; 12, 2.6 | Thresholds listed differently in each module; 10 conversions called the minimum to exit learning | One statement of the thresholds by context in each: 50 (general), 50 or 20 (CBO), over 20 (Search Ads), about 25 (volatility; short flights), about 40 per TikTok Shop (LIVE shopping, with 40 times CPA), 10 as a budget remark only | `t07-20261218-001`, `-003`, `-004`; `official-b80c45-33e53f`, `-0f3c84`; `official-5fb7bc-5119c6` |
+| 00, 2.5 (open question and PPC Land row) | "One source says two TikTok pages disagree" | The Learning Phase page gives 25 results or 7 days (volatility); the 50 is on other pages; they count different things | `t07-20261218-001`, `-002` |
+| 01, 2.6; 04, 2.8; 12, 2.6 | 20%, 30%, 40% and 50% budget figures listed without saying how they relate | One statement: 40% in learning and 30% after (About Budget, July 2026); within 50% after (Budget best practices, August 2026); "at least 20% at a time" for Maximum Results is a minimum step, not a cap (T-06 had logged it as a conflict); unreconciled pairs stated; smaller figure when unsure | `official-ae127f-81b20f`, `-273c58`; `t07-20261218-005`, `-006`, `-007`; `t06-20261217-08` |
+| 12, section 5 | The 40-conversions threshold "has no stated scope beyond live shopping budgets" | Stated: LIVE shopping ads, per TikTok Shop, with a campaign budget of 40 times the historical average CPA; not the 40% budget step | `official-b80c45-33e53f`, `-0f3c84` |
+| [maths/learning-phase-stats](maths/learning-phase-stats.md) | not in the library | New page: what a count of 10, 20, 25, 40 and 50 results buys, a budget turned into an expected count, restart as bias against noise; textbook facts keep `m04-20261215-07` to `-17`, `-20`, `-21` | `t07-20261218-001` to `-007` |
+
+TikTok Help Center pages read by web fetch on 2026-12-18: About Learning Phase, About Budget, Budget best practices, About campaign budget optimization, the LIVE shopping ads budget page, the promotion campaign settings page, the troubleshooting page for auction ad delivery and the best practices for bidding strategies page. No developer page was opened in a browser.
+
 ### 2026-12-17: auction inputs, dynamic daily budget and spent budgets (T-06)
 
 | Where | Earlier statement | Now | Source |
