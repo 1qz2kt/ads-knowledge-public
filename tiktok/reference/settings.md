@@ -2,13 +2,13 @@
 
 Every TikTok Ads setting that a recorded fact names with a place, a choice or a default, one row each. The rows cover TikTok Ads Manager, the tools around it and the Marketing API. Each row gives the level, where it is, the choices, the default and what it changes.
 
-Facts read on: 2026-12-05 to 2026-12-17 · Tags: see [README](../README.md#evidence-tags)
+Facts read on: 2026-12-05 to 2026-12-18 · Tags: see [README](../README.md#evidence-tags)
 
 Use this page to find a control and its choices. Use the numbered modules to decide what to choose. For numeric limits (minimum budgets, text lengths, file sizes) see the limits reference, which sits beside this page once published; this page does not repeat them.
 
 ## How to read it
 
-- **A language model sorted these rows from recorded help-page and developer-page facts.** No person wrote or checked a row against a screen. No row was seen on screen: no account screen was read. Every row comes from TikTok's Business Help Center or its Marketing API documentation. **Coverage is thin:** 505 of 657 rows (77%) have no default stated, 257 have no place, and 227 name no options. Most rows come from facts recorded before this page; this page added 25 facts from 12 help pages and one developer page (the ad group reference), and a second pass on 2026-12-18 added 80 more facts from 15 developer pages.
+- **A language model sorted these rows from recorded help-page and developer-page facts.** No person wrote or checked a row against a screen. No row was seen on screen: no account screen was read. Every row comes from TikTok's Business Help Center or its Marketing API documentation. **Coverage is thin:** 521 of 680 rows (77%) have no default stated, 256 have no place, and 242 name no options. Most rows come from facts recorded before this page; this page added 25 facts from 12 help pages and one developer page (the ad group reference), a second pass on 2026-12-18 added 80 more facts from 15 developer pages, and a third pass on 2026-12-18 added 35 facts from the GMV Max create and update developer pages (23 rows for GMV Max request parameters, marked Business API in the Where column, and two existing rows extended).
 - Every row is `[M]`: it comes from TikTok's own pages.
 - **Level** is the heading the row sits under: account (account, billing, payments, users, Business Center), campaign, ad group (budget, schedule, bidding, optimization, targeting, placements, delivery), ad (creative, identity, text, tracking), or tools (Events Manager, catalogs, audience library, lead forms, creative tools, reports, and other screens outside the campaign tree). The model chose the level and the section from the wording of the facts, and a script did not check them.
 - **Where** is a place, path, endpoint or request field only where a recorded fact says so. **Not stated** means no recorded source names a place, not that there is none.
@@ -32,9 +32,9 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Account | [Billing and access](#account-billing-and-access) | 39 |
 | Account | [Placements and brand safety](#account-placements-and-brand-safety) | 3 |
 | Account | [Other](#account-other) | 10 |
-| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 15 |
-| Campaign | [Campaign setup](#campaign-campaign-setup) | 46 |
-| Campaign | [Catalog and commerce](#campaign-catalog-and-commerce) | 9 |
+| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 28 |
+| Campaign | [Campaign setup](#campaign-campaign-setup) | 50 |
+| Campaign | [Catalog and commerce](#campaign-catalog-and-commerce) | 12 |
 | Campaign | [Measurement and events](#campaign-measurement-and-events) | 4 |
 | Campaign | [Other](#campaign-other) | 4 |
 | Ad group | [App promotion](#ad-group-app-promotion) | 8 |
@@ -47,7 +47,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Ad group | [Placements and brand safety](#ad-group-placements-and-brand-safety) | 40 |
 | Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 70 |
 | Ad group | [Other](#ad-group-other) | 8 |
-| Ad | [Ads and creative](#ad-ads-and-creative) | 123 |
+| Ad | [Ads and creative](#ad-ads-and-creative) | 126 |
 | Ad | [App promotion](#ad-app-promotion) | 3 |
 | Ad | [Catalog and commerce](#ad-catalog-and-commerce) | 10 |
 | Ad | [Measurement and events](#ad-measurement-and-events) | 8 |
@@ -61,7 +61,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 657 rows.
+Total: 680 rows.
 
 ## Account level
 
@@ -150,6 +150,19 @@ Total: 657 rows.
 | Campaign Budget Optimization `budget_optimize_on` | /campaign/create/ | true | Not stated | In /campaign/create/ the field takes only the value true, which gives an automatic campaign budget. | 2026-12-17 | F902 |
 | Campaign Budget Optimization `budget_optimize_on` (Upgraded Smart+) | /smart_plus/campaign/create/ | true; false | true | true or unset gives an automatic campaign budget (CBO) with BUDGET_MODE_TOTAL or BUDGET_MODE_DYNAMIC_DAILY_BUDGET; false gives custom ad group budgets with no campaign budget or mode. | 2026-12-18 | F912, F1094 |
 | Campaign budget type | Not stated | lifetime; daily | Not stated | Sets the campaign budget as lifetime or daily; once the campaign is published its budget type cannot be changed. | 2026-12-05 | F94, F582 |
+| GMV Max automatic budget increase `auto_budget_enabled` (inside auto_budget) | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | true; false | false | Turns on automatic budget increase on non-promotion days: the daily budget can rise when the campaign has reached at least 90 percent of its ROI target and used at least 80 percent of its budget, and it resets each day. The create page states false as the default; the update page states none. A separate top-level auto_budget_enabled is to be deprecated and is ignored when auto_budget is also sent. | 2026-12-18 | F1160, F1161, F1162 |
+| GMV Max automatic budget increase limit `increase_limit` (inside auto_budget) | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | 10 | Sets how many automatic budget increases are allowed per day on non-promotion days (range in the limits reference). 10 is the create page default; the update page states none. | 2026-12-18 | F1160, F1161 |
+| GMV Max automatic budget increase size `budget_increase_percentage` (inside auto_budget) | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | 50 | Sets the percentage of each automatic budget increase on non-promotion days (range in the limits reference). 50 is the create page default; the update page states none. | 2026-12-18 | F1160, F1161 |
+| GMV Max bid strategy `deep_bid_type` | Business API: /campaign/gmv_max/create/ | VO_MIN_ROAS | Not stated | Required on create; the only value is VO_MIN_ROAS (minimum ROAS, bid with an ROI target). The update request does not list it. | 2026-12-18 | F1150, F1152 |
+| GMV Max custom promotion days `custom_schedule_list` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Lists your own promotion days as start_date and end_date pairs (YYYY-MM-DD, ad account time zone): at least one pair is needed when auto_schedule_enabled is false, and the list is optional when it is true (maximum in the limits reference). | 2026-12-18 | F1155, F1156, F1157 |
+| GMV Max daily budget `budget` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Sets the daily budget of a GMV Max campaign: required on create and optional on update; the page says to take the recommended budget from /gmv_max/bid/recommend/. | 2026-12-18 | F1149, F1150 |
+| GMV Max optimization goal `optimization_goal` | Business API: /campaign/gmv_max/create/ | VALUE | Not stated | Required on create; the only value is VALUE (gross revenue). | 2026-12-18 | F1152 |
+| GMV Max promotion days budget increase `budget_increase_percentage` (inside promotion_days) | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | 50 | Sets how much the budget rises on promotion days when an automatic increase triggers; 50 means a 50 percent increase (range in the limits reference). 50 is the create page default; the update page states none. | 2026-12-18 | F1159, F1160 |
+| GMV Max promotion days increase limit `increase_limit` (inside promotion_days) | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | 10 | Sets how many automatic budget increases are allowed per day on promotion days; 10 means up to 10 (range in the limits reference). 10 is the create page default; the update page states none. | 2026-12-18 | F1159, F1160 |
+| GMV Max promotion days ROI cut `roas_bid_multiplier` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | 90; 80; 70 | 90 | Sets the target ROI index on promotion days: 90 cuts the target ROI by 10 percent, 80 by 20 percent and 70 by 30 percent. 90 is the default the create page states; the update page lists the values without a default. | 2026-12-18 | F1158 |
+| GMV Max promotion days schedule `auto_schedule_enabled` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | true; false | Not stated | Chooses whether to use the TikTok Shop promotion days schedule; valid only when is_enabled is true, and set to true automatically when is_enabled is true. | 2026-12-18 | F1154 |
+| GMV Max promotion days switch `is_enabled` (inside promotion_days) | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | true; false | false | Turns promotion days on, to optimize the campaign for higher GMV on high-intent shopping dates; sending promotion_days sets it to true automatically. false is the default the create page states; the update page states none. | 2026-12-18 | F1150, F1153 |
+| GMV Max ROI target `roas_bid` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Sets the ROI target: required on create only when deep_bid_type is VO_MIN_ROAS, kept to up to one decimal place (examples 3.2 and 3), with the recommended value from /gmv_max/bid/recommend/. | 2026-12-18 | F1149, F1151 |
 | Realtime API bidding `rta_bid_enabled` | /campaign/create/ | true; false | false | Turns on Realtime API bidding; it can be true only for APP_PROMOTION, WEB_CONVERSIONS or PRODUCT_SALES campaigns that pass rta_id, and it is allowlist-only. | 2026-12-17 | F908 |
 | ROI target | Seller Center's Shop Ads tab or Ads Manager's GMV Max tab | — | Not stated | Lowering the ROI target can help when spending is slower than expected one day after launch; keep each ROI setting at least three full days before adjusting it. | 2026-12-05 | F114, F115, F329, F331, F628 |
 | Schedule budget increase | Not stated | — | Not stated | With CBO this toggle sits at campaign level; a scheduled increase adds a fixed dollar amount to the daily budget, and turning the toggle off deactivates all planned increases. | 2026-12-05 | F615, F617, F618 |
@@ -174,6 +187,10 @@ Total: 657 rows.
 | Choose your goal | GMV Max setup and Promote setup | Get sales; More product purchases | Not stated | Sets the goal the campaign is built for, such as Get sales or More product purchases. | 2026-12-05 | F629, F641 |
 | Create split test | When creating a campaign in Ads Manager | — | Not stated | On/off toggle that sets up a split test when creating a campaign. | 2026-12-05 | F365, F393 |
 | GMV Max | Not stated | — | on | For TikTok Shop sales campaigns, GMV Max is on by default and must be turned off to use standard campaign settings. | 2026-12-05 | F467 |
+| GMV Max campaign name `campaign_name` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Names the GMV Max campaign: required on create and optional on update. | 2026-12-18 | F1163 |
+| GMV Max end time `schedule_end_time` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Required when schedule_type is SCHEDULE_START_END and not supported when it is SCHEDULE_FROM_NOW; format YYYY-MM-DD HH:MM:SS (UTC+0), with the latest allowed time on create in the limits reference. | 2026-12-18 | F1166, F1167 |
+| GMV Max schedule type `schedule_type` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | SCHEDULE_FROM_NOW; SCHEDULE_START_END | Not stated | Required on create. SCHEDULE_FROM_NOW runs the campaign continuously after the scheduled start time; SCHEDULE_START_END runs it between the start and end time. | 2026-12-18 | F1150, F1164 |
+| GMV Max start time `schedule_start_time` | Business API: /campaign/gmv_max/create/ | — | Not stated | Required on create; format YYYY-MM-DD HH:MM:SS (UTC+0), with the earliest and latest allowed times in the limits reference. The update request does not list it. | 2026-12-18 | F1150, F1165 |
 | iOS 14 dedicated campaign | Not stated | iOS App | Not stated | Toggle on for iOS VBO app campaigns; do not turn it on for Product sales app retargeting, even when targeting iOS traffic. | 2026-12-05 | F577, F580 |
 | Manual Mode | Campaign level | — | Not stated | Switches budget, placement, targeting, catalog and creative to manual settings; the manual-settings switch is available for Lead Generation and App Promotion campaigns and for select Sales campaigns. | 2026-12-05 | F663, F664 |
 | Objective | Not stated | Reach; Sales; Traffic; Video View; App Promotion; Lead Generation | Not stated | Sets the campaign objective in Ads Manager; some features depend on it. The API values are in the `objective_type` row. | 2026-12-05 | F16, F18, F177, F260, F344, F462, F465, F466, F468, F476, F644, F743, F744, F773 |
@@ -213,8 +230,11 @@ Total: 657 rows.
 |---|---|---|---|---|---|---|
 | Catalog campaign toggle | Product Source | — | Not stated | On runs catalog ads at campaign level; off runs them at ad group level. It starts at the last choice made, and is off if never used. | 2026-12-05 | F556, F584, F593, F594 |
 | Catalog enabled `catalog_enabled` | /campaign/create/ | true; false | false | Set to true automatically for PRODUCT_SALES with a CATALOG source; it cannot be updated once set. | 2026-12-17 | F899 |
+| GMV Max chosen products `item_group_ids` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Product SPU IDs for CUSTOMIZED_PRODUCTS (maximum in the limits reference); get them from /store/product/get/ with ad_creation_eligible set to GMV_MAX, picking status AVAILABLE and gmv_max_ads_status UNOCCUPIED. | 2026-12-18 | F1171, F1172 |
 | GMV Max Coupon | when creating or editing a GMV Max campaign | — | Not stated | Merchants who enable GMV Max Coupon can get TikTok-funded coupon subsidies of up to a set share of their own coupon cost (see the limits reference). | 2026-12-05 | F116, F117 |
 | GMV Max Coupon cost rate | Not stated | — | defaults to 3% | Sets the cost rate for GMV Max Coupon. | 2026-12-05 | F118 |
+| GMV Max shop Business Center `store_authorized_bc_id` | Business API: /campaign/gmv_max/create/ | — | Not stated | Required on create: the ID of the Business Center that is authorized to access the TikTok Shop (store_id). | 2026-12-18 | F1168, F1170 |
+| GMV Max TikTok Shop `store_id` | Business API: /campaign/gmv_max/create/ | — | Not stated | Sets the TikTok Shop the campaign promotes; take a shop from /gmv_max/store/list/ where is_gmv_max_available is true. | 2026-12-18 | F1168, F1169 |
 | Product source `campaign_product_source` | /campaign/create/ | CATALOG; STORE | Not stated | Required for PRODUCT_SALES; sets whether products come from a catalog or from the store (TikTok Shop or Showcase). | 2026-12-17 | F898 |
 | `product_specific_type` | /campaign/gmv_max/create/ | ALL; CUSTOMIZED_PRODUCTS | Not stated | Sets whether a Product GMV Max campaign promotes all products or customized products; CUSTOMIZED_PRODUCTS uses item_group_ids. | 2026-12-17 | F1013 |
 | Registration method | Not stated | Online registration; Upload file | Not stated | Online registration adds products one at a time, each with its own discount; Upload file registers products and campaign details using a template. | 2026-12-05 | F698, F699 |
@@ -236,7 +256,7 @@ Total: 657 rows.
 |---|---|---|---|---|---|---|
 | App promotion type `app_promotion_type` | /campaign/create/ | APP_INSTALL; APP_RETARGETING; APP_PREREGISTRATION | Not stated | Required for APP_PROMOTION campaigns to choose install, retargeting or pre-registration; app pre-registration is allowlist-only. | 2026-12-17 | F890 |
 | Bulk Edit fields | Not stated | Ad Status; Name; Budget; Negative Keywords; PO Number | Not stated | Sets which campaign fields can be changed in bulk with Bulk Edit. | 2026-12-05 | F71 |
-| `identity_list` | /campaign/gmv_max/create/ | — | Not stated | Sets the identity or identities the GMV Max campaign runs under: exactly one for LIVE GMV Max, several for automatic creative selection in Product GMV Max (counts are in the limits reference). | 2026-12-17 | F1012, F1016 |
+| `identity_list` | /campaign/gmv_max/create/ | — | Not stated | Sets the identity or identities the GMV Max campaign runs under: exactly one for LIVE GMV Max, several for automatic creative selection in Product GMV Max (counts are in the limits reference). On create it is required for LIVE and optional for Product GMV Max with AUTO_SELECTION; with no identities, product images are used as the creatives, and each entry needs identity_id and identity_type. | 2026-12-18 | F1012, F1016, F1180, F1181 |
 | Romania OTC Interaction Toggle | campaign settings | user comments; video sharing; display of favorite counts; display of like counts | Not stated | Disables user comments, video sharing, and favorite and like counts on Romania OTC ads; advertisers must apply for allowlisting first. | 2026-12-05 | F135–F137 |
 
 ## Ad group level
@@ -542,7 +562,7 @@ Total: 657 rows.
 | `ad_format` | Not stated | SINGLE_IMAGE; SINGLE_VIDEO; CAROUSEL_ADS; LIVE_CONTENT | Not stated | Sets the ad format; LIVE_CONTENT is valid only for live shopping. | 2026-12-17 | F1037 |
 | Affiliate Mass Authorization | TikTok Shop Creator Center in the TikTok app | — | Not stated | One setting covers all of the creator's affiliate posts; ads pause automatically if it is turned off. | 2026-12-05 | F404–F406 |
 | Affiliate video authorization for Shop Ads | Creator Center privacy settings | — | Not stated | Lets an affiliate turn on or off sellers' use of their affiliate videos in Shop Ads at any time. | 2026-12-05 | F433 |
-| `affiliate_posts_enabled` | Not stated | — | true | Controls affiliate posts under automatic creative selection in Product GMV Max. | 2026-12-17 | F1016 |
+| `affiliate_posts_enabled` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | true | Controls affiliate posts under automatic creative selection in Product GMV Max. Valid only for PRODUCT with AUTO_SELECTION; the create page says true is the default, and the update page states none. | 2026-12-18 | F1016, F1182 |
 | AI-generated Content call-to-action (AIGC CTA) | Automatic enhancements | — | Not stated | When turned on for eligible Web Traffic campaigns, AI creates CTA text and applies eligible CTA options during delivery. | 2026-12-05 | F441, F444 |
 | AI-generated content disclaimer | Not stated | This ad contains AI-generated content | Not stated | Checking the toggle labels the ad as AI-generated content. The option shows only with TikTok as the sole placement and locks after submission unless the media changes. | 2026-12-05 | F280–F283 |
 | AI-generated disclosure `aigc_disclosure_type` | /ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED (valid only when identity_type is CUSTOMIZED_USER) | SELF_DISCLOSURE attaches the advertiser-labeled AI-generated label to the ad; NOT_DECLARED does not; valid only when identity_type is CUSTOMIZED_USER. | 2026-12-18 | F943, F1138 |
@@ -598,6 +618,9 @@ Total: 657 rows.
 | Format | Not stated | Dynamic format; Single video or image | Not stated | Sets the catalog ad format; Add videos to catalog and Autoselect from catalog are available only for these formats. | 2026-12-05 | F481, F483 |
 | Generate ad card toggle | Automatic enhancements and display options, or as an independent toggle in ad settings | — | Not stated | Toggle for Web campaigns with video and carousel ads in the TikTok feed, and it can be turned off at any time. | 2026-12-05 | F111–F113 |
 | Gesture | Premium add-on, then Gesture, in the Interactive Add-on pop-up | — | Not stated | Adds a Gesture add-on to Reach campaigns (Reach & Frequency, TopView and Auction reach); the Identity toggle makes it a Spark ad or a non-Spark ad. | 2026-12-05 | F735–F737 |
+| GMV Max chosen posts `item_list` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Lists the authorized or customized TikTok posts to use: required on create for CUSTOM_SELECTION, and each entry needs item_id, spu_id_list, identity_info and video_info (maximum in the limits reference). | 2026-12-18 | F1172, F1175, F1176 |
+| GMV Max customized posts `custom_anchor_video_list` | Business API: /campaign/gmv_max/create/ and /campaign/gmv_max/update/ | — | Not stated | Campaign-level customized posts; to be deprecated by January 15th, 2027. Remove a post from both this list and item_list to take it out (maximums in the limits reference). | 2026-12-18 | F1177, F1178, F1179 |
+| GMV Max video selection mode `product_video_specific_type` | Business API: /campaign/gmv_max/create/ | AUTO_SELECTION; CUSTOM_SELECTION | Not stated | Required on create for Product GMV Max: AUTO_SELECTION autoselects videos and needs identity_list; CUSTOM_SELECTION needs item_list. UNSET appears only in responses. | 2026-12-18 | F1173, F1174 |
 | Hotel secondary text | Not stated | Custom Label; Rating | Not stated | Custom Label takes the text from Custom_Label_1; with Rating selected, it shows ratings or review information. | 2026-12-05 | F337, F340 |
 | Identity | Identity field, when creating an ad | Use TikTok account; TikTok account; Custom Identity; Use other authorized account or post; Use account owned by you | Not stated | Turning it on creates a Spark Ad that uses your linked TikTok account or authorized posts; turning it off creates a Non-Spark In-Feed ad with a Custom Identity. | 2026-12-05 | F447, F478, F482, F504, F626, F709, F710, F717, F722–F725, F728, F796, F811, F814, F835 |
 | Identity type `identity_type` | /ad/create/ | CUSTOMIZED_USER; AUTH_CODE; TT_USER; BC_AUTH_TT | Not stated | Sets which identity the ad runs under; BC_AUTH_TT also needs identity_authorized_bc_id. | 2026-12-17 | F924 |
