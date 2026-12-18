@@ -31,7 +31,7 @@ The numbers TikTok sets, in one place: minimums, maximums, thresholds, file and 
 | [Audiences and targeting](#audiences-and-targeting) | 119 |
 | [Creative, formats and text](#creative-formats-and-text) | 469 |
 | [Measurement, conversions and tests](#measurement-conversions-and-tests) | 220 |
-| [Catalog, shop and commerce](#catalog-shop-and-commerce) | 168 |
+| [Catalog, shop and commerce](#catalog-shop-and-commerce) | 180 |
 | [Leads, calls and messaging](#leads-calls-and-messaging) | 46 |
 | [App campaigns](#app-campaigns) | 27 |
 | [Policy and review](#policy-and-review) | 213 |
@@ -1703,7 +1703,10 @@ Sources: F1107–F1329
 | Creative upload window before each Key LIVE event day | 7 days | Key LIVE benefits | 2026-12-05 | F1372 |
 | Custom label field length, maximum | 500 characters | Travel flight custom_label fields and streaming catalog custom labels | 2026-12-05 | F1373, F1374 |
 | Custom number field allowed range | 0 to 4294967295 | Automotive custom number fields; whole numbers only | 2026-12-05 | F1375 |
-| Customized videos in campaign-level custom list, maximum | 200 videos | Product GMV Max campaign-level customized posts, only until 15 January 2027 | 2026-12-17 | F1376 |
+| Custom promotion day schedules per GMV Max campaign, maximum | 50 schedules | custom_schedule_list in the create and update requests | 2026-12-18 | F1960, F1961 |
+| Customized posts added per update request, maximum | 200 additional posts | custom_anchor_video_list in /campaign/gmv_max/update/, sent as the full list including the original posts | 2026-12-18 | F1968, F1969 |
+| Customized posts per Product GMV Max campaign, maximum | 2,000 posts | custom_anchor_video_list: the update request max size, added in steps of at most 200 per request; the field is to be deprecated by January 15th, 2027 | 2026-12-18 | F1968, F1969 |
+| Customized videos in campaign-level custom list, maximum | 200 videos | Product GMV Max campaign-level customized posts at creation, only until 15 January 2027; one campaign can later hold more (see the customized posts per campaign row) | 2026-12-18 | F1376, F1968 |
 | Daily orders needed for ROI protection eligibility, minimum | 20 daily orders | GMV Max campaigns; more than this many orders | 2026-12-05 | F1377 |
 | days_on_lot minimum | 0 or more | Automotive inventory days_on_lot field | 2026-12-05 | F1378 |
 | Dynamic Showcase Ads access delay after setup, up to | 48-72 hours | Dynamic Showcase Ads, Ecwid setup | 2026-12-05 | F1379 |
@@ -1711,6 +1714,10 @@ Sources: F1107–F1329
 | Flight internal label amount limit | 5,000 | Travel flight internal labels | 2026-12-05 | F1381 |
 | Flight internal label length, maximum | 100 characters | Travel flight internal labels, each label | 2026-12-05 | F1381 |
 | Fulfillment appeal video length, minimum | 10 seconds | Fulfillment appeals: unboxing video (consistency) or stock video (proof of product) | 2026-12-05 | F1382, F1383 |
+| GMV Max end time, latest | 2038-01-01 00:00:00 | schedule_end_time in the create request; it cannot be later | 2026-12-18 | F1967 |
+| GMV Max ROI target decimal places, maximum | 1 decimal place | roas_bid in the create and update requests (examples 3.2 and 3) | 2026-12-18 | F1965 |
+| GMV Max start time, earliest | 12 hours before the current time | schedule_start_time in the create request, format YYYY-MM-DD HH:MM:SS (UTC+0) | 2026-12-18 | F1966 |
+| GMV Max start time, latest | 2028-01-01 00:00:00 | schedule_start_time in the create request; it cannot be later | 2026-12-18 | F1966 |
 | Google Product Category levels, recommended | 2 to 3 levels | Catalog product classification | 2026-12-05 | F1384 |
 | Gross revenue for a strong LIVE GMV Max profile, threshold | 1,000 USD | LIVE GMV Max, gross revenue in the last 7 days | 2026-12-05 | F1385 |
 | GTIN-12 digit count | 12 digits | North American UPC gtin, converted from UPC-E | 2026-12-05 | F1386 |
@@ -1764,6 +1771,7 @@ Sources: F1107–F1329
 | Product image or video size, minimum | 500x500 pixels | Catalog product images or videos | 2026-12-05 | F1437 |
 | Product link range, SHOP_PLP creative | 6 to 50 product links | SHOP_PLP creative type, listed in the /ad/create/ response | 2026-12-18 | F892 |
 | Product Set SKU list upload, maximum per file | 5,000 SKUs | Product Set SKU list uploads | 2026-12-05 | F1438 |
+| Product SPU IDs per GMV Max create or update request, maximum | 50 SPU IDs | item_group_ids for a Product GMV Max campaign with CUSTOMIZED_PRODUCTS | 2026-12-18 | F1958, F1959 |
 | Product sync time, Amazon Buy with Prime or Multi-Channel Fulfillment | 24 to 48 hours | Amazon Buy with Prime and Multi-Channel Fulfillment product sync | 2026-12-05 | F1439, F1440 |
 | Product title length, maximum | 150 characters | Catalog products | 2026-12-05 | F1434 |
 | Products chosen with Specific products, maximum | 20 products | Catalog ads with Specific products: app sales, website conversions, Smart+ app | 2026-12-05 | F1441–F1443 |
@@ -1777,6 +1785,7 @@ Sources: F1107–F1329
 | Products per auto-created GMV Max campaign, maximum | 400 products | One-click GMV Max auto-created campaigns per merchant; more products create more campaigns | 2026-12-05 | F1450, F1451 |
 | Products per catalog data file, maximum | 20 million products | TikTok catalog data files | 2026-12-05 | F1350 |
 | Products per catalog feed, maximum recommended | 50 million products | Businesses with wide product ranges; split into feeds of at most this size | 2026-12-05 | F1452 |
+| Products per customized post link, maximum | 1 SPU ID | spu_id_list inside custom_anchor_video_list | 2026-12-18 | F1968 |
 | Products per online bulk discount registration, maximum | 30,000 products | GMV Max one-click creation, online bulk registration with one shared discount | 2026-12-05 | F1453 |
 | Products per online registration with individual discounts, maximum | 50 products | GMV Max one-click creation, online registration with per-product discounts | 2026-12-05 | F1454 |
 | Products per open collaboration, maximum | 50 products | Open collaborations set up in Seller Center | 2026-12-05 | F1455 |
@@ -1785,6 +1794,8 @@ Sources: F1107–F1329
 | Products selectable for creator videos, maximum | 1,000 products | Video Shopping Ads with catalog for TikTok One creator videos | 2026-12-05 | F1459 |
 | Products shown in interactive add-ons, maximum | 20 products | Interactive add-ons for Video Shopping Ads | 2026-12-05 | F1460 |
 | Products used for automatic commission optimization | 30% of products | Open collaboration automatic commission, based on top products | 2026-12-05 | F1461 |
+| Promotion days and automatic budget increase percentage, allowed range | 50 to 300 (default 50) | GMV Max create and update requests: budget_increase_percentage, 50 meaning a 50% increase; the update page states the range but no default | 2026-12-18 | F1962, F1963, F1964 |
+| Promotion days and automatic budget increases per day, allowed range | 1 to 10 (default 10) | GMV Max create and update requests: increase_limit, 10 meaning up to 10 increases per day; the update page states the range but no default | 2026-12-18 | F1962, F1963, F1964 |
 | Promotion days turned on before event, lead time | 3 to 5 days | Promotion days for GMV Max | 2026-12-05 | F1462 |
 | Promotional offers per ad, maximum | 35 promotional offers | Smart Traffic ads | 2026-12-05 | F1463 |
 | Recommended budget relative to historical non-LIVE GMV | 2× historical non-LIVE GMV | Product GMV Max campaigns | 2026-12-05 | F1464 |
@@ -1801,6 +1812,7 @@ Sources: F1107–F1329
 | Recommended video creatives, manual Amazon catalog ads | 5 videos | Manual Amazon catalog ads with eligible products | 2026-12-05 | F1472 |
 | Rejected catalog product appeals per month, maximum | 50 products | Rejected catalog product appeals, submitted in batches | 2026-12-05 | F1473 |
 | Removal time after catalog opt-out request, approximate | 36 hours | Catalog Listing Ads after an opt-out request | 2026-12-05 | F1474 |
+| Request ID idempotency cache time, GMV Max create | 10 seconds | request_id of /campaign/gmv_max/create/: a retry with the same ID inside this time succeeds only once; later it counts as a new request | 2026-12-18 | F1957 |
 | Required fields in a catalog product upload | 9 required fields | Catalog product upload | 2026-12-05 | F1475 |
 | Required product parameters per product, count | 9 parameters | Adding a product to a TikTok catalog | 2026-12-05 | F1476 |
 | ROI goal reduction on promotion days | 10, 20 or 30% | Promotion days for GMV Max | 2026-12-05 | F1477 |
