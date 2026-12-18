@@ -1,6 +1,6 @@
 # Meta settings reference
 
-Verified on: 2026-11-30 to 2026-12-09 · Tags: see [README](../README.md#evidence-tags)
+Verified on: 2026-11-30 to 2026-12-18 · Tags: see [README](../README.md#evidence-tags)
 
 The settings in Meta Ads Manager and the tools you open from it, one row each: where it is, the choices, the default, what it changes and, when the library has one, a picture of the screen. Use this page to find a control and its choices. Use the numbered modules to decide what to choose, and [19 — Ads Manager step by step](../19-ads-manager-visual-guide.md) to see the screens in order.
 
@@ -10,7 +10,7 @@ The settings in Meta Ads Manager and the tools you open from it, one row each: w
 - **Level** is where you set it. A campaign holds ad sets, and an ad set holds ads. "Account level and tools" covers settings for the whole ad account and the other screens (billing, audiences, Events Manager, reports).
 - **Where** is the path as a source names it. **Not stated** means no recorded source names it.
 - **Options** are the named choices the sources give, in their words. A dash means they name none: the control may be a switch or a box to type in.
-- **Default** is filled only where a source says so (25 rows). **Not stated** means no recorded source names a default, not that there is none. What one recorded account showed is not counted as a default.
+- **Default** is filled only where a source says so (54 rows). **Not stated** means no recorded source names a default, not that there is none. What one recorded account showed is not counted as a default.
 - **Screen** links a redacted picture from module 19 (118 rows). Pictures were taken in one account on 1 December 2026, so yours may look different.
 - **Checked** is the newest day a page or screen behind the row was read. Facts from the first research round carry no date of their own, so they show the day that round read them (2026-11-30 or 2026-12-01).
 - **Source** numbers belong to this page. To see a fact and its address: `python3 research-kit/tools/kb_query.py --facts meta/research/facts.jsonl --cite settings F1`
@@ -19,7 +19,7 @@ The settings in Meta Ads Manager and the tools you open from it, one row each: w
 ## What it does not do
 
 - It is not every control Meta has. It holds the settings that a recorded fact names. Result metrics are not settings and are left out, as are controls in Commerce Manager, the WhatsApp and Instagram apps, Business Suite and "boost post".
-- It describes Ads Manager, not the Marketing API. API fields and API defaults are left out unless a row says otherwise.
+- It describes Ads Manager, not the Marketing API. API fields and API defaults are left out unless a row says otherwise. Rows with "Marketing API" in the setting name or the Default cell are API-only or API-sourced.
 - An AI model (Gemini) sorted the facts into rows. A script then checked that every option and default appears in a fact the row cites. A script cannot check the wording of "What it changes", so before a decision that costs money, read the fact and Meta's current page.
 - Meta renames and moves controls often.
 
@@ -40,23 +40,23 @@ The settings in Meta Ads Manager and the tools you open from it, one row each: w
 | Campaign | [Campaign details](#campaign-details) | 11 |
 | Campaign | [Special ad categories](#special-ad-categories) | 1 |
 | Campaign | [Budget, bidding and schedule](#budget-bidding-and-schedule) | 9 |
-| Campaign | [Advantage+ and campaign setup](#advantage-and-campaign-setup) | 10 |
+| Campaign | [Advantage+ and campaign setup](#advantage-and-campaign-setup) | 9 |
 | Campaign | [Other campaign settings](#other-campaign-settings) | 2 |
 | Ad set | [Conversion and performance goal](#conversion-and-performance-goal) | 14 |
 | Ad set | [Attribution](#attribution) | 4 |
 | Ad set | [Bidding, billing and delivery](#bidding-billing-and-delivery) | 5 |
-| Ad set | [Budget and schedule](#budget-and-schedule) | 4 |
+| Ad set | [Budget and schedule](#budget-and-schedule) | 5 |
 | Ad set | [Audience](#audience) | 21 |
-| Ad set | [Placements, devices and brand safety](#placements-devices-and-brand-safety) | 13 |
-| Ad set | [Other ad set settings](#other-ad-set-settings) | 4 |
-| Ad | [Name, identity and partnership](#name-identity-and-partnership) | 9 |
+| Ad set | [Placements, devices and brand safety](#placements-devices-and-brand-safety) | 14 |
+| Ad set | [Other ad set settings](#other-ad-set-settings) | 3 |
+| Ad | [Name, identity and partnership](#name-identity-and-partnership) | 8 |
 | Ad | [Setup and format](#setup-and-format) | 12 |
-| Ad | [Creative, text and media](#creative-text-and-media) | 27 |
-| Ad | [Advantage+ creative](#advantage-creative) | 10 |
+| Ad | [Creative, text and media](#creative-text-and-media) | 30 |
+| Ad | [Advantage+ creative](#advantage-creative) | 12 |
 | Ad | [Destination and call to action](#destination-and-call-to-action) | 10 |
 | Ad | [Lead forms and messages](#lead-forms-and-messages) | 19 |
 | Ad | [Tracking and URL parameters](#tracking-and-url-parameters) | 13 |
-| Ad | [Preview and duplicating](#preview-and-duplicating) | 3 |
+| Ad | [Preview and duplicating](#preview-and-duplicating) | 6 |
 | | [Replaced settings](#replaced-settings) | 8 |
 
 ## Account level and tools
@@ -306,24 +306,24 @@ Sources: F426–F454
 | Campaign name | Campaign name | — | Not stated | Sets the name of the campaign. | [picture](../assets/ui/33-campaign-name-details-buying-type-objective.png) | 2026-12-01 | F455, F456 |
 | Campaign objective | Campaign details > Objective | Awareness; Traffic; Engagement; Leads; App promotion; Sales | Not stated | Sets the overall goal of the campaign and determines available optimisation, charge, CTA and ad format options. | [picture](../assets/ui/30-create-objective-dialog.png) | 2026-12-05 | F455, F457–F538 |
 | Goal (ticketed event ads) | Campaign > Goal | Awareness; Sell tickets | Not stated | Sets the objective for an in-person ticketed event ad and determines whether an Interested or Get tickets button appears. |  | 2026-12-05 | F539–F541 |
-| Buying type | Campaign details > Buying type | Auction; reservation | Not stated | Sets how Meta charges you and optimises delivery. | [picture](../assets/ui/30-create-objective-dialog.png) | 2026-12-05 | F455, F460, F462, F476, F542–F544 |
+| Buying type | Campaign details > Buying type | Auction; reservation | Auction (Marketing API) | Sets how Meta charges you and optimises delivery. | [picture](../assets/ui/30-create-objective-dialog.png) | 2026-12-18 | F455, F460, F462, F476, F542–F544, F1089, F1090 |
 | Collaborative Ads | Campaign editor > top of the editor, above Campaign details | — | Not stated | Runs ads for the products you sell on your retail partner's website or app, with access to conversion data to measure the effectiveness of your ads. | [picture](../assets/ui/30-create-objective-dialog.png) | 2026-12-09 | F455, F462, F545 |
 | Use existing campaign | Not stated | — | Not stated | Selects an existing campaign to create a new ad set or ad under. |  | 2026-12-05 | F546, F547 |
 | Audience segments | Campaign > Audience segment reporting | Engaged audience; Existing customers | Not stated | Defines engaged audience and existing customers from existing Custom Audiences for additional sales campaign insights. | [picture](../assets/ui/35-campaign-ab-test-audience-segment-reporting.png) | 2026-12-01 | F455, F548, F549 |
 | A/B test | Campaign > A/B test | — | Not stated | Compares different versions of ads, such as images, text, audiences or placements, to see which works best. | [picture](../assets/ui/35-campaign-ab-test-audience-segment-reporting.png) | 2026-12-05 | F304, F305, F455, F457, F550–F553 |
 | Live video ad | Campaign editor > below Campaign details | — | Not stated | Uses the settings Meta suggests for a live video ad, which adjust your budget and schedule to deliver the ads more efficiently and drive engagement. | [picture](../assets/ui/33-campaign-name-details-buying-type-objective.png) | 2026-12-09 | F455, F554 |
 | Store locations | Not stated | — | Not stated | Turns on the Store locations feature under the Awareness objective for Facebook Pages with store locations set up. |  | 2026-11-30 | F555, F556 |
-| On/off switch (campaign, ad set, ad) | Campaign table > Off / On column; the switch in the editor's top bar works the same way for ad sets and ads | Off; On | Not stated | Turns a campaign, ad set, or ad on (blue toggle) or off (grey toggle). |  | 2026-12-09 | F345, F557–F565 |
+| On/off switch (campaign, ad set, ad) | Campaign table > Off / On column; the switch in the editor's top bar works the same way for ad sets and ads | Off; On | Active (ad sets, Marketing API when no status is given); Paused (ads created with a creative through /ads, Marketing API) | Turns a campaign, ad set, or ad on (blue toggle) or off (grey toggle). |  | 2026-12-09 | F345, F557–F565, F887, F896–F899, F1087, F1088 |
 
-Sources: F304, F305, F345, F455–F565
+Sources: F304, F305, F345, F455–F565, F887, F896–F899, F1087–F1090
 
 ### Special ad categories
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Special Ad Categories | Campaign > Special Ad Categories | Financial products and services; Employment; Housing; Social issues, elections or politics | Not stated | Declares if ads relate to regulated categories, applying required audience restrictions to help prevent rejections. | [picture](../assets/ui/32-campaign-special-ad-categories-dropdown.png) | 2026-12-09 | F455, F566–F582 |
+| Special Ad Categories | Campaign > Special Ad Categories | Financial products and services; Employment; Housing; Social issues, elections or politics; Online gambling and gaming | Not stated | Declares if ads relate to regulated categories, applying required audience restrictions to help prevent rejections. | [picture](../assets/ui/32-campaign-special-ad-categories-dropdown.png) | 2026-12-18 | F455, F566–F582, F1091 |
 
-Sources: F455, F566–F582
+Sources: F455, F566–F582, F1091
 
 ### Budget, bidding and schedule
 
@@ -334,19 +334,18 @@ Sources: F455, F566–F582
 | Campaign budget | Campaign > Budget and schedule | daily budget; lifetime budget | Not stated | Sets the spending type and amount for the campaign. |  | 2026-12-05 | F612–F620 |
 | Ad set budget sharing | Campaign > Budget > Budget strategy > Ad set budget | — | Not stated | Allows Meta to share up to 20% of an ad set's flexible daily budget with other ad sets. | [picture](../assets/ui/34-campaign-budget-strategy-section.png) | 2026-12-01 | F588, F621 |
 | Campaign spending limit | Campaign details > Show more settings > Campaign spending limit | — | Not stated | Sets an adjustable overall limit on a campaign's spend; when reached, all ad sets and ads in the campaign stop. | [picture](../assets/ui/33-campaign-name-details-buying-type-objective.png) | 2026-12-05 | F455, F595, F611, F622–F627 |
-| Campaign bid strategy | Campaign | Highest volume; Highest value; Cost per result goal; ROAS goal; Bid cap | Not stated | Sets how Meta bids in the auction for an Advantage+ campaign budget campaign. |  | 2026-12-05 | F590, F591, F603, F628–F632 |
+| Campaign bid strategy | Campaign | Highest volume; Highest value; Cost per result goal; ROAS goal; Bid cap | Lowest cost with bid cap (Marketing API, campaign reference page); Lowest cost without cap (Marketing API, ads CLI page, campaign budget or flex campaigns) | Sets how Meta bids in the auction for an Advantage+ campaign budget campaign. The two Marketing API pages disagree on the creation default, and no page names the Ads Manager default. |  | 2026-12-18 | F590, F591, F603, F628–F632, F1092, F1120 |
 | Budget scheduling | Not stated | — | Not stated | Raises the campaign budget during chosen high-demand times of day, days of the week, dates, or promotions. |  | 2026-11-30 | F633 |
 | Schedule | Campaign > Budget and schedule | — | Not stated | Sets the start date and run schedule for the campaign. |  | 2026-12-05 | F613, F634–F636 |
 | Campaign frequency control | Campaign editor > below Budget | — | Not stated | Sets a frequency if you have a specific number of times you want people to see your ads throughout your campaign. |  | 2026-12-09 | F637 |
 
-Sources: F455, F457, F583–F637
+Sources: F455, F457, F583–F637, F1092, F1120
 
 ### Advantage+ and campaign setup
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Advantage+ setup | Not stated | — | Not stated | Shown when the objective is Sales, app promotion or Leads. Manual campaign features remain available, and the broadest settings are advised when Advantage+ is off. |  | 2026-11-30 | F517 |
-| Advantage+ | Campaign | On; Off | On (leads objective) | Opts the campaign into Advantage+ campaign budget, Advantage+ audience and Advantage+ placements. |  | 2026-11-30 | F598, F599, F638–F643 |
+| Advantage+ | Campaign | On; Off | On (leads objective) | Opts the campaign into Advantage+ campaign budget, Advantage+ audience and Advantage+ placements. Shown when the objective is Sales, app promotion or Leads. Manual campaign features remain available, and the broadest settings are advised when Advantage+ is off. |  | 2026-11-30 | F517, F598, F599, F638–F643 |
 | Advantage+ catalogue ads | Campaign > Ads Manager > Campaign | — | On (Sales campaigns with promotions) | Uses a product catalogue for Sales campaigns; when on, Meta selects the conversion location. |  | 2026-11-30 | F504, F505, F530, F533–F535, F644–F647 |
 | Product data | Campaign setup | — | On (Sales campaigns when a catalogue exists) | Uses catalogue product data for Sales campaigns when a catalogue exists. |  | 2026-12-01 | F455, F648 |
 | Catalogue | Campaign | — | Not stated | Selects your catalogue during Sales campaign setup. |  | 2026-11-30 | F649 |
@@ -377,7 +376,7 @@ Sources: F659–F664
 | Performance goal | Ad set > Conversion | Maximise number of conversions; Maximise value of conversions; Maximise number of calls; Maximise number of leads; Maximise number of qualified leads; Conversion Leads; Post engagement; Highest Value; Maximise number of leads through messaging; Purchases through messaging; Conversations; Leads; Purchases; Value; Maximise number of app installs; Maximise number of link clicks; Maximise number of app events; Maximise reach; Maximise 2-second continuous video views; Maximise number of impressions; Maximise engagement with a post; landing page views | Maximise number of calls (call ads) | Sets the specific outcome Meta Ads Manager optimises ad delivery for. Meta preselects one, and you can change it. | [picture](../assets/ui/40-adset-conversion-section.png) | 2026-12-05 | F223, F350, F369, F461, F464, F494, F495, F498, F509, F513, F515, F524, F525, F528, F530, F533–F536, F538, F591, F665, F666, F673, F678, F684–F706 |
 | Optimization for Ad Delivery | Ad set > Optimization for Ad Delivery | App Events | Not stated | Optimises app install ads for a chosen standard or custom in-app event. |  | 2026-11-30 | F707–F710 |
 | Dataset | Ad set > Conversion > Dataset | — | Not stated | Selects the dataset used for conversion tracking when shown for the chosen conversion location. | [picture](../assets/ui/40-adset-conversion-section.png) | 2026-12-01 | F678, F711 |
-| Conversion event | Ad set > Conversion | Add payment info; Add to wishlist; Add to cart; Purchase; Initiate checkout; Start trial; Subscribe | Not stated | Selects the specific conversion event the ad set optimises for. | [picture](../assets/ui/40-adset-conversion-section.png) | 2026-12-01 | F369, F644, F673, F678 |
+| Conversion event | Ad set > Conversion | Add payment info; Add to wishlist; Add to cart; Purchase; Initiate checkout; Start trial; Subscribe; Lead | Purchase (Marketing API, catalogue ads optimising for offsite conversions); Lead (lead ads with a dataset) | Selects the specific conversion event the ad set optimises for. | [picture](../assets/ui/40-adset-conversion-section.png) | 2026-12-01 | F369, F644, F673, F678, F1093, F1094 |
 | Conversion value | Ad set | Purchase profit | Not stated | Sets the conversion value used for value optimisation, such as purchase profit. |  | 2026-11-30 | F369 |
 | Signal source | Not stated | Meta source | Not stated | Selects the signal source used when optimising for qualified leads. |  | 2026-12-05 | F698, F712 |
 | Leads follow-up event | Not stated | Leads with WhatsApp conversations | Not stated | Uses WhatsApp conversation signals to reach people likely to chat after submitting an instant form. |  | 2026-12-05 | F698, F712 |
@@ -388,7 +387,7 @@ Sources: F659–F664
 | Product set | Ad set > Promoted products | All products | Not stated | Selects which group of catalogue products to promote in the ad set. All products is the catalogue's default set. |  | 2026-11-30 | F504, F505, F513, F645, F717, F718 |
 | Prioritize conversions of products in this set instead of your entire catalog | Ad set | — | Not stated | Turns on promoted products optimisation to prioritise conversions for items in the chosen set. |  | 2026-11-30 | F719 |
 
-Sources: F223, F350, F369, F457, F461, F464, F472, F494, F495, F497, F498, F503–F505, F508–F511, F513, F515, F519, F523–F525, F528–F538, F591, F644, F645, F665–F719
+Sources: F223, F350, F369, F457, F461, F464, F472, F494, F495, F497, F498, F503–F505, F508–F511, F513, F515, F519, F523–F525, F528–F538, F591, F644, F645, F665–F719, F1093, F1094
 
 ### Attribution
 
@@ -405,13 +404,13 @@ Sources: F2, F380, F383, F385, F508, F673, F678, F720–F750
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Bid strategy | Ad set > Performance goal > Show more options | Highest volume; Cost per result goal; ROAS goal; Bid cap | Not stated | Sets how Meta bids in the auction, with optional cost, ROAS, or maximum bid controls. | [picture](../assets/ui/43b-adset-bid-strategy-dropdown-list.png) | 2026-12-01 | F590, F591, F628, F690, F751–F755 |
+| Bid strategy | Ad set > Performance goal > Show more options | Highest volume; Cost per result goal; ROAS goal; Bid cap | Lowest cost without cap (Marketing API, Advantage+ shopping campaign ad sets with a conversions or value goal) | Sets how Meta bids in the auction, with optional cost, ROAS, or maximum bid controls. | [picture](../assets/ui/43b-adset-bid-strategy-dropdown-list.png) | 2026-12-01 | F590, F591, F628, F690, F751–F755, F1095 |
 | Value rules: apply a rule set | Ad set > Conversion > Apply a rule set | — | Not stated | Attaches a saved account value rule set to the ad set. | [picture](../assets/ui/43-adset-bid-strategy-cost-per-result-goal-value-rules.png) | 2026-11-30 | F4 |
-| Billing event (what you are charged for) | Not stated | impressions; link clicks; ThruPlay | Not stated | Sets the basis on which Meta charges for the ad. |  | 2026-12-05 | F756–F762 |
-| Delivery type | Ad set > Conversion > Show more settings | Standard; Accelerated | Not stated | Controls whether Meta spreads budget evenly over the schedule or disables pacing for faster spend. | [picture](../assets/ui/44b-adset-attribution-settings-conversion-count-delivery-type.png) | 2026-12-09 | F593, F737, F748, F763–F766 |
+| Billing event (what you are charged for) | Not stated | impressions; link clicks; ThruPlay; post engagement; app installs; page likes; offer claims | Not stated | Sets the basis on which Meta charges for the ad. Post engagement, app installs, page likes and offer claims are Marketing API billing_event values. |  | 2026-12-18 | F756–F762, F1096 |
+| Delivery type | Ad set > Conversion > Show more settings | Standard; Accelerated | Standard (Marketing API pacing_type value) | Controls whether Meta spreads budget evenly over the schedule or disables pacing for faster spend. | [picture](../assets/ui/44b-adset-attribution-settings-conversion-count-delivery-type.png) | 2026-12-18 | F593, F737, F748, F763–F766, F1097 |
 | Frequency control | Not stated | Target frequency; Frequency cap | Target frequency (reservation); Frequency cap (auction) | Sets either an average weekly frequency or a limit on impressions per person over a period. With reservation, a frequency cap starts at two impressions every seven days. |  | 2026-12-05 | F767–F771 |
 
-Sources: F4, F590, F591, F593, F628, F690, F737, F748, F751–F771
+Sources: F4, F590, F591, F593, F628, F690, F737, F748, F751–F771, F1095–F1097
 
 ### Budget and schedule
 
@@ -420,9 +419,10 @@ Sources: F4, F590, F591, F593, F628, F690, F737, F748, F751–F771
 | Ad set budget | Ad set > Budget and schedule | daily budget; lifetime budget | Not stated | Sets the daily average or total lifetime amount to spend on the ad set. | [picture](../assets/ui/46-adset-budget-and-schedule.png) | 2026-12-05 | F457, F594, F597, F605, F612, F615, F616, F667, F772–F784 |
 | Ad set spend limits | Ad set > Budget & schedule > Ad set spending limits > Edit | Use % value; Use $ value | Not stated | Sets a minimum or maximum spend limit for the ad set. |  | 2026-12-01 | F588, F785–F787 |
 | Schedule | Ad set > Budget and schedule | — | Not stated | Sets start and end dates, or specific days and times to run ads when using a lifetime budget. Call ads made from a Facebook Page or Business Suite can't schedule ad hours; create the call ad in Ads Manager to do that. An ad whose ad set has ended can be edited only after you change the end date or duplicate the ad into a new ad set. | [picture](../assets/ui/46-adset-budget-and-schedule.png) | 2026-12-05 | F634, F667, F774, F775, F788–F796 |
+| Ad scheduling time zone (Marketing API) | Marketing API > ad set > adset_schedule > timezone_type | User; Advertiser | User | Sets which time zone the ad set's ad schedule uses, with the choices User or Advertiser. |  | 2026-12-18 | F1098 |
 | Budget scheduling | Ad set editor > Budget & schedule > Show more settings | — | Not stated | Raises the ad set budget during chosen high-demand times of day, days of the week, dates, or promotions. | [picture](../assets/ui/46b-adset-schedule-more-settings-budget-scheduling.png) | 2026-12-09 | F633, F775, F797 |
 
-Sources: F457, F588, F594, F597, F605, F612, F615, F616, F633, F634, F667, F772–F797
+Sources: F457, F588, F594, F597, F605, F612, F615, F616, F633, F634, F667, F772–F797, F1098
 
 ### Audience
 
@@ -431,16 +431,16 @@ Sources: F457, F588, F594, F597, F605, F612, F615, F616, F633, F634, F667, F772�
 | Saved audience | Ad set > Audience | — | Not stated | Applies settings from a saved audience selected in the search bar as audience controls or as an audience suggestion. | [picture](../assets/ui/46b-adset-schedule-more-settings-budget-scheduling.png) | 2026-12-05 | F798 |
 | Advantage+ audience | Ad set > Audience | Switch to original audience options; Switch to Advantage+ audience | Advantage+ on | Uses audience suggestions while allowing ads to reach other audiences when likely to improve performance. |  | 2026-12-05 | F596, F598, F600, F799–F807 |
 | Use as a suggestion | Ad set > Audience | — | Not stated | Unticking this checkbox stops Meta from targeting beyond your chosen age, gender, detailed targeting, or custom audience inclusion. |  | 2026-11-30 | F801, F808–F810 |
-| Locations | Ad set > Audience > Controls | countries; regions; cities; postal codes; Comscore Markets; congressional districts | Not stated | Targets people who live in, recently spent time in, or often visit selected locations, or sets a city with a radius for local events. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-05 | F20, F22, F804, F811–F813 |
-| Minimum age | Ad set > Audience > Controls > Show more controls | — | Not stated | Sets an audience control limiting ad delivery to people at or above the chosen age, except WhatsApp users of unknown age. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-05 | F20, F804, F814–F816 |
+| Locations | Ad set > Audience > Controls | countries; regions; cities; postal codes; Comscore Markets; congressional districts | From the ad account settings; home, recent (Marketing API location_types) | Targets people who live in, recently spent time in, or often visit selected locations, or sets a city with a radius for local events. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-18 | F20, F22, F804, F811–F813, F1099 |
+| Minimum age | Ad set > Audience > Controls > Show more controls | — | From the ad account settings (default 18+) | Sets an audience control limiting ad delivery to people at or above the chosen age, except WhatsApp users of unknown age. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-18 | F17, F20, F804, F814–F816, F1119 |
 | Age | Ad set > Audience > Suggest an audience | — | audience suggestions | Suggests an age group for ad delivery by default unless restricted as an audience control. | [picture](../assets/ui/48-adset-audience-saved-locations-age-custom-detailed-language.png) | 2026-12-05 | F808–F810, F814, F817, F818 |
 | Gender | Ad set > Audience > Suggest an audience | — | audience suggestions | Suggests a gender for ad delivery by default unless restricted as an audience control. |  | 2026-12-05 | F808–F810, F814, F817, F818 |
 | Languages | Ad set > Audience > Controls > Show more controls | — | Not stated | Restricts ad delivery to people using the chosen languages. | [picture](../assets/ui/47-adset-advantage-audience-controls-locations-age-language.png) | 2026-12-05 | F20, F804, F815, F819 |
 | Detailed targeting | Ad set > Audience > Suggest an audience | — | Not stated | Suggests demographics, interests, or behaviours for prospecting unless restricted as an audience control. | [picture](../assets/ui/48-adset-audience-saved-locations-age-custom-detailed-language.png) | 2026-12-01 | F804, F810, F817, F820 |
-| Advantage+ detailed targeting | Ad set > Audience | — | Not stated | Expands delivery beyond detailed targeting selections; applies only to detailed targeting, not location, age, or gender. A developer page says it is off by default for supported objectives. |  | 2026-12-05 | F821, F822 |
+| Advantage+ detailed targeting | Ad set > Audience | — | Off (supported objectives, Marketing API) | Expands delivery beyond detailed targeting selections; applies only to detailed targeting, not location, age, or gender. A developer page says it is off by default for supported objectives. |  | 2026-12-05 | F821, F822 |
 | Include these custom audiences | Ad set > Audience > Suggest an audience > Show settings | — | Not stated | Adds custom audiences as targeting suggestions for retargeting, cross-sell, or upsell. |  | 2026-12-05 | F808, F817, F820, F823 |
 | Exclude these custom audiences | Ad set > Audience > Controls > Show more controls | — | Not stated | Excludes selected custom audiences from seeing ads; custom audience exclusions always remain controls. |  | 2026-12-05 | F20, F808, F815, F820 |
-| Advantage+ custom audience | Ad set > Audience | — | Not stated | Uses a selected custom audience as a suggestion and lets Meta deliver beyond it when likely to improve performance. |  | 2026-12-05 | F824–F826 |
+| Advantage+ custom audience | Ad set > Audience | — | Enabled (campaigns with supported objectives, Marketing API) | Uses a selected custom audience as a suggestion and lets Meta deliver beyond it when likely to improve performance. |  | 2026-12-05 | F824–F826, F1100 |
 | Advantage+ lookalike | Ad set > Audience | — | automatically enabled (new, duplicated and draft ad sets that use some lookalikes) | Lets Meta deliver outside the chosen lookalike percentage when it finds better performance; automatically enabled for new, duplicated, and draft setups using mobile, website, or customer list lookalikes. |  | 2026-11-30 | F827, F828 |
 | Further limit the reach of your ads | Ad set > Audience | — | Not stated | Restricts ads to chosen audiences by setting Age, Gender, Detailed targeting, and Custom audience inclusions as audience controls. |  | 2026-12-05 | F808–F810, F829, F830 |
 | Reach more people likely to respond to your ads | Not stated | — | Not stated | Allows the system to target beyond the chosen locations in a Locations control. |  | 2026-11-30 | F812 |
@@ -450,7 +450,7 @@ Sources: F457, F588, F594, F597, F605, F612, F615, F616, F633, F634, F667, F772�
 | Install state | Ad set > install state | — | Not stated | Targets people who have already installed the app for re-engagement campaigns. |  | 2026-11-30 | F519 |
 | Travel retargeting audience | Ad set > Audience | Use info from your pixel or app to create a retargeting audience | Not stated | Creates a travel retargeting audience from pixel or app visitor activity. |  | 2026-11-30 | F835 |
 
-Sources: F20, F22, F26, F519, F596, F598, F600, F798–F835
+Sources: F17, F20, F22, F26, F519, F596, F598, F600, F798–F835, F1099, F1100, F1119
 
 ### Placements, devices and brand safety
 
@@ -465,23 +465,23 @@ Sources: F20, F22, F26, F519, F596, F598, F600, F798–F835
 | Placement controls | Ad set > Placements > Show more settings > Placement controls | — | Not stated | Unticks individual placements to exclude them from the ad set. |  | 2026-12-05 | F30, F485, F867 |
 | Placement value rules | Ad set > Placements | — | Not stated | Adjusts bids by audience, placement, and conversion-location criteria such as age, gender, location, operating system, device platform, audience labels, placements, and conversion locations. | [picture](../assets/ui/49-adset-placements-value-rules-account-controls.png) | 2026-12-01 | F30, F868, F869 |
 | Bulk edit placements | Ad set > Edit > Placements > Actions | add a placement; remove a placement; Switch to auto placements | Not stated | Bulk edits placements across multiple selected ad sets that use manual placements. |  | 2026-12-05 | F870, F871 |
-| Reach more people across other mobile devices | Not stated | — | Not stated | For Sales, allows reaching people on other mobile devices when likely to improve performance; deselect to stop. |  | 2026-11-30 | F872 |
+| Reach more people across other mobile devices | Not stated | — | On (eligible new ad sets, from API v27.0, only when targeting includes user_device or user_os) | For Sales, allows reaching people on other mobile devices when likely to improve performance; deselect to stop. |  | 2026-11-30 | F872, F1101, F1102 |
 | Skippable ads | Ad set editor > Placements > Show more settings | — | Not stated | Not stated | [picture](../assets/ui/50-adset-devices-platforms-placements-summary.png) | 2026-12-09 | F30, F873 |
 | Inventory filter | Ad set > Placements > Show more options > Inventory filter | Expanded; Moderate; Limited | Expanded | Sets the inventory filter for Feed, in-content, and Audience Network placements on an individual ad set. | [picture](../assets/ui/51-adset-brand-safety-inventory-filters.png) | 2026-12-09 | F247, F251, F252, F257, F258, F874–F880 |
 | Publisher block lists | Ad set > Placements > Show more options > Publisher block lists | — | Not stated | Selects a publisher block list so the ad will not appear on blocked URLs. | [picture](../assets/ui/51b-adset-brand-safety-block-lists-exclusions.png) | 2026-12-05 | F881–F886 |
+| Comment moderation (Marketing API) | Marketing API > ad set > brand_safety_config | Default; Ad disabled | Public (everyone can comment, Marketing API value DEFAULT) | Sets who can comment on the ad on Facebook and Instagram, and who can reply on Threads, through the comment moderation filters. |  | 2026-12-18 | F1103 |
 
-Sources: F30, F247, F251, F252, F257, F258, F406, F457, F485, F486, F510, F596, F598, F600, F659, F836–F886
+Sources: F30, F247, F251, F252, F257, F258, F406, F457, F485, F486, F510, F596, F598, F600, F659, F836–F886, F1101–F1103
 
 ### Other ad set settings
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Ad set on/off switch | Ad sets | — | Not stated | Turns an ad set on or off, or switches it back to active manually after a fix. |  | 2026-12-05 | F563–F565, F887 |
 | Use existing ad set | Ad set > ad set drop-down menu | — | Not stated | Reuses an existing ad set when creating a new ad. |  | 2026-12-05 | F888 |
-| Dynamic creative | Ad set > Dynamic creative | — | Not stated | Automatically combines uploaded creative elements into ad variations; turning it off resets placements to Advantage+ placements. | [picture](../assets/ui/44b-adset-attribution-settings-conversion-count-delivery-type.png) | 2026-11-30 | F889–F893 |
+| Dynamic creative | Ad set > Dynamic creative | — | false (Marketing API) | Automatically combines uploaded creative elements into ad variations; turning it off resets placements to Advantage+ placements. | [picture](../assets/ui/44b-adset-attribution-settings-conversion-count-delivery-type.png) | 2026-12-18 | F889–F893, F1104 |
 | Inventory set | Ad set > Hotels, Flights or Destination | — | Not stated | Picks or creates a travel inventory set for Advantage+ catalogue ads. |  | 2026-11-30 | F646 |
 
-Sources: F563–F565, F646, F887–F893
+Sources: F646, F888–F893, F1104
 
 ## Ad level
 
@@ -490,16 +490,15 @@ Sources: F563–F565, F646, F887–F893
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
 | Ad name | Ad name | — | Not stated | The ad's name; the field has a Create template button beside it. | [picture](../assets/ui/60b-ad-editor-identity-facebook-page-instagram-with-preview.png) | 2026-12-09 | F894, F895 |
-| Ad on/off switch | Ads | — | Not stated | Turns an ad on or off to start or stop delivery. |  | 2026-12-05 | F563–F565, F896–F899 |
 | Facebook Page | Ad > Identity | — | Not stated | Chooses the Facebook Page representing the business in the ad; pre-selected if chosen at ad set level. | [picture](../assets/ui/60b-ad-editor-identity-facebook-page-instagram-with-preview.png) | 2026-12-05 | F894, F900–F905 |
 | Instagram profile | Ad > Identity | — | Not stated | Chooses the Instagram account that represents the business in the ad. | [picture](../assets/ui/60b-ad-editor-identity-facebook-page-instagram-with-preview.png) | 2026-12-05 | F894, F900, F901, F903, F906 |
-| Threads account | Ad > Identity | Use Instagram account; Use Facebook Page | Not stated | Sets which account is used for the Threads profile in the ad. | [picture](../assets/ui/61a-ad-editor-ad-setup-media-setup.png) | 2026-12-05 | F894, F907–F912 |
+| Threads account | Ad > Identity | Use Instagram account; Use Facebook Page | Threads profile (if conditions are met); Instagram profile (if no Threads profile) | Sets which account is used for the Threads profile in the ad. | [picture](../assets/ui/61a-ad-editor-ad-setup-media-setup.png) | 2026-12-05 | F894, F907–F912 |
 | Branding | Ad > Identity | — | Not stated | Adds branding to an ad, letting you set text tone for text generation and block specific words. | [picture](../assets/ui/61a-ad-editor-ad-setup-media-setup.png) | 2026-12-05 | F894, F913 |
 | Partnership ad | Ad | both; first only; dynamic identity | dynamic identity | Turns the ad into a partnership ad with a partner identity. The options are how the two identities show; dynamic identity shows the option predicted to do best. | [picture](../assets/ui/60b-ad-editor-identity-facebook-page-instagram-with-preview.png) | 2026-12-05 | F532, F894, F914–F916 |
 | Select second identity | Ad > Identity | — | Not stated | Adds the partner Page as the second header identity for a partnership ad. |  | 2026-12-05 | F905, F914, F917 |
 | Dynamic partnership ads | Not stated | — | Not stated | Shows active partnership ads from other campaigns in a collection with catalogue items, without affecting those campaigns. |  | 2026-12-04 | F918, F919 |
 
-Sources: F532, F563–F565, F894–F919
+Sources: F532, F894, F895, F900–F919
 
 ### Setup and format
 
@@ -511,14 +510,14 @@ Sources: F532, F563–F565, F894–F919
 | Catalogue and product set | Ad creative | — | Not stated | Chooses the catalogue and product set used for the ad. |  | 2026-11-30 | F927 |
 | Advantage+ catalogue ads | Ad setup | — | Not stated | Turns on Advantage+ catalogue ads at the ad level. |  | 2026-11-30 | F504, F645 |
 | Flexible media | Not stated | — | Not stated | Sends a single image or video to additional placements when this may improve performance (with placement asset customisation), and holds back image ads where key information may be cropped. It may be on by default and can be turned off. |  | 2026-11-30 | F934–F936 |
-| Multi-advertiser ads | Ad setup | — | Not stated | Checkbox controlling whether the ad is included in multi-advertiser ads; boosted posts are opted in by default. | [picture](../assets/ui/61c-ad-editor-media-setup-format-options.png) | 2026-12-05 | F922, F937 |
+| Multi-advertiser ads | Ad setup | — | Opted in (boosted posts, Ads Manager help page); Enrolled automatically (ads sent with no enroll_status, Marketing API, from 19 August 2024) | Checkbox controlling whether the ad is included in multi-advertiser ads; boosted posts are opted in by default. | [picture](../assets/ui/61c-ad-editor-media-setup-format-options.png) | 2026-12-05 | F922, F937, F1105 |
 | Format display options | Ad creative > Format display options | Collection | Not stated | Lets you select the Collection format when it is hidden in Ad setup. | [picture](../assets/ui/62c-ad-editor-format-display-options-primary-text.png) | 2026-11-30 | F927–F929, F938 |
 | Set up creative | Ad > Set up creative | Image ad; Video ad | Not stated | Chooses whether a single image or video ad uses an image or a video. |  | 2026-12-05 | F939 |
 | Interactive experiences | Ad editor > Interactive experiences | — | Not stated | Lets you review the information people see when they spend a few seconds or interact with the ad. The card offers Reveal details over time, which displays event details such as event name, time and a reminder button, with an Add event button. | [picture](../assets/ui/66a-ad-editor-interactive-experiences-creative-testing-event.png) | 2026-12-09 | F894, F940 |
 | Creative testing | Ad > Creative testing > Set up test | — | Not stated | Compares up to 7 different versions of your creative in a test that helps ensure delivery to new test ads. | [picture](../assets/ui/66a-ad-editor-interactive-experiences-creative-testing-event.png) | 2026-12-09 | F894, F941 |
 | Event details | Not stated | — | Not stated | A card in the ad editor. The sources do not describe its controls. | [picture](../assets/ui/66a-ad-editor-interactive-experiences-creative-testing-event.png) | 2026-12-01 | F894 |
 
-Sources: F504–F506, F510, F513, F645, F647, F648, F894, F920–F941
+Sources: F504–F506, F510, F513, F645, F647, F648, F894, F920–F941, F1105
 
 ### Creative, text and media
 
@@ -533,11 +532,14 @@ Sources: F504–F506, F510, F513, F645, F647, F648, F894, F920–F941
 | Highlight your promotions | Ad > Ad creative > Highlight your promotions | Promo codes; Email sign-up offers | Not stated | Highlights active promo codes or email sign-up offers on eligible ads. | [picture](../assets/ui/63-ad-editor-advantage-creative-enhancements-list.png) | 2026-12-09 | F949–F952 |
 | Add an offer | Add promotions to your shop > + Add an offer | Amount off; Sale | Not stated | Creates a new shop offer during Shops ads campaign setup. |  | 2026-11-30 | F953 |
 | Add cards | Ad > Add cards | Add image cards; Add video cards | Not stated | Adds image or video cards to a carousel ad. |  | 2026-12-05 | F954 |
+| Flexible image aspect ratio (Marketing API) | Marketing API > ad creative > link_data > use_flexible_image_aspect_ratio | — | true | For single image ads with no cropping spec, keeps images between 1.91:1 and 1:1 at full size and crops taller or wider images to the nearest limit. |  | 2026-12-18 | F1111 |
+| Carousel end card (Marketing API) | Marketing API > ad creative > link_data > multi_share_end_card | — | true | Shows an end card with the Page icon at the end of a carousel ad; setting it to false removes the card. |  | 2026-12-18 | F1110 |
+| Order carousel cards automatically (Marketing API) | Marketing API > ad creative > link_data > multi_share_optimized | — | true | Lets Meta automatically select and order the images and links in a carousel ad. |  | 2026-12-04 | F1109 |
 | Order dynamically | Not stated | — | Not stated | Lets delivery choose products for a collection ad in a Facebook and Instagram campaign. |  | 2026-11-30 | F945 |
 | Fill carousel cards dynamically from a product set | Ad > Carousel | — | Not stated | Populates carousel cards automatically with items from the chosen product set. |  | 2026-11-30 | F933 |
 | Show a slideshow when available | Ad > Carousel cards | — | Not stated | Displays a slideshow in carousel cards when available for catalogue items. |  | 2026-11-30 | F933 |
 | Include other products from catalogue | Ad creative | — | Not stated | Allows delivery to show relevant products from outside the chosen set when the set holds under 60% of the catalogue. |  | 2026-11-30 | F645, F717, F955–F957 |
-| Allow product video | Ad creative > Product media > Allow product video > Edit | Show video when it's likely to improve your cost per result | Not stated | Legacy tick box on older or duplicated ads controlling whether product videos show; removed for new ads. |  | 2026-11-30 | F958 |
+| Allow product video | Ad creative > Product media > Allow product video > Edit | Show video when it's likely to improve your cost per result | On (Advantage+ catalogue ads) | Legacy tick box on older or duplicated ads controlling whether product videos show; removed for new ads. |  | 2026-11-30 | F958, F1106, F1107 |
 | Products (ad source) | Ad > Ad experiences > Ad sources > Products | — | On (if an eligible catalogue exists) | Under Ad experiences > Ad sources, adds catalogue products to the ad; you then turn on Add product tags and choose the products. |  | 2026-11-30 | F534 |
 | Tag another product | Ad | — | Not stated | Adds or removes product tags on a product-tag ad. |  | 2026-11-30 | F959 |
 | Video length | Not stated | Original video; Trimmed; Key moments | Not stated | Controls how long videos are trimmed or shortened by AI to fit placements that do not accept longer videos. |  | 2026-11-30 | F960 |
@@ -552,24 +554,26 @@ Sources: F504–F506, F510, F513, F645, F647, F648, F894, F920–F941
 | AR Experience template | Not stated | — | Not stated | Selects the AR Experience template for an Instant Experience ad. |  | 2026-12-05 | F971 |
 | Languages | Ad > Languages | Off; On | Not stated | Lets you add your own translations or automatically translate your ad to reach people in more languages. | [picture](../assets/ui/67-ad-editor-tracking-website-app-offline-events.png) | 2026-12-01 | F972, F973 |
 
-Sources: F534, F645–F647, F717, F927, F933, F942–F973
+Sources: F534, F645–F647, F717, F927, F933, F942–F973, F1106, F1107, F1109–F1111
 
 ### Advantage+ creative
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Advantage+ creative enhancements | Advantage+ creative | Add animation; Add details to ad layout; Add dynamic overlays; Add music; Add overlays; Add product browsing; Add product tags; Add standard label; Add video effects; Adjust brightness and contrast; Background generation; Create sticker CTA; Dynamic description; Enhance CTA; Enhance media text; Flex media; Highlight carousel card; Image touch-ups; Profile end card; Relevant comments; Reveal details over time; Show spotlights; Show summaries; Store locations; Text generation; Text improvements; Translate voiceover; Translations; Video subtitles; Video touch-ups; Visual touch-ups | Not stated | Optimises ad images, videos and text into versions the audience is more likely to interact with; some may be on by default and any can be turned off. | [picture](../assets/ui/63-ad-editor-advantage-creative-enhancements-list.png) | 2026-12-05 | F647, F974–F990 |
+| Advantage+ creative enhancements | Advantage+ creative | Add animation; Add details to ad layout; Add dynamic overlays; Add music; Add overlays; Add product browsing; Add product tags; Add standard label; Add video effects; Adjust brightness and contrast; Background generation; Create sticker CTA; Dynamic description; Enhance CTA; Enhance media text; Flex media; Highlight carousel card; Image touch-ups; Profile end card; Relevant comments; Reveal details over time; Show spotlights; Show summaries; Store locations; Text generation; Text improvements; Translate voiceover; Translations; Video subtitles; Video touch-ups; Visual touch-ups | Some are on by default | Optimises ad images, videos and text into versions the audience is more likely to interact with; some may be on by default and any can be turned off. | [picture](../assets/ui/63-ad-editor-advantage-creative-enhancements-list.png) | 2026-12-05 | F647, F974–F990 |
 | Essential enhancements | Ad > Advantage+ creative > Essential enhancements | Relevant comments; Enhance CTA; Adjust brightness and contrast | Not stated | A group of three enhancements you can turn on for the ad: Relevant comments, Enhance CTA, and Adjust brightness and contrast. | [picture](../assets/ui/63-ad-editor-advantage-creative-enhancements-list.png) | 2026-12-09 | F962, F976 |
+| Description automation (Marketing API) | Marketing API > ad creative > creative_features_spec > description_automation | Opt in; Opt out | Opt-in | Opts the ad in or out of Description Automation. |  | 2026-12-18 | F1113 |
+| Relevant comments (Marketing API) | Marketing API > ad creative > creative_features_spec > inline_comment | Opt in; Opt out | Opt-in | Opts the ad in or out of the Relevant comments enhancement. |  | 2026-12-18 | F1112 |
 | Advantage+ creative for catalogue | Ad | — | Not stated | Enables or disables Advantage+ creative enhancements for catalogue ads. |  | 2026-11-30 | F933 |
 | Advantage+ creative image generation | Advantage+ creative | — | Not stated | Creates full image variations from the original ad, with text overlay and image expansion. | [picture](../assets/ui/62b-ad-editor-creative-media-placements-groups.png) | 2026-12-01 | F976, F991 |
 | Advantage+ creative video generation | Ad > Ad creative > Advantage+ creative video generation | — | Not stated | Adds generated videos to diversify your creative; Meta tailors each video to fit different placements. A Get started button opens it. | [picture](../assets/ui/63b-ad-editor-advantage-creative-media-generation-suggestions.png) | 2026-12-09 | F976, F992 |
 | Text generation | Advantage+ creative | — | Not stated | Generates headline and primary text variations, optionally using personas, text tone and blocked words. | [picture](../assets/ui/63c-ad-editor-advantage-creative-text-generation.png) | 2026-12-05 | F913, F976, F991, F993, F994 |
-| Image touch-ups | Ad > Advantage+ creative > Edit | — | Not stated | Fits images automatically to the placements predicted to work best. In the API it is on unless you opt out. |  | 2026-12-04 | F986, F995, F996 |
+| Image touch-ups | Ad > Advantage+ creative > Edit | — | Opt-in (Marketing API) | Fits images automatically to the placements predicted to work best. In the API it is on unless you opt out. |  | 2026-12-04 | F986, F995, F996 |
 | Add Dynamic Overlays | Ad > Advantage+ creative > Edit | — | Not stated | Adds catalogue item information to the ad as overlays. |  | 2026-12-04 | F987, F997, F998 |
 | Hide price | Not stated | — | Not stated | Hides the price automatically when that is likely to improve performance. |  | 2026-12-04 | F999, F1000 |
 | Add catalog items | Advantage+ creative | — | Not stated | Adds a hero image or video for catalogue ads. |  | 2026-12-05 | F988, F1001 |
 
-Sources: F647, F913, F933, F962, F974–F1001
+Sources: F647, F913, F933, F962, F974–F1001, F1112, F1113
 
 ### Destination and call to action
 
@@ -578,7 +582,7 @@ Sources: F647, F913, F933, F962, F974–F1001
 | Destination | Ad > Destination | website; app; website and app; phone call; messaging apps; Instagram profile; Facebook Page; Instant Experience; Facebook event | Not stated | Sets where a person goes after tapping the ad's call to action. | [picture](../assets/ui/64b-ad-editor-destination-website-url-display-link.png) | 2026-12-05 | F457, F508, F668, F669, F1002–F1010 |
 | Website URL | Ad > Destination > Website URL | — | Not stated | Sets the required destination web page address for the ad. | [picture](../assets/ui/64b-ad-editor-destination-website-url-display-link.png) | 2026-12-01 | F1006 |
 | Use a display link | Ad > Destination > Use a display link | — | Not stated | Turns on a custom display link shown on the ad. | [picture](../assets/ui/64b-ad-editor-destination-website-url-display-link.png) | 2026-12-01 | F1006 |
-| Personalized destinations | Ad > Destination > Personalized destinations | Optimize website destination; Shop; Product browsing; Browser add-ons | Not stated | Enables personalised destination options for the ad. | [picture](../assets/ui/64b-ad-editor-destination-website-url-display-link.png) | 2026-12-05 | F1006, F1011, F1012 |
+| Personalized destinations | Ad > Destination > Personalized destinations | Optimize website destination; Shop; Product browsing; Browser add-ons | May be switched on by default | Enables personalised destination options for the ad. | [picture](../assets/ui/64b-ad-editor-destination-website-url-display-link.png) | 2026-12-05 | F1006, F1011, F1012 |
 | Promotion sourcing | Ad > Destination | automatic; manual | Not stated | Chooses automatic or manual sourcing for active promotions on the ad. |  | 2026-11-30 | F1013 |
 | Deep link | Ad > Destination | — | Not stated | Adds a deep link or deferred deep link URL to open a specific screen in an app. |  | 2026-11-30 | F1014, F1015 |
 | Browser add-ons | Ad > Destination > Browser add-ons | None; Call | Not stated | Adds a call add-on with a phone number or sets add-ons to None so promotions can apply. |  | 2026-12-05 | F508, F1006, F1013, F1016 |
@@ -605,20 +609,20 @@ Sources: F457, F507, F508, F646, F668, F669, F925, F927, F951, F1002–F1027
 | Sharing | Ad > Settings > Sharing | Open; Restricted | Restricted | Controls whether people can share the ad so friends can submit organic leads. |  | 2026-11-30 | F1051 |
 | Language | Ad > Settings > Form configuration > Language | — | Not stated | Sets the display language for the instant form's standard text. | [picture](../assets/ui/67-ad-editor-tracking-website-app-offline-events.png) | 2026-11-30 | F1052 |
 | Tracking parameters | Ad > Create form > Settings > Tracking parameters | — | Not stated | Attaches hidden parameters to instant-form leads for downloads, CRMs, webhooks and APIs. |  | 2026-11-30 | F1053, F1054 |
-| Phone number verification | Ad > Instant form | — | Not stated | Requires a one-off password to verify the respondent's phone number before submission. |  | 2026-11-30 | F1042 |
+| Phone number verification | Ad > Instant form | Not enabled; OTP optional; OTP required | Not stated | Requires a one-off password to verify the respondent's phone number before submission. The three options are Marketing API values (NOT_ENABLED, OTP_OPTIONAL, OTP_REQUIRED); OTP optional is limited to eligible ad accounts. |  | 2026-11-30 | F1042, F1108 |
 | Work email validation | Ad > Instant form | — | Not stated | Validates work email addresses entered in an instant form. |  | 2026-11-30 | F1042 |
 | Lead nurturing | Not stated | — | Not stated | Enables automatic Messenger, Instagram or WhatsApp follow-up after an instant form is submitted. |  | 2026-11-30 | F1055 |
 | Chat with leads from instant form | Ad > Follow up with leads > Chat with leads from instant form | — | Not stated | Lets people who opt in chat on Messenger after submitting an instant form. |  | 2026-12-05 | F513, F1042, F1056 |
 | Message template | Ad > Message template | Create new; Use existing; Start conversations; Automated chat; Partner app | Not stated | Sets the greeting, questions, automated chat flow or partner app used when a click opens a chat. |  | 2026-12-05 | F503, F516, F1018, F1057–F1063 |
 | Prompts and responses | Ad > Ad creative | — | Not stated | Enables prompts and responses; turning it on agrees to the Meta Ad Creative Generative AI Terms. |  | 2026-12-05 | F537, F1064, F1065 |
 
-Sources: F503, F513, F516, F537, F680, F1018, F1028–F1065
+Sources: F503, F513, F516, F537, F680, F1018, F1028–F1065, F1108
 
 ### Tracking and URL parameters
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Tracking | Ad > Tracking | CRM events; website events; app events | Not stated | Sets up CRM, website and app events datasets for the ad. |  | 2026-12-09 | F894, F930, F1066 |
+| Tracking | Ad > Tracking | CRM events; website events; app events | The ad account's selected conversion dataset | Sets up CRM, website and app events datasets for the ad. |  | 2026-12-09 | F894, F930, F1066 |
 | Website events | Ad > Tracking | — | Not stated | Tracks website events from the dataset chosen on the ad set page; change the dataset there. A warning shows when the website entered for the ad differs from the one connected to the dataset. | [picture](../assets/ui/67-ad-editor-tracking-website-app-offline-events.png) | 2026-12-09 | F1066, F1067 |
 | App events | Ad > Tracking | — | Not stated | Not stated | [picture](../assets/ui/67-ad-editor-tracking-website-app-offline-events.png) | 2026-12-01 | F1067 |
 | Offline events | Ad > Tracking | — | Not stated | Lets you edit the offline event sets the ad tracks. | [picture](../assets/ui/67-ad-editor-tracking-website-app-offline-events.png) | 2026-12-09 | F1066, F1067 |
@@ -641,8 +645,11 @@ Sources: F646, F894, F930, F1066–F1069
 | Ad preview | Ad preview | — | Not stated | Lets you select different placements to preview the ad, view Advantage+ creative enhancements, or share a preview URL. |  | 2026-12-05 | F1070–F1075 |
 | Shared preview link: days it stays active | Ad preview > Share | 30; 60 | Not stated | Sets how many days a shared preview URL for an unpublished ad stays active. |  | 2026-12-05 | F1076, F1077 |
 | Duplicate: carry reactions, comments and shares | Not stated | — | Not stated | Carries existing reactions, comments and shares over to the new duplicated ads. |  | 2026-12-05 | F1078 |
+| Duplicate: deep copy (Marketing API) | Marketing API > campaign and ad set copies > deep_copy | — | false | Sets whether the copy is a deep copy. The reference lists it for campaign and ad set copies only, not for ad copies. |  | 2026-12-18 | F1114, F1118 |
+| Duplicate: rename strategy (Marketing API) | Marketing API > copies > rename_options > rename_strategy | Deep rename; Only top level rename; No rename | Only top level rename | Chooses how the copy is renamed, for campaign, ad set and ad copies; the default holds for all three. For ad set copies with no suffix given, a localised "- Copy" is added. |  | 2026-12-18 | F1114, F1116, F1117 |
+| Duplicate: status of the copy (Marketing API) | Marketing API > copies > status_option | Active; Paused; Inherited from source | Paused | Sets whether the copy is active, paused or takes the status of the original. The default Paused is listed for campaign, ad set and ad copies; the three options are listed for ad set and ad copies. |  | 2026-12-18 | F1114–F1116 |
 
-Sources: F1070–F1078
+Sources: F1070–F1078, F1114–F1118
 
 ## Replaced settings
 
