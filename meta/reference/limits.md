@@ -1,6 +1,6 @@
 # Meta limits and rules reference
 
-Verified on: 2026-11-30 to 2026-12-05 · Tags: see [README](../README.md#evidence-tags)
+Verified on: 2026-11-30 to 2026-12-18 · Tags: see [README](../README.md#evidence-tags)
 
 The numbers Meta sets, in one place: minimums, maximums, thresholds, file and text specs, time windows and policy limits, one row each. Use this page to look a figure up, and the numbered modules to understand what it does.
 
@@ -23,17 +23,17 @@ The numbers Meta sets, in one place: minimums, maximums, thresholds, file and te
 | Section | Rows |
 |---|---|
 | [Learning phase](#learning-phase) | 15 |
-| [Budget, spend and billing](#budget-spend-and-billing) | 79 |
-| [Bidding and delivery](#bidding-and-delivery) | 81 |
-| [Audiences and targeting](#audiences-and-targeting) | 90 |
-| [Creative, formats and text](#creative-formats-and-text) | 189 |
+| [Budget, spend and billing](#budget-spend-and-billing) | 85 |
+| [Bidding and delivery](#bidding-and-delivery) | 87 |
+| [Audiences and targeting](#audiences-and-targeting) | 103 |
+| [Creative, formats and text](#creative-formats-and-text) | 205 |
 | [Attribution windows](#attribution-windows) | 39 |
-| [Measurement, signals and tests](#measurement-signals-and-tests) | 212 |
+| [Measurement, signals and tests](#measurement-signals-and-tests) | 214 |
 | [Catalog and shops](#catalog-and-shops) | 183 |
 | [Leads, messaging and calls](#leads-messaging-and-calls) | 105 |
 | [App promotion](#app-promotion) | 37 |
-| [Policy and review](#policy-and-review) | 53 |
-| [Accounts, access and API limits](#accounts-access-and-api-limits) | 128 |
+| [Policy and review](#policy-and-review) | 54 |
+| [Accounts, access and API limits](#accounts-access-and-api-limits) | 156 |
 | [Replaced figures](#replaced-figures) | 2 |
 
 ## Learning phase
@@ -66,15 +66,15 @@ Sources: F1–F29
 | Account spending limit reset update time, approximate | 15 minutes | Ad accounts resetting an account spending limit | 2026-12-05 | F32, F33 |
 | Accrued costs required for monthly bill date charge, minimum | 1.00 USD | Automatic billing accounts | 2026-11-30 | F34, F35 |
 | Ad accounts per payment method, typical maximum | ten ad accounts | Payment methods | 2026-11-30 | F36 |
-| Ad set budget sharing portion of daily budget, maximum | 20% | Campaigns using ad set budgets without a campaign budget | 2026-12-05 | F37–F45 |
+| Ad set budget sharing portion of daily budget, maximum | 20% | Campaigns using ad set budgets without a campaign budget | 2026-12-18 | F37–F45, F1297 |
 | Ad set daily budget, minimum | 1.00 USD/day | Ad sets with a daily budget | 2026-12-05 | F46 |
 | Ad set daily spend multiplier with budget sharing, maximum | 1.75 | Ad sets with budget sharing (applied to daily plus shared budget) | 2026-12-05 | F47 |
-| Ad set duration required for daily budget, minimum | 24 hours | Ad sets using daily_budget (must be longer than 24 hours) | 2026-12-04 | F48–F52 |
+| Ad set duration required for daily budget, minimum | 24 hours | Ad sets using daily_budget (must be longer than 24 hours) | 2026-12-18 | F48–F52, F1300 |
 | Ad set maximum spend limit, minimum | 1 USD | Daily budget, highest volume, or impressions charge metrics | 2026-11-30 | F53 |
 | Ad sets allowed to edit campaign budget or bid strategy, maximum | 70 ad sets | Published campaigns using Advantage+ campaign budget | 2026-11-30 | F54 |
 | Ad sets in an Advantage+ campaign budget campaign, recommended maximum | 70 ad sets | Advantage+ campaign budget campaigns (more limits edits) | 2026-12-05 | F55–F57 |
 | Ad sets per Advantage+ campaign budget campaign, maximum | 200 ad sets | Campaigns using Advantage+ campaign budget | 2026-12-05 | F58 |
-| Ad sets per campaign including inactive ones, maximum | 200 ad sets | Advantage+ campaign budget campaigns | 2026-11-30 | F59 |
+| Ad sets per campaign including inactive ones, maximum | 200 ad sets | Advantage+ campaign budget campaigns; the Marketing API campaign reference gives 200 ad sets per ad campaign without naming a budget type | 2026-12-18 | F59, F1294 |
 | Ad sets threshold restricting post-publish edits | 70 ad sets | Campaigns using Advantage+ campaign budget | 2026-12-05 | F60, F61 |
 | Ads restart time after removing account spending limit, approximate | 15 minutes | Ad accounts removing an account spending limit | 2026-12-05 | F62 |
 | Apple service fee on ad payments | 30% | Adding funds in the Instagram iOS app in most regions | 2026-12-05 | F63 |
@@ -85,6 +85,7 @@ Sources: F1–F29
 | Budget alert thresholds, maximum | two thresholds | AWS ECS Express gateways cost management page | 2026-11-30 | F64 |
 | Budget change update time, maximum | 15 minutes | Ad sets and campaigns | 2026-12-05 | F70–F73 |
 | Budget coverage, minimum recommended | 50 conversions per week | Value optimisation for lead ads | 2026-12-05 | F29, F74 |
+| Campaign spend cap, minimum | 100 USD | Marketing API campaign spend_cap (or approximate local equivalent); setting 922337203685478 removes the cap | 2026-12-18 | F1295 |
 | Campaign spending limit removal save time, approximate | 15 minutes | Campaigns removing a campaign spending limit | 2026-12-05 | F75 |
 | Card verification charge | 3 INR | Card verification in India (refunded after verification) | 2026-12-05 | F76–F78 |
 | Charge per billing transaction, maximum | 5,000 or 15,000 INR | Verified cards billed at threshold in India | 2026-12-05 | F79 |
@@ -113,6 +114,11 @@ Sources: F1–F29
 | Meta Business Agent Platform message rate | 2.00 USD per million tokens | Non-template messages on Meta Business Agent Platform (from 2026-07-01) | 2026-11-30 | F108 |
 | Mid-day budget change daily spending limit above highest budget | 75% | Ad sets with a mid-day daily budget change | 2026-11-30 | F109 |
 | Mid-week prorated spending margin, maximum | 25% | Ad sets started or budget-changed mid-week | 2026-12-05 | F110–F112 |
+| Minimum daily budget for clicks, likes or video views | 2.50 USD | Marketing API ad sets using LOWEST_COST_WITHOUT_CAP (illustrative amount that can change; the page says minimum values are defined in terms of the daily budget but apply to lifetime budgets as well) | 2026-12-18 | F1302 |
+| Minimum daily budget for impressions | 0.50 USD | Marketing API ad sets using LOWEST_COST_WITHOUT_CAP (illustrative amount that can change; the page says minimum values are defined in terms of the daily budget but apply to lifetime budgets as well) | 2026-12-18 | F1302 |
+| Minimum daily budget for low-frequency actions | 40 USD | Marketing API ad sets using LOWEST_COST_WITHOUT_CAP (illustrative amount that can change; the page says minimum values are defined in terms of the daily budget but apply to lifetime budgets as well) | 2026-12-18 | F1302 |
+| Minimum daily budget values for listed countries | 2x the table values, except low-frequency actions under LOWEST_COST_WITHOUT_CAP | Ad accounts from the countries listed on the Marketing API ad set page; the low-frequency actions row of the LOWEST_COST_WITHOUT_CAP table says its minimum daily budget is the same for all countries | 2026-12-18 | F1303 |
+| Minimum daily budget with bid cap for clicks or actions | 5x the bid_amount | Marketing API ad sets using LOWEST_COST_WITH_BID_CAP (impressions: at least the bid_amount) | 2026-12-18 | F1303 |
 | Minimum interval between ad currency changes | 60 days | Meta ads currency when there is no current balance | 2026-12-05 | F113 |
 | Monthly invoice payment due time | 30 calendar days | Monthly invoicing accounts (from issue date) | 2026-12-05 | F114 |
 | Monthly web-event ad spend for Gateway fit, recommended minimum | 300 USD per month | Conversions API Gateway | 2026-11-30 | F115 |
@@ -142,7 +148,7 @@ Sources: F1–F29
 | Weekly spending cap with ad set budget sharing, maximum | 7 x 1.2 times daily budget | Ad sets with budget sharing turned on | 2026-11-30 | F37 |
 | Window before local day end to avoid brand budget changes | 1 hour | Product Set Optimization (PSO) budget splits | 2026-11-30 | F152 |
 
-Sources: F29–F152
+Sources: F29–F152, F1294, F1295, F1297, F1300, F1302, F1303
 
 ## Bidding and delivery
 
@@ -155,6 +161,8 @@ Sources: F29–F152
 | Ad update processing time, maximum | 8 hours | Ads in Processing delivery status | 2026-11-30 | F155 |
 | Auction competition change comparison lookback | 3 days | Auction competition change metric | 2026-11-30 | F156 |
 | Auction competition change significance threshold | 20% | Auction competition change metric | 2026-11-30 | F156 |
+| Bid amount for IMPRESSIONS or REACH billing, minimum | 2 US cents | Marketing API ad sets (bid per 1,000 occurrences) | 2026-12-18 | F1301 |
+| Bid amount for other billing events, minimum | 1 US cent | Marketing API ad sets (bid per occurrence) | 2026-12-18 | F1301 |
 | Bid change recognition delay after a budget change | 15 to 20 minutes | Ad sets when both budget and bid are changed | 2026-12-05 | F146, F157 |
 | Bid or budget changes per day, recommended maximum | 2 to 3 times | Active ad sets and campaigns | 2026-11-30 | F158 |
 | Campaign duration for target frequency, minimum | 7 days | Reservation campaigns using target frequency | 2026-11-30 | F159 |
@@ -174,6 +182,7 @@ Sources: F29–F152
 | Criteria per value rule, required range | 1 to 4 criteria | Value rules in Marketing API | 2026-11-30 | F174, F175 |
 | Criteria per value rule set editable in UI, maximum | 2 criteria | Value rule sets in Ads Manager UI | 2026-11-30 | F176 |
 | Daily conversions per profit campaign, recommended minimum | 30 conversions | Profit value optimisation campaigns | 2026-11-30 | F177 |
+| Date ranges for time-based ad rotation, minimum | two date ranges | Marketing API ad sets using time_based_ad_rotation_intervals | 2026-12-18 | F1305 |
 | Deadline to create first ad for 1-2 day reservation | 6 hours | Reservation ad sets lasting 1 to 2 days | 2026-12-04 | F178 |
 | Deadline to create first ad for 3-30 day reservation | 24 hours | Activated reservation ad sets lasting 3 to 30 days with no active ads | 2026-12-04 | F179 |
 | Delivered prediction share required to edit or pause, minimum | 10% | Running reservation ad sets | 2026-12-04 | F180 |
@@ -181,6 +190,8 @@ Sources: F29–F152
 | Distinct purchase value ranges in a value set, minimum | four ranges | Maximise value of conversions | 2026-11-30 | F181 |
 | Distinct values for pLTV website optimisation, minimum | 5 distinct values | pLTV on website conversions over the past 28 days | 2026-12-05 | F182, F183 |
 | Distinct values for website value optimisation, recommended minimum | 5 distinct values | Website conversions (standard and custom events) over the past 14 days | 2026-12-05 | F164, F165 |
+| Frequency control interval_days, range | 1 to 90 days | Marketing API ad sets using frequency_control_specs | 2026-12-18 | F1304 |
+| Frequency control max_frequency, range | 1 to 90 | Marketing API ad sets using frequency_control_specs | 2026-12-18 | F1304 |
 | In-app ad impressions for value optimisation, minimum | 15 in-app ad impressions | App value optimisation (in-app ad impressions) over the last 28 days | 2026-12-05 | F184, F185 |
 | Lookback window for average cost per result | 30 days | Setting a starting cost per result goal | 2026-11-30 | F186 |
 | Lookback window for conversion threshold | 14 days | Value optimisation for standard and custom web events and lead ads | 2026-12-05 | F29, F167, F168 |
@@ -208,6 +219,7 @@ Sources: F29–F152
 | Starting cost per result goal above average, recommended | 10 to 20% | Ad sets using a cost per result goal | 2026-11-30 | F186 |
 | Starting ROAS goal below average ROAS, recommended | 10 to 20% | Campaigns using ROAS goal | 2026-11-30 | F202 |
 | Time ads stop running on chosen end date | 23:59 | Facebook ads with a chosen end date | 2026-12-05 | F203 |
+| Time before campaign end for the last ad rotation timestamp, minimum | 1 hour | Marketing API ad sets using time_based_ad_rotation_intervals | 2026-12-18 | F1305 |
 | Time before end when reservation ad set cannot be edited | 24 hours | Active reservation ad sets | 2026-12-04 | F204 |
 | Time for ad system to recognise a bid cap change | 15 to 20 minutes | Ad sets using bid cap cost controls | 2026-12-05 | F205 |
 | Time on clicks before switching to purchases, recommended | 3 to 4 days | New travel campaigns | 2026-11-30 | F206 |
@@ -230,7 +242,7 @@ Sources: F29–F152
 | Weekly conversions per ad set, recommended minimum | 50 to 100 conversions | Ad sets using Cost per result goal or ROAS goal | 2026-11-30 | F214, F219, F220 |
 | Weekly purchases for value optimisation, threshold | 50 purchases | Standard value optimisation (predicted lifetime value and profit ask for more; see their rows) | 2026-12-01 | F221 |
 
-Sources: F29, F146, F153–F221
+Sources: F29, F146, F153–F221, F1301, F1304, F1305
 
 ## Audiences and targeting
 
@@ -249,24 +261,27 @@ Sources: F29, F146, F153–F221
 | Audience size, recommended minimum | 1 million people | Tailored campaigns | 2026-11-30 | F233 |
 | Audience size threshold for Detailed Targeting Search filter | 2,000 people | Detailed Targeting Search API without limit_type | 2026-11-30 | F234 |
 | Audiences compared in overlap tool, maximum | 5 audiences | Audience overlap tool in Audiences | 2026-11-30 | F231, F235 |
-| Automatic recent-purchaser exclusion retention, allowed values | 30, 60, 90, 180 or 730 days | Ad sets with existing-customer exclusion goals in Marketing API | 2026-11-30 | F236 |
+| Automatic recent-purchaser exclusion retention, allowed values | 30, 60, 90, 180 or 730 days | Ad sets with existing-customer exclusion goals in Marketing API | 2026-12-18 | F236, F1307 |
 | Broad category clusters per ad, maximum | 50 pairs | custom_broad_category targeting in Marketing API | 2026-11-30 | F237 |
 | Cities per ad, maximum | 250 cities | Ad targeting in Marketing API | 2026-11-30 | F238 |
 | College graduation year limit | 1980 | Advanced demographics college_years targeting | 2026-11-30 | F238, F239 |
 | Colleges, workplaces or majors per ad, maximum each | 200 items | Ad targeting in Marketing API | 2026-11-30 | F238 |
 | Colleges, workplaces or majors per ad, recommended each | 100 items | Ad targeting in Marketing API | 2026-11-30 | F238 |
 | Connections per ad, maximum | 50 connections | Ad targeting in Marketing API | 2026-11-30 | F238 |
-| Conversion lookalike data lookback, maximum | 180 days | Campaign or ad set conversion lookalike audiences | 2026-11-30 | F240 |
+| Conversion lookalike data lookback, maximum | 180 days | Campaign or ad set conversion lookalike audiences | 2026-12-18 | F240, F1327 |
 | Criteria per Facebook Page engagement audience, maximum | 5 criteria | Facebook Page engagement custom audiences | 2026-11-30 | F241 |
+| Custom audience pagination limit, recommended | 20 | Marketing API custom audience reads with pagination | 2026-12-18 | F1322 |
+| Custom audiences from your website, maximum | 10000 audiences | Audience count limit in the Marketing API Custom Audiences guide FAQ | 2026-12-18 | F1321 |
 | Custom audiences per ad account, maximum | 500 audiences | Ad accounts | 2026-11-30 | F242 |
 | Custom location targeting radius, range in kilometres | 1 to 80 km | custom_locations targeting in Marketing API | 2026-11-30 | F243 |
 | Custom location targeting radius, range in miles | 0.63 to 50 miles | custom_locations targeting in Marketing API | 2026-11-30 | F243 |
 | Custom locations per ad, maximum | 200 locations | Ad targeting in Marketing API | 2026-11-30 | F238 |
+| Customer file custom audience retention_days, range | 1 to 180 days | Customer File Custom Audiences in the Marketing API; default is forever if not specified | 2026-12-18 | F1323 |
 | Customer list age before Outdated status | 30 days | Customer-list custom audiences | 2026-12-05 | F244, F245 |
 | Customer list file size, minimum | 1,000 customers | CSV or TXT customer list uploads | 2026-11-30 | F246 |
 | Customer list match score scale, maximum | 10 | Customer-list custom audiences (in 0.5 increments) | 2026-12-05 | F247–F249 |
-| Customer-list audience change processing time, typical maximum | 24 hours | Customer file custom audiences | 2026-11-30 | F250, F251 |
-| Customer-list upload session timeout | 90 minutes | Customer-list uploads when last_batch_flag is not sent | 2026-11-30 | F252 |
+| Customer-list audience change processing time, typical maximum | 24 hours | Customer file custom audiences | 2026-12-18 | F250, F251, F1317 |
+| Customer-list upload session timeout | 90 minutes | Customer-list uploads when last_batch_flag is not sent | 2026-12-18 | F252, F1318 |
 | Default minimum age | 18 years | Advantage+ app campaigns globally (21 in some countries) | 2026-12-05 | F253–F255 |
 | Default minimum age in some countries | 21 years | Advantage+ app campaigns in certain countries | 2026-12-05 | F253–F255 |
 | Engaged video viewers threshold, minimum | 10 seconds | Video engagement custom audiences | 2026-11-30 | F225 |
@@ -275,8 +290,10 @@ Sources: F29, F146, F153–F221
 | Engagement custom audiences per ad account, maximum | 500 audiences | Ad accounts creating engagement custom audiences | 2026-11-30 | F257 |
 | Events engagement custom audience build time, maximum | 24 hours | Events engagement custom audiences | 2026-11-30 | F258 |
 | Events engagement custom audience retention, maximum | 365 days | Events engagement custom audiences | 2026-11-30 | F258 |
+| Expiring audience deletion window | 90 days | Audiences that began to expire and stay unused (Marketing API custom audience reference) | 2026-12-18 | F1324 |
 | Expiring audience grace period before deletion | 90 days | Audiences in EXPIRING status | 2026-11-30 | F259 |
 | Extended custom audience retention window, recommended | 30 or 90 days | Retargeting custom audiences to increase size | 2026-11-30 | F260 |
+| EXTERN_ID data retention period | 90 days | Customer-list custom audiences (Marketing API Custom Audiences guide) | 2026-12-18 | F1320 |
 | Facebook Page engagement custom audience retention, maximum | 365 days | Facebook Page engagement custom audiences. **Pages disagree**; this figure: Help Centre | 2026-11-30 | F241 |
 | Facebook Page engagement custom audience retention, maximum | 730 days | Facebook Page engagement custom audiences. **Pages disagree**; this figure: developer docs | 2026-11-30 | F256 |
 | Filters per audience rule, maximum | 100 filters | Custom audience rules in Marketing API | 2026-11-30 | F261 |
@@ -285,23 +302,28 @@ Sources: F29, F146, F153–F221
 | General minimum target age | 13 years | Facebook and Instagram ads generally (higher in some jurisdictions) | 2026-11-30 | F238, F263–F265 |
 | Geo markets per ad, maximum | 210 geo markets | Ad targeting in Marketing API | 2026-11-30 | F238 |
 | Highly engaged video viewers threshold, minimum | 50% | Video engagement custom audiences | 2026-11-30 | F225 |
+| Inactive lookalike audience threshold | 90 days | Lookalike audiences not used in active ads (Marketing API Lookalike Audiences guide) | 2026-12-18 | F1329 |
 | Inclusion and exclusion rules per audience, maximum | 10 rules | Custom audience rules in Marketing API | 2026-11-30 | F261 |
 | Interests per ad, recommended | 100 interests | Ad targeting in Marketing API | 2026-11-30 | F238 |
+| Invalid entry samples returned per upload response, maximum | 100 samples | Customer-list uploads (Marketing API Custom Audiences guide) | 2026-12-18 | F1322 |
 | Languages per ad, maximum | 90 languages | Ad targeting in Marketing API | 2026-11-30 | F238 |
 | Languages per ad, recommended | 50 languages | Ad targeting in Marketing API | 2026-11-30 | F238 |
-| Lookalike audience population time | 1 to 6 hours | Newly created lookalike audiences | 2026-11-30 | F266 |
-| Lookalike audience refresh interval | 3 days | Active lookalike audiences used in an ad set | 2026-11-30 | F266 |
+| Lookalike audience population time | 1 to 6 hours | Newly created lookalike audiences | 2026-12-18 | F266, F1325 |
+| Lookalike audience population time, Delivery status section | about one hour | Newly created lookalike audiences; the same Marketing API page gives 1 to 6 hours in its Create section | 2026-12-18 | F1325 |
+| Lookalike audience refresh interval | 3 days | Active lookalike audiences used in an ad set | 2026-12-18 | F266, F1325 |
 | Lookalike audience size range in Ads Manager | 1 to 10% | Lookalike audience creation | 2026-12-05 | F267 |
 | Lookalike audiences per source audience, maximum | 500 audiences | Single lookalike source audience | 2026-12-05 | F268, F269 |
-| Lookalike Greater reach type size | 5% | Lookalike audiences using Greater reach type | 2026-11-30 | F270 |
-| Lookalike ratio, range | 0.01 to 0.20 | Lookalike audiences in Marketing API (steps of 0.01) | 2026-11-30 | F271 |
-| Lookalike Similarity type size | 1% | Lookalike audiences using Similarity type | 2026-12-05 | F270, F272 |
-| Lookalike source audience size, minimum | 100 people | Lookalike and value-based lookalike audiences | 2026-12-05 | F269, F273–F277 |
+| Lookalike audiences, maximum count | 500 audiences | Audience count limit in the Marketing API Custom Audiences guide FAQ | 2026-12-18 | F1321 |
+| Lookalike Greater reach type size | 5% | Lookalike audiences using Greater reach type | 2026-12-18 | F270, F1328 |
+| Lookalike ratio, range | 0.01 to 0.20 | Lookalike audiences in Marketing API (steps of 0.01) | 2026-12-18 | F271, F1326 |
+| Lookalike seed members from one country, minimum | 100 people | Lookalike audiences built from a seed Custom Audience (Marketing API); allow_international_seeds set to true lets Facebook find the minimum in another country | 2026-12-18 | F1326 |
+| Lookalike Similarity type size | 1% | Lookalike audiences using Similarity type | 2026-12-18 | F270, F272, F1328 |
+| Lookalike source audience size, minimum | 100 people | Lookalike and value-based lookalike audiences | 2026-12-18 | F269, F273–F277, F1326 |
 | Lookalike source audience size, recommended range | 1,000 to 5,000 people | Lookalike source audiences | 2026-12-05 | F269, F278 |
 | Maximum target age | 65 years | Ad targeting age_max | 2026-11-30 | F238, F263, F264, F279–F281 |
 | Minimum age (age_min) with Advantage+ audience on, range | 18 to 25 years | Ad sets with Advantage+ audience enabled | 2026-11-30 | F264, F279 |
 | Mobile app custom audience retention, range | 1 to 180 days | Mobile app custom audiences | 2026-11-30 | F282 |
-| Mobile app custom audiences per ad account, maximum | 200 audiences | Ad accounts creating mobile app custom audiences | 2026-11-30 | F283 |
+| Mobile app custom audiences per ad account, maximum | 200 audiences | Ad accounts creating mobile app custom audiences | 2026-12-18 | F283, F1321 |
 | Offline event upload delay, maximum | 62 days | Audiences | 2026-11-30 | F284 |
 | Offline event upload delay, recommended | 24 hours | Audiences | 2026-11-30 | F284 |
 | Persona genders count, maximum | 2 values | Creative audience pairing personas | 2026-11-30 | F280 |
@@ -309,17 +331,20 @@ Sources: F29, F146, F153–F221
 | Recent purchaser exclusion window for prospecting, recommended | 10 days | Travel ads and catalog prospecting campaigns | 2026-11-30 | F285, F286 |
 | Recent purchaser exclusion window, recommended | 10 days | Broad audience ads showing product media | 2026-11-30 | F287 |
 | Regions per ad or ad set, maximum | 200 regions | Advantage+ shopping campaigns and Marketing API targeting | 2026-11-30 | F238, F288 |
+| Replace session duration, maximum | 90 minutes | Customer-list replace sessions (Marketing API Custom Audiences guide) | 2026-12-18 | F1318 |
 | Reservation prediction available reach, minimum | 200,000 accounts | Reservation campaigns (country minimum / default Accounts Center accounts) | 2026-12-04 | F289 |
 | Reservation prediction target audience, minimum | 300k accounts | Default reservation predictions (Accounts Center accounts) | 2026-12-04 | F290 |
 | Shopping custom audience retention, maximum | 180 days | Shopping engagement custom audiences. **Pages disagree**; this figure: Help Centre | 2026-11-30 | F291 |
 | Shopping custom audience retention, maximum | 365 days | Shopping engagement custom audiences. **Pages disagree**; this figure: developer docs | 2026-11-30 | F256 |
+| Standard data file custom audiences, maximum | 500 audiences | Audience count limit in the Marketing API Custom Audiences guide FAQ | 2026-12-18 | F1321 |
 | Targeting minimum age for restricted options globally | 18 years | Some detailed and campaign targeting options globally | 2026-12-05 | F292, F293 |
 | Targeting minimum age for restricted options in Indonesia | 21 years | Some detailed and campaign targeting options in Indonesia | 2026-12-05 | F292, F293 |
 | Targeting minimum age for restricted options in Thailand | 20 years | Some detailed and campaign targeting options in Thailand | 2026-12-05 | F292, F293 |
-| Unique conversions for conversion lookalike, minimum | 100 conversions | Campaign or ad set conversion lookalike audiences | 2026-11-30 | F240 |
-| Unique conversions for conversion lookalike, recommended minimum | 200 conversions | Campaign or ad set conversion lookalike audiences | 2026-11-30 | F240 |
-| Unused audience time before expiring | 2 years | Custom, lookalike and saved audiences not in active ad sets | 2026-11-30 | F259 |
-| Users per customer-list upload request, maximum | 10,000 users | Customer file custom audiences in Marketing API | 2026-11-30 | F250, F251 |
+| Unique conversions for conversion lookalike, minimum | 100 conversions | Campaign or ad set conversion lookalike audiences | 2026-12-18 | F240, F1327 |
+| Unique conversions for conversion lookalike, recommended minimum | 200 conversions | Campaign or ad set conversion lookalike audiences | 2026-12-18 | F240, F1327 |
+| Unused audience time before expiring | 2 years | Custom, lookalike and saved audiences not in active ad sets | 2026-12-18 | F259, F1324 |
+| Users in place before a replace, maximum | less than 100 million users | Customer list custom audiences replaced through the Marketing API (an audience of 100 million or more cannot be replaced) | 2026-12-18 | F1319 |
+| Users per customer-list upload request, maximum | 10,000 users | Customer file custom audiences in Marketing API | 2026-12-18 | F250, F251, F1317 |
 | Videos per video engagement custom audience, maximum | 200 videos | Video engagement custom audiences | 2026-11-30 | F294 |
 | Web and app event upload delay, maximum | 7 days | Audiences via Conversions API | 2026-11-30 | F284 |
 | Web and app event upload delay, recommended | 24 hours | Audiences via Conversions API | 2026-11-30 | F284 |
@@ -327,7 +352,7 @@ Sources: F29, F146, F153–F221
 | Website custom audience retention, range | 1 to 180 days | Website custom audiences via Meta Pixel | 2026-11-30 | F296 |
 | ZIP codes per ad, maximum | 50,000 ZIP codes | ZIP code targeting in Marketing API | 2026-11-30 | F297 |
 
-Sources: F222–F297
+Sources: F222–F297, F1307, F1317–F1329
 
 ## Creative, formats and text
 
@@ -336,7 +361,16 @@ Sources: F222–F297
 | 9:16 videos per product, minimum | 1 video | Reels catalog video ads | 2026-11-30 | F298 |
 | Accepted aspect ratios | 1.91:1 to 4:5 | Instagram Stories image and video ads | 2026-12-05 | F299–F302 |
 | Accepted aspect ratios | 1.91:1 to 4:5 | Instagram stream image and video ads (API) | 2026-12-05 | F303, F304 |
+| Ad body length, minimum | 1 character | Ad creative body (Marketing API ad creative reference) | 2026-12-18 | F1308 |
+| Ad body length, recommended maximum | 90 characters | Ad creative body (Marketing API ad creative reference) | 2026-12-18 | F1308 |
 | Ad copy length, maximum | 2,200 characters | Instagram message, description, and caption fields (API) | 2026-12-04 | F305, F306 |
+| Ad creative name length, maximum | 100 characters | Ad creative name, reading and updating (Marketing API) | 2026-12-18 | F1311 |
+| Ad creatives returned by a read, maximum | 50,000 ad creatives | Ad creative reads (Marketing API); pagination past this is unavailable | 2026-12-18 | F1310 |
+| Ad image name length, maximum | 100 characters | Ad images (Marketing API) | 2026-12-18 | F1313 |
+| Ad title length, minimum | 1 character | Ad creative title (Marketing API ad creative reference) | 2026-12-18 | F1308 |
+| Ad title length, recommended maximum | 25 characters | Ad creative title (Marketing API ad creative reference) | 2026-12-18 | F1308 |
+| Ad URL length, maximum | 1000 characters | Ad creative URLs (Marketing API ad creative reference) | 2026-12-18 | F1308 |
+| Ad video title length, maximum | less than 255 characters | Creating an ad video (Marketing API) | 2026-12-18 | F1314 |
 | Additional languages per ad, maximum | 48 languages | Ads Manager multi-language ad creative (in addition to default) | 2026-11-30 | F307 |
 | Ads using dynamic creative, maximum | 1,000 ads | Ads Manager dynamic creative | 2026-11-30 | F308 |
 | Animation timing in conversion video, recommended | 3 seconds | Direct-response conversion video ads (within first 3 seconds) | 2026-11-30 | F309 |
@@ -347,7 +381,7 @@ Sources: F222–F297
 | Aspect ratio tolerance | 1% | Instagram Stories, Feed video, and carousel ads | 2026-11-30 | F314, F322, F323 |
 | Assets per ad, recommended maximum | 10 assets | Ads Manager creative guidance | 2026-11-30 | F324 |
 | Assets per asset type, maximum | 49 assets | Multi-language ads (except call_to_action_types) | 2026-11-30 | F325 |
-| Attachments used in an Instagram carousel, maximum | 5 attachments | Carousel ads on Instagram | 2026-12-05 | F326, F327 |
+| Attachments used in an Instagram carousel, maximum | 5 attachments | Carousel ads on Instagram | 2026-12-18 | F326, F327, F1316 |
 | Audio bitrate, minimum | 128 kbs | Facebook video ads uploaded via Marketing API | 2026-12-05 | F328 |
 | Audio bitrate, minimum | 128 kbps | Instagram Stories, Instagram Reels, and Facebook Feed video ads | 2026-11-30 | F311, F314 |
 | Audio sample rate, required | 48 kHz | Facebook video ads uploaded via Marketing API | 2026-12-05 | F329 |
@@ -375,10 +409,14 @@ Sources: F222–F297
 | Carousel cards, maximum | 10 cards | WhatsApp Status carousel ads | 2026-11-30 | F340 |
 | Carousel cards shown before Expand Story, maximum | 3 cards | Standalone Instagram Stories carousel ads | 2026-12-05 | F341, F342 |
 | Carousel child attachments for inline creation, maximum | 10 cards | Threads carousel ads (API) | 2026-12-04 | F343, F344 |
-| Carousel child attachments, recommended minimum | 3 attachments | Carousel ads via Marketing API | 2026-12-04 | F345 |
+| Carousel child attachments on Instagram, minimum for app installs | 3 attachments | MOBILE_APP_INSTALLS carousel ads on Instagram (Marketing API link data) | 2026-12-18 | F1316 |
+| Carousel child attachments on Instagram, minimum for other objectives | 2 attachments | Carousel ads on Instagram with objectives other than MOBILE_APP_INSTALLS (Marketing API link data) | 2026-12-18 | F1316 |
+| Carousel child attachments, recommended minimum | 3 attachments | Carousel ads via Marketing API | 2026-12-18 | F345, F1315 |
 | Carousel child description truncation threshold | 30 characters | Carousel ads (API) | 2026-12-04 | F346 |
 | Carousel child title truncation threshold | 35 characters | Carousel ads (API) | 2026-12-04 | F347 |
-| Carousel child_attachments link objects, allowed range | 2 to 10 objects | Carousel ads via Marketing API | 2026-12-04 | F348 |
+| Carousel child_attachments link objects, allowed range | 2 to 10 objects | Carousel ads via Marketing API (video ads guide, which gives no multi_share_optimized condition). The link data page gives 2 to 5, or up to 10 with multi_share_optimized; see the next rows | 2026-12-18 | F348, F1315 |
+| Carousel child_attachments link objects, required range | 2 to 5 objects | Carousel ads (Marketing API ad creative link data reference); up to 10 only with multi_share_optimized (next row) | 2026-12-18 | F1315 |
+| Carousel child_attachments with multi_share_optimized, maximum | 10 objects | Carousel ads with multi_share_optimized set to true (Marketing API link data) | 2026-12-18 | F1315 |
 | Carousel image dimensions, minimum | 600x600 px | Instagram carousel image cards (final image, API) | 2026-12-05 | F349, F350 |
 | Carousel image resolution, minimum | 1,080 x 1,080 px | Facebook Feed carousel ads (Ads Guide) | 2026-11-30 | F319 |
 | Carousel image resolution, recommended | 600x600px pixels | Automotive model and vehicle carousel ads (1:1) | 2026-12-04 | F351, F352 |
@@ -462,6 +500,8 @@ Sources: F222–F297
 | Lists per page, default | 25 lists | Partnership Ads content lists API | 2026-12-04 | F414 |
 | Manual trim minimum video length | 15 seconds | Ads Manager Original video manual trim option (videos over 15s) | 2026-11-30 | F330 |
 | Media assets per ad, maximum | 10 media assets | Multi-media ads (images and videos combined) | 2026-11-30 | F415 |
+| One-character words in ad title or body, maximum | three words | Ad creative title and body (Marketing API ad creative reference) | 2026-12-18 | F1309 |
+| Post image size for object_story_id, maximum | 8 MB | Ad creatives using object_story_id with a post that includes an image (Marketing API) | 2026-12-18 | F1312 |
 | Previewed ad duration in Feed after refresh | 10 minutes | Previewed ads in Feed | 2026-12-05 | F416 |
 | Primary text length, recommended | 125 characters | Facebook Feed carousel ads (Ads Guide). **Pages disagree**; this figure: Help Centre | 2026-11-30 | F371 |
 | Primary text length, recommended | 80 characters | Facebook Feed carousel ads (Ads Guide). **Pages disagree**; this figure: Ads Guide | 2026-11-30 | F319 |
@@ -522,8 +562,9 @@ Sources: F222–F297
 | Videos per DCO creative, maximum | 10 videos | Dynamic Creative Optimization (Ads CLI) | 2026-12-04 | F447 |
 | Welcome message text length, maximum | 300 characters | Click-to-Messenger ads (page_welcome_message) | 2026-12-04 | F448 |
 | WhatsApp Status aspect ratio | 9:16 | Ads in WhatsApp Status (images or videos) | 2026-11-30 | F441 |
+| Word length in ad title or body, maximum | 30 characters | Ad creative title and body (Marketing API ad creative reference; the Limits table calls it recommended) | 2026-12-18 | F1308, F1309 |
 
-Sources: F298–F448
+Sources: F298–F448, F1308–F1316
 
 ## Attribution windows
 
@@ -595,7 +636,7 @@ Sources: F10, F449–F494
 | Ads per Creative Test cell, exact | one ad | Creative Test (SPLIT_TEST_V2) | 2026-11-30 | F516, F517 |
 | Agent Event Insights date range, maximum | 30 days | Agent Event Insights endpoint (inclusive) | 2026-12-05 | F518 |
 | API request timeout, recommended | 1,500 ms | Conversions API server requests | 2026-11-30 | F519 |
-| Async report_run_id expiry | 30 days | Ads Insights API async reports | 2026-11-30 | F520 |
+| Async report_run_id expiry | 30 days | Ads Insights API async reports | 2026-12-18 | F520, F1332 |
 | Automatic advanced matching results appearance delay, maximum | 48 hours | Events Manager automatic advanced matching | 2026-11-30 | F521 |
 | Automatic S3 file upload job interval, approximate | every hour | Signals Gateway automatic file uploads | 2026-11-30 | F522 |
 | AWS stack creation time, approximate | 30 to 40 minutes | Conversions API Gateway on AWS | 2026-11-30 | F523 |
@@ -703,8 +744,10 @@ Sources: F10, F449–F494
 | Inactivity window before issue moves to Previously detected | three days | Events Manager Diagnostics tab | 2026-11-30 | F505 |
 | Incremental conversions credible interval | 90% | Lift study conversions_incremental lower and upper bounds | 2026-12-05 | F638–F640 |
 | Initial delay showing zero server and browser data | 5 minutes to 2 hours | Conversions API Gateway after first admin login | 2026-11-30 | F641 |
-| Insights data finalisation window | 28 days | Ads Insights API reporting | 2026-11-30 | F642 |
-| Insights data refresh interval | 15 minutes | Ads Insights API | 2026-11-30 | F642 |
+| Insights asynchronous request completion time, stated upper time | up to an hour | Asynchronous Marketing API Insights requests including retry attempts (the page states how long it can take, not a hard limit) | 2026-12-18 | F1331 |
+| Insights data finalisation window | 28 days | Ads Insights API reporting | 2026-12-18 | F642, F1332 |
+| Insights data refresh interval | 15 minutes | Ads Insights API | 2026-12-18 | F642, F1332 |
+| Insights time_range start date, maximum age | 37 months | Marketing API Insights time_range (error 3018) | 2026-12-18 | F1291 |
 | Legacy SDK parameter appendix length | 2 characters | Conversions API Parameter Builder Library (legacy SDK) | 2026-12-05 | F643, F644 |
 | Lift test statistically reliable confidence, minimum | 90% | Lift tests | 2026-12-05 | F503, F504, F645 |
 | Lookback window for active diagnostics errors | 3 days | Ads Manager Diagnostics tab Active errors | 2026-11-30 | F646 |
@@ -749,7 +792,7 @@ Sources: F10, F449–F494
 | Single report date range limit | 30 days | Downloaded reports | 2026-12-05 | F679 |
 | SKAdNetwork reporting delay, minimum | 24 hours | Apple SKAdNetwork data reported to Meta | 2026-11-30 | F680 |
 | SKAdNetwork reporting delay, minimum | 24 hours | SKAdNetwork campaign reporting | 2026-12-05 | F681 |
-| Start date lookback for reach in standard breakdown queries, maximum | 13 months | Ads Insights standard queries with breakdowns (from 10 June 2025) | 2026-11-30 | F682, F683 |
+| Start date lookback for reach in standard breakdown queries, maximum | 13 months | Ads Insights standard queries with breakdowns (from 10 June 2025) | 2026-12-18 | F682, F683, F1330 |
 | store_code field length | 64 characters | Conversions API offline events store_data | 2026-11-30 | F684 |
 | Sum of cell treatment percentages, required | 100% | Creative Test studies (SPLIT_TEST_V2) | 2026-12-04 | F517, F685 |
 | Sum of treatment percentage across cells, maximum | 100% | Ad Study cells (Marketing API) | 2026-11-30 | F511 |
@@ -788,7 +831,7 @@ Sources: F10, F449–F494
 | Weekly conversion history required for pLTV, minimum | 4 weeks | Predicted lifetime value (pLTV) web CAPI integration | 2026-11-30 | F586 |
 | Weekly Meta-attributed conversion events for pLTV, minimum | 100 conversions | Predicted lifetime value (pLTV) campaigns and tests | 2026-12-05 | F216, F218, F586 |
 
-Sources: F80, F117, F120, F121, F183, F216, F218, F457, F483, F495–F717
+Sources: F80, F117, F120, F121, F183, F216, F218, F457, F483, F495–F717, F1291, F1330–F1332
 
 ## Catalog and shops
 
@@ -1148,6 +1191,7 @@ Sources: F167, F184, F185, F187, F353, F461, F536–F539, F1024–F1060
 | Brand safety error rate disclosure update threshold | 1% | Meta brand safety disclosure | 2026-12-05 | F1069 |
 | Business Tool core setup duration, minimum | 90 days | Business Tools with recurring blocked-parameter notifications | 2026-11-30 | F1070 |
 | Disclaimer review time, maximum | 24 hours | Ad disclaimers | 2026-12-05 | F1071, F1072 |
+| DSA payor and beneficiary length, maximum | 512 characters | dsa_payor and dsa_beneficiary for ad sets targeting DSA regulated locations (Marketing API) | 2026-12-18 | F1306 |
 | Fixed age range for Special Ad Categories | 18 to 65+ years | Housing, employment and financial products and services campaigns | 2026-11-30 | F1073 |
 | Identification document review time, maximum | 48 hours | Identification documents | 2026-12-05 | F1074 |
 | Interstitial card duration in branded content video, maximum | 3 seconds | Mid or end cards outside a video's first 3 seconds | 2026-12-05 | F1075 |
@@ -1194,23 +1238,28 @@ Sources: F167, F184, F185, F187, F353, F461, F536–F539, F1024–F1060
 | Violating or suspicious domain ad block duration | 60 days | Domains blocked from ads for violating or suspicious activity | 2026-12-05 | F1130, F1131 |
 | WhatsApp user age, minimum | 13 years | WhatsApp Terms of Service (older in some countries) | 2026-11-30 | F1132 |
 
-Sources: F1061–F1132
+Sources: F1061–F1132, F1306
 
 ## Accounts, access and API limits
 
 | Limit | Value | Applies to | Checked | Source |
 |---|---|---|---|---|
-| Ad accounts one person can manage, maximum | 25 ad accounts | Ad accounts | 2026-12-05 | F1133, F1134 |
+| Account spending limit changes per day, maximum | 10 times per day | Ad accounts (Marketing API rate limiting) | 2026-12-18 | F1283 |
+| Ad accounts one person can manage, maximum | 25 ad accounts | Ad accounts | 2026-12-18 | F1133, F1134, F1290 |
 | Ad limit tier upgrade processing time | two to three days | Pages reaching qualifying spend in one calendar month | 2026-11-30 | F1135 |
 | Ad preview iframe validity duration | 24 hours | Marketing API ad preview generation | 2026-12-04 | F1136, F1137 |
-| Ad sets per ad account, maximum | 10,000 ad sets | Managed ad accounts with an assigned Meta account manager | 2026-11-30 | F1138 |
-| Ad sets per ad account, maximum | 5,000 ad sets | Regular ad accounts (active and inactive) | 2026-11-30 | F1139 |
+| Ad set budget changes per hour, maximum | 4 times per hour | Each ad set; past the limit the budget change is blocked for an hour (Marketing API rate limiting) | 2026-12-18 | F1284 |
+| Ad set name length, maximum | 400 characters | Creating an ad set (Marketing API) | 2026-12-18 | F1299 |
+| Ad sets per ad account, maximum | 10,000 ad sets | Managed ad accounts with an assigned Meta account manager (the Marketing API references give the same figures for "bulk ad accounts"; the link between the two names is our reading [I]) | 2026-12-18 | F1138, F1287, F1293 |
+| Ad sets per ad account, maximum | 5,000 ad sets | Regular ad accounts (active and inactive; the ad set reference says non-deleted). **Pages disagree**; this figure: Help Centre and the Marketing API ad set reference. Meta does not say whether the pages count the same objects or why the numbers differ | 2026-12-18 | F1139, F1287, F1293 |
+| Ad sets per ad account, maximum | 6,000 ad sets | Regular ad accounts, non-archived non-deleted (Marketing API ad account reference). **Pages disagree**; this figure: Marketing API ad account reference. Meta does not say whether the pages count the same objects or why the numbers differ | 2026-12-18 | F1287 |
 | Admin system users per app, maximum | 1 admin system user | Commerce Platform apps with Development, Basic, or Standard access level | 2026-12-04 | F1140 |
-| Ads per ad account, maximum | 50,000 ads | Managed ad accounts with an assigned Meta account manager | 2026-11-30 | F1138 |
-| Ads per ad account, maximum | 5,000 ads | Regular ad accounts (active and inactive) | 2026-11-30 | F1139 |
+| Ads per ad account, maximum | 50,000 ads | Managed ad accounts with an assigned Meta account manager (the Marketing API references give the same figures for "bulk ad accounts"; the link between the two names is our reading [I]) | 2026-12-18 | F1138, F1287, F1292 |
+| Ads per ad account, maximum | 5,000 ads | Regular ad accounts (active and inactive; the ad reference says non-deleted). **Pages disagree**; this figure: Help Centre and the Marketing API ad reference. Meta does not say whether the pages count the same objects or why the numbers differ | 2026-12-18 | F1139, F1287, F1292 |
+| Ads per ad account, maximum | 6,000 ads | Regular ad accounts, non-archived non-deleted (Marketing API ad account reference). **Pages disagree**; this figure: Marketing API ad account reference. Meta does not say whether the pages count the same objects or why the numbers differ | 2026-12-18 | F1287 |
 | Ads per ad creation batch, recommended maximum | 10 ads | Marketing API ad creation batches | 2026-12-04 | F1141 |
 | Ads per ad set for Advantage+ sales migration, maximum | 50 ads | Legacy Advantage+ shopping campaigns migrating to Advantage+ sales | 2026-11-30 | F1142–F1145 |
-| Ads per ad set, maximum | 50 ads | Regular and managed ad accounts | 2026-11-30 | F1138, F1139 |
+| Ads per ad set, maximum | 50 ads | Regular and managed ad accounts | 2026-12-18 | F1138, F1139, F1292, F1293 |
 | Ads per campaign before deleting inactive ads is recommended | 200 ads | Campaigns in Ads Manager | 2026-12-05 | F1146 |
 | Ads running or in review per Page, maximum | 250 ads | Pages spending under USD 100K in highest-spending calendar month | 2026-11-30 | F1135 |
 | Ads running or in review per Page, maximum | 1,000 ads | Pages spending USD 100K to under 1M in their highest-spending calendar month | 2026-11-30 | F1135 |
@@ -1230,18 +1279,21 @@ Sources: F1061–F1132
 | API error rate for advanced access, maximum | 10% | Marketing API Full Access, over 15 days (stated in the older wording) | 2026-12-04 | F1158 |
 | App and Business Portfolio creation rate, maximum | 15 calls per day | Meta DevTools MCP (each action limited separately) | 2026-12-05 | F1159 |
 | Archived ad objects per app, maximum | 5000 objects | Marketing API apps | 2026-12-04 | F1160 |
-| Archived ad sets per ad account, maximum | 100,000 ad sets | Ad accounts | 2026-11-30 | F1161 |
-| Archived ads per ad account, maximum | 100,000 ads | Ad accounts | 2026-11-30 | F1161, F1162 |
-| Archived campaigns per ad account, maximum | 100,000 campaigns | Ad accounts | 2026-11-30 | F1161, F1162 |
+| Archived ad sets per ad account, maximum | 100,000 ad sets | Ad accounts | 2026-12-18 | F1161, F1288 |
+| Archived ads per ad account, maximum | 100,000 ads | Ad accounts | 2026-12-18 | F1161, F1162, F1288, F1292 |
+| Archived campaigns per ad account, maximum | 100,000 campaigns | Ad accounts | 2026-12-18 | F1161, F1162, F1288 |
 | Async job throttle for enabled breakdowns, maximum | min(10, number of ad groups) requests per 24 hours | Ads Insights async jobs for enabled breakdowns (from 2026-08-06) | 2026-11-30 | F1163 |
-| Async reach queries for older data, maximum | 10 requests per ad account per day | Ads Insights async jobs with breakdowns older than 13 months | 2026-11-30 | F682 |
+| Async reach queries for older data, maximum | 10 requests per ad account per day | Ads Insights async jobs with breakdowns older than 13 months | 2026-12-18 | F682, F1330 |
 | Automated rules per ad account, maximum | 250 rules | Ad accounts (counting active and inactive rules) | 2026-11-30 | F1164 |
 | Boost existing post range header pagination, default | 0-10000 posts | Partnership ads boost existing Facebook post API | 2026-12-04 | F1165 |
 | Branded content posts per request, maximum | 5000 posts | Branded content permissions API | 2026-12-04 | F1166 |
 | Budget reads and replacements rate, maximum | 1,000 requests per hour | Meta Business Agent Platform per app and entity_id pair (each limited separately) | 2026-12-05 | F1167 |
-| Campaigns per ad account, maximum | 10,000 campaigns | Managed ad accounts with an assigned Meta account manager | 2026-11-30 | F1138 |
-| Campaigns per ad account, maximum | 5,000 campaigns | Regular ad accounts (active and inactive) | 2026-11-30 | F1139 |
+| Campaigns per ad account, maximum | 10,000 campaigns | Managed ad accounts with an assigned Meta account manager (the Marketing API references give the same figures for "bulk ad accounts"; the link between the two names is our reading [I]) | 2026-12-18 | F1138, F1287 |
+| Campaigns per ad account, maximum | 5,000 campaigns | Regular ad accounts (active and inactive). **Pages disagree**; this figure: Help Centre. Meta does not say whether the pages count the same objects or why the numbers differ | 2026-12-18 | F1139, F1287 |
+| Campaigns per ad account, maximum | 6,000 campaigns | Regular ad accounts, non-archived non-deleted (Marketing API ad account reference). **Pages disagree**; this figure: Marketing API ad account reference. Meta does not say whether the pages count the same objects or why the numbers differ | 2026-12-18 | F1287 |
 | Catalog Batch API calls per hour, maximum | 100 calls/hour | Catalog Batch API | 2026-12-04 | F832 |
+| Child ads per asynchronous copy call, maximum | 51 ads | Campaign and ad set copies with deep_copy (Marketing API) | 2026-12-18 | F1296, F1298 |
+| Child ads per synchronous copy call, maximum | 3 ads | Campaign and ad set copies with deep_copy (Marketing API) | 2026-12-18 | F1296, F1298 |
 | Conditions in webhook filters parameter, maximum | 20 conditions | Ads webhooks subscriptions | 2026-12-04 | F1168 |
 | Connector error log retention period | 7 days | Meta Business Agent connector error logs | 2026-12-04 | F1169 |
 | Connector log entries returned, default | 100 entries | Meta Business Agent connectors API | 2026-12-04 | F1170 |
@@ -1269,12 +1321,15 @@ Sources: F1061–F1132
 | Detailed Targeting Suggestions API limit, default | 30 results | Detailed Targeting Suggestions API | 2026-11-30 | F234 |
 | Detailed Targeting Suggestions API limit, maximum | 45 results | Detailed Targeting Suggestions API | 2026-11-30 | F234 |
 | Dynamic creative ads per ad account, maximum | 1,000 ads | Regular and managed ad accounts | 2026-11-30 | F1138, F1139 |
+| Edits per object, default limit | one edit per object every 30 seconds | Marketing API concurrent requests rate limiting; retry at least 30 seconds apart | 2026-12-18 | F1278 |
 | entity_id integer value, minimum | 1 | Meta Business Agent Usage Insights API | 2026-12-04 | F1198 |
-| Error rate for Full Access qualification, maximum | 10% | Marketing API Full Access qualification | 2026-11-30 | F1199 |
+| Error rate for Full Access qualification, maximum | 10% | Marketing API Full Access qualification; from the CRM partner page permission table that still shows the replaced 1,500 calls (see Replaced figures). **Pages disagree**; this figure: Conversions API CRM partner page | 2026-12-18 | F1199, F1285 |
+| Error rate for Full Access qualification, maximum | 15% | Marketing API Full Access: error rate for the last 500 calls (Marketing API rate limiting). **Pages disagree**; this figure: Marketing API rate limiting page | 2026-12-18 | F1285 |
 | Failure patterns returned (top_n), default | 10 patterns | Meta Business Agent connectors API when summary_only is true | 2026-12-04 | F1200 |
 | Failure patterns returned (top_n), range | 1 to 50 patterns | Meta Business Agent connectors API when summary_only is true | 2026-12-04 | F1200 |
 | Idempotency key expiry | 7 days | Marketing API idempotent create requests | 2026-12-05 | F1201, F1202 |
 | Idempotency key length, allowed range | 1 to 128 characters | Marketing API idempotent create requests | 2026-12-05 | F1203 |
+| Images per ad account, maximum | Unlimited | Ad accounts (Marketing API ad account reference) | 2026-12-18 | F1289 |
 | Initial ad account creation limit before confirmed payment | 1 ad account | New businesses before first confirmed payment | 2026-11-30 | F1134 |
 | Items per partnership ad list, maximum | 50 items | Partnership Ads Hub manual lists (Content Lists API) | 2026-12-04 | F1204, F1205 |
 | Label objects per Content object, maximum | 50 objects | Brand safety Passback API | 2026-12-04 | F1206 |
@@ -1284,7 +1339,7 @@ Sources: F1061–F1132
 | Live testing allow list capacity, maximum | 20 phone numbers | Meta Business Agent Platform per WhatsApp Business phone number | 2026-12-05 | F1211 |
 | Longitude parameter, allowed range | -180 to 180 | search_vehicles tool in Meta Business Agent Platform | 2026-12-05 | F1212 |
 | Lookback window for Full Access API call threshold | 15 days | Conversions API CRM for platforms | 2026-12-04 | F1158, F1213 |
-| Marketing API calls for Full Access qualification, minimum | 500 calls | Marketing API Full Access: calls in the past 15 days | 2026-12-04 | F1158, F1199, F1213–F1216 |
+| Marketing API calls for Full Access qualification, minimum | 500 calls | Marketing API Full Access: calls in the past 15 days | 2026-12-18 | F1158, F1199, F1213–F1216, F1285 |
 | Marketing API versioned change window | 90 days | Marketing API changes | 2026-12-04 | F1217 |
 | Math expression nesting depth, maximum | 4 levels | Meta Business Agent connector tools | 2026-12-05 | F1218 |
 | Milestone app-event and conversion count fields, minimum | 1 | Ads webhooks subscriptions | 2026-12-04 | F1219, F1220 |
@@ -1297,14 +1352,31 @@ Sources: F1061–F1132
 | Partner-publisher list page size, maximum | 5000 items | Partner-publisher list API | 2026-12-04 | F1233 |
 | Partnership ad permissions per request, maximum | 1,000 items | Partnership ads account-level permissioning API | 2026-12-04 | F1234–F1236 |
 | Pending deletion window before permanent deletion | 24 hours | Business portfolio deletion in Meta Business Suite | 2026-11-30 | F1237 |
-| People assigned to an ad account, maximum | 25 people | Ad accounts | 2026-12-05 | F1134, F1238 |
+| People assigned to an ad account, maximum | 25 people | Ad accounts | 2026-12-18 | F1134, F1238, F1290 |
 | phone_number_id integer value, minimum | 1 | Meta Business Agent thread control Cloud API | 2026-12-05 | F1239 |
 | Populated entries required for API key upsert, minimum | 1 entry | Meta Business Agent connectors API key upsert | 2026-12-04 | F1240 |
 | Portfolio age threshold for automatic two-factor authentication requirement | 90 days | Business portfolios | 2026-12-05 | F1241, F1242 |
+| Rate limit ads_insights business use case, Development tier | 600 + 400 * active ads - 0.001 * user errors | Per ad account in a one-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1281, F1334 |
+| Rate limit ads_insights business use case, Full access | 190000 + 400 * active ads - 0.001 * user errors | Per ad account in a one-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1281, F1334 |
+| Rate limit ads_management business use case, Development tier | 300 + 40 * active ads | Per ad account in a one-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1279, F1334 |
+| Rate limit ads_management business use case, Full access | 100000 + 40 * active ads | Per ad account in a one-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1279, F1334 |
+| Rate limit Catalog Batch business use case | 200 + 200 * log2(unique users) | One-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1282 |
+| Rate limit Catalog Management business use case | 20000 + 20000 * log2(unique users) | One-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1282 |
+| Rate limit custom_audience business use case, maximum | 700000 | Per ad account in a one-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1280, F1334 |
+| Rate limit custom_audience business use case, minimum, Development tier | 5000 + 40 * active custom audiences | Per ad account in a one-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1280, F1334 |
+| Rate limit custom_audience business use case, minimum, Full access | 190000 + 40 * active custom audiences | Per ad account in a one-hour time period (Marketing API rate limiting; the Graph API rate limiting page names the tiers Standard and Advanced access) | 2026-12-18 | F1280, F1334 |
 | Rate limit per app and business, maximum | 1,000 requests per hour | Most Meta Business Agent Platform endpoints (per app and entity_id pair) | 2026-12-05 | F1243–F1255 |
 | Rate limit per operation per app and phone number, maximum | 1,000 requests per hour | Meta Business Agent configuration version endpoints | 2026-12-05 | F1256 |
+| Rate limit score cost of a read call | 1 point | Ad account level API limits (Marketing API rate limiting) | 2026-12-18 | F1276 |
+| Rate limit score cost of a write call | 3 points | Ad account level API limits (Marketing API rate limiting) | 2026-12-18 | F1276 |
+| Rate limit score decay time | 300 seconds | Ad account level API limits, Development and Full access tiers (Marketing API rate limiting) | 2026-12-18 | F1274, F1275 |
+| Rate limit score, maximum, Development tier | 60 | Ad account level API limits; an app at the maximum is blocked for 300 seconds (Marketing API rate limiting) | 2026-12-18 | F1274 |
+| Rate limit score, maximum, Full access tier | 9000 | Ad account level API limits; an app at the maximum is blocked for 60 seconds (Marketing API rate limiting) | 2026-12-18 | F1275 |
 | Reach estimate requests per batched request, maximum | 50 requests | Marketing API batched requests | 2026-12-04 | F1141, F1257 |
-| Requests per Batch API call, maximum | 1000 requests | Marketing API Batch API | 2026-12-04 | F1258 |
+| Requests per Batch API call, maximum | 1000 requests | Marketing API async requests page, Batch API section. The same page gives 50 requests per batched request under a separate Batch requests heading; Meta does not say whether the two are the same mechanism | 2026-12-18 | F1258, F1286, F1333 |
+| Requests per batched request, maximum | 50 requests | Marketing API async requests page, Batch requests section; ad creation batches should include 10 or fewer ads | 2026-12-18 | F1333 |
+| Requests per Graph API batch, maximum | 50 requests | Graph API batch requests page | 2026-12-18 | F1286 |
+| Requests per second per app and ad account, maximum | 100 requests per second | Marketing API ad account level QPS rate limit | 2026-12-18 | F1277 |
 | Risk labels per content object, maximum | 50 labels | Brand safety Passback API | 2026-11-30 | F1183 |
 | STATS_MILESTONE trigger value for clicks, minimum | 10 clicks | API STATS_MILESTONE trigger rules (clicks, unique_clicks) | 2026-11-30 | F1259 |
 | STATS_MILESTONE trigger value for impressions and reach, minimum | 1000 | API STATS_MILESTONE trigger rules (impressions, unique_impressions, reach) | 2026-11-30 | F1259 |
@@ -1329,7 +1401,7 @@ Sources: F1061–F1132
 | Voice call icon rollout percentage, default | 100% | Meta Business Agent settings (voice.rollout_percentage) | 2026-12-05 | F1272 |
 | Voice call icon rollout percentage, range | 0 to 100% | Meta Business Agent settings (voice.rollout_percentage) | 2026-12-05 | F1272 |
 
-Sources: F234, F682, F832, F1133–F1272
+Sources: F234, F682, F832, F1133–F1272, F1274–F1290, F1292, F1293, F1296, F1298, F1299, F1330, F1333, F1334
 
 ## Replaced figures
 
