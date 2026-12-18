@@ -1,6 +1,6 @@
 # 03 — Campaign structure
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (ROI protection definition and example, converting a campaign to Smart+, T-09); earlier: 2026-12-05 (9 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (consistency sweep part 2: catalog turn-on scope in 2.3); earlier: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (ROI protection definition and example, converting a campaign to Smart+, T-09); earlier: 2026-12-05 (9 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This is the module where you turn "what do I want?" into a campaign you can actually build. It comes after the modules on how delivery works and on signals, and it feeds the modules on bidding, audiences, creative, catalog and commerce, leads and apps, which each go deeper on one part of the setup.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -277,7 +277,7 @@ Whether the optimization goal for a given Smart+ Web campaign is Conversions or 
 Sources: F37, F50, F96, F100, F129, F168, F183, F233, F234, F236, F243, F301, F303, F310, F311, F312, F319
 
 #### Smart+ Web and the website measurement requirement
-A web measurement solution (TikTok Pixel, Events Web API or Partner Integration) must be set up before a Website campaign. [M] For new Pixel setups the pages say to use the Lead or Purchase event names instead of the legacy names; legacy names are converted automatically and show with the updated names in reporting, audience creation and optimization. [M] Manual campaigns can use a different optimization goal, event and bidding strategy in each ad group. [M] Only Manual campaigns can turn on a catalog to select products during ad creation. [M]
+A web measurement solution (TikTok Pixel, Events Web API or Partner Integration) must be set up before a Website campaign. [M] For new Pixel setups the pages say to use the Lead or Purchase event names instead of the legacy names; legacy names are converted automatically and show with the updated names in reporting, audience creation and optimization. [M] Manual campaigns can use a different optimization goal, event and bidding strategy in each ad group. [M] The Website campaign setup page (April 2025) says that, for Manual campaigns only, you can turn on your catalog to select products during ad creation; the note sits under the Manual option and does not mention Smart+. [M] A newer page, the Amazon product set catalog ads page (March 2026), tells you to turn on Use catalog in the Catalog section of a Smart+ campaign setup (see Smart+ Catalog Ads below). [M] The two pages differ; the newer one shows the toggle in Smart+, so check the Catalog section of your own setup. [I]
 
 Placements: Smart+ campaigns cannot select placements. To exclude Pangle (now the TikTok Ad Network), create a non-Smart+ campaign and select placements by hand. Duplicating an ad group into a new campaign copies its objective and placements, which cannot be changed, so duplication is no workaround. [M]
 
@@ -285,7 +285,7 @@ Generate with AI for Smart+: choose the Website conversions objective and turn o
 
 The creative enhancement drawer requires a Smart+ Lead, Smart+ Web or Smart+ App campaign first, is on by default and saves your most recent settings for future campaigns. You can edit enhancements under Ad settings by clicking the pencil icon in Ad enhancements and display options. CTA enhancement and AI-generated ad cards are supported only for App and Web campaigns. [M]
 
-Sources: F77, F115, F128, F129, F130, F200, F223, F224, F241, F245, F246, F307, F323, F324, F325, F326, F327
+Sources: F77, F115, F128, F129, F130, F200, F223, F224, F241, F245, F246, F307, F323, F324, F325, F326, F327, F999, F1000
 
 #### Smart+ Traffic
 Traffic campaigns to a website use the Landing page views goal and no pixel event. [M] For eligible Traffic campaigns, AI-enhanced catalog creative can improve resolution, create backgrounds, add selling points, combine images or generate an ad card. [M] For eligible Web Traffic campaigns, AI-generated CTA (call to action) text creates CTA copy and applies eligible CTA options during delivery. [M] Catalog enhancements apply to all catalog content, and generated selling points cannot be edited. [M] Carousel ads are available in all regions where the performance auction is available; Smart Cover Image Selection is on by default for carousel ads and picks the cover image by performance. [M]
@@ -293,7 +293,7 @@ Traffic campaigns to a website use the Landing page views goal and no pixel even
 Sources: F183, F228, F285, F301, F302, F308, F309
 
 #### Smart+ Catalog Ads
-A catalog is a feed of your products or offers. For a Smart+ catalog ad, turn on Use catalog in the Catalog section. [M] The catalog setting starts at your last choice: on if it was last on, off if last off or never used. [M] Catalog Ads are available for campaigns using the Sales objective (Website and App sales destinations), for the Traffic objective in the upgraded Smart+ experience, and for Smart+ campaigns (About Catalog Ads page, last updated October 2026, re-read 2026-12-18) [M] (F998). Module 04 notes that other pages call the Catalog Sales objective sunset; the catalog ads page (October 2026) runs Catalog Ads under the Sales objective. [M]
+A catalog is a feed of your products or offers. For a Smart+ catalog ad, turn on Use catalog in the Catalog section (Amazon product set catalog ads page, March 2026; the older Website campaign setup page, April 2025, says the catalog toggle is for Manual campaigns only, see above). [M] The catalog setting starts at your last choice: on if it was last on, off if last off or never used. [M] Catalog Ads are available for campaigns using the Sales objective (Website and App sales destinations), for the Traffic objective in the upgraded Smart+ experience, and for Smart+ campaigns (About Catalog Ads page, last updated October 2026, re-read 2026-12-18) [M] (F998). Module 04 notes that other pages call the Catalog Sales objective sunset; the catalog ads page (October 2026) runs Catalog Ads under the Sales objective. [M]
 
 How videos and products are paired: Smart+ Catalog Ads create a carousel automatically; TikTok recommends at least 6 videos in a Smart+ catalog campaign; when a campaign has more than 20 products, Catalog Manager tries to match the most relevant products to each video; View linked products shows the mapping and lets you confirm or edit it. [M] Worked example: 30 products and 6 videos means the matching step applies (30 is above 20), so review the mapping rather than accept it blindly. [I] Product-video linking is available to advertisers running Smart+ Catalog Ads with the Sales objective, and automatic product linking in the Creative Library can be turned off with the setting icon at the top right. [M]
 
@@ -307,7 +307,7 @@ Catalog types by vertical:
 
 Common mistake: trying to use Generic Catalog for a vertical that has its own catalog type. [I]
 
-Sources: F27, F28, F96, F98, F168, F170, F180, F231, F232, F235, F237, F240, F244, F286, F287, F303, F306, F313, F314, F315, F316, F318, F319, F320, F321, F998
+Sources: F27, F28, F96, F98, F168, F170, F180, F231, F232, F235, F237, F240, F244, F286, F287, F303, F306, F313, F314, F315, F316, F318, F319, F320, F321, F998, F999, F1000
 
 ### 2.4 Smart+ budget protection and automatic increases
 

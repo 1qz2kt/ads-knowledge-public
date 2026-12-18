@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (consistency sweep part 2 rows); earlier: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
@@ -466,6 +466,16 @@ Contradictions between modules settled from the library's own facts; where two d
 | [12, section 5](12-playbooks.md); [00, section 5](00-foundations.md); [15, section 6](15-sources-changelog.md) | Unknowns that other modules answer (catalog match rate target, app VBO event counts, SKAN campaign count, review time, Shop linking, 50-conversion rule) | Rewritten as answered, with the facts and a pointer; duplicate and misplaced bullets merged | existing facts, `sweep-20261218-001` |
 | [23, section 5](23-creators-branded-content.md) | Two garbled bullets; Quick Effect placement and eligibility "not found" | Bullets rewritten; Quick Effect countries and campaign types completed | `official-805fab-8afc6d`, `official-b60f19-*`, `official-2efddb-*` |
 | [07](07-catalog-commerce.md), [09](09-app.md), [22](22-placements-brand-safety.md), [14](14-glossary.md), [README](README.md) | Near-repeated sentences; two Smart+ glossary entries; README glossary row; sources-line claim | Repeats replaced by pointers; glossary merged; README row and claim corrected | none (wording only) |
+
+### 2026-12-18: consistency sweep part 2
+
+Leftovers of the first consistency sweep. Where two dated pages describe different setup flows, both are stated with their dates.
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [10, 2.5](10-measurement.md) | The SAN sentence ("improves conversion recognition and reporting without changing the MMP's final attribution logic") stated twice | Fuller copy kept in "Using an MMP with TikTok" step 5 (its Sources line already had F250 and F251); the later bullet is a pointer | none (wording only) |
+| [10, 2.7](10-measurement.md); [06, 2.10](06-creative.md); [12, 2.8](12-playbooks.md) | Split test described as "campaign level" in 10 and 12, "two ad groups" with the toggle at campaign creation in 06 | Each says which flow it describes: Ads Manager toggle at campaign creation compares two ad groups (Create a Split Test page, January 2026), Custom is campaign level (Split Testing page, January 2026), Experiment manager Alpha tests two campaigns by uploaded Campaign IDs (April 2026); Custom setup starts in the campaign list and its tests show in Experiment Manager (January 2026); the pages do not say whether the Alpha flow is the Custom option; 06 names the 60-day maximum page (best practices, November 2026) and that the Create page states none | `sw2-20261218-001` to `-003`, `-006`, `-007` |
+| [03, 2.3](03-campaign-structure.md) | "Only Manual campaigns can turn on a catalog" beside "turn on Use catalog" for Smart+ Catalog Ads | Both pages stated with dates (April 2025 Manual only; March 2026 Smart+ step); check your own setup when unsure [I] | `sw2-20261218-004`, `-005` |
 
 ### 2026-12-18: settings reference gaps (T-05 part 2)
 

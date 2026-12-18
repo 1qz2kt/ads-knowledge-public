@@ -1,6 +1,6 @@
 # 10 — Measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 3: reporting API counting times and windows, engaged view definition and SKAN metric set added from the developer report pages; T-14: a short section on media mix modeling added at the end of 2.1; T-11: page dates added to the three flagged wording differences; modeled web and SKAN conversions, Google Analytics causes and AdAttributionKit added at the end of sections 2.5 and 2.6; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (consistency sweep part 2: split-test level scoped to Experiment manager; repeated SAN sentence replaced by a pointer); earlier: 2026-12-18 (T-02 part 3: reporting API counting times and windows, engaged view definition and SKAN metric set added from the developer report pages; T-14: a short section on media mix modeling added at the end of 2.1; T-11: page dates added to the three flagged wording differences; modeled web and SKAN conversions, Google Analytics causes and AdAttributionKit added at the end of sections 2.5 and 2.6; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
 
 **Where this sits:** Signals (module 02) feed conversions into TikTok, and bidding and delivery (modules 01 and 04) act on them. This module asks the next question: how much of what the reports show did your ads actually cause, and why do different reports disagree?
 **Read first:** [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -451,7 +451,7 @@ An experiment is different. A split test divides the audience or delivery into s
 
 #### What Experiment manager offers (as of December 2026)
 
-- In the current Alpha (an early-access stage), Experiment manager supports only campaign-level split testing. [M]
+- In the current Alpha (an early-access stage), Experiment manager supports only campaign-level split testing (page last updated April 2026): you create two campaigns first, turn on the toggle for both in Ads Manager (the page does not say which toggle), and upload their Campaign IDs as Campaign A and Campaign B. [M] This differs from the Ads Manager split test toggle ("Create a split test") set when creating a campaign, which compares two ad groups (Create a Split Test page, January 2026; see [06](06-creative.md) section 2.10). [M] The About custom split testing page (January 2026) starts setup in the campaign list and says you can also view all split tests in Experiment Manager. [M] The pages do not say whether the Experiment manager Alpha flow (upload the Campaign IDs) is the same as the Custom option. [I]
 - Split tests can be created from existing campaigns without setting up new campaigns. [M]
 - Results include both Smart+ split tests and custom split tests created at campaign level. [M]
 - Start dates, durations and settings can be changed; what you can change depends on stage: schedule, name, ending or cancelling. [M]
@@ -486,7 +486,7 @@ Whether 15 percent is real or chance is what the tool's statistical significance
 
 Common mistakes. [I] Changing several variables at once; ending before power is sufficient; giving A and B different windows.
 
-Sources: F61, F64, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F203, F347, F346
+Sources: F61, F64, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F203, F347, F346, F390, F391, F392, F393
 
 ### 2.8 Conversion Lift and Brand Lift
 
@@ -572,7 +572,7 @@ Worked example. [I] A buyer clicks a Shop ad on Monday at 11 pm and orders on Tu
 - Use ad impression time in Conversion Insights to compare with Ads Manager. [M]
 - The Ads Manager and Google Analytics comparison explains result differences, subject to availability. [M]
 - Ads Manager dates conversions by the day of the ad click or impression, while MMPs may date them by the day the conversion happened. [M] Real-time columns show data by when events occurred. [M]
-- For app campaigns: the Ads Manager window does not change MMP reporting. [M] SAN integration improves conversion recognition and reporting without changing the MMP's final attribution logic. [M]
+- For app campaigns: the Ads Manager window does not change MMP reporting. [M] For SAN integration, see step 5 of "Using an MMP with TikTok" above. [I]
 
 Sources: F85, F221, F241, F242, F243, F244, F245, F246, F247, F248, F249, F250, F251, F252, F257, F258, F259, F300, F301
 
