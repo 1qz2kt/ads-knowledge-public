@@ -535,13 +535,13 @@ Sources: F22, F112, F326, F355, F359
 
 A [**split test**](14-glossary.md#split-test) runs two ad groups against each other where one setting differs, so any difference in results can be pinned on that setting. [I] The platform designs it as an A/B test with a 90% confidence rate. [M] Each audience group sees only one ad group, so the two groups do not compete for the same people. [M]
 
-Level: this section describes the Ads Manager flow of the Create a Split Test page (January 2026). The split test toggle is set when you create a campaign, and the system compares the two ad groups on the Key Metric. [M] The Custom option is a campaign-level test (Split Testing page, January 2026). [M] Experiment Manager (Alpha, April 2026) is a separate flow that tests two campaigns, set up by entering their Campaign IDs; see [10](10-measurement.md) section 2.7. [M] The pages do not say how the flows relate. [I]
+Level: this section describes the Ads Manager flow of the Create a Split Test page (January 2026). The split test toggle is set when you create a campaign, and the system compares the two ad groups on the Key Metric. [M] The Custom option is a campaign-level test (Split Testing page, January 2026); the About custom split testing page (January 2026) says it compares two campaigns, starts setup in the campaign list and lets you view all split tests in Experiment Manager. [M] Experiment Manager (Alpha, April 2026) works at campaign level: you create two campaigns and upload their Campaign IDs as Campaign A and Campaign B; see [10](10-measurement.md) section 2.7. [M] The pages do not say whether the Alpha Campaign-ID flow is the same as the Custom option. [I]
 
 #### How to design one
 
 1. Create it with the split test toggle when creating a campaign in Ads Manager. [M] A dedicated iOS 14.5 campaign cannot be edited to add a split test; the option is greyed out. [M] Choose the testing variable (for example the creative). A Custom option tests a combination of variables at campaign level. [M]
 2. Pick the Key Metric, the number used to compare the two ad groups and pick the winner. [M] Decide this before the test starts, because the winner is judged on the metric chosen at the start. [M]
-3. Set the schedule to at least 7 days so the system collects a useful sample; 7 days is also the recommended minimum for the most reliable results, and a test can run at most 60 days. [M]
+3. Set the schedule to at least 7 days so the system collects a useful sample; 7 days is also the recommended minimum for the most reliable results, and a test can run at most 60 days (Split test best practices page, November 2026; the Create a Split Test page states no maximum). [M]
 4. Set a budget that gives an estimated power value of at least 80%. [M] Power is the chance that the test detects a real difference if there is one. [I] The tool shows the estimate; the pages found do not give a formula.
 5. Do not change settings after the test starts. A running split test cannot change its testing variable or ad information, and edits make the system relearn. [M] If you must edit control variables, apply the same edit to both ad groups, and allow an extra 7 days and extra budget to pick a winner. [M] Changing an ad group after the start may affect results or send it back into review. [M]
 
@@ -559,7 +559,7 @@ Common mistakes: changing two things at once (the platform's rule is one variabl
 
 Other tools that test creative: Smart Multi Ad Text mixes up to five headlines (2.7); for what creators say about ACO and bid-ladder testing, see the claims tables at the end of this part.
 
-Sources: F40, F363–F371, F381–F399, F438, F439, F440
+Sources: F40, F363–F371, F381–F399, F438, F439, F440, F441, F442
 
 #### Dedicated iOS 14.5+ campaigns
 A dedicated iOS 14.5+ campaign is a campaign set up specially for iPhone traffic after Apple's privacy changes. At ad group level, its dedicated-campaign toggle cannot be turned off, so a dedicated campaign cannot be converted into a normal one [M]. If you need a normal campaign, create a new one instead [I].

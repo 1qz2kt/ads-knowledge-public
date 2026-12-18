@@ -356,7 +356,7 @@ Recording event means events were recorded within the last 7 days; No recent eve
 - Leaving UTM parameters off some landing pages. [M]
 - Treating the MMP number as "true" and TikTok as "wrong", or the reverse. Each is a different rule applied to the same people (2.1). [I]
 
-Sources: F1, F7, F8, F9, F19, F20, F21, F26, F27, F40, F41, F44, F45, F90, F126, F133, F135, F136, F137, F138, F139, F140, F141, F142, F143, F144, F145, F146, F147, F148, F149, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161, F162, F163, F164, F202, F204, F208, F239, F240, F250, F251, F248, F249, F250, F251, F252, F260, F267, F268, F269, F271, F273, F313, F314, F315, F316, F317, F333, F335, F336, F22
+Sources: F1, F7, F8, F9, F19, F20, F21, F26, F27, F40, F41, F44, F45, F90, F126, F133, F135, F136, F137, F138, F139, F140, F141, F142, F143, F144, F145, F146, F147, F148, F149, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161, F162, F163, F164, F202, F204, F208, F239, F240, F248, F249, F250, F251, F252, F260, F267, F268, F269, F271, F273, F313, F314, F315, F316, F317, F333, F335, F336, F22
 
 #### Modeled conversions and other causes of a gap (added 2026-12-18, T-11)
 
@@ -451,7 +451,7 @@ An experiment is different. A split test divides the audience or delivery into s
 
 #### What Experiment manager offers (as of December 2026)
 
-- In the current Alpha (an early-access stage), Experiment manager supports only campaign-level split testing (page last updated April 2026): you create two campaigns first and enter their Campaign IDs as Campaign A and Campaign B. [M] This is a different setup flow from the Ads Manager split test toggle set when creating a campaign, which compares two ad groups (Create a Split Test page, January 2026; see [06](06-creative.md) section 2.10). [M] The pages describe the two flows separately and do not say how they relate. [I]
+- In the current Alpha (an early-access stage), Experiment manager supports only campaign-level split testing (page last updated April 2026): you create two campaigns first, turn on the toggle for both in Ads Manager (the page does not say which toggle), and upload their Campaign IDs as Campaign A and Campaign B. [M] This differs from the Ads Manager split test toggle ("Create a split test") set when creating a campaign, which compares two ad groups (Create a Split Test page, January 2026; see [06](06-creative.md) section 2.10). [M] The About custom split testing page (January 2026) starts setup in the campaign list and says you can also view all split tests in Experiment Manager. [M] The pages do not say whether the Experiment manager Alpha flow (upload the Campaign IDs) is the same as the Custom option. [I]
 - Split tests can be created from existing campaigns without setting up new campaigns. [M]
 - Results include both Smart+ split tests and custom split tests created at campaign level. [M]
 - Start dates, durations and settings can be changed; what you can change depends on stage: schedule, name, ending or cancelling. [M]
@@ -486,7 +486,7 @@ Whether 15 percent is real or chance is what the tool's statistical significance
 
 Common mistakes. [I] Changing several variables at once; ending before power is sufficient; giving A and B different windows.
 
-Sources: F61, F64, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F203, F347, F346, F390, F391, F392
+Sources: F61, F64, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F203, F347, F346, F390, F391, F392, F393
 
 ### 2.8 Conversion Lift and Brand Lift
 
@@ -572,7 +572,7 @@ Worked example. [I] A buyer clicks a Shop ad on Monday at 11 pm and orders on Tu
 - Use ad impression time in Conversion Insights to compare with Ads Manager. [M]
 - The Ads Manager and Google Analytics comparison explains result differences, subject to availability. [M]
 - Ads Manager dates conversions by the day of the ad click or impression, while MMPs may date them by the day the conversion happened. [M] Real-time columns show data by when events occurred. [M]
-- For app campaigns: the Ads Manager window does not change MMP reporting. [M] For SAN integration, see step 5 of "Using an MMP with TikTok" above.
+- For app campaigns: the Ads Manager window does not change MMP reporting. [M] For SAN integration, see step 5 of "Using an MMP with TikTok" above. [I]
 
 Sources: F85, F221, F241, F242, F243, F244, F245, F246, F247, F248, F249, F250, F251, F252, F257, F258, F259, F300, F301
 
