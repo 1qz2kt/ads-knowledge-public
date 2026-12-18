@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; dynamic daily budget, CBO and pace setting added, T-06; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** Module 01 explains how an ad wins an auction and gets delivered; this module covers the two numbers you control in that auction, the bid and the budget. It comes after campaign structure (module 03) and before the commerce, measurement and diagnostic modules that depend on those settings.
 **Read first:** [01 — How delivery works](01-system-model.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -340,6 +340,13 @@ Sources: F448–F450, F487
 Copying a campaign is one way to test a new budget or bid without changing the original. The help pages set these limits: the duplicate feature is available for Auction and Reach and Frequency ads; campaigns with more than 20 ad groups, drafted campaigns and deleted campaigns cannot be duplicated; livestreaming ad groups are skipped (only the other ad groups are copied); and a campaign with split-test ad groups can be copied but publishes as a normal campaign with no split test. [M] Bulk Edit can update up to 200 campaigns, ad groups or ads at once. [M] Deleting required fields, deleting columns or changing headers in an exported bulk import file prevents it from importing. [M]
 
 Sources: F451–F455, F468, F469, F488
+
+#### Dynamic daily budget, CBO and the pace setting
+**Dynamic daily budget.** The developer documentation defines it as the average daily budget over a week: daily cost will not exceed 125% of the average and weekly cost will not exceed 7 times it. [M] The Help Center says the week runs from Sunday to Saturday, that a day can spend up to 25% more where delivery is better, and gives 50 USD as its example (daily spend 37.50 to 62.50 USD, at most 350 USD a week). [M] It is generally available for Traffic, App Promotion, Web Conversions, Lead Generation and Product Sales (Video Shopping Ads only), and allowlist-only for Reach, Video Views and Engagement. [M] With CBO on, the campaign budget can be total, dynamic daily or daily, and the ad group budget settings are ignored. [M]
+
+**CBO split.** The pages say it is normal for most of a CBO campaign's spend to come from one or two ad groups, because budget goes to predicted better performers. [M] They give no allocation rule. In the developer documentation the pace setting is ignored with CBO on and set to smooth. [M] The arithmetic of the caps and a toy allocation, labelled as theory and illustration, are on [the auction and pacing page](maths/auction-pacing.md). [I]
+
+Sources: F516, F517, F518, F519, F520, F521, F522, F523, F524
 
 ### 2.6 Smart+ budget strategy and scheduling
 
@@ -686,7 +693,7 @@ Sources: F24, F25, F26, F79, F80, F81, F82, F83, F84, F85, F255, F256, F257, F25
 
 ## 5. What is not known
 
-- No page found describes how the platform allocates a CBO budget between ad groups.
+- No page found describes how the platform allocates a CBO budget between ad groups; the pages say only that spend tends to concentrate in one or two ad groups.
 - No page found gives the formula that turns a Cost Cap or minimum ROAS into the bid placed in each auction, or the size of a bid change that resets learning.
 - The pages name Lowest Cost, Maximum Delivery, Maximum Results and Highest Volume without saying they are one setting everywhere.
 - Official starting-budget multiples differ by page (5, 10, 20, 40 and 300 times CPA) and no page ranks them; the entertainment page sets a 200 USD minimum that the custom-events page does not.
@@ -744,6 +751,13 @@ Sources: F24, F25, F26, F79, F80, F81, F82, F83, F84, F85, F255, F256, F257, F25
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-17: dynamic daily budget, CBO split and pace setting (T-06)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 04, section 2.5, new sub-section at the end | Dynamic Daily Budget was named in one sentence (availability only) | Definition (average over a week, 125% day cap, weekly cap 7 times, Sunday to Saturday week), the 50 USD example, availability by objective, budget modes under CBO | F516, F517, F518, F519, F520, F521, F522 |
+| 04, section 2.5, CBO split; section 5 | No page found describes how a CBO budget is allocated | Still no rule; the pages say spend concentrates in one or two ad groups, and the developer pace setting is ignored with CBO | F523, F524 |
 
 ### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
 
