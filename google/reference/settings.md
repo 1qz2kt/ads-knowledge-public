@@ -40,7 +40,7 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Account | [App, lead and video campaigns](#account-app-lead-and-video-campaigns) | 3 |
 | Account | [Reporting, experiments and planners](#account-reporting-experiments-and-planners) | 3 |
 | Account | [Other](#account-other) | 8 |
-| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 58 |
+| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 60 |
 | Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 64 |
 | Campaign | [Campaign setup](#campaign-campaign-setup) | 52 |
 | Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 24 |
@@ -60,9 +60,9 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 9 |
 | Ad group | [Ads and assets](#ad-group-ads-and-assets) | 5 |
 | Ad group | [Campaign setup](#ad-group-campaign-setup) | 6 |
-| Ad group | [Audiences and data](#ad-group-audiences-and-data) | 5 |
+| Ad group | [Audiences and data](#ad-group-audiences-and-data) | 6 |
 | Ad group | [Other](#ad-group-other) | 2 |
-| Ad | [Ads and assets](#ad-ads-and-assets) | 52 |
+| Ad | [Ads and assets](#ad-ads-and-assets) | 53 |
 | Ad | [Creative formats](#ad-creative-formats) | 20 |
 | Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 11 |
 | Ad | [App, lead and video campaigns](#ad-app-lead-and-video-campaigns) | 5 |
@@ -308,6 +308,7 @@ Total: 925 rows.
 | Bid strategy | Bid strategy section | Target CPV | maximize clicks | Sets the bid strategy for call campaigns; the default is maximize clicks, which means calls. Variants named in the sources: Video views; Call campaigns. | Not seen on screen | 2026-12-05 | F392, F393 |
 | Bid strategy | Bidding settings > bid strategy drop-down menu | Maximize conversion value; Target ROAS; Maximize Clicks; Maximize conversions; Target CPA; Maximize clicks; Omnichannel Bidding | Not stated | Chooses how bids are set; Maximize Clicks suits click goals, and Target ROAS needs a target percentage. Variants named in the sources: Demand Gen; Target CPA; no conversion tracking. | Not seen on screen | 2026-12-05 | F394–F401 |
 | Bid strategy | Not stated | Manual CPC; Enhanced CPC; Target Impression Share; CPA bidding | Not stated | Chooses how bids are set; selecting Manual CPC sets a default max. CPC bid automatically, and CPA bidding needs conversion tracking. | Not seen on screen | 2026-12-05 | F402–F406 |
+| Bid strategy (App campaign) | Budget and bidding page > Bidding section | Target cost per install; Target cost per action; Target return on ad spend; Maximize conversions for installs; Maximize conversions for in-app actions; Maximize conversion value | Not stated | The bid options shown depend on your pre-selected campaign settings; the maximize options need no target bid. | Not seen on screen | 2026-12-18 | F2083 |
 | Bid strategy (Demand Gen) | Not stated | Clicks; Conversions; Conversion Value | Not stated | Sets what Demand Gen campaigns bid to optimize for. | Not seen on screen | 2026-12-05 | F407 |
 | Bid strategy (Display) | Not stated | Target CPA; Maximize clicks; Maximize conversions; Viewable CPM | Not stated | Sets the manual bidding strategy for Display; Viewable CPM can be chosen only with CPM bidding on a Display Network only campaign. | Not seen on screen | 2026-12-05 | F408–F410 |
 | Bid strategy (Video campaign) | Video campaign settings | Manual CPV | Not stated | Lets you change the video campaign bid strategy to Manual CPV. | Not seen on screen | 2026-12-05 | F411 |
@@ -332,6 +333,7 @@ Total: 925 rows.
 | Display Expansion budget split | Not stated | Account-level defaults; Campaign-level overrides | Not stated | Controls how Display Expansion spend is split from the overall campaign budget. | Not seen on screen | 2026-12-05 | F441 |
 | Enhanced CPC | Bidding settings | On | Not stated | Hotel campaigns using Manual CPC or CPC% can use Enhanced CPC, but Commissions campaigns cannot; it needs conversion tracking. Variants named in the sources: Hotel; hotel campaign. | Not seen on screen | 2026-12-17 | F442–F447 |
 | Hotel bidding strategy | Not stated | Manual CPC (fixed); CPC% | Not stated | Chooses the hotel bid method, selected at campaign level. | Not seen on screen | 2026-12-05 | F448 |
+| Install event and in-app event (App campaign bidding) | Budget and bidding page > Bidding section | — | Not stated | Selects which install event and in-app event (if applicable) from your conversion settings the campaign optimizes for. | Not seen on screen | 2026-12-18 | F2084 |
 | Install volume tracking event | Not stated | GA4 event | Not stated | Selects the GA4 event used to measure installs in campaign bidding. | Not seen on screen | 2026-12-05 | F449 |
 | Local customer optimization toggle | Settings > Budget and bidding optimization section | On; Off | Not stated | Turns on local customer optimization for a Performance Max store goals campaign; it must be off before adding an online conversion goal. | Not seen on screen | 2026-12-05 | F450–F454 |
 | Optimization metric (Performance Max) | Not stated | conversion value; conversions | Not stated | Sets whether the campaign optimizes for conversion value or for conversions. | Not seen on screen | 2026-12-05 | F455, F456 |
@@ -449,7 +451,7 @@ Total: 925 rows.
 | Campaign objective (Performance Max) | Not stated | Sales; Create a goal without guidance | Not stated | Sets the campaign goal; Sales is recommended as a best practice, and choosing no-goal guidance skips goal guidance. | Not seen on screen | 2026-12-05 | F683–F685 |
 | Campaign objective (Video views) | Not stated | YouTube reach, views and engagements | Not stated | Chosen with the Video views goal and Video campaign type to create a Video views campaign. | Not seen on screen | 2026-12-05 | F686 |
 | Campaign objective (Video) | Not stated | YouTube reach, views, and engagements objective; create a campaign without guidance | Not stated | Chooses the objective for a Video campaign, or builds the campaign without guidance. | Not seen on screen | 2026-12-05 | F687 |
-| Campaign start date | Campaigns > gear icon beside the campaign > Settings > Start and end dates (under Additional settings for an existing campaign) | — | Not stated | Sets the date the campaign begins; leaving the start date as today starts the campaign as soon as the first ads are approved, and the date can be edited only until it passes. | Not seen on screen | 2026-12-18 | F2019, F2057 |
+| Campaign start date | Campaigns > gear icon beside the campaign > Settings > Start and end dates (under Additional settings for an existing campaign) | — | Not stated | Sets the date the campaign begins; leaving the start date as today starts the campaign as soon as the first ads are approved, and the date can be edited only until it passes. | Not seen on screen | 2026-12-18 | F2019, F2057, F2081 |
 | Campaign status | Campaigns tab | Enabled; Paused; Removed | Not stated | Can be changed for several campaigns at once on the Campaigns tab; paused stays paused and enabled stays enabled when migrated. Variants named in the sources: pay-per-lead; manager account. | Not seen on screen | 2026-12-05 | F423, F688–F693 |
 | Campaign status | Status icon next to the campaign | Enable; Pause; Remove | Not stated | Turns a campaign on, pauses it while keeping settings and history, or removes it; pausing stops ads and further charges. | Not seen on screen | 2026-12-05 | F665, F694–F697 |
 | Campaign type (Hotel) | Not stated | Hotel | Not stated | Chosen after selecting a campaign without a goal's guidance to create a hotel campaign. | Not seen on screen | 2026-12-05 | F698 |
@@ -751,6 +753,7 @@ Total: 925 rows.
 | Additional demographics | Not stated | Household income; Parental status | Not stated | Adds household income and parental status to audience selections; age and gender are shown by default. | Not seen on screen | 2026-12-05 | F1130 |
 | Audience option | Not stated | Smart default; Observation; Targeting | Not stated | Smart default picks how to use an audience based on the network targeted, Observation collects data without limiting viewers, and Targeting limits ads to the chosen audiences. | Not seen on screen | 2026-12-05 | F1131–F1133 |
 | Audience segments (Video campaign) | Audiences > Audience segments module > Edit audience segments > Ad group > Browse | Who they are (Detailed demographics); What their interests and habits are (Affinity); What they are actively researching or planning (In-market and life events); How they have interacted with your business (Your data and similar segments) | Not stated | Narrows the ad group to viewers in the checked segments. | Not seen on screen | 2026-12-18 | F2076 |
+| Audience signal (App campaign) | Ad groups page > Audience signal section | Create audience signal | Not stated | Adds audience hints that help you reach your intended customers faster. | Not seen on screen | 2026-12-18 | F2085 |
 | Customer Match targeting and observation | Not stated | Targeting; Observation; Exclusions | Not stated | Policy-compliant advertisers can use Observation and Exclusions; accounts meeting the 90-day history and spend conditions can also use Targeting and bid adjustments. | Not seen on screen | 2026-12-05 | F1134, F1135 |
 | Lookalike reach | Not stated | Narrow; Balanced; Broad | Not stated | Sets how wide the Lookalike segment reaches. | Not seen on screen | 2026-12-05 | F1136 |
 
@@ -768,6 +771,7 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
+| Ad assets (App campaign) | Ad groups page > Ad Assets section | Headlines; Descriptions; Images; Videos; HTML5; Promotions | Not stated | Supplies the creative for app ads; you can add up to 20 of each of the image, video and HTML5 assets. | Not seen on screen | 2026-12-18 | F2082 |
 | Ad status (pause or enable) | Ads list menu | Pause; Enable | Not stated | Pauses or resumes an individual ad from the Ads list. | Not seen on screen | 2026-12-05 | F1145 |
 | Ad URL options (video ad) | Video ad creation > Ad URL options (advanced) | Tracking template; Final URL suffix; Custom parameters | Not stated | Adds tracking data to the final URL of the video ad. | Not seen on screen | 2026-12-18 | F2070 |
 | Asset generation panel (regenerate pre-filled assets) | Not stated | Generate assets | Not stated | Regenerates pre-filled assets after the information is changed, which also clears the chat content. | Not seen on screen | 2026-12-05 | F1146 |
