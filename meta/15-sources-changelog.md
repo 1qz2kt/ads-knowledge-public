@@ -463,14 +463,6 @@ Sixty-two Meta developer documentation pages (for example the affiliate partners
 | 2026-12-16 | 5, items 205 and 208 | Conversion Lift duration not known; the GeoLift method and repository could not be read | Meta's set-up page recommends a minimum length, so only a required or maximum one is open; GeoLift is read from its public repository, renamed GeoLift-Legacy ([10 §2.8](10-measurement.md#28-geo-tests)) |
 | 2026-12-18 | Modules 21 and 26, section 2 | Seven sub-sections of module 21 (2.6, 2.8 to 2.13) and ten of module 26 (2.2 to 2.4, 2.6 to 2.12) each had two headings with the same number | Renumbering only, no text changed: the second headings are now 2.14 to 2.20 in module 21 and 2.15 to 2.24 in module 26; the one link that used a second heading's number, in the task index, was updated |
 
-### 2026-12-18: settings reference gaps (M-02 part 2)
-
-The [settings reference](reference/settings.md) now fills 19 more defaults and a few more options, and carries 10 new rows. Sources are Meta's Marketing API reference pages (campaign, ad set, ad, ad creative link data, creative features, basic targeting), read on 2026-12-18, plus facts already in the library that earlier rows had not cited. Defaults that come from an API page are marked "Marketing API" in the row. Defaults are given only where a cited fact calls the value a default; where two Meta pages disagree (the campaign bid strategy creation default) both are shown. Three rows that repeated under two names were merged (the on/off switch for ad sets and ads into the campaign row, and "Advantage+ setup" into "Advantage+"). Meta Help Centre pages could not be read this way: they return only their title, so Help Centre defaults still depend on the earlier research rounds.
-
-### 2026-12-18: Help Center screen defaults (M-02 part 3)
-
-39 Meta Business Help Center pages were read in a browser that is not signed in to Meta, looking for sentences that call a setting a default. No new default was found for any row marked "Not stated": the sentences that do say "default" (instant form type, Advantage+ catalogue ads on for promotions, Maximise number of calls for call ads, Advantage+ placements) were already in the library and in their rows. Two rows now also cite the Help Center page itself: Placements (Advantage+ placements selected by default) and Product data (on by default for Sales with a catalogue). Wording such as "automatically" or "pre-selected" did not fill any Default cell. No row contradicted a page. Count of rows with a default stays 54. [M]
-
 ### 2026-12-18: task-index freshness
 
 Internal check of the [task index](task-index.md) against the modules and pages merged since it was written. All 75 entries were checked: every link and section anchor resolves (including the renumbered sub-sections of modules 21 and 26), and the settings and limits rows the entries name exist in the sections they link to. No entry needed a corrected answer. No research fact was added.
@@ -478,3 +470,12 @@ Internal check of the [task index](task-index.md) against the modules and pages 
 | Date | Where | Earlier statement | Now |
 |---|---|---|---|
 | 2026-12-18 | Task index, entries 27, 28 and 32 | No pointer to the settings rows filled by M-02 | Settings rows added: Advantage+ creative enhancements, Placements (default Advantage+ placements) and Product data |
+| 2026-12-18 | Task index, entry 15 | Link label "Chats from traffic goals" | Label matches the heading, "Click to message from traffic goals" |
+
+### 2026-12-18: settings reference gaps (M-02 part 2)
+
+The [settings reference](reference/settings.md) now fills 19 more defaults and a few more options, and carries 10 new rows. Sources are Meta's Marketing API reference pages (campaign, ad set, ad, ad creative link data, creative features, basic targeting), read on 2026-12-18, plus facts already in the library that earlier rows had not cited. Defaults that come from an API page are marked "Marketing API" in the row. Defaults are given only where a cited fact calls the value a default; where two Meta pages disagree (the campaign bid strategy creation default) both are shown. Three rows that repeated under two names were merged (the on/off switch for ad sets and ads into the campaign row, and "Advantage+ setup" into "Advantage+"). Meta Help Centre pages could not be read this way: they return only their title, so Help Centre defaults still depend on the earlier research rounds.
+
+### 2026-12-18: Help Center screen defaults (M-02 part 3)
+
+39 Meta Business Help Center pages were read in a browser that is not signed in to Meta, looking for sentences that call a setting a default. No new default was found for any row marked "Not stated": the sentences that do say "default" (instant form type, Advantage+ catalogue ads on for promotions, Maximise number of calls for call ads, Advantage+ placements) were already in the library and in their rows. Two rows now also cite the Help Center page itself: Placements (Advantage+ placements selected by default) and Product data (on by default for Sales with a catalogue). Wording such as "automatically" or "pre-selected" did not fill any Default cell. No row contradicted a page. Count of rows with a default stays 54. [M]

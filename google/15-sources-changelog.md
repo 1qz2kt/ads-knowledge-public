@@ -479,11 +479,6 @@ What changed in this module after its first check, newest first.
 | 2026-12-16 | Updated open questions that Google's pages do answer: the August 2026 change, the 700-click modelling threshold, calibrating a mix model and the June 2026 pacing change | 6 |
 | 2026-12-16 | Added three rows to the table of contradicting pages: Demand Gen view-through default, video frequency cap, campaign total budget types | 6 |
 
-### 2026-12-18: settings reference gaps (G-12 part 2)
-
-Card G-12 part 2 filled gaps in [reference/settings.md](reference/settings.md). It read 51 Google Ads Help pages by web fetch (creation flows and settings pages for Search, Performance Max, Demand Gen, Display, Video, Shopping and App, and pages that call a value a default), added 75 rows with 84 new facts (`g12b-20261218-NNN`), filled 9 defaults on existing rows and 17 on new rows, each where a page calls the value a default, and merged 28 repeated rows without dropping a cited fact. No module text changed. Where two Google pages give different defaults for one control (the engaged-view conversion window: 3 days, 1 day and 2 days in three rows), the rows were left apart.
-
-
 ### 2026-12-18: task-index freshness
 
 Internal check of the [task index](task-index.md) against the modules and pages merged since it was written. All 70 entries were checked: every link and section anchor resolves, and every "not covered" or "pages disagree" claim was read against the page it points to. No research fact was added; each fix below restates text already in the library.
@@ -493,6 +488,11 @@ Internal check of the [task index](task-index.md) against the modules and pages 
 | Task index, entries 42 and 46 | 01 §2.5 says budget changes do not trigger Learning status, while 12 §2.7 says a change over 20 percent triggers a new learning period | Both modules now state both pages: the 20 percent rule is the geo experiments page's, for the campaigns of a geo experiment; no page says which applies to an ordinary campaign | 01 §2.5, 12 §2.7 |
 | Task index, entry 46 | Limits page rows for step size differ (10 to 20 percent) | The rows run from 5 to 10 percent up to 20 percent | reference/limits.md |
 | Task index, entry 63 | How a mix model is run is not covered | 10 §2.10 and the Meridian maths page give the model, inputs, calibration and outputs; still not found are a tested accuracy figure and the optimiser's default bounds | 10 §2.10, maths/meridian-mmm.md |
+| Task index, entry 13 | The pages give different budget minimums for Performance Max (01 §2.4 against 04 §2.11) | 01 §2.4 gives at least 3 times CPA for Performance Max; 04 §2.11 gives 15 times for Target CPA and 10 times for Demand Gen and names no Performance Max minimum | 01 §2.4, 04 §2.11 |
 | Task index, entry 2 | No pointer to the ranking-stack maths page | Pointer added, with what Google has and has not published | maths/ranking-stack.md |
 | Task index, entries 21, 33 and 60 | No pointer to the settings page | Settings rows added: Count, Text customization, Final URL expansion, Conversion window | reference/settings.md |
 | Task index, new entry 71 | No entry for the settings page | Added, with the page's own warnings (rows sorted by a language model, almost none seen on screen) | reference/settings.md |
+
+### 2026-12-18: settings reference gaps (G-12 part 2)
+
+Card G-12 part 2 filled gaps in [reference/settings.md](reference/settings.md). It read 51 Google Ads Help pages by web fetch (creation flows and settings pages for Search, Performance Max, Demand Gen, Display, Video, Shopping and App, and pages that call a value a default), added 75 rows with 84 new facts (`g12b-20261218-NNN`), filled 9 defaults on existing rows and 17 on new rows, each where a page calls the value a default, and merged 28 repeated rows without dropping a cited fact. No module text changed. Where two Google pages give different defaults for one control (the engaged-view conversion window: 3 days, 1 day and 2 days in three rows), the rows were left apart.
