@@ -634,7 +634,7 @@ Used in: [21 — Traffic and engagement](21-traffic-engagement.md)
 
 <a id="engaged-view"></a>
 ### engaged view
-A view where the person watched at least a minimum amount of the ad, at least 6 seconds or the full video if shorter; it is the basis of engaged view-through attribution (EVTA). [M] *(from [10](10-measurement.md))*
+A view where the person watched at least a minimum amount of the ad, at least 6 seconds or the full video if shorter; it is the basis of engaged view-through attribution (EVTA). [M] The Marketing API metric engaged_view is worded more broadly (at least 6 seconds, a full play if shorter, or at least 1 engagement within the first 6 seconds) [M]; the pages read do not state whether that metric drives EVTA credit. *(from [10](10-measurement.md))*
 Used in: [10 — Measurement](10-measurement.md)
 
 <a id="engagement-rate"></a>

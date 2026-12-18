@@ -1,6 +1,6 @@
 # 10 — Measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-14: a short section on media mix modeling added at the end of 2.1; T-11: page dates added to the three flagged wording differences; modeled web and SKAN conversions, Google Analytics causes and AdAttributionKit added at the end of sections 2.5 and 2.6; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 3: reporting API counting times and windows, engaged view definition and SKAN metric set added from the developer report pages; T-14: a short section on media mix modeling added at the end of 2.1; T-11: page dates added to the three flagged wording differences; modeled web and SKAN conversions, Google Analytics causes and AdAttributionKit added at the end of sections 2.5 and 2.6; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
 
 **Where this sits:** Signals (module 02) feed conversions into TikTok, and bidding and delivery (modules 01 and 04) act on them. This module asks the next question: how much of what the reports show did your ads actually cause, and why do different reports disagree?
 **Read first:** [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -182,19 +182,26 @@ TikTok recommends a 24-hour (1 day) view-through window to capture conversions w
 - Assisted metrics use a fixed 28-day lookback: assisted add-to-cart counts shop add-to-cart actions attributed to your ads within 28 days before the action; assisted ROAS (return on ad spend, revenue per unit of spend) measures return for purchases attributed to your ads within 28 days before purchase; assisted purchases counts purchases from people exposed to your ads within 28 days before purchase. [M]
 - Audience-based shop counts (shop buyers and visitors) use the same 28-day exposure lookback, with inactivity filters of 90 or 180 days: buyers inactive for 90 days who saw your ads within 28 days before purchase, and likewise for 180 days; visitors inactive for 90 or 180 days who saw your ads within 28 days before the visit. [M]
 
+#### Counting times and windows in the reporting API (added 2026-12-18, T-02 part 3)
+- Basic reports offer each conversion count twice: by ad impression time (for example conversion, result and app_install) and by the time the conversion happened (real_time_conversion, real_time_result and real_time_app_install) [M]. This matches the Ads Manager Real-time columns above.
+- Without the minis_id dimension, basic report data defaults to a 32-day attribution window; with minis_id (synchronous mode only) some metrics use 180 days [M].
+- Attribution metrics are split by touch type: vta_ (view-through, from an ad impression), cta_ (click) and evta_ (engaged view). EVTA fields work only with the dimensions advertiser_id, campaign_id, adgroup_id, ad_id and stat_time_day [M]. The view and click registration and in-app purchase counts are described as based on information from your measurement partner [M].
+- On-site purchase value and ROAS fields count purchases within hours of the click: day 0 is 24 hours, day 1 is 48, day 2 is 72, day 6 is 168, day 13 is 336, day 29 is 720; separate "calendar day" fields run to the end of the day [M]. App day 0, 2 and 6 fields count 24, 72 and 168 hours from app install [M].
+- In DSA reports for Dynamic Showcase Ads, unique in-app events are counted by ad impression time but total counts are counted by when you were billed [M].
+
 #### Common mistakes
 
 - Assuming one window is right for every product. Longer-consideration purchases need a window that fits them (see the hypotheses section on a 7-day window). [I]
 - Comparing results across ad groups that use different windows without noting it. [I]
 - Forgetting that an ad group's window cannot be edited after publishing. [M]
 
-Sources: F12, F16, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F42, F43, F48, F50, F51, F52, F53, F54, F56, F57, F58, F59, F63, F64, F73, F74, F75, F86, F92, F118, F119, F122, F123, F124, F223, F224, F225, F243, F261, F262, F263, F264, F270, F282, F23, F305, F343
+Sources: F12, F16, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F42, F43, F48, F50, F51, F52, F53, F54, F56, F57, F58, F59, F63, F64, F73, F74, F75, F86, F92, F118, F119, F122, F123, F124, F223, F224, F225, F243, F261, F262, F263, F264, F270, F282, F23, F305, F343, F374, F375, F376, F377, F378, F379, F380, F381, F382, F389
 
 ### 2.3 Engaged view-through attribution
 
 #### What it is
 
-[**Engaged view**](14-glossary.md#engaged-view) means the person watched at least a minimum amount of the ad. Engaged view-through attribution (EVTA) credits an ad for a conversion when the user watched at least 6 seconds of the ad (or the full duration of videos shorter than 6 seconds), without clicking, and then converted within the attribution window. [M] The Self-Attributing Network page (April 2025) describes it as watching more than six seconds; the page about EVTA itself (November 2026) says at least 6 seconds. [M] Use "at least 6 seconds" as the more specific and newer statement.
+[**Engaged view**](14-glossary.md#engaged-view) means the person watched at least a minimum amount of the ad. Engaged view-through attribution (EVTA) credits an ad for a conversion when the user watched at least 6 seconds of the ad (or the full duration of videos shorter than 6 seconds), without clicking, and then converted within the attribution window. [M] The Self-Attributing Network page (April 2025) describes it as watching more than six seconds; the page about EVTA itself (November 2026) says at least 6 seconds. [M] Use "at least 6 seconds" as the more specific and newer statement. The reporting API defines its engaged_view metric (6-second focused views) more broadly: a play of at least 6 seconds, a full play if the video is shorter, or at least 1 engagement within the first 6 seconds [M]. The page does not say that this metric is what triggers EVTA credit, so the rule above stands; the EVTA help page read on 2026-12-18 does not mention the engagement alternative [I].
 
 Why it exists: plain view-through attribution counts a "view" even when someone scrolled past in a moment. EVTA sets a minimum viewing time, so the credit goes only to people who watched. [I]
 
@@ -222,7 +229,7 @@ Add the EVTA metric in Campaigns > Custom table > Custom columns, search EVTA, s
 - Click, view and engaged view share one credit per conversion. [M]
 - Not a measure of cause (2.1). [I]
 
-Sources: F46, F86, F87, F88, F89, F90, F91, F92, F93, F94, F344, F345
+Sources: F46, F86, F87, F88, F89, F90, F91, F92, F93, F94, F344, F345, F373
 
 ### 2.4 Lead optimization goal and attribution
 
@@ -429,9 +436,10 @@ Sources: F2, F15, F47, F60, F134, F165, F166, F167, F168, F169, F170, F171, F172
 - On iOS 14 or later dedicated campaigns Ads Manager reports SKAN data only, so it can differ from MMP reports. [M] SKAN conversions for campaigns with more than one ad group are modeled from first-party ad engagement signals and statistical methods, only at ad group and ad level. [M] The page does not say how modeled figures are labelled. [M]
 - SKAN conversions can be delayed by a random period of up to 72 hours and are reported when TikTok receives them; TikTok advises waiting 72 hours after launch and after each adjustment, and 72 more before judging overall performance. [M]
 - SKAN view-through counts only impressions longer than 3 seconds and uses a fixed 24-hour window that cannot be changed. [M] The source_id data improves TikTok's modeling for ad groups and creatives. [M]
+- The reporting API treats SKAN as its own metric set: SKAN metrics exist only for SKAN Dedicated Campaigns (they show 0 for regular and non-SKAN campaigns), there is no hourly data, click-time SKAN conversion rates use modeled event times, one metric counts installs withheld because of Apple's privacy threshold, and Business Center reports count SKAN events by when they are returned through the SKAdNetwork API, which can lag the real conversion [M].
 - Apple's AdAttributionKit is not mentioned on the SKAN 4.0 page (February 2025) or the iOS 14 dedicated-campaign page (August 2026), and a search of TikTok's help pages on 2026-12-18 found none that does. [M]
 
-Sources: F356, F361, F362, F359, F360, F363, F364, F357, F358
+Sources: F356, F361, F362, F359, F360, F363, F364, F357, F358, F383, F384, F385, F386, F387, F388
 
 ### 2.7 Experiment Manager and split tests
 
@@ -651,7 +659,7 @@ Sources: F6, F29, F78
 - Experiment manager: no page found gives minimum conversion counts or the threshold for "sufficient" testing power, and it is described as an Alpha.
 - The pages disagree on view-through options: the reporting-discrepancy page (April 2025) says most MMPs allow 1 to 48 hours, the view-through attribution page (February 2025) says 1 to 24 hours; neither says it replaces the other.
 - Different pages list different window options for ad groups (click 1, 7, 14, 28; view off, 1, 7) and for SAN app ad groups (click 1 or 7; view off or 1; EVTA 1 or 7); a platform page states that after moving to the Self-Attributing Network, new ad groups can set click-through to 1 or 7 days, engaged view-through to 1 or 7 days, and view-through to off or 1 day [M] ([source](https://ads.tiktok.com/resources/help/article/about-the-attribution-window-on-tiktok-ads-manager?lang=en)); the pages do not state when the other options apply.
-- The six-second rule is worded "more than six seconds" on the Self-Attributing Network page (April 2025) and "at least 6 seconds" on the EVTA page (November 2026).
+- The six-second rule is worded "more than six seconds" on the Self-Attributing Network page (April 2025) and "at least 6 seconds" on the EVTA page (November 2026); the reporting API's engaged_view definition (2026-12-18) adds a third variant, an engagement within the first 6 seconds, without saying how it relates to EVTA credit.
 - The Performance Comparison page (last updated November 2026) says data is accurate only after June 2 without a year.
 - No TikTok page read mentions Apple's AdAttributionKit or says how modeled web conversions are labelled in reporting, what share they make up, or whether they can be turned off.
 - The assisted conversions page attributes a spend recommendation to Google without explaining it.

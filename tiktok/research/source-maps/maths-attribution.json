@@ -742,5 +742,11 @@
   "url": "https://ads.tiktok.com/resources/help/article/about-self-attribution-transition?lang=en",
   "tier": "M",
   "src": "official"
+ },
+ "F125": {
+  "fid": "t02c-20261218-100",
+  "url": "https://business-api.tiktok.com/portal/docs/audience-reports-supported-metrics/v1.3",
+  "tier": "M",
+  "src": "official"
  }
 }
