@@ -844,9 +844,9 @@ The base quota depends on the account's monthly spend tier: [M]
 | Tier 2 | $1,500 to under $150,000 | 200 |
 | Tier 3 | $150,000 or more | 1,000 |
 
-To create more ad groups, raise your monthly spend. The base quota must be reviewed according to the tier level. [M] Worked example: an account spending $2,000 a month is Tier 2 and can have up to 200 active ad groups. [I] Separately, when delivery is limited the platform lists raising the CPA bid or lowering the Minimum ROAS bid as ways to win more auctions. [M]
+To create more ad groups, raise your monthly spend. The tier is set by the account's highest monthly spend in the past 12 months. [M] The base quota must be reviewed according to the tier level. [M] Worked example: an account spending $2,000 a month is Tier 2 and can have up to 200 active ad groups. [I] Separately, when delivery is limited the platform lists raising the CPA bid or lowering the Minimum ROAS bid as ways to win more auctions. [M]
 
-Sources: F928, F990, F1010, F1011, F1012, F1013
+Sources: F928, F990, F1010, F1011, F1012, F1013, F309
 
 #### Budget Manager
 **Budget Manager** is a Business Center tool that caps how much an ad account may spend; once spend reaches the preset monthly, daily or one-time budget it pauses all ads on that ad account. [M] Caps are set under Finance, then Payment management, and only Admin members and Finance Managers (with or without the admin role) can set them. [M]
@@ -1234,13 +1234,12 @@ Sources: F1319–F1323
 
 ## 5. What is not known
 
-- The spend amount at which business verification becomes mandatory is not given on the platform pages found; they say only that it is "a set threshold". Check Ads Manager for your account.
+- The spend amount at which business verification becomes mandatory is not given in the pages found; they say it varies by country or region and is "the market threshold", stated in the notification you receive. Check Ads Manager for your account.
 - The default maximum number of ad accounts a Business Center can create varies by center type; the numbers were not found.
 - The list of countries where ad accounts can be created self-serve is on a platform page; it was not captured here.
 - The pages do not give one definition of Ads Manager, or a full side-by-side table of Regular, Standard and Enterprise abilities.
 - Permission names differ between pages ("Only show as ads" and "Show through ads only"; "in ads" and "as ads"). Treat them as the same setting.
-- The base quota of active ad groups is 50 for monthly spend under $1,500, 200 for $1,500 to under $150,000, and 1,000 for $150,000 or more [M] ([source](https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en)); the limits on active campaigns and ads are still not known (only 50 ads per ad group is stated).
-- The exact spend amount that triggers verification: pages say only "the market threshold".
+- The limits on active campaigns and ads are not known (only 50 ads per ad group is stated); the base quota of active ad groups is in the section on ad account limits above.
 - Whether the $50 campaign and $20 ad group minimum budgets apply to every objective, market and currency; no page found says.
 - What the primary media agency designation changes in practice; pages explain how to set it, not its consequences.
 - The status label shown for an ad group over the simultaneous-delivery limit; the page describes the meaning without naming it here.
@@ -1249,7 +1248,7 @@ Sources: F1319–F1323
 - Two TikTok pages name the same toggle differently (TikTok Shopping Status in the FAQ, Storefront Status in the Product tab steps); not resolved.
 - What "CST" stands for on the support-contact help page.
 - The per-ad creative and text limits of a Smart+ ad built in Ads Manager (see the video table).
-- No platform page found gives numeric thresholds for the Purchase Events and Retention Events that app Value-Based Optimization and Retention Optimization require.
+- Web value-based optimization unlocks after at least 20 attributed unique purchase events with value and currency in any 7 consecutive days [M] (F1374); app VBO for in-app purchases needs at least one unique purchase event with value in the last 365 days [M] (F1373). No page found gives numeric event-count thresholds for Retention Optimization.
 - The platform's pages differ on learning: CPA becomes steadier after about 50 conversions, while another page says you need enough budget to get 10 conversions. The 10 is a budget remark, not a stated exit count; no page reconciles them.
 - No platform page found states the formulas for CTR, CPC, CVR, CPM or frequency; the formulas here are standard ratios, and some tools use other denominators (for example CVR over impressions).
 - The two ROAS ad-credit formulas for bid protection (with and without the 1.2 factor, and the 1.3 versus 1.33 billing-ratio rounding) come from different pages and no page reconciles them. A third formula, on the IAA tROAS page (October 2026), is actual spend minus 1.2 times expected spend; on the app page's ROAS example it pays 10 against 25 for the app page's formula [M] [I]. (Sources: F1366, F1367)
@@ -1257,10 +1256,9 @@ Sources: F1319–F1323
 - Vendor benchmarks conflict: median CPA is $32.74 in one Triple Whale-based article, $15.78 in a Triple Whale page, and clusters from $3.75 to $10.10 in a third vendor's data. Triple Whale material also disagrees on the 2025 ROAS direction. Samples, periods and regions are inconsistently stated, and one page's stated period (to Oct 2026) is later than its date. One article gives two values for Convenience Services CPA ($0.14 and $0.13).
 - The platform publishes no cross-industry benchmark of its own in these sources.
 - Two creator videos differ on whether the SPC age exclusion is under 12 or under 18; no platform page found settles it.
-- The ad group quota tier is set by the account's highest monthly spend in the past 12 months [M] ([source](https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en)).
 - No page found says how the Account Optimization Score is calculated or weighted; only that it tracks best practices, and the ROAS link comes from client testing that may not match yours. Who is eligible for Account Optimization recommendations is not stated.
 - The bulk import size limit is given as 2 MB and "listed with a 500-row limit"; the pages do not say which is enforced or whether they apply in all regions.
-- The number of campaigns that SKAN allows before the limit applies is not stated.
+- The number of dedicated iOS campaigns per app is stated as 15 (with 5 ad groups per campaign) on one page and as 30 in total (15 for TikTok placement) on another; see module 09 section 2.7 and module 22. [M] (F1375, F1376, F1377)
 - Which three e-commerce events were added to the Pixel in December 2020 is not stated.
 - Showtimes allowlist criteria and Smart Bid Protection eligibility are decided by TikTok and not published.
 - Mini Games protected-data access is available only for the U.S. launch [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-develop-tiktok-mini-games?lang=en)).

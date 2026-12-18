@@ -569,9 +569,9 @@ Sources: F284, F405, F406, F407
 
 - The spend threshold at which business verification becomes mandatory is not stated on the pages consulted.
 - Event deduplication is configured by sending the same `event_id` from the Pixel and the Events API (section 2.7 of module 02). TikTok's Help Center page and developer page word the 5-minute window differently; the developer page covers the first 5 minutes [M] ([source](https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3)).
-- No target catalog match rate is stated.
-- The Smart+ Web bid recommendations for Target CPA and Minimum ROAS are referred to but not given.
-- The screens for linking a Shop in Seller Center to an ad account and creating a GMV Max campaign are not described; neither is what the Growth Investment tiers mean in numbers, or a first-review window for GMV Max.
+- A catalog match rate target is stated only for Video Shopping Ads (keep it above 90%, the catalog event match rates page) and as an aim of an event match rate approaching 100% (best practices page) [M] (F446, F447); module 07 section 2.4 has the formula. No target is stated for other ad types.
+- The Smart+ Web page (April 2025) says to set the target CPA or minimum ROAS according to similar campaigns that use maximum delivery [M] (F444); it gives no numeric values.
+- Shop linking is described in module 07 ("Three ways to connect a shop to an ad account"); the screens for creating a GMV Max campaign are not described here, and neither is what the Growth Investment tiers mean in numbers, or a first-review window for GMV Max.
 - Whether an edit to a live Instant Form is possible (resubmit and review) or impossible (replace) differs between help pages; one page states that replacing an Instant Form during a live campaign is not recommended because it pauses ad delivery and can raise cost per lead [M] ([source](https://ads.tiktok.com/resources/help/article/replace-an-attached-instant-form?lang=en)), but whether editing is possible is not settled. The scope of multi-language CRM signals is worded two ways.
 - Value-Based Optimization for apps: one page states that it is available for Android and iOS app campaigns that use the app promotion objective [M] ([source](https://ads.tiktok.com/resources/help/article/value-based-optimization-app?lang=en)); the page that says Android only was not rechecked.
 - The budget guidance after learning differs by page (30% per adjustment on one, within 50% on another); the "at least 20% at a time" for Maximum Results is a minimum step, not a cap.

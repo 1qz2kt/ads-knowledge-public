@@ -836,20 +836,20 @@ None recorded.
 - Per-tier feature limits and weekly creative request numbers for Essential, Classic and Premium are not published in the pages used here.
 - The weekly application limit for creators and the creator score scale are not published as numbers.
 - Spark Opportunity Program and TikTok Creative Challenge are named but not described in the pages used here.
-- No page found says what a Quick Effect costs, where it is chosen, or which projects allow it.
+- No page found says what a Quick Effect costs. Where it is deployed (a standalone webpage or TikTok Ads Manager, depending on the customer's access stage) and which campaigns allow it (only standalone Branded Mission and Branded Mission Hashtag Package; not a Mission already bundled with a Branded Effect) are stated [M] (F405, F409, F437).
 - The platform quotes different engagement-lift figures (159%, 83%) without saying why.
 - Pages differed on when a project brief stops being editable: after submission (anchor page), before the project is Active (project-creation page), or until creators start producing (editing options page). The editing options page states that a TikTok One brief can be edited from the project page until creators have begun producing videos [M] ([source](https://ads.tiktok.com/resources/help/article/list-of-editing-options-for-tiktok-one-campaigns?lang=en)), and the campaign management page also states that editing the brief is available only until creators have started producing videos [M] ([source](https://ads.tiktok.com/resources/help/article/about-campaign-management-for-creator-content-at-scale-campaigns?lang=en)); the anchor and project-creation wording was not rechecked.
 - Content Suite is in beta as of May 2026; general availability is not announced.
 - Redemption CPMs by marketing region are not listed, and the traffic lift credit formula as written does not match the platform's own worked example.
 - The 50% minimum creator payment: the pages say TikTok may raise it, but the pages found do not state what the 50% is a share of or exactly when it applies.
 - Branded Mission payout terms (rates, bonuses) are in each Mission brief; no page found publishes a standard rate.
-- The Branded Mission regional list and the Quick Effect country list are "current" statements; the Quick Effect page states it is currently available to select customers in these Asia-Pacific countries: Australia, Indonesia, Japan, Korea, Malaysia, Philippines, Thailand and Vietnam [M] ([source](https://ads.tiktok.com/resources/help/article/about-quick-effect?lang=en)).
+- The Branded Mission regional list and the Quick Effect country list are "current" statements; the Quick Effect page states it is currently available to select customers in these Asia-Pacific countries: Australia, Indonesia, Japan, Korea, Malaysia, Philippines, Thailand and Vietnam, in a list of European countries (not captured here), in Brazil and Mexico, and in Saudi Arabia, Turkey and the United Arab Emirates [M] (F407, F408, F936) ([source](https://ads.tiktok.com/resources/help/article/about-quick-effect?lang=en)).
 - Quick Effect status is beta/alpha with access by customer stage; no page found gives a general availability date.
 - Branded Mission Video Management and Content Suite AI search are limited to select accounts; no page found says how to qualify beyond contacting a sales representative.
 - The maximum number of Organization Accounts per entity is "regional" and no page found gives the numbers.
 - A March 2022 update says each account's posts can be used in at most 1,000 ads at one time; a platform page now states that each TikTok account's posts can be used in at most 2,000 ads, across owned-account and other-authorized-account identities [M] ([source](https://ads.tiktok.com/resources/help/article/identity?lang=en)).
-- Whether a stopped video in Branded Mission counts against the 45 limit is stated; whether the limit differs by package is not.
-- Pages disagree or are unclear on nothing that could be reconciled; the Partner terms refer to a "Section 13" whose content the pages found do not describe.
+- A Branded Mission can have at most 45 Boosted Videos, and stopped videos still count toward that limit [M] (F458, F460); whether the limit differs by package is not stated.
+- The Partner terms refer to a "Section 13" whose content the pages found do not describe.
 - No platform page found gives a typical cost, submission count or lift for creator campaigns; case studies give single results without a comparison group.
 - The Hyundai benchmark behind "80% higher click-through rate" is not named; the NIVEA region and period are not stated.
 - Whether any support route exists to separate a linked Business Center and TikTok One account is not published.
