@@ -9,8 +9,8 @@ This repository holds three knowledge bases about paid advertising, written to t
 | Folder | What it covers | Size | Checked |
 |---|---|---|---|
 | [`meta/`](meta/README.md) | Meta (Facebook, Instagram, Messenger, WhatsApp, Threads) across the whole funnel: from awareness to sales, leads and app installs | 27 module files (modules 00–17 and 19–27), about 660,000 words | 1 December 2026, extended 5 December 2026 |
-| [`google/`](google/README.md) | Google Ads across the whole funnel (Search, Performance Max, Shopping, YouTube, Demand Gen, App) | 22 module files, about 508,000 words | 5 December 2026 (modules 15–17: 6 December) |
-| [`tiktok/`](tiktok/README.md) | TikTok Ads across the whole funnel | 24 module files, about 430,000 words | 5 December 2026 (modules 15–17: 6 December) |
+| [`google/`](google/README.md) | Google Ads across the whole funnel (Search, Performance Max, Shopping, YouTube, Demand Gen, App) | 22 module files, about 509,000 words | 5 December 2026 (modules 15–17: 6 December) |
+| [`tiktok/`](tiktok/README.md) | TikTok Ads across the whole funnel | 24 module files, about 431,000 words | 5 December 2026 (modules 15–17: 6 December) |
 | [`research-kit/`](research-kit/README.md) | The tools, agent instructions and method used to build and refresh the knowledge bases | Python tools, briefs, workflows, tests | — |
 
 All three knowledge bases were researched and verified between 1 and 5 December 2026 (the Google and TikTok modules 15–17 on 6 December). Platforms change every few weeks, so treat every number as "true on the date the module states" and check the linked source before a big decision.

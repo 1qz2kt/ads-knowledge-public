@@ -465,8 +465,9 @@ Internal check of the front pages (the root README, this folder's README, module
 | Date | Where | Earlier statement | Now |
 |---|---|---|---|
 | 2026-12-18 | README 2 and root README | Modules 00–11 and 13 add an eighth section, a changelog | Modules 24 and 25 have one too: 00–11, 13, 24 and 25 |
-| 2026-12-18 | README 4 | The `research/` folder holds one folder per topic (`T00`–`T15`) with a file per kind of source | This shared copy holds only `facts.jsonl` and `source-maps/`; the per-topic notes stay in the owner's working copy, as the root README says |
+| 2026-12-18 | README 5 | The `research/` folder holds one folder per topic (`T00`–`T15`) with a file per kind of source | This shared copy holds only `facts.jsonl` and `source-maps/`; the per-topic notes stay in the owner's working copy, as the root README says |
 | 2026-12-18 | README 4 | The fact counts of the original build and the December extension, with no total | Adds that `facts.jsonl` holds 20,165 facts on 2026-12-18, more than those counts add up to |
+| 2026-12-18 | README 1 | No mention of the decision trees folder | Adds a Decision trees line pointing to `trees/README.md` |
 | 2026-12-18 | 16 | No pointer to the look-up and maths pages; no note that modules 00, 12, 17, 19 and 20 to 27 have no section; no changelog | Pointer line, coverage note and a changelog added; no resource changed |
 
 ### 2026-12-18: runbook freshness

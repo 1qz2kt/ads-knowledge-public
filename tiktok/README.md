@@ -63,7 +63,7 @@ Reference pages: [limits and rules](reference/limits.md) lists the numbers TikTo
 5. **What is not known**: open questions and pages that disagree.
 6. **Check yourself**: a short quiz.
 7. **Connects to**: the modules this one depends on and feeds.
-8. **Changelog**: in modules corrected since first publication (04, 06, 07, 13, 17, 21 and 25). Module 15 is built differently, so its changelog is section 7.
+8. **Changelog**: in modules corrected since first publication (04, 06, 07, 13, 17, 21 and 25); module 16's is unnumbered. Module 15 is built differently, so its changelog is section 7.
 
 <a id="evidence-tags"></a>
 Tags on every claim:

@@ -442,11 +442,13 @@ Internal check of the front pages (the root README, this folder's README, the ma
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
 | README 1, intro and stage table | Teaching modules about 363,000 words; stage cells 28,000, 41,000, 63,000, 56,000, 65,000, 61,000 and 48,000 | About 390,000; cells 30,000, 49,000, 68,000, 58,000, 68,000, 63,000 and 54,000 (stage 7 is 11, 12 and 17) | Word count of the module files |
-| README 1, after the stage table | A pointer to the limits page only | Adds a Maths pages line (the nine pages) and the settings page | `maths/README.md`, `reference/README.md` |
+| README 1, after the stage table | A pointer to the limits page only | Adds a Maths pages line (the eight pages) and the settings page | `maths/README.md`, `reference/README.md` |
 | README 2 | Seven sections listed; no mention of the changelog sections | Adds item 8, the changelog, in modules 04, 06, 07, 13, 17, 21 and 25 (module 15's is section 7) | The modules' own headings |
-| README 4 | `maths/` named two pages (lift-tests, ranking-stack); no entry for the task index, the trees or the settings page; source maps described as one file per module | `maths/` points to the index of nine pages; entries added for `task-index.md`, `trees/` and the reference pages; source maps listed as 00 to 13, 15, 17 and 20 to 25, plus the reference and maths maps; the `reference/` bullet moved into the list | Folder contents |
+| README 4 | `maths/` named two pages (lift-tests, ranking-stack); no entry for the task index, the trees or the settings page; source maps described as one file per module | `maths/` points to the index of eight pages; entries added for `task-index.md`, `trees/` and the reference pages; source maps listed as 00 to 13, 15, 17 and 20 to 25, plus the reference and maths maps; the `reference/` bullet moved into the list | Folder contents |
 | 16-learning-resources | No pointer to the look-up and maths pages; no note that modules 12 and 17 have no section; no changelog | Pointer line, coverage note and a changelog added; no resource changed | Folder contents |
-| Root README, size row | 24 module files, about 393,000 words | About 430,000 words (all 24 module files) | Word count |
+| README 2 | Changelog modules listed as 04, 06, 07, 13, 17, 21 and 25 | Adds module 16, whose changelog was added today | Module headings |
+| Root README, size row | 24 module files, about 393,000 words | About 431,000 words (all 24 module files, whitespace-separated words) | Word count |
+| [Settings reference](reference/settings.md) intro, [learning-phase page](maths/learning-phase-stats.md) intro | "The limits reference ... sits beside this page once published"; "The bid-strategy formulas belong to a later card" | Both pages now exist: the intros link [limits](reference/limits.md) and [bid-strategies](maths/bid-strategies.md) | Folder contents |
 
 ### 2026-12-18: runbook freshness
 

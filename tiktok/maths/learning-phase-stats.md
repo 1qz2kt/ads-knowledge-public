@@ -4,7 +4,7 @@ Verified on: 2026-12-18 (TikTok Help Center pages read on 2026-12-18; older TikT
 
 This page asks what the result counts in TikTok's learning-phase advice mean as statistics. TikTok's pages give several figures (about 50, about 40, about 25, over 20, and one mention of 10) for different campaign types, and give no reason for any of them. So the page keeps three things apart at every step: what TikTok **states** `[M]`, what is **standard statistics** `[T]`, and what **we compute or infer** `[I]`. None of the reasoning is TikTok's own explanation, and no TikTok page says its thresholds were chosen from these formulas.
 
-Pacing and the daily-budget rules are not re-derived here: see the [auction, pacing and budget page](auction-pacing.md). Budget limits are in the [limits reference](../reference/limits.md). The bid-strategy formulas belong to a later card.
+Pacing and the daily-budget rules are not re-derived here: see the [auction, pacing and budget page](auction-pacing.md). Budget limits are in the [limits reference](../reference/limits.md). The bid-strategy formulas are on the [bid-strategies page](bid-strategies.md).
 
 ## 1. The question this page answers
 

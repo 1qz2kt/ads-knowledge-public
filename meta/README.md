@@ -87,6 +87,8 @@ Reference page: [settings](reference/settings.md) lists the settings in Ads Mana
 
 Task index: [task-index](task-index.md) lists work questions by stage, each linked to the part of the library that answers it.
 
+Decision trees: [trees](trees/README.md) holds the decision trees of module 17 as data, generated from the module by a script.
+
 Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction and pacing, the learning phase, bid strategies, the ranking stack, attribution, lift tests and marketing (media) mix modelling), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
 
 ## 2. How every module is laid out
