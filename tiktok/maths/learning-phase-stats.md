@@ -51,7 +51,7 @@ TikTok's pages use "conversions", "results" and "campaign results" for the count
 
 ### Step 1. What TikTok states about thresholds and edits
 
-Section 6.1 is the full table. In short `[M]`: about 50 conversions in 7 days is the figure for judging and for passing in general conversion campaigns (F5, F7, F8, F9, F10, F11) and for CBO installs (F13, F14); 20 is the CBO deeper-funnel figure and the first-week aim for a Search Ads web conversion campaign (F13, F20, F21); about 25 results or 7 days is where volatility starts to fall (F1) and the aim for flights shorter than 7 days (F16); about 40 conversions per TikTok Shop is the LIVE shopping figure (F18). The About Learning Phase page, last updated June 2026, gives only the 25 and 7 days, names no "Learning Limited" status and does not say which edits retrigger learning (F2, F3).
+Section 6.1 is the full table. In short `[M]`: about 50 conversions in 7 days is the figure for judging and for passing in general conversion campaigns (F5, F7, F8, F9, F10, F11); the CBO FAQ expects stable performance after 50 results for Installs (F13, F14); 20 is its deeper-funnel figure and the first-week aim for a Search Ads web conversion campaign (F13, F20, F21); about 25 results or 7 days is where volatility starts to fall (F1) and the aim for flights shorter than 7 days (F16); about 40 conversions per TikTok Shop is the LIVE shopping figure (F18, a page last updated March 2026, F59). The About Learning Phase page, last updated June 2026, gives only the 25 and 7 days, names no "Learning Limited" status and does not say which edits retrigger learning (F2, F3).
 
 Sources: F1, F2, F3, F5, F7–F11, F13, F14, F16, F18, F20, F21.
 
@@ -67,7 +67,7 @@ Sources: F2, F45, F46, F57.
 
 The exact 95% interval for the true mean count, given *n* results, is the Garwood interval: the 0.025 and 0.975 points of two gamma curves `[T]` F54. The script solves the two Poisson-tail equations directly. The usual shortcut, ±*z* ÷ √*n*, gives ±<!--c:wald50-->28%<!--/c--> at <!--c:n50-->50<!--/c--> results; the normal approximation to a Poisson count is reasonable when the expected count is above 10 and good above 20 `[T]` F48, so the shortcut is rough at 10 and acceptable from 20 `[I]`. Example 1 gives the table.
 
-**Count thresholds elsewhere.** Public statistics follow the same logic: the US National Center for Health Statistics used to publish a rate only when it rested on at least 20 events, which corresponds to a relative standard error of about 23% if the count is Poisson `[T]` F50, and CDC WONDER marks rates from fewer than 20 deaths unreliable, with relative standard error 100 × √(1/*D*) `[T]` F49. These are health agencies' rules for their own data. They show only that choosing a minimum event count from the 1 ÷ √*n* curve is ordinary practice, not that TikTok did so.
+**Count thresholds elsewhere.** Public statistics follow the same logic: the US National Center for Health Statistics used to publish a rate only when it rested on at least 20 events, which NCHS puts at a relative standard error of about 23%; for a Poisson count 1 ÷ √20 is 22.4% `[T]` F50, `[I]`, and CDC WONDER marks rates from fewer than 20 deaths unreliable, with relative standard error 100 × √(1/*D*) `[T]` F49. These are health agencies' rules for their own data. They show only that choosing a minimum event count from the 1 ÷ √*n* curve is ordinary practice, not that TikTok did so.
 
 Sources: F46, F48, F49, F50, F54.
 
@@ -87,13 +87,13 @@ Sources: F12, F55.
 
 ### Step 6. A budget and a window turn into an expected count
 
-Over the window, the expected number of results is the spend divided by the cost per result: *λ* = *D* × *T* ÷ *c*. A daily budget of *m* × CPA at a steady cost per result therefore expects *m* × 7 results in 7 days `[I]`. TikTok's pages state budgets as multiples of CPA (F23 to F27) but do not state this arithmetic `[M]`; it is the same arithmetic as in Meta's page. Even when *λ* equals a threshold, the count you get is random, so the chance of reaching the threshold is about even, and it takes an expected count above the threshold to be fairly sure (Example 4). TikTok says cost per action varies during learning (module 01 §2.6, F2), so the real requirement is higher than the arithmetic `[I]`. A low budget cannot reach a threshold: that is arithmetic, not a TikTok statement `[I]`.
+Over the window, the expected number of results is the spend divided by the cost per result: *λ* = *D* × *T* ÷ *c*. A daily budget of *m* × CPA at a steady cost per result therefore expects *m* × 7 results in 7 days `[I]`. TikTok's pages state budgets as multiples of CPA (F23 to F27) but do not state this arithmetic `[I]`; it is the same arithmetic as in Meta's page. Even when *λ* equals a threshold, the count you get is random, so the chance of reaching the threshold is about even, and it takes an expected count above the threshold to be fairly sure (Example 4). TikTok says cost per action varies during learning (module 01 §2.6, F2), so the real requirement is higher than the arithmetic `[I]`. A low budget cannot reach a threshold: that is arithmetic, not a TikTok statement `[I]`.
 
 Sources: F2, F23–F27.
 
 ### Step 7. Why an edit restarts the count: bias against noise
 
-What TikTok states `[M]`: edits during learning may affect whether the ad group passes it (F4); a significant campaign change means waiting for learning before further edits (F6); a sudden large budget increase, or a significant budget change, can send an ad group back into learning (F38, F39); pausing a Value-Based Optimization campaign for over 24 hours sends it back on restart (F40); and under CBO, after each campaign adjustment, wait for another 50 (installs) or 20 (deeper funnel) conversions (F13). TikTok gives no reason and no size at which a budget change counts as significant.
+What TikTok states `[M]`: edits during learning may affect whether the ad group passes it (F4); a significant campaign change means waiting for learning before further edits (F6); a sudden large budget increase, or a significant budget change, can send an ad group back into learning (F38, F39); pausing a Value-Based Optimization campaign for over 24 hours sends it back on restart (F40); and under CBO, after each campaign adjustment, wait for another 50 (installs) or 20 (deeper funnel) conversions (F13), while the CBO page says to wait at least three days or at least 50 conversions (F15). TikTok gives no reason and no size at which a budget change counts as significant.
 
 The statistical reading, `[I]`: the error of an estimate of a rate is variance plus bias squared `[T]` F56. New data alone are unbiased but noisy; pooling old and new data is steadier but biased towards the old rate if the edit changed the true rate. For a small change pooling wins; for a large one the new data alone win (Example 6). That is consistent with restarting the count for a significant edit and not for an insignificant one, and with TikTok's wording "significant". It is not TikTok's stated reason, and whether TikTok's models discard or down-weight the earlier events is not stated.
 
@@ -118,7 +118,7 @@ Input: a count *n* of results, one row per threshold TikTok's pages use, and <!-
 | 100 | (comparison only) | 10.0% | 81.4 to 121.6 | −19% to +22% |
 <!--/table-->
 
-**Reading.** <!--c:sent_order-->The relative spread falls at every step up the ladder, from 31.6% at 10 results to 14.1% at 50; the 95% interval relative to the count narrows from −52% to +84% at 10 results to −26% to +32% at 50.<!--/c--> At <!--c:n50-->50<!--/c--> results the true mean could plausibly be anywhere from <!--c:gl50-->37.1<!--/c--> to <!--c:gh50-->65.9<!--/c-->; at <!--c:n40-->40<!--/c--> it is <!--c:gl40-->28.6<!--/c--> to <!--c:gh40-->54.5<!--/c-->, so the ranges for 40 and 50 overlap almost entirely. <!--c:sent_flat-->Doubling the count from 25 to 50 results cuts the relative spread by a factor of 1.41, from 20.0% to 14.1%; to halve it again would take 100 results.<!--/c--> The figures for 10 and 20 match the ones the NCHS prints for those counts (F50), which the script's `--selftest` checks. `[I]`
+**Reading.** <!--c:sent_order-->The relative spread falls at every step up the ladder, from 31.6% at 10 results to 14.1% at 50; the 95% interval relative to the count narrows from −52% to +84% at 10 results to −26% to +32% at 50.<!--/c--> At <!--c:n50-->50<!--/c--> results the true mean could plausibly be anywhere from <!--c:gl50-->37.1<!--/c--> to <!--c:gh50-->65.9<!--/c-->; at <!--c:n40-->40<!--/c--> it is <!--c:gl40-->28.6<!--/c--> to <!--c:gh40-->54.5<!--/c-->, so the two ranges overlap: <!--c:sent_overlap-->The intervals for 40 and 50 results overlap from 37.1 to 54.5, which is 67% of the width of the first and 60% of the second: more than half of each, not all of either.<!--/c--> <!--c:sent_flat-->Doubling the count from 25 to 50 results cuts the relative spread by a factor of 1.41, from 20.0% to 14.1%; to halve it again would take 100 results.<!--/c--> The figures for 10 and 20 match the ones the NCHS prints for those counts (F50), which the script's `--selftest` checks. `[I]`
 
 ### Example 2. A conversion rate at each count
 
@@ -191,7 +191,7 @@ Inputs from TikTok's pages: Max Results, a daily budget of 10 times the average 
 <!--table:tiktokx-->
 | TikTok's multiple | Read as | Expected results | Chance of at least 20 | Chance of at least 25 | Chance of at least 40 | Chance of at least 50 |
 |---|---|---|---|---|---|---|
-| Max Results daily budget, 10 × average daily CPA of the last 7 days | daily, so over 7 days | 70 | >99% | >99% | >99% | 99% |
+| Max Results daily budget, 10 × average daily CPA of the last 7 days (the bidding-and-budget page also gives 10 × target CPA as the budget to reach 50) | daily, so over 7 days | 70 | >99% | >99% | >99% | 99% |
 | LIVE shopping: whole campaign budget 40 × historical average CPA | whole campaign budget | 40 | >99% | >99% | 52% | 7% |
 | Deep conversion minimum budget, 10 × CPA | total | 10 | <1% | <1% | <1% | <1% |
 | Install minimum budget, 20 × CPA | total | 20 | 53% | 16% | <1% | <1% |
@@ -223,17 +223,17 @@ Inputs (illustrative): before an edit, <!--c:pool_n1-->2,000<!--/c--> trials at 
 
 ### Example 7. How long does "another 50" take?
 
-Under CBO, TikTok says to wait for another 50 (installs) or 20 (deeper funnel) conversions after each campaign adjustment (F13) `[M]`. Input (illustrative): results arrive at a steady rate per day. The wait for the *n*th result of a Poisson process has mean *n* ÷ rate and standard deviation √*n* ÷ rate `[T]` F45, `[I]`.
+Under CBO, the CBO FAQ page says to wait for another 50 (installs) or 20 (deeper funnel) conversions after each campaign adjustment (F13), while the CBO page says to wait at least three days or at least 50 conversions before new adjustments (F15); the two pages word it differently `[M]`. Input (illustrative): results arrive at a steady rate per day. The wait for the *n*th result of a Poisson process has mean *n* ÷ rate and standard deviation √*n* ÷ rate `[T]` F45, `[I]`.
 
 <!--table:wait-->
-| Results per day | Wait for another 20 (mean, SD) | Wait for another 50 (mean, SD) | Results in the two days between adjustments |
+| Results per day | Wait for another 20 (mean, SD) | Wait for another 50 (mean, SD) | Results in the three days the CBO page allows |
 |---|---|---|---|
-| 2 | 10.0 days (SD 2.2) | 25.0 days (SD 3.5) | 4 |
-| 5 | 4.0 days (SD 0.9) | 10.0 days (SD 1.4) | 10 |
-| 10 | 2.0 days (SD 0.4) | 5.0 days (SD 0.7) | 20 |
+| 2 | 10.0 days (SD 2.2) | 25.0 days (SD 3.5) | 6 |
+| 5 | 4.0 days (SD 0.9) | 10.0 days (SD 1.4) | 15 |
+| 10 | 2.0 days (SD 0.4) | 5.0 days (SD 0.7) | 30 |
 <!--/table-->
 
-**Reading.** <!--c:sent_wait-->At 5 results a day, waiting for another 50 takes 10 days on average, longer than the 7-day window, and waiting for another 20 takes 4, shorter than it.<!--/c--> <!--c:sent_gap-->The two-day minimum between adjustments holds 10 results at 5 a day, fewer than 20; it holds 20 only at 10 a day.<!--/c--> So at modest volumes the page's "wait for another 50" is longer than the two-day spacing the About Budget page allows, and the two rules do not describe the same pace `[I]`.
+**Reading.** <!--c:sent_wait-->At 5 results a day, waiting for another 50 takes 10 days on average, longer than the 7-day window, and waiting for another 20 takes 4, shorter than it.<!--/c--> <!--c:sent_gap-->The CBO page's alternative of at least 3 days holds 15 results at 5 a day, fewer than 20 and fewer than 50; it holds 20 only from 6.7 a day and 50 only from 16.7 a day.<!--/c--> So at modest volumes, the three days the CBO page allows are too few to collect another 20 or 50 results, so a wait counted in days and a wait counted in results are not the same pace; which one a campaign follows is not stated `[I]`.
 
 ## 6. What TikTok states, what is standard statistics, and what is not stated
 
@@ -242,16 +242,16 @@ Under CBO, TikTok says to wait for another 50 (installs) or 20 (deeper funnel) c
 | Figure | What it counts, and where | Source |
 |---|---|---|
 | About 50 conversions in 7 days | Auction ads: "give ads a full 7 days to reach 50 conversions" before judging underperformance (Troubleshooting page, August 2026); the main sign an app Value-Based Optimization ad group has passed learning; a Smart Performance Campaign needs 50 to pass without adjustments; a Smart+ App campaign runs at least 7 days to pass, "up to 50 conversion events"; fewer than 50 per ad group per week "misses the Learning Phase requirement" (Automotive best practices); scaling a conversion campaign can start at 50 or more in a week; CPA becomes steadier after about 50 | `[M]` F5, F7, F8, F9, F10, F11, F12 |
-| 50 installs or 20 deeper-funnel results | A newly launched CBO campaign (learning is defined at campaign level); wait for another 50 or 20 after each campaign adjustment (CBO page, last updated February 2025) | `[M]` F13, F14, F15 |
+| 50 installs or 20 deeper-funnel results | CBO FAQ page (last updated February 2025): learning is defined at campaign level; a newly launched CBO campaign should expect stable performance after 50 campaign results for Installs and 20 for deeper-funnel objectives, and advertisers should wait for another 50 or 20 conversions after each campaign adjustment. The CBO page says instead to wait at least three days or at least 50 conversions before new adjustments | `[M]` F13, F14, F15 |
 | Over 20 conversions in the first week | A Search Ads web conversion campaign's learning phase | `[M]` F20, F21 |
 | About 25 campaign results or 7 days | When volatility usually starts to decline (Learning Phase page, June 2026) | `[M]` F1, F2 |
 | 25 conversions | Aim for it "as fast as possible" in campaigns running less than 7 days (promotion campaign settings page, October 2026) | `[M]` F16, F17 |
-| About 40 conversions per TikTok Shop | LIVE shopping ads: "to exit the learning phase"; the same page recommends an entire campaign budget of 40 times the historical average CPA | `[M]` F18, F19 |
-| 10 conversions | "Enough budget to pass the Learning Phase and get 10 conversions" (one page, on bidding and budget) | `[M]` F22 |
+| About 40 conversions per TikTok Shop | LIVE shopping ads: "to exit the learning phase"; the same page recommends an entire campaign budget of 40 times the historical average CPA. The page was last updated March 2026 and says GMV Max is now the only supported TikTok Shop Ads campaign type, so it may be superseded | `[M]` F18, F19, F59 |
+| 10 conversions | Stated as a conversion count once: "enough budget to pass the Learning Phase and get 10 conversions"; the same page gives the budget to reach 50 conversions as 10 times the target CPA (a daily budget) | `[M]` F22, F58 |
 
 **Where does 40 come from?** From the LIVE shopping budget page only, and it is a per-TikTok-Shop count for LIVE shopping ads (F18, F19). It is not a general rule and it is not the 40% budget step, which is a different thing: the About Budget page allows a budget increase of up to 40% per adjustment during learning (F28).
 
-**Is 50 official or practitioner-only?** Official. Seven TikTok Help Center pages state it for different contexts (F5, F7–F12). An earlier version of module 04 called 50 practitioner-only and gave the official figures as 25 to 40; that was wrong. No TikTok page we read says 50 is the one rule for every campaign type, and none names a "Learning Limited" status: the About Learning Phase page, read 2026-12-18, does not, and the label is found only on practitioner pages (F3).
+**Is 50 official or practitioner-only?** Official. Seven TikTok Help Center pages state it for different contexts (F5, F7–F12). An earlier version of module 04 called 50 practitioner-only and gave the official figures as 25 to 40; that was wrong. No TikTok page we read says 50 is the one rule for every campaign type, and none of the pages we read names a "Learning Limited" status: the About Learning Phase page (ads.tiktok.com/resources/help/article/learning-phase, June 2026; its FAQ address, `learning-phase-faq`, returned the same text) does not, and among the pages read the label is found only on practitioner pages (F3). That is our reading of the pages read, not a statement about all TikTok pages `[I]`.
 
 **The budget-step figures, as the pages give them** `[M]`:
 
@@ -317,8 +317,8 @@ Only where a source supports the action; the statistical reading is marked `[I]`
 
 TikTok pages read for this card on 2026-12-18: About Learning Phase (and its FAQ address, which returned the same page), About Budget, Budget best practices, About campaign budget optimization, the LIVE shopping ads budget page, the promotion campaign settings page, the troubleshooting page for auction ad delivery and the best practices for bidding strategies page. The other TikTok facts were read between 2026-12-04 and 2026-12-17. Textbook facts F45–F57 keep the ids they have in Meta's maths page (`m04-…`) and were read for that page.
 
-Not read: TikTok developer pages (a plain fetch returns only a title; no browser was used for this card).
+Not read: other TikTok pages beyond those listed and the facts already in the library; TikTok developer pages (a plain fetch returns only a title; no browser was used for this card).
 
 Look up a fact number in `tiktok/research/source-maps/maths-learning-phase-stats.json`.
 
-Sources: F1–F57
+Sources: F1–F59

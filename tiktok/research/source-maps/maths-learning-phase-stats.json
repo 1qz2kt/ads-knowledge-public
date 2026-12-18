@@ -340,5 +340,17 @@
   "url": "https://bookdown.org/roback/bookdown-BeyondMLR/ch-poissonreg.html",
   "tier": "T",
   "src": "reference"
+ },
+ "F58": {
+  "fid": "t07-20261218-008",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-budget-solutions-drive-tiktok-auction-ad-performance?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F59": {
+  "fid": "t07-20261218-009",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-setting-a-live-shopping-ads-budget?lang=en",
+  "tier": "M",
+  "src": "official"
  }
 }

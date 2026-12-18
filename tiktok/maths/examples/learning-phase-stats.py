@@ -33,7 +33,7 @@ MAXRES_DAILY_X = 10        # Max Results: daily budget 10 times the average dail
 LIVE_BUDGET_X = 40         # LIVE shopping: whole campaign budget 40 times the historical average CPA
 DEEP_MIN_X, INSTALL_MIN_X, SHALLOW_MIN_X = 10, 20, 50   # Budget best practices: minimum budget as multiples of current CPA
 CBO_WAIT = (50, 20)        # CBO FAQ: wait for another 50 (installs) or 20 (deeper funnel) after each campaign adjustment
-TWO_DAYS = 2               # About Budget: no adjustments more often than every two days
+CBO_DAYS = 3               # CBO page: wait at least three days or at least 50 conversions before new adjustments
 # ---- conventions ---------------------------------------------------------------------------------------------------
 CONF = 0.95
 # ---- illustrative inputs (round numbers, not benchmarks) -----------------------------------------------------------
@@ -241,6 +241,13 @@ def compute():
     V["sent_flat"] = (f"Doubling the count from {THRESHOLDS[2]} to {THRESHOLDS[4]} results cuts the relative spread by a factor of "
                       f"{ratio_25_50:.2f}, from {pct(rse[25])} to {pct(rse[50])}; to halve it again would take {V['quad25']} results.")
     assert 2 * THRESHOLDS[2] == THRESHOLDS[4]
+    ov_lo, ov_hi = max(gi[40][0], gi[50][0]), min(gi[40][1], gi[50][1])
+    ov = ov_hi - ov_lo
+    assert ov > 0
+    sh40, sh50 = ov / (gi[40][1] - gi[40][0]), ov / (gi[50][1] - gi[50][0])
+    assert 0.5 < sh50 < sh40 < 0.75
+    V["sent_overlap"] = (f"The intervals for {THRESHOLDS[3]} and {THRESHOLDS[4]} results overlap from {num(ov_lo)} to {num(ov_hi)}, "
+                         f"which is {pct(sh40, 0)} of the width of the first and {pct(sh50, 0)} of the second: more than half of each, not all of either.")
     V["wald50"] = pct(z / math.sqrt(50), 0)
 
     # ---- Example 2: a rate at each count ----
@@ -339,7 +346,7 @@ def compute():
     # TikTok's own multiples read as expected counts
     rows3 = []
     mult_rows = [
-        ("Max Results daily budget, 10 × average daily CPA of the last 7 days", MAXRES_DAILY_X * DAYS, "daily, so over 7 days"),
+        ("Max Results daily budget, 10 × average daily CPA of the last 7 days (the bidding-and-budget page also gives 10 × target CPA as the budget to reach 50)", MAXRES_DAILY_X * DAYS, "daily, so over 7 days"),
         ("LIVE shopping: whole campaign budget 40 × historical average CPA", LIVE_BUDGET_X, "whole campaign budget"),
         ("Deep conversion minimum budget, 10 × CPA", DEEP_MIN_X, "total"),
         ("Install minimum budget, 20 × CPA", INSTALL_MIN_X, "total"),
@@ -376,19 +383,20 @@ def compute():
     # ---- Example 5: waiting for another N results after an edit (CBO) ----
     rows = []
     for r in WAIT_RATES:
-        rows.append([r] + [f"{n / r:.1f} days (SD {math.sqrt(n) / r:.1f})" for n in CBO_WAIT[::-1]] + [r * TWO_DAYS])
+        rows.append([r] + [f"{n / r:.1f} days (SD {math.sqrt(n) / r:.1f})" for n in CBO_WAIT[::-1]] + [r * CBO_DAYS])
     T["wait"] = table(["Results per day", "Wait for another 20 (mean, SD)", "Wait for another 50 (mean, SD)",
-                       "Results in the two days between adjustments"], rows)
+                       "Results in the three days the CBO page allows"], rows)
     V["wait5_50"] = f"{CBO_WAIT[0] / WAIT_RATES[1]:.0f}"
     V["wait5_20"] = f"{CBO_WAIT[1] / WAIT_RATES[1]:.0f}"
     V["rate5"] = str(WAIT_RATES[1])
-    V["gap_rate"] = f"{CBO_WAIT[1] / TWO_DAYS:.0f}"
     assert CBO_WAIT[0] / WAIT_RATES[1] > DAYS > CBO_WAIT[1] / WAIT_RATES[1]
     V["sent_wait"] = (f"At {WAIT_RATES[1]} results a day, waiting for another {CBO_WAIT[0]} takes {CBO_WAIT[0] / WAIT_RATES[1]:.0f} days on average, "
                       f"longer than the {DAYS}-day window, and waiting for another {CBO_WAIT[1]} takes {CBO_WAIT[1] / WAIT_RATES[1]:.0f}, shorter than it.")
-    assert WAIT_RATES[1] * TWO_DAYS < CBO_WAIT[1]
-    V["sent_gap"] = (f"The two-day minimum between adjustments holds {WAIT_RATES[1] * TWO_DAYS} results at {WAIT_RATES[1]} a day, fewer than "
-                     f"{CBO_WAIT[1]}; it holds {CBO_WAIT[1]} only at {CBO_WAIT[1] / TWO_DAYS:.0f} a day.")
+    r5 = WAIT_RATES[1]
+    assert r5 * CBO_DAYS < CBO_WAIT[1] < CBO_WAIT[0]
+    V["sent_gap"] = (f"The CBO page's alternative of at least {CBO_DAYS} days holds {r5 * CBO_DAYS} results at {r5} a day, fewer than "
+                     f"{CBO_WAIT[1]} and fewer than {CBO_WAIT[0]}; it holds {CBO_WAIT[1]} only from {CBO_WAIT[1] / CBO_DAYS:.1f} a day "
+                     f"and {CBO_WAIT[0]} only from {CBO_WAIT[0] / CBO_DAYS:.1f} a day.")
 
     # ---- Example 6: restart or pool ----
     rows, tot = [], {}

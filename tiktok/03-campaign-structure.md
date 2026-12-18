@@ -689,7 +689,7 @@ Sources: F673, F739, F741, F742, F743, F744, F748, F749, F750, F751, F754, F755
 
 Worked example [I]: at 20 conversions in 7 days the campaign needs about 3 conversions a day (20 / 7 = 2.9). With a 10 USD target CPA, that is at least 30 USD a day spent on the campaign.
 
-Sources: F456, F699, F700, F701, F745, F746, F747, F756, F757, F756, F992
+Sources: F456, F699, F700, F701, F745, F746, F747, F756, F757, F992
 
 #### Budget and bid
 TikTok recommends a budget 20 times higher than your bid [M]. Worked example [I]: bid of 0.50 USD per click gives a recommended budget of 10 USD (0.50 x 20). Ad group budget options depend on the budget strategy chosen at campaign level [M]. Before spending, the Search Ads Campaign Keywords Planner shows search volume, competition and performance prediction [M]. The Search Volume Estimator also counts potential volume from automated keywords once creatives are set [M].
