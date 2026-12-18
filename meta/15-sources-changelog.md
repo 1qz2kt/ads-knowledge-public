@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-01 (section 7 added 2026-12-05) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (task-index freshness row in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 ## 1. How this knowledge base was sourced
 
@@ -462,6 +462,15 @@ Sixty-two Meta developer documentation pages (for example the affiliate partners
 |---|---|---|---|
 | 2026-12-16 | 5, items 205 and 208 | Conversion Lift duration not known; the GeoLift method and repository could not be read | Meta's set-up page recommends a minimum length, so only a required or maximum one is open; GeoLift is read from its public repository, renamed GeoLift-Legacy ([10 §2.8](10-measurement.md#28-geo-tests)) |
 | 2026-12-18 | Modules 21 and 26, section 2 | Seven sub-sections of module 21 (2.6, 2.8 to 2.13) and ten of module 26 (2.2 to 2.4, 2.6 to 2.12) each had two headings with the same number | Renumbering only, no text changed: the second headings are now 2.14 to 2.20 in module 21 and 2.15 to 2.24 in module 26; the one link that used a second heading's number, in the task index, was updated |
+
+### 2026-12-18: task-index freshness
+
+Internal check of the [task index](task-index.md) against the modules and pages merged since it was written. All 75 entries were checked: every link and section anchor resolves (including the renumbered sub-sections of modules 21 and 26), and the settings and limits rows the entries name exist in the sections they link to. No entry needed a corrected answer. No research fact was added.
+
+| Date | Where | Earlier statement | Now |
+|---|---|---|---|
+| 2026-12-18 | Task index, entries 27, 28 and 32 | No pointer to the settings rows filled by M-02 | Settings rows added: Advantage+ creative enhancements, Placements (default Advantage+ placements) and Product data |
+| 2026-12-18 | Task index, entry 15 | Link label "Chats from traffic goals" | Label matches the heading, "Click to message from traffic goals" |
 
 ### 2026-12-18: settings reference gaps (M-02 part 2)
 
