@@ -1474,7 +1474,7 @@ Sources: F71, F295, F575, F705–F1106
 | Currency code standard, as one TikTok page writes it | ISO 4127 | Currency code fields in TikTok parameters. The page text reads "must be an ISO 4127 code"; this looks like a typo for ISO 4217 (next row) | 2026-12-05 | F1146 |
 | Currency code standard for currency parameter, ISO 4217 | ISO 4217 | Currency code fields in TikTok parameters and catalog price fields; the standard is ISO 4217 | 2026-12-05 | F1147, F1148 |
 | Custom event name length, maximum | 50 characters | Custom events | 2026-12-05 | F1149 |
-| Custom events before Events Manager table paginates | 100 events | Events Manager Events table and Overview tab; paginates above this count | 2026-12-05 | F1150, F1151 |
+| Custom events before Events Manager table paginates | 100 events | Events Manager Events table and Overview tab; paginates above this count | 2026-12-05 | F1150, F1970 |
 | Custom metric description length, maximum | 180 characters | Custom metrics in TikTok Ads reporting; description is optional | 2026-12-05 | F1152 |
 | Custom metric name length, maximum | 45 characters | Custom metrics in TikTok Ads reporting; name is required | 2026-12-05 | F1153 |
 | Data postback time before recommendations are most effective | 48 hours | Auto Events Setup (needs Enhanced Data Postback) and Assisted Events | 2026-12-05 | F1154, F1155 |
@@ -1703,7 +1703,7 @@ Sources: F1107–F1329
 | Creative upload window before each Key LIVE event day | 7 days | Key LIVE benefits | 2026-12-05 | F1372 |
 | Custom label field length, maximum | 500 characters | Travel flight custom_label fields and streaming catalog custom labels | 2026-12-05 | F1373, F1374 |
 | Custom number field allowed range | 0 to 4294967295 | Automotive custom number fields; whole numbers only | 2026-12-05 | F1375 |
-| Custom promotion day schedules per GMV Max campaign, maximum | 50 schedules | custom_schedule_list in the create and update requests | 2026-12-18 | F1960, F1961 |
+| Custom promotion day schedules per GMV Max campaign, maximum | 50 schedules | custom_schedule_list in the GMV Max update request | 2026-12-18 | F1961 |
 | Customized posts added per update request, maximum | 200 additional posts | custom_anchor_video_list in /campaign/gmv_max/update/, sent as the full list including the original posts | 2026-12-18 | F1968, F1969 |
 | Customized posts per Product GMV Max campaign, maximum | 2,000 posts | custom_anchor_video_list: the update request max size, added in steps of at most 200 per request; the field is to be deprecated by January 15th, 2027 | 2026-12-18 | F1968, F1969 |
 | Customized videos in campaign-level custom list, maximum | 200 videos | Product GMV Max campaign-level customized posts at creation, only until 15 January 2027; one campaign can later hold more (see the customized posts per campaign row) | 2026-12-18 | F1376, F1968 |
@@ -1715,7 +1715,7 @@ Sources: F1107–F1329
 | Flight internal label length, maximum | 100 characters | Travel flight internal labels, each label | 2026-12-05 | F1381 |
 | Fulfillment appeal video length, minimum | 10 seconds | Fulfillment appeals: unboxing video (consistency) or stock video (proof of product) | 2026-12-05 | F1382, F1383 |
 | GMV Max end time, latest | 2038-01-01 00:00:00 | schedule_end_time in the create request; it cannot be later | 2026-12-18 | F1967 |
-| GMV Max ROI target decimal places, maximum | 1 decimal place | roas_bid in the create and update requests (examples 3.2 and 3) | 2026-12-18 | F1965 |
+| GMV Max ROI target decimal places, maximum | 1 decimal place | roas_bid in the create and update requests (examples 3.2 and 3) | 2026-12-18 | F1965, F1970 |
 | GMV Max start time, earliest | 12 hours before the current time | schedule_start_time in the create request, format YYYY-MM-DD HH:MM:SS (UTC+0) | 2026-12-18 | F1966 |
 | GMV Max start time, latest | 2028-01-01 00:00:00 | schedule_start_time in the create request; it cannot be later | 2026-12-18 | F1966 |
 | Google Product Category levels, recommended | 2 to 3 levels | Catalog product classification | 2026-12-05 | F1384 |
