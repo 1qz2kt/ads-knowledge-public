@@ -1,6 +1,6 @@
 # 14 — Glossary (TikTok)
 
-Verified on: 2026-12-05 (compiled from the verified modules' "Key terms" lists) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-05 (compiled from the verified modules' "Key terms" lists) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (bid protection, ROI and ROI protection entries, T-09)
 
 Every term defined in the TikTok modules, A to Z, compiled from each module's "Key terms" list on 2026-12-05. The definition shown first comes from the earliest module that defines the term; other modules' wording follows when it adds something. Tags: [M] platform pages, [P] practitioners, [S] creator videos, [A] AI advisor, [I] our explanation.
 
@@ -201,7 +201,7 @@ Used in: [21 — Traffic and engagement](21-traffic-engagement.md)
 
 <a id="bid-protection"></a>
 ### bid protection
-The Smart+ incentive that gives you ad credit if the first three days cost more per result than your target by a set margin. [I] *(from [04](04-bidding-budget.md))*
+The Smart+ incentive that gives you ad credit when results cost more than your target by a set margin (actual spend above 1.2 times the target spend). The pages differ on the period: the first three days on the Incentive offer page, the whole campaign duration on the general page. [M] *(from [04](04-bidding-budget.md))*
 Used in: [04 — Bidding and budget](04-bidding-budget.md)
 
 <a id="bid-strategy"></a>
@@ -1205,13 +1205,14 @@ Used in: [00 — Foundations](00-foundations.md), [04 — Bidding and budget](04
 
 <a id="roi"></a>
 ### ROI
-How much sales for each unit of ad cost. In GMV Max, GMV divided by ad cost; an ROI of 5 means US$5 of sales per US$1 spent. [M] *(from [07](07-catalog-commerce.md))*
+How much sales for each unit of ad cost. In GMV Max, gross revenue (paid and organic orders, customer payment minus sales taxes plus platform price discounts) divided by ad cost; an ROI of 5 means US$5 of sales per US$1 spent. [M] *(from [07](07-catalog-commerce.md))*
 Used in: [07 — Catalog and commerce](07-catalog-commerce.md)
 
 <a id="roi-protection"></a>
 ### ROI protection
 Ad credit given back when a GMV Max campaign's ROI (gross revenue divided by ad cost) falls well below the daily target. [M] *(from [03](03-campaign-structure.md))*
 - In [04](04-bidding-budget.md): compensation in GMV Max Growth autopilot when an eligible 7-day cycle ends below the protection threshold. [M]
+- Daily form (ROI protection page, December 2026): credit is cost minus gross revenue divided by (daily ROI target times 0.9) on a day when ROI is below 90% of the target. [M]
 Used in: [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
 
 <a id="role"></a>

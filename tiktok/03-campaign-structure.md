@@ -1,6 +1,6 @@
 # 03 — Campaign structure
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (9 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (ROI protection definition and example, converting a campaign to Smart+, T-09); earlier: 2026-12-05 (9 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This is the module where you turn "what do I want?" into a campaign you can actually build. It comes after the modules on how delivery works and on signals, and it feeds the modules on bidding, audiences, creative, catalog and commerce, leads and apps, which each go deeper on one part of the setup.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -452,6 +452,12 @@ Worked example of the 30% rule [I]: Max Delivery budget 100 USD. Day 1 raise to 
 Starting budgets stated by the pages: at least 10 times average order value (AOV) per day for Max Delivery [M]; at least 30 USD daily ad group budget for a first e-commerce web conversion campaign, with APAC advertisers able to try about 20 USD [M]; a minimum budget that supports 10 conversions a day for Smart automotive ads [M]. Worked example [I]: AOV 25 USD gives a Max Delivery start of 250 USD a day. The pages say that the Recommendations tool offers performance-based suggestions for accounts, campaigns, ad groups and ads [M].
 
 Sources: F348, F429, F430, F431, F432, F434, F435, F438, F439, F440, F441, F442, F443, F444, F455, F416, F417, F418, F419, F420, F421, F532, F542, F584, F596, F597, F601
+
+#### TikTok's own ROI protection example (checked 2026-12-18)
+
+The ROI protection page (last updated December 2026) works one example: a campaign runs from 10 a.m. to 12 p.m. with an ROI target of 10, gross revenue 200 and cost 10 in the first hour, and a target of 5, gross revenue 100 and cost 50 in the second. The daily ROI target is total gross revenue divided by the sum of each period's gross revenue over its target, which gives 7.5, and the credit is 60 minus 300 divided by 6.75, which is 15.56 [M]. The credit leaves the day's cost at the level that would have given 90% of the daily target [I]. Creative boost budgets and LIVE viewer boost budgets are not covered [M]. The recomputation is in [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md).
+
+Sources: F994, F993, F997
 
 ### 2.5 Automatic creatives and Automate Creative
 
@@ -923,9 +929,9 @@ Sources: F882, F858, F864, F865, F884, F844, F848, F964, F836
 
 Worked example [I]: if a product spends 200.00 per day under Target ROI, the suggested Max Delivery budget range is 200.00 to 1,000.00 per day; setting 1,500.00 (7.5 times) goes beyond the range the page warns about.
 
-Campaigns whose products or LIVE rooms use Max Delivery are listed as ineligible for ROI protection [M]. The pages found do not define ROI protection further.
+Campaigns whose products or LIVE rooms use Max Delivery are listed as ineligible for ROI protection [M]. The ROI protection page (December 2026) states the formula and a worked example; see the sub-section at the end of this section.
 
-Sources: F851, F852, F853, F854, F855, F856, F847
+Sources: F851, F852, F853, F854, F855, F856, F847, F847, F993
 
 #### Campaign Health labels
 
@@ -1168,12 +1174,12 @@ Sources: F703
 - Two traffic CPM figures from the same study ($0.98 and $0.32) are not reconciled; the study's CPC figure for video views is unclear.
 - No page found says which campaign types use dynamic daily budget, or where the setting appears in Ads Manager.
 - No compensation formula was found for Safe Budget Increase or for cost-per-result bid protection outside lead generation, and it is not stated whether the lead generation formula applies to them.
-- A platform page shows a worked example where billing ratio is actual spend divided by bid times conversions ($500/($10*25) = 2), and ad credit applies when it is above 1.2 [M] ([source](https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en)). The ROI protection formula text is still ambiguous; the reading in 2.4 is an interpretation.
+- A platform page shows a worked example where billing ratio is actual spend divided by bid times conversions ($500/($10*25) = 2), and ad credit applies when it is above 1.2 [M] ([source](https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en)). The ROI protection page (December 2026) writes the formula as total cost minus total gross revenue divided by (daily ROI target times 0.9) and works it with figures; the example recomputed as the reading in 2.4 gives 15.56 [M] [I]. (Sources: F994)
 - Not stated: whether the 90% budget condition for automatic increases is rechecked after each step; how the Promotion day reductions (10%, 20%, 30%) combine with the "lower of recent average or entered ROI" rule.
 - The general bid protection page (whole campaign duration) and the lead generation page (at least 3 full days) word the protection window differently.
 - Several features are "not yet available to every advertiser" as of December 2026 (goal-based increase, Safe Budget Increase, lead bid protection, Stabilized CPA Delivery, Generate with AI, multi-link ads, info card, Approving Creatives from TikTok); no page found lists eligible accounts.
 - Ad limit per ad group: 30 unique ads (Smart+ asset groups page) versus 50 ads (copy ad page); the pages do not reconcile this.
-- No page found describes copying a whole campaign, or converting an existing campaign to Smart+.
+- Converting an existing campaign to Smart+ is described by the page on duplicating into Smart+ (October 2026): a Sales or app campaign is upgraded by default with its settings kept, lead generation gets a choice, and it is limited to select customers; the page does not say whether the original campaign changes [M]. (Sources: F995, F996)
 - The Search Ads market lists are not reproduced; exact countries must be checked in Ads Manager. Platform pages state that negative keywords can stop ads showing for irrelevant or brand-harmful search terms [M] ([source](https://ads.tiktok.com/resources/help/article/about-automatic-search-placement?lang=en)), and that keyword match types set how closely a keyword must match a search query, with three types: broad, phrase and exact [M] ([source](https://ads.tiktok.com/resources/help/article/about-keyword-match-types-in-tiktok-ads-manager?lang=en)).
 - The placement page itself (placement fixed after ad group creation) was seen only through an agency blog.
 - No platform page found gives a complete grid of objectives against conversion locations and goals; the 2.9 table lists only what single pages state.
@@ -1181,7 +1187,7 @@ Sources: F703
 - The exceptions to the January 2026 Custom Identity rule are not listed in the text found, and the Download Card page still names Custom Identity as an option.
 - No page found explains why 3 events and 100 View Content events are the suggested thresholds.
 - Which advertisers can get the disclaimer feature is not published; it must be requested from the sales representative.
-- GMV Max: "SPU" is not expanded and "ROI protection" is not defined on the pages found. SNS Optimization Mode is available only to selected advertisers in the United States, for newly created Product GMV Max campaigns [M] ([source](https://ads.tiktok.com/resources/help/article/about-sns-optimization-mode-for-gmv-max?lang=en)). Availability of GMV Max Pro, auto-generated videos and offers varies by market and account and is not listed in full.
+- GMV Max: "SPU" is not expanded and "ROI protection" is defined by a formula and example on the ROI protection page (December 2026). (Sources: F993) SNS Optimization Mode is available only to selected advertisers in the United States, for newly created Product GMV Max campaigns [M] ([source](https://ads.tiktok.com/resources/help/article/about-sns-optimization-mode-for-gmv-max?lang=en)). Availability of GMV Max Pro, auto-generated videos and offers varies by market and account and is not listed in full.
 - No page found says how the XPeng case study defined lead quality (68.67%) or what it was compared with.
 - The Metricool study has no publish date in the text found, and its US CPC figure ($6.08 versus $6.35) is internally inconsistent. One advertiser success story on a platform page reports that its Smart+ campaign had 76.83% more conversions, 22.99% lower CPA and 31.6% higher ROAS than its manual campaign [M] ([source](https://ads.tiktok.com/business/vi/inspiration/neonail-tiktok-success-story)); no broader study found compares campaign structures such as Smart+ against manual setup.
 - The post-roll end date (March 31, 2026) comes only from an agency blog and is not confirmed by a platform page found.

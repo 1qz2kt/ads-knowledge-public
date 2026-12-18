@@ -435,6 +435,21 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
 
+### 2026-12-18: GMV Max and Smart+ return figures, protection programmes and dates (T-09)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [07, 2.8](07-catalog-commerce.md) | Gross Revenue (Shop) removes platform product discounts | Customer payment minus sales taxes plus platform price discounts (discounts added back); Seller Center GMV is the customer payment | `t09-20261218-009` |
+| [07, 2.9, 3 and 5](07-catalog-commerce.md); [03, 2.4 and 5](03-campaign-structure.md) | "No help page describes ROI protection"; "ROI protection formula text is still ambiguous"; "not defined on the pages found" | The ROI protection page (December 2026) states the formula, threshold, eligibility, voiding edits and a worked example (daily target 7.5, credit 15.56) | `t09-20261218-001` to `-005` |
+| [07, 2.9 and 2.10](07-catalog-commerce.md); [04, 2.7](04-bidding-budget.md) | ROI, LIVE ROI and attribution described without the reporting-page definitions | ROI = gross revenue divided by cost, paid and organic orders; LIVE ROI = total liveroom GMV divided by ad spend; Product GMV Max attribution examples; refunds not stated | `t09-20261218-007`, `-008`, `-012`, `-013`, `-014`, `-016` |
+| [03, 5](03-campaign-structure.md) | No page describes converting a campaign to Smart+ | The duplicating-into-Smart+ page (October 2026) does: Sales and app upgraded by default, lead gets a choice, select customers, original campaign not said | `t09-20261218-036` |
+| [00, 2.7 and 5](00-foundations.md) | At least 5 conversions per day for Smart+ Bid Protection; day rules left as an open question | 5 (Sales, app installs and retargeting), 2 (lead), 50 active conversions (IAA tROAS); the day rules differ across programmes and no count is stated on the Sales, lead and app pages | `t09-20261218-025` to `-030` |
+| [14 glossary](14-glossary.md) | Bid protection "first three days"; ROI as GMV divided by cost | Period differs by page; ROI uses gross revenue; daily ROI protection added | `t09-20261218-009`, `-032` |
+| [15, 2027 dates](15-sources-changelog.md) | Three developer dates in the library | Re-read in a browser on 2026-12-18: 1 January, 15 January and 28 February 2027 unchanged | `t09-20261218-024` |
+| [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md) | not in the library | New page: inputs, aims, limits and return figures of Product GMV Max, LIVE GMV Max and the Smart+ family; ROI target model on toy auctions; TikTok's ROI protection, Growth autopilot and bid protection examples recomputed; day rules compared | `t09-20261218-001` to `-036` |
+
+TikTok Help Center pages read by web fetch on 2026-12-18: ROI protection for GMV Max, Growth autopilot compensation rules, Product GMV Max reporting, Product GMV Max, GMV Max attribution, LIVE GMV Max, differences between LIVE Shopping Ads and LIVE GMV Max, Maximize Net Sales, gross revenue for TikTok Shop ads, Max delivery best practices, best practices for Product GMV Max, ROI recommendation, Smart+ Bid Protection (general, Sales, lead, app installs), Smart Bid Protection for IAA tROAS, Safe Budget Boost, Upgraded Smart+, Smart+ Web, Smart+ App, duplicating into Smart+. Developer pages read in a browser on 2026-12-18 (docs pages only, no account page, nothing typed): breaking changes and deprecation timeline, Create GMV Max Campaigns.
+
 ### 2026-12-18: bid strategy names, Bid Cap, minimum-ROAS rule and bid-change figures (T-08)
 
 | Where | Earlier statement | Now | Source |

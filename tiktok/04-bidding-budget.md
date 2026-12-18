@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (bid strategy names, Bid Cap, minimum-ROAS rule, Catalog Sales note and bid-change figures, T-08; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; dynamic daily budget, CBO and pace setting added, T-06; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (daily ROI protection, return figure and compensation formulas, T-09; bid strategy names, Bid Cap, minimum-ROAS rule, Catalog Sales note and bid-change figures, T-08; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; dynamic daily budget, CBO and pace setting added, T-06; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** Module 01 explains how an ad wins an auction and gets delivered; this module covers the two numbers you control in that auction, the bid and the budget. It comes after campaign structure (module 03) and before the commerce, measurement and diagnostic modules that depend on those settings.
 **Read first:** [01 — How delivery works](01-system-model.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -37,7 +37,7 @@ Finally, remember that a budget is only a ceiling. If the account is out of mone
 - [**learning phase**](14-glossary.md#learning-phase): the early period when the system has too few results to predict who will convert, so delivery is less stable. [I]
 - [**scaling**](14-glossary.md#scaling): increasing spend while holding cost per result or ROAS. [I]
 - [**bid protection**](14-glossary.md#bid-protection): the Smart+ incentive that gives you ad credit if the first three days cost more per result than your target by a set margin. [I]
-- [**ROI protection**](14-glossary.md#roi-protection): compensation in GMV Max Growth autopilot when an eligible 7-day cycle ends below the protection threshold. [M]
+- [**ROI protection**](14-glossary.md#roi-protection): compensation in GMV Max Growth autopilot when an eligible 7-day cycle ends below the protection threshold; the daily ROI protection of section 2.7 works the same way on a single day. [M]
 - [**CPA**](14-glossary.md#cpa): cost per acquisition, spend divided by the number of results of the type you optimize for. [I]
 - [**ROAS**](14-glossary.md#roas): return on ad spend, the revenue credited to the ads divided by the spend. [I]
 - [**GMV Max**](14-glossary.md#gmv-max): the TikTok Shop campaign type that optimizes for gross merchandise value, the total sales value of orders. [M]
@@ -493,6 +493,16 @@ A similar condition appears for incentive ad credits (credits granted by an offe
 
 Sources: F439, F440, F490–F492
 
+#### Daily ROI protection, what the ROI counts, and recommended ROI and budget (checked 2026-12-18)
+
+**Daily ROI protection** is separate from the 7-day Growth autopilot compensation above. Its page (last updated December 2026) gives the ad credit as total cost minus total gross revenue divided by (daily ROI target times 0.9), for a day on which the ROI is below 90% of the daily target and the campaign has more than 20 daily orders [M]. TikTok's example (targets 10 and 5, revenue 200 and 100, costs 10 and 50) gives a daily target of 7.5 and a credit of 15.56 [M]. Raising the Target ROI by hand, or lowering it more than once, voids the day for Product GMV Max, and more than 2 manual adjustments void it for LIVE GMV Max; pausing, deleting, editing products and Max delivery also exclude the day [M]. Unlike the 7-day formula, the daily one has no Growth Investment term [I].
+
+**What the ROI counts.** ROI is gross revenue divided by cost; gross revenue is the customer payment minus sales taxes plus platform price discounts, and for Product GMV Max it counts paid and organic orders attributed to the campaign [M]. The reporting page does not say how refunds are treated; the Maximize Net Sales goal counts revenue after refunds [M].
+
+**Recommended ROI and budget.** Recommended ROI is historical non-LIVE GMV divided by historical ad cost, and the recommended budget is 2 times historical non-LIVE GMV divided by the ROI target; keep each ROI setting for at least three full days [M]. A lower target therefore gives a higher recommended budget [I]. The recomputations are in [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md).
+
+Sources: F568, F569, F570, F571, F572, F573, F574, F575, F576, F577, F578
+
 ### 2.8 Learning phase and budget changes
 
 #### What the learning phase is
@@ -772,6 +782,14 @@ Sources: F24, F25, F26, F79, F80, F81, F82, F83, F84, F85, F255, F256, F257, F25
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-18: daily ROI protection, what the ROI counts, recommended ROI and budget (T-09)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 04, section 2.7, new sub-section at the end | ROI protection described only for the 7-day Growth autopilot cycle | Daily ROI protection added: formula, eligibility, voiding edits, TikTok's example; the 7-day formula deducts Growth Investment and the daily one does not | F568, F569, F570, F571, F572 |
+| 04, section 2.7, same sub-section | The ROI definition was "the exact definition is on the Shop pages" | ROI is gross revenue divided by cost; gross revenue counts paid and organic orders, adds platform price discounts back and excludes sales taxes; refunds not stated | F573, F574, F575 |
+| 04, key terms | ROI protection defined for the 7-day cycle only | Glossary term also covers the daily programme | F568, F579 |
 
 ### 2026-12-18: bid strategy names, Bid Cap, minimum-ROAS rule and bid-change figures (T-08)
 
