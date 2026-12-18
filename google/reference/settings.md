@@ -51,12 +51,12 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Campaign | [Creative formats](#campaign-creative-formats) | 7 |
 | Campaign | [Keywords and matching](#campaign-keywords-and-matching) | 6 |
 | Campaign | [Campaign automation](#campaign-campaign-automation) | 5 |
-| Campaign | [Merchant Center and feeds](#campaign-merchant-center-and-feeds) | 4 |
+| Campaign | [Merchant Center and feeds](#campaign-merchant-center-and-feeds) | 5 |
 | Campaign | [Reporting, experiments and planners](#campaign-reporting-experiments-and-planners) | 4 |
 | Campaign | [Other](#campaign-other) | 2 |
 | Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 33 |
 | Ad group | [Keywords and matching](#ad-group-keywords-and-matching) | 9 |
-| Ad group | [Shopping and Performance Max](#ad-group-shopping-and-performance-max) | 8 |
+| Ad group | [Shopping and Performance Max](#ad-group-shopping-and-performance-max) | 9 |
 | Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 9 |
 | Ad group | [Ads and assets](#ad-group-ads-and-assets) | 5 |
 | Ad group | [Campaign setup](#ad-group-campaign-setup) | 6 |
@@ -324,7 +324,7 @@ Total: 925 rows.
 | Campaign cost model (CPM or CPC) | Not stated | Cost-per-thousand-impressions; Cost-per-click | Not stated | Per-impression pricing lets you prioritise impressions instead of paying per click. | Not seen on screen | 2026-12-05 | F428 |
 | Channel Prioritization | Not stated | Assign priority tiers; Account-level defaults | Not stated | Sets priority tiers for Google Display Network, or leaves the account-level defaults in place. | Not seen on screen | 2026-12-05 | F429 |
 | Commission rate (percent of booking value) | Bid Settings | — | Not stated | Sets the partner commission rate as a percent of booking value; commissions bidding starts after it is set. | Not seen on screen | 2026-12-05 | F430 |
-| Customer acquisition bidding option | Not stated | Bid higher for new customers; Only bid for new customers | Not stated | Only bid for new customers gives exclusive bidding and must be checked; Bid higher does not limit campaign reach. | Not seen on screen | 2026-12-05 | F431, F432 |
+| Customer acquisition bidding option | Create a Shopping campaign > Budget and bidding optimization page | Bid higher for new customers; Only bid for new customers | Bid equally for new and existing customers | Only bid for new customers gives exclusive bidding and must be checked; Bid higher does not limit campaign reach. | Not seen on screen | 2026-12-18 | F431, F432, F2078 |
 | Daily budget | Budget Panel | Low; Medium; High | Not stated | Sets the average daily budget, which can be changed at any time; Google advises at least 3 times the CPA or cost per conversion. Variants named in the sources: Demand Gen; Performance Max. | Not seen on screen | 2026-12-05 | F433–F438 |
 | Default bid strategy (Loja Integrada Performance Max) | Not stated | Maximize conversion value | Maximize conversion value | Sets the bid strategy that the Loja Integrada campaign setup starts with. | Not seen on screen | 2026-12-05 | F439 |
 | Delivery method | Campaigns tab | — | Not stated | Can be changed for several campaigns at once on the Campaigns tab. | Not seen on screen | 2026-12-05 | F423, F424 |
@@ -488,7 +488,7 @@ Total: 925 rows.
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
 | Bid higher for loyalty program members | Settings tab > Customer retention section | Bid higher for loyalty program members | Not stated | Bids higher for loyalty program members; choose it only if you want to bid higher for loyalty members. | Not seen on screen | 2026-12-05 | F737, F738 |
-| Campaign priority (Shopping) | Not stated | Low; Medium; High | Low | Sets which Shopping campaign wins the auction when bids are equal; a Shopping campaign must exist first. | Not seen on screen | 2026-12-05 | F739–F741 |
+| Campaign priority (Shopping) | Campaigns > Campaigns > select the campaign > Settings tab > Campaign priority section | Low; Medium; High | Low | Sets which Shopping campaign wins the auction when bids are equal; a Shopping campaign must exist first. | Not seen on screen | 2026-12-18 | F739–F741, F2079 |
 | Campaign URL options (Performance Max) | Campaign settings > More settings > Campaign URL options | Account-level tracking template; Campaign-level tracking template | Not stated | Adds tracking information and customizes the landing page URL; Performance Max supports only the account-level or campaign-level tracking template. | Not seen on screen | 2026-12-18 | F2043 |
 | Change text customization settings (Performance Max) | Performance Max campaign settings > Asset Optimization | On; Off | Not stated | Turns text customization on or off; turning it off marks such assets as removed and stops them serving. | Not seen on screen | 2026-12-05 | F742–F744 |
 | Channel (Shopping) | Not stated | Local stores | Online website | Chooses the sales channel for the campaign's products; by default only products sold on the online website are shown. | Not seen on screen | 2026-12-05 | F745–F747 |
@@ -620,6 +620,7 @@ Total: 925 rows.
 |---|---|---|---|---|---|---|---|
 | Data feed | Campaign settings | — | Account-level data feed | Selects a data feed for the campaign; campaigns with a specific feed or feed usage off are not switched when the default changes. Variants named in the sources: Search travel campaigns; campaign. | Not seen on screen | 2026-12-05 | F657, F953–F958 |
 | Hotel groups selection | Choose hotel groups card | All hotels; Specific hotels | All hotels | Selects which hotels the campaign uses: all hotels by default, or specific hotels. | Not seen on screen | 2026-12-05 | F959 |
+| Merchant Center account (Shopping campaign) | New campaign flow, step 4 | Linked Merchant Center accounts | Not stated | Chooses the source of the products to advertise; you can't change the linked Merchant Center account after you've created the campaign. | Not seen on screen | 2026-12-18 | F2077 |
 | Run a hotel feed (Demand Gen) | Hotel feeds card | On | On | Attaches a Hotel Center feed to the campaign; hotel feeds are on by default when a Hotel Center feed account is attached. | Not seen on screen | 2026-12-05 | F960, F961 |
 | Vehicle feeds opt-out (Search campaign) | Settings > Merchant Center section | — | Not stated | Opt-out steps stop a Search campaign from showing vehicle feeds. | Not seen on screen | 2026-12-05 | F962 |
 
@@ -704,6 +705,7 @@ Total: 925 rows.
 | Hotel group | Not stated | All hotels | All hotels | Defines which hotels the campaign targets; the default targets every hotel in the linked Hotel Center account. | Not seen on screen | 2026-12-05 | F1074 |
 | Max. CPC column (listing group bid) | Not stated | Manual bid; Automatic | Not stated | A product in no listing group must be included in one, with a manual bid or Automatic selected in the max. CPC column. | Not seen on screen | 2026-12-05 | F1075 |
 | Product group inventory channel split (Shopping) | Not stated | Local stores | Not stated | Splits inventory by channel so that selecting local stores targets only local offers. | Not seen on screen | 2026-12-05 | F1076 |
+| Product groups (Shopping ad group setup) | Ad group setup, step 9 | — | Not stated | Limits which products enter the campaign; only products that match all the requirements you select are added. | Not seen on screen | 2026-12-18 | F2080 |
 | Products below video ad (product filter) | Not stated | No products; None; specific products | All products from the feed | No products stops products showing in the ad group; None lets all eligible feed products be shown. | Not seen on screen | 2026-12-05 | F1077–F1080 |
 | Shopping Bid Simulator bid | Ad groups page > Default max. CPC column | — | Not stated | A bid chosen in the simulator can be applied to the product group; with Display Select the simulator covers only search traffic. | Not seen on screen | 2026-12-05 | F1081–F1083 |
 
