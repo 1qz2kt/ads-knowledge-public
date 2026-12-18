@@ -456,6 +456,15 @@ Contradictions between modules settled from the library's own facts; where two d
 | [23, section 5](23-creators-branded-content.md) | Two garbled bullets; Quick Effect placement and eligibility "not found" | Bullets rewritten; Quick Effect countries and campaign types completed | `official-805fab-8afc6d`, `official-b60f19-*`, `official-2efddb-*` |
 | [07](07-catalog-commerce.md), [09](09-app.md), [22](22-placements-brand-safety.md), [14](14-glossary.md), [README](README.md) | Near-repeated sentences; two Smart+ glossary entries; README glossary row; sources-line claim | Repeats replaced by pointers; glossary merged; README row and claim corrected | none (wording only) |
 
+### 2026-12-18: settings reference gaps (T-05 part 2)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [Settings reference](reference/settings.md), carriers, OS versions, device models, ISPs | Choice lists not read | The carrier, OS version, device model and ISP choices are returned by the tool endpoints per country or location, not printed as fixed lists; the endpoints, their values and flags are recorded, and the minimum Android (4.0 to 13.0) and iOS (8.0 to 16.4) version values are listed | `t05b-20261218-001` to `-006`, `-028`, `-029` |
+| Settings reference, Upgraded Smart+ campaign, ad group and ad | Rows thin, defaults Not stated | Create-page fields and defaults added, for example CBO default true, targeting mode default AUTOMATIC, comment, share and download toggles default false | `t05b-20261218-016` to `-027`, `-031` to `-055`, `-073` to `-075` |
+| Settings reference, pixel setup | Pixel setup choices not read | Pixel create and update defaults added: first-party cookies and expanded data sharing true, manual advanced matching true, automatic advanced matching false | `t05b-20261218-062` to `-067`, `-072` |
+| Settings reference, inventory filter | Default tier not stated | Still not stated on the Brand Safety Hub pages; the older ad group create page defaults to NO_BRAND_SAFETY (already recorded) | `t05b-20261218-056` to `-061` |
+
 ### 2026-12-18: attribution and modelled conversions (T-11)
 
 | Where | Earlier statement | Now | Source |
