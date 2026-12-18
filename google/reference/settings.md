@@ -33,7 +33,7 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Account | [Account settings](#account-account-settings) | 30 |
 | Account | [Access and linked accounts](#account-access-and-linked-accounts) | 22 |
 | Account | [Ads and assets](#account-ads-and-assets) | 8 |
-| Account | [Brand safety and policy](#account-brand-safety-and-policy) | 8 |
+| Account | [Brand safety and policy](#account-brand-safety-and-policy) | 10 |
 | Account | [Audiences and data](#account-audiences-and-data) | 4 |
 | Account | [Campaign automation](#account-campaign-automation) | 4 |
 | Account | [Keywords and matching](#account-keywords-and-matching) | 3 |
@@ -41,13 +41,13 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Account | [Reporting, experiments and planners](#account-reporting-experiments-and-planners) | 3 |
 | Account | [Other](#account-other) | 8 |
 | Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 58 |
-| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 58 |
-| Campaign | [Campaign setup](#campaign-campaign-setup) | 50 |
+| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 59 |
+| Campaign | [Campaign setup](#campaign-campaign-setup) | 51 |
 | Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 24 |
 | Campaign | [Ads and assets](#campaign-ads-and-assets) | 16 |
 | Campaign | [App, lead and video campaigns](#campaign-app-lead-and-video-campaigns) | 12 |
 | Campaign | [Brand safety and policy](#campaign-brand-safety-and-policy) | 12 |
-| Campaign | [Conversions and goals](#campaign-conversions-and-goals) | 8 |
+| Campaign | [Conversions and goals](#campaign-conversions-and-goals) | 9 |
 | Campaign | [Creative formats](#campaign-creative-formats) | 7 |
 | Campaign | [Keywords and matching](#campaign-keywords-and-matching) | 6 |
 | Campaign | [Campaign automation](#campaign-campaign-automation) | 5 |
@@ -62,7 +62,7 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Ad group | [Campaign setup](#ad-group-campaign-setup) | 6 |
 | Ad group | [Audiences and data](#ad-group-audiences-and-data) | 4 |
 | Ad group | [Other](#ad-group-other) | 2 |
-| Ad | [Ads and assets](#ad-ads-and-assets) | 46 |
+| Ad | [Ads and assets](#ad-ads-and-assets) | 47 |
 | Ad | [Creative formats](#ad-creative-formats) | 20 |
 | Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 11 |
 | Ad | [App, lead and video campaigns](#ad-app-lead-and-video-campaigns) | 5 |
@@ -227,7 +227,9 @@ Total: 925 rows.
 |---|---|---|---|---|---|---|---|
 | Content suitability inventory (YouTube and Display) | Not stated | Maximum inventory | Maximum inventory | Sets how much inventory YouTube and Display ads can use; the default is the maximum. | Not seen on screen | 2026-12-05 | F267 |
 | Exclude content keywords | Account settings > View suitability settings | — | Not stated | Lets you enter content keywords whose content is excluded from where ads can show. | Not seen on screen | 2026-12-05 | F268, F269 |
+| Excluded content (account level, Display) | Admin icon > Account settings > Choose your content exclusions > Excluded content | Sensitive content categories | Not stated | Excludes the selected sensitive content categories from all Display campaigns in the account. | Not seen on screen | 2026-12-18 | F2062 |
 | Excluded content types (live streams; embedded videos) | Not stated | Live streams; Embedded videos | Not stated | Excludes live streams and embedded videos as content types to avoid them. | Not seen on screen | 2026-12-05 | F270 |
+| Excluded types and labels (account level, Display) | Admin icon > Account settings > Choose your content exclusions > Excluded types and labels | Content types; Digital content labels | Not stated | Excludes the selected content types and digital content labels from all Display campaigns in the account. | Not seen on screen | 2026-12-18 | F2063 |
 | Excluded types, labels and sensitive content (Display, account) | Account settings | — | Not stated | Applies chosen content types, labels and sensitive content categories to all Display campaigns in the account. | Not seen on screen | 2026-12-05 | F271, F272 |
 | Inventory type (Video) | Not stated | Moderate inventory; Limited inventory | Moderate inventory | Sets which videos Video ads can run beside; Limited inventory excludes videos with limited clothing in sexual settings or sexually suggestive behavior. | Not seen on screen | 2026-12-05 | F273, F274 |
 | Keyword exclusions (Google Play Store, Search, Search Partner Network) | Account Settings | — | Not stated | Keyword exclusions for these placements are applied in Account Settings; Google Play supports only keyword exclusions. | Not seen on screen | 2026-12-05 | F275, F276 |
@@ -414,6 +416,7 @@ Total: 925 rows.
 | Targeting | Not stated | Automated | Not stated | Google recommends Automated targeting so machine learning can find the greatest reach. | Not seen on screen | 2026-12-05 | F642 |
 | Targeting optimization | Display Network tab > +Targeting | — | Not stated | Sets the Targeting optimization option for Display targeting. | Not seen on screen | 2026-12-05 | F643 |
 | Targeting settings (pay-per-lead) | Campaign settings | — | Not stated | Can be edited at any time in campaign settings. | Not seen on screen | 2026-12-05 | F644 |
+| Targeting signals (Display) | Display campaign setup > Targeting > Add targeting | Audience segments; Keywords | Not stated | Adds optional criteria that guide where ads are served alongside optimized targeting. | Not seen on screen | 2026-12-18 | F2060 |
 | Targeting source (Dynamic Search Ads) | Campaign > Settings > Dynamic Search Ads (under Additional settings) | Use URLs from my page feed only; Use URLs from both Google's index of my website and my page feed | Not stated | Limits dynamic ad targets to URLs in your page feed, or also includes URLs from Google's index of your website. | Not seen on screen | 2026-12-18 | F2026 |
 | Video partners on the Display Network | Networks section of campaign settings | — | Included | Decides whether Google video partners show Video campaign ads; most Video campaigns include them by default. Variants named in the sources: Video. | Not seen on screen | 2026-12-05 | F645–F648 |
 | YouTube TV inventory in YouTube Select lineups | Not stated | — | Included | YouTube TV inventory is included by default in YouTube Select run-of-lineups and content lineups at no extra charge. | Not seen on screen | 2026-12-05 | F649 |
@@ -441,12 +444,13 @@ Total: 925 rows.
 | Campaign objective (Performance Max) | Not stated | Sales; Create a goal without guidance | Not stated | Sets the campaign goal; Sales is recommended as a best practice, and choosing no-goal guidance skips goal guidance. | Not seen on screen | 2026-12-05 | F683–F685 |
 | Campaign objective (Video views) | Not stated | YouTube reach, views and engagements | Not stated | Chosen with the Video views goal and Video campaign type to create a Video views campaign. | Not seen on screen | 2026-12-05 | F686 |
 | Campaign objective (Video) | Not stated | YouTube reach, views, and engagements objective; create a campaign without guidance | Not stated | Chooses the objective for a Video campaign, or builds the campaign without guidance. | Not seen on screen | 2026-12-05 | F687 |
-| Campaign start date | Campaigns > gear icon beside the campaign > Settings > Start and end dates (under Additional settings for an existing campaign) | — | Not stated | Sets the date the campaign begins; leaving the start date as today starts the campaign as soon as the first ads are approved, and the date can be edited only until it passes. | Not seen on screen | 2026-12-18 | F2019 |
+| Campaign start date | Campaigns > gear icon beside the campaign > Settings > Start and end dates (under Additional settings for an existing campaign) | — | Not stated | Sets the date the campaign begins; leaving the start date as today starts the campaign as soon as the first ads are approved, and the date can be edited only until it passes. | Not seen on screen | 2026-12-18 | F2019, F2057 |
 | Campaign status | Campaigns tab | Enabled; Paused; Removed | Not stated | Can be changed for several campaigns at once on the Campaigns tab; paused stays paused and enabled stays enabled when migrated. Variants named in the sources: pay-per-lead; manager account. | Not seen on screen | 2026-12-05 | F423, F688–F693 |
 | Campaign status | Status icon next to the campaign | Enable; Pause; Remove | Not stated | Turns a campaign on, pauses it while keeping settings and history, or removes it; pausing stops ads and further charges. | Not seen on screen | 2026-12-05 | F665, F694–F697 |
 | Campaign type (Hotel) | Not stated | Hotel | Not stated | Chosen after selecting a campaign without a goal's guidance to create a hotel campaign. | Not seen on screen | 2026-12-05 | F698 |
 | Campaign type (Performance Max) | Campaign setup | Performance Max | Not stated | Chooses Performance Max as the campaign type during setup. | Not seen on screen | 2026-12-05 | F699 |
 | Campaign type at setup (Shopping) | Not stated | Performance Max campaign; Shopping campaign | Not stated | Lets you choose between creating a Performance Max campaign and continuing with a Shopping campaign. | Not seen on screen | 2026-12-05 | F700 |
+| Campaign URL options (Display) | Campaign settings > Additional campaign settings > Campaign URL options | Custom tracking template | Not stated | Adds a tracking template that puts additional information in the URL to identify the source of an individual ad click. | Not seen on screen | 2026-12-18 | F2058 |
 | Channel controls (before Demand Gen migration) | Not stated | GDN-only | Not stated | Keep channel controls GDN-only before migrating so campaign settings transfer properly. | Not seen on screen | 2026-12-05 | F701 |
 | Channels when copy-pasting to Demand Gen | Not stated | YouTube only; All Google channels | Not stated | Chooses whether a pasted campaign runs on YouTube only or on all Google channels. | Not seen on screen | 2026-12-05 | F702 |
 | Classic display (Demand Gen) | More options | Off | Off | Turns classic display on or off; it is off by default and sits under More options. | Not seen on screen | 2026-12-05 | F703 |
@@ -563,6 +567,7 @@ Total: 925 rows.
 |---|---|---|---|---|---|---|---|
 | Campaign goal source | Not stated | Account-default goals; Campaign-specific goals | Account-default goals | Chooses account-default or campaign-specific goals; account-default goals can be removed from a campaign or reverted with Use account goals. | Not seen on screen | 2026-12-05 | F884–F889 |
 | Campaign-specific conversion goals | Campaigns > Conversion goals setting | Campaign-specific; Account-default | Account-default | Chooses which conversion actions a campaign counts for bidding and reporting; removing all of them falls back to account-default goals. Variants named in the sources: Performance Max. | Not seen on screen | 2026-12-05 | F890–F894 |
+| Conversions (Display campaign setting) | Campaign settings > Additional campaign settings > Conversions | — | Not stated | Controls which conversion actions are reported in the Conversions column for the campaign. | Not seen on screen | 2026-12-18 | F2059 |
 | Customer acquisition setting | Not stated | New Customer Value; New Customer Only | Not stated | Chooses New Customer Value, recommended for purchase goals, or New Customer Only, for strict budgets or non-purchase goals. | Not seen on screen | 2026-12-05 | F895–F898 |
 | Customer retention setting | Not stated | Re-engagement; High Value Re-engagement; Loyalty Program Members | Not stated | Chooses which retention group the campaign targets; Loyalty Program Members reaches members of your loyalty program. | Not seen on screen | 2026-12-05 | F899, F900 |
 | Lightweight conversion event (video campaigns) | Not stated | Add to cart; Site visit | Not stated | Sets the lightweight event video campaigns optimize for, with a suitable conversion counting option chosen. | Not seen on screen | 2026-12-05 | F901 |
@@ -791,6 +796,7 @@ Total: 925 rows.
 | Messages | Not stated | On | On | Lets prospective customers start text or email conversations through the ad. | Not seen on screen | 2026-12-05 | F1194 |
 | Pin (responsive search ad) | Pin icon to the right of a headline or description | Headline position 1; Headline position 2; Headline position 3; Description position 1; Description position 2 | Headlines and descriptions can appear in any order | Pinning a headline or description makes it show only in the chosen position. | Not seen on screen | 2026-12-18 | F2030 |
 | Promotion type | Not stated | monetary discount; percent discount; up to monetary discount; up to percent discount | Not stated | Chooses the kind of discount a promotion shows. | Not seen on screen | 2026-12-05 | F1195 |
+| Recommended assets (responsive display ad) | Create responsive display ads | Images; Logos; Headlines; Descriptions; Video | Not stated | To improve effectiveness Google suggests uploading 5 or more images, 2 or more logos, 5 headlines and 5 descriptions, and optionally a video. | Not seen on screen | 2026-12-18 | F2061 |
 | Remove automated asset | Assets > Edit dropdown | Remove | Not stated | Removes an automated asset through the Edit dropdown beside its name. | Not seen on screen | 2026-12-05 | F1196 |
 | Reported calls | Not stated | On | Not stated | Reported calls are turned on per ad, not for the whole business. | Not seen on screen | 2026-12-05 | F1197 |
 | Store ratings | Not stated | On; Off | On | Can be turned off for ads using the steps on the page; once a store has a rating, it shows by default. | Not seen on screen | 2026-12-05 | F1198, F1199 |
