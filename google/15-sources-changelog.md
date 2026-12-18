@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows; task-index freshness rows; Google Ads API defaults in the settings reference) · Corrected on: 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows; task-index freshness rows; Google Ads API defaults in the settings reference; Google Ads API limits in the limits reference) · Corrected on: 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
 
 **Where this sits:** this is the reference module behind all the others. It shows where the knowledge base's facts come from, what changed on Google Ads and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -463,6 +463,17 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module after its first check, newest first.
+
+### 2026-12-18: Google Ads API limits (G-11 part 2)
+
+Card G-11 part 2 added limits from the Google Ads API reference and guides to [reference/limits.md](reference/limits.md). It read 55 pages of developers.google.com/google-ads/api by web fetch (43 resource and field reference pages of version v26, and 12 guides: system limits, quotas, rate limits, access levels, rate sheet, paging, query overview, batch processing overview, remarketing overview, click conversion upload, and the Performance Max asset group and asset requirements guides). The system limits and quotas pages were read again and agree with the rows already on the page. A limit was taken only where a page states a number. 55 facts were added (fids g11b-20261218-001 to 055).
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| Limits, 48 existing rows | Help or system limits page only | Checked date 2026-12-18 and the API fact added to Source, value unchanged: monthly spend 30.4 times the daily budget, 500 excluded IP addresses, keyword words and length, customer list membership, sitelink and callout text, ad schedules per day, price asset items, Performance Max asset group text counts, responsive display headline and image counts, 4:1 logo sizes, Demand Gen carousel cards, portrait images and business name, Performance Max video count and length and image counts per type, responsive display text and image sizes, developer-token operations per day | reference/limits.md |
+| Limits, 3 rows where the pages differ | One figure | Both figures kept, each labelled with its page (the units differ for the Demand Gen headline, and the 4:1 logo count holds only with brand guidelines disabled): ad group name length (256 characters on the system limits page; fewer than 255 full-width characters on the AdGroup reference page), 4:1 logos per asset group (5 on a Help page; up to 20 on the API asset requirements page), Demand Gen headline (40 characters on Help pages; maximum display width 30 on the API page) | reference/limits.md |
+| Limits, 41 new rows | No row for the API field | Name lengths (asset group, budget, shared set, label, experiment, bidding strategy), bid modifier range 0.1 to 10.0, ad schedule hours, user list membership range, asset text and image limits for sitelink, structured snippet, price, lead form, responsive display, Demand Gen and Performance Max assets, access level daily operations (Explorer test, Standard), paging and click conversion identifiers | reference/limits.md |
+| Limits, API pages with no usable number | The Asset, Customer, Campaign (the page gives no name length; the 256 characters row comes from the system limits page), CustomAudience, ConversionValueRule, CampaignAsset, ProximityInfo, PlacementInfo, TextAsset, AssetGroupSignal, AppAdInfo, ImageAdInfo, TargetCpa, TargetImpressionShare, ResponsiveSearchAdInfo, rate limits and batch overview pages | Nothing added | reference/limits.md |
 
 ### 2026-12-18: front-door freshness
 
