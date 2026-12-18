@@ -41,10 +41,10 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Account | [Reporting, experiments and planners](#account-reporting-experiments-and-planners) | 3 |
 | Account | [Other](#account-other) | 8 |
 | Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 57 |
-| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 55 |
+| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 56 |
 | Campaign | [Campaign setup](#campaign-campaign-setup) | 48 |
-| Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 22 |
-| Campaign | [Ads and assets](#campaign-ads-and-assets) | 15 |
+| Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 24 |
+| Campaign | [Ads and assets](#campaign-ads-and-assets) | 16 |
 | Campaign | [App, lead and video campaigns](#campaign-app-lead-and-video-campaigns) | 12 |
 | Campaign | [Brand safety and policy](#campaign-brand-safety-and-policy) | 12 |
 | Campaign | [Conversions and goals](#campaign-conversions-and-goals) | 8 |
@@ -62,9 +62,9 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Ad group | [Campaign setup](#ad-group-campaign-setup) | 6 |
 | Ad group | [Audiences and data](#ad-group-audiences-and-data) | 4 |
 | Ad group | [Other](#ad-group-other) | 2 |
-| Ad | [Ads and assets](#ad-ads-and-assets) | 44 |
+| Ad | [Ads and assets](#ad-ads-and-assets) | 46 |
 | Ad | [Creative formats](#ad-creative-formats) | 19 |
-| Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 8 |
+| Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 11 |
 | Ad | [App, lead and video campaigns](#ad-app-lead-and-video-campaigns) | 5 |
 | Ad | [Other](#ad-other) | 4 |
 | Tools | [Conversions and goals](#tools-conversions-and-goals) | 129 |
@@ -370,13 +370,14 @@ Total: 925 rows.
 | Channel selection (manual) | Not stated | YouTube; YouTube in-stream; YouTube in-feed; YouTube Shorts; Discover; Gmail; Maps; Google Display Network | Not stated | Lets you pick the channels; Maps serves only when a non-affiliated location extension is enabled. | Not seen on screen | 2026-12-05 | F519, F520 |
 | Countries and territories (Shopping) | Not stated | All countries and territories | Not stated | With all countries and territories selected, the campaign shows ads only in countries where the products are sold. | Not seen on screen | 2026-12-05 | F521 |
 | CTV opt-in and TV screens (device targeting) | Device targeting settings | — | Not stated | Opt in to CTV and include TV screens to use QR codes; do not opt out of CTV for Demand Gen product feeds with QR codes. | Not seen on screen | 2026-12-05 | F522, F523 |
+| Data exclusions (Performance Max) | Campaign settings > More settings > Data exclusions | Customer Match; Web visitor lists; Google Analytics lists | Not stated | Prevents the campaign from targeting the selected remarketing lists; data exclusions apply only to Search, Display, Shopping, Video, and Discover inventory. | Not seen on screen | 2026-12-18 | F2041 |
 | Demand Gen channel controls | Not stated | YouTube; Discover; Gmail; Google Display Network | Not stated | Chooses where Demand Gen ads appear; you can opt out of the Google Display Network at any time. | Not seen on screen | 2026-12-05 | F524–F526 |
 | Demand Gen channel placement | Not stated | YouTube Shorts | Not stated | Chooses which Demand Gen channel ads show on, such as YouTube Shorts only. | Not seen on screen | 2026-12-05 | F527 |
 | Demographic exclusions | Campaign settings > More/Other settings | — | Not stated | Lets you exclude demographic groups from the campaign. | Not seen on screen | 2026-12-05 | F528 |
 | Demographic targeting | Audience section | — | Not stated | Changed by selecting the relevant demographic tab in the Demographics module and editing it. Variants named in the sources: Target frequency. | Not seen on screen | 2026-12-05 | F529, F530 |
 | Device targeting | Settings tab | Computers; Mobile phones; Tablets; TV screens | All eligible devices | Sets device targeting for display text, image or video ads in this campaign type. Variants named in the sources: Performance Max; Video; Display Network Only - All features. | Not seen on screen | 2026-12-05 | F531–F533 |
 | Dynamic remarketing | Not stated | — | Not stated | Shows ads to past website or app visitors and includes products they viewed. Variants named in the sources: Display campaign option; Performance Max. | Not seen on screen | 2026-12-05 | F534, F535 |
-| Final URL expansion | Performance Max settings | On; Off | On | Turns Final URL expansion on or off at campaign level; it is recommended when text customization is on, and turning it off is marked not recommended. Variants named in the sources: Performance Max; Search; AI Max for Search; AI Max. | Not seen on screen | 2026-12-05 | F536–F567 |
+| Final URL expansion | Performance Max settings | On; Off | On | Turns Final URL expansion on or off at campaign level; it is recommended when text customization is on, and turning it off is marked not recommended. Variants named in the sources: Performance Max; Search; AI Max for Search; AI Max. | Not seen on screen | 2026-12-18 | F536–F567, F2040 |
 | Frequency cap basis (Video campaign) | Not stated | Impressions; Views; Impressions and views | Not stated | Sets whether the frequency cap counts impressions, views or both, over selected time intervals. | Not seen on screen | 2026-12-05 | F568, F569 |
 | Frequency management (Display) | Campaign's Additional settings > Frequency management | Optimize how often ads show; Manual frequency cap | Third-party cookies | Lets Google Ads optimize how often Display ads show, or sets a manual cap at campaign, ad group or ad level; Google recommends optimizing. | Not seen on screen | 2026-12-05 | F570–F573 |
 | Google video partners | Not stated | On | Off | Decides whether Demand Gen campaigns reach Google video partners; it is off by default and must be turned on in setup. Variants named in the sources: Demand Gen; video campaigns. A cited page dates this to September 2024. | Not seen on screen | 2026-12-05 | F574–F576 |
@@ -473,6 +474,7 @@ Total: 925 rows.
 |---|---|---|---|---|---|---|---|
 | Bid higher for loyalty program members | Settings tab > Customer retention section | Bid higher for loyalty program members | Not stated | Bids higher for loyalty program members; choose it only if you want to bid higher for loyalty members. | Not seen on screen | 2026-12-05 | F737, F738 |
 | Campaign priority (Shopping) | Not stated | Low; Medium; High | Low | Sets which Shopping campaign wins the auction when bids are equal; a Shopping campaign must exist first. | Not seen on screen | 2026-12-05 | F739–F741 |
+| Campaign URL options (Performance Max) | Campaign settings > More settings > Campaign URL options | Account-level tracking template; Campaign-level tracking template | Not stated | Adds tracking information and customizes the landing page URL; Performance Max supports only the account-level or campaign-level tracking template. | Not seen on screen | 2026-12-18 | F2043 |
 | Change text customization settings (Performance Max) | Performance Max campaign settings > Asset Optimization | On; Off | Not stated | Turns text customization on or off; turning it off marks such assets as removed and stops them serving. | Not seen on screen | 2026-12-05 | F742–F744 |
 | Channel (Shopping) | Not stated | Local stores | Online website | Chooses the sales channel for the campaign's products; by default only products sold on the online website are shown. | Not seen on screen | 2026-12-05 | F745–F747 |
 | Channel exclusivity (Shopping) | Not stated | Single-channel | Not stated | Single-channel limits the campaign to products sold only in local stores, not online. | Not seen on screen | 2026-12-05 | F746, F747 |
@@ -485,6 +487,7 @@ Total: 925 rows.
 | Local inventory ads | Not stated | — | Serve by default | Local inventory ads serve by default when a local inventory feed exists in Merchant Center; the Shopping default is coming soon. Variants named in the sources: automatic; Shopping, Performance Max, Demand Gen. | Not seen on screen | 2026-12-05 | F762–F767 |
 | Location targeting | Not stated | City or state; Radius | Not stated | Location targeting settings can be changed at any time. Variants named in the sources: Shopping. | Not seen on screen | 2026-12-05 | F768, F769 |
 | New Customer Value setting | Not stated | NCA | Not stated | Customer retention requires the campaign to optimize toward the NCA goal set in this setting. | Not seen on screen | 2026-12-05 | F770, F771 |
+| Page feeds (Performance Max campaign settings) | Campaign settings > More settings > Page feeds | — | Not stated | Supplies a set of URLs used to serve ads and generate dynamic content; the automatically created asset setting must be turned on to use page feeds. | Not seen on screen | 2026-12-18 | F2042 |
 | Product feeds (Demand Gen and Video) | Campaign settings | On | Not stated | Turn on product feeds in the campaign settings to show products when they are paused. | Not seen on screen | 2026-12-05 | F772 |
 | Show member benefits | Settings tab > Customer retention section | On | Not stated | Shows loyalty price and shipping benefits on Shopping ads in eligible countries; Google recommends enabling it for all campaigns. | Not seen on screen | 2026-12-05 | F738, F773–F776 |
 | Store locations (Performance Max) | Campaign settings > Store locations | — | Not stated | Location groups are created and selected for targeting under store locations. | Not seen on screen | 2026-12-05 | F777 |
@@ -501,6 +504,7 @@ Total: 925 rows.
 | Ad rotation | Campaigns tab | Optimize; Do not optimize | Not stated | Optimize favours ads expected to get clicks in each auction; Google does not recommend Do not optimize for most advertisers. Variants named in the sources: Shopping, Search and Display. | Not seen on screen | 2026-12-05 | F423, F785–F789 |
 | Ad rotation | Not stated | Do not optimize: Rotate ads indefinitely; Rotate-evenly | Not stated | Sets how ads rotate; rotate-evenly settings enter ads into auctions evenly, but ads may still not rotate evenly. | Not seen on screen | 2026-12-05 | F790, F791 |
 | Assets added in Search campaign setup | Create a Search campaign > Enhance ads with assets | Sitelink assets; Callout assets; Call assets; Structured snippet assets; App assets; Promotion assets; Lead form asset; Price assets; Location assets; Image assets | Sitelink, callout, and call assets | Adds extra information to Search ads; selecting Ad asset shows all available asset types. | Not seen on screen | 2026-12-18 | F2022 |
+| Auto-generated videos (Performance Max) | Campaign-level creative settings | — | Not stated | A campaign-level setting that helps you generate additional video assets for the campaign. | Not seen on screen | 2026-12-18 | F2044 |
 | Automatically created assets (legacy) | Edit > Change automatically created assets settings | Off | Not stated | Turning Off uses only assets you provide directly; once disabled, this legacy feature cannot be turned back on. | Not seen on screen | 2026-12-05 | F792–F794 |
 | Brand guidelines (business name and logo) | Campaign settings | — | Not stated | Adds business name and logo to ads through brand guidelines in campaign settings. | Not seen on screen | 2026-12-05 | F795 |
 | Business phone number (pay-per-lead) | Campaign settings | — | Not stated | Pre-filled from the Business Profile and can be changed in campaign settings. | Not seen on screen | 2026-12-05 | F796 |
@@ -747,6 +751,7 @@ Total: 925 rows.
 | Asset generation panel (regenerate pre-filled assets) | Not stated | Generate assets | Not stated | Regenerates pre-filled assets after the information is changed, which also clears the chat content. | Not seen on screen | 2026-12-05 | F1146 |
 | Asset group and ad rows (Associations view filter) | Associations view > filter settings | — | Filtered out | Asset group and ad rows must be enabled in the filter settings to show in Associations view. | Not seen on screen | 2026-12-05 | F1147 |
 | Asset level (account or campaign) | Not stated | Campaign level | Not stated | Sets whether a new asset is added at account or campaign level; Google recommends one of them for best results. | Not seen on screen | 2026-12-05 | F1148 |
+| Auto-generated assets (asset group) | Asset group page | — | Auto-generate assets | Lets Google create assets when you supply none; Google recommends adding your own assets so the campaign serves across surfaces. | Not seen on screen | 2026-12-18 | F2047 |
 | Auto-generated video ads (Demand Gen) | Not stated | Enable; Disable | Not stated | Turns auto-generated video ads on or off at ad level; App and Performance Max disable them when you upload your own videos. | Not seen on screen | 2026-12-05 | F1149, F1150 |
 | Automatically created assets (Performance Max) | Performance Max campaign settings | Off | Not stated | Lets you turn off unwanted auto-generated assets in Performance Max campaigns. | Not seen on screen | 2026-12-05 | F1151 |
 | Automatically shown assets | Not stated | Opt out | Not stated | Advertisers can opt out of automatically shown assets. | Not seen on screen | 2026-12-05 | F1152 |
@@ -783,6 +788,7 @@ Total: 925 rows.
 | Remove automated asset | Assets > Edit dropdown | Remove | Not stated | Removes an automated asset through the Edit dropdown beside its name. | Not seen on screen | 2026-12-05 | F1196 |
 | Reported calls | Not stated | On | Not stated | Reported calls are turned on per ad, not for the whole business. | Not seen on screen | 2026-12-05 | F1197 |
 | Store ratings | Not stated | On; Off | On | Can be turned off for ads using the steps on the page; once a store has a rating, it shows by default. | Not seen on screen | 2026-12-05 | F1198, F1199 |
+| Text, image and video assets (asset group) | Build your asset group | — | Not stated | Holds up to 15 images, 5 logos, 5 videos, 15 headlines of up to 30 characters, 5 long headlines of up to 90 characters, one short description of up to 60 characters and up to 4 long descriptions of up to 90 characters. | Not seen on screen | 2026-12-18 | F2048 |
 | Use forwarding number (call asset) | Not stated | Yes; No | No | Chooses whether a call asset uses a forwarding number. | Not seen on screen | 2026-12-05 | F1200 |
 | Webhook integration (lead form) | Other data integration options | — | Not stated | Lets you enter a webhook URL and key to connect the lead form to a CRM. | Not seen on screen | 2026-12-05 | F1201 |
 | Wizard-suggested assets | Ad Strength wizard | — | Pre-selected | Lets you deselect any suggested asset you do not want. | Not seen on screen | 2026-12-05 | F1202 |
@@ -821,7 +827,10 @@ Total: 925 rows.
 | Final URL expansion | Asset group settings | On | Not stated | When turned on, a page feed acts as a strong signal that prioritizes key pages. Variants named in the sources: Performance Max; commerce media. | Not seen on screen | 2026-12-05 | F1248, F1249 |
 | Hotel callout association | Assets in the Campaigns menu | — | Not stated | Associates a hotel callout with an entity by selecting its checkbox, then Add to, then the entity. | Not seen on screen | 2026-12-05 | F1250, F1251 |
 | Listing group channel split (Performance Max) | Not stated | Local stores | Not stated | Splits listing groups by channel so that selecting local stores targets only local offers. | Not seen on screen | 2026-12-05 | F1252 |
+| Listing groups (asset group) | Asset group page > Listing groups | All products; Use a selection of products | All products in your attached Google Merchant Center account | Sets which products can appear in the ads of the asset group. | Not seen on screen | 2026-12-18 | F2045 |
 | Prioritized products checkbox | Not stated | Ticked; Not ticked | Not stated | When not ticked, the whole feed is used as the asset by default. | Not seen on screen | 2026-12-05 | F1253, F1254 |
+| Product attribute filters (asset group listing groups) | Asset group page > Listing groups > Use a selection of products drop-down | Category; Brand; Item ID; Condition; Product type; Channel; Custom labels | Not stated | Filters the products in the asset group by attribute values; product types can also be entered in bulk, separated by line breaks. | Not seen on screen | 2026-12-18 | F2046 |
+| Search themes (asset group) | Campaigns > Asset groups > Summary view > pencil icon next to Signals > Signals card > Search themes | — | Not stated | Adds words and phrases your customers use, up to 50 per asset group, each entered by pressing Enter; search themes are optional and additive to the queries and placements Performance Max predicts will perform well. | Not seen on screen | 2026-12-18 | F2049 |
 | Sourced videos (Performance Max) | Asset optimization; Asset group section | On; Off | On | Tick the checkbox to turn on sourced videos, or clear it to turn them off. | Not seen on screen | 2026-12-05 | F1255–F1257 |
 | URL Contains rules (asset group) | Asset group settings | — | Not stated | Includes all URLs that contain a given path, such as /shoes. | Not seen on screen | 2026-12-05 | F1258 |
 
