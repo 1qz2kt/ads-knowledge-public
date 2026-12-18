@@ -1,6 +1,6 @@
 # 24 — Reporting and brand measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-11: modeled conversions entry given its scope, date and what the page leaves unstated; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-14: the two ways to pull MMM data, history, contents, earned data, partners and the developer documentation added at the end of 2.7, and two statements that said the columns, format and processing time were not listed corrected; T-11: modeled conversions entry given its scope, date and what the page leaves unstated; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module turns the numbers your campaigns produce into reports you can build, schedule and read. It sits after the measurement and diagnostics modules and alongside the awareness and traffic modules, whose results you will report on.
 **Read first:** [00 — Foundations](00-foundations.md), [10 — Measurement](10-measurement.md), [11 — Diagnostics](11-diagnostics.md)
@@ -266,7 +266,7 @@ Sources: F29, F60, F61, F94–F96, F113, F176–F192, F195, F196, F262, F299–F
 
 ### 2.7 Media Mix Modeling data
 
-A [**media mix model**](14-glossary.md#media-mix-model) (MMM) is a statistical model that estimates how much each channel (TikTok, TV, search and so on) contributed to a business result such as sales, using aggregate data over time rather than individual user tracking [I]. The platform's help pages do not describe the model itself; they describe how an MMM partner (a company that builds the model for an advertiser) pulls TikTok's data for it [M]. The data granularity is daily [M].
+A [**media mix model**](14-glossary.md#media-mix-model) (MMM) is a statistical model that estimates how much each channel (TikTok, TV, search and so on) contributed to a business result such as sales, using aggregate data over time rather than individual user tracking [I]. The platform's help pages define MMM in a sentence and do not describe how a model is built; they describe the data TikTok supplies and how an MMM partner (a company that builds the model for an advertiser) or an advertiser pulls it [M]. The data granularity is daily [M].
 
 #### Access: two levels
 | Level | Who grants it | To whom |
@@ -284,12 +284,23 @@ An advertiser ID missing from the MMM dropdown means you need at least analyst-l
 5. Media type defaults to All; you can choose Earned, Paid, or all media [M].
 6. Submit. The request shows In progress while processing and Completed when the report is ready to download [M].
 
-The pages found do not list the columns in the file, the file format, or the processing time [I].
+The Help Center pages do not list the columns, the file format or the processing time [M]; the developer documentation does (see the end of this section) [M].
 
 #### Related timing facts
 A brand-new campaign may show no results immediately because it needs time to gather data [M]. The Compare toggle compares two date ranges [M]. Scheduled report emails come after 5 to 6 hours of processing (see 2.2) [M].
 
-Sources: F197–F210
+#### Endpoints, history and contents of the data
+MMM data can be pulled two ways: through the MMM API or through the Ads Manager interface described above. Both are open to all advertisers and partners with Ads Manager access [M]. A TikTok one-pager adds a third route, Partner Center, which it says is for selected partners, is to be deprecated and gives partial data [M].
+
+The data includes impressions and spend at campaign level and at DMA level, which the Help Center calls US only [M]. On the Help Center page (last updated August 2025), paid data including Pangle covers 4 years and earned data starts on 1 July 2023 [M]. A blog post of 7 October 2025 says up to four years from Ads Manager and does not mention the earned start [M]. On the Help Center page earned data means non-paid impressions and video views from Brand Mission and Brand Effect campaigns [M]; the one-pager also lists Hashtag Challenge and, as a separate line, organic data from GMV Max [M]. The Help Center names Nielsen, MetricWorks and Sellforte as MMM providers TikTok works with, and the blog lists 15 badged MMM partners [M].
+
+The developer guide page walks through three API endpoints (create a request, check its status, get a download link), and its sidebar lists a fourth page for the request history [M]. A new request takes up to 24 hours to process; the download is a compressed CSV file whose link is valid for seven days [M]. The API says the start date of a request cannot be earlier than four years ago [M].
+
+The developer page links a view-only schema sheet, hosted by ByteDance on a Lark (Feishu) host and not on Google Sheets, with a header row of 46 columns (7 counts or costs, the rest ids, names, date, country, US market area, how the delivery was bought, targeting and product labels) and the possible values of the coded columns [M]. The sheet has no conversion, sale or order column [I].
+
+What the pages state and leave out, with the history counted in weeks against Robyn's and Meridian's input rules, is on the maths page [TikTok data for media mix models](maths/mmm-data.md) [I].
+
+Sources: F197–F210, F320–F335, F336–F337
 
 ### 2.8 Search Ads reporting
 
@@ -393,7 +404,7 @@ Sources: F65–F67, F92, F142, F174, F175, F240, F314–F317, F302
 - The page says Custom Conversion Rate (Clicks) can exceed 100 percent because it is calculated as Custom Conversions divided by clicks [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-view-custom-conversion-reporting?lang=en)).
 - The fourth sub-filter under Interests and Behaviors in Audience Insights is not named on the pages found.
 - No page found defines a product called Creative Insights; the tools in 2.6 are the closest.
-- Media mix modeling: the pages found do not list the columns, file format or processing time of an MMM data file.
+- Media mix modeling: the Help Center pages do not list the columns, file format or processing time of an MMM data file; the developer pages give the format, the API processing time and a column list (2.7). Still not found: a definition of each column, which columns are filled at which level, and the Ads Manager route's processing time.
 - Account tax: the pages found do not say whether tax is included in or added to the spend figure, or which regions use top-up or consumption.
 - Whether a pixel is needed for Landing Page View: platform page says ad-level pixel tracking is optional; a creator says one is needed on the destination page (see Hypotheses).
 - Some View Report tabs, Custom Conversions, Market Scope, enhanced Smart+ reporting and ad group or ad comparison are limited to eligible or select customers; no page found lists the eligibility rules.

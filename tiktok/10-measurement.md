@@ -1,6 +1,6 @@
 # 10 — Measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-11: page dates added to the three flagged wording differences; modeled web and SKAN conversions, Google Analytics causes and AdAttributionKit added at the end of sections 2.5 and 2.6; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-14: a short section on media mix modeling added at the end of 2.1; T-11: page dates added to the three flagged wording differences; modeled web and SKAN conversions, Google Analytics causes and AdAttributionKit added at the end of sections 2.5 and 2.6; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (§2.8 said no Conversion Lift page exists; the page About Conversion Lift Study exists and is cited in §5; its facts are now in §2.8)
 
 **Where this sits:** Signals (module 02) feed conversions into TikTok, and bidding and delivery (modules 01 and 04) act on them. This module asks the next question: how much of what the reports show did your ads actually cause, and why do different reports disagree?
 **Read first:** [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)
@@ -91,7 +91,10 @@ TikTok strongly recommends turning on view-through attribution to give a fuller 
 2. Comparing TikTok with an MMP or analytics tool without making sure both use the same attribution model; the help page says the model should be the same in both. [M]
 3. Changing the window mid-flight, which is not possible on a published ad group (see above) and, for existing events, does not update the past (see 2.2). [M]
 
-Sources: F4, F5, F10, F11, F12, F13, F14, F16, F17, F18, F19, F22, F23, F24
+#### Media mix modeling as a separate route
+TikTok also offers data for media mix modeling, a statistical model that works on totals over time rather than on single conversions, so it sits beside attribution and lift tests and does not replace either. [I] The Help Center says paid and earned data capabilities are accessible only from the MMM pipeline, and gives paid history of 4 years and earned history since 1 July 2023. [M] The blog post of 7 October 2025 presents MMM as a way to measure beyond last-click attribution and suggests Assisted Conversions in attribution analytics as the first step for advertisers who rely mainly on TikTok, TikTok Shop and one other channel. [M] How to request the data is in [24, 2.7](24-reporting-brand-measurement.md#27-media-mix-modeling-data), and the maths page [TikTok data for media mix models](maths/mmm-data.md) lays out what the pages state and leave out. [I]
+
+Sources: F4, F5, F10, F11, F12, F13, F14, F16, F17, F18, F19, F22, F23, F24, F370–F372
 
 ### 2.2 Attribution windows and settings
 
