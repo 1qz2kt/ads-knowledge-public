@@ -291,7 +291,7 @@ The pages disagree in scope rather than in value: the custom-events rule carries
 | Objectives supported | Video View, Traffic, Catalog Sales, Lead Generation, Community interaction, App Promotion, Website Conversions, Reach [M]; the copy a campaign page (November 2025) lists catalog sales among "sunset" objectives, in a sentence that also names app install and conversion, which other pages keep as current objectives; the page does not define sunset; the catalog ads page (October 2026) runs Catalog Ads under the Sales objective; no page read gives a sunset date [M] |
 | Optimization | All ad groups must use the same optimization goal and optimization setting [M] |
 | Budget | Daily or lifetime; all ad groups share it [M] |
-| Budget sum | The undated Smart+ playbook PDF says the campaign budget should equal the total of the ad group budgets under it [M]; the Copy a campaign help page says ad group budgets are removed when CBO is on [M]. No page reconciles the two, and the CBO page says all ad groups share one campaign budget [M]. Treat the help pages as the rule: set the campaign budget, and enter per-ad-group figures only as spend targets. [I] |
+| Budget sum | The undated Smart+ playbook PDF says the campaign budget should equal the total of the ad group budgets under it [M]; the CBO page says all ad groups share one campaign budget [M]. The Copy a campaign page is about duplication only: when CBO is turned on during duplication, ad group budgets are removed [M]. No page found gives a general rule for per-ad-group budgets under CBO. When unsure, set the campaign budget. [I] |
 
 **How many ad groups.** CBO needs at least 3 to 5 unique active ad groups, each with 2 to 3 unique creatives. It does not work when only one ad group is active. [M]
 

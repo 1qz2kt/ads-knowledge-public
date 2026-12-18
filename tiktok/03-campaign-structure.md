@@ -293,7 +293,7 @@ Traffic campaigns to a website use the Landing page views goal and no pixel even
 Sources: F183, F228, F285, F301, F302, F308, F309
 
 #### Smart+ Catalog Ads
-A catalog is a feed of your products or offers. For a Smart+ catalog ad, turn on Use catalog in the Catalog section. [M] The catalog setting starts at your last choice: on if it was last on, off if last off or never used. [M] Catalog Ads are available for Sales objective campaigns, for Traffic campaigns in the upgraded Smart+ experience, and for Smart+ (the About Catalog Ads page, read 2026-12-05, words it this way; it does not say what "for Smart+" adds beyond the other two). [M] Module 04 notes that other pages call the Catalog Sales objective sunset; the catalog ads page (October 2026) runs Catalog Ads under the Sales objective. [M]
+A catalog is a feed of your products or offers. For a Smart+ catalog ad, turn on Use catalog in the Catalog section. [M] The catalog setting starts at your last choice: on if it was last on, off if last off or never used. [M] Catalog Ads are available for campaigns using the Sales objective (Website and App sales destinations), for the Traffic objective in the upgraded Smart+ experience, and for Smart+ campaigns (About Catalog Ads page, last updated October 2026, re-read 2026-12-18) [M] (F998). Module 04 notes that other pages call the Catalog Sales objective sunset; the catalog ads page (October 2026) runs Catalog Ads under the Sales objective. [M]
 
 How videos and products are paired: Smart+ Catalog Ads create a carousel automatically; TikTok recommends at least 6 videos in a Smart+ catalog campaign; when a campaign has more than 20 products, Catalog Manager tries to match the most relevant products to each video; View linked products shows the mapping and lets you confirm or edit it. [M] Worked example: 30 products and 6 videos means the matching step applies (30 is above 20), so review the mapping rather than accept it blindly. [I] Product-video linking is available to advertisers running Smart+ Catalog Ads with the Sales objective, and automatic product linking in the Creative Library can be turned off with the setting icon at the top right. [M]
 
@@ -307,7 +307,7 @@ Catalog types by vertical:
 
 Common mistake: trying to use Generic Catalog for a vertical that has its own catalog type. [I]
 
-Sources: F27, F28, F96, F98, F168, F170, F180, F231, F232, F235, F237, F240, F244, F286, F287, F303, F306, F313, F314, F315, F316, F318, F319, F320, F321
+Sources: F27, F28, F96, F98, F168, F170, F180, F231, F232, F235, F237, F240, F244, F286, F287, F303, F306, F313, F314, F315, F316, F318, F319, F320, F321, F998
 
 ### 2.4 Smart+ budget protection and automatic increases
 
@@ -491,7 +491,7 @@ When you add a destination URL, a Recommended tab appears in the Add creative wi
 - Music added or refreshed comes from commercially appropriate sources, such as the Commercial Music Library where applicable.
 - Advertisers should review the final creatives before publishing.
 
-Labels: creatives generated for you are labeled as AI-generated and carry watermarks, an invisible one and, where required, a visible label [M]. This is the Recommended Creatives page, about creatives TikTok generates for you; AI content you supply yourself falls under the disclaimer rules in [module 06, Labelling AI content](06-creative.md), where the AI-generated content disclaimer is described as mandatory for AI-generated, synthetic or manipulated media but needed only when the listed conditions are met (Add disclaimers page, read 2026-12-05) [M]. When unsure, label it. [I]
+Labels: creatives generated for you are labeled as AI-generated and carry watermarks, an invisible one and, where required, a visible label [M]. This is the Recommended Creatives page, about creatives TikTok generates for you; AI content you supply yourself falls under the disclaimer rules in [module 06, Labelling AI content](06-creative.md), where the AI-generated content disclaimer is described as mandatory for AI-generated, synthetic or manipulated media but applying to an ad when the page's listed conditions are all met (Add disclaimers page, read 2026-12-05) [M]. When unsure, label it. [I]
 
 Approval and auto-add controls. Where approval controls are available, the options for suggested assets are Add upon my approval, Auto-add and notify, or Don't Add [M]. The auto-add approval setting is optional and lets you review each creative before it enters delivery; with it on, a daily batch summary lists creatives waiting for review [M]. Auto-add adds new creatives without replacing ones you selected manually, and paused or deleted creatives are not restored automatically [M]. The toggle refreshes creatives during delivery [M]. Replenishment depends on valid product information, related historical assets, account authorization and supported languages [M].
 

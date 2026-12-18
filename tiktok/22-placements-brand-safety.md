@@ -382,7 +382,7 @@ Independent companies can measure how often ads sat next to unsafe content. Inte
 - If a measurement provider does not support a format or placement, impressions or events may be missing from its reports. [M]
 - Third-party coverage of TikTok Ad Network inventory may be limited. [M]
 - Ad formats in CapCut and Lemon8 may not align with standard third-party measurement frameworks. [M]
-- Third-party measurement on Search results can be limited; see section 2.2 (Search placements).
+- Third-party measurement on Search results can be limited; see section 2.1 (Search placements).
 
 Practical meaning: if a vendor reports fewer impressions than Ads Manager, check whether part of the delivery ran on a placement the vendor cannot see before assuming a delivery problem. [I]
 
@@ -685,7 +685,7 @@ The platform limits how many iOS dedicated campaigns one app can have, because S
 
 Worked example: with the 15-campaign cap for the TikTok placement, an app that already runs 15 TikTok-placement campaigns cannot create a sixteenth; and since only 15 of the 30 may be TikTok placement, at least 15 of a full quota of 30 must belong to other placements. [I]
 
-The help page titled "Performance & reporting considerations for iOS 14 dedicated campaigns" (last updated August 2026) states a lower figure: up to 15 iOS 14+ dedicated campaigns with up to 5 ad groups each per iOS app. The page "About iOS 14 dedicated campaign quota updates" (last updated September 2026) states 30 in total with 15 for the TikTok placement and 15 for the TikTok Ad Network. [M] Neither the quota page nor the other states which applies in every case, so plan on the lower figure (15 campaigns, 5 ad groups) when unsure. [I] The two pages are worded differently; the quota page also states that one iOS dedicated campaign with automatic or eligible placement lowers the remaining quota for that app by one for TikTok and by one for TikTok Ad Network [M] ([source](https://ads.tiktok.com/resources/help/article/about-ios-14-dedicated-campaign-quota-updates?lang=en)), but no page found says which figure applies in every case. [M]
+The help page titled "Performance & reporting considerations for iOS 14 dedicated campaigns" (last updated August 2026) states a lower figure: up to 15 iOS 14+ dedicated campaigns with up to 5 ad groups each per iOS app. The page "About iOS 14 dedicated campaign quota updates" (last updated September 2026) states 30 in total with 15 for the TikTok placement and 15 for the TikTok Ad Network. [M] Neither the quota page nor the other states which applies in every case, so plan on the lower figure (15 campaigns, 5 ad groups) when unsure. [I] The two pages are worded differently; the quota page also states that one iOS dedicated campaign with automatic or eligible placement lowers the remaining quota for that app by one for TikTok and by one for TikTok Ad Network [M] ([source](https://ads.tiktok.com/resources/help/article/about-ios-14-dedicated-campaign-quota-updates?lang=en)). [M]
 
 #### Bidding and timing
 
@@ -785,7 +785,7 @@ Sources: F480
 - Possible values returned by the __PLACEMENT__ macro are not listed.
 - Pulse "brand safety rate" definition and measurement method are not given.
 - Creator-video claims in the tables above are awaiting verification in a live Ads Manager account.
-- No platform page found says whether a failed review after an edit can be resubmitted in place or needs a new ad, or how long a triggered review takes.
+- No platform page found says whether a failed review after an edit can be resubmitted in place or needs a new ad, or how long a triggered review takes (no page gives a time specific to edit-triggered review; the general figure is most ads within 24 hours, see module 01).
 - The two iOS quota pages differ (15 campaigns with 5 ad groups each, versus 30 in total with 15 for the TikTok placement); no page found says which applies when.
 - No page found says whether the extra 72-hour wait before judging starts when the first 72-hour period ends or at launch.
 - Duplicating into Smart+ is limited to select customers; no page found lists who qualifies or when it reaches all accounts.

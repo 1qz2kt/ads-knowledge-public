@@ -227,9 +227,9 @@ Sources: F52, F53, F54, F76, F102, F194, F267, F268
 
 #### Why verification matters
 
-Business verification status can affect whether you can post ads at all [M]. Verification becomes required once ad spend reaches a set threshold, measured on the Business Center or on Ads Manager [M]. The About business verification page says the threshold varies by country or region and is stated in the notification; no figure is given in the pages found (see What is not known). A different page (the intellectual property policy page) says creating an ad account requires verifying your business information [M]; the pages are not reconciled, so verify at setup rather than waiting for the threshold. [I] The practical consequence [I]: a center that starts small and unverified can later be stopped by the threshold in the middle of a growing campaign, so verifying early removes that risk. Verification also unlocks features: creating an organization-owned TikTok account needs a center that has passed business verification [M], and the platform recommends verifying all TikTok accounts to avoid disruption when linking them to ad accounts [M].
+Business verification status can affect whether you can post ads at all [M]. Verification becomes required once ad spend reaches a set threshold, measured on the Business Center or on Ads Manager [M]. The About business verification page says the threshold varies by country or region and is stated in the notification; no figure is given in the pages found (see What is not known). A different page (the intellectual property policy page) (April 2026) says you will be asked to verify your business information when you create an ad account [M] (F1378); the pages are not reconciled, so verify at setup rather than waiting for the threshold. [I] The practical consequence [I]: a center that starts small and unverified can later be stopped by the threshold in the middle of a growing campaign, so verifying early removes that risk. Verification also unlocks features: creating an organization-owned TikTok account needs a center that has passed business verification [M], and the platform recommends verifying all TikTok accounts to avoid disruption when linking them to ad accounts [M].
 
-Sources: F250, F251, F271, F272, F1371
+Sources: F250, F251, F271, F272, F1371, F1378
 
 #### What gets verified, and by whom
 
@@ -240,7 +240,7 @@ Sources: F250, F251, F271, F272, F1371
 | Agency Business Center | Only the center's admin | Agencies must verify it [M] |
 | Legal representative | The center's admin | Mandatory before creating an Organization Account; accepts a Passport, Driver's license or National ID plus the ID number [M] |
 
-The verification code email must go to the same address you registered with on Ads Manager [M]. After submission the status shows Pending while company information is reviewed, which may take up to two business days (About business verification page) [M]; the register-a-business-account page says review typically takes 1 to 5 business days [M]. The pages differ; plan for up to 5 business days. [I] Worked example [I]: a submission sent on a Friday afternoon can legitimately still be pending until the following Tuesday.
+The verification code email must go to the same address you registered with on Ads Manager [M]. After submission the status shows Pending while company information is reviewed, which may take up to two business days (About business verification page, September 2026) [M]; the register-a-business-account page (May 2026) says review typically takes 1 to 5 business days [M]. The pages differ; plan for up to 5 business days. [I] Worked example [I]: a submission sent on a Friday afternoon can legitimately still be pending until the following Tuesday.
 
 Sources: F5, F6, F7, F8, F9, F10, F11, F12, F259, F262, F1372
 
@@ -966,7 +966,7 @@ After three days of delivery, change one thing at a time. A TikTok blog page (pu
 
 Unlinking a TikTok account from an ad account may affect existing ads that use that identity, so the platform recommends pausing the relevant campaigns first. [M]
 
-Sources: F1058, F1101, F1112, F1113, F1262–F1264, F1336, F1337, F865, F1339
+Sources: F1058, F1101, F1112, F1113, F1262–F1264, F1336, F1337, F865, F1339, F1354
 
 #### Verification and account details
 Only an account admin or owner can edit verification information. [M] To request an account review, go to Tools in the top header bar and click Account setup. [M] Verification documents must show all four corners, and the ID number you type must match the government-issued document. [M] Trying to get around the review system with false or misleading information is prohibited and can lead to enforcement on the account. [M] Changing the client company name later triggers an ad review. [M] In the EU, EEA and Switzerland, TikTok cannot publish an ad without payer information: it must name the person or entity on whose behalf the ad is shown and the person who paid, who can be a different person. [M]
@@ -1234,7 +1234,7 @@ Sources: F1319–F1323
 
 ## 5. What is not known
 
-- The spend amount at which business verification becomes mandatory is not given in the pages found; they say it varies by country or region and is "the market threshold", stated in the notification you receive. Check Ads Manager for your account.
+- The spend amount at which business verification becomes mandatory is not given in the pages found; they say it varies by country or region and is the threshold set for your market, stated in the notification you receive. Check Ads Manager for your account.
 - The default maximum number of ad accounts a Business Center can create varies by center type; the numbers were not found.
 - The list of countries where ad accounts can be created self-serve is on a platform page; it was not captured here.
 - The pages do not give one definition of Ads Manager, or a full side-by-side table of Regular, Standard and Enterprise abilities.
@@ -1248,7 +1248,7 @@ Sources: F1319–F1323
 - Two TikTok pages name the same toggle differently (TikTok Shopping Status in the FAQ, Storefront Status in the Product tab steps); not resolved.
 - What "CST" stands for on the support-contact help page.
 - The per-ad creative and text limits of a Smart+ ad built in Ads Manager (see the video table).
-- Web value-based optimization unlocks after at least 20 attributed unique purchase events with value and currency in any 7 consecutive days [M] (F1374); app VBO for in-app purchases needs at least one unique purchase event with value in the last 365 days [M] (F1373). No page found gives numeric event-count thresholds for Retention Optimization.
+- Web value-based optimization unlocks after at least 20 attributed unique complete payment events with value and currency in any 7 consecutive days [M] (F1374); app VBO for in-app purchases needs at least one unique purchase event with value in the last 365 days [M] (F1373). No page found gives numeric event-count thresholds for Retention Optimization.
 - The platform's pages differ on learning: CPA becomes steadier after about 50 conversions, while another page says you need enough budget to get 10 conversions. The 10 is a budget remark, not a stated exit count; no page reconciles them.
 - No platform page found states the formulas for CTR, CPC, CVR, CPM or frequency; the formulas here are standard ratios, and some tools use other denominators (for example CVR over impressions).
 - The two ROAS ad-credit formulas for bid protection (with and without the 1.2 factor, and the 1.3 versus 1.33 billing-ratio rounding) come from different pages and no page reconciles them. A third formula, on the IAA tROAS page (October 2026), is actual spend minus 1.2 times expected spend; on the app page's ROAS example it pays 10 against 25 for the app page's formula [M] [I]. (Sources: F1366, F1367)
