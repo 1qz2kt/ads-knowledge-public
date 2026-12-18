@@ -1,6 +1,6 @@
 # 09 — App promotion
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module applies the signal, structure and bidding ideas from the earlier modules to one special goal, getting people to install and use a mobile app. It also leads into how reports are compared and what privacy rules allow.
 **Read first:** [01 — How delivery works](01-system-model.md), [02 — Signals and events](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -110,7 +110,7 @@ Requirements and rules:
 - The ID must match your app, or the SDK will not initialize; an Events API request is rejected if the TikTok App ID and the app ID or access token do not match. [M]
 - The SDK connection shows Verified after live SDK events arrive; test-mode events do not count. [M]
 - With the App ID, unattributed events (events from users TikTok did not bring) can be used to build App Activity custom audiences for retargeting. [M] (2.3, 2.8)
-- Sending unattributed events may be required for accounts that want to run iOS 15 dedicated campaigns. [M]
+- Unattributed events and iOS 15 dedicated campaigns: see 2.7.
 
 #### Registering the app in Ads Manager
 1. Open the app attribution set-up in TikTok Ads Manager and click Create New App from the App Event Manage screen. [M]
@@ -334,7 +334,7 @@ Consequences you can see in reports:
 - Withheld values: when too few installs occur, Apple withholds the conversion value (a null value) for privacy. A campaign needs more than 90 installs per day to meet the SKAN privacy threshold for in-app event postbacks, and the recommended daily target is 90 or more installs per iOS 14+ campaign. [M] Even with SKAN 4.0 Crowd Anonymity, the lowest tier still withholds some conversions, so the amount is reduced but not zero. [M]
 - Worked example: at $3 cost per install, 90 installs per day needs about $270 per day for one campaign. [I] If your budget is $100 a day, expect about 33 installs, below the threshold, so many installs would arrive with no conversion value. [I]
 - Monitoring: the App Install SKAN Privacy Withhelds metric on the Ads Manager dashboard shows installs with no conversion value posted back. [M] Use it to track the percentage of AEO installs posted with null conversion values. [M]
-- Limit campaign changes during the first 7 days so SKAN deep conversions have time to be attributed and posted back. [M]
+- Limit campaign changes during the first 7 days so SKAN deep conversions have time to be attributed and posted back (Best practices for in-app event optimization using Pangle placement, read 2026-12-05). [M] The Performance and reporting considerations page (August 2026) gives a shorter period: no adjustments in the first 72 hours after launch and after each later adjustment, then another 72 hours before judging. [M] The pages differ; when unsure, wait 7 days before substantive changes. [I]
 
 #### SKAN 4.0 windows and delays
 SKAN 4.0 sends up to three postbacks per install:
@@ -362,7 +362,7 @@ Eligibility depends on having a SKAN 4.0 schema and on your MMP. [M]
 - The page that said campaigns with 2 ad groups use modeled SKAN reporting at ad group level is an older rule: the limit has since been raised to 5 ad groups (2.7). [M]
 - Dedicated campaigns for iOS apps require an MMP that supports SKAdNetwork and a verified app. [M]
 
-Sources: F42, F154, F190, F207, F258, F210, F211, F212, F213, F214, F215, F216, F217, F219, F220, F221, F226, F227, F233, F236, F237, F238, F239, F240, F241, F242, F243, F244, F245, F358
+Sources: F42, F154, F190, F207, F258, F210, F211, F212, F213, F214, F215, F216, F217, F219, F220, F221, F226, F227, F233, F236, F237, F238, F239, F240, F241, F242, F243, F244, F245, F358, F381, F382, F383, F384
 
 ### 2.7 iOS dedicated campaigns
 
@@ -377,7 +377,7 @@ Since the ATT framework took effect, iOS 14.5+ users can only be reached by dedi
 - For Product sales app retargeting, do not turn the toggle on even when targeting iOS traffic. [M]
 
 #### Limits
-- Each iOS app (SKAN 3.0 and 4.0) is limited to 15 active dedicated iOS 14+ campaigns, with 5 ad groups per campaign (as of August 2026 per the iOS 14+ bidding page). An older page said 2 ad groups. [M]
+- Each iOS app (SKAN 3.0 and 4.0) is limited to 15 active dedicated iOS 14+ campaigns, with 5 ad groups per campaign (as of August 2026 per the iOS 14+ bidding page and the Performance and reporting considerations page). An older page said 2 ad groups. [M] A different page, About iOS 14 dedicated campaign quota updates (September 2026), says up to 30 dedicated campaigns per app in total, up to 15 for TikTok placement and up to 15 for TikTok Ad Network, and gives no ad group number. [M] No page says which figure applies when; plan on 15 campaigns and 5 ad groups per app until you see otherwise in the account. [I] (module 22 section 2.7 has the placement detail)
 - After a dedicated campaign ends, wait at least 72 hours before its slot can be reused. [M]
 - Split tests (A/B tests) are unavailable for dedicated campaigns unless you are beta-testing the feature; with it, up to 2 split tests are available and count toward the 15-campaign quota. [M]
 - One page says dedicated iOS 14.5+ App Installs and Catalog Sales campaigns count toward an "11 limit"; the page gathered does not explain it (see What is not known). [M]
@@ -400,7 +400,7 @@ The pages disagree. "About Deferred Deeplinks" says deferred deep links are supp
 - Reusing a just-ended campaign's slot before 72 hours have passed. [M]
 - Expecting same-day results: SKAN data arrives late (2.6). [I]
 
-Sources: F1, F12, F18, F22, F154, F210, F217, F218, F226, F256, F257, F258, F259, F260, F262, F264, F265, F267, F268, F269, F271, F272, F273, F274, F275, F276, F351
+Sources: F1, F12, F18, F22, F154, F210, F217, F218, F226, F256, F257, F258, F259, F260, F262, F264, F265, F267, F268, F269, F271, F272, F273, F274, F275, F276, F351, F381, F382
 
 ### 2.8 App retargeting
 

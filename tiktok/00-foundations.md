@@ -1,6 +1,6 @@
 # 00 — Foundations
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (Smart+ Bid Protection thresholds and day rules compared, T-09; bid strategy names, minimum-ROAS rule and bid-change figures, T-08); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (Smart+ Bid Protection thresholds and day rules compared, T-09; bid strategy names, minimum-ROAS rule and bid-change figures, T-08); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This is the first module in the chain. It sets up the accounts, the three levels of a campaign and the metric vocabulary that every later module assumes.
 **Read first:** Nothing. Start here.
@@ -44,7 +44,7 @@ Then you tell the system which result to look for, such as a click or a purchase
 - [**budget**](14-glossary.md#budget): the amount you allow the system to spend, per day or over the whole life of an ad group or campaign. The platform lets you set it at campaign level (CBO) or at ad group level. [M]
 - [**Pixel**](14-glossary.md#pixel): a small piece of tracking code on your website that reports what visitors do after seeing an ad. It must be transferred into a Business Center before it can be shared from there. [I] [M]
 - [**catalog**](14-glossary.md#catalog): a list of the products you sell, used for product ads. It must be in the Business Center before it can be linked to ad accounts. [I] [M]
-- [**Smart+**](14-glossary.md#smart): the platform's automated, AI-powered campaign type (for example Smart+ Catalog, Smart+ Web, Smart+ App). It was formerly called Smart Performance Campaign in creator videos. This module covers its learning, creative and bid-protection rules only; Smart+ itself is taught in module 03. [M] [S]
+- [**Smart+**](14-glossary.md#smart-plus): the platform's automated, AI-powered campaign type (for example Smart+ Catalog, Smart+ Web, Smart+ App). It was formerly called Smart Performance Campaign in creator videos. This module covers its learning, creative and bid-protection rules only; Smart+ itself is taught in module 03. [M] [S]
 - [**role**](14-glossary.md#role): the level of access a person is given. Center members are Admin (full control) or Standard (only assigned accounts and assets); ad accounts add Admin, Operator and Analyst. [M]
 - [**partner**](14-glossary.md#partner): another Business Center (typically an agency or a brand) that you give access to some of your assets, or that gives you access to theirs. [I] [M]
 
@@ -227,9 +227,9 @@ Sources: F52, F53, F54, F76, F102, F194, F267, F268
 
 #### Why verification matters
 
-Business verification status can affect whether you can post ads at all [M]. Verification becomes required once ad spend reaches a set threshold, measured on the Business Center or on Ads Manager [M]. The pages found give no figure for that threshold (see What is not known). The practical consequence [I]: a center that starts small and unverified can later be stopped by the threshold in the middle of a growing campaign, so verifying early removes that risk. Verification also unlocks features: creating an organization-owned TikTok account needs a center that has passed business verification [M], and the platform recommends verifying all TikTok accounts to avoid disruption when linking them to ad accounts [M].
+Business verification status can affect whether you can post ads at all [M]. Verification becomes required once ad spend reaches a set threshold, measured on the Business Center or on Ads Manager [M]. The About business verification page says the threshold varies by country or region and is stated in the notification; no figure is given in the pages found (see What is not known). A different page (the intellectual property policy page) (April 2026) says you will be asked to verify your business information when you create an ad account [M] (F1378); the pages are not reconciled, so verify at setup rather than waiting for the threshold. [I] The practical consequence [I]: a center that starts small and unverified can later be stopped by the threshold in the middle of a growing campaign, so verifying early removes that risk. Verification also unlocks features: creating an organization-owned TikTok account needs a center that has passed business verification [M], and the platform recommends verifying all TikTok accounts to avoid disruption when linking them to ad accounts [M].
 
-Sources: F250, F251, F271, F272
+Sources: F250, F251, F271, F272, F1371, F1378
 
 #### What gets verified, and by whom
 
@@ -240,9 +240,9 @@ Sources: F250, F251, F271, F272
 | Agency Business Center | Only the center's admin | Agencies must verify it [M] |
 | Legal representative | The center's admin | Mandatory before creating an Organization Account; accepts a Passport, Driver's license or National ID plus the ID number [M] |
 
-The verification code email must go to the same address you registered with on Ads Manager [M]. After submission the status shows Pending while company information is reviewed, which may take up to two business days [M]. Worked example [I]: a submission sent on a Friday afternoon can legitimately still be pending until the following Tuesday.
+The verification code email must go to the same address you registered with on Ads Manager [M]. After submission the status shows Pending while company information is reviewed, which may take up to two business days (About business verification page, September 2026) [M]; the register-a-business-account page (May 2026) says review typically takes 1 to 5 business days [M]. The pages differ; plan for up to 5 business days. [I] Worked example [I]: a submission sent on a Friday afternoon can legitimately still be pending until the following Tuesday.
 
-Sources: F5, F6, F7, F8, F9, F10, F11, F12, F259, F262
+Sources: F5, F6, F7, F8, F9, F10, F11, F12, F259, F262, F1372
 
 #### Document rules
 
@@ -844,9 +844,9 @@ The base quota depends on the account's monthly spend tier: [M]
 | Tier 2 | $1,500 to under $150,000 | 200 |
 | Tier 3 | $150,000 or more | 1,000 |
 
-To create more ad groups, raise your monthly spend. The base quota must be reviewed according to the tier level. [M] Worked example: an account spending $2,000 a month is Tier 2 and can have up to 200 active ad groups. [I] Separately, when delivery is limited the platform lists raising the CPA bid or lowering the Minimum ROAS bid as ways to win more auctions. [M]
+To create more ad groups, raise your monthly spend. The tier is set by the account's highest monthly spend in the past 12 months. [M] The base quota must be reviewed according to the tier level. [M] Worked example: an account spending $2,000 a month is Tier 2 and can have up to 200 active ad groups. [I] Separately, when delivery is limited the platform lists raising the CPA bid or lowering the Minimum ROAS bid as ways to win more auctions. [M]
 
-Sources: F928, F990, F1010, F1011, F1012, F1013
+Sources: F928, F990, F1010, F1011, F1012, F1013, F309
 
 #### Budget Manager
 **Budget Manager** is a Business Center tool that caps how much an ad account may spend; once spend reaches the preset monthly, daily or one-time budget it pauses all ads on that ad account. [M] Caps are set under Finance, then Payment management, and only Admin members and Finance Managers (with or without the admin role) can set them. [M]
@@ -962,11 +962,11 @@ A **change log** records changes made in the account. You can export change logs
 Sources: F1070, F1297
 
 #### How much to change at once
-After three days of delivery, change one thing at a time and adjust budget or bid by no more than 20% per change. [M] Worked example: a $50 daily budget can move to at most $60 (or down to $40) in one step. [I] You can change the bid strategy at any time. [M] When you raise the budget of Maximum Delivery or Highest Value ad groups, follow the platform's Auction Ads best practices. [M] For Smart+ Web campaigns, the platform advises letting them run 7 days without significant edits to bid, audience or creative, and using split testing to check the lift. [M] The platform typically advises against manual split tests, because competing campaigns can make the results less accurate. [M] See also the practitioner note below on why frequent edits are risky.
+After three days of delivery, change one thing at a time. A TikTok blog page (published 26 June 2022, no later update date) says to adjust budget or bid by no more than 20% per change [M]; the Gross Revenue best practices page for TikTok Shop ads (February 2025) gives the same 20% for that bid type, with one change every 2 days [M]. The 2026 About Budget page (July 2026) allows up to 40% per adjustment during learning and 30% after, and the Budget best practices page (August 2026) says within 50% after learning [M]; these differ, and the one statement of the budget step sizes above says which figure to use when unsure (the smaller). [I] Worked example under the 20% figure: a $50 daily budget can move to at most $60 (or down to $40) in one step. [I] You can change the bid strategy at any time. [M] When you raise the budget of Maximum Delivery or Highest Value ad groups, follow the platform's Auction Ads best practices. [M] For Smart+ Web campaigns, the platform advises letting them run 7 days without significant edits to bid, audience or creative, and using split testing to check the lift. [M] The platform typically advises against manual split tests, because competing campaigns can make the results less accurate. [M] See also the practitioner note below on why frequent edits are risky.
 
 Unlinking a TikTok account from an ad account may affect existing ads that use that identity, so the platform recommends pausing the relevant campaigns first. [M]
 
-Sources: F1058, F1101, F1112, F1113, F1262–F1264
+Sources: F1058, F1101, F1112, F1113, F1262–F1264, F1336, F1337, F865, F1339, F1354
 
 #### Verification and account details
 Only an account admin or owner can edit verification information. [M] To request an account review, go to Tools in the top header bar and click Account setup. [M] Verification documents must show all four corners, and the ID number you type must match the government-issued document. [M] Trying to get around the review system with false or misleading information is prohibited and can lead to enforcement on the account. [M] Changing the client company name later triggers an ad review. [M] In the EU, EEA and Switzerland, TikTok cannot publish an ad without payer information: it must name the person or entity on whose behalf the ad is shown and the person who paid, who can be a different person. [M]
@@ -1234,13 +1234,12 @@ Sources: F1319–F1323
 
 ## 5. What is not known
 
-- The spend amount at which business verification becomes mandatory is not given on the platform pages found; they say only that it is "a set threshold". Check Ads Manager for your account.
+- The spend amount at which business verification becomes mandatory is not given in the pages found; they say it varies by country or region and is the threshold set for your market, stated in the notification you receive. Check Ads Manager for your account.
 - The default maximum number of ad accounts a Business Center can create varies by center type; the numbers were not found.
 - The list of countries where ad accounts can be created self-serve is on a platform page; it was not captured here.
 - The pages do not give one definition of Ads Manager, or a full side-by-side table of Regular, Standard and Enterprise abilities.
 - Permission names differ between pages ("Only show as ads" and "Show through ads only"; "in ads" and "as ads"). Treat them as the same setting.
-- The base quota of active ad groups is 50 for monthly spend under $1,500, 200 for $1,500 to under $150,000, and 1,000 for $150,000 or more [M] ([source](https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en)); the limits on active campaigns and ads are still not known (only 50 ads per ad group is stated).
-- The exact spend amount that triggers verification: pages say only "the market threshold".
+- The limits on active campaigns and ads are not known (only 50 ads per ad group is stated); the base quota of active ad groups is in the section on ad account limits above.
 - Whether the $50 campaign and $20 ad group minimum budgets apply to every objective, market and currency; no page found says.
 - What the primary media agency designation changes in practice; pages explain how to set it, not its consequences.
 - The status label shown for an ad group over the simultaneous-delivery limit; the page describes the meaning without naming it here.
@@ -1249,7 +1248,7 @@ Sources: F1319–F1323
 - Two TikTok pages name the same toggle differently (TikTok Shopping Status in the FAQ, Storefront Status in the Product tab steps); not resolved.
 - What "CST" stands for on the support-contact help page.
 - The per-ad creative and text limits of a Smart+ ad built in Ads Manager (see the video table).
-- No platform page found gives numeric thresholds for the Purchase Events and Retention Events that app Value-Based Optimization and Retention Optimization require.
+- Web value-based optimization unlocks after at least 20 attributed unique complete payment events with value and currency in any 7 consecutive days [M] (F1374); app VBO for in-app purchases needs at least one unique purchase event with value in the last 365 days [M] (F1373). No page found gives numeric event-count thresholds for Retention Optimization.
 - The platform's pages differ on learning: CPA becomes steadier after about 50 conversions, while another page says you need enough budget to get 10 conversions. The 10 is a budget remark, not a stated exit count; no page reconciles them.
 - No platform page found states the formulas for CTR, CPC, CVR, CPM or frequency; the formulas here are standard ratios, and some tools use other denominators (for example CVR over impressions).
 - The two ROAS ad-credit formulas for bid protection (with and without the 1.2 factor, and the 1.3 versus 1.33 billing-ratio rounding) come from different pages and no page reconciles them. A third formula, on the IAA tROAS page (October 2026), is actual spend minus 1.2 times expected spend; on the app page's ROAS example it pays 10 against 25 for the app page's formula [M] [I]. (Sources: F1366, F1367)
@@ -1257,10 +1256,9 @@ Sources: F1319–F1323
 - Vendor benchmarks conflict: median CPA is $32.74 in one Triple Whale-based article, $15.78 in a Triple Whale page, and clusters from $3.75 to $10.10 in a third vendor's data. Triple Whale material also disagrees on the 2025 ROAS direction. Samples, periods and regions are inconsistently stated, and one page's stated period (to Oct 2026) is later than its date. One article gives two values for Convenience Services CPA ($0.14 and $0.13).
 - The platform publishes no cross-industry benchmark of its own in these sources.
 - Two creator videos differ on whether the SPC age exclusion is under 12 or under 18; no platform page found settles it.
-- The ad group quota tier is set by the account's highest monthly spend in the past 12 months [M] ([source](https://ads.tiktok.com/resources/help/article/ad-account-limits?lang=en)).
 - No page found says how the Account Optimization Score is calculated or weighted; only that it tracks best practices, and the ROAS link comes from client testing that may not match yours. Who is eligible for Account Optimization recommendations is not stated.
 - The bulk import size limit is given as 2 MB and "listed with a 500-row limit"; the pages do not say which is enforced or whether they apply in all regions.
-- The number of campaigns that SKAN allows before the limit applies is not stated.
+- The number of dedicated iOS campaigns per app is stated as 15 (with 5 ad groups per campaign) on one page and as 30 in total (15 for TikTok placement) on another; see module 09 section 2.7 and module 22. [M] (F1375, F1376, F1377)
 - Which three e-commerce events were added to the Pixel in December 2020 is not stated.
 - Showtimes allowlist criteria and Smart Bid Protection eligibility are decided by TikTok and not published.
 - Mini Games protected-data access is available only for the U.S. launch [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-develop-tiktok-mini-games?lang=en)).
@@ -1296,7 +1294,7 @@ Sources: F1319–F1323
    **Answer:** Every ad on that ad account pauses, even if individual campaign budgets still have room. The cap limits the money the whole ad account spends. The ad group quota limits how many ad groups can be active at once, and it depends on monthly spend tier.
 
 10. You are tempted to edit a new ad group's budget and bid every day. What does the platform advise instead?
-    **Answer:** Avoid judging or editing during the learning period, since edits in the first three days may affect passing it. After three days, change one thing at a time and move budget or bid by no more than 20% per change. Make sure the budget is big enough to produce enough conversions to learn from.
+    **Answer:** Avoid judging or editing during the learning period, since edits in the first three days may affect passing it. After three days, change one thing at a time and keep each step small: a 2022 blog page says no more than 20% per change, the 2026 About Budget page allows up to 30% for the campaign budget after learning (40% during it), and the smaller figure is the safer one when unsure. Make sure the budget is big enough to produce enough conversions to learn from.
 
 ## 7. Connects to
 

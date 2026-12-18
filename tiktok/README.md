@@ -41,7 +41,7 @@ Reference page: [limits and rules](reference/limits.md) lists the numbers TikTok
 | [11-diagnostics](11-diagnostics.md) | Read statuses, use Ad Assistant diagnosis and catalog diagnostics, and work through a fix list when ads do not deliver or cost rises |
 | [12-playbooks](12-playbooks.md) | Follow step-by-step recipes that combine the other modules, with the reason and source module for every step |
 | [13-policy-privacy](13-policy-privacy.md) | Tell whether a product or ad is allowed, which industries are restricted, how ad review and account review work, and which rules apply in Vietnam where documented |
-| [14-glossary](14-glossary.md) | 14 — Glossary (TikTok) |
+| [14-glossary](14-glossary.md) | Look up any term the modules use, A to Z, with the module that defines it |
 | [15-sources-changelog](15-sources-changelog.md) | Where the facts come from, a dated timeline of platform and API changes, changes reported by practitioners but not confirmed, what could not be read, and the open questions |
 | [16-learning-resources](16-learning-resources.md) | What to read or watch next: the official training, the most-used official pages, and ranked videos and practitioner reading for each topic |
 | [17-project-runbook](17-project-runbook.md) | Choose the objective, campaign type, goal and structure for a business with decision trees, and run a whole six-month project: phases, cadence, incident playbooks and three simulated projects |
@@ -55,7 +55,7 @@ Reference page: [limits and rules](reference/limits.md) lists the numbers TikTok
 ## 2. How every module is built
 
 1. **The idea in plain words**, with key terms (linked to the glossary).
-2. **Mechanics**: how the platform works, from its own pages, each sub-section ending in a Sources line (F-numbers).
+2. **Mechanics**: how the platform works, from its own pages, each sub-section ending in a Sources line (F-numbers); this holds for the teaching modules (00 to 13 and 17 to 25), and the reference modules 14, 15 and 16 are laid out differently.
 3. **Practitioner evidence**: what agencies, tool makers and trade press report, with their sample and method, and whether it agrees with the platform.
 4. **Field hypotheses (untested)**: claims from creator videos and AI advisors, with a way to test each one.
 5. **What is not known**: open questions and pages that disagree.

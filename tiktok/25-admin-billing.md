@@ -1,6 +1,6 @@
 # 25 — Admin and billing
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the business side of advertising on TikTok: how you pay, who may touch the money, and what happens when TikTok stops or questions an account. It builds on the account structure in module 00, and it is the practical companion to the rules on policy (13), leads (08) and creators (23).
 **Read first:** [00 — Foundations](00-foundations.md), [13 — Policy and privacy](13-policy-privacy.md)
@@ -754,7 +754,7 @@ Sources: F704, F705, F706, F707, F708, F709, F710, F711, F712, F713, F714, F715,
 #### Promotional codes and coupon terms
 A **promotional code** is a one-time offer of ad credit that TikTok gives to selected advertisers. The terms the platform states: [M]
 - Promotional codes are offered only to advertisers who pre-load or credit their ad accounts in advance.
-- Activate the code by its expiration date and meet the requirements in the promotional material. You may need to accrue a minimum ad spend and be successfully billed before the credit is applied.
+- Activate the code by its expiration date and meet the requirements in the promotional material (the promotional codes terms page, April 2025). The How to activate promotional codes page (December 2026) says promo codes must be activated manually within 14 days of receiving them [M]. The expiry date on your code and the 14 days are two separate statements and no page says which is shorter in every case, so activate within 14 days of receiving the code and never later than the stated expiry. [I] You may need to accrue a minimum ad spend and be successfully billed before the credit is applied.
 - Promotional credit normally expires on 31 March of the year after you activate the offer.
 - Spending beyond the credit is charged to you. You can suspend ads before the credit runs out, and you are not notified when it is used up.
 - It cannot be transferred, sold or bartered. TikTok decides the pricing and the amount and type of advertising it buys and may revoke the offer at any time, for any reason.
@@ -772,7 +772,7 @@ Coupons (general terms): [M]
 
 Common mistake: assuming spend on tax counts toward a spend-match offer. It does not.
 
-Sources: F793, F794, F795, F796, F797, F798, F799, F800, F801, F802, F803, F804, F806, F807, F808, F809, F810, F811, F812, F889, F890, F891, F892, F893, F894, F895
+Sources: F793, F794, F795, F796, F797, F798, F799, F800, F801, F802, F803, F804, F806, F807, F808, F809, F810, F811, F812, F889, F890, F891, F892, F893, F894, F895, F1764
 
 ### 2.5 Incentive programs and rebates
 
@@ -995,7 +995,7 @@ Documents "may be required" to show the business or organisation is eligible to 
 
 Creating an ad account requires verifying the business [M]. Verifying at Business Center level passes verified status to every ad account under it [M]. For some businesses, verification is mandatory once spend crosses a threshold: crossing it triggers a notification and starts a countdown to the deadline, and finishing before the deadline keeps campaigns running instead of being paused [M]. The pages do not state the threshold value in the material found here.
 
-Track status in Ads Manager under Account Setup, then Basic Information, then Account Status [M]. Verification is only for users aged 18 or older [M]. Identity is confirmed by SMS or voice call before the application is submitted [M]. Review typically takes 1 to 5 business days [M]. Once verified, the company name and category are added to the Business Profile [M]. Verified Business Accounts (the Blue-V mark) are needed for advanced commercial features such as Destination Links, and a Business Account becomes one only after TikTok verifies it [M].
+Track status in Ads Manager under Account Setup, then Basic Information, then Account Status [M]. Verification is only for users aged 18 or older [M]. Identity is confirmed by SMS or voice call before the application is submitted [M]. Review typically takes 1 to 5 business days (register-a-business-account page, May 2026) [M]; the About business verification page (September 2026) says a Business Center pending status may take up to two business days [M]. The pages differ; plan for up to 5 business days. [I] Once verified, the company name and category are added to the Business Profile [M]. Verified Business Accounts (the Blue-V mark) are needed for advanced commercial features such as Destination Links, and a Business Account becomes one only after TikTok verifies it [M].
 
 #### Document requirements
 
@@ -1054,7 +1054,7 @@ Brand Check is a check that the brand in an ad belongs to the advertiser. The ad
 
 If a TikTok for Business account is compromised, TikTok suspends it; after investigation it notifies you and reimburses charges from unauthorised activity [M]. A locked-out account is recovered after support verifies ownership [M]. After too many code requests, wait at least one hour [M]. Before login troubleshooting, make sure you can reach the linked phone or email, which you change under Account Settings, then User Settings [M]. For failed card payments: check funds or credit, turn off VPN or pop-up blockers, and confirm the card supports 3D Secure (3DS) and that 3DS is correct, or ask the issuing bank [M].
 
-Sources: F987–F989, F991–F998, F1000–F1003, F1008–F1010, F1011–F1017, F1018–F1019, F1024–F1025, F1027–F1028, F1032–F1038, F1040–F1045, F1062–F1069, F1074–F1075, F1077–F1079, F1082–F1083, F1085–F1088, F1092–F1095, F1099–F1107, F1108, F1111–F1112, F1122–F1125, F1131–F1138, F1142–F1149
+Sources: F987–F989, F991–F998, F1000–F1003, F1008–F1010, F1011–F1017, F1018–F1019, F1024–F1025, F1027–F1028, F1032–F1038, F1040–F1045, F1062–F1069, F1074–F1075, F1077–F1079, F1082–F1083, F1085–F1088, F1092–F1095, F1099–F1107, F1108, F1111–F1112, F1122–F1125, F1131–F1138, F1142–F1149, F1765
 
 ### 2.8 Suspension, appeals and transaction appeals
 

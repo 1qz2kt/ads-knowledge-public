@@ -1,6 +1,6 @@
 # 01 — How delivery works
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (bid strategy names, Bid Cap, Catalog Sales note and bid-change figures, T-08); earlier: 2026-12-17 (auction inputs named by the glossary and bidding page; three answered items taken out of section 5; dynamic daily budget and pace setting added, T-06); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (bid strategy names, Bid Cap, Catalog Sales note and bid-change figures, T-08); earlier: 2026-12-17 (auction inputs named by the glossary and bidding page; three answered items taken out of section 5; dynamic daily budget and pace setting added, T-06); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module explains what happens between pressing "publish" and an ad reaching a viewer: the auction, budget spending, the learning phase and ad review. It builds on the account and campaign basics in module 00 and feeds the structure, bidding and diagnostic modules that follow.
 **Read first:** [00 — Foundations](00-foundations.md)
@@ -319,7 +319,7 @@ Sources: F6, F36, F54, F55, F129, F130, F131, F132, F133, F134, F135, F136, F137
 ### 2.8 Ad review and rejected ads
 
 #### What ad review is
-[**Ad review**](14-glossary.md#ad-review) is the check an ad goes through before it can serve. [I] The pages say that an ad under review cannot be activated, that creatives must pass review before they count toward a booking, and that App Profile Pages are also reviewed and must follow TikTok ad creative and industry policies. [M] Private, rejected, deleted or suspended-account videos cannot be used in ads. [M] How long review takes and exactly which edits trigger a new review are not stated on any page found.
+[**Ad review**](14-glossary.md#ad-review) is the check an ad goes through before it can serve. [I] The pages say that an ad under review cannot be activated, that creatives must pass review before they count toward a booking, and that App Profile Pages are also reviewed and must follow TikTok ad creative and industry policies. [M] Private, rejected, deleted or suspended-account videos cannot be used in ads. [M] The Ad review FAQ says new ads are reviewed automatically after setup, most within 24 hours, and some take longer; it also says only edits to previously approved ads or ad groups trigger a new review, naming a change of ad group targeting location or of an ad's creative (read 2026-12-05). [M] The field-by-field table of which edits trigger review (targeting, video, display name, profile image and tracking do; budget, schedule, bidding and optimization do not) is in [module 22 section 2.9](22-placements-brand-safety.md). [M]
 
 #### Seeing and reading a status
 Click View beside a status to open an action card with recommended steps; for a disapproved item the card shows the policy reason and fix suggestions. [M] You can filter ads by primary status with the search and filter bar or the column header. [M]
@@ -347,7 +347,7 @@ Auto-Fix is a different tool in the Import Ads module; it corrects errors in an 
 - Applying Smart Fix without reading the repair (it replaces the original). [M]
 - Expecting Smart Fix for restricted industries. [M]
 
-Sources: F53, F218, F219, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242, F244, F246, F247, F311, F345, F346, F347
+Sources: F53, F218, F219, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242, F244, F246, F247, F311, F345, F346, F347, F466, F467, F468, F469, F470, F471
 
 ### 2.9 Delivery issues in LIVE and Streaming campaigns
 
@@ -436,10 +436,10 @@ Sources: F146, F147, F148, F149, F161, F295, F348, F257, F103, F82, F195, F22
 #### Review time and creative volume
 | Who and when | Claim | How to test it | Relation to the platform's statements |
 |---|---|---|---|
-| Creator video "STOP Wasting Money on TikTok Ads", own test [S] | Automated review of a published campaign takes about 4 to 5 to 10 minutes (the range is unclear). | Record submission and approval timestamps for 10 ads. | No platform page found gives a review time. |
+| Creator video "STOP Wasting Money on TikTok Ads", own test [S] | Automated review of a published campaign takes about 4 to 5 to 10 minutes (the range is unclear). | Record submission and approval timestamps for 10 ads. | The platform's Ad review FAQ gives a longer figure: most ads are reviewed within 24 hours and some take longer (read 2026-12-05). [M] The minutes figure is one own test; plan on the platform's 24 hours and treat minutes as a best case. [I] |
 | Creator video "The NEW Way To Run TikTok LEAD Ads" [S] | Run at least 3 to 7 creative variations to avoid fast ad fatigue. | Run 3 versus 7 variations with equal budget and compare frequency and cost. | Partly supported: pages recommend 3 to 5 ad versions per ad group and at least 3 creatives per Smart Performance Campaign. |
 
-Sources: F252, F349, F371, F250
+Sources: F252, F349, F371, F250, F466
 
 ## 5. What is not known
 
@@ -449,7 +449,7 @@ Sources: F252, F349, F371, F250
 - The Budget best practices page and the About Budget page disagree on post-learning budget increases (50% versus 30%); the two search learning-phase pages disagree on duration (3 to 7 days versus about 5 days).
 - The second booking condition for a Reach & Frequency reservation is not stated.
 - Which exact edits retrigger the learning phase is not listed; only a sudden large budget increase is named.
-- A platform page states that certain edits to already approved ads or ad groups trigger a new review [M] ([source](https://ads.tiktok.com/resources/help/article/changes-trigger-review-process?lang=en)); the full list of edits is not shown here, and ad review duration is not published on any page found; only one creator video gives a rough figure.
+- A platform page states that certain edits to already approved ads or ad groups trigger a new review [M] ([source](https://ads.tiktok.com/resources/help/article/changes-trigger-review-process?lang=en)); the full list is in module 22 section 2.9. Ad review duration is given only as a typical figure (most ads within 24 hours, some longer); no page gives a shortest or guaranteed time, and the one creator video that gives minutes is an own test. [M] (F466)
 - Whether the proportional-hours budget rule for partial days applies beyond Max Delivery on Product GMV Max is not stated; the LIVE GMV Max Max Delivery page, read on 2026-12-17, describes a daily time window and no proportional rule. [M] (F278)
 
 Sources: F452, F453, F450

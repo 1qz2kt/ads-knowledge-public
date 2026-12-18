@@ -1,6 +1,6 @@
 # 07 — Catalog and commerce
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (ROI protection and gross revenue corrected, return figures and LIVE ROI added, T-09; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (ROI protection and gross revenue corrected, return figures and LIVE ROI added, T-09; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module is where the campaign you built in the earlier modules gets something to sell. It sits after the modules on signals, campaign structure, bidding, audiences and creative, because catalog and shop ads reuse all of them, and it feeds the diagnostics module when numbers look wrong.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -275,7 +275,7 @@ Why it matters [I]: product recommendations, retargeting and product-level repor
 
 Conditions to know:
 - Since 31 May 2024 the rate in Catalog Manager is calculated for the catalog's origin country [M].
-- Connecting multiple catalogs to the same pixel or app can lower the match rate of each catalog [M]. Example [I]: a pixel sends 1,000 Add to Cart events; 600 are for items in catalog A and 400 for items in catalog B. Each catalog, checked alone, appears to match only a part of the events. Keeping all items in one catalog avoids this (2.1).
+- Several catalogs on one pixel or app lower each catalog's match rate (stated in 2.1). Example [I]: a pixel sends 1,000 Add to Cart events; 600 are for items in catalog A and 400 for items in catalog B. Each catalog, checked alone, appears to match only a part of the events. Keeping all items in one catalog avoids this (2.1).
 - Match rates do not show if the pixel or app has passed back no events in the past 7 days [M].
 
 #### Why events fail to match, and the fix

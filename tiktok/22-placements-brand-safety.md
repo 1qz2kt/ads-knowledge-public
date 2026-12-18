@@ -1,6 +1,6 @@
 # 22 — Placements and brand safety
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module comes after you know how a campaign is built and who it targets. It decides where your ad is allowed to appear, and what content may sit next to it.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [05 — Audiences](05-audiences.md), [06 — Creative](06-creative.md)
@@ -276,7 +276,7 @@ This section covers four different exclusion tools. They act at different points
 | [**Category exclusion**](14-glossary.md#category-exclusion) | Content in categories you choose (up to 4). | TikTok's own feeds and TikTok Lite. |
 | Video Exclusion List (and a Profile Feed Exclusion List) | Specific videos or profiles you name. | Account level, for brand-safety-eligible placements. |
 | [**Block list**](14-glossary.md#block-list) (TikTok Ad Network) | Specific publisher apps by bundle ID. | TikTok Ad Network only. |
-| Negative keywords | Search queries that match your terms. | Search Ads campaigns, ad group level. |
+| Negative keywords | Search queries that match your terms. | Search Ads campaigns; account, campaign or ad group level. |
 
 #### Category exclusion
 Category Exclusion lets you block up to 4 categories when you set up pre-campaign brand safety controls. [M] It applies to the For You, Following, Profile and Search feeds and to TikTok Lite placements. [M] It works for performance auction traffic, app promotion, web conversion and lead generation objectives, but not for product sales. [M] It supports both Spark Ads (ads built from an organic post) and non-Spark ads. [M]
@@ -330,7 +330,7 @@ Sources: F145, F146, F263, F50, F150, F151, F152, F147, F148, F49, F149, F220, F
 #### Negative keywords (Search Ads)
 Keywords are required for Search Ads campaigns; at least 20 per ad group is recommended, and the same figure is advised when first launching. [M] They can be applied only at ad group level [M] and can be added, removed or edited after the campaign is active. [M] After the learning phase, match types can move from broad to phrase or exact to narrow targeting. [M]
 
-A **negative keyword** blocks delivery to queries that match it. [M] It uses the same three match types as regular keywords:
+A **negative keyword** blocks delivery to queries that match it. [M] Unlike the positive keywords above, negative keywords can be set at account, campaign or ad group level, up to 10,000 at each of the campaign, ad group and ad levels and 30,000 in total; account-level ones are added as broad match by default, and they can be added only after the campaign is built and saved [M] (negative keywords setup page, read 2026-12-05). It uses the same three match types as regular keywords:
 
 | Match type | How you type it | Blocking level | Blocks a search when... |
 |---|---|---|---|
@@ -342,7 +342,7 @@ Official example: adding [brown cat] as an exact negative blocks only the search
 
 Rules to remember: singular and plural forms, misspellings and synonyms are not blocked, so add each variation separately. [M] Capitalization variations are all blocked automatically. [M]
 
-Sources: F228, F231, F227, F230, F232, F229, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242
+Sources: F228, F231, F227, F230, F232, F229, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242, F652, F653, F654
 
 ### 2.5 Brand safety and suitability controls
 
@@ -382,7 +382,7 @@ Independent companies can measure how often ads sat next to unsafe content. Inte
 - If a measurement provider does not support a format or placement, impressions or events may be missing from its reports. [M]
 - Third-party coverage of TikTok Ad Network inventory may be limited. [M]
 - Ad formats in CapCut and Lemon8 may not align with standard third-party measurement frameworks. [M]
-- Third-party brand safety and viewability measurement on TikTok Search results may be limited, causing impression or rate discrepancies. [M]
+- Third-party measurement on Search results can be limited; see section 2.1 (Search placements).
 
 Practical meaning: if a vendor reports fewer impressions than Ads Manager, check whether part of the delivery ran on a placement the vendor cannot see before assuming a delivery problem. [I]
 
@@ -479,7 +479,7 @@ The Pulse reservation purchase method is one of Budget, Impressions, Reach or Re
 Sources: F353, F354, F355
 
 #### Brand-safety defaults for reach buys
-Brand Safety Hub account-level defaults cover reach, video views and community interaction objectives by default. [M]
+Account-level Brand Safety Hub defaults for these reach buys: see section 2.5, "Which buys and placements it covers".
 
 Sources: F321
 
@@ -685,7 +685,7 @@ The platform limits how many iOS dedicated campaigns one app can have, because S
 
 Worked example: with the 15-campaign cap for the TikTok placement, an app that already runs 15 TikTok-placement campaigns cannot create a sixteenth; and since only 15 of the 30 may be TikTok placement, at least 15 of a full quota of 30 must belong to other placements. [I]
 
-The help page titled "Performance & reporting considerations for iOS 14 dedicated campaigns" states a lower figure: up to 15 iOS 14+ dedicated campaigns with up to 5 ad groups each per iOS app. The page "About iOS 14 dedicated campaign quota updates" states 30 in total with 15 for the TikTok placement. The two pages are worded differently; the quota page also states that one iOS dedicated campaign with automatic or eligible placement lowers the remaining quota for that app by one for TikTok and by one for TikTok Ad Network [M] ([source](https://ads.tiktok.com/resources/help/article/about-ios-14-dedicated-campaign-quota-updates?lang=en)), but no page found says which figure applies in every case. [M]
+The help page titled "Performance & reporting considerations for iOS 14 dedicated campaigns" (last updated August 2026) states a lower figure: up to 15 iOS 14+ dedicated campaigns with up to 5 ad groups each per iOS app. The page "About iOS 14 dedicated campaign quota updates" (last updated September 2026) states 30 in total with 15 for the TikTok placement and 15 for the TikTok Ad Network. [M] Neither the quota page nor the other states which applies in every case, so plan on the lower figure (15 campaigns, 5 ad groups) when unsure. [I] The two pages are worded differently; the quota page also states that one iOS dedicated campaign with automatic or eligible placement lowers the remaining quota for that app by one for TikTok and by one for TikTok Ad Network [M] ([source](https://ads.tiktok.com/resources/help/article/about-ios-14-dedicated-campaign-quota-updates?lang=en)). [M]
 
 #### Bidding and timing
 
@@ -694,7 +694,7 @@ The help page titled "Performance & reporting considerations for iOS 14 dedicate
 - SKAN 4.0 has 3 attribution windows, reporting up to 35 days. [M]
 - Avoid campaign adjustments for the first 72 hours after launch and after each later adjustment. Then wait an additional 72 hours before judging overall performance, so all SKAN conversion post-backs arrive. [M]
 
-Worked example [I]: launched Monday 09:00, no edits until Thursday 09:00; judging overall performance an additional 72 hours later is Sunday 09:00 (this assumes the extra 72 hours start when the first 72 end; the page does not say). Any edit on Thursday restarts the 72-hour no-adjustment period.
+Worked example [I]: launched Monday 09:00, no edits until Thursday 09:00; judging overall performance an additional 72 hours later is Sunday 09:00 (this assumes the extra 72 hours start when the first 72 end; the page does not say). Any edit on Thursday restarts the 72-hour no-adjustment period. Module 09 cites another page (best practices for in-app event optimization on Pangle) that says to limit changes for the first 7 days; the pages differ, and the longer wait is the safer choice when unsure. [I]
 
 Common mistake: judging a campaign on day one from low SKAN counts. Part of the data has simply not arrived yet. [I]
 
@@ -715,7 +715,7 @@ Common mistake: judging a campaign on day one from low SKAN counts. Part of the 
 - TikTok for Web and TikTok Lite are available only in certain markets. [M]
 - The Creative Library page holds videos, images, Spark Ads, Instant Forms and Add-ons with performance insights. [M]
 
-Sources: F451, F452, F453, F454, F455, F456, F457, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F481, F482, F484, F485, F486, F487, F488, F483, F489, F490, F491, F492, F494, F495, F496, F497, F498, F500, F501, F508, F509, F512, F513, F514, F515, F525, F555, F556, F557, F558, F559, F560, F561, F562
+Sources: F451, F452, F453, F454, F455, F456, F457, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F481, F482, F484, F485, F486, F487, F488, F483, F489, F490, F491, F492, F494, F495, F496, F497, F498, F500, F501, F508, F509, F512, F513, F514, F515, F525, F555, F556, F557, F558, F559, F560, F561, F562, F650, F651
 
 ## 3. Practitioner evidence
 
@@ -785,7 +785,7 @@ Sources: F480
 - Possible values returned by the __PLACEMENT__ macro are not listed.
 - Pulse "brand safety rate" definition and measurement method are not given.
 - Creator-video claims in the tables above are awaiting verification in a live Ads Manager account.
-- No platform page found says whether a failed review after an edit can be resubmitted in place or needs a new ad, or how long a triggered review takes.
+- No platform page found says whether a failed review after an edit can be resubmitted in place or needs a new ad, or how long a triggered review takes (no page gives a time specific to edit-triggered review; the general figure is most ads within 24 hours, see module 01).
 - The two iOS quota pages differ (15 campaigns with 5 ad groups each, versus 30 in total with 15 for the TikTok placement); no page found says which applies when.
 - No page found says whether the extra 72-hour wait before judging starts when the first 72-hour period ends or at launch.
 - Duplicating into Smart+ is limited to select customers; no page found lists who qualifies or when it reaches all accounts.
