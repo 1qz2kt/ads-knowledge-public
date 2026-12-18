@@ -1,6 +1,6 @@
 # 15 — Sources and changelog
 Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (consistency sweep part 2 rows); earlier: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (task-index freshness rows; T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -677,3 +677,19 @@ Modules 04, 06, 07, 13, 21 and 25 had blocks appended late: a catch-all sub-sect
 |---|---|---|---|
 | 2 and 5, row 2027-01-01 | Creation and copy APIs stop supporting non-Search Legacy Manual Flow campaigns for Sales, App Promotion and Lead Generation | The same, and this includes creating their ad groups, standard ads and Smart Creative ads; the page as read lists create and copy endpoints only, and does not say that Ads Manager stops offering manual campaigns | [developer page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3), read 2026-12-06 |
 | 6, open questions | Nothing about GMV Max changes dated 2027 | Noted as not yet recorded: the changes of 15 January and 28 February 2027 [I] | [breaking-changes page](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3); those two entries were not yet read into this library on that day; superseded by the 2026-12-17 rows above |
+
+### 2026-12-18: task-index freshness
+
+Internal check of the [task index](task-index.md) against the modules and pages merged since it was written (T-02 parts 2 to 4, T-05 to T-14 and the two consistency sweeps). All 72 entries were checked: every link and section anchor resolves, and every "not stated" or "no page" claim was read against the page it points to. No research fact was added; each fix below restates text already in the library.
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| Task index, intro | TikTok has no separate limits table or settings list yet | Points to the limits and settings pages; two new entries, 73 (limits) and 74 (settings) | [reference README](reference/README.md) |
+| Task index, entry 40 | 01 §2.8 says review time and which edits trigger a new review are not stated | 01 §2.8 gives the typical review time and the kinds of edit that trigger a new review; 22 §2.9 holds the field-by-field table | 01 §2.8 |
+| Task index, entry 43 | Step sizes quoted with line numbers from 04, 00 and 12 that no longer pointed at those figures | Quoted by section; adds the one statement of the step sizes now in 00 §2.5 and 12 §2.6 | 04 §2.8, 00 §2.5, 12 §2.6 |
+| Task index, entry 60 | 06 §2.10 describes ad group tests; 10 §2.7 and 12 §2.8 say the Alpha supports only campaign-level split tests | Two flows: the Ads Manager toggle compares two ad groups, Experiment Manager (Alpha) compares two campaigns | 06 §2.10, 10 §2.7, 12 §2.8 |
+| Task index, entry 62 | AI label wording cited at 03 line 488 | Line 494 | 03 §2.5 |
+| Task index, entry 68 | Promo code 14-day rule cited at 13 line 1118 | Line 1120 | 13 §2.9 |
+| Task index, entry 72 | The newest entry is August 2026 | Newest policy and product entry is August 2026; the developer changes table runs to upcoming 2027 dates; link added | 15 §2 |
+| Task index, entries 52, 58, 63, 64 | No pointer to the reporting API pages or the maths pages added since | Pointers added to 10 §2.2, 24 §2.1, maths/attribution.md and maths/mmm-data.md | 10, 24, maths |
+| Task index, entries 5, 9, 10, 17, 28, 41, 51 | No pointer to the maths pages or the limits page | Pointers added to the GMV Max and Smart+, auction and pacing, bid strategies and learning phase maths pages, and to two limits rows | maths, reference/limits.md |
