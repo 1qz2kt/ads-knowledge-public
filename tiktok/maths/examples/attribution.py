@@ -350,7 +350,7 @@ def compute():
     share = MOD["modelled"] / rep
     V["mod_obs"], V["mod_mod"], V["mod_rep"], V["mod_share"] = str(MOD["observed"]), str(MOD["modelled"]), str(rep), pct(share, 1)
     V["sent_mod"] = (f"With {MOD['observed']} observed and {MOD['modelled']} modelled conversions the reported figure is {rep}, {rep - MOD['observed']} {word(rep, MOD['observed'], 'more', 'fewer')} than the observed count, "
-                     f"and modelled conversions are {pct(share, 1)} of it; TikTok's page states no such share and does not say how the two are told apart in reporting.")
+                     f"and modelled conversions are {pct(share, 1)} of the reported figure; TikTok's page states no such share and does not say how the two are told apart in reporting.")
     vis = [sum(1 for d in SKAN_DELAYS_H if d <= p) for p in SKAN_PULLS_H]
     assert vis == sorted(vis) and vis[0] < vis[-1] == len(SKAN_DELAYS_H) and max(SKAN_DELAYS_H) <= SKAN_MAX_DELAY_H
     rows = [[f"{p} h", v, len(SKAN_DELAYS_H) - v] for p, v in zip(SKAN_PULLS_H, vis)]
@@ -380,11 +380,12 @@ def compute():
     assert reported < B["orders"] and recv > counted
     V["br_orders"], V["br_reported"], V["br_diff"] = str(B["orders"]), str(reported), str(B["orders"] - reported)
     V["br_pct"] = pct(reported / B["orders"], 0)
+    assert abs(reported / B["orders"] - round(reported / B["orders"], 2)) < 0.005 and reported < B["orders"]
     V["br_obs"], V["br_recv"] = str(counted), str(recv)
     cpr_rep, cpr_real = B["spend"] / reported, B["spend"] / B["orders"]
     V["br_cpr"], V["br_cpo"] = m(cpr_rep, 2), m(cpr_real, 2)
-    V["sent_bridge"] = (f"The shop has {B['orders']} orders and the reported count is {reported}, {B['orders'] - reported} {word(B['orders'], reported, 'more', 'fewer')} in the shop than reported "
-                        f"({pct(reported / B['orders'])} of it); spend of {m(B['spend'], 2)} gives {m(cpr_rep, 2)} per reported conversion against {m(cpr_real, 2)} per shop order, "
+    V["sent_bridge"] = (f"The shop has {B['orders']} orders and the reported count is {reported}, {B['orders'] - reported} {word(reported, B['orders'], 'more', 'fewer')} than the shop count "
+                        f"and equal to {pct(reported / B['orders'])} of the shop count; spend of {m(B['spend'], 2)} gives {m(cpr_rep, 2)} per reported conversion against {m(cpr_real, 2)} per shop order, "
                         f"so the first is {word(cpr_rep, cpr_real)} than the second although both use the same spend.")
     V["rev_rep"], V["rev_net"] = m(rev_rep, 2), m(rev_net, 2)
     V["roi_g"], V["roi_n"] = m(roi_g, 2), m(roi_n, 2)

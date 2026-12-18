@@ -432,296 +432,314 @@
   "src": "official"
  },
  "F73": {
+  "fid": "t11-20261218-011",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-tiktoks-self-attributing-network?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F74": {
   "fid": "official-bdc712-a34430",
   "url": "https://ads.tiktok.com/resources/help/article/about-reporting-discrepancies-between-tiktok-ads-manager-and-mmps?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F74": {
+ "F75": {
   "fid": "t02-20261217-038",
   "url": "https://business-api.tiktok.com/portal/docs/parameters/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F75": {
+ "F76": {
   "fid": "t02-20261217-072",
   "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F76": {
+ "F77": {
   "fid": "t02-20261217-073",
   "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F77": {
+ "F78": {
   "fid": "t10-20261217-041",
   "url": "https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F78": {
+ "F79": {
   "fid": "t10-20261217-042",
   "url": "https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F79": {
+ "F80": {
   "fid": "t02-20261217-074",
   "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F80": {
+ "F81": {
   "fid": "t02-20261217-075",
   "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F81": {
+ "F82": {
   "fid": "t02-20261217-076",
   "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F82": {
+ "F83": {
   "fid": "t10-20261217-040",
   "url": "https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F83": {
+ "F84": {
   "fid": "t11-20261218-002",
   "url": "https://ads.tiktok.com/resources/help/article/about-web-modelled-conversions?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F84": {
+ "F85": {
   "fid": "t11-20261218-003",
   "url": "https://ads.tiktok.com/resources/help/article/about-web-modelled-conversions?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F85": {
+ "F86": {
   "fid": "official-276ea3-f4f17e",
   "url": "https://ads.tiktok.com/resources/help/article/conversion-discrepancies?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F86": {
+ "F87": {
   "fid": "official-444dd2-beffce",
   "url": "https://ads.tiktok.com/resources/help/article/performance-reporting-considerations-ios14-dedicated-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F87": {
+ "F88": {
   "fid": "official-444dd2-208080",
   "url": "https://ads.tiktok.com/resources/help/article/performance-reporting-considerations-ios14-dedicated-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F88": {
+ "F89": {
   "fid": "official-444dd2-aa401d",
   "url": "https://ads.tiktok.com/resources/help/article/performance-reporting-considerations-ios14-dedicated-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F89": {
+ "F90": {
   "fid": "official-444dd2-d49641",
   "url": "https://ads.tiktok.com/resources/help/article/performance-reporting-considerations-ios14-dedicated-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F90": {
+ "F91": {
   "fid": "official-444dd2-f49a50",
   "url": "https://ads.tiktok.com/resources/help/article/performance-reporting-considerations-ios14-dedicated-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F91": {
+ "F92": {
   "fid": "official-cd4d27-093f3d",
   "url": "https://ads.tiktok.com/resources/help/article/about-automated-rules-attribution-settings-for-skan-4-app-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F92": {
+ "F93": {
   "fid": "t11-20261218-022",
   "url": "https://ads.tiktok.com/resources/help/article/about-skan-4-0-and-tiktok?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F93": {
+ "F94": {
   "fid": "official-3ac02e-ffd778",
   "url": "https://ads.tiktok.com/resources/help/article/about-ios-real-time-conversion-reporting?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F94": {
+ "F95": {
   "fid": "official-3ac02e-596150",
   "url": "https://ads.tiktok.com/resources/help/article/about-ios-real-time-conversion-reporting?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F95": {
+ "F96": {
   "fid": "official-3ac02e-27dcf4",
   "url": "https://ads.tiktok.com/resources/help/article/about-ios-real-time-conversion-reporting?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F96": {
+ "F97": {
   "fid": "t11-20261218-023",
   "url": "https://ads.tiktok.com/resources/help/article/about-skan-4-0-and-tiktok?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F97": {
+ "F98": {
   "fid": "t09-20261218-017",
   "url": "https://ads.tiktok.com/resources/help/article/about-maximize-net-sales-for-shop-ads?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F98": {
+ "F99": {
   "fid": "t09-20261218-037",
   "url": "https://ads.tiktok.com/resources/help/article/about-maximize-net-sales-for-shop-ads?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F99": {
+ "F100": {
   "fid": "t11-20261218-024",
   "url": "https://arxiv.org/html/2606.26690v1",
   "tier": "E",
   "src": "engineering"
  },
- "F100": {
+ "F101": {
   "fid": "t11-20261218-026",
   "url": "https://arxiv.org/html/2606.26690v1",
   "tier": "E",
   "src": "engineering"
  },
- "F101": {
+ "F102": {
   "fid": "t11-20261218-027",
   "url": "https://arxiv.org/html/2606.26690v1",
   "tier": "E",
   "src": "engineering"
  },
- "F102": {
+ "F103": {
   "fid": "t11-20261218-028",
   "url": "https://arxiv.org/html/2606.26690v1",
   "tier": "E",
   "src": "engineering"
  },
- "F103": {
+ "F104": {
   "fid": "t11-20261218-029",
   "url": "https://arxiv.org/html/2606.26690v1",
   "tier": "E",
   "src": "engineering"
  },
- "F104": {
+ "F105": {
   "fid": "t11-20261218-030",
   "url": "https://arxiv.org/html/2606.26690v1",
   "tier": "E",
   "src": "engineering"
  },
- "F105": {
+ "F106": {
   "fid": "t11-20261218-032",
   "url": "https://arxiv.org/html/2606.26690v1",
   "tier": "E",
   "src": "engineering"
  },
- "F106": {
+ "F107": {
   "fid": "official-2001e3-caf98a",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F107": {
+ "F108": {
   "fid": "official-2001e3-17428a",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F108": {
+ "F109": {
   "fid": "t09-20261218-012",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F109": {
+ "F110": {
   "fid": "official-2001e3-e43298",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F110": {
+ "F111": {
   "fid": "official-2001e3-b4e185",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F111": {
+ "F112": {
   "fid": "official-2001e3-b121bc",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F112": {
+ "F113": {
   "fid": "t09-20261218-013",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F113": {
+ "F114": {
+  "fid": "t11-20261218-034",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F115": {
+  "fid": "t11-20261218-035",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F116": {
+  "fid": "t11-20261218-036",
+  "url": "https://ads.tiktok.com/resources/help/article/about-updates-to-smart-plus?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F117": {
   "fid": "t09-20261218-034",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-web-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F114": {
+ "F118": {
   "fid": "t09-20261218-035",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F115": {
+ "F119": {
   "fid": "t09-20261218-033",
   "url": "https://ads.tiktok.com/resources/help/article/about-updates-to-smart-plus?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F116": {
+ "F120": {
   "fid": "t09-20261218-008",
   "url": "https://ads.tiktok.com/resources/help/article/how-to-see-reporting-for-your-product-gmv-max-campaign?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F117": {
+ "F121": {
   "fid": "official-2001e3-22a974",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F118": {
+ "F122": {
   "fid": "t02-20261217-070",
   "url": "https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F119": {
+ "F123": {
   "fid": "t11-20261218-005",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-analytics-performance-comparison?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F120": {
+ "F124": {
   "fid": "t11-20261218-009",
   "url": "https://ads.tiktok.com/resources/help/article/about-self-attribution-transition?lang=en",
-  "tier": "M",
-  "src": "official"
- },
- "F121": {
-  "fid": "t11-20261218-011",
-  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-tiktoks-self-attributing-network?lang=en",
   "tier": "M",
   "src": "official"
  }

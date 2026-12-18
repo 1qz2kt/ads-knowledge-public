@@ -9,7 +9,7 @@ This page asks how a conversion count in TikTok Ads Manager is made: which touch
 - **No textbook or peer-reviewed theory is relied on.** Last touch, first touch and linear credit are rules of bookkeeping, not results to prove; there is no `[T]` claim. Where the page reports research it is one paper by TikTok-affiliated authors, tagged `[E]`, and reported as that paper's own test (section 4.8).
 - **The paper is not shown to be TikTok Ads Manager's attribution.** Its authors are TikTok-affiliated, and it says its method runs on top of an existing production attribution pipeline for paid-attributed daily new users; it does not mention Ads Manager and does not say advertisers can use it F4, F5.
 - **TikTok's pages give a size for no cause of a difference.** The page names causes of gaps (windows, time zones, dating, matching, modelling) and gives no size for any of them F6, F7. The toy bridge in section 4.7 shows direction only `[I]`.
-- **Three wordings the library flagged are dated here, not resolved** (section 4.4 and section 4.3): the MMP view-through window (48 or 24 hours), "more than" or "at least" six seconds, and a "June 2" with no year.
+- **Three wordings the library flagged are dated here, not resolved** (section 4.3, with the MMP window toy in section 4.4): the MMP view-through window (48 or 24 hours), "more than" or "at least" six seconds, and a "June 2" with no year.
 - The toy numbers are illustrative inputs, not a benchmark and not TikTok data. Where TikTok states a figure the page says so.
 
 ## 1. The question this page answers
@@ -31,8 +31,8 @@ This page asks how a conversion count in TikTok Ads Manager is made: which touch
 - <!--c:sent_date-->Both ways of dating total 7 conversions. Day 1 shows 3 by touch date and 1 by purchase date, which is higher by touch date; and the day-1 figure dated by touch grows from 1 on a day-1 pull to 3 on a day-6 pull, so a recent day dated by the touch is smaller when pulled early than when pulled late.<!--/c-->
 - <!--c:sent_mmpview-->Of 7 toy view-then-install gaps a 24-hour MMP view window credits 3 and a 48-hour window credits 6, which is 3 more; the two TikTok pages name different upper limits, so which one applies changes the count.<!--/c--> <!--c:sent_cross-->If TikTok credits 10 installs and 3 of them have a later click on another network, a last-click MMP credits TikTok with 7, 3 fewer than TikTok's own count.<!--/c-->
 - <!--c:sent_dedup-->The 6 cases carry 12 records of 6 real orders; with the stated rules 9 purchases are counted, more than the 6 real orders, because 3 of the cases fall outside a rule that matches the copies; with no deduplication at all 12 would be counted, 3 more than with the stated rules.<!--/c-->
-- <!--c:sent_mod-->With 80 observed and 12 modelled conversions the reported figure is 92, 12 more than the observed count, and modelled conversions are 13.0% of it; TikTok's page states no such share and does not say how the two are told apart in reporting.<!--/c-->
-- <!--c:sent_bridge-->The shop has 200 orders and the reported count is 126, 74 more in the shop than reported (63% of it); spend of 3,000.00 gives 23.81 per reported conversion against 15.00 per shop order, so the first is higher than the second although both use the same spend.<!--/c-->
+- <!--c:sent_mod-->With 80 observed and 12 modelled conversions the reported figure is 92, 12 more than the observed count, and modelled conversions are 13.0% of the reported figure; TikTok's page states no such share and does not say how the two are told apart in reporting.<!--/c-->
+- <!--c:sent_bridge-->The shop has 200 orders and the reported count is 126, 74 fewer than the shop count and equal to 63% of the shop count; spend of 3,000.00 gives 23.81 per reported conversion against 15.00 per shop order, so the first is higher than the second although both use the same spend.<!--/c-->
 
 ## 2. The idea in plain words
 
@@ -165,7 +165,7 @@ Sources: F14, F15, F49, F50, F51, F52, F54, F55, F56, F57, F58, F59, F60, F61, F
 
 ### 4.4 TikTok against an MMP and Google Analytics
 
-**TikTok states `[M]`.** The reporting-discrepancies page lists four causes: attribution methodology (TikTok self-attributes within its lookback window, while MMPs mostly use last click and deduplicate across networks), time zone, lookback windows that may be set differently, and reporting timing F6. The Ads Manager window controls only Ads Manager reporting, not the MMP's, and TikTok says to keep the two the same F64, F65. Under the Self-Attributing Network the MMP keeps final attribution and SAN improves recognition and reporting in Ads Manager without affecting the MMP's final logic; the page does not describe how SAN deduplicates or how its counts differ from the MMP's F66. Engaged view-through conversions appear in MMP reports as click-through F67. For Google Analytics the conversion-discrepancies page names: session tracking (GA UTM tags are single-session, the TikTok Pixel multi-session, and TikTok credits a click that converts up to 24 hours later), the in-app browser, GA measuring all channels with last click as its default, different matching methods, ad blocking and dating by impression time F7, F68, F69, F70, F71, F14. The Google Analytics connection can compare attribution results with TikTok for the purchase key event only F72.
+**TikTok states `[M]`.** The reporting-discrepancies page lists four causes: attribution methodology (TikTok self-attributes within its lookback window, while MMPs mostly use last click and deduplicate across networks), time zone, lookback windows that may be set differently, and reporting timing F6. The Ads Manager window controls only Ads Manager reporting, not the MMP's, and TikTok says to keep the two the same F64, F65. Under the Self-Attributing Network the MMP keeps final attribution and SAN improves recognition and reporting in Ads Manager without affecting the MMP's final logic; the page does not describe how SAN deduplicates or how its counts differ from the MMP's F66. Engaged view-through conversions appear in MMP reports as click-through F67. For Google Analytics the conversion-discrepancies page names: session tracking (GA UTM tags are single-session, the TikTok Pixel multi-session, and TikTok credits conversions completed within 24 hours of the click), the in-app browser, GA measuring all channels with last click as its default, different matching methods, ad blocking and dating by impression time F7, F68, F69, F70, F71, F14. The Google Analytics connection can compare attribution results with TikTok for the purchase key event only F72. After a move to SAN, TikTok advises keeping the legacy integration active for at least 60 days and says conversions and clicks may fluctuate on the day of the transition F73.
 
 **Our arithmetic `[I]`.** Three of these causes can be counted on a toy.
 
@@ -198,15 +198,15 @@ Inputs: the two MMP view-through limits (48 and 24 hours) are the two TikTok pag
 <!--/table-->
 
 - <!--c:sent_evta-->For 12 toy installs the MMP shows 9 click-through installs against 5 in Ads Manager, higher by 4, because engaged views are shown as clicks; the totals are equal.<!--/c-->
-- <!--c:sent_cross-->If TikTok credits 10 installs and 3 of them have a later click on another network, a last-click MMP credits TikTok with 7, 3 fewer than TikTok's own count.<!--/c--> TikTok's pages say MMPs mostly credit the last click and deduplicate across networks F73, which is the case this toy counts; they give no size.
+- <!--c:sent_cross-->If TikTok credits 10 installs and 3 of them have a later click on another network, a last-click MMP credits TikTok with 7, 3 fewer than TikTok's own count.<!--/c--> TikTok's pages say MMPs mostly credit the last click and deduplicate across networks F74, which is the case this toy counts; they give no size.
 
-Sources: F6, F64, F65, F66, F67, F7, F68, F69, F70, F71, F72, F60, F73
+Sources: F6, F64, F65, F66, F67, F7, F68, F69, F70, F71, F72, F73, F60, F74
 
 ### 4.5 Deduplication across the Pixel and the Events API
 
 Module [02](../02-signals.md) section 2.7 holds the settled rule (T-10); this section only runs it.
 
-**TikTok states `[M]`.** The developer page: events with the same event source ID, event name and `event_id` are duplicates; TikTok keeps the first and discards later ones received within 48 hours of it; a duplicate within 5 minutes is merged into the first where possible F74, F75, F76. The Help Center page words the Pixel-plus-server case as merged or deduplicated when the copy arrives more than 5 minutes after the first and within 48 hours, and its rendered text does not say what happens inside the first 5 minutes F77, F78. When the Events API sends no `event_id` but the `_ttp` cookie, TikTok tries cookie-based deduplication with a 5-minute window, dropping only Events API events F79, F80, F81. Different events split between the channels need no deduplication F82.
+**TikTok states `[M]`.** The developer page: events with the same event source ID, event name and `event_id` are duplicates; TikTok keeps the first and discards later ones received within 48 hours of it; a duplicate within 5 minutes is merged into the first where possible F75, F76, F77. The Help Center page words the Pixel-plus-server case as merged or deduplicated when the copy arrives more than 5 minutes after the first and within 48 hours, and its rendered text does not say what happens inside the first 5 minutes F78, F79. When the Events API sends no `event_id` but the `_ttp` cookie, TikTok tries cookie-based deduplication with a 5-minute window, dropping only Events API events F80, F81, F82. Different events split between the channels need no deduplication F83.
 
 **Worked example 5.**
 
@@ -225,23 +225,23 @@ Inputs: the rule is the developer page's (48 hours, 5 minutes); the order IDs an
 
 - <!--c:sent_dedup-->The 6 cases carry 12 records of 6 real orders; with the stated rules 9 purchases are counted, more than the 6 real orders, because 3 of the cases fall outside a rule that matches the copies; with no deduplication at all 12 would be counted, 3 more than with the stated rules.<!--/c-->
 
-Sources: F74, F75, F76, F77, F78, F79, F80, F81, F82
+Sources: F75, F76, F77, F78, F79, F80, F81, F82, F83
 
 ### 4.6 What TikTok models
 
-**Web `[M]`.** The About Web Modeled Conversions page (last updated February 2025) covers campaigns optimised for website events: TikTok may report modelled conversions when actual conversions are unobservable F16. It says TikTok analyses ad interaction data and aggregated datasets to find additional unobserved conversions, bases modelled figures on actual conversion data where the link between ad interactions and the event is strong or the data partial, validates and refines the models against ground truth datasets, reports a modelled conversion only when confidence is high that it came from the campaign's interactions, and admits modelled solutions may not be perfect F83, F84, F17. It states no number, threshold or confidence level, does not say how modelled conversions are labelled or separated from observed ones in reporting, and names no opt-out F3. Google Analytics, for comparison, receives modelled conversions for some channels F85.
+**Web `[M]`.** The About Web Modeled Conversions page (last updated February 2025) covers campaigns optimised for website events: TikTok may report modelled conversions when actual conversions are unobservable F16. It says TikTok analyses ad interaction data and aggregated datasets to find additional unobserved conversions, bases modelled figures on actual conversion data where the link between ad interactions and the event is strong or the data partial, validates and refines the models against ground truth datasets, reports a modelled conversion only when confidence is high that it came from the campaign's interactions, and admits modelled solutions may not be perfect F84, F85, F17. It states no number, threshold or confidence level, does not say how modelled conversions are labelled or separated from observed ones in reporting, and names no opt-out F3. Google Analytics, for comparison, receives modelled conversions for some channels F86.
 
-**iOS `[M]`.** On iOS 14 or later dedicated campaigns, Ads Manager reports SKAN data only, so it can differ from MMP reports F86. SKAN conversions for campaigns with more than one ad group are modelled from first-party ad engagement signals and statistical methods, only at ad group and ad level; the page says nothing about labels F18, F87. SKAN conversions can be delayed by a random period of up to 72 hours and are reported when TikTok receives them F88; TikTok advises waiting 72 hours after launch and after each adjustment and 72 more before judging overall performance F89. SKAN 4.0 has three windows (0-2, 3-7 and 8-35 days) and reporting up to 35 days F90, F91; the source_id data improves TikTok's modelling for ad groups and creatives F92. MMP-side modelling settings (Adjust's probabilistic modelling window, Kochava's modelled lookback window and similar) are named on the iOS real-time reporting page, which also says that turning off SKAN reporting removes SKAN data from Ads Manager and MMP reporting F93, F94, F95. Module [10](../10-measurement.md) section 2.6 gives the postback timing.
+**iOS `[M]`.** On iOS 14 or later dedicated campaigns, Ads Manager reports SKAN data only, so it can differ from MMP reports F87. SKAN conversions for campaigns with more than one ad group are modelled from first-party ad engagement signals and statistical methods, only at ad group and ad level; the page says nothing about labels F18, F88. SKAN conversions can be delayed by a random period of up to 72 hours and are reported when TikTok receives them F89; TikTok advises waiting 72 hours after launch and after each adjustment and 72 more before judging overall performance F90. SKAN 4.0 has three windows (0-2, 3-7 and 8-35 days) and reporting up to 35 days F91, F92; the source_id data improves TikTok's modelling for ad groups and creatives F93. MMP-side modelling settings (Adjust's probabilistic modelling window, Kochava's modelled lookback window and similar) are named on the iOS real-time reporting page, which also says that turning off SKAN reporting removes SKAN data from Ads Manager and MMP reporting F94, F95, F96. Module [10](../10-measurement.md) section 2.6 gives the postback timing.
 
-**AdAttributionKit and aggregated measurement: not stated.** The TikTok pages read do not mention Apple's AdAttributionKit F96, and the pages read describe no aggregated event measurement feature of TikTok's own.
+**AdAttributionKit and aggregated measurement: not stated.** The TikTok pages read do not mention Apple's AdAttributionKit F97, and the pages read describe no aggregated event measurement feature of TikTok's own.
 
 **Other cases: not stated.** The pages read give no modelled-conversion rule for consent gaps, for offline events, for Smart+ or for GMV Max.
 
 **Worked example 6.**
 
-Inputs: the observed and modelled counts are illustrative inputs, not a benchmark; TikTok states no modelled share. The delays are illustrative, within the up-to-72-hour limit TikTok states F88.
+Inputs: the observed and modelled counts are illustrative inputs, not a benchmark; TikTok states no modelled share. The delays are illustrative, within the up-to-72-hour limit TikTok states F89.
 
-- <!--c:sent_mod-->With 80 observed and 12 modelled conversions the reported figure is 92, 12 more than the observed count, and modelled conversions are 13.0% of it; TikTok's page states no such share and does not say how the two are told apart in reporting.<!--/c-->
+- <!--c:sent_mod-->With 80 observed and 12 modelled conversions the reported figure is 92, 12 more than the observed count, and modelled conversions are 13.0% of the reported figure; TikTok's page states no such share and does not say how the two are told apart in reporting.<!--/c-->
 
 <!--table:skan-->
 | Hours after the installs | Conversions visible | Conversions not yet reported |
@@ -253,23 +253,23 @@ Inputs: the observed and modelled counts are illustrative inputs, not a benchmar
 
 - <!--c:sent_skan-->With delays of up to 72 hours, a report pulled at 24 hours shows 4 of 12 toy conversions and one pulled at 72 hours shows 12, 8 more.<!--/c-->
 
-Sources: F16, F83, F84, F17, F3, F85, F86, F18, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96
+Sources: F16, F84, F85, F17, F3, F86, F87, F18, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97
 
 ### 4.7 The bridge: from shop orders to reported conversions, and refunds
 
 Each step below follows a cause TikTok's pages name; the sizes are illustrative `[I]`. TikTok's pages give the causes, never the sizes F6, F7.
 
 1. **Orders in the shop** are not conversions: a conversion needs an ad touch inside the window (sections 4.1, 4.2).
-2. **Orders with no TikTok touch** are not credited, except in GMV Max, which counts all orders for the chosen products (section 4.9).
+2. **Orders with no TikTok touch** are not credited, except in GMV Max, which counts all orders for the chosen products (section 4.9) `[I]`.
 3. **Orders outside the window** are not credited (section 4.2).
 4. **Copies of one event** are counted once only if the deduplication rule matches them (section 4.5).
 5. **Modelled conversions** are added where TikTok is confident (section 4.6).
-6. **Refunds** are a different leg: nothing says reported ROI or gross revenue excludes them. The Maximize Net Sales goal is the one place TikTok subtracts refunds, and its own example is a gross ROI target of <!--c:net_example-->10 and a 10% refund rate give 9<!--/c--> (gross target and refund rate, then the Net Sales target) F97 `[I]`.
+6. **Refunds** are a different leg: nothing says reported ROI or gross revenue excludes them. The Maximize Net Sales goal is the only place in the pages read where refunds are subtracted `[I]`, and its own example is a gross ROI target of <!--c:net_example-->10 and a 10% refund rate give 9<!--/c--> (gross target and refund rate, then the Net Sales target) F98 `[I]`.
 7. **Day and time zone** move conversions between days without changing the total (section 4.3).
 
 **Worked example 7.**
 
-Inputs: every number is an illustrative input, not a benchmark and not TikTok data, except the Net Sales example (a gross target of 10 and a 10% refund rate giving 9), which is TikTok's F97.
+Inputs: every number is an illustrative input, not a benchmark and not TikTok data, except the Net Sales example (a gross target of 10 and a 10% refund rate giving 9), which is TikTok's F98.
 
 <!--table:bridge-->
 | Step | What happens | Working | Conversions |
@@ -282,18 +282,18 @@ Inputs: every number is an illustrative input, not a benchmark and not TikTok da
 | 6 | Add modelled conversions (our assumed size) | + 10 | 126 |
 <!--/table-->
 
-- <!--c:sent_bridge-->The shop has 200 orders and the reported count is 126, 74 more in the shop than reported (63% of it); spend of 3,000.00 gives 23.81 per reported conversion against 15.00 per shop order, so the first is higher than the second although both use the same spend.<!--/c-->
+- <!--c:sent_bridge-->The shop has 200 orders and the reported count is 126, 74 fewer than the shop count and equal to 63% of the shop count; spend of 3,000.00 gives 23.81 per reported conversion against 15.00 per shop order, so the first is higher than the second although both use the same spend.<!--/c-->
 - <!--c:sent_refund-->If the reported revenue (6,300.00) is gross of refunds, a 10% refund rate leaves 5,670.00 net, so a return of 2.10 on gross revenue is 1.89 on net revenue, lower by 0.21; TikTok's pages read do not say whether the Product GMV Max ROI is gross of refunds.<!--/c-->
 
 Reading `[I]`: the reported count is neither the real order count nor a count of sales the ads caused. It is a count of sales TikTok linked, or estimated, to follow an ad touch inside the window, with the dating and time-zone rules applied. Incrementality is the [lift-test](lift-tests.md) question; for the Net Sales goal and the return figure of GMV Max see the [GMV Max and Smart+ page](gmv-max-smart-plus.md).
 
-Sources: F6, F7, F97, F98
+Sources: F6, F7, F98, F99
 
 ### 4.8 A TikTok paper on incrementality-corrected attribution (reported as the paper's own test)
 
-**Who and what `[E]`.** "Attributed, But Not Incremental: Cannibalization-Corrected Attribution for Large-Scale Advertising" (Li, Yuan, Yang, Chen and Song; accepted at ADKDD 2026; arXiv 2606.26690, submitted 25 June 2026). All five authors give TikTok as their affiliation. Its system is the paper's own: a correction layer on top of a production attribution pipeline for paid-attributed daily new users, with channels and markets that the paper does not define; it does not mention Ads Manager and does not say advertisers can use or see the output F99, F4, F5. This page therefore reports it as that paper's test and does not say TikTok's advertiser-facing reports use it.
+**Who and what `[E]`.** "Attributed, But Not Incremental: Cannibalization-Corrected Attribution for Large-Scale Advertising" (Li, Yuan, Yang, Chen and Song; accepted at ADKDD 2026; arXiv 2606.26690, submitted 25 June 2026). All five authors give TikTok as their affiliation. Its system is the paper's own: a correction layer on top of a production attribution pipeline for paid-attributed daily new users, with channels and markets that the paper does not define; it does not mention Ads Manager and does not say advertisers can use or see the output F100, F4, F5. This page therefore reports it as that paper's test and does not say TikTok's advertiser-facing reports use it.
 
-**Method, as the paper states it `[E]`.** Let A be the nominal attributed volume; Lift the conversions with the ad minus without it; the cannibalization rate C = 1 - Lift / A; the non-incremental part H = A x C; and the corrected volume A x (1 - estimated C) F22. Because C cannot be observed in production, the first step (ETDC) predicts daily lift per channel from a proxy block for the organic baseline, a temporal block and a channel-state block, trained on sparse experiment lift with a Huber loss; the deployed predictor is a generalized linear model F100. The second step (HCA) splits a calibrated parent total among child nodes so that they sum to the parent and each child's share lies between 0 and its attributed volume, using propensity weights and redistributing any residual among siblings F101.
+**Method, as the paper states it `[E]`.** Let A be the nominal attributed volume; Lift the conversions with the ad minus without it; the cannibalization rate C = 1 - Lift / A; the non-incremental part H = A x C; and the corrected volume A x (1 - estimated C) F22. Because C cannot be observed in production, the first step (ETDC) predicts daily lift per channel from a proxy block for the organic baseline, a temporal block and a channel-state block, trained on sparse experiment lift with a Huber loss; the deployed predictor is a generalized linear model F101. The second step (HCA) splits a calibrated parent total among child nodes so that they sum to the parent and each child's share lies between 0 and its attributed volume, using propensity weights and redistributing any residual among siblings F102.
 
 **Worked example 8 (the paper's formulas on toy numbers `[I]`).**
 
@@ -309,7 +309,7 @@ Inputs: the formulas are the paper's F22; the volumes and lifts are illustrative
 <!--/table-->
 
 - <!--c:sent_cannib-->On the toy figures the overall cannibalization rate is 0.391; Channel 3 has the highest rate (0.60) and Channel 2 the lowest (0.25), so one overall rate would be too high for Channel 2 and too low for Channel 3.<!--/c-->
-- The corrected volume A x (1 - C) equals the measured lift in each row, as the formula says; the paper's point is that C must be predicted for the days with no experiment F100.
+- The corrected volume A x (1 - C) equals the measured lift in each row, as the formula says; the paper's point is that C must be predicted for the days with no experiment F101.
 
 <!--table:alloc-->
 | Child | Attributed volume (cap) | Weight | Share by weight alone | Share with the cap and redistribution | Weight alone exceeds the cap |
@@ -321,15 +321,15 @@ Inputs: the formulas are the paper's F22; the volumes and lifts are illustrative
 <!--/table-->
 
 - <!--c:sent_alloc-->By weight alone Child 1 would take 45.0, more than its attributed volume of 10.0; the cap holds it to 10.0 and the other 80.0 goes to its siblings, so the children still add to 90.0.<!--/c-->
-- The proportional redistribution of the residual is our reading of "redistributed within the sibling set"; the paper's text fixes the constraints, not the exact rule F101 `[I]`.
+- The proportional redistribution of the residual is our reading of "redistributed within the sibling set"; the paper's text fixes the constraints, not the exact rule F102 `[I]`.
 
-**Data and results, as the paper reports them `[E]`.** The evaluation is forward in time on 18 rounds of channel-level A/B incrementality experiments covering up to eight markets, against Raw Attribution and a Device ML baseline; absolute lift values and per-round sizes are withheld F102. Table 1 gives an error index of 1.00 (Raw Attribution), 0.31 (Device ML, 69.11% reduction) and 0.09 (ETDC+HCA, 91.38% reduction), with a median signed relative error of 0.60% for ETDC+HCA F103. Table 2 gives signed relative errors on representative slices of 179% to 334% for Raw Attribution (an overestimate in every slice), -75% to 58% for Device ML and -7% to 10% for ETDC+HCA F104. <!--c:sent_paper-->From the printed indexes 1.00, 0.31 and 0.09 the reductions work out at 69.00% and 91.00%, against the printed 69.11% and 91.38%; the gaps (0.11 and 0.38 points) are within what rounding an index to two decimals allows (up to half a point), so the table is internally consistent.<!--/c-->
+**Data and results, as the paper reports them `[E]`.** The evaluation is forward in time on 18 rounds of channel-level A/B incrementality experiments covering up to eight markets, against Raw Attribution and a Device ML baseline; absolute lift values and per-round sizes are withheld F103. Table 1 gives an error index of 1.00 (Raw Attribution), 0.31 (Device ML, 69.11% reduction) and 0.09 (ETDC+HCA, 91.38% reduction), with a median signed relative error of 0.60% for ETDC+HCA F104. Table 2 gives signed relative errors on representative slices of 179% to 334% for Raw Attribution (an overestimate in every slice), -75% to 58% for Device ML and -7% to 10% for ETDC+HCA F105. <!--c:sent_paper-->From the printed indexes 1.00, 0.31 and 0.09 the reductions work out at 69.00% and 91.00%, against the printed 69.11% and 91.38%; the gaps (0.11 and 0.38 points) are within what rounding an index to two decimals allows (up to half a point), so the table is internally consistent.<!--/c-->
 
 **Deployment, as the paper states it `[E]`.** The correction layer feeds net incremental ROI, budget allocation, channel diagnosis and campaign evaluation, and after deployment across multiple global TikTok markets the measured cannibalization rate fell by about <!--c:p_drop-->15<!--/c--> percentage points following budget and traffic adjustments; the paper gives no baseline period, no measurement method for that figure and no controlled comparison, so it does not show the correction caused the fall F4 `[I]`.
 
-**Limits the paper states `[E]`.** Results depend on experiment quality and coverage; proxy variables need monitored relevance and approximate exogeneity; fine-grained outputs are calibrated allocations, not unit-level causal effects; negative cannibalization and spillover are diagnostics F105.
+**Limits the paper states `[E]`.** Results depend on experiment quality and coverage; proxy variables need monitored relevance and approximate exogeneity; fine-grained outputs are calibrated allocations, not unit-level causal effects; negative cannibalization and spillover are diagnostics F106.
 
-Sources: F99, F22, F100, F101, F102, F103, F104, F4, F105, F5
+Sources: F100, F22, F101, F102, F103, F104, F105, F4, F106, F5
 
 ### 4.9 Leftovers from the GMV Max and Smart+ page
 
@@ -337,15 +337,15 @@ The [GMV Max and Smart+ page](gmv-max-smart-plus.md) (T-09) left four points for
 
 | Point | What TikTok's pages say | Not stated |
 |---|---|---|
-| Windows, Product GMV Max | All paid and organic orders for the chosen products while the campaign runs are attributed, with or without a click or view; examples only: a purchase within 1 day of a view or click counts, one 3 days later does not F106, F107, F108 | A formal window, and what happens between 1 and 3 days |
-| Windows, LIVE GMV Max | All paid and organic conversions in the chosen LIVE event, orders from all shops during the event; orders after the viewer leaves are not attributed F109, F110, F111 | A day-count window beyond the LIVE event itself F112 |
+| Windows, Product GMV Max | All paid and organic orders for the chosen products while the campaign runs are attributed, with or without a click or view; examples only: a purchase within 1 day of a view or click counts, one 3 days later does not F107, F108, F109 | A formal window, and what happens between 1 and 3 days |
+| Windows, LIVE GMV Max | All paid and organic conversions in the chosen LIVE event, orders from all shops during the event; orders after the viewer leaves are not attributed F110, F111, F112 | A day-count window beyond the LIVE event itself F113 |
 | Windows, LIVE Shopping Ads, for contrast | 7-day click, 1-day view and 30-minute click F46 | None |
-| Smart+ (Web, App, Upgraded) | The Web page (March 2026), the App page (August 2026) and the Upgraded Smart+ page (October 2026) do not define what ROAS, installs or conversions count F113, F114, F115; T-09 recorded no window or modelled-conversion rule on them, and this page did not re-read them | Windows, what a Smart+ ROAS counts, and any modelled-conversion rule |
+| Smart+ (Web, App, Upgraded) | Read in full on 2026-12-18 (the fetch text ended after the page footer; the main article was complete): the Web page (March 2026), the App page (August 2026) and the Upgraded Smart+ page (October 2026) mention no attribution window, no view-through or engaged view-through and no modelled conversions, and do not define what ROAS, installs, conversions or cost per result count F114, F115, F116, F117, F118, F119 | Windows, what a Smart+ ROAS counts, and any modelled-conversion rule |
 | Modelled conversions, GMV Max and Smart+ | No page read states one | Everything |
-| Refunds in reported ROI | The Product GMV Max reporting page defines ROI as gross revenue over cost and does not say how refunds are treated F116; the Net Sales goal subtracts them F97 | Whether the ROI is gross of refunds |
-| View-through | The Product GMV Max examples mention a view and a click alike F117; LIVE Shopping Ads have a separate 1-day view window | A view-through setting for GMV Max |
+| Refunds in reported ROI | The Product GMV Max reporting page defines ROI as gross revenue over cost and does not say how refunds are treated F120; the Net Sales goal subtracts them F98 | Whether the ROI is gross of refunds |
+| View-through | The Product GMV Max examples mention a view and a click alike F121; LIVE Shopping Ads have a separate 1-day view window | A view-through setting for GMV Max |
 
-Sources: F106, F107, F108, F109, F110, F111, F112, F46, F113, F114, F115, F116, F97, F117
+Sources: F107, F108, F109, F110, F111, F112, F113, F46, F114, F115, F116, F117, F118, F119, F120, F98, F121
 
 ## 5. What TikTok states, what is the paper's, what is not stated
 
@@ -380,8 +380,8 @@ Sources: F106, F107, F108, F109, F110, F111, F112, F46, F113, F114, F115, F116, 
 Only where the sources support it; `[I]` marks our inference.
 1. **Write the window, the date rule and the time zone next to every number.** Each moves the count with no change in sales (sections 4.2, 4.3) `[I]`.
 2. **Compare TikTok with an MMP or Google Analytics only after matching the windows, date range and time zone**, as TikTok's own pages advise F65, F58.
-3. **Send the same `event_id` from the browser and the server** so copies are kept once (section 4.5) F118.
-4. **Wait before judging recent days**: a day dated by the touch keeps gaining conversions (section 4.3), and SKAN data arrives up to 72 hours late (section 4.6) F89 `[I]`.
+3. **Send the same `event_id` from the browser and the server** so copies are kept once (section 4.5) F122.
+4. **Wait before judging recent days**: a day dated by the touch keeps gaining conversions (section 4.3), and SKAN data arrives up to 72 hours late (section 4.6) F90 `[I]`.
 5. **Do not read a reported conversion as a sale the ad caused**, and do not read a modelled conversion as an observed one `[I]`. Measure cause with a [lift test](lift-tests.md).
 6. **Do not compare a GMV Max return with a Video or Product Shopping Ads return** without noting the different attribution; see the [GMV Max and Smart+ page](gmv-max-smart-plus.md).
 
@@ -399,4 +399,4 @@ Only where the sources support it; `[I]` marks our inference.
 
 TikTok Help Center pages read on 2026-12-18: About Web Modeled Conversions; How to view Performance Comparison analytics; About Engaged View-Through Attribution; About View-through Attribution (VTA); About reporting discrepancies between TikTok Ads Manager and MMPs; About conversion discrepancies; Self-Attributing Network and its best-practices page; How to view Assisted Conversions; Connect Google Analytics; Performance and Reporting Considerations for iOS 14 or Later Dedicated Campaigns; SKAN 4.0 and TikTok. Older TikTok facts, the developer-documentation facts (T-02 and T-10) and the GMV Max facts (T-09) keep their ids. The paper: Li, Yuan, Yang, Chen and Song, "Attributed, But Not Incremental: Cannibalization-Corrected Attribution for Large-Scale Advertising", arXiv 2606.26690 (ADKDD 2026), read on 2026-12-18. Facts are in `tiktok/research/facts.jsonl`; F numbers resolve through `tiktok/research/source-maps/maths-attribution.json`; the new facts have ids starting `t11-20261218`.
 
-Sources: F16, F119, F61, F6, F7, F120, F121, F72, F18, F99
+Sources: F16, F123, F61, F6, F7, F124, F73, F72, F18, F100

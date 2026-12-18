@@ -103,7 +103,7 @@ For Shop Ads, performance must be judged only with Shop events; using ad credits
 - Comparing TikTok reach with another audience measurement; the methods differ [M].
 - Expecting every ad group to carry the Landing Page View metric. After a custom report is set up, Landing Page View can be checked for all ad groups, not only those optimizing for it [M]. Landing Page View needs Auction buying; Split Test cannot be used at campaign level with this goal; the default goal for a website ad group is Clicks unless you change it [M].
 
-Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313, F318, F319, F126
+Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313, F318, F319
 
 ### 2.2 Custom reports
 
