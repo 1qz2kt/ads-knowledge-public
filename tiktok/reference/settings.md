@@ -49,9 +49,9 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Ad group | [Other](#ad-group-other) | 7 |
 | Ad | [Ads and creative](#ad-ads-and-creative) | 123 |
 | Ad | [App promotion](#ad-app-promotion) | 3 |
-| Ad | [Catalog and commerce](#ad-catalog-and-commerce) | 9 |
-| Ad | [Measurement and events](#ad-measurement-and-events) | 7 |
-| Ad | [Other](#ad-other) | 6 |
+| Ad | [Catalog and commerce](#ad-catalog-and-commerce) | 10 |
+| Ad | [Measurement and events](#ad-measurement-and-events) | 8 |
+| Ad | [Other](#ad-other) | 9 |
 | Tools | [Ads and creative](#tools-ads-and-creative) | 13 |
 | Tools | [Audiences and data](#tools-audiences-and-data) | 21 |
 | Tools | [Catalog and commerce](#tools-catalog-and-commerce) | 20 |
@@ -61,7 +61,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 650 rows.
+Total: 655 rows.
 
 ## Account level
 
@@ -673,6 +673,7 @@ Total: 650 rows.
 | Product specific type `product_specific_type` | /ad/create/ | ALL; PRODUCT_SET; CUSTOMIZED_PRODUCTS | Not stated | For catalog video shopping ads, sets which products show: CUSTOMIZED_PRODUCTS uses sku_ids and PRODUCT_SET uses item_group_ids or product_set_id. | 2026-12-17 | F926 |
 | Shopping ads deeplink type `shopping_ads_deeplink_type` | /ad/create/ | NONE; CUSTOM; SHOPPING_ADS | NONE | Sets the deeplink type used for shopping ads. | 2026-12-17 | F940 |
 | Shopping ads fallback type `shopping_ads_fallback_type` | /ad/create/ | DEFAULT; CUSTOM; SHOPPING_ADS | Not stated | Sets the fallback type used for shopping ads. | 2026-12-17 | F940 |
+| Catalog creative auto-selection `catalog_creative_toggle` | /smart_plus/ad/create/ | true; false | false | Turns on auto-selection of creatives from your catalog; valid only when catalog_enabled is true at campaign level. | 2026-12-18 | F1143 |
 
 ### Ad: Measurement and events
 
@@ -685,6 +686,7 @@ Total: 650 rows.
 | Tracking URL | Events Manager | — | Not stated | Lets you set up a campaign's tracking URL directly in Events Manager. | 2026-12-05 | F154 |
 | URL parameter macros | Not stated | — | Not stated | Placeholder macros (for example __CAMPAIGN_NAME__, __CAMPAIGN_ID__, __PLACEMENT__) that are filled into URL parameter values. | 2026-12-17 | F934 |
 | UTM parameters `utm_params` | /ad/create/ | — | Not stated | Adds UTM key-value pairs to the ad URL (for example utm_source and utm_medium); the utm keys are case-sensitive. Pair counts are in the limits reference. | 2026-12-17 | F860, F861, F933 |
+| Pixel advanced matching on update `advanced_matching_fields` | /pixel/update/ | phone_number; email | true | Manual Advanced Matching on an existing pixel applies only to pixels generated through partner integrations, not to manually configured pixels. | 2026-12-18 | F1140 |
 
 ### Ad: Other
 
@@ -696,6 +698,9 @@ Total: 650 rows.
 | Bulk Edit fields | Not stated | Ad Status; Name; Creative; Text; Destination Link | Not stated | Sets which ad fields can be changed in bulk with Bulk Edit. | 2026-12-05 | F72 |
 | Instant Form | Destination section | — | Not stated | An Instant Form is created or attached at the ad level after the ad group is set up. | 2026-12-05 | F797 |
 | Viewability post-bid partner `viewability_postbid_partner` | /ad/create/ | UNSET; MOAT; DOUBLE_VERIFY; IAS; ZEFR | Not stated | Sets the post-bid viewability partner; TikTok recommends MOAT over vast_moat_enabled. | 2026-12-17 | F946 |
+| Upgraded Smart+ ad status `operation_status` | /smart_plus/ad/create/ | — | ENABLE | Sets whether the ad is on when created. | 2026-12-18 | F1141 |
+| Upgraded Smart+ AI-generated disclosure `aigc_disclosure_type` | /smart_plus/ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED | Declares AI-generated content on the ad; NOT_DECLARED is the default. | 2026-12-18 | F943, F1141 |
+| Ads-only mode `dark_post_status` | /smart_plus/ad/create/ | ON; OFF | ON | Valid only for Spark Ads Push; ON limits your posts to paid traffic. | 2026-12-18 | F1142 |
 
 ## Tools level
 
