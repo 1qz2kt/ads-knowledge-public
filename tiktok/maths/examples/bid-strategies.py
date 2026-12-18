@@ -185,6 +185,8 @@ def compute():
     V["sent_bc_same"] = sentence_same
     # (d) a cap above the highest price per conversion in the toy set does not bind: same as Maximum Results
     assert set(cc[hi]["sel"]) == set(mr["sel"]) and set(bc[hi]["sel"]) == set(mr["sel"])
+    lost_prices = [a[1] for a in AUCTIONS if a[0] not in mr["sel"]]
+    assert min(lost_prices) > BUDGET - mr["spend"] + EPS, "the next auction must not fit in the budget left"
     V["sent_nobind"] = (f"At {m(hi)} the won set ({names(cc[hi]['sel'])}) is the same under both caps and under no number at all, "
                         f"because the budget of {m(BUDGET)} runs out first.")
     # (e) the budget order: Maximum Results buys cheaper conversions first
@@ -213,12 +215,15 @@ def compute():
     vals = [res[f]["value"] for f in FLOORS]
     assert all(vals[i] >= vals[i + 1] - EPS for i in range(len(vals) - 1)), "value must not rise as the floor rises"
     spends = [res[f]["spend"] for f in FLOORS]
+    assert all(spends[i] >= spends[i + 1] - EPS for i in range(len(spends) - 1)), "spend must not rise as the floor rises"
+    assert spends[1] > spends[-1] and vals[1] > vals[-1], "the sentence says both fall"
     V["sent_floor_order"] = (f"As the ROAS entered rises from {m(FLOORS[1], 1)} to {m(FLOORS[-1], 1)}, the expected value falls from {m(res[FLOORS[1]]['value'])} "
                              f"to {m(res[FLOORS[-1]]['value'])} and the spend from {m(res[FLOORS[1]]['spend'])} to {m(res[FLOORS[-1]]['spend'])}; "
                              f"with no floor the value is {m(hv['value'])}, and no row has more.")
     assert all(hv["value"] >= v - EPS for v in vals)
     top = FLOORS[-1]
     assert res[top]["spend"] < EPS, "the highest floor should stop delivery"
+    assert max(vpd(a) for a in AUCTIONS) < top, "no auction may reach the highest floor"
     V["sent_stop"] = f"At a floor of {m(top, 1)} no auction in the toy set returns that much, so nothing is bought and the whole budget of {m(BUDGET)} is left."
     # HV differs from MR
     assert hv["value"] > mr["value"] + EPS and mr["conv"] > hv["conv"] - EPS
@@ -246,10 +251,10 @@ def compute():
         n = steps_to_double(step)
         n_by[step] = n
         rows.append([label, pct(step), str(n), "not stated" if days is None else str(days), "not stated" if days is None else str(n * days)])
-    T["steps"] = table(["Rule (TikTok page, date)", "Step", "Steps to at least double the bid", "Days between changes", "Days to at least double"], rows)
+    T["steps"] = table(["Rule (TikTok page, date)", "Step", "Steps to at least double the bid", "Days between changes", "Days to at least double (2 days before each change)"], rows)
     d15, d20 = n_by[0.15] * 2, n_by[0.20] * 2
     assert d15 > d20
-    V["sent_steps"] = (f"On the stated cadence of one change every 2 days, doubling a bid takes {d15} days with the Smart+ Web step of 15% and {d20} days with the "
+    V["sent_steps"] = (f"On the stated cadence of one change every 2 days, counting 2 days before each change, doubling a bid takes {d15} days with the Smart+ Web step of 15% and {d20} days with the "
                        f"Gross Revenue step of 20%; the 10% step needs {n_by[0.10]} changes, and a single 50% change does not double a bid but {n_by[0.5]} do.")
     assert n_by[0.5] == 2 and n_by[0.10] > n_by[0.15] > n_by[0.20]
     V["steps10"], V["steps50"] = str(n_by[0.10]), str(n_by[0.5])
@@ -265,8 +270,10 @@ def compute():
     T["hybrid"] = table(["Day", "Spend", "Conversions", "CPA"], rows)
     V["hyb_pooled"], V["hyb_mean"], V["hyb_conv"] = m(pooled), m(meand), str(cv)
     assert pooled != meand
-    rel = "lower" if pooled < meand else "higher"
-    V["sent_hybrid"] = (f"Total spend over total conversions gives {m(pooled)}; the mean of the three daily CPAs gives {m(meand)}, which is {rel} by {m(abs(meand - pooled))}. "
+    rel = "higher" if meand > pooled else "lower"      # the word describes the mean of daily CPAs against the pooled figure
+    diff = meand - pooled
+    assert (rel == "higher") == (diff > 0) and abs(abs(diff) - abs(meand - pooled)) < 1e-12
+    V["sent_hybrid"] = (f"Total spend over total conversions gives {m(pooled)}; the mean of the three daily CPAs gives {m(meand)}, which is {rel} than the pooled figure by {m(abs(diff))}. "
                         f"TikTok's page does not say which one it means.")
 
     # --- bid protection examples TikTok states
@@ -292,6 +299,9 @@ def compute():
     V["sent_ip"] = (f"In the Incentive offer page's ROAS example (ROAS bid {m(rb, 1)}, conversion value {m(val)}, actual spend {m(spend)}) expected spend is {m(exp_stated)}, "
                     f"which is below actual spend, so 'actual minus expected' gives a credit of {m(spend - exp_stated)}, while the page's own wording 'expected spend minus actual spend' would give a negative amount.")
     V["buffer"] = m(BP_BUFFER, 1)
+    V["bp_roas_bid"] = m(BP_ROAS[1], 1)
+    V["bp_ratio_round"] = f"{BP_ROAS[3] / (BP_ROAS[2] / BP_ROAS[1]):.1f}"
+    assert float(V["bp_ratio_round"]) > BP_BUFFER
     # --- sizes used in section 4 formulas
     V["cap_lo"], V["cap_mid"], V["cap_hi"] = m(CAPS[0]), m(CAPS[1]), m(CAPS[2])
     return V, T

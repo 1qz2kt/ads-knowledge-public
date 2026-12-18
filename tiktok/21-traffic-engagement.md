@@ -1,6 +1,6 @@
 # 21 — Traffic and engagement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (1 statement that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (Bid Cap dated, T-08; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (1 statement that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the Consideration objectives, the middle of the funnel, where the goal is to get people to visit a page you own or to join your TikTok account, rather than to buy straight away. It builds on how campaigns and bids are set up and leads into creators, branded content and reporting.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -249,12 +249,12 @@ Sources: F13, F14, F40, F41, F63, F93, F129
 
 #### Bid strategies (not the same as bidding methods)
 - **Maximum Delivery**: needs no bid amount. It uses the available ad group budget to get as many results as possible, so the budget can always be spent. TikTok recommends it to start Traffic campaigns. [M]
-- **Bid Cap**: you enter the maximum cost per result you are willing to bid, and delivery is optimized against that figure. It sets a ceiling on what the system can spend to achieve a specific result. [M] This is the glossary entry (November 2025). The strategy pages dated August and September 2026 list only Target Cost per Result and Maximum Results, and the developer `bid_type` field has no Bid Cap value, so check the label shown in the campaign being built; see 04 section 2.2. [M]
+- **Bid Cap**: you enter the maximum cost per result you are willing to bid, and delivery is optimized against that figure. It sets a ceiling on what the system can spend to achieve a specific result. [M] This is the glossary entry (November 2025). The 2026 strategy pages read (August and September 2026) do not name Bid Cap and the developer `bid_type` field has no Bid Cap value; no page says it was removed, none read covers the Click goal of app install, and Ads Manager was not read, so check the label shown in the campaign being built; see 04 section 2.2. [M]
 - On TikTok Ad Network (the placement that shows ads in third-party apps), oCPM supports four strategies: Cost Cap, Maximum Delivery, Hybrid Bidding and Target ROAS. The network also offers CPC, CPM and oCPM pricing models, and two delivery types, Standard and Accelerated. [M]
 
 Where it appears: bidding method, delivery type and strategy are ad group settings. [M] The Following Feed placement supports the same objectives and bidding methods as the Profile Feed placement. [M]
 
-Decision it drives: start with Maximum Delivery to learn what results cost, then consider a cost ceiling (Bid Cap in older notes; Target Cost per Result on the current pages) only when you have a known acceptable cost per result. The second half is explanation [I]; the help pages say only to start automated. [M]
+Decision it drives: start with Maximum Delivery to learn what results cost, then consider a cost target only when you have a known acceptable cost per result (Target Cost per Result is the current name of the average target; whether Bid Cap is a separate per-result ceiling is not stated). [I] The second half is explanation [I]; the help pages say only to start automated. [M]
 
 Sources: F8, F76, F77, F80, F85, F88, F96–F100, F438, F439, F440
 
@@ -662,6 +662,13 @@ Sources: F437
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-18: Bid Cap dated and the cost-target decision line reworded (T-08)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 21, section 2.3, Bid strategies | Bid Cap given as a current strategy without a date | Dated: the glossary entry is November 2025; the 2026 strategy pages read do not name Bid Cap and `bid_type` has no such value; no page says it was removed; Ads Manager not read | FF438, F439, F440 |
+| 21, section 2.3, decision line | "consider Bid Cap only when you have a known acceptable cost" | A cost target (Target Cost per Result, the current name of the average target); whether Bid Cap is a separate per-result ceiling is not stated [I] | FF439 |
 
 ### 2026-12-17: catch-all sub-sections moved to their topics (T-15)
 
