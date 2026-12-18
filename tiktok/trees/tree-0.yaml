@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.1"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#21-tree-0-which-objective-or-campaign-type-which-optimization-event"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: |-
   Tree 0 is the first tree for every project. It has seven nodes: the business outcome (0.1), where it happens (0.2), the optimization event (0.3), the volume test (0.4), what to do when the test fails (0.5), automated or manual (0.6) and what the modules say about the future of manual flows (0.7). It ends in a campaign type and an event; Trees S, L and A (2.2 to 2.4) then fix everything else.
 
@@ -239,7 +239,7 @@ nodes:
     text: |-
       [table 1]
 
-      The modules contradict each other on two points here, and we chose as follows. On placement: [03-campaign-structure, 2.2](03-campaign-structure.md) says Smart+ does not allow manual placement selection, while [04-bidding-budget, 2.6](04-bidding-budget.md) describes Smart+ as having optional manual controls over placements; we follow module 03, the more specific page, and check the Manual Mode button in the account. On catalog: [03-campaign-structure, 2.3](03-campaign-structure.md) says "only Manual campaigns can turn on a catalog" in one place and describes Smart+ Catalog Ads with a Use catalog toggle in another; we treat Smart+ Catalog Ads as the current route and verify the toggle in the account [I].
+      The modules contradict each other on two points here, and we chose as follows. On placement: [03-campaign-structure, 2.2](03-campaign-structure.md) says Smart+ does not allow manual placement selection, while [04-bidding-budget, 2.6](04-bidding-budget.md) describes Smart+ as having optional manual controls over placements; we follow module 03, the more specific page, and check the Manual Mode button in the account. On catalog: [03-campaign-structure, 2.3](03-campaign-structure.md) says that the older Website campaign setup page (April 2025) limits the catalog toggle to Manual campaigns, while the Amazon product set catalog ads page (March 2026) turns on Use catalog for a Smart+ catalog ad; we treat Smart+ Catalog Ads as the current route, because that page is the newer one, and verify the toggle in the account [I].
     tables:
       - columns: ["Situation", "Choice", "Why"]
         rows:

@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.2"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#22-tree-s-sales"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Tree S has ten nodes, S1 to S10, plus a separate branch (S-Shop) for sellers who sell on TikTok Shop. The worked business is the home-goods web shop: average order value USD 80, gross margin 45%, so break-even cost per purchase is 80 × 0.45 = USD 36 and the target is USD 30; budget USD 9,000 a month, about 9,000 ÷ 30 = USD 300 a day; 400 products [I]."
 start: "S1"
 nodes:

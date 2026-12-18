@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.3"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#23-tree-l-leads"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Tree L has ten nodes, L1 to L10. The worked business is the cleaning company: recurring contracts sold by phone after a lead; first-year contract value USD 1,800 at 40% gross margin, so gross profit is 1,800 × 0.40 = USD 720; 50% of leads qualify and 20% of qualified leads sign, so value per lead is 0.5 × 0.2 × 720 = USD 72, which is also the break-even cost per lead; target USD 30; budget USD 4,500 a month, about 4,500 ÷ 30 = USD 150 a day; a customer list and a CRM exist; not a restricted category [I]. At the target, a signed contract costs 30 ÷ (0.5 × 0.2) = USD 300 against USD 720 of gross profit [I]."
 start: "L1"
 nodes:

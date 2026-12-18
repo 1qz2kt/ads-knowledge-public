@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.4"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#24-tree-a-app-promotion"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Tree A has ten nodes, A1 to A10. The worked business is the subscription fitness app on iOS and Android with a 7-day free trial and a mobile measurement partner already installed; trial-to-paid is 35% and first-year net revenue per paying user is USD 60, so a trial is worth 0.35 × 60 = USD 21; target cost per trial USD 12 (12 ÷ 21 = 57% of the value); budget USD 15,000 a month, about 15,000 ÷ 30 = USD 500 a day, starting 60% on iOS (USD 300) and 40% on Android (USD 200) [I]. Where an install-level figure is needed we assume 25% of installs start a trial (invented), so the target cost per install is 12 × 0.25 = USD 3.00 [I]."
 start: "A1"
 nodes:

@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (task-index freshness row in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (runbook freshness rows and task-index freshness row in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 ## 1. How this knowledge base was sourced
 
@@ -457,6 +457,21 @@ On 5 December 2026 the knowledge base was extended to the whole funnel (modules 
 Sixty-two Meta developer documentation pages (for example the affiliate partnership API) show no content even to a signed-in visitor; they appear to be open only to approved partners and are not covered. Meta's business news page had no item newer than 27 October 2026 when checked on 5 December 2026, and the items on Meta's Newsroom since 5 November were consumer news. Dated changes found in this round are listed where they belong: in section 0 ("Changes since 1 December 2026") of each update supplement, and, for trade-press reports of the last four weeks, in [27-recent-changes](27-recent-changes.md). The open questions this round could not settle are in each supplement's "What is still not known" list and in section 5 of each new module.
 
 ## 8. Changelog
+
+### 2026-12-18: runbook freshness
+
+Internal check of every step and node of the project runbook (module 17) against the modules and pages it points to, after the changes since it was last checked (M-11, the module updates to 08, 09 and 10, the renumbering of modules 21 and 26, and the task indexes). Every link and section label resolves; the runbook cites no module 21 or 26 section, so the renumbering changes nothing there. Each step below was corrected only from text already in the library; no new fact was added. Pointers to the limits and settings pages, the maths pages and the task index were added where a reader of that step needs them.
+
+| Date | Where | Earlier statement | Now |
+|---|---|---|---|
+| 2026-12-18 | 17, section 4.2, website purchase value optimisation timing | Agrees on the volume; no Meta page found for the waiting time | Agrees for the volume and the waiting time: the page says it may take a few weeks before the option can be selected (04) |
+| 2026-12-18 | 17, section 4.2, WhatsApp purchase optimisation | Needs 10 or more purchase events in 30 days; no Meta page found | Conflicts with the Help Centre page: more than 5 purchase events in 30 days, Messenger only; the WhatsApp leads page needs at least 1 lead or purchase event; read the figure in the account (08 section 2.9) |
+| 2026-12-18 | 17, section 4.2, Conversion Lift duration | At least 28 days; no Meta page found: treat as a lead to test | Agrees with Meta's set-up page as a recommendation, with a USD 5,000 minimum budget, not a requirement (10 section 2.7) |
+| 2026-12-18 | 17, node A7, incident on iOS delays, the 6-month app project and section 5 | Meta's pages give no delay figure for Ads Manager; Meta gives no figure | Meta's SKAdNetwork reporting page states delays of at least 24 hours and dates results by when they reach Meta; the 24 to 48 and 24 to 144 hour figures stay third-party descriptions; no page says how soon AEM data appears (09 section 2.6) |
+| 2026-12-18 | 17, 2.7 phase 8 | Lift guide: USD 5,000, 500 conversions, Event Match Quality above 5 | Adds the set-up page's recommended 28 days and USD 5,000, and the best-practices page's USD 10,000, 10% holdout and more than 500 total conversions; the guide figures say whether a test can be set up, the best-practice figures what a well-powered one needs (10 section 2.7) |
+| 2026-12-18 | 17, header, 2 intro, nodes 0.3, S7, S8 and section 7 | No link to the limits and settings pages, the maths pages or the task index | Pointers added to reference/limits, reference/settings, maths/learning-phase-stats, bid-strategy-maths, attribution and lift-tests, the maths README and the task index |
+
+### Earlier changes
 
 | Date | Where | Earlier statement | Now |
 |---|---|---|---|
