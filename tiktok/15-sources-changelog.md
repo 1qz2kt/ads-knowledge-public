@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 4 changelog section; task-index freshness rows; T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 5 changelog section; T-02 part 4 changelog section; task-index freshness rows; T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -434,6 +434,16 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
+
+### 2026-12-18: GMV Max create and update pages (T-02 part 5)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [Settings reference](reference/settings.md), Campaign: Budget and bidding, Campaign setup, Catalog and commerce; Ad: Ads and creative | No GMV Max API rows for budget, ROI target, promotion days, automatic budget increase, schedule, shop, products, video selection, posts or campaign name | 23 new rows from the create and update request parameters, each marked Business API in the Where column; defaults filled only where the page states a default value (false for promotion_days is_enabled and auto_budget_enabled, 90 for roas_bid_multiplier, 50 and 10 for the two budget increase settings, each in two places); the update page states no defaults for these. Rows 657 to 680 | `t02e-20261218-002` to `-036` |
+| Settings reference, `identity_list` and `affiliate_posts_enabled` rows | identity_list had no create rules; affiliate_posts_enabled had no place | identity_list gains the required or optional rule and the product-image fallback; affiliate_posts_enabled gains the create and update places and the note that only the create page states the default true | `t02e-20261218-023`, `-024`, `-025` |
+| [Limits reference](reference/limits.md), Catalog, shop and commerce | Only the 200-video campaign-level custom list row for GMV Max request limits | 12 new rows (request ID cache time, SPU ID and schedule maximums, budget increase ranges, ROI target decimals, start and end time bounds, customized posts per campaign and per update); the 200-video row now says it is the figure at creation and points to the larger campaign maximum | `t02e-20261218-001`, `-006`, `-013`, `-018`, `-019`, `-028`, `-029` |
+
+36 new facts in `t02e-20261218-001` to `-036` (-037 was dropped before any push because t02d -090 already gives the 50-entry custom_schedule_list size; -015 and -026 were narrowed to the parts the earlier facts lack) (create and update request parameters, a few response fields). Pages read in the built-in browser on 2026-12-18, docs only, nothing typed, not signed in: `create-a-gmv-max-campaign` (whole page) and `update-a-gmv-max-campaign` (whole page). Page quirks recorded: the update response names custom promotion day fields start_time and end_time where the requests and the create response use start_date and end_date; the update page has no default values, the create page does. Still unread: response tails on other GMV Max pages and the DSA metric groups after Rate.
 
 ### 2026-12-18: developer pages, last pass (T-02 part 4)
 
