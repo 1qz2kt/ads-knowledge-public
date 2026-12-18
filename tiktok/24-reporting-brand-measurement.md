@@ -1,6 +1,6 @@
 # 24 — Reporting and brand measurement
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-14: the two ways to pull MMM data, history, contents, earned data, partners and the developer documentation added at the end of 2.7, and two statements that said the columns, format and processing time were not listed corrected; T-11: modeled conversions entry given its scope, date and what the page leaves unstated; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 3: a block on the developer report types, formulas, latency, reach and gross revenue lines filled from the developer report pages; T-14: the two ways to pull MMM data, history, contents, earned data, partners and the developer documentation added at the end of 2.7, and two statements that said the columns, format and processing time were not listed corrected; T-11: modeled conversions entry given its scope, date and what the page leaves unstated; earlier on 2026-12-05: 2 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module turns the numbers your campaigns produce into reports you can build, schedule and read. It sits after the measurement and diagnostics modules and alongside the awareness and traffic modules, whose results you will report on.
 **Read first:** [00 — Foundations](00-foundations.md), [10 — Measurement](10-measurement.md), [11 — Diagnostics](11-diagnostics.md)
@@ -73,7 +73,7 @@ Details that matter when reading it:
 
 #### Core metrics you will meet
 - **Reach**: the number of unique user accounts that saw an ad impression at least once [M]. TikTok says its reach should not be compared directly with third-party audience reporting because the methods differ [M]. More on reach limits in 2.3.
-- **CTR (click-through rate)**: in TikTok One, the percentage of viewers who clicked through to the landing page after seeing the project video [M]. Generally this is clicks divided by impressions; for example 300 clicks on 20,000 impressions is 300 / 20,000 = 1.5% [I].
+- **CTR (click-through rate)**: in TikTok One, the percentage of viewers who clicked through to the landing page after seeing the project video [M]. Generally this is clicks divided by impressions; for example 300 clicks on 20,000 impressions is 300 / 20,000 = 1.5% [I]. The reporting API describes ctr as the percentage of impressions that resulted in a destination click out of all impressions, cpc as the average cost of each click to a specified destination, and cpm as the average amount spent per 1,000 impressions [M] (see the API block in this section).
 - **CPC (cost per click) and CPM (cost per 1,000 impressions)**: the platform's cross-account help page groups Cost, CPC and CPM as "finance metrics" [M]. Cost divided by clicks gives CPC; cost divided by impressions times 1,000 gives CPM. For example, 60 USD spent for 20,000 impressions and 300 clicks gives CPC = 60 / 300 = 0.20 USD and CPM = 60 / 20,000 x 1,000 = 3.00 USD [I].
 - **2-second video views** in TikTok One is the percentage of views lasting more than 2 seconds [M].
 - **Conversions**: what counts depends on the optimization goal. For ads optimized for Gross Revenue or Purchases, Conversions count Purchases attributed to the ad; for ads optimized for Initiate Checkouts, they count Initiate Checkouts attributed to the ad [M]. Conversions are not reported for ads optimized for Product Clicks in LIVE, Viewer Retention or Clicks [M].
@@ -97,13 +97,25 @@ You can build your own metric from existing ones. The name is required and at mo
 
 For Shop Ads, performance must be judged only with Shop events; using ad credits does not change the reported Shop Ads metrics; and a pixel is not required to see Shop Ads conversions [M].
 
+#### Reports in the developer reporting API (added 2026-12-18, T-02 part 3)
+The developer pages (API version 1.3) split reporting into report types, and each has its own limits; the Ads Manager views above do not carry these rules [M].
+
+- **Basic reports** group metrics by source: app, website, TikTok on-site, offline, messaging, Shop, attribution (view, click and engaged-view conversions), SKAN and Self-Attributing Network. App rates are out of app installs; website, offline and on-site rates are out of clicks. SKAN metrics show 0 for regular and non-SKAN campaigns [M].
+- **Audience reports** are not real-time (10 to 12 hours of processing latency), have no lifetime metrics in v1.3, and cannot filter by buying type [M].
+- **Playable and DSA reports** work for auction ads; playable reports are synchronous only, and DSA reports for catalog Video Shopping Ads are asynchronous and allowlist-only [M].
+- **Business Center reports** are synchronous only, cover up to 365 days, and give each ad account's currency and time zone [M].
+- **Product GMV Max and LIVE GMV Max ads created from TikTok Shop** are left out of synchronous Auction basic, audience, playable and DSA reports; GMV Max has its own report endpoint [M].
+- **GMV Max report limits**: dates follow the ad account time zone; the range is up to 365 days, 30 days with a daily breakdown and one day with an hourly breakdown; campaign schedule times are in UTC+0; most order and revenue metrics start on 27 September 2024, and net cost on 1 September 2023 [M].
+- **LIVE GMV Max** reports separate "current shop" orders and revenue from "all shops" figures, because one livestream can promote products from other shops [M].
+- **Page inconsistencies**: the LIVE cost-per-view definition is worded in opposite directions at campaign and livestream level, so check the number against cost divided by views [M][I].
+
 #### Reading the numbers: common mistakes
 - Judging a campaign on View Report Summary for "today": the Summary has a T-1 delay, so today is not in it [M][I].
 - Treating TikTok One timestamps as live: they can lag 24 to 48 hours [M].
 - Comparing TikTok reach with another audience measurement; the methods differ [M].
 - Expecting every ad group to carry the Landing Page View metric. After a custom report is set up, Landing Page View can be checked for all ad groups, not only those optimizing for it [M]. Landing Page View needs Auction buying; Split Test cannot be used at campaign level with this goal; the default goal for a website ad group is Clicks unless you change it [M].
 
-Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313, F318, F319
+Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313, F318, F319, F338, F339, F340, F341, F349, F350, F351, F346, F352, F353, F354, F355, F356, F357, F358, F359
 
 ### 2.2 Custom reports
 
@@ -140,7 +152,7 @@ Timing: the email is sent right after data processing, which typically takes abo
 
 Common mistakes: requesting a year of daily data split by many dimensions in one Export (fails for size; split it into scheduled runs); starting several exports at once; sharing a schedule with a recipient who has no Ads Manager access (they cannot download it) [M][I].
 
-Sources: F68, F70–F91, F112, F197, F248, F268, F83, F84
+Sources: F68, F70–F91, F112, F197, F248, F268, F83, F84, F342, F343
 
 ### 2.3 Breakdowns and dimensions
 
@@ -168,7 +180,7 @@ A touchpoint is one exposure to your marketing before a conversion [I].
 - Time to Conversions: an event filter (multiple events allowed) and a date filter [M]. It reports time to conversion separately after an ad click (CTA, click-through attribution) and after an ad view (VTA, view-through attribution) [M] and can be filtered to a single ad group [M]. The deepdive table shows the percentage of events captured on each day or hour after ad exposure [M]. Account recommendations on the page can be hidden to show the insights directly [M].
 
 #### Reach in breakdowns
-TikTok reach measures message exposure and should not be used to measure population size [M]. Reach numbers are estimates produced by sampling [M]. Reach summed across ad groups usually does not equal total campaign reach, because the same person can be in several ad groups [M][I]. Reach split by a dimension is a close estimate, not 100 percent precise, and its totals can differ slightly from campaign reach [M]. Example: ad groups reporting 40,000 and 35,000 reach add to 75,000, but the campaign might report about 62,000 unique accounts [I]. For campaigns using the Reach & Frequency buying type, the Frequency Breakdown Report shows exact reach instead of estimated reach [M]. Reach estimation differences do not change campaign performance [M].
+TikTok reach measures message exposure and should not be used to measure population size [M]. Reach numbers are estimates produced by sampling [M]. Reach summed across ad groups usually does not equal total campaign reach, because the same person can be in several ad groups [M][I]. Reach split by a dimension is a close estimate, not 100 percent precise, and its totals can differ slightly from campaign reach [M]. Example: ad groups reporting 40,000 and 35,000 reach add to 75,000, but the campaign might report about 62,000 unique accounts [I]. For campaigns using the Reach & Frequency buying type, the Frequency Breakdown Report shows exact reach instead of estimated reach [M]. Reach estimation differences do not change campaign performance [M]. In the reporting API, reach, frequency and cost per 1,000 reached come only from audience reports with an age, gender, country, province or language grouping, and Business Center reports call reach an estimate [M].
 
 #### Video Insights comparisons
 Video Insights opens from the Analytics tab drop-down [M]. Each video group can contain from one video to an unlimited number [M]. Video Key Frame Comparison compares only one pair of videos at a time [M].
@@ -360,9 +372,9 @@ A call to action (CTA) button that sends viewers to a TikTok Shop. Requirements 
 7. Click Publish all after the ad details [M].
 
 #### Gross revenue versus GMV
-When ad gross revenue exceeds shop GMV, Seller Center dashboards may exclude some platform discounts from GMV [M]. Revoking shop authorization does not delete data already in the product-level report [M].
+When ad gross revenue exceeds shop GMV, Seller Center dashboards may exclude some platform discounts from GMV [M]. Revoking shop authorization does not delete data already in the product-level report [M]. The developer pages define GMV Max gross revenue as the amount the user pays plus all TikTok Shop platform subsidies provided to the user, and Product GMV Max ROI as paid and organic sales attributed to an active campaign, excluding LIVE orders, divided by total ad cost [M]. The basic report Shop gross revenue field is worded slightly differently: the amount people pay, less any sales taxes, plus any product discounts from the Shop platform [M]. At creative level the page warns that ROI mixes organic and paid sales, so high ad spend can lower ROI, and says to use total gross revenue to judge a video [M].
 
-Sources: F58, F108, F193, F194, F261, F263, F264, F269–F275, F277–F282, F171
+Sources: F58, F108, F193, F194, F261, F263, F264, F269–F275, F277–F282, F171, F344, F345, F346, F347, F348
 
 ## 3. Practitioner evidence
 
@@ -400,7 +412,7 @@ Sources: F65–F67, F92, F142, F174, F175, F240, F314–F317, F302
 
 ## 5. What is not known
 
-- No platform page found lists the exact formula for CPM, CPC or CTR in Ads Manager; the formulas shown here are standard arithmetic [I].
+- No platform page found lists the exact formula for CPM, CPC or CTR in Ads Manager; the developer reporting pages describe them in words only (CTR as destination clicks out of impressions, CPC as cost per destination click, CPM as cost per 1,000 impressions), and the formulas shown here are standard arithmetic [I].
 - The page says Custom Conversion Rate (Clicks) can exceed 100 percent because it is calculated as Custom Conversions divided by clicks [M] ([source](https://ads.tiktok.com/resources/help/article/how-to-view-custom-conversion-reporting?lang=en)).
 - The fourth sub-filter under Interests and Behaviors in Audience Insights is not named on the pages found.
 - No page found defines a product called Creative Insights; the tools in 2.6 are the closest.
@@ -408,7 +420,7 @@ Sources: F65–F67, F92, F142, F174, F175, F240, F314–F317, F302
 - Account tax: the pages found do not say whether tax is included in or added to the spend figure, or which regions use top-up or consumption.
 - Whether a pixel is needed for Landing Page View: platform page says ad-level pixel tracking is optional; a creator says one is needed on the destination page (see Hypotheses).
 - Some View Report tabs, Custom Conversions, Market Scope, enhanced Smart+ reporting and ad group or ad comparison are limited to eligible or select customers; no page found lists the eligibility rules.
-- The ranges for the T-1 delay and TikTok One timestamp lag differ by tool (T-1 for Summary; 24 to 48 hours for TikTok One; about 8 hours for Search ads); no single latency rule exists on the pages found.
+- The ranges for the T-1 delay and TikTok One timestamp lag differ by tool (T-1 for Summary; 24 to 48 hours for TikTok One; about 8 hours for Search ads); no single latency rule exists on the pages found. The developer pages add figures for other reports: audience reports have 10 to 12 hours of processing latency, GMV Max net cost can lag up to 11 hours, and Business Center cash, voucher and tax cost fields are updated within 48 hours of the end of the day (UTC-12) [M].
 
 ## 6. Check yourself
 
