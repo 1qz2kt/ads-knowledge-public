@@ -461,3 +461,4 @@ Sixty-two Meta developer documentation pages (for example the affiliate partners
 | Date | Where | Earlier statement | Now |
 |---|---|---|---|
 | 2026-12-16 | 5, items 205 and 208 | Conversion Lift duration not known; the GeoLift method and repository could not be read | Meta's set-up page recommends a minimum length, so only a required or maximum one is open; GeoLift is read from its public repository, renamed GeoLift-Legacy ([10 §2.8](10-measurement.md#28-geo-tests)) |
+| 2026-12-18 | Modules 21 and 26, section 2 | Seven sub-sections of module 21 (2.6, 2.8 to 2.13) and ten of module 26 (2.2 to 2.4, 2.6 to 2.12) each had two headings with the same number | Renumbering only, no text changed: the second headings are now 2.14 to 2.20 in module 21 and 2.15 to 2.24 in module 26; the one link that used a second heading's number, in the task index, was updated |

@@ -1,6 +1,6 @@
 # 21 — Traffic and engagement: clicks, views, follows and event responses
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (second sub-section headings renumbered, text unchanged); 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the goals that come before or beside a sale: getting people to a page, to a profile, to a video, to a post or to an event. It builds on the objective and goal structure in module 03 and on the awareness goals in module 20.
 **Read first:** [00 — Foundations](00-foundations.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -576,7 +576,7 @@ Charges, restated: you are charged per link click when you choose link clicks, a
 
 Sources: F40, F101, F13, F106, F107, F117, F146, F102–F104, F199, F200, F237, F270, F325, F351–F353, F354–F356, F79, F357, F358
 
-### 2.8 Calls to action, interactive elements and Instant Experience (continued: Instagram ad text, cards, product tags and partnership ads)
+### 2.148 Calls to action, interactive elements and Instant Experience (continued: Instagram ad text, cards, product tags and partnership ads)
 
 #### Text limits and links in Instagram ad text
 An Instagram ad has several text fields. The **message** is the main caption. The **description** is secondary text. The **caption** field, in the Marketing API (the programming interface for building ads), is the field that sets the displayed web address. Each of these three fields can hold at most 2,200 characters [M]. A message can contain at most 30 hashtags [M]. A web address typed inside a message field is not clickable on Instagram [M].
@@ -623,7 +623,7 @@ When posting from your Page, you choose the business partner by entering their P
 
 Sources: F511, F512, F513, F515, F516, F517, F518, F519, F520, F523, F524, F525
 
-### 2.9 Click to message from traffic goals (continued: API details)
+### 2.159 Click to message from traffic goals (continued: API details)
 
 #### Choosing messaging
 For messaging campaigns, set the conversion location (the place where you want the result to happen) to messaging apps [M]. On the Instagram boost goal list, the Message you goal is described as best for building trust and connecting with potential customers through direct messages [M].
@@ -646,12 +646,12 @@ Common mistake: creating the creative first (the normal order for other ads) and
 
 Sources: F464, F465, F466, F467
 
-### 2.6 Page likes, follows and Instagram profile visits (continued)
+### 2.166 Page likes, follows and Instagram profile visits (continued)
 The profile visit ads guide says that when both destinations are chosen, Meta sends each person to the one they are most likely to engage with [M]. This means you do not control which destination an individual sees; you control only which options are allowed [I].
 
 Sources: F468
 
-### 2.10 Setting up through the API and the Ads CLI (continued)
+### 2.170 Setting up through the API and the Ads CLI (continued)
 
 #### How the API organises an ad
 A campaign holds ad sets, and an ad set holds ads. Budget, billing and duration are set at the ad set level and apply to every ad in it [M]. All ads in one ad set should share the same targeting and optimization goal [M]. Create one ad set per target audience, because ads in a set share the same audience and bid [M]. Ad creatives hold only the visual elements and cannot be edited after creation [M]. The Ads CLI lets you change a creative's status to ACTIVE or PAUSED with update [M], so "cannot be edited" applies to the content, not the on/off state [I].
@@ -768,12 +768,12 @@ Common mistake: expecting the notification to contain the new budget or metric; 
 
 Sources: F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F483, F480, F481, F482, F484, F485, F486, F487
 
-### 2.11 Teen advertising rules affecting engagement and traffic ads (continued: terms update)
+### 2.181 Teen advertising rules affecting engagement and traffic ads (continued: terms update)
 Meta expects to engage further with publishers, stakeholders and regulators in early 2027, before the updated commercial terms roll out [M].
 
 Sources: F362
 
-### 2.12 Meta recommendations and practitioner playbooks (continued: Meta's own guidance)
+### 2.192 Meta recommendations and practitioner playbooks (continued: Meta's own guidance)
 What the platform's help pages say, kept apart from practitioner advice:
 
 | Topic | Meta's guidance |
@@ -791,7 +791,7 @@ For sales campaigns, the help pages compare Advantage+ and manual. They say noth
 
 Sources: F500, F503, F504, F505, F506, F507, F508, F509, F510, F514, F563
 
-### 2.13 Troubleshooting low delivery, charges and click mismatches (continued)
+### 2.203 Troubleshooting low delivery, charges and click mismatches (continued)
 
 #### An ad that has not started
 A new ad goes through review before it delivers. Through the API it shows PENDING_REVIEW until Meta approves it, then becomes ACTIVE automatically [M]. Instagram ads currently get human review, which filters out a small percentage and gives suggestions [M]. If you see no delivery, check the ad status before the budget [I].
