@@ -685,11 +685,11 @@ Sources: F673, F739, F741, F742, F743, F744, F748, F749, F750, F751, F754, F755
 - Traffic uses click-based optimization and needs no pixel or Instant Page [M].
 - A Landing Page View counts only when a person clicks the ad and the landing page loads successfully [M]. Landing Page View optimizes with Cost Cap (Target CPA) with OCPM bidding [M].
 - Catalog campaigns support E-commerce and Travel and Entertainment catalogs [M]. E-commerce catalog campaigns support clicks, landing page views and conversion as goals; travel catalog supports conversion only [M].
-- Learning: for a web conversion campaign to pass the learning phase, aim for more than 20 conversions in the first week [M]. After about 14 days of stability, consider a lower-funnel conversion event [M]. Reason (stated in the pages as a goal, expanded here): the system needs enough conversions to learn; a deeper event is worth optimizing for only once volume allows [I].
+- Learning: for a web conversion campaign to pass the learning phase, aim for more than 20 conversions in the first week [M]; this is the Search Ads figure, and other campaign types use other figures (see the statement in module 01, section 2.6). After about 14 days of stability, consider a lower-funnel conversion event [M]. Reason (stated in the pages as a goal, expanded here): the system needs enough conversions to learn; a deeper event is worth optimizing for only once volume allows [I].
 
 Worked example [I]: at 20 conversions in 7 days the campaign needs about 3 conversions a day (20 / 7 = 2.9). With a 10 USD target CPA, that is at least 30 USD a day spent on the campaign.
 
-Sources: F456, F699, F700, F701, F745, F746, F747, F756, F757
+Sources: F456, F699, F700, F701, F745, F746, F747, F756, F757, F756, F992
 
 #### Budget and bid
 TikTok recommends a budget 20 times higher than your bid [M]. Worked example [I]: bid of 0.50 USD per click gives a recommended budget of 10 USD (0.50 x 20). Ad group budget options depend on the budget strategy chosen at campaign level [M]. Before spending, the Search Ads Campaign Keywords Planner shows search volume, competition and performance prediction [M]. The Search Volume Estimator also counts potential volume from automated keywords once creatives are set [M].

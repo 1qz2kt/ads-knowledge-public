@@ -494,9 +494,14 @@ The [**learning phase**](14-glossary.md#learning-phase) is the early period in w
 Thresholds the pages give:
 | Context | Conversions to exit learning |
 |---|---|
+| General auction conversion campaigns (troubleshooting page, Smart Performance, Smart+ App, app value-based optimization, automotive) | About 50 conversions in 7 days [M] |
+| CBO campaign (learning defined at campaign level) | 50 installs or 20 deeper-funnel results; another 50 or 20 after each campaign adjustment [M] |
+| Search Ads web conversion campaign | Over 20 conversions in the first week [M] |
 | TikTok Shop live shopping | About 40 per TikTok Shop [M] |
 | Flight shorter than 7 days (promotion campaign settings) | Aim for 25 conversions as fast as possible [M] |
-| Practitioner definition | Fewer than 50 conversions in 7 days is "Learning Limited" (see evidence) |
+| Volatility (Learning Phase page, June 2026) | Usually starts to decline after about 25 campaign results or 7 days; not a count for passing [M] |
+
+"Learning Limited" is a practitioner label: no TikTok page read names such a status. [M] An earlier version of this table called 50 practitioner-only and gave 25 to 40 as the official figures; the TikTok pages above state 50, so that was wrong.
 
 Minimum evaluation: with product shopping ads, evaluate results after 10 to 20 purchases, not earlier. [M]
 
@@ -516,7 +521,9 @@ Minimum evaluation: with product shopping ads, evaluate results after 10 to 20 p
 - CBO page: wait at least three days or 50 conversions before new adjustments and keep each within 30% of the current daily budget. [M]
 - Shop product ads: with Highest Gross Revenue bidding raise budget 30% at most once a day and observe ROAS for 2 to 3 days. [M]
 - Smart+ playbook: raise the daily budget by 20% or more when outperforming. Mini games: 20% when targets are met and more than 70% of budget is used. [M]
-The numbers differ because they come from different pages for different campaign types. [I]
+- Bidding best practices page: for Maximum Results after learning (conversion events only), raise the ad group budget by at least 20% at a time; this is a minimum step, not a maximum, so it sits inside the 30% cap. [M]
+- Budget best practices page (August 2026): in a conversion campaign optimized for conversion make no budget change until it passes learning; after it, keep the budget within 50% of the previous budget. [M]
+The numbers differ because they come from different pages for different campaign types. [I] When unsure, use the smaller figure: the 30% cap after learning, and no change in the first days of a conversion campaign. [I]
 
 #### Worked week [I]
 Setup: Cost Cap target CPA 20, daily budget 100 (5 times CPA, the per-ad-group figure for CBO).
@@ -525,7 +532,7 @@ Setup: Cost Cap target CPA 20, daily budget 100 (5 times CPA, the per-ad-group f
 | 1 | Launch at 100; change nothing | No pause, budget cut or targeting change in the first 7 days |
 | 3 | Utilization 90%, CPA near 20, in learning: raise by 40% at most, to 140 [I] | Two days since launch; cap during learning is 40% |
 | 5 | Two days later; raise 40% at most to 196 [I] | Same rule; no more often than every two days |
-| 7 | Exit learning (about 50 conversions in the practitioner view; 25 to 40 in the official contexts) | Check CPA before raising |
+| 7 | Exit learning (about 50 conversions in 7 days for a general conversion campaign [M]; other campaign types differ, see the table above) | Check CPA before raising |
 | 9 | Raise 30% at most, to 254.80 | After exit the cap is 30% |
 Whether to use every step depends on whether CPA stays near target; stop raising if it rises. [I]
 
@@ -543,6 +550,13 @@ Auto budget increase raises the daily budget by 50% up to 10 times in one day, o
 - Making several small edits in one day, which behaves like one big edit. [I]
 - Reading a day-two result as a verdict. [M]
 - Taking a practitioner no-increase rule as the platform rule; the platform allows capped increases. [M]
+
+#### One statement of the thresholds and step sizes
+**One statement of the learning-phase thresholds (checked 2026-12-18; the statistics are on the [learning-phase statistics page](maths/learning-phase-stats.md)).** TikTok's pages give result counts by context and no single rule. About 50 conversions in 7 days is the figure for judging and passing in general conversion campaigns (the troubleshooting page, Smart Performance, Smart+ App "up to 50", app value-based optimization, the automotive page) [M]. For a CBO campaign, learning is defined at campaign level: 50 installs or 20 deeper-funnel results, and another 50 or 20 after each campaign adjustment [M]. A Search Ads web conversion campaign aims for over 20 conversions in the first week [M]. About 25 campaign results or 7 days is where volatility usually starts to decline (the Learning Phase page, June 2026), and 25 conversions is the aim for flights shorter than 7 days [M]. About 40 conversions per TikTok Shop is the LIVE shopping figure, with a campaign budget of 40 times the historical average CPA [M]; this is not the 40% budget step. The number 10 appears once, in "enough budget to pass the Learning Phase and get 10 conversions" [M]. No page says one of these is the rule for every campaign type, and none names a "Learning Limited" status; that label appears only on practitioner pages [M]. For a conversion campaign, 50 conversions in 7 days is the figure the most pages state, so use it as the planning figure when no page covers your type [I].
+
+**One statement of the budget step sizes (checked 2026-12-18).** About Budget (July 2026): during learning raise the campaign budget by no more than 40% per adjustment, after learning no more than 30%, and no more often than every two days; it gives no limit for decreases [M]. Budget best practices (August 2026): in a conversion campaign optimized for conversion, no targeting, bid or budget change until it passes learning; after learning keep the budget within 50% of the previous budget; wait at least 2 days between changes [M]. Best practices for bidding strategies (August 2026): for Maximum Results, conversion events only, after learning, raise the ad group budget by at least 20% at a time, which is a minimum step and not a cap [M]. CBO budget adjustments: within 30% of the current daily budget [M]. Value-based optimization for web: within 50% per change [M]. The "at least 20%" and "no more than 30%" figures do not conflict (a window of 20% to 30% when both apply). The 40% during learning against "no budget change until it passes", and the 30% against the 50% after learning, do differ and no page says which wins [I]. When unsure, use the smaller: no budget change in the first days of a conversion campaign, then no more than 30% per adjustment, no more often than every two days [I].
+
+Sources: F525, F526, F527, F528, F529, F530, F531, F532, F533, F534, F535, F352, F536, F350, F351, F537, F538, F539, F540, F541, F542, F543, F544, F545, F220, F546
 
 Sources: F45, F108, F339, F340, F343, F344, F345, F346, F347, F350, F351, F352, F354, F355, F356, F54, F52, F384, F367, F219, F220, F175, F214, F9
 
@@ -640,11 +654,11 @@ Sources: F20, F78, F250, F251, F252, F254, F249
 | AGrowth (undated) | Limit changes to once per 48 hours, each within 20% [P] | FAQ guideline; no test data | Stricter than the official 40% and 30% per adjustment, every two days |
 | AGrowth (undated) | Raising budget 20% every few hours will likely trigger a reset; large jumps frequently reset learning [P] | Opinion | Official pages say significant budget changes may reset learning; no number is given |
 | Ecomdy Media (2026-03-22) | Raising from 100 to 300 is a major reset [P] | Illustrative example, not a test | The platform gives no reset threshold; a 200% rise is far above its 30 to 40% steps |
-| AGrowth (undated) | Do not raise budget while an ad group is still in learning [P] | Opinion | Contradicted by the platform: up to 40% per adjustment during learning, every two days (July 2026) [M] |
+| AGrowth (undated) | Do not raise budget while an ad group is still in learning [P] | Opinion | Partly contradicted: About Budget allows up to 40% per adjustment during learning, every two days (July 2026) [M]; the Budget best practices page says no budget change until a conversion-optimized conversion campaign passes learning [M] |
 | AGrowth (undated) | During early stabilization, duplicating winners into new audiences is safer than raising budgets [P] | Opinion | No official page found compares them |
 | Ecomdy Media (2026-03-22) | Run at least 24 to 48 hours before decisions; ad group needs a 48 to 72 hour window of uninterrupted data (AGrowth) [P] | Opinion | Official guidance is longer: 7 days without pausing or cutting, 2 to 3 days after a raise |
 | Ecomdy Media (2026-03-22) and AGrowth | Triggers that restart learning: new campaign or ad group, significant budget change, bid or ROAS target change, targeting change, strategy switch [P] | Opinion | Partly supported: significant budget changes may reset learning [M] |
-| AGrowth (undated) | About 50 optimization events in 7 days for stable delivery, said to be TikTok's recommendation; fewer is "Learning Limited" [P] | Quotes the platform through a practitioner | Official pages found give 40 (Shop live) and 25 (short flights), not 50 |
+| AGrowth (undated) | About 50 optimization events in 7 days for stable delivery, said to be TikTok's recommendation; fewer is "Learning Limited" [P] | Quotes the platform through a practitioner | Official pages state 50 conversions in 7 days for general conversion campaigns [M]; "Learning Limited" itself is not on the TikTok pages read |
 | Ecomdy Media (2026-03-22) | About 50 conversions signals the campaign has passed learning [P] | Opinion | Consistent with the 50-conversion wait on the CBO page [M] |
 | AGrowth (undated) | Account instability, not creative or bid, was the root cause in 35% of learning-limited cases audited [P] | Agency audits; sample size not given | Not covered by official pages |
 | AGrowth (undated) | A crypto-education client's CPA fell 27% after moving to the agency's account with the same creative and offer; 50 conversions in 3.5 days, exit on day 4 [P] | One client; agency-published | Anecdote; no official counterpart |
@@ -751,6 +765,14 @@ Sources: F24, F25, F26, F79, F80, F81, F82, F83, F84, F85, F255, F256, F257, F25
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-18: learning-phase thresholds and budget steps (T-07)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 04, section 2.8, thresholds table and worked week | 50 conversions called practitioner-only; official figures given as 25 to 40; "Learning Limited" given as a definition | 50 conversions in 7 days is stated by TikTok pages (general conversion campaigns); CBO 50 or 20; Search Ads over 20; LIVE shopping about 40 per Shop; 25 for short flights and for volatility; "Learning Limited" not found on any TikTok page read | F525, F530, F535|
+| 04, section 2.8, step sizes | Step figures listed without saying how they relate | The 20% on the bidding best practices page is a minimum step for Maximum Results, not a cap; 40/30 against 50 and "no change until learning ends" are stated as unreconciled; the smaller figure is the advice when unsure | F545, F543|
+| 04, section 2.8, new sub-section at the end; section 7 evidence rows | Two evidence rows said the platform contradicts or does not give 50 | Both rows corrected | F540|
 
 ### 2026-12-17: dynamic daily budget, CBO split and pace setting (T-06)
 
