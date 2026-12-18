@@ -32,10 +32,10 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Account | [Billing and access](#account-billing-and-access) | 39 |
 | Account | [Placements and brand safety](#account-placements-and-brand-safety) | 3 |
 | Account | [Other](#account-other) | 10 |
-| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 13 |
-| Campaign | [Campaign setup](#campaign-campaign-setup) | 37 |
-| Campaign | [Catalog and commerce](#campaign-catalog-and-commerce) | 7 |
-| Campaign | [Measurement and events](#campaign-measurement-and-events) | 3 |
+| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 15 |
+| Campaign | [Campaign setup](#campaign-campaign-setup) | 46 |
+| Campaign | [Catalog and commerce](#campaign-catalog-and-commerce) | 9 |
+| Campaign | [Measurement and events](#campaign-measurement-and-events) | 4 |
 | Campaign | [Other](#campaign-other) | 4 |
 | Ad group | [App promotion](#ad-group-app-promotion) | 8 |
 | Ad group | [Audiences and data](#ad-group-audiences-and-data) | 3 |
@@ -61,7 +61,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 596 rows.
+Total: 610 rows.
 
 ## Account level
 
@@ -148,11 +148,13 @@ Total: 596 rows.
 | Budget type | Not stated | daily; lifetime | Not stated | Sets whether the CBO campaign budget is daily or lifetime; all ad groups in the campaign share it. | 2026-12-05 | F363 |
 | Campaign budget optimization | Campaign setup | — | Not stated | On/off toggle that turns campaign budget optimization on or off during campaign setup. | 2026-12-05 | F365, F375, F376 |
 | Campaign Budget Optimization `budget_optimize_on` | /campaign/create/ | true | Not stated | In /campaign/create/ the field takes only the value true, which gives an automatic campaign budget. | 2026-12-17 | F902 |
-| Campaign Budget Optimization `budget_optimize_on` (Upgraded Smart+) | /smart_plus/campaign/create/ | true; false | Not stated | true or unset gives an automatic campaign budget (CBO) with BUDGET_MODE_TOTAL or BUDGET_MODE_DYNAMIC_DAILY_BUDGET; false gives custom ad group budgets with no campaign budget or mode. | 2026-12-17 | F912 |
+| Campaign Budget Optimization `budget_optimize_on` (Upgraded Smart+) | /smart_plus/campaign/create/ | true; false | true | true or unset gives an automatic campaign budget (CBO) with BUDGET_MODE_TOTAL or BUDGET_MODE_DYNAMIC_DAILY_BUDGET; false gives custom ad group budgets with no campaign budget or mode. | 2026-12-18 | F912, F1094 |
 | Campaign budget type | Not stated | lifetime; daily | Not stated | Sets the campaign budget as lifetime or daily; once the campaign is published its budget type cannot be changed. | 2026-12-05 | F94, F582 |
 | Realtime API bidding `rta_bid_enabled` | /campaign/create/ | true; false | false | Turns on Realtime API bidding; it can be true only for APP_PROMOTION, WEB_CONVERSIONS or PRODUCT_SALES campaigns that pass rta_id, and it is allowlist-only. | 2026-12-17 | F908 |
 | ROI target | Seller Center's Shop Ads tab or Ads Manager's GMV Max tab | — | Not stated | Lowering the ROI target can help when spending is slower than expected one day after launch; keep each ROI setting at least three full days before adjusting it. | 2026-12-05 | F114, F115, F329, F331, F628 |
 | Schedule budget increase | Not stated | — | Not stated | With CBO this toggle sits at campaign level; a scheduled increase adds a fixed dollar amount to the daily budget, and turning the toggle off deactivates all planned increases. | 2026-12-05 | F615, F617, F618 |
+| Upgraded Smart+ budget mode `budget_mode` | /smart_plus/campaign/create/ | BUDGET_MODE_DYNAMIC_DAILY_BUDGET; BUDGET_MODE_DAY; BUDGET_MODE_TOTAL; BUDGET_MODE_INFINITE | BUDGET_MODE_DYNAMIC_DAILY_BUDGET; BUDGET_MODE_INFINITE | With CBO on the default is dynamic daily budget; with CBO off the budget is a limit across the ad groups and the default is no limit (BUDGET_MODE_INFINITE). | 2026-12-18 | F1089 |
+| Upgraded Smart+ budget strategy `budget_auto_adjust_strategy` | /smart_plus/campaign/create/ | AUTO_BUDGET_INCREASE; SCALE_BUDGET; UNSET | Not stated | AUTO_BUDGET_INCREASE is goal-based budget increase and SCALE_BUDGET is safe budget increase; both are allowlist-only. | 2026-12-18 | F1090 |
 
 ### Campaign: Campaign setup
 
@@ -195,6 +197,15 @@ Total: 596 rows.
 | Special Ad Category Toggle | Not stated | housing; employment; credit | Not stated | Self-declares housing, employment or credit ads and automatically removes restricted targeting options for them. | 2026-12-05 | F422, F423 |
 | Split test | Not stated | Custom | Not stated | The Custom option lets a split test compare a combination of variables at campaign level. | 2026-12-05 | F821 |
 | `virtual_objective_type` | /campaign/create/ | SALES | Not stated | Creates a campaign with the Sales objective, which combines Website Conversions and Product Sales; sales_destination is then required. | 2026-12-17 | F885, F892, F893 |
+| Upgraded Smart+ objective `objective_type` | /smart_plus/campaign/create/ | APP_PROMOTION; WEB_CONVERSIONS; LEAD_GENERATION | Not stated | Chooses the objective of an Upgraded Smart+ campaign (app, web or lead). | 2026-12-18 | F1083 |
+| Upgraded Smart+ app promotion type `app_promotion_type` | /smart_plus/campaign/create/ | APP_INSTALL; APP_RETARGETING; MINIS | Not stated | Required for an APP_PROMOTION campaign; MINIS promotes a TikTok Mini, Series or mini game. | 2026-12-18 | F1083 |
+| Upgraded Smart+ sales destination `sales_destination` | /smart_plus/campaign/create/ | WEBSITE; APP; WEB_AND_APP | Not stated | Required for WEB_CONVERSIONS; sets where sales are driven, and cannot be updated once set. | 2026-12-18 | F1083 |
+| Upgraded Smart+ operation status `operation_status` | /smart_plus/campaign/create/ | ENABLE; DISABLE | ENABLE | Sets whether the campaign is on when created; a disabled campaign does not use up campaign quota. | 2026-12-18 | F1084 |
+| Upgraded Smart+ Search Ads Campaign `is_search_campaign` | /smart_plus/campaign/create/ | true; false | false | Creates a Search Ads Campaign; it is allowlist-only and cannot be updated once set. | 2026-12-18 | F1085 |
+| Upgraded Smart+ campaign type `campaign_type` | /smart_plus/campaign/create/ | REGULAR_CAMPAIGN; IOS14_CAMPAIGN | REGULAR_CAMPAIGN | Chooses a regular campaign or an iOS 14 Dedicated Campaign. | 2026-12-18 | F1086 |
+| Promotion campaign settings `is_promotional_campaign` | /smart_plus/campaign/create/ | true; false | false | Turns on promotion campaign settings for new releases, events and time-bound offers; some uses are allowlist-only. | 2026-12-18 | F1087 |
+| Gaming advertiser compliance agreement `gaming_ad_compliance_agreement` | /smart_plus/campaign/create/ | ON; OFF | OFF | Agrees to the Compliance Assurance Policy for Gaming Advertisers; it is allowlist-only. | 2026-12-18 | F1088 |
+| Upgraded Smart+ app profile page state `campaign_app_profile_page_state` | /smart_plus/campaign/create/ | ON; OFF | OFF | Turns the app profile page on or off for delivery; ON needs the page_id of an App Profile Page. | 2026-12-18 | F1088 |
 
 ### Campaign: Catalog and commerce
 
@@ -207,6 +218,8 @@ Total: 596 rows.
 | Product source `campaign_product_source` | /campaign/create/ | CATALOG; STORE | Not stated | Required for PRODUCT_SALES; sets whether products come from a catalog or from the store (TikTok Shop or Showcase). | 2026-12-17 | F898 |
 | `product_specific_type` | /campaign/gmv_max/create/ | ALL; CUSTOMIZED_PRODUCTS | Not stated | Sets whether a Product GMV Max campaign promotes all products or customized products; CUSTOMIZED_PRODUCTS uses item_group_ids. | 2026-12-17 | F1013 |
 | Registration method | Not stated | Online registration; Upload file | Not stated | Online registration adds products one at a time, each with its own discount; Upload file registers products and campaign details using a template. | 2026-12-05 | F698, F699 |
+| Catalog type `catalog_type` (Upgraded Smart+) | /smart_plus/campaign/create/ | ECOMMERCE; TRAVEL_ENTERTAINMENT; MINI_SERIES; GENERIC; ONLINE_TO_OFFLINE | Not stated | Needed when catalog_enabled is true; the values allowed depend on the objective, and some catalog ad types are allowlist-only. | 2026-12-18 | F1091 |
+| Customer Lifecycle Strategy `customer_lifecycle_strategy` | /smart_plus/campaign/create/ | ALL_AUDIENCE; ACQUIRE_NEW_CUSTOMERS | Not stated | Sets whether conversions come from all audiences or from new customers; it is allowlist-only and cannot be updated once set. | 2026-12-18 | F1092 |
 
 ### Campaign: Measurement and events
 
@@ -214,7 +227,8 @@ Total: 596 rows.
 |---|---|---|---|---|---|---|
 | App signal strategy | Not stated | MMP; eAPI | Not stated | An app signal strategy must be chosen before creating Smart+ Catalog App campaigns. | 2026-12-05 | F505 |
 | Attribution window (SKAN 4.0 app campaign) | Not stated | 0-2 days | Not stated | Sets the attribution window; automated rules fall back to 0-2 days only if none was chosen and never change a window chosen manually. | 2026-12-05 | F52–F55 |
-| iOS 14 postback window `postback_window_mode` | /campaign/create/ | POSTBACK_WINDOW_MODE1; POSTBACK_WINDOW_MODE2; POSTBACK_WINDOW_MODE3 | Not stated | Sets the postback window for IOS14_CAMPAIGN campaigns created as DISABLE (MODE1 first postback, MODE2 3-7 days, MODE3 8-35 days); it cannot be updated once set. | 2026-12-17 | F909 |
+| iOS 14 postback window `postback_window_mode` | /campaign/create/ | POSTBACK_WINDOW_MODE1; POSTBACK_WINDOW_MODE2; POSTBACK_WINDOW_MODE3 | POSTBACK_WINDOW_MODE1 | Sets the postback window for IOS14_CAMPAIGN campaigns created as DISABLE (MODE1 first postback, MODE2 3-7 days, MODE3 8-35 days); when it is not passed for an app with SKAN 4.0 enabled it defaults to MODE1; it cannot be updated once set. | 2026-12-18 | F909, F1095 |
+| Upgraded Smart+ Realtime API bidding `rta_bid_enabled` and `rta_product_selection_enabled` | /smart_plus/campaign/create/ | true; false | false | Turns on RTA bidding or RTA product selection; both are limited to set objectives and need an rta_id. | 2026-12-18 | F1093 |
 
 ### Campaign: Other
 
