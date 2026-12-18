@@ -1,6 +1,6 @@
 # 14 — Glossary (TikTok)
 
-Verified on: 2026-12-05 (compiled from the verified modules' "Key terms" lists) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (bid protection, ROI and ROI protection entries, T-09)
+Verified on: 2026-12-05 (compiled from the verified modules' "Key terms" lists) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 4: split test entry rewritten for the two setup flows); earlier: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (bid protection, ROI and ROI protection entries, T-09)
 
 Every term defined in the TikTok modules, A to Z, compiled from each module's "Key terms" list on 2026-12-05. The definition shown first comes from the earliest module that defines the term; other modules' wording follows when it adds something. Tags: [M] platform pages, [P] practitioners, [S] creator videos, [A] AI advisor, [I] our explanation.
 
@@ -1338,10 +1338,12 @@ Used in: [06 — Creative](06-creative.md)
 
 <a id="split-test"></a>
 ### split test
-Two ad groups run against each other with one setting different, so a difference in results can be pinned on that setting. The platform designs it as an A/B test with a 90% confidence rate. [M] *(from [06](06-creative.md))*
-- In [12](12-playbooks.md): A fair comparison of two versions. Precisely, versions run against each other on separate, non-overlapping audiences, testing one variable only. [I]
+Running versions against each other on separate, non-overlapping audiences with one thing different, so a difference in results can be pinned on that one thing. [I] TikTok's pages describe two setup flows that test at different levels: the Ads Manager toggle compares two ad groups (the platform designs it as an A/B test with a 90% confidence rate), and Experiment Manager (Alpha) and the Custom option compare two campaigns. [M] *(from [06](06-creative.md))*
+- Ads Manager split test toggle: set when you create a campaign, it compares two ad groups on the Key Metric, and the platform designs it as an A/B test with a 90% confidence rate (Split Testing page, January 2026). [M] The Ads Manager toggle itself is described on the Create a Split Test page (January 2026). [M]
+- Experiment Manager: in the current Alpha (April 2026) it supports only campaign-level split testing; you create two campaigns first and upload their Campaign IDs as Campaign A and Campaign B, and both must be confirmed eligible. [M] The Custom option is also a campaign-level test (Split Testing page, January 2026), and the About custom split testing page (January 2026) starts setup in the campaign list. [M] The pages do not say whether the Alpha Campaign-ID flow is the same as the Custom option. [I]
+- In [12](12-playbooks.md): versions run on separate, non-overlapping audiences, testing one variable only. [I]
 - In [20](20-awareness-reach.md): running two or more versions of one variable against each other with separate audiences, to see which performs better; custom split tests cover auction campaigns. [M]
-Used in: [06 — Creative](06-creative.md), [12 — Playbooks](12-playbooks.md), [20 — Awareness and reach](20-awareness-reach.md)
+Used in: [06 — Creative](06-creative.md), [10 — Measurement](10-measurement.md), [12 — Playbooks](12-playbooks.md), [20 — Awareness and reach](20-awareness-reach.md)
 
 <a id="standard-event"></a>
 ### standard event

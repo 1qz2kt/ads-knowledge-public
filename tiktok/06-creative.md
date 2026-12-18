@@ -37,7 +37,7 @@ Finally, how do you know whether a new version is really better? Not by a hunch 
 - [**interactive add-on**](14-glossary.md#interactive-add-on): an extra clickable or animated element layered on a video ad, beyond the video and button. [I]
 - [**hook**](14-glossary.md#hook): the opening moment of a video, meant to stop the viewer from scrolling away. No platform page defines it or sets a required length. [I]
 - [**creative fatigue**](14-glossary.md#creative-fatigue): the decline in an ad's results after the same people have seen it many times, so each further showing earns less. [I]
-- [**split test**](14-glossary.md#split-test): two ad groups run against each other with one setting different, so a difference in results can be pinned on that setting. The platform designs it as an A/B test with a 90% confidence rate. [M]
+- [**split test**](14-glossary.md#split-test): running versions against each other on separate, non-overlapping audiences with one thing different, so a difference in results can be pinned on that one thing. [I] TikTok's pages describe two setup flows that test at different levels: the Ads Manager toggle compares two ad groups (the platform designs it as an A/B test with a 90% confidence rate), and Experiment Manager (Alpha) and the Custom option compare two campaigns. [M]
 
 ## 2. Mechanics
 
