@@ -57,12 +57,12 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 33 |
 | Ad group | [Keywords and matching](#ad-group-keywords-and-matching) | 9 |
 | Ad group | [Shopping and Performance Max](#ad-group-shopping-and-performance-max) | 9 |
-| Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 9 |
+| Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 10 |
 | Ad group | [Ads and assets](#ad-group-ads-and-assets) | 5 |
-| Ad group | [Campaign setup](#ad-group-campaign-setup) | 6 |
+| Ad group | [Campaign setup](#ad-group-campaign-setup) | 7 |
 | Ad group | [Audiences and data](#ad-group-audiences-and-data) | 6 |
 | Ad group | [Other](#ad-group-other) | 2 |
-| Ad | [Ads and assets](#ad-ads-and-assets) | 53 |
+| Ad | [Ads and assets](#ad-ads-and-assets) | 61 |
 | Ad | [Creative formats](#ad-creative-formats) | 20 |
 | Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 11 |
 | Ad | [App, lead and video campaigns](#ad-app-lead-and-video-campaigns) | 5 |
@@ -718,6 +718,7 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
+| Ad group bid (new Shopping ad group) | Ad groups > plus button > Bid | — | Not stated | Sets the bid applied to the ad group's first product group, All products; it can be changed after creation, or refined with more product groups. | Not seen on screen | 2026-12-18 | F2105 |
 | Ad group bid mode (Set a target) | Ad group settings > Bid section | Automated bid; Set a target | Automated bid | Ticking Set a target enters a manual target; unticking it returns the ad group to automated bid. | Not seen on screen | 2026-12-05 | F1084–F1087 |
 | Ad group default max. CPC bid | Ad groups page > Default max. CPC column | — | Not stated | Sets the maximum cost-per-click default bid for the ad group, applying to keywords and placements that have no bid of their own. | Not seen on screen | 2026-12-05 | F402, F406, F1088–F1098 |
 | Ad group target CPA | Target CPA column | — | Not stated | Changes an ad group's target CPA by entering a new value in the dialog and saving. | Not seen on screen | 2026-12-05 | F1099 |
@@ -748,6 +749,7 @@ Total: 925 rows.
 | Ad group type (hotel campaign) | Not stated | Travel Promotion Ads | Not stated | Selecting Travel Promotion Ads as the ad group type creates Travel Promotion Ads in a hotel campaign. | Not seen on screen | 2026-12-05 | F1127 |
 | Dynamic ad group domain | Create a Search campaign > Set up ad groups > Create dynamic ad groups | — | Not stated | Sets the website domain or subdomain that Google uses to generate dynamic ads. | Not seen on screen | 2026-12-18 | F2024 |
 | Item group | Not stated | — | Not stated | Booking Links are targeted only by item group and ignore keywords, search term matching and brand settings. Variants named in the sources: ad group; travel feed. | Not seen on screen | 2026-12-05 | F1068, F1128, F1129 |
+| Select a campaign (new Shopping ad group) | Ad groups > plus button > Select a campaign | — | Not stated | Chooses the campaign the new ad group belongs to; you can't change the campaign after the ad group has been created. | Not seen on screen | 2026-12-18 | F2104 |
 
 ### Ad group: Audiences and data
 
@@ -777,9 +779,13 @@ Total: 925 rows.
 | Ad assets (App campaign) | Ad groups page > Ad Assets section | Headlines; Descriptions; Images; Videos; HTML5; Promotions | Not stated | Supplies the creative for app ads; you can add up to 20 of each of the image, video and HTML5 assets. | Not seen on screen | 2026-12-18 | F2082 |
 | Ad status (pause or enable) | Ads list menu | Pause; Enable | Not stated | Pauses or resumes an individual ad from the Ads list. | Not seen on screen | 2026-12-05 | F1145 |
 | Ad URL options (video ad) | Video ad creation > Ad URL options (advanced) | Tracking template; Final URL suffix; Custom parameters | Not stated | Adds tracking data to the final URL of the video ad. | Not seen on screen | 2026-12-18 | F2070 |
+| Add to (callout asset) | Campaigns > Assets > plus button > Callout > Add to drop-down | Account; Campaign; Ad group | Not stated | Sets the level where the callout is added. | Not seen on screen | 2026-12-18 | F2099 |
+| Add to (sitelink asset) | Campaigns > Assets > plus button > Sitelink > Add to drop-down | — | Not stated | Sets whether a new sitelink applies at the account, campaign or ad group level; Google suggests creating at least 4 sitelinks at the account level. | Not seen on screen | 2026-12-18 | F2096 |
 | Asset generation panel (regenerate pre-filled assets) | Not stated | Generate assets | Not stated | Regenerates pre-filled assets after the information is changed, which also clears the chat content. | Not seen on screen | 2026-12-05 | F1146 |
 | Asset group and ad rows (Associations view filter) | Associations view > filter settings | — | Filtered out | Asset group and ad rows must be enabled in the filter settings to show in Associations view. | Not seen on screen | 2026-12-05 | F1147 |
 | Asset level (account or campaign) | Not stated | Campaign level | Not stated | Sets whether a new asset is added at account or campaign level; Google recommends one of them for best results. | Not seen on screen | 2026-12-05 | F1148 |
+| Asset scheduling (callout asset) | Edit callout window > Advanced options | Start date; End date; Add Schedule | Not stated | Sets when the callout starts and stops appearing, and adds more timeframes for it to appear. | Not seen on screen | 2026-12-18 | F2101 |
+| Asset scheduling (sitelink asset) | Assets > Associations > Edit > Advanced options | Start date; End date; Add Schedule | Not stated | Limits a sitelink to a start and end date, and to chosen days and times. | Not seen on screen | 2026-12-18 | F2097 |
 | Auto-generated assets (asset group) | Asset group page | — | Auto-generate assets | Lets Google create assets when you supply none; Google recommends adding your own assets so the campaign serves across surfaces. | Not seen on screen | 2026-12-18 | F2047 |
 | Auto-generated video ads (Demand Gen) | Not stated | Enable; Disable | Not stated | Turns auto-generated video ads on or off at ad level; App and Performance Max disable them when you upload your own videos. | Not seen on screen | 2026-12-05 | F1149, F1150 |
 | Automatically created assets (Performance Max) | Performance Max campaign settings | Off | Not stated | Lets you turn off unwanted auto-generated assets in Performance Max campaigns. | Not seen on screen | 2026-12-05 | F1151 |
@@ -796,6 +802,7 @@ Total: 925 rows.
 | Companion banner (video ad) | Video ad creation | Auto-generated from channel videos; Manual upload | Not stated | Sets the image shown beside the video; companion banners appear on computers only. | Not seen on screen | 2026-12-18 | F2069 |
 | Countdown time zone | Not stated | Ad viewer's time zone; Account time zone | Not stated | Counts down to the end time in each viewer's time zone or in the Google Ads account's time zone. | Not seen on screen | 2026-12-05 | F1165, F1166 |
 | Create a new video asset during Performance Max setup | Performance Max campaign setup | Need a new video | Not stated | Lets you create a video asset during Performance Max campaign setup. | Not seen on screen | 2026-12-05 | F1167 |
+| Create or reuse (callout asset) | Campaigns > Assets > plus button > Callout > Add to drop-down | Create a new callout; Use existing | Create a new callout | Chooses between typing new callout text and reusing callouts already in the account; callout text is limited to 25 characters in most languages, or 12 characters in double-width languages. | Not seen on screen | 2026-12-18 | F2100 |
 | Dealership locator (lead form qualifying question) | Qualifying questions | — | Not stated | Adds a dealership locator by selecting the preferred dealership qualifying question. | Not seen on screen | 2026-12-05 | F1168 |
 | Default ad type (Display Network) | Not stated | Responsive display ads; Responsive ads | Responsive display ads | Responsive display ads have replaced responsive ads as the default ad type for the Display Network. | Not seen on screen | 2026-12-05 | F1169, F1170 |
 | Default text | Not stated | — | Not stated | The default word is used when no ad group keyword can replace the insertion code or the keyword is too long to fit. Variants named in the sources: keyword insertion; location insertion. | Not seen on screen | 2026-12-05 | F1171–F1174 |
@@ -810,6 +817,7 @@ Total: 925 rows.
 | Final URL suffix (ad) | Campaigns > Ads > Edit > Ad URL options (advanced) | — | Not stated | Sets a final URL suffix for one ad. | Not seen on screen | 2026-12-18 | F2036 |
 | Headlines (responsive search ad) | Campaigns > Ads > plus button > Responsive search ad | — | Not stated | Provides the headlines that Google Ads combines into ads; enter a minimum of 3 headlines and up to 15. | Not seen on screen | 2026-12-18 | F2028 |
 | Image enhancements | Not stated | Opt out | Not stated | Opting out is advised, because image enhancements can crop your own AI label. | Not seen on screen | 2026-12-05 | F1183 |
+| Image, logo and video assets (responsive display ad) | Ad assets section > Images, Logos and Videos buttons | Images; Logos; Videos | Not stated | Images can be landscape (1.91:1, 1200 x 628 pixels) or square (1200 x 1200 pixels); logos can be landscape (4:1, 1200 x 300 pixels) or square (1200 x 1200 pixels); a video is added as a YouTube link. | Not seen on screen | 2026-12-18 | F2103 |
 | Keyword insertion | Not stated | Manual method | Not stated | Can correct misspelled keywords or show default text; in the manual method, insert {keyword:default text} where the keyword should appear. | Not seen on screen | 2026-12-05 | F1184–F1186 |
 | Landing page preview | Final URL card | On; Off | On | Shows a landing page preview for new campaigns; turn it off by unchecking the box in the Final URL card. Variants named in the sources: Demand Gen video creative optimizations. | Not seen on screen | 2026-12-05 | F1187–F1189 |
 | Location assets | Campaigns > Assets | — | Not stated | Turns on location assets by linking a verified Business Profile or selecting specific chain locations. Variants named in the sources: Performance Max with Vehicle Feeds. | Not seen on screen | 2026-12-05 | F1190–F1193 |
@@ -821,7 +829,9 @@ Total: 925 rows.
 | Remove automated asset | Assets > Edit dropdown | Remove | Not stated | Removes an automated asset through the Edit dropdown beside its name. | Not seen on screen | 2026-12-05 | F1196 |
 | Reported calls | Not stated | On | Not stated | Reported calls are turned on per ad, not for the whole business. | Not seen on screen | 2026-12-05 | F1197 |
 | Short call-to-action headline (video ad) | Video ad creation | — | Not stated | An optional headline that accompanies the call-to-action, up to 15 characters. | Not seen on screen | 2026-12-18 | F2068 |
+| Sitelinks used by ad groups | Assets > Associations > Sitelink list > check boxes > Remove | — | Using campaign-level sitelinks | Removing ad group level sitelinks lets ad groups use the campaign-level sitelinks again. | Not seen on screen | 2026-12-18 | F2098 |
 | Store ratings | Not stated | On; Off | On | Can be turned off for ads using the steps on the page; once a store has a rating, it shows by default. | Not seen on screen | 2026-12-05 | F1198, F1199 |
+| Text assets (responsive display ad) | Ad information form after selecting Responsive display ad | Short headline; Long headline; Description; Business name | Not stated | Provides the text of the ad: 1 to 5 short headlines of 30 characters or fewer, a long headline of 90 characters or fewer, and at least 1 and up to 5 descriptions. | Not seen on screen | 2026-12-18 | F2102 |
 | Text, image and video assets (asset group) | Build your asset group | — | Not stated | Holds up to 15 images, 5 logos, 5 videos, 15 headlines of up to 30 characters, 5 long headlines of up to 90 characters, one short description of up to 60 characters and up to 4 long descriptions of up to 90 characters. | Not seen on screen | 2026-12-18 | F2048 |
 | Use forwarding number (call asset) | Not stated | Yes; No | No | Chooses whether a call asset uses a forwarding number. | Not seen on screen | 2026-12-05 | F1200 |
 | Webhook integration (lead form) | Other data integration options | — | Not stated | Lets you enter a webhook URL and key to connect the lead form to a CRM. | Not seen on screen | 2026-12-05 | F1201 |
