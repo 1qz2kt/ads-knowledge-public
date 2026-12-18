@@ -347,7 +347,7 @@ Sources: F455, F457, F583–F637, F1092, F1120
 |---|---|---|---|---|---|---|---|
 | Advantage+ | Campaign | On; Off | On (leads objective) | Opts the campaign into Advantage+ campaign budget, Advantage+ audience and Advantage+ placements. Shown when the objective is Sales, app promotion or Leads. Manual campaign features remain available, and the broadest settings are advised when Advantage+ is off. |  | 2026-11-30 | F517, F598, F599, F638–F643 |
 | Advantage+ catalogue ads | Campaign > Ads Manager > Campaign | — | On (Sales campaigns with promotions) | Uses a product catalogue for Sales campaigns; when on, Meta selects the conversion location. |  | 2026-11-30 | F504, F505, F530, F533–F535, F644–F647 |
-| Product data | Campaign setup | — | On (Sales campaigns when a catalogue exists) | Uses catalogue product data for Sales campaigns when a catalogue exists. |  | 2026-12-01 | F455, F648 |
+| Product data | Campaign setup | — | On (Sales campaigns when a catalogue exists) | Uses catalogue product data for Sales campaigns when a catalogue exists. The Help Center page for ads showing product media says the same: product data is on by default in Campaign details when you have a catalogue and chose Sales. |  | 2026-12-18 | F455, F648, F1122 |
 | Catalogue | Campaign | — | Not stated | Selects your catalogue during Sales campaign setup. |  | 2026-11-30 | F649 |
 | Countries (Advantage+ app campaigns) | Campaign > Advantage+ app campaigns | — | Not stated | Sets required country, region, or worldwide targeting for Advantage+ app campaigns. |  | 2026-12-05 | F16, F650–F652 |
 | Language (Advantage+ app campaigns) | Campaign > Advantage+ app campaigns | — | Not stated | Sets optional language targeting for Advantage+ app campaigns. |  | 2026-12-05 | F16, F650–F653 |
@@ -355,7 +355,7 @@ Sources: F455, F457, F583–F637, F1092, F1120
 | iOS 14+ campaign | Not stated | — | Not stated | Marks an app promotion campaign to target people on iOS 14 or later. |  | 2026-11-30 | F654 |
 | Attribution method | Campaign (iOS 14+ app promotion) | Aggregated Event Measurement; SKAdNetwork | Not stated | Chooses the attribution method for iOS 14+ app promotion campaigns. |  | 2026-12-05 | F654–F658 |
 
-Sources: F16, F455, F504, F505, F517, F530, F533–F535, F598, F599, F638–F658
+Sources: F16, F455, F504, F505, F517, F530, F533–F535, F598, F599, F638–F658, F1122
 
 ### Other campaign settings
 
@@ -456,7 +456,7 @@ Sources: F17, F20, F22, F26, F519, F596, F598, F600, F798–F835, F1099, F1100, 
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Placements | Ad set > Placements | Advantage+ placements; Manual Placements; Placement controls | Advantage+ placements | Lets the delivery system allocate budget across all default placements automatically, or lets you manually choose specific placements. For Leads, App promotion and Sales, Meta is rolling out a change that removes placement choices from ad sets, while another help page still describes excluding placements there. In Meta's tools a Sales ad set shows no Advantage+ or Manual choice, while an engagement ad set still does. **Pages disagree**: both are current help pages. | [picture](../assets/ui/49-adset-placements-value-rules-account-controls.png) | 2026-12-09 | F30, F406, F457, F485, F486, F510, F596, F598, F600, F836–F854 |
+| Placements | Ad set > Placements | Advantage+ placements; Manual Placements; Placement controls | Advantage+ placements | Lets the delivery system allocate budget across all default placements automatically, or lets you manually choose specific placements. For Leads, App promotion and Sales, Meta is rolling out a change that removes placement choices from ad sets, while another help page still describes excluding placements there. In Meta's tools a Sales ad set shows no Advantage+ or Manual choice, while an engagement ad set still does. **Pages disagree**: both are current help pages. The "Choose ad placements" Help Center page says Advantage+ placements is selected by default in the Placements section. | [picture](../assets/ui/49-adset-placements-value-rules-account-controls.png) | 2026-12-18 | F30, F406, F457, F485, F486, F510, F596, F598, F600, F836–F854, F1121 |
 | Platforms | Ad set > Placements > Show more settings > Platforms | Facebook; Messenger; Instagram; WhatsApp; Threads; Meta Audience Network | Not stated | Unticks platforms to exclude from ad delivery. | [picture](../assets/ui/50-adset-devices-platforms-placements-summary.png) | 2026-12-05 | F30, F485, F659, F845, F855 |
 | Devices and operating systems | Ad set > Placements > Show more settings > Devices and operating systems | Mobile; Desktop | Not stated | Unticks devices to exclude from ad delivery; opting out of Mobile or Desktop turns Advantage+ off. | [picture](../assets/ui/50-adset-devices-platforms-placements-summary.png) | 2026-12-01 | F30, F485, F840 |
 | Instagram placements | Not stated | Feed; Stories | Not stated | Limits an Instagram ad to Feed or Stories only. |  | 2026-12-05 | F856 |
@@ -471,7 +471,7 @@ Sources: F17, F20, F22, F26, F519, F596, F598, F600, F798–F835, F1099, F1100, 
 | Publisher block lists | Ad set > Placements > Show more options > Publisher block lists | — | Not stated | Selects a publisher block list so the ad will not appear on blocked URLs. | [picture](../assets/ui/51b-adset-brand-safety-block-lists-exclusions.png) | 2026-12-05 | F881–F886 |
 | Comment moderation (Marketing API) | Marketing API > ad set > brand_safety_config | Default; Ad disabled | Public (everyone can comment, Marketing API value DEFAULT) | Sets who can comment on the ad on Facebook and Instagram, and who can reply on Threads, through the comment moderation filters. |  | 2026-12-18 | F1103 |
 
-Sources: F30, F247, F251, F252, F257, F258, F406, F457, F485, F486, F510, F596, F598, F600, F659, F836–F886, F1101–F1103
+Sources: F30, F247, F251, F252, F257, F258, F406, F457, F485, F486, F510, F596, F598, F600, F659, F836–F886, F1101–F1103, F1121
 
 ### Other ad set settings
 
