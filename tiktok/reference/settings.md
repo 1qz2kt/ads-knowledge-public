@@ -43,10 +43,10 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Ad group | [Campaign setup](#ad-group-campaign-setup) | 7 |
 | Ad group | [Catalog and commerce](#ad-group-catalog-and-commerce) | 8 |
 | Ad group | [Leads](#ad-group-leads) | 7 |
-| Ad group | [Measurement and events](#ad-group-measurement-and-events) | 23 |
+| Ad group | [Measurement and events](#ad-group-measurement-and-events) | 24 |
 | Ad group | [Placements and brand safety](#ad-group-placements-and-brand-safety) | 40 |
 | Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 69 |
-| Ad group | [Other](#ad-group-other) | 6 |
+| Ad group | [Other](#ad-group-other) | 7 |
 | Ad | [Ads and creative](#ad-ads-and-creative) | 123 |
 | Ad | [App promotion](#ad-app-promotion) | 3 |
 | Ad | [Catalog and commerce](#ad-catalog-and-commerce) | 9 |
@@ -56,12 +56,12 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Audiences and data](#tools-audiences-and-data) | 21 |
 | Tools | [Catalog and commerce](#tools-catalog-and-commerce) | 20 |
 | Tools | [Leads](#tools-leads) | 27 |
-| Tools | [Measurement and events](#tools-measurement-and-events) | 27 |
+| Tools | [Measurement and events](#tools-measurement-and-events) | 36 |
 | Tools | [Placements and brand safety](#tools-placements-and-brand-safety) | 6 |
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 639 rows.
+Total: 650 rows.
 
 ## Account level
 
@@ -388,6 +388,7 @@ Total: 639 rows.
 | Click and view attribution windows `click_attribution_window` and `view_attribution_window` | /smart_plus/adgroup/create/; /tool/attribution_window/ | OFF; ONE_DAY; SEVEN_DAYS; FOURTEEN_DAYS; TWENTY_EIGHT_DAYS | Not stated | Click window takes all five values and view window takes OFF, ONE_DAY or SEVEN_DAYS; if you pass none of the attribution settings, default settings, if any, are used, and /tool/attribution_window/ lists the allowed and default values. | 2026-12-18 | F1114 |
 | Attribution event count `attribution_event_count` | /smart_plus/adgroup/create/ | UNSET; EVERY; ONCE | Not stated | EVERY counts multiple events from someone as separate conversions and ONCE counts them as one. | 2026-12-18 | F1115 |
 | App attribution and data source (Upgraded Smart+) | /smart_plus/adgroup/create/ | MMP; SAN; EVENT_SDK; EVENT_API | Not stated | app_attribution_source takes MMP or SAN and app_data_source takes MMP, EVENT_SDK or EVENT_API; neither can be updated once set. | 2026-12-18 | F1116 |
+| Deep funnel optimization `deep_funnel_optimization_status` (legacy ad group) | /adgroup/create/ | ON; OFF | OFF | Turns deep funnel optimization on or off for the ad group. | 2026-12-18 | F1111, F1136 |
 
 ### Ad group: Placements and brand safety
 
@@ -410,7 +411,7 @@ Total: 639 rows.
 | Custom split test placements | Not stated | TikTok; Automatic placements; TikTok Pangle | Not stated | Lists the placements a custom split test can run on. | 2026-12-05 | F93 |
 | Feed type | Not stated | — | Standard Feed | For Pulse Premiere, the feed type defaults to Standard Feed. | 2026-12-05 | F657 |
 | Impression and click verification | Not stated | TikTok Pixel; third-party URLs | Not stated | Optionally verifies impressions and clicks with a TikTok Pixel or third-party URLs. | 2026-12-05 | F382 |
-| Inventory filter tier | Brand safety hub | Expanded Inventory; Standard Inventory; Limited Inventory | Not stated | Sets how mature the content next to your ad may be; content that breaks TikTok rules is excluded in every tier, and the page names no default tier. | 2026-12-17 | F844 |
+| Inventory filter tier | Brand safety hub; /tiktok_inventory_filters/update/ | Expanded Inventory; Standard Inventory; Limited Inventory | Not stated | Sets how mature the content next to your ad may be; content that breaks TikTok rules is excluded in every tier, and neither the help page nor the Brand Safety Hub API pages name a default tier. | 2026-12-18 | F844, F1130, F1133 |
 | PineDrama placement | Not stated | — | included by default | PineDrama placement is included by default when you create a campaign, and eligible campaigns in rollout countries include it automatically. | 2026-12-05 | F158, F159 |
 | Placement | Ad group settings | manual; auto; auto-placement; TikTok only; automatic placement; TikTok-only placement; TikTok placement; TikTok Ad Network; Automatic Placement; TikTok; TikTok Pangle; Global App Bundle; Select Placement | auto-placement | Sets whether placements are chosen automatically or selected by the advertiser; Select Placement lets the advertiser choose where ads appear. | 2026-12-05 | F160, F185, F196, F253, F289, F366, F396, F648, F740, F748, F809, F831, F832 |
 | Placement type `placement_type` | /adgroup/create/ | PLACEMENT_TYPE_AUTOMATIC; PLACEMENT_TYPE_NORMAL | PLACEMENT_TYPE_NORMAL | Sets automatic or normal placement; neither placement_type nor placements can be updated after creation. | 2026-12-17 | F961 |
@@ -513,11 +514,12 @@ Total: 639 rows.
 | Setting | Where | Options | Default | What it changes | Checked | Source |
 |---|---|---|---|---|---|---|
 | Bulk Edit fields | Not stated | Ad Status; Name; Budget; Bid; Schedule; Age; Gender; Negative Keywords | Not stated | Sets which ad group fields can be changed in bulk with Bulk Edit. | 2026-12-05 | F70 |
-| `operation_status` | Not stated | ENABLE; DISABLE; FROZEN | Not stated | Turns the ad group on or off; FROZEN means the ad group is terminated and cannot be enabled. | 2026-12-17 | F1001 |
+| `operation_status` | /adgroup/create/ | ENABLE; DISABLE; FROZEN | ENABLE | Turns the ad group on or off; FROZEN means the ad group is terminated and cannot be enabled. | 2026-12-18 | F1001, F1136 |
 | Share disabled `share_disabled` | /adgroup/create/ | true; false | false | Set to true, turns off sharing; true is valid only for certain objectives on TikTok or automatic placement. | 2026-12-17 | F967 |
 | Status of duplicated ad group | Not stated | — | enabled by default | Newly duplicated ad groups are enabled by default. | 2026-12-05 | F377 |
 | Instant messaging app type `messaging_app_type` | /smart_plus/adgroup/create/ | MESSENGER; WHATSAPP; ZALO; LINE; IM_URL | IM_URL | Sets the messaging app for an Instant Messaging ad group; the default IM_URL applies when optimization_goal is CLICK. | 2026-12-18 | F1119 |
 | Search keyword match type and automated keywords | /smart_plus/adgroup/create/ | PRECISE_WORD; PHRASE_WORD; BROAD_WORD | false | match_type sets how a search keyword matches; automated_keywords_enabled (true or false) lets the system find extra keywords and defaults to false. | 2026-12-18 | F1120 |
+| Creative material mode `creative_material_mode` | /adgroup/create/ | CUSTOM | CUSTOM | Sets the strategy for delivering creatives; only CUSTOM is named. | 2026-12-18 | F1139 |
 
 ## Ad level
 
@@ -531,7 +533,7 @@ Total: 639 rows.
 | Ad Format | Ad Format section when creating a Catalog Ad | Single Video; Image; image; video; Catalog video; Carousel; Real-time LIVE; Single video | Not stated | In manual Catalog Ads, the ad format is picked in the Ad Format section, where Carousel is one choice. | 2026-12-05 | F184, F259, F271, F286, F367, F489 |
 | Ad format `ad_format` | /ad/create/ | SINGLE_IMAGE; SINGLE_VIDEO; LIVE_CONTENT; CAROUSEL_ADS; CATALOG_CAROUSEL | Not stated | Sets the ad format; once set to CAROUSEL_ADS or CATALOG_CAROUSEL it cannot be updated. | 2026-12-17 | F925 |
 | Ad name `ad_name` | /ad/create/ | — | Not stated | Names the ad; an empty string makes the system name the ad with its ad ID. | 2026-12-17 | F923 |
-| Ad operation status `operation_status` | Not stated | ENABLE; DISABLE; FROZEN | Not stated | Sets the ad as enabled or disabled; FROZEN means the ad is terminated and cannot be enabled. | 2026-12-17 | F947 |
+| Ad operation status `operation_status` | /ad/create/ | ENABLE; DISABLE; FROZEN | ENABLE | Sets the ad as enabled or disabled; FROZEN means the ad is terminated and cannot be enabled. | 2026-12-18 | F947, F1137 |
 | Ad texts `ad_texts` | /ad/create/ | — | Not stated | Lets a Search Ads Campaign ad carry up to five texts; if ad_text and ad_texts are both sent, ad_text is ignored. | 2026-12-17 | F931 |
 | Ad type | Not stated | Spark ads; non-Spark ads | Not stated | Sets whether an ad is a Spark ad or a non-Spark ad; a Smart+ campaign cannot mix the two. | 2026-12-05 | F197, F198 |
 | Add Promo Code or Offer | Ad Creative section | — | Not stated | Only promotional offers you select manually are eligible for delivery; how many can be selected per ad is in the limits reference. | 2026-12-05 | F167–F169 |
@@ -541,7 +543,7 @@ Total: 639 rows.
 | `affiliate_posts_enabled` | Not stated | — | true | Controls affiliate posts under automatic creative selection in Product GMV Max. | 2026-12-17 | F1016 |
 | AI-generated Content call-to-action (AIGC CTA) | Automatic enhancements | — | Not stated | When turned on for eligible Web Traffic campaigns, AI creates CTA text and applies eligible CTA options during delivery. | 2026-12-05 | F441, F444 |
 | AI-generated content disclaimer | Not stated | This ad contains AI-generated content | Not stated | Checking the toggle labels the ad as AI-generated content. The option shows only with TikTok as the sole placement and locks after submission unless the media changes. | 2026-12-05 | F280–F283 |
-| AI-generated disclosure `aigc_disclosure_type` | /ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | Not stated | SELF_DISCLOSURE attaches the advertiser-labeled AI-generated label to the ad; NOT_DECLARED does not. | 2026-12-17 | F943 |
+| AI-generated disclosure `aigc_disclosure_type` | /ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED | SELF_DISCLOSURE attaches the advertiser-labeled AI-generated label to the ad; NOT_DECLARED does not; valid only when identity_type is CUSTOMIZED_USER. | 2026-12-18 | F943, F1138 |
 | Allow direct messages from | Not stated | Everyone | Not stated | Must be set to Everyone to run TikTok Direct Messaging Ads. | 2026-12-05 | F637, F675–F677 |
 | Asset Authorization | ad level settings when creating or editing a campaign | — | Not stated | A checkbox that appears only for campaigns with TikTok chosen as a placement. | 2026-12-05 | F292, F293 |
 | Authorization duration | ad settings module | 7; 30; 60; 365 | Not stated | Sets the number of days the creator authorizes the post for Spark Ads. | 2026-12-05 | F509, F510 |
@@ -822,7 +824,7 @@ Total: 639 rows.
 | Events Manager data source type | Tools > Events Manager > Get Started or Connect data source | For Web; For App; For Offline | Not stated | Chooses the kind of data connection to create; only one data source can be connected at a time. | 2026-12-17 | F13 |
 | `event_source` | `/event/track/` | crm; web; app; offline | Not stated | Sets the source of the event; each source is measured by its own ID, such as a Pixel Code for web events. | 2026-12-17 | F571, F1046, F1049 |
 | `event_source_id` | `/event/track/` | — | Not stated | Holds the Pixel Code, TikTok App ID, Offline Event Set ID or CRM Event Set ID that measures the event. | 2026-12-17 | F571, F1046, F1049, F1065, F1068 |
-| First Party Cookies | pixel settings | — | Not stated | Must be enabled so TikTok can deduplicate browser and server events using the _ttp cookie. | 2026-12-17 | F330, F1045 |
+| First Party Cookies | pixel settings | — | true | Must be enabled so TikTok can deduplicate browser and server events using the _ttp cookie; /pixel/create/ sets it to true by default. | 2026-12-18 | F330, F1045, F1129 |
 | Freeze time | Not stated | guarantee the 1st postback; guarantee the 1st and 2nd postbacks; guarantee all 3 postbacks | Not stated | Sets how long source_ids stay reserved for paused campaigns; TikTok recommends guaranteeing the 1st postback when pausing. | 2026-12-05 | F319–F321 |
 | Offline events | Events Manager | Events API; partner integration; uploaded manually | Not stated | Sends offline events to TikTok through the Events API, a partner integration, or a manual upload. | 2026-12-05 | F145 |
 | Pixel event type | Not stated | view content; contact; lead; complete registration | Not stated | Sets which pixel event types can be used for website optimization. | 2026-12-05 | F790 |
@@ -830,6 +832,15 @@ Total: 639 rows.
 | SKAdNetwork support | TikTok SDK | — | Not stated | Sets whether the TikTok SDK supports SKAdNetwork; the choice depends on which SDK updates the conversion value and whether a schema is uploaded to Events Manager. | 2026-12-05 | F547–F549 |
 | TikTok App ID | MMP dashboard | Android; iOS | Not stated | The MMP dashboard has one TikTok App ID input box per operating system, Android or iOS. | 2026-12-05 | F543 |
 | Unattributed events | MMP dashboard | — | Not stated | Must be turned on in the MMP dashboard to pass unattributed events back to TikTok. | 2026-12-05 | F412 |
+| Pixel name `pixel_name` | /pixel/create/ | — | Not stated | Names the pixel; the name must be unique, cannot contain emojis and is limited to 40 characters, and TikTok recommends a name that matches your website and one pixel per website. | 2026-12-18 | F1124 |
+| Pixel category `pixel_category` | /pixel/create/ | ONLINE_STORE; FILLING_FORM; CONTACTS; LANDING_PAGE; CUSTOMIZE_EVENTS | CUSTOMIZE_EVENTS | Sets the pixel data connection category when passed; it no longer decides which events the pixel can measure and is to be deprecated. | 2026-12-18 | F1125 |
+| Manual Advanced Matching `advanced_matching_fields` | /pixel/create/ | phone_number; email | true | Turns on matching with the phone number and email that your site sends; each takes true or false. | 2026-12-18 | F1126 |
+| Automatic Advanced Matching `automatic_advanced_matching_fields` | /pixel/create/ | phone_number; email; name; address; external_id | false | Lets the pixel use customer details it collects, such as email, name and phone number, to improve match rates; each field takes true or false. | 2026-12-18 | F1127 |
+| Expanded data sharing `enable_expanded_data_sharing` | /pixel/create/ | true; false | true | Lets the pixel collect page content, visitor actions and website performance data; you can see what is collected in TikTok Pixel Helper. | 2026-12-18 | F1128 |
+| First party cookies `enable_first_party_cookies` | /pixel/create/ | true; false | true | Allows the system to share data from your website's first-party cookies with TikTok to improve measurement. | 2026-12-18 | F1129 |
+| Brand Safety Hub settings (inventory filter tier) | /tiktok_inventory_filters/update/; /tiktok_inventory_filters/get/ | EXPANDED_INVENTORY; STANDARD_INVENTORY; LIMITED_INVENTORY; NO_BRAND_SAFETY | Not stated | Sets the account-level inventory filter tier for the For You, Following, Profile Page and Search feeds; the get call can also return NO_BRAND_SAFETY (full inventory), and neither page names a default tier. The settings apply to future Smart+ Campaigns but not to regular campaigns made with /campaign/create/. | 2026-12-18 | F1130, F1131, F1132, F1133 |
+| Brand Safety Hub objectives `cover_all_ad_objectives` | /tiktok_inventory_filters/update/ | true; false | Not stated | true applies the settings to all objectives; false applies them only to Reach, Video Views and Community Interaction; once true it cannot be set back to false. | 2026-12-18 | F1134 |
+| Category exclusion and vertical sensitivity `category_exclusion_ids` and `vertical_sensitivity_id` | /tiktok_inventory_filters/update/ | — | Not stated | Valid only with the Standard or Limited inventory tier; pass them together with brand_safety_type; vertical sensitivity is not available for some objectives. | 2026-12-18 | F1135 |
 
 ### Tools: Placements and brand safety
 
