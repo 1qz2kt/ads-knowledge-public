@@ -4,7 +4,7 @@ Every TikTok Ads setting that a recorded fact names with a place, a choice or a 
 
 Facts read on: 2026-12-05 to 2026-12-18 · Tags: see [README](../README.md#evidence-tags)
 
-Use this page to find a control and its choices. Use the numbered modules to decide what to choose. For numeric limits (minimum budgets, text lengths, file sizes) see the limits reference, which sits beside this page once published; this page does not repeat them.
+Use this page to find a control and its choices. Use the numbered modules to decide what to choose. For numeric limits (minimum budgets, text lengths, file sizes) see the [limits reference](limits.md); this page does not repeat them.
 
 ## How to read it
 

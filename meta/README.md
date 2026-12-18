@@ -87,11 +87,13 @@ Reference page: [settings](reference/settings.md) lists the settings in Ads Mana
 
 Task index: [task-index](task-index.md) lists work questions by stage, each linked to the part of the library that answers it.
 
+Decision trees: [trees](trees/README.md) holds the decision trees of module 17 as data, generated from the module by a script.
+
 Maths pages: [maths](maths/README.md) writes the mechanics as formulas (the auction and pacing, the learning phase, bid strategies, the ranking stack, attribution, lift tests and marketing (media) mix modelling), step by step from Meta's pages and engineering work, with every worked example computed by a script that the checks re-run.
 
 ## 2. How every module is laid out
 
-Each module from 00 to 13 has the same seven sections, so you always know where to look. Modules 00–11 and 13 add an eighth, a changelog.
+Each module from 00 to 13 has the same seven sections, so you always know where to look. Modules 00–11, 13, 24 and 25 add an eighth, a changelog.
 
 1. **The idea in plain words.** A short story with no jargon, then "Key terms used in this module": each term first in plain words, then precisely.
 2. **Mechanics.** What Meta itself documents. Each idea is built in the same order: what it is, why the system behaves that way, the formula with a worked example, where the setting lives in Ads Manager, what decision it drives, common mistakes.
@@ -155,7 +157,7 @@ These are the statements the rest of the knowledge base leans on most often. Eac
 | Public social posts | `[S]` | Up to 20 per topic, about 225 in all |
 | AI assistants | `[A]` | About 120 questions put to Meta's business assistant; used as leads only |
 
-In total about 1,800 distinct pages, videos and posts were read and about 7,860 individual facts recorded.
+In total about 1,800 distinct pages, videos and posts were read and about 7,860 individual facts recorded. Facts have been added since the counts in this section were made: `research/facts.jsonl` holds 20,165 facts on 18 December 2026.
 
 **December 2026 extension (modules 20–27 and the supplements, since folded into modules 00–13):** 11,278 further facts from about 840 sources: 8,874 `[M]` facts from 629 Meta pages (Help Centre articles read in the browser, developer documentation), 1,504 `[P]` facts from 122 practitioner and trade-press pages (including 29 trade-press reports from 5 November to 4 December 2026), 449 `[S]` facts from creator videos (summarised with NotebookLM), and 451 `[A]` facts from about 70 questions put to Meta's business assistant. Help Centre pages were read in a browser and only facts with short quotes were kept, never copies of the pages. Counts by kind of source, and the dated list of changes, are in [15-sources-changelog](15-sources-changelog.md).
 
@@ -181,4 +183,4 @@ In total about 1,800 distinct pages, videos and posts were read and about 7,860 
 
 - Meta's Marketing API changelog is the most precisely dated record of platform changes. New entries after API v27.0 (4 November 2026) are not reflected in modules 00–19; the December updates folded into modules 00–13, and module 27, cover changes found up to 5 December 2026.
 - `python3 -I ../research-kit/tools/check_kb.py .` (run from this folder) reports the number of claims per tag in each module, any broken link between files, and every `[K]` or `[S]` claim that contains a number.
-- In this shared copy, the `research/` folder holds the evidence the modules cite: one folder per topic (`T00`–`T15`) with a file per kind of source, `research/facts.jsonl` (every recorded fact with its source address, tag and date) and `research/source-maps/` (the fact numbers used by the modules, the reference pages and the maths pages). The working files behind them (written rulings on conflicts, per-module check reports, the process log and the crawled pages) stay in the owner's working copy and are not shared.
+- In this shared copy, the `research/` folder holds the evidence the modules cite: `research/facts.jsonl` (every recorded fact with its source address, tag and date) and `research/source-maps/` (the fact numbers used by the modules, the reference pages and the maths pages). The per-topic evidence notes (one folder per topic, `T00`–`T15`, with a file per kind of source) and the working files behind them (written rulings on conflicts, per-module check reports, the process log and the crawled pages) stay in the owner's working copy and are not shared.

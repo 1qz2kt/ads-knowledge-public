@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (runbook freshness rows in 17; T-02 part 5 changelog section; T-02 part 4 changelog section; task-index freshness rows; T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows in 17; T-02 part 5 changelog section; T-02 part 4 changelog section; task-index freshness rows; T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -434,6 +434,21 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
+
+### 2026-12-18: front-door freshness
+
+Internal check of the front pages (the root README, this folder's README, the maths and reference READMEs and module 16) against the current files. Every link resolves, every module, maths page and reference page is listed, and the word counts were recomputed with a script (whitespace-separated words per file). No research fact was added.
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| README 1, intro and stage table | Teaching modules about 363,000 words; stage cells 28,000, 41,000, 63,000, 56,000, 65,000, 61,000 and 48,000 | About 390,000; cells 30,000, 49,000, 68,000, 58,000, 68,000, 63,000 and 54,000 (stage 7 is 11, 12 and 17) | Word count of the module files |
+| README 1, after the stage table | A pointer to the limits page only | Adds a Maths pages line (the eight pages) and the settings page | `maths/README.md`, `reference/README.md` |
+| README 2 | Seven sections listed; no mention of the changelog sections | Adds item 8, the changelog, in modules 04, 06, 07, 13, 17, 21 and 25 (module 15's is section 7) | The modules' own headings |
+| README 4 | `maths/` named two pages (lift-tests, ranking-stack); no entry for the task index, the trees or the settings page; source maps described as one file per module | `maths/` points to the index of eight pages; entries added for `task-index.md`, `trees/` and the reference pages; source maps listed as 00 to 13, 15, 17 and 20 to 25, plus the reference and maths maps; the `reference/` bullet moved into the list | Folder contents |
+| 16-learning-resources | No pointer to the look-up and maths pages; no note that modules 12 and 17 have no section; no changelog | Pointer line, coverage note and a changelog added; no resource changed | Folder contents |
+| README 2 | Changelog modules listed as 04, 06, 07, 13, 17, 21 and 25 | Adds module 16, whose changelog was added today | Module headings |
+| Root README, size row | 24 module files, about 393,000 words | About 431,000 words (all 24 module files, whitespace-separated words) | Word count |
+| [Settings reference](reference/settings.md) intro, [learning-phase page](maths/learning-phase-stats.md) intro | "The limits reference ... sits beside this page once published"; "The bid-strategy formulas belong to a later card" | Both pages now exist: the intros link [limits](reference/limits.md) and [bid-strategies](maths/bid-strategies.md) | Folder contents |
 
 ### 2026-12-18: runbook freshness
 

@@ -1,7 +1,9 @@
 # 16 — Learning resources
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-16 (one video note updated; see the changelog at the end)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Corrected on: 2026-12-16 (one video note updated; see the changelog at the end) · Updated on: 2026-12-18 (a pointer line and a coverage note added; see the changelog at the end)
 
 Start with Google's own training and help pages, because they set the rules that every other source describes. Then work through each topic's official pages, videos and reading. Three tags are used here. [M] is Google's own material, including its official YouTube channel. [P] is practitioners and trade press. [S] is creator videos, which are hypotheses to test, not facts. Every item was used to build this knowledge base, and items are dated where the source gives a date.
+
+Looking up a number, a setting or a formula rather than something to read or watch? Use the [limits](reference/limits.md), [settings](reference/settings.md) and [search matching](reference/search-matching.md) pages and the [maths pages](maths/README.md) in this library.
 
 ## Start here: official training and reference
 
@@ -463,6 +465,7 @@ None used for this topic.
 None used for this topic.
 
 ## What this list does not cover
+- Modules 12 and 17 (playbooks and the project runbook) have no section in this list.
 - No social posts: X and Threads were left out by the owner's choice, and LinkedIn could not be read.
 - Videos that were no longer reachable on 2026-12-06 are left out.
 - Several topics have few or no practitioner pages (commerce, diagnostics, policy and privacy, placements, reporting).
@@ -475,4 +478,5 @@ What changed in this module after its first check, newest first.
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-18 | Added a pointer to the limits, settings, search-matching and maths pages and a note on which modules have no section. No resource was added, removed or re-checked | Top, and What this list does not cover |
 | 2026-12-16 | The June 2026 budget pacing video was marked "not confirmed officially". Google's page confirms the change | By topic |

@@ -8,20 +8,22 @@ This folder teaches TikTok advertising across the whole funnel: from awareness a
 
 Have a work question? Start at the [task index](task-index.md): questions grouped by stage of work, each linked to the part of the library that answers it.
 
-Read the modules in the order below. The teaching modules come to about 363,000 words, so expect many sittings. A shorter route: read section 1 ("The idea in plain words") of every module in this order, then go back for section 2.
+Read the modules in the order below. The teaching modules come to about 390,000 words, so expect many sittings. A shorter route: read section 1 ("The idea in plain words") of every module in this order, then go back for section 2.
 
 | Stage | What you learn | Modules, in order | Words |
 |---|---|---|---|
-| 1. Vocabulary | What an account, campaign and ad are; the core numbers and their formulas | [00-foundations](00-foundations.md) | 28,000 |
-| 2. Mechanics | How an ad is chosen and priced; how your conversion data reaches the platform; how results are credited | [01-system-model](01-system-model.md) → [02-signals](02-signals.md) → [10-measurement](10-measurement.md) | 41,000 |
-| 3. Building campaigns | The settings you choose, in the order you choose them | [03-campaign-structure](03-campaign-structure.md) → [04-bidding-budget](04-bidding-budget.md) → [05-audiences](05-audiences.md) → [06-creative](06-creative.md) | 63,000 |
-| 4. Your kind of business | Read the one that applies first; the others when needed | [07-catalog-commerce](07-catalog-commerce.md) → [08-leads](08-leads.md) → [09-app](09-app.md) | 56,000 |
-| 5. Upper and middle funnel | Awareness, reach, traffic, engagement, placements, creators and brand measurement | [20-awareness-reach](20-awareness-reach.md) → [21-traffic-engagement](21-traffic-engagement.md) → [22-placements-brand-safety](22-placements-brand-safety.md) → [23-creators-branded-content](23-creators-branded-content.md) → [24-reporting-brand-measurement](24-reporting-brand-measurement.md) | 65,000 |
-| 6. Rules and administration | What you may advertise and how; accounts, access, payments and billing | [13-policy-privacy](13-policy-privacy.md) → [25-admin-billing](25-admin-billing.md) | 61,000 |
-| 7. Diagnosis and action | Finding out why results changed; step-by-step recipes that combine the modules; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 48,000 |
+| 1. Vocabulary | What an account, campaign and ad are; the core numbers and their formulas | [00-foundations](00-foundations.md) | 30,000 |
+| 2. Mechanics | How an ad is chosen and priced; how your conversion data reaches the platform; how results are credited | [01-system-model](01-system-model.md) → [02-signals](02-signals.md) → [10-measurement](10-measurement.md) | 49,000 |
+| 3. Building campaigns | The settings you choose, in the order you choose them | [03-campaign-structure](03-campaign-structure.md) → [04-bidding-budget](04-bidding-budget.md) → [05-audiences](05-audiences.md) → [06-creative](06-creative.md) | 68,000 |
+| 4. Your kind of business | Read the one that applies first; the others when needed | [07-catalog-commerce](07-catalog-commerce.md) → [08-leads](08-leads.md) → [09-app](09-app.md) | 58,000 |
+| 5. Upper and middle funnel | Awareness, reach, traffic, engagement, placements, creators and brand measurement | [20-awareness-reach](20-awareness-reach.md) → [21-traffic-engagement](21-traffic-engagement.md) → [22-placements-brand-safety](22-placements-brand-safety.md) → [23-creators-branded-content](23-creators-branded-content.md) → [24-reporting-brand-measurement](24-reporting-brand-measurement.md) | 68,000 |
+| 6. Rules and administration | What you may advertise and how; accounts, access, payments and billing | [13-policy-privacy](13-policy-privacy.md) → [25-admin-billing](25-admin-billing.md) | 63,000 |
+| 7. Diagnosis and action | Finding out why results changed; step-by-step recipes that combine the modules; choosing a set-up and running a whole project | [11-diagnostics](11-diagnostics.md) → [12-playbooks](12-playbooks.md) → [17-project-runbook](17-project-runbook.md) | 54,000 |
 | Reference | Look things up; do not read end to end | [14-glossary](14-glossary.md), [15-sources-changelog](15-sources-changelog.md) for where the facts come from and what changed when, then [16-learning-resources](16-learning-resources.md) for what to read or watch next | — |
 
-Reference page: [limits and rules](reference/limits.md) lists the numbers TikTok sets (minimums, maximums, specs, time windows, account, API rate and policy limits), one row each with the date checked and the fact behind it.
+Maths pages: [the maths behind TikTok advertising](maths/README.md) derives the auction and pacing, the statistics of the learning phase, the maths of each bid strategy, what GMV Max and Smart+ optimise, attribution and modelled conversions, split-test and lift-study statistics, what ByteDance's papers report on retrieval and ranking, and what TikTok's data for media mix models contains, with every worked example computed by a script.
+
+Reference pages: [limits and rules](reference/limits.md) lists the numbers TikTok sets (minimums, maximums, specs, time windows, account, API rate and policy limits), one row each with the date checked and the fact behind it; [settings](reference/settings.md) lists the settings by level, with the options and the default where a source states one. See the [reference index](reference/README.md).
 
 ### What each module is for
 
@@ -61,6 +63,7 @@ Reference page: [limits and rules](reference/limits.md) lists the numbers TikTok
 5. **What is not known**: open questions and pages that disagree.
 6. **Check yourself**: a short quiz.
 7. **Connects to**: the modules this one depends on and feeds.
+8. **Changelog**: in modules corrected since first publication (04, 06, 07, 13, 17, 21 and 25); module 16's is unnumbered. Module 15 is built differently, so its changelog is section 7.
 
 <a id="evidence-tags"></a>
 Tags on every claim:
@@ -86,9 +89,12 @@ Tags on every claim:
 ## 4. Files
 
 - `NN-*.md`: the modules.
-- `maths/`: the statistics of TikTok's tests, step by step and script-checked: [split-test and lift-study statistics](maths/lift-tests.md), and what ByteDance's papers report on retrieval and ranking: [ranking stack](maths/ranking-stack.md) (see the [maths index](maths/README.md)).
+- `task-index.md`: work questions by stage of work, each linked to the sections, maths pages, reference rows and decision tree nodes that answer it.
+- `reference/`: look-up pages built from the facts; see [reference/README.md](reference/README.md).
+- `maths/`: derivations with scripts that recompute every worked example; see [maths/README.md](maths/README.md).
+- `trees/`: the decision trees of module 17 as data, generated from the module by a script; see [trees/README.md](trees/README.md).
 - `research/facts.jsonl`: every fact, one per line, with its fact ID (`fid`), source URL, claim, tier (tag) and the date it was checked.
-- `research/source-maps/`: one file per module that turns the module's `Sources:` numbers (F1, F2, …) into fact IDs and source URLs.
+- `research/source-maps/`: one file for each module that has `Sources:` lines (00 to 13, 15, 17 and 20 to 25), turning their numbers (F1, F2, …) into fact IDs and source URLs. The reference pages (`limits.json`, `settings.json`) and each maths page (`maths-<page>.json`) have a map too.
 
 ### How to trace a claim
 
@@ -100,4 +106,3 @@ Each sub-section of a module ends with a line such as `Sources: F181, F7, F198`.
 
 The section packs, audit reports and crawled pages behind each module stay in the owner's working copy and are not shared.
 
-- `reference/`: look-up pages built from the facts; see [reference/README.md](reference/README.md). Settings: [reference/settings.md](reference/settings.md).

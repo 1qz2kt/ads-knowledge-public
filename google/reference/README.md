@@ -6,7 +6,7 @@ Look-up pages built from the recorded facts. Use them to find a figure fast; use
 |---|---|
 | [limits.md](limits.md) | Every threshold, minimum, maximum, spec, time window, account limit and policy limit that a recorded fact states, one row each, with the date checked and the cited facts. Where two Google pages give different figures, both are kept and marked **Pages disagree**. |
 | [search-matching.md](search-matching.md) | Which searches your ads can enter, as one ordered flow: match types, close variants, negative keywords, search themes, AI Max and Performance Max, and which keyword or campaign wins when several match. Every step cites a recorded fact. |
-| [settings.md](settings.md) | The settings that a recorded fact names with a place, a choice or a default, one row each, by level (account, campaign, ad group, ad, tools): where it is, the choices, the default and what it changes, with the date checked and the cited facts. A language model sorted the rows from help-page facts; almost none were seen on screen, and a Screen column says which were. |
+| [settings.md](settings.md) | The settings that a recorded fact names with a place, a choice or a default, one row each, by level (account, campaign, ad group, ad, tools): where it is, the choices, the default and what it changes, with the date checked and the cited facts. A language model sorted the rows from help-page and Google Ads API facts; almost none were seen on screen, and a Screen column says which were. |
 
 ## How the pages are made
 
