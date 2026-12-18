@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.1"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#21-tree-0-which-objective-or-campaign-type-which-optimization-event"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: |-
   Tree 0 is the first tree for every project. It has seven nodes: the business outcome (0.1), where it happens (0.2), the optimization event (0.3), the volume test (0.4), what to do when the test fails (0.5), automated or manual (0.6) and what the modules say about the future of manual flows (0.7). It ends in a campaign type and an event; Trees S, L and A (2.2 to 2.4) then fix everything else.
 
@@ -121,7 +121,7 @@ nodes:
   - id: "0.4"
     title: "Volume test: can the budget buy enough of this event for the bidding to learn?"
     next: "0.5"
-    tags: ["M", "P", "I"]
+    tags: ["M", "I", "P"]
     refers_to: []
     see:
       - module: "01-system-model"
@@ -153,6 +153,8 @@ nodes:
 
       [table 1]
 
+      No page says that one of these is the rule for every campaign type. [04-bidding-budget, 2.8](04-bidding-budget.md) holds one statement of the thresholds and the step sizes, the [learning-phase statistics page](maths/learning-phase-stats.md) shows what each count buys statistically, and [reference/limits.md](reference/limits.md) lists every threshold, minimum and cap with its date [I].
+
       Budget multiples, which the platform gives per context: deep conversion campaign 10 × current CPA (or USD 200 with no CPA yet); shallow or high-funnel campaign 50 × CPA (or USD 100); install campaign 20 × CPA (or USD 200); app with an App Profile Page 20 × estimated cost per install; each ad group in a CBO campaign 5 × target CPA; lead generation 10 × expected cost per result per ad group; custom app events 10 × CPA when CPA is under USD 200; at least USD 30 a day for the ad group of a first e-commerce web campaign [M] (why: [01-system-model, 2.4](01-system-model.md), [03-campaign-structure, 2.4](03-campaign-structure.md), [04-bidding-budget, 2.5](04-bidding-budget.md), [08-leads, 2.1](08-leads.md)). For Smart+ the modules give no minimum conversions or budget; a vendor blog says 50 conversions a week and USD 20 a day [P] (why: [03-campaign-structure, 3](03-campaign-structure.md)). Our working rule where no figure is given is 50 conversions in 7 days, the same working number module 12 uses [I] (why: [12-playbooks, 2.6](12-playbooks.md)).
 
       The test, in five lines [I]:
@@ -171,7 +173,9 @@ nodes:
           - ["About 50 conversions", "General auction ads: about 50 conversions within 7 days is the main sign of having passed the learning phase", "[M] [01-system-model, 2.6](01-system-model.md), [12-playbooks, 2.6](12-playbooks.md)"]
           - ["At least 50 conversions in a week", "Scaling conversion campaigns", "[M] [01-system-model, 2.6](01-system-model.md)"]
           - ["50 conversions", "A Smart Performance Campaign, to pass without adjustments", "[M] [01-system-model, 2.6](01-system-model.md)"]
-          - ["About 25 results or 7 days", "Volatility usually starts to decline (general page)", "[M] [01-system-model, 2.6](01-system-model.md)"]
+          - ["About 25 results or 7 days", "Where volatility usually starts to decline (Learning Phase page, June 2026); not a count for passing", "[M] [01-system-model, 2.6](01-system-model.md)"]
+          - ["50 installs or 20 deeper-funnel results", "A campaign budget optimization (CBO) campaign, where learning is defined at campaign level; the same count again after each campaign adjustment", "[M] [01-system-model, 2.6](01-system-model.md)"]
+          - ["Over 20 conversions in the first week", "A Search Ads web conversion campaign", "[M] [04-bidding-budget, 2.8](04-bidding-budget.md)"]
           - ["About 40 per TikTok Shop", "Live shopping budgets", "[M] [04-bidding-budget, 2.8](04-bidding-budget.md)"]
           - ["25 conversions", "Flights shorter than 7 days", "[M] [04-bidding-budget, 2.8](04-bidding-budget.md)"]
           - ["10 to 20 purchases", "Minimum before evaluating product shopping ads", "[M] [04-bidding-budget, 2.8](04-bidding-budget.md)"]
@@ -235,7 +239,7 @@ nodes:
     text: |-
       [table 1]
 
-      The modules contradict each other on two points here, and we chose as follows. On placement: [03-campaign-structure, 2.2](03-campaign-structure.md) says Smart+ does not allow manual placement selection, while [04-bidding-budget, 2.6](04-bidding-budget.md) describes Smart+ as having optional manual controls over placements; we follow module 03, the more specific page, and check the Manual Mode button in the account. On catalog: [03-campaign-structure, 2.3](03-campaign-structure.md) says "only Manual campaigns can turn on a catalog" in one place and describes Smart+ Catalog Ads with a Use catalog toggle in another; we treat Smart+ Catalog Ads as the current route and verify the toggle in the account [I].
+      The modules contradict each other on two points here, and we chose as follows. On placement: [03-campaign-structure, 2.2](03-campaign-structure.md) says Smart+ does not allow manual placement selection, while [04-bidding-budget, 2.6](04-bidding-budget.md) describes Smart+ as having optional manual controls over placements; we follow module 03, the more specific page, and check the Manual Mode button in the account. On catalog: [03-campaign-structure, 2.3](03-campaign-structure.md) says that the older Website campaign setup page (April 2025) limits the catalog toggle to Manual campaigns, while the Amazon product set catalog ads page (March 2026) turns on Use catalog for a Smart+ catalog ad; we treat Smart+ Catalog Ads as the current route, because that page is the newer one, and verify the toggle in the account [I].
     tables:
       - columns: ["Situation", "Choice", "Why"]
         rows:

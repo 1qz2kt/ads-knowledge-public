@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (task-index freshness rows) · Corrected on: 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (runbook freshness rows; task-index freshness rows) · Corrected on: 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
 
 **Where this sits:** this is the reference module behind all the others. It shows where the knowledge base's facts come from, what changed on Google Ads and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -463,6 +463,21 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module after its first check, newest first.
+
+### 2026-12-18: runbook freshness
+
+Internal check of every step and node of the project runbook (module 17) against the modules and pages it points to, after the changes since it was last checked (the settings and limits gaps, the lift-test, Meridian and matching cards, the 2026-12-18 budget and Learning change, and the task indexes). Every link and section label resolves. Each step below was corrected only from text already in the library; no new fact and no source-map entry was added. Pointers to the limits, settings and search-matching pages, the maths pages and the task index were added where a reader of that step needs them.
+
+| Date | What changed | Where |
+|---|---|---|
+| 2026-12-18 | The 20% budget rule was quoted as "an experiment guide says budget changes over 20% trigger new learning". It is now given as the geo experiments page's rule, stated for geo experiment campaigns, next to the Smart Bidding learning page that says budget changes never trigger the Learning status (also in incidents 12 and 22 and in section 5; 01 §2.5, 12 §2.7) | 17: 2.4 node A7, 2.9, 5 |
+| 2026-12-18 | Lift-study minimums: directional results were tied to USD 5,000 and 1,000 conversions with no period given. Now: a user-based study needs at least USD 5,000 and 1,000 observed conversions a month; a geo-based study shows a feasibility label and a minimum detectable iROAS at set-up and gives no volume rule (10 §2.6) | 17: 2.7 phase 8, 5, 6 |
+| 2026-12-18 | No mention of the June 2026 names. Now: Target CPA and Target ROAS are standalone options from June 2026; the old labels function the same and both appear during the transition (04 §2.2) | 17: 2 intro |
+| 2026-12-18 | Default Search build row said broad match with Smart Bidding only. Now adds the page banner: campaigns using the campaign-level broad match setting are upgraded to AI Max automatically from September 2026; check the account (05 §2.2) | 17: 2.3, default Search build row |
+| 2026-12-18 | Section 3, vendor table: a vendor's 50 conversions a month was called equal to the platform's 50 for judging. The platform's figure is 50 conversions a week, so the two differ in unit | 17: 3 (04 §2.4) |
+| 2026-12-18 | The runbook linked no limits, settings, search-matching, maths or task-index page. Pointers added in the section 2 intro and in section 7 | 17: 2, 7 |
+
+### Earlier changes
 
 | Date | What changed | Where |
 |---|---|---|

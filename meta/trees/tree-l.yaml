@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.3"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/meta/17-project-runbook.md#23-tree-l-leads"
 verified_on: "2026-12-01"
-updated_on: "2026-12-05"
+updated_on: "2026-12-18"
 use_when: "the result is a person's contact details or a conversation, and the money is made later, inside the business's own funnel. The difference from Tree S is that a \"good result\" is decided after the form, so the tree includes the loop that tells Meta which leads were good. The running example is the cleaning company: USD 150 a day, target USD 30 per lead, break-even USD 72 per lead (0.5 × 0.2 × 720), a CRM and a customer list available. Do [12, 2.1](12-playbooks.md) first; the lead ID, the dataset and the CRM link are part of readiness here (see [12, 2.3](12-playbooks.md) steps 1 and 6)."
 start: "L1"
 nodes:

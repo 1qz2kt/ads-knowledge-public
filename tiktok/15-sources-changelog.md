@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-02 part 5 changelog section; T-02 part 4 changelog section; task-index freshness rows; T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (runbook freshness rows in 17; T-02 part 5 changelog section; T-02 part 4 changelog section; task-index freshness rows; T-02 part 3 changelog rows for modules 10 and 24; T-14 changelog rows for modules 10 and 24; T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -434,6 +434,31 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
+
+### 2026-12-18: runbook freshness
+
+Internal check of every step and node of the project runbook (module 17) against the modules and pages it points to, after the changes since it was last checked (T-02 parts 2 to 4, T-05 to T-14, the two consistency sweeps and the task indexes). Every link and section label resolves. Each step below was corrected only from text already in the library; no new fact and no source-map entry was added, and the fixes cite module sections. Pointers to the limits and settings pages, the maths pages and the task index were added where a reader of that step needs them.
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 2.1, node 0.4 | Learning threshold row: about 25 results or 7 days | Where volatility usually starts to decline (Learning Phase page, June 2026), not a count for passing; added the 50 installs or 20 deeper-funnel results (CBO) and over 20 Search Ads conversions in the first week rows, and a note that no single rule holds | 01 §2.6, 04 §2.8 |
+| 2.2, node S3 | Modules 07 and 12 contradict each other on the Video Shopping Ads share | The two now agree: 90% for Video Shopping Ads only | 07 §2.4 and Key terms, 12 §5 |
+| 2.2, node S4 | Cost Cap named only as Cost Cap; "Lowest Cost (Maximum Delivery)" as one name | Notes the August and September 2026 name Target Cost per Result; Maximum Results on the 2026 strategy pages, Maximum Delivery on older pages and the API, by our reading one no-bid setting [I] | 04 §2.1 |
+| 2.2, node S7 | Budget step after learning stated once | Other pages say no change until learning passes and within 50% after; use the smaller figure | 04 §2.8 |
+| 2.2, node S10 and 2.3, node L1 | Verification threshold quoted as a figure | Varies by country or region and the notification states it; no figure | 00 §2.2, 25 §2.7 |
+| 2.4, node A2 | Account limit stated as 15 and 5 | Another page says 30 in total (15 TikTok placement, 15 Ad Network); plan on 15 and 5 | 09 §2.7 |
+| 2.4, node A6 | SKAN postback delay of 72 hours | Adds the page that says 72 hours for both postbacks against the 7-day page | 09 §2.6 |
+| 2.6, Smart+ Bid Protection row | Protection stated without conditions | Minimum conversions per day (5 for Sales and app, 2 for leads) and programme-dependent voiding | 00 §2.5 |
+| 2.7, phase 8; 2.9, incident 27; 2.11, rule 26 | One split-test power rule (at least 80%) for every split test | Scoped: the ad-group toggle flow has at least 7 days, at most 60, power at least 80% and 90% confidence; the campaign-level Experiment Manager Alpha flow compares two campaigns by Campaign ID and gives no power figure | 06 §2.10, 10 §2.7 |
+| 2.9, incident 7; 2.11, rule 21; 2.8, weekly bullet | Mature cohorts read after the postback window | Adds the delay of up to 72 hours and the 72-hour advice | 09 §2.6 |
+| 2.11, rule 3 | One step size | Adds "pages differ" on step sizes | 04 §2.8 |
+| 3, evidence rows for the AGrowth claim | Conflicts with the platform | Partly contradicted by the platform's 40% allowance; another page says no change until learning passes | 04 §2.8 |
+| 2.3, Tree L budget row; 2.9, incident 17 | Budget rise after learning given as 30% only | Adds that other pages say no change until learning passes and within 50% after; the smaller figure is used [I] | 04 §2.8 |
+| 2.10, first simulated project, week 5 | Value-goal split test with no flow named | Says the flow is not named and that the ad-group toggle and the campaign-level Experiment Manager Alpha differ [I] | 06 §2.10, 10 §2.7 |
+| 2.1, node 0.6 | Quote "only Manual campaigns can turn on a catalog" | The two dated pages: April 2025 Website campaign setup page against the March 2026 Amazon product set catalog ads page | 03 §2.3 |
+| 2.9, incident 11 | Verification review time | 1 to 5 business days on one page and up to two on another; plan for up to 5 | 25 §2.7 |
+| 5 and 6 | Verification threshold, split-test sample size and budget-step lines; answer 9 | Updated to the same wording as above; answer 9 adds the 72-hour delay | 00 §2.2, 25 §2.7, 06 §2.10, 09 §2.6 |
+| 2, 7 | No link to the limits and settings pages, the maths pages, `maths/mmm-data.md` or the task index | Pointers added in the section 2 intro, S4, S7, S-Shop, the budget-protection heading, phase 8, the monthly reconcile and section 7 | `reference/limits.md`, `reference/settings.md`, `maths/*`, `task-index.md` |
 
 ### 2026-12-18: GMV Max create and update pages (T-02 part 5)
 

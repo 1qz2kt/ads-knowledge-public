@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.3"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#23-tree-l-leads"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Tree L has ten nodes, L1 to L10. The worked business is the cleaning company: recurring contracts sold by phone after a lead; first-year contract value USD 1,800 at 40% gross margin, so gross profit is 1,800 × 0.40 = USD 720; 50% of leads qualify and 20% of qualified leads sign, so value per lead is 0.5 × 0.2 × 720 = USD 72, which is also the break-even cost per lead; target USD 30; budget USD 4,500 a month, about 4,500 ÷ 30 = USD 150 a day; a customer list and a CRM exist; not a restricted category [I]. At the target, a signed contract costs 30 ÷ (0.5 × 0.2) = USD 300 against USD 720 of gross profit [I]."
 start: "L1"
 nodes:
@@ -35,7 +35,7 @@ nodes:
         rows:
           - ["You will use automatic messages or auto lead capture", "Verify the TikTok account as a Verified Business Account", "[M] Verification unlocks those features (F198, F201) and is optional for the account itself (F199). Auto lead capture is offered only to accounts registered in Indonesia, Singapore, Malaysia, Philippines, Thailand or Vietnam (F203) (why: [08-leads, 2.2](08-leads.md))"]
           - ["You will use an Instant Form only", "The pages do not say that verification is needed to run one", "[M] In the material reviewed, the pages do not say that an Instant Form campaign requires business verification (why: [08-leads, 2.2 and 5](08-leads.md))"]
-          - ["Spend may pass the Business Center or ad account threshold", "Verify the Business Center before launch so a mid-month stop cannot happen", "[M] Verification becomes mandatory at a threshold set per market, and the amount is not stated (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md)); [I] our precaution"]
+          - ["Spend may pass the Business Center or ad account threshold", "Verify the Business Center before launch so a mid-month stop cannot happen", "[M] Verification becomes mandatory at a threshold that varies by country or region and is stated in the notification, and no amount is given (why: [00-foundations, 2.2](00-foundations.md), [25-admin-billing, 2.7](25-admin-billing.md)); [I] our precaution"]
           - ["A salesperson needs the leads", "Give them the CRM, not a TikTok role", "[M] Only Admin members can download lead data; Analyst cannot create lead ads (why: [08-leads, 2.2](08-leads.md))"]
           - ["Privacy policy", "A link is required on every lead ad", "[M] (why: [08-leads, 2.3](08-leads.md))"]
     sources: "F182, F198, F199, F200, F201, F202, F203, F204, F205, F206, F207, F208, F209, F210, F211, F212"
@@ -202,10 +202,14 @@ nodes:
     see:
       - module: "08-leads"
         section: "2.1 and 2.7"
+      - module: "04-bidding-budget"
+        section: "2.2"
       - module: "08-leads"
         section: "2.7"
       - module: "01-system-model"
         section: "2.6"
+      - module: "04-bidding-budget"
+        section: "2.8"
     text: |-
       [table 1]
 
@@ -214,8 +218,8 @@ nodes:
       - columns: ["Condition", "Choice", "Why"]
         rows:
           - ["Daily budget", "At least 10 × expected cost per result per ad group", "[M] The pages set at least 10 × the expected cost per result, per ad group for lead generation, and at least 10 × average daily CPA in the optimization-goal page; the figures are ours [I]: 10 × 30 = USD 300 needed; we have USD 150, which is 5 × (why: [08-leads, 2.1 and 2.7](08-leads.md))"]
-          - ["Cost Cap", "Based on the last 7 days of data", "[M] (why: [08-leads, 2.7](08-leads.md)); with no data we start at 1.5 × target = USD 45, well under the USD 72 break-even [I]"]
-          - ["Raising budget later", "30% a step after learning, every two days", "[M] Another lead page allows 50% a day; we follow the stricter figure (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md))"]
+          - ["Cost Cap (by our reading the older name of Target Cost per Result [I]; see [04-bidding-budget, 2.2](04-bidding-budget.md))", "Based on the last 7 days of data", "[M] (why: [08-leads, 2.7](08-leads.md)); with no data we start at 1.5 × target = USD 45, well under the USD 72 break-even [I]"]
+          - ["Raising budget later", "30% a step after learning, every two days", "[M] Another lead page allows 50% a day; we follow the stricter figure. Other pages say to make no change until a conversion campaign passes learning and to stay within 50% after it, so the smaller figure is used [I] (why: [01-system-model, 2.6](01-system-model.md), [08-leads, 2.7](08-leads.md), [04-bidding-budget, 2.8](04-bidding-budget.md))"]
           - ["New creatives", "Add 2 to 5; never more than 10 at once", "[M] (why: [08-leads, 2.7](08-leads.md))"]
     sources: "F51, F160, F161, F271, F272, F273, F274, F275"
     facts: ["official-641405-5c794f", "official-ae127f-273c58", "official-ae127f-04a4a3", "official-0c473b-3cc7e4", "official-0c473b-c6fa82", "official-0c473b-641e42", "official-0c473b-10efde", "official-0c473b-3d1618"]

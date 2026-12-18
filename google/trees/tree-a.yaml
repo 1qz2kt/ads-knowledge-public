@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.4"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#24-tree-a-app-promotion"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Tree A is for a business whose product is a mobile app. It is worked for Ines's subscription fitness app on iOS and Android: 7-day free trial; a mobile measurement partner (an App Attribution Partner, AAP) is installed; 35% of trials turn into paying users; first-year net revenue per paying user $60; value per trial = 0.35 × $60 = $21; target cost per trial $12; budget $15,000 a month; about 60% of installs on iOS; the app has about 20,000 installs (invented) [I]. Launch procedure: [12, 2.5](12-playbooks.md)."
 start: "A1"
 nodes:
@@ -175,6 +175,10 @@ nodes:
         section: "2.3"
       - module: "04-bidding-budget"
         section: "2.6"
+      - module: "01-system-model"
+        section: "2.5"
+      - module: "12-playbooks"
+        section: "2.7"
     text: |-
       [table 1]
 
@@ -187,7 +191,7 @@ nodes:
           - ["Multiples", "$296 ÷ $12 = 24.7×; $197 ÷ $12 = 16.4×", "Above 10× the target CPA for in-app actions (one page says 10 to 15×) [M] ([09, 2.3](09-app.md))"]
           - ["Day-one target", "$14 (17% above $12), from $13.50 average on other paid sources (invented)", "A relaxed first target [I] ([09, 2.3](09-app.md))"]
           - ["Lowering the target", "After at least 100 conversions; steps up to 20% of the target (our reading, [I]); wait 1 to 2 conversion cycles or 14 days", "[M] ([09, 2.3](09-app.md))"]
-          - ["Budget steps", "About 15% a week [I]", "[M] pages differ: 20% is the page's bid-change limit and an experiment guide says budget changes over 20% trigger new learning; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md))"]
+          - ["Budget steps", "About 15% a week [I]", "[M] pages differ: 20% is the page's bid-change limit; the geo experiments page says a budget change over 20% needs a new learning period (stated for geo experiment campaigns), while the Smart Bidding learning page says budget changes never trigger the Learning status; others say 5 to 10% and no more than 15% a week ([04, 2.11](04-bidding-budget.md), [2.6](04-bidding-budget.md)); the scoping of the 20% rule is in [01, 2.5](01-system-model.md) and [12, 2.7](12-playbooks.md)"]
     sources: "F36, F54, F77, F135, F305"
     facts: ["official-4ccb25-8dfcac", "official-121bdb-900627", "official-340ebf-cb6e24", "official-5f9199-35f619", "official-7e39f6-a094c1"]
     facts_not_found: []

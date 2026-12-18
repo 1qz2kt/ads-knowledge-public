@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.5"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#25-calls-and-messages-as-the-conversion"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "A short tree, used inside Tree S or Tree L. It answers: when should a call or a message be the conversion, and what can Google optimise on it?"
 start: "C1"
 nodes:

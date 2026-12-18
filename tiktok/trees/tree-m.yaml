@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.5"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/tiktok/17-project-runbook.md#25-calls-and-messages-as-the-conversion"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: "Some customers want to talk before they buy: a cleaning contract, a custom order, a high-priced item. For them the result you want is a conversation or a call, not a form. This short tree decides whether that fits, and it ends with what the platform can and cannot optimize on."
 start: "M1"
 nodes:

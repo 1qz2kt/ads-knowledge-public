@@ -6,7 +6,7 @@ module: "17-project-runbook"
 section: "2.1"
 url: "https://github.com/1qz2kt/ads-knowledge-public/blob/main/google/17-project-runbook.md#21-tree-0-which-objective-or-campaign-type-which-optimisation-event"
 verified_on: "2026-12-06"
-updated_on: "2026-12-17"
+updated_on: "2026-12-18"
 use_when: |-
   Tree 0 is asked once per business, before any other tree. It has four nodes: what outcome you buy (T0.1), which event stands for that outcome (T0.2), whether the budget can buy enough of that event (T0.3, the volume test), and what to do if it cannot (T0.4).
 
