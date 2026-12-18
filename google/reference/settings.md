@@ -40,9 +40,9 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Account | [App, lead and video campaigns](#account-app-lead-and-video-campaigns) | 3 |
 | Account | [Reporting, experiments and planners](#account-reporting-experiments-and-planners) | 3 |
 | Account | [Other](#account-other) | 8 |
-| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 57 |
-| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 56 |
-| Campaign | [Campaign setup](#campaign-campaign-setup) | 48 |
+| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 58 |
+| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 58 |
+| Campaign | [Campaign setup](#campaign-campaign-setup) | 50 |
 | Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 24 |
 | Campaign | [Ads and assets](#campaign-ads-and-assets) | 16 |
 | Campaign | [App, lead and video campaigns](#campaign-app-lead-and-video-campaigns) | 12 |
@@ -54,7 +54,7 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Campaign | [Merchant Center and feeds](#campaign-merchant-center-and-feeds) | 4 |
 | Campaign | [Reporting, experiments and planners](#campaign-reporting-experiments-and-planners) | 4 |
 | Campaign | [Other](#campaign-other) | 2 |
-| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 32 |
+| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 33 |
 | Ad group | [Keywords and matching](#ad-group-keywords-and-matching) | 9 |
 | Ad group | [Shopping and Performance Max](#ad-group-shopping-and-performance-max) | 8 |
 | Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 8 |
@@ -63,7 +63,7 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Ad group | [Audiences and data](#ad-group-audiences-and-data) | 4 |
 | Ad group | [Other](#ad-group-other) | 2 |
 | Ad | [Ads and assets](#ad-ads-and-assets) | 46 |
-| Ad | [Creative formats](#ad-creative-formats) | 19 |
+| Ad | [Creative formats](#ad-creative-formats) | 20 |
 | Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 11 |
 | Ad | [App, lead and video campaigns](#ad-app-lead-and-video-campaigns) | 5 |
 | Ad | [Other](#ad-other) | 4 |
@@ -317,6 +317,7 @@ Total: 925 rows.
 | Bidding strategy | Not stated | Smart Bidding; Manual CPC | Not stated | Choose Manual CPC as the bidding strategy if you do not want Smart Bidding. | Not seen on screen | 2026-12-05 | F422 |
 | Budget | Campaigns tab | — | Not stated | Can be changed for several campaigns at once on the Campaigns tab. | Not seen on screen | 2026-12-05 | F423, F424 |
 | Budget options percentage slider | Budget options dropdown | — | Not stated | Previews how metrics change at different budget percentages. | Not seen on screen | 2026-12-05 | F425, F426 |
+| Budget type (Demand Gen) | Create > Campaign, step 4 | Daily budgets; Total budgets | Not stated | Sets how budget is applied; start and end dates are optional for daily budgets and required for total budgets, and Demand Gen enforces a minimum average daily budget of $5 USD. | Not seen on screen | 2026-12-18 | F2053 |
 | Budget type (hotel campaigns) | Not stated | Average daily budget; Campaign total budget | Not stated | Chooses a daily spend or a total spend over the whole campaign. | Not seen on screen | 2026-12-05 | F427 |
 | Campaign cost model (CPM or CPC) | Not stated | Cost-per-thousand-impressions; Cost-per-click | Not stated | Per-impression pricing lets you prioritise impressions instead of paying per click. | Not seen on screen | 2026-12-05 | F428 |
 | Channel Prioritization | Not stated | Assign priority tiers; Account-level defaults | Not stated | Sets priority tiers for Google Display Network, or leaves the account-level defaults in place. | Not seen on screen | 2026-12-05 | F429 |
@@ -366,6 +367,7 @@ Total: 925 rows.
 | Audience expansion (Video) | Audiences settings | — | Not stated | Finds more users similar to the selected audience while keeping CPM and CPV bids; only some Video campaign goals qualify. | Not seen on screen | 2026-12-05 | F506–F509 |
 | Audiences (Search campaign setup) | Create a Search campaign > Select your targeting > Browse | Demographics; Interests; Online activity; Remarketing | Not stated | Adds audience segments to a Search campaign's targeting based on demographics, interests, online activity and remarketing. | Not seen on screen | 2026-12-18 | F2021 |
 | Campaign language setting | Not stated | — | Not stated | Still applies to YouTube, Display, Discover and Gmail inside Performance Max; from September 2026 it no longer applies to Google Search Network ads, and Shopping ads are not affected. Variants named in the sources: Search; Performance Max. | Not seen on screen | 2026-12-05 | F423, F510–F516 |
+| Campaign-level location and language targeting (Demand Gen) | Create > Campaign, step 3 > Location and Language section | Enable campaign level location and language targeting | Ad group level | Moves location and language targeting from the ad group to the campaign; Google recommends this only when you need to target a radius around a location. | Not seen on screen | 2026-12-18 | F2051 |
 | Channel selection (automatic) | Not stated | All Google channels | Not stated | Google recommends All Google channels as the automatic selection for most advertisers; YouTube Engagement campaigns run only on YouTube. | Not seen on screen | 2026-12-05 | F517, F518 |
 | Channel selection (manual) | Not stated | YouTube; YouTube in-stream; YouTube in-feed; YouTube Shorts; Discover; Gmail; Maps; Google Display Network | Not stated | Lets you pick the channels; Maps serves only when a non-affiliated location extension is enabled. | Not seen on screen | 2026-12-05 | F519, F520 |
 | Countries and territories (Shopping) | Not stated | All countries and territories | Not stated | With all countries and territories selected, the campaign shows ads only in countries where the products are sold. | Not seen on screen | 2026-12-05 | F521 |
@@ -385,6 +387,7 @@ Total: 925 rows.
 | Inventory channels | Not stated | YouTube; Google video partners; Discover; Gmail | Not stated | Demand Gen inventory includes these channels; Google video partners can be opted out of. Variants named in the sources: Demand Gen; Video Action Campaigns. | Not seen on screen | 2026-12-05 | F579 |
 | IP exclusions | Campaign settings > Additional settings > IP exclusions | — | Not stated | Added under the Additional settings section of campaign settings. | Not seen on screen | 2026-12-05 | F580 |
 | Languages | Campaign settings > Languages dropdown | — | All languages | Chooses the languages your customers speak; several can be selected to show ads to specific customer sets. Variants named in the sources: base campaign; campaign setup; campaign. | Not seen on screen | 2026-12-05 | F581–F585 |
+| Location and language values (Demand Gen) | Create > Campaign, step 3 > Location and Language section | All locations; All languages | All languages; All locations | Restricts where ads show and which languages' speakers see them; language and location can be defined only at campaign level or ad group level. | Not seen on screen | 2026-12-18 | F2052 |
 | Location exclusion option | Campaign settings menu > Locations section | Presence | Presence | Excludes people likely to be located in excluded areas; Presence or Interest is no longer allowed for exclusions on Search, Display, Performance Max or Shopping. | Not seen on screen | 2026-12-05 | F586, F587 |
 | Location exclusions (store goal campaigns) | Campaign settings tab | Zip code; State; Country | Not stated | Locations can still be excluded by zip code, state or country without affecting the chosen store locations. | Not seen on screen | 2026-12-05 | F588 |
 | Location group | Not stated | No location assets; All locations | Account-level location group | Chooses which locations a campaign or ad group uses; an empty group behaves like No location assets. | Not seen on screen | 2026-12-05 | F589–F592 |
@@ -419,6 +422,7 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
+| Advertising goal (Demand Gen) | Create > Campaign, step 2 | Sales; Leads; Website Traffic; YouTube reach, views, and engagements; Create a campaign without a goal's guidance | Not stated | Sets the objective the Demand Gen campaign works toward, and the conversion goals are then selected based on that goal. | Not seen on screen | 2026-12-18 | F2050 |
 | Advertising objective | Not stated | Leads; Local store visits and promotions | Not stated | Leads shows only the lead form; Local store visits and promotions enables local customer optimization on a new Performance Max campaign. | Not seen on screen | 2026-12-05 | F650, F651 |
 | AI Max | Not stated | On; Off | On | Turns AI Max on or off for the campaign; turning it off disables its features, and turning it back on restores earlier settings. Variants named in the sources: Search; Search campaign; Search for travel. | Not seen on screen | 2026-12-05 | F652–F660 |
 | AI Max for Search | Not stated | true | Not stated | Turns AI Max for Search on for a campaign when the API enable field is set to true. Variants named in the sources: API enable field. | Not seen on screen | 2026-12-17 | F661, F662 |
@@ -430,6 +434,7 @@ Total: 925 rows.
 | Campaign goal for non-skippable in-stream ads | Not stated | Brand awareness and reach | Not stated | Non-skippable in-stream ads can be used only when this campaign goal is selected. | Not seen on screen | 2026-12-05 | F674 |
 | Campaign goal option (Search) | Not stated | Messages from your ads | Not stated | Selects the messages goal for a Search campaign. | Not seen on screen | 2026-12-05 | F675 |
 | Campaign name | Not stated | — | Google Ads enters a default campaign name for you | Names the campaign so it is easy to find in your account; the name is not visible to customers. | Not seen on screen | 2026-12-18 | F2018 |
+| Campaign name (Video action campaign upgraded to Demand Gen) | Campaigns list | — | The original Video Action Campaign name + #2 | Names a Demand Gen campaign created by upgrading a Video action campaign so it maps back to the original. | Not seen on screen | 2026-12-18 | F2056 |
 | Campaign name, goal, languages and bidding | Campaign overview > Settings tab | — | Not stated | Changes these campaign settings from the Settings tab on the campaign overview screen. | Not seen on screen | 2026-12-05 | F676 |
 | Campaign objective | Not stated | Sales; Leads; Website traffic; Local store visits and promotions; Create a campaign without a goal's guidance | Not stated | Sets the objective under which a Performance Max campaign can be created, or creates it without goal guidance. Variants named in the sources: Performance Max; Leads. | Not seen on screen | 2026-12-05 | F677–F679 |
 | Campaign objective | Not stated | Sales; Leads; Website traffic; Local store visits and promotions; creating a campaign without goal guidance | Not stated | Chooses the objective a new campaign is built around; store goals use Local store visits and promotions. | Not seen on screen | 2026-12-05 | F680–F682 |
@@ -642,6 +647,7 @@ Total: 925 rows.
 | Audience type (Discovery and Demand Gen) | Not stated | — | Advertiser-curated audiences | Discovery and Demand Gen campaigns use advertiser-curated audiences by default and may be restricted for sensitive interest categories. | Not seen on screen | 2026-12-05 | F997 |
 | Bid adjustments | Not stated | Increase; Decrease | Not stated | Display-only campaigns can use bid adjustments; bid adjustments cannot be set on keywords in any campaign type. Variants named in the sources: Display campaigns. | Not seen on screen | 2026-12-05 | F998–F1003 |
 | Content targeting removal (conversion campaigns) | Ad group settings | — | Not stated | Content targeting is removed from existing conversion campaigns using ad group settings. | Not seen on screen | 2026-12-05 | F1004 |
+| Demographic expansion restriction (Demand Gen) | Create > Campaign, step 5 > ad group audience > optimized targeting | — | Not stated | With optimized targeting on, demographic expansion also takes effect; you can restrict it to the age and gender specifications you selected. | Not seen on screen | 2026-12-18 | F2054 |
 | Demographic settings (Access to opportunities fix) | Not stated | Enable | Not stated | Set all demographics to Enable to fix an Access to opportunities flag. | Not seen on screen | 2026-12-05 | F1005 |
 | Dynamic ad target type | Dynamic Ad Targets section of the page menu | URL Equals; URL contains | Not stated | A URL Equals target targets one URL at a time; a URL contains target matches pages whose URLs contain the specified text. | Not seen on screen | 2026-12-18 | F2025 |
 | Gender targeting | Not stated | Female; Male; Unknown | Unknown | Targets chosen genders; Unknown is selected by default and keeping it reaches sites that opt out of demographic targeting. | Not seen on screen | 2026-12-05 | F973, F975, F1006 |
@@ -817,6 +823,7 @@ Total: 925 rows.
 | Upload destination for generated videos | Not stated | Default linked YouTube channel; Video ad storage channel | Default linked YouTube channel | Changes where generated videos are uploaded, from the default linked YouTube channel to a video ad storage channel. | Not seen on screen | 2026-12-05 | F1239 |
 | Video formats shown (Demand Gen) | Not stated | — | All formats | Limits videos to chosen formats by selecting at least one video per format; a video that does not meet a format's requirements cannot be selected for it. | Not seen on screen | 2026-12-05 | F1240–F1242 |
 | Video layout (Masthead) | Not stated | Immersive | Immersive | Sets the layout of the Masthead video on TV screens; Immersive is the default layout. | Not seen on screen | 2026-12-05 | F1243 |
+| Video upload channel (Video Builder) | Create > Campaign, step 6 > Media Picker > Videos > Create > Continue to upload | Your video ad storage channel, created by YouTube; Your own channel | Not stated | Chooses which YouTube channel a video made in Video Builder is uploaded to. | Not seen on screen | 2026-12-18 | F2055 |
 
 ### Ad: Shopping and Performance Max
 
