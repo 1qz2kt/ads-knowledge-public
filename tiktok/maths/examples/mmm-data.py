@@ -13,7 +13,7 @@ Every sentence on the page that states a comparison, an order or an overlap (the
 shorter, earlier, later) is built here from the computed values and asserted, so --check fails if a sentence and the numbers
 disagree.
 
-TikTok publishes no column list and no row counts for its media mix model (MMM) data. Inputs marked TIKTOK are figures
+TikTok publishes a list of column names for its media mix model (MMM) data (a linked sheet) but no definitions, no fill rules and no row counts. Inputs marked TIKTOK are figures
 TikTok's pages state (the page names the source). Inputs marked GUIDE are figures Meta's Robyn analyst's guide or Google's
 Meridian data-collection page state. Inputs marked ILLUSTRATIVE are round numbers, not benchmarks and not TikTok data.
 """
@@ -85,7 +85,6 @@ VENDOR_DIMS = ["aco_type", "ad_group_id", "ad_group_name", "ad_id", "ad_id_name"
                "lookalike_audience", "pricing_type", "sub_brand", "targeted_audience_age", "targeted_audience_gender", "targeted_audience_interest",
                "targeted_audience_language", "targeted_audience_platform_type", "targeted_audience_provinces"]
 # ---- TIKTOK: header row of the Sample Output tab of the "MMM templated data schema" sheet linked from the developer page (read 2026-12-18);
-# the name of the 14th column was cut off on screen and is taken to be video_views_100percent, the vendor's name
 SHEET_COLS = ["advertiser_id", "campaign_id", "ad_group_id", "ad_id", "custom_audience", "lookalike_audience", "currency_code", "usd_cost",
               "advertiser_currency_code_cost", "impressions", "clicks", "video_views", "2_sec_video_views", "video_views_100percent",
               "targeted_audience_age", "targeted_audience_gender", "targeted_audience_provinces", "targeted_audience_platform_type",
@@ -197,6 +196,12 @@ def compute():
     V["paid_vs_nat"] = m(paid_weeks / n_wk, 2)
     V["earned_vs_robyn"] = m(earned_weeks / r_wk, 2)
     V["earned_vs_nat"] = m(earned_weeks / n_wk, 2)
+    d104 = EARNED_START + datetime.timedelta(days=7 * r_wk)
+    d156 = EARNED_START + datetime.timedelta(days=7 * n_wk)
+    assert (d156 - EARNED_START).days == 1092 and d104 < d156 <= READ_DATE
+    V["earned_104w_date"] = day(d104)
+    V["earned_156w_date"] = day(d156)
+    V["earned_156w_days_ago"] = m((READ_DATE - d156).days, 0)
     earned_3y = add_years(EARNED_START, MER_NAT_YEARS)
     earned_2y = add_years(EARNED_START, MER_GEO_YEARS)
     V["earned_2y_date"] = day(earned_2y)
@@ -215,8 +220,8 @@ def compute():
     V["sent_need"] = (
         f"In whole weeks, four years of paid history is {m(paid_weeks, 0)} weeks, {m(paid_weeks / r_wk, 2)} times the {m(r_wk, 0)} weeks of Robyn's two-year minimum and "
         f"{m(paid_weeks / n_wk, 2)} times the {m(n_wk, 0)} weeks of Meridian's three-year national rule of thumb. The earned history, {m(earned_weeks, 0)} weeks, is also "
-        f"{word(earned_weeks, n_wk, 'more', 'fewer')} than {m(n_wk, 0)} weeks, but only since {day(earned_3y)} ({m((READ_DATE - earned_3y).days, 0)} days before {day(READ_DATE)}); "
-        f"before that day it was shorter than three years. At one variable per {m(ROBYN_OBS_PER_VAR, 0)} observations the paid history can carry about "
+        f"{word(earned_weeks, n_wk, 'more', 'fewer')} than {m(n_wk, 0)} weeks, but only since {day(d156)} ({m((READ_DATE - d156).days, 0)} days before {day(READ_DATE)}); "
+        f"before that day it was shorter than {m(n_wk, 0)} weeks. At one variable per {m(ROBYN_OBS_PER_VAR, 0)} observations the paid history can carry about "
         f"{m(paid_weeks / ROBYN_OBS_PER_VAR, 1)} variables and the earned history about {m(earned_weeks / ROBYN_OBS_PER_VAR, 1)}, which is {word(earned_weeks, paid_weeks, 'more', 'fewer')} than the paid history.")
 
     # ---- Example 3: the same 14 daily rows, weeks starting on a Sunday and on a Monday
