@@ -11,6 +11,7 @@ The numbers Google sets, in one place: minimums, maximums, thresholds, file and 
 - **Checked** is the day the page was read.
 - **Source** numbers belong to this page. To see a fact and its address: `python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --cite limits F1`
 - **Pages disagree** means two current Google pages give different figures. Both are kept; check the screen or tool you are using. **Similar rows give different figures** means two rows with near-identical names and scopes show different figures; they may be one limit stated two ways or two different cases, so read the pages. **One page gives two figures** means the figures come from the same help page (often different cases that the short row cannot separate); read the page.
+- **Maximum display width** is how some Google Ads API pages word a text limit (for example responsive display and Demand Gen ads). The pages do not say whether it equals a character count.
 - Where two figures differ, the row does not say which is newer: the facts hold the day a page was read, not the day it was written.
 
 ## What it does not do
@@ -29,7 +30,7 @@ The numbers Google sets, in one place: minimums, maximums, thresholds, file and 
 | [Budget, spend and billing](#budget-spend-and-billing) | 440 |
 | [Bidding and delivery](#bidding-and-delivery) | 203 |
 | [Audiences and targeting](#audiences-and-targeting) | 275 |
-| [Creative, formats and text](#creative-formats-and-text) | 981 |
+| [Creative, formats and text](#creative-formats-and-text) | 967 |
 | [Measurement, conversions and tests](#measurement-conversions-and-tests) | 753 |
 | [Merchant Center, feeds and shopping](#merchant-center-feeds-and-shopping) | 258 |
 | [Leads, calls and messaging](#leads-calls-and-messaging) | 62 |
@@ -613,7 +614,7 @@ Sources: F128–F629, F3731
 | Bid adjustment range, travel Search campaigns | -100% to +900% | Search campaigns for travel; CPC% and Enhanced CPC not available | 2026-12-05 | F638 |
 | Bid adjustment that makes the bid zero | -100% | Hotel campaigns; advance booking window, check-in day, check-in date, length of stay and device fields | 2026-12-05 | F639–F641 |
 | Bid and budget change step, gradual | 5 to 10% | Bids and budgets changed gradually, per week | 2026-12-05 | F642, F643 |
-| Bid modifier range, API field bid_modifier | 0.1 to 10.0 | Google Ads API (ad group criterion, campaign criterion, ad group bid modifier) | 2026-12-18 | F3734, F3735, F3737 |
+| Bid modifier range, API field bid_modifier | 0.1 to 10.0 | Google Ads API (ad group criterion, campaign criterion, ad group bid modifier); the Help row "Ad group-level bid adjustment range" gives the same kind of range as percentages [I] | 2026-12-18 | F3734, F3735, F3737 |
 | Bid modifier value that opts out of a device type | 0 | Google Ads API (campaign criterion, ad group bid modifier) | 2026-12-18 | F3735, F3737 |
 | Bid range statistics lookback | 30 days | Keyword planner bid range statistics | 2026-12-05 | F644 |
 | Bid simulator lookback window | 7 days | Hotel bid simulator using hotel ad auction data | 2026-12-05 | F645 |
@@ -705,7 +706,7 @@ Sources: F128–F629, F3731
 | Manual bid adjustment, maximum increase | 900% | Manual bid adjustments | 2026-12-05 | F750 |
 | Manual bids per ad group, maximum | 20,000 bids | Item bids, keyword bids and bid adjustments in an ad group | 2026-12-05 | F751, F752 |
 | Maximize Clicks period for new campaigns, recommended | 2-4 weeks | New campaigns, before switching to conversion-focused bidding | 2026-12-05 | F753 |
-| Maximum ad schedules per campaign per day | 6 ad schedules | Ad scheduling in each campaign | 2026-12-18 | F754, F3749 |
+| Maximum ad schedules per campaign per day | 6 ad schedules | Ad scheduling in each campaign; the Google Ads API page says no more than six ad schedules for the same day and does not name the campaign | 2026-12-18 | F754, F3749 |
 | Maximum bid adjustment, Search campaigns for travel | +900% | Bid adjustments in Search campaigns for travel | 2026-12-05 | F755, F756 |
 | Maximum bid change per adjustment | plus or minus 15% | Demand Gen campaigns, during migration and optimization | 2026-12-05 | F757, F758 |
 | Maximum bid change per optimization step | 15% | Bid changes during optimization, general. **Pages disagree**; this figure: Google page `14693848, 16797388` | 2026-12-05 | F642, F643 |
@@ -1102,7 +1103,7 @@ Sources: F858–F1167, F3736, F3741
 | 4:1 logo, maximum file size | 5,120 KB | Horizontal 4:1 logos, asset spec page | 2026-12-18 | F1172, F1178, F3770 |
 | 4:1 logo, minimum size | 512 x 128 pixels | Horizontal 4:1 logos, asset spec page | 2026-12-18 | F1178, F1179, F3770 |
 | 4:1 logo, recommended size | 1200 x 300 pixels | Horizontal 4:1 logos, optional, asset spec page | 2026-12-18 | F1178, F1179, F3770 |
-| 4:1 logos, number allowed | 5 | Horizontal 4:1 logos, asset spec page. **Similar rows give different figures**; this figure: Google Ads Help page; the Google Ads API asset requirements page gives up to 20 landscape (4:1) logos per asset group, see the Google Ads API row | 2026-12-18 | F1179, F3770 |
+| 4:1 logos, number allowed | 5 | Horizontal 4:1 logos, asset spec page. **Similar rows give different figures**; this figure: Google Ads Help page; the Google Ads API asset requirements page gives up to 20 landscape (4:1) logos per asset group, see the Google Ads API row. The API figure holds only when brand guidelines are disabled; the Help page says nothing about brand guidelines, so the two pages may not describe the same condition | 2026-12-18 | F1179, F3770 |
 | 60-second non-skippable ad availability | 60 seconds | YouTube TV only | 2026-12-05 | F1180 |
 | Accepted embedded font formats | .dfont, .eot, .otf, .tte, .ttf, .woff, .woff2 | HTML5 assets; non-Google fonts in other formats cause disapproval | 2026-12-05 | F1181 |
 | Accepted HTML5 bundle file types | .CSS, .GIF, .HTML, .JPEG, .JS, .PNG and .SVG | HTML5 assets in App campaigns | 2026-12-05 | F1182 |
@@ -1199,7 +1200,7 @@ Sources: F858–F1167, F3736, F3741
 | Business name length, maximum | 25 characters | Business name in text assets | 2026-12-18 | F1274–F1276, F3768 |
 | Business name length, maximum | 25 characters | Business name in the ad spec table | 2026-12-05 | F1277 |
 | Business name, maximum characters | 25 characters | Business name in ads; must be prominently displayed on the landing page | 2026-12-05 | F1278, F1279 |
-| Business name, maximum length | 25 characters | Demand Gen, Search, single image, animated product feed and Connected TV ads; also: Search business information | 2026-12-05 | F1280–F1285 |
+| Business name, maximum length | 25 characters | Demand Gen, Search, single image, animated product feed and Connected TV ads; also: Search business information | 2026-12-18 | F1280–F1285, F3761 |
 | Business name, required count | 1 | Demand Gen, Search, single image, animated product feed and Connected TV ads | 2026-12-05 | F1280–F1284 |
 | Business names per Performance Max campaign | one | Performance Max campaigns, brand guidelines | 2026-12-05 | F1286 |
 | Business names per Performance Max campaign, maximum | 1 business name | Performance Max campaigns, campaign level | 2026-12-05 | F1273 |
@@ -1283,11 +1284,10 @@ Sources: F858–F1167, F3736, F3741
 | Delay before Pause ad appears | 10 seconds | Pause ads, after viewer pauses video | 2026-12-05 | F1365 |
 | Delay before Pause ad appears after viewer pauses | 10 seconds | YouTube Pause ads | 2026-12-05 | F1366 |
 | Demand Gen 1:1 logo, minimum size | 128 x 128 pixels | Search business information logos | 2026-12-05 | F1170 |
-| Demand Gen carousel ad cards, allowed count | 2 to 10 | Google Ads API (Demand Gen carousel ad) | 2026-12-18 | F3764 |
-| Demand Gen descriptions, number required | 1 to 5 | Demand Gen text ads | 2026-12-05 | F1367 |
+| Demand Gen descriptions, number required | 1 to 5 | Demand Gen text ads | 2026-12-18 | F1367, F3761 |
 | Demand Gen descriptions, recommended count | 3 | Demand Gen text ads | 2026-12-05 | F1367 |
 | Demand Gen headline, at least one at or below length | 30 characters | Demand Gen text ads, avoids Incomplete Ad Strength | 2026-12-05 | F1368 |
-| Demand Gen headline, maximum length | 40 characters | Demand Gen ads, including single image, carousel, video and product feed. **Similar rows give different figures**; this figure: Google Ads Help pages; the Google Ads API DemandGenMultiAssetAdInfo page gives a maximum display width of 30 for each headline, see the Google Ads API row | 2026-12-18 | F1228, F1307, F1333, F1334, F1369, F1370, F3761 |
+| Demand Gen headline, maximum length | 40 characters | Demand Gen ads, including single image, carousel, video and product feed. **Similar rows give different figures**; this figure: Google Ads Help pages; the Google Ads API DemandGenMultiAssetAdInfo page gives a maximum display width of 30 for each headline, see the Google Ads API row. The units differ: the Help pages say characters and the API page says display width, and neither page says that 30 display width equals 30 characters | 2026-12-18 | F1228, F1307, F1333, F1334, F1369, F1370, F3761 |
 | Demand Gen headlines, number required | 1 to 5 | Demand Gen text ads | 2026-12-05 | F1371 |
 | Demand Gen headlines, recommended count | 5 | Demand Gen text ads | 2026-12-05 | F1371 |
 | Demand Gen horizontal image, minimum size | 600 x 314 pixels | Demand Gen horizontal 1.91:1 images | 2026-12-05 | F1372–F1374 |
@@ -1299,15 +1299,11 @@ Sources: F858–F1167, F3736, F3741
 | Demand Gen logo aspect ratio | 1:1 | Demand Gen logo | 2026-12-05 | F1308, F1379 |
 | Demand Gen logo, recommended size | 1200 x 1200 pixels | Demand Gen and single image square logos | 2026-12-05 | F1380–F1386 |
 | Demand Gen logos, number required | 1 to 5 | Demand Gen logos | 2026-12-05 | F1380 |
-| Demand Gen multi-asset ad business name, maximum display width | 25 | Google Ads API (Demand Gen multi-asset ad) | 2026-12-18 | F3761 |
 | Demand Gen multi-asset ad classic display images, maximum | 20 images | Google Ads API (Demand Gen multi-asset ad), per ad | 2026-12-18 | F3762 |
-| Demand Gen multi-asset ad descriptions, allowed count | 1 to 5 | Google Ads API (Demand Gen multi-asset ad); the page gives 90 as the maximum display width of each | 2026-12-18 | F3761 |
-| Demand Gen multi-asset ad headline, maximum display width | 30 | Google Ads API (Demand Gen multi-asset ad). **Similar rows give different figures**; this figure: Google page `DemandGenMultiAssetAdInfo`; the Help rows give 40 characters | 2026-12-18 | F3761 |
+| Demand Gen multi-asset ad headline, maximum display width | 30 | Google Ads API (Demand Gen multi-asset ad). **Similar rows give different figures**; this figure: Google page `DemandGenMultiAssetAdInfo`; the Help rows give 40 characters (F1228). The units differ: display width, not characters, and the page does not say 30 display width equals 30 characters | 2026-12-18 | F3761, F1228 |
 | Demand Gen multi-asset ad headlines, allowed count | 1 to 5 | Google Ads API (Demand Gen multi-asset ad) | 2026-12-18 | F3761 |
 | Demand Gen multi-asset ad logos, allowed count | 1 to 5 | Google Ads API (Demand Gen multi-asset ad); minimum size 128 x 128 | 2026-12-18 | F3763 |
 | Demand Gen multi-asset ad marketing images, combined maximum | 20 | Google Ads API (Demand Gen multi-asset ad); marketing, square, portrait and tall portrait images combined | 2026-12-18 | F3762, F3763 |
-| Demand Gen multi-asset ad portrait image, minimum size | 480 x 600 pixels | Google Ads API (Demand Gen multi-asset ad); aspect ratio 4:5 | 2026-12-18 | F3763 |
-| Demand Gen multi-asset ad tall portrait image, minimum size | 600 x 1067 pixels | Google Ads API (Demand Gen multi-asset ad); aspect ratio 9:16 | 2026-12-18 | F3763 |
 | Demand Gen portrait image aspect ratio | 4:5 | Demand Gen image assets, portrait | 2026-12-05 | F1308, F1379 |
 | Demand Gen square image aspect ratio | 1:1 | Demand Gen image assets, square | 2026-12-05 | F1308, F1379 |
 | Demand Gen square image, minimum size | 300 x 300 pixels | Demand Gen square images | 2026-12-05 | F1377, F1387, F1388 |
@@ -1315,10 +1311,10 @@ Sources: F858–F1167, F3736, F3741
 | Demand Gen square logo, minimum size | 128 x 128 pixels | Demand Gen square logos | 2026-12-18 | F1382, F1384, F1386, F3763 |
 | Demand Gen square logo, minimum size | 144 x 144 pixels | Demand Gen logos, single image ads, Demand Gen video logos, Connected TV square logos | 2026-12-05 | F1380, F1381, F1383, F1385 |
 | Demand Gen square video, recommended size | 1080 x 1080 pixels | Demand Gen square videos for HD | 2026-12-05 | F1389 |
-| Demand Gen vertical 4:5 image, minimum size | 480 x 600 pixels | Demand Gen vertical 4:5 images | 2026-12-05 | F1376, F1390 |
+| Demand Gen vertical 4:5 image, minimum size | 480 x 600 pixels | Demand Gen vertical 4:5 images | 2026-12-18 | F1376, F1390, F3763 |
 | Demand Gen vertical 4:5 image, recommended size | 960 x 1200 pixels | Demand Gen vertical 4:5 images | 2026-12-05 | F1376, F1390, F1391 |
 | Demand Gen vertical 4:5 video, recommended size | 1080 x 1350 pixels | Demand Gen vertical 4:5 videos for HD | 2026-12-05 | F1392 |
-| Demand Gen vertical 9:16 image, minimum size | 600 x 1067 pixels | Demand Gen vertical 9:16 images | 2026-12-05 | F1393, F1394 |
+| Demand Gen vertical 9:16 image, minimum size | 600 x 1067 pixels | Demand Gen vertical 9:16 images | 2026-12-18 | F1393, F1394, F3763 |
 | Demand Gen vertical 9:16 image, recommended size | 1080 x 1920 pixels | Demand Gen vertical 9:16 images for YouTube Shorts | 2026-12-05 | F1393, F1394 |
 | Demand Gen vertical 9:16 video, recommended size | 1080 x 1920 pixels | Demand Gen vertical 9:16 videos for HD and YouTube Shorts | 2026-12-05 | F1395 |
 | Demand Gen video crop aspect ratios | 16:9, 1:1, 9:16 | Demand Gen video crop | 2026-12-05 | F1396 |
@@ -1498,7 +1494,7 @@ Sources: F858–F1167, F3736, F3741
 | Landscape interstitial ad.size meta value | width=480,height=320 | Landscape interstitial HTML5 assets | 2026-12-05 | F1585 |
 | Landscape logo aspect ratio | 4:1 | Responsive display ad logos | 2026-12-05 | F1586, F1587 |
 | Landscape logo minimum size | 512 x 128 pixels | Responsive display ad logos | 2026-12-05 | F1588, F1589 |
-| Landscape logos (4:1) per Performance Max asset group, maximum | 20 logos | Google Ads API (Performance Max asset group), only when brand guidelines are disabled. **Similar rows give different figures**; this figure: Google page `asset-requirements` (API); the Help row gives 5 | 2026-12-18 | F3770 |
+| Landscape logos (4:1) per Performance Max asset group, maximum | 20 logos | Google Ads API (Performance Max asset group), only when brand guidelines are disabled. **Similar rows give different figures**; this figure: Google page `asset-requirements` (API); the Help row gives a maximum of 5 (F1179), and that page says nothing about brand guidelines | 2026-12-18 | F3770, F1179 |
 | Length of at least one headline | 15 characters | Ad spec table, at least one headline at or below this length | 2026-12-05 | F1488 |
 | Length of at least one headline, maximum | 15 characters | Performance Max asset group; one headline must be this short or shorter | 2026-12-05 | F1590, F1591 |
 | Length of image-to-video clip | 10 seconds | Demand Gen static images converted to video | 2026-12-05 | F1592 |
@@ -1528,14 +1524,12 @@ Sources: F858–F1167, F3736, F3741
 | Long headline, maximum length | 90 characters | Performance Max, Responsive display, video action, Demand Gen video, text assets; also: Connected TV ads, in-feed | 2026-12-05 | F1608, F1617–F1622 |
 | Long headlines per asset group, maximum | 5 headlines | Asset groups and the ad spec table | 2026-12-18 | F1611, F1612, F3765 |
 | Long headlines per Performance Max asset group, maximum | 5 | Performance Max asset groups and text assets | 2026-12-05 | F1617, F1618, F1620 |
-| Long headlines per Performance Max asset group, minimum | 1 long headline | Google Ads API (Performance Max asset group) | 2026-12-18 | F3765 |
 | Long headlines used, range | 1 to 5 headlines | Long headlines | 2026-12-05 | F1609 |
 | Long headlines, minimum count | 1 headline | Ad spec table, required long headline | 2026-12-05 | F1611 |
 | Long headlines, number allowed | 1 to 5 | Long headlines on asset spec page | 2026-12-05 | F1616 |
 | Long headlines, recommended count | 2+ | Long headlines on asset spec page | 2026-12-05 | F1616 |
 | Long headlines, recommended count | 2 | Text assets | 2026-12-05 | F1620 |
 | Long headlines, required minimum | 1 | Long headlines on asset spec page and text assets | 2026-12-05 | F1616, F1620 |
-| Marketing images (1.91:1) per Performance Max asset group, allowed range | 1 to 20 images | Google Ads API (Performance Max asset group); per image type, the page does not give a total for all image types | 2026-12-18 | F3766 |
 | Masthead video, recommended minimum resolution | 1920 x 1080 pixels | Masthead 16:9 video; recommended at this size or higher | 2026-12-05 | F1623 |
 | Maximum additional images manually uploaded for ad | 100 images | Ads using Business Profile photos | 2026-12-05 | F1288 |
 | Maximum ads per campaign | 50 ads | Campaigns with video ads (per campaign limit) | 2026-12-05 | F1624 |
@@ -1560,7 +1554,7 @@ Sources: F858–F1167, F3736, F3741
 | Maximum image assets per App campaign ad group | 20 image assets | App campaign ad group; diverse asset sets | 2026-12-05 | F1652, F1657 |
 | Maximum image assets per type | 20 assets | Ads with asset types, where applicable | 2026-12-05 | F1653 |
 | Maximum image file size | 5,120 KB | Performance Max image and logo assets | 2026-12-18 | F1321, F1323, F1512, F1514, F1518, F1519, F1600, F1658–F1661, F3766 |
-| Maximum images per aspect ratio | 20 images | Performance Max image assets, per image type | 2026-12-05 | F1514, F1661, F1662 |
+| Maximum images per aspect ratio | 20 images | Performance Max image assets, per image type | 2026-12-18 | F1514, F1661, F1662, F3766, F3767 |
 | Maximum images per Performance Max asset group | 15 images | Performance Max asset group, total images. **Pages disagree**; this figure: Google page `15864535` | 2026-12-05 | F1663 |
 | Maximum images per Performance Max asset group | 20 images | Performance Max asset group, total images. **Pages disagree**; this figure: Google page `10724748, 14104727` | 2026-12-05 | F1433, F1664 |
 | Maximum images, videos and HTML5 assets per ad group | 20 each | App campaign ad group; 20 each of images, videos and HTML5 assets | 2026-12-05 | F1665 |
@@ -1603,7 +1597,7 @@ Sources: F858–F1167, F3736, F3741
 | Minimum in-feed video resolution, vertical | 720x1280 pixels | In-feed video ads | 2026-12-05 | F1695 |
 | Minimum length of skippable in-stream ads | 7 seconds | Skippable in-stream ads | 2026-12-05 | F1696 |
 | Minimum long headlines for Excellent video ad strength | 2 long headlines | Video ads, Excellent Ad Strength | 2026-12-05 | F1689 |
-| Minimum long headlines per asset group | 1 long headline | Performance Max asset group | 2026-12-05 | F1628, F1630 |
+| Minimum long headlines per asset group | 1 long headline | Performance Max asset group | 2026-12-18 | F1628, F1630, F3765 |
 | Minimum long headlines required | at least one | Long headlines | 2026-12-05 | F1609 |
 | Minimum responsive search ads per ad group with Good or Excellent strength | 2 ads | Responsive search ads, each with a unique final URL | 2026-12-05 | F1697 |
 | Minimum SD video size, horizontal | 640x480 pixels | SD video, horizontal | 2026-12-05 | F1698 |
@@ -1787,29 +1781,23 @@ Sources: F858–F1167, F3736, F3741
 | Required video file format on YouTube | .MPG | Video assets for YouTube; MPEG-2 or MPEG-4 in .MPG | 2026-12-05 | F1843 |
 | Reservation skippable in-stream ad length, maximum | 6 minutes | Reservation campaigns, skippable in-stream ads | 2026-12-05 | F1844 |
 | Reservation skippable in-stream ad length, minimum | 12 seconds | Reservation campaigns, skippable in-stream ads | 2026-12-05 | F1844 |
-| Responsive display 4:1 logo, minimum size | 512 x 128 pixels | Responsive display 4:1 logos | 2026-12-05 | F1845 |
+| Responsive display 4:1 logo, minimum size | 512 x 128 pixels | Responsive display 4:1 logos | 2026-12-18 | F1845, F3759 |
 | Responsive display 4:1 logo, recommended size | 1200 x 300 pixels | Responsive display 4:1 logos | 2026-12-05 | F1845 |
 | Responsive display 4:1 logos, number allowed | 1 to 5 | Responsive display 4:1 logos | 2026-12-05 | F1845 |
-| Responsive display ad 4:1 logo, minimum size | 512 x 128 pixels | Google Ads API (responsive display ad); aspect ratio 4:1 plus or minus 1% | 2026-12-18 | F3759 |
 | Responsive display ad ads per ad group, recommended count | 3 to 4 | Responsive display ad ad groups | 2026-12-05 | F1846 |
-| Responsive display ad business name, maximum display width | 25 | Google Ads API (responsive display ad) | 2026-12-18 | F3754 |
 | Responsive display ad call to action text, maximum display width | 30 | Google Ads API (responsive display ad) | 2026-12-18 | F3754 |
-| Responsive display ad description length, maximum | 90 characters | Responsive display ads. **Similar rows give different figures**; this figure: Google page `17090561, 9050310` | 2026-12-05 | F1423, F1847 |
-| Responsive display ad description length, maximum | 90 characters | Google Ads API (responsive display ad) | 2026-12-18 | F3756 |
+| Responsive display ad description length, maximum | 90 characters | Responsive display ads. **Similar rows give different figures**; this figure: Google page `17090561, 9050310` | 2026-12-18 | F1423, F1847, F3756 |
 | Responsive display ad description length, recommended maximum | 80 characters | Responsive display ads | 2026-12-05 | F1848, F1849 |
 | Responsive display ad descriptions, maximum | 5 | Responsive display ads. **Similar rows give different figures**; this figure: Google page `7005917, 9050310` | 2026-12-05 | F1847, F1850 |
 | Responsive display ad descriptions, minimum | 1 | Responsive display ads | 2026-12-05 | F1850 |
-| Responsive display ad headline length, maximum | 30 characters | Google Ads API (responsive display ad) | 2026-12-18 | F3755 |
 | Responsive display ad logos, 4:1 and 1:1 combined, maximum | 5 | Google Ads API (responsive display ad) | 2026-12-18 | F3759 |
-| Responsive display ad square marketing image, minimum size | 300 x 300 pixels | Google Ads API (responsive display ad); aspect ratio 1:1 plus or minus 1%; at least one required | 2026-12-18 | F3758 |
-| Responsive display ad videos, maximum | 5 videos | Google Ads API (responsive display ad, youtube_videos) | 2026-12-18 | F3760 |
 | Responsive display ads per ad group, recommended range | 3 to 4 | Responsive display ads in an ad group to test messages | 2026-12-05 | F1851 |
 | Responsive display ads, images allowed | 15 | Responsive display ads, up to 15 images in 3 ratios | 2026-12-05 | F1852 |
-| Responsive display business name, maximum length | 25 characters | Responsive display ads | 2026-12-05 | F1853 |
+| Responsive display business name, maximum length | 25 characters | Responsive display ads | 2026-12-18 | F1853, F3754 |
 | Responsive display call to action, required count | 1 | Responsive display ads, automated | 2026-12-05 | F1854 |
 | Responsive display descriptions, minimum count | 1 description | Responsive display ads | 2026-12-05 | F1436 |
 | Responsive display descriptions, number allowed | 1 to 5 | Responsive display ads | 2026-12-05 | F1423 |
-| Responsive display headline, maximum length | 30 characters | Responsive display ads | 2026-12-05 | F1855–F1858 |
+| Responsive display headline, maximum length | 30 characters | Responsive display ads | 2026-12-18 | F1855–F1858, F3755 |
 | Responsive display headlines, number allowed | 1 to 5 | Responsive display ads | 2026-12-05 | F1857 |
 | Responsive display horizontal image, minimum size | 600 x 314 pixels | Responsive display horizontal 1.91:1 images | 2026-12-05 | F1859 |
 | Responsive display horizontal image, recommended size | 1200 x 628 pixels | Responsive display horizontal 1.91:1 images | 2026-12-05 | F1859 |
@@ -1819,13 +1807,13 @@ Sources: F858–F1167, F3736, F3741
 | Responsive display logos per ad, maximum | 5 logos | Responsive display ads | 2026-12-05 | F1865–F1868 |
 | Responsive display long headline length, maximum | 90 characters | Responsive display ads | 2026-12-05 | F1869, F1870 |
 | Responsive display long headline, required count | 1 | Responsive display ads | 2026-12-05 | F1621 |
-| Responsive display marketing images, maximum | 15 images | Responsive display ads | 2026-12-18 | F1864, F1867, F1868, F1871, F3757 |
+| Responsive display marketing images, maximum | 15 images | Responsive display ads; the Google Ads API page gives 15 for marketing images combined with square marketing images | 2026-12-18 | F1864, F1867, F1868, F1871, F3757 |
 | Responsive display short headlines, maximum | 5 | Responsive display ads | 2026-12-05 | F1855, F1856, F1858 |
 | Responsive display short headlines, minimum | 1 | Responsive display ads | 2026-12-05 | F1856 |
 | Responsive display square image, recommended size | 600 x 600 pixels | Responsive display square images | 2026-12-05 | F1872 |
 | Responsive display square images, number allowed | 1 to 15 | Responsive display square images | 2026-12-05 | F1872 |
 | Responsive display square images, recommended count | 5 | Responsive display square and horizontal images | 2026-12-05 | F1859, F1872 |
-| Responsive display square video, number allowed | 1 to 5 | Responsive display square, horizontal and vertical videos | 2026-12-05 | F1873–F1875 |
+| Responsive display square video, number allowed | 1 to 5 | Responsive display square, horizontal and vertical videos; the Google Ads API page (responsive display ad, youtube_videos) gives a maximum of 5 videos | 2026-12-18 | F1873–F1875, F3760 |
 | Responsive display video, preferred length | 30 seconds | Responsive display square, horizontal and vertical videos | 2026-12-05 | F1873–F1875 |
 | Responsive display videos, recommended count | 2 | Responsive display square, horizontal and vertical videos | 2026-12-05 | F1873–F1875 |
 | Responsive search ad descriptions, allowed range | 1 to 4 | Responsive search ads | 2026-12-05 | F1418 |
@@ -1926,14 +1914,13 @@ Sources: F858–F1167, F3736, F3741
 | Square 1:1 logo, recommended size | 1200 x 1200 pixels | Square 1:1 logos | 2026-12-05 | F1639, F1659, F1660, F1952 |
 | Square image asset aspect ratio, required | 1:1 | Image assets in Search campaigns | 2026-12-05 | F1582, F1583 |
 | Square image file size, maximum | 5 MB | Square image, .jpg or .png | 2026-12-05 | F1951 |
-| Square image minimum size | 300 x 300 pixels | Responsive display ad square images; one cited page says the image should be greater than this | 2026-12-05 | F1323, F1862, F1953 |
+| Square image minimum size | 300 x 300 pixels | Responsive display ad square images; one cited page says the image should be greater than this | 2026-12-18 | F1323, F1862, F1953, F3758 |
 | Square image size, minimum | 300x300 pixels | Square image, .jpg or .png | 2026-12-05 | F1951 |
 | Square logo aspect ratio | 1:1 | Uploaded square logos | 2026-12-05 | F1954 |
 | Square logo aspect ratio | 1:1 | Responsive display ad logos | 2026-12-05 | F1955 |
 | Square logo file size, maximum | 150 KB | Square logo upload | 2026-12-05 | F1952 |
 | Square logo minimum size | 128 x 128 pixels | Responsive display ad logos | 2026-12-18 | F1956, F1957, F3759 |
 | Square logo size, minimum | 144x144 pixels | Square logo | 2026-12-05 | F1952 |
-| Square marketing images (1:1) per Performance Max asset group, allowed range | 1 to 20 images | Google Ads API (Performance Max asset group); per image type, minimum size 300 x 300 | 2026-12-18 | F3767 |
 | Square Performance Max image, minimum size | 300 x 300 pixels | Performance Max square image; the page gives it as a minimum size example | 2026-12-05 | F1958 |
 | St. Nicholas Day occasion date range | Nov 1 to Dec 31 | Occasion-specific promotion assets | 2026-12-05 | F1959 |
 | Standard layout companion videos, maximum | 2 videos | Standard layout on desktop | 2026-12-05 | F1960 |
@@ -1948,7 +1935,7 @@ Sources: F858–F1167, F3736, F3741
 | Structured snippet headers shown on mobile and tablet, maximum | 1 header | Structured snippets on mobile and tablet | 2026-12-05 | F1965 |
 | Structured snippet value length | 1 to 25 characters | Google Ads API (structured snippet asset) | 2026-12-18 | F3750 |
 | Structured snippet value length on mobile campaigns, recommended maximum | 12 characters | Mobile campaigns | 2026-12-05 | F1966 |
-| Structured snippet values per asset, allowed range | 3 to 10 | Google Ads API (structured snippet asset); the Help row recommends at least 4 values, which is a recommendation | 2026-12-18 | F3750 |
+| Structured snippet values per asset, allowed range | 3 to 10 | Google Ads API (structured snippet asset); the Help row recommends at least 4 values (F1967), which is a recommendation | 2026-12-18 | F3750, F1967 |
 | Structured snippet values per header, minimum recommended | 4 values | Structured snippets | 2026-12-05 | F1967, F1968 |
 | Supported HTML5 asset dimensions | 320x480 portrait, 480x320 landscape pixels | HTML5 assets in App campaigns | 2026-12-05 | F1969 |
 | Supported image crop aspect ratios | 1:1, 1.91:1, 4:5 | Images in ad groups | 2026-12-05 | F1581 |
@@ -2776,7 +2763,7 @@ Sources: F777, F1168–F2067, F3743–F3748, F3750, F3751, F3754–F3772
 | US postal code digit count | 5 digits | US postal codes in enhanced conversions address data | 2026-12-05 | F2860, F2861 |
 | US state abbreviation length allowed | 2 letters | US states; state names otherwise lowercase | 2026-12-05 | F2862 |
 | US zip code extension digit count | 4 digits | US zip codes with optional 4-digit extension | 2026-12-05 | F2860 |
-| User identifiers per click conversion upload, maximum | 5 identifiers | Google Ads API (offline click conversion upload, ClickConversion user_identifiers) | 2026-12-18 | F3783 |
+| User identifiers per click conversion upload, maximum | Up to five identifiers | Google Ads API (offline click conversion upload, ClickConversion user_identifiers); the page words the limit as up to five identifiers | 2026-12-18 | F3783 |
 | User property name length, maximum | 24 characters | Google Analytics user properties | 2026-12-17 | F2863 |
 | User property value length, maximum | 36 characters | Google Analytics user properties | 2026-12-17 | F2864 |
 | User-scoped custom dimensions per property, maximum | 25 dimensions | Google Analytics 4 standard property | 2026-12-17 | F2865 |
@@ -3358,8 +3345,8 @@ Sources: F3334–F3443
 | Active non-manager account limit, spend under 10,000 USD | 50 accounts | Manager accounts whose highest monthly spend in last 12 months is under 10,000 USD | 2026-12-05 | F3460 |
 | Activity groups per ad group, maximum | 20,000 activity groups | Things to do ad groups | 2026-12-05 | F3461 |
 | Ad group auto-pause age, created more than this many months ago | 13 months | Ad groups with zero impressions in the past 13 months | 2026-12-05 | F3462 |
-| Ad group name length | 256 characters | Google Ads API (ad group). **Similar rows give different figures**; this figure: Google page `system-limits`; the AdGroup reference page gives a different figure in the next row, and the two pages may not count the same unit | 2026-12-18 | F3463, F3732 |
-| Ad group name length, AdGroup reference page | Fewer than 255 full-width characters | Google Ads API (ad group); UTF-8; must not be empty on creation. **Similar rows give different figures**; this figure: Google page `AdGroup` reference; see the 256 characters row from `system-limits` | 2026-12-18 | F3732 |
+| Ad group name length | 256 characters | Google Ads API (ad group). **Similar rows give different figures**; this figure: Google page `system-limits`; the AdGroup reference page gives a different figure in the next row, and the two pages may not count the same unit (the reference page counts full-width characters and gives no byte count) | 2026-12-18 | F3463, F3732 |
+| Ad group name length, AdGroup reference page | Fewer than 255 full-width characters | Google Ads API (ad group); UTF-8; must not be empty on creation. **Similar rows give different figures**; this figure: Google page `AdGroup` reference; see the 256 characters row from `system-limits` (F3463). A full-width character is the page's own unit; the page gives no byte count | 2026-12-18 | F3732, F3463 |
 | Ad group themes requests per second per account, maximum | 2 requests per second | KeywordPlanIdeaService.GenerateAdGroupThemes | 2026-12-17 | F3464 |
 | Ad groups per campaign, maximum | 100 ad groups | Local and App campaigns. **Similar rows give different figures**; this figure: Google page `6372658` | 2026-12-05 | F3465 |
 | Ad groups per campaign, maximum | 20,000 ad groups | Campaigns generally; Local and App limit is a separate row. **Similar rows give different figures**; this figure: Google page `1722093` | 2026-12-05 | F1976 |
