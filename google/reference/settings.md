@@ -41,8 +41,8 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Account | [Reporting, experiments and planners](#account-reporting-experiments-and-planners) | 3 |
 | Account | [Other](#account-other) | 8 |
 | Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 58 |
-| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 59 |
-| Campaign | [Campaign setup](#campaign-campaign-setup) | 51 |
+| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 64 |
+| Campaign | [Campaign setup](#campaign-campaign-setup) | 52 |
 | Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 24 |
 | Campaign | [Ads and assets](#campaign-ads-and-assets) | 16 |
 | Campaign | [App, lead and video campaigns](#campaign-app-lead-and-video-campaigns) | 12 |
@@ -57,12 +57,12 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 | Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 33 |
 | Ad group | [Keywords and matching](#ad-group-keywords-and-matching) | 9 |
 | Ad group | [Shopping and Performance Max](#ad-group-shopping-and-performance-max) | 8 |
-| Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 8 |
+| Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 9 |
 | Ad group | [Ads and assets](#ad-group-ads-and-assets) | 5 |
 | Ad group | [Campaign setup](#ad-group-campaign-setup) | 6 |
-| Ad group | [Audiences and data](#ad-group-audiences-and-data) | 4 |
+| Ad group | [Audiences and data](#ad-group-audiences-and-data) | 5 |
 | Ad group | [Other](#ad-group-other) | 2 |
-| Ad | [Ads and assets](#ad-ads-and-assets) | 47 |
+| Ad | [Ads and assets](#ad-ads-and-assets) | 52 |
 | Ad | [Creative formats](#ad-creative-formats) | 20 |
 | Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 11 |
 | Ad | [App, lead and video campaigns](#ad-app-lead-and-video-campaigns) | 5 |
@@ -380,6 +380,8 @@ Total: 925 rows.
 | Demographic exclusions | Campaign settings > More/Other settings | — | Not stated | Lets you exclude demographic groups from the campaign. | Not seen on screen | 2026-12-05 | F528 |
 | Demographic targeting | Audience section | — | Not stated | Changed by selecting the relevant demographic tab in the Demographics module and editing it. Variants named in the sources: Target frequency. | Not seen on screen | 2026-12-05 | F529, F530 |
 | Device targeting | Settings tab | Computers; Mobile phones; Tablets; TV screens | All eligible devices | Sets device targeting for display text, image or video ads in this campaign type. Variants named in the sources: Performance Max; Video; Display Network Only - All features. | Not seen on screen | 2026-12-05 | F531–F533 |
+| Device targeting (Video campaign) | Campaigns > Campaigns > Settings > Additional settings > Devices | Show on all eligible devices; Set specific targeting for devices | Show on all eligible devices | Controls which device types show your ads; advanced targeting by operating system, device model and wireless network provider is also available. | Not seen on screen | 2026-12-18 | F2075 |
+| Display and video keywords (Video campaign) | Campaigns > Campaigns > Video campaign > Content > Display/video keywords > plus icon | — | Not stated | Shows ads to viewers matching the keywords you enter; keyword ideas can come from a landing page, a related website, or descriptive words or phrases. | Not seen on screen | 2026-12-18 | F2073 |
 | Dynamic remarketing | Not stated | — | Not stated | Shows ads to past website or app visitors and includes products they viewed. Variants named in the sources: Display campaign option; Performance Max. | Not seen on screen | 2026-12-05 | F534, F535 |
 | Final URL expansion | Performance Max settings | On; Off | On | Turns Final URL expansion on or off at campaign level; it is recommended when text customization is on, and turning it off is marked not recommended. Variants named in the sources: Performance Max; Search; AI Max for Search; AI Max. | Not seen on screen | 2026-12-18 | F536–F567, F2040 |
 | Frequency cap basis (Video campaign) | Not stated | Impressions; Views; Impressions and views | Not stated | Sets whether the frequency cap counts impressions, views or both, over selected time intervals. | Not seen on screen | 2026-12-05 | F568, F569 |
@@ -409,6 +411,8 @@ Total: 925 rows.
 | Optimized targeting | Not stated | On | Not stated | Turning it on lets targeting widen when audience selections are too narrow; selections can still be removed or edited. Variants named in the sources: video campaigns. | Not seen on screen | 2026-12-05 | F637, F638 |
 | Page feeds for Dynamic Search Ads | Campaign > Settings > Dynamic Search Ads (under Additional settings) | — | Not stated | Chooses which uploaded page feeds the campaign uses; one or more feeds can be selected. | Not seen on screen | 2026-12-18 | F2027 |
 | Pay-per-lead locations | Campaigns menu > Settings | — | Not stated | Sets the locations a pay-per-lead campaign uses. | Not seen on screen | 2026-12-05 | F459 |
+| Placements (Video campaign) | Campaigns > Content > Placements > pencil icon | Websites; YouTube channels; YouTube videos | Not stated | Shows ads only on the selected placements; apps and app categories are not supported, and a minimum of 10 YouTube channels or videos is needed to save the campaign. | Not seen on screen | 2026-12-18 | F2071 |
+| Radius targeting (Video campaign) | Campaigns > Locations > pencil icon | — | Not stated | Shows ads within a set distance of a specific point given as a place name, address or coordinates. | Not seen on screen | 2026-12-18 | F2074 |
 | Regional targeting by Advanced search | Not stated | Enter another location; Advanced search | Not stated | To target a country's regions, enter all of the regions for that country under Advanced search. | Not seen on screen | 2026-12-05 | F639 |
 | Set specific targeting for devices (Gmail) | Settings > Devices | — | Not stated | Lets you set device targeting to exclude Gmail apps. | Not seen on screen | 2026-12-05 | F640 |
 | Site exclusions | Account or campaign settings | — | Not stated | Lets you exclude sites from where ads can show. | Not seen on screen | 2026-12-05 | F363 |
@@ -418,6 +422,7 @@ Total: 925 rows.
 | Targeting settings (pay-per-lead) | Campaign settings | — | Not stated | Can be edited at any time in campaign settings. | Not seen on screen | 2026-12-05 | F644 |
 | Targeting signals (Display) | Display campaign setup > Targeting > Add targeting | Audience segments; Keywords | Not stated | Adds optional criteria that guide where ads are served alongside optimized targeting. | Not seen on screen | 2026-12-18 | F2060 |
 | Targeting source (Dynamic Search Ads) | Campaign > Settings > Dynamic Search Ads (under Additional settings) | Use URLs from my page feed only; Use URLs from both Google's index of my website and my page feed | Not stated | Limits dynamic ad targets to URLs in your page feed, or also includes URLs from Google's index of your website. | Not seen on screen | 2026-12-18 | F2026 |
+| Topics (Video campaign) | Campaigns > Campaigns > Video campaign > Content > Topics > pencil icon | — | Not stated | Shows ads only alongside the selected topics; content targeting usually limits the campaign's ability to reach viewers who are likely to convert. | Not seen on screen | 2026-12-18 | F2072 |
 | Video partners on the Display Network | Networks section of campaign settings | — | Included | Decides whether Google video partners show Video campaign ads; most Video campaigns include them by default. Variants named in the sources: Video. | Not seen on screen | 2026-12-05 | F645–F648 |
 | YouTube TV inventory in YouTube Select lineups | Not stated | — | Included | YouTube TV inventory is included by default in YouTube Select run-of-lineups and content lineups at no extra charge. | Not seen on screen | 2026-12-05 | F649 |
 
@@ -470,6 +475,7 @@ Total: 925 rows.
 | Reservation campaign start and end times | Not stated | — | 12 AM on the start date; 11:59 PM on the end date | Sets when a reservation campaign starts and ends; by default it starts at 12 AM on the start date and ends at 11:59 PM on the end date. | Not seen on screen | 2026-12-05 | F722 |
 | Smart campaign landing page | Not stated | Linked Business Profile; Website | Not stated | Chooses whether a Smart campaign sends users to the linked Business Profile or to your website; pick a page matching your ad text. | Not seen on screen | 2026-12-05 | F723, F724 |
 | Smart campaign pause (Paused dropdown) | Campaign dashboard > Paused dropdown | Forever, or until I resume; Temporarily | Not stated | Pauses the Smart campaign until you resume it, or schedules a pause that resumes automatically after a chosen period. | Not seen on screen | 2026-12-05 | F725–F727 |
+| Target frequency range (Video) | General settings > Target frequency drop-down | Weekly; Monthly | Not stated | Sets how many times the same people see your ads; the supported target ranges are 2-7 for weekly and 4-12 for monthly. | Not seen on screen | 2026-12-18 | F2064 |
 | Target language | Campaign settings | — | Not stated | Sets the languages the ads target; advisers suggest selecting all languages so website visitors can be reached. Variants named in the sources: localization. | Not seen on screen | 2026-12-05 | F728–F730 |
 | Traffic destination (commerce media) | Not stated | Partner's website | Not stated | Choose Partner's website to create a commerce media campaign; the option appears only when the account is linked to a commerce partner. | Not seen on screen | 2026-12-05 | F731–F733 |
 | Traffic destination (Sales objective) | Not stated | your own website; a partner's website | Not stated | For a Sales objective, chooses whether traffic goes to your own website or a partner's website. | Not seen on screen | 2026-12-05 | F734 |
@@ -711,6 +717,7 @@ Total: 925 rows.
 | Bid strategy (Google-optimized bids, Dynamic ad group) | Not stated | Target CPA | Not stated | For Google-optimized bids, choose an automated bid strategy; Google recommends Target CPA. | Not seen on screen | 2026-12-05 | F1100 |
 | Default max CPC or CPC% | Default max CPC or CPC% column | — | Not stated | Edits the ad group's default max CPC or CPC% bid. | Not seen on screen | 2026-12-05 | F1101 |
 | Hotel group Max. CPC | Not stated | Excluded | Not stated | Setting Max. CPC to 0 causes an error in a hotel group report; use Excluded instead. | Not seen on screen | 2026-12-05 | F1102 |
+| Target CPM bid (Video reach) | Ad group step > bid | — | Not stated | Sets the price you pay per thousand impressions; the in-built bid suggestion helps you bid enough to meet the frequency goal. | Not seen on screen | 2026-12-18 | F2065 |
 | Target impression share location | Not stated | Absolute top of page; Top of page; Anywhere on the page | Not stated | Chooses where on the page the target impression share goal aims for. | Not seen on screen | 2026-12-05 | F1103 |
 | Target return on ad spend checkbox (Maximize conversion value) | Not stated | On | Not stated | Optional target return on ad spend checkbox; leave it unticked for Maximize conversion value. | Not seen on screen | 2026-12-05 | F1104 |
 
@@ -741,6 +748,7 @@ Total: 925 rows.
 |---|---|---|---|---|---|---|---|
 | Additional demographics | Not stated | Household income; Parental status | Not stated | Adds household income and parental status to audience selections; age and gender are shown by default. | Not seen on screen | 2026-12-05 | F1130 |
 | Audience option | Not stated | Smart default; Observation; Targeting | Not stated | Smart default picks how to use an audience based on the network targeted, Observation collects data without limiting viewers, and Targeting limits ads to the chosen audiences. | Not seen on screen | 2026-12-05 | F1131–F1133 |
+| Audience segments (Video campaign) | Audiences > Audience segments module > Edit audience segments > Ad group > Browse | Who they are (Detailed demographics); What their interests and habits are (Affinity); What they are actively researching or planning (In-market and life events); How they have interacted with your business (Your data and similar segments) | Not stated | Narrows the ad group to viewers in the checked segments. | Not seen on screen | 2026-12-18 | F2076 |
 | Customer Match targeting and observation | Not stated | Targeting; Observation; Exclusions | Not stated | Policy-compliant advertisers can use Observation and Exclusions; accounts meeting the 90-day history and spend conditions can also use Targeting and bid adjustments. | Not seen on screen | 2026-12-05 | F1134, F1135 |
 | Lookalike reach | Not stated | Narrow; Balanced; Broad | Not stated | Sets how wide the Lookalike segment reaches. | Not seen on screen | 2026-12-05 | F1136 |
 
@@ -759,6 +767,7 @@ Total: 925 rows.
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
 | Ad status (pause or enable) | Ads list menu | Pause; Enable | Not stated | Pauses or resumes an individual ad from the Ads list. | Not seen on screen | 2026-12-05 | F1145 |
+| Ad URL options (video ad) | Video ad creation > Ad URL options (advanced) | Tracking template; Final URL suffix; Custom parameters | Not stated | Adds tracking data to the final URL of the video ad. | Not seen on screen | 2026-12-18 | F2070 |
 | Asset generation panel (regenerate pre-filled assets) | Not stated | Generate assets | Not stated | Regenerates pre-filled assets after the information is changed, which also clears the chat content. | Not seen on screen | 2026-12-05 | F1146 |
 | Asset group and ad rows (Associations view filter) | Associations view > filter settings | — | Filtered out | Asset group and ad rows must be enabled in the filter settings to show in Associations view. | Not seen on screen | 2026-12-05 | F1147 |
 | Asset level (account or campaign) | Not stated | Campaign level | Not stated | Sets whether a new asset is added at account or campaign level; Google recommends one of them for best results. | Not seen on screen | 2026-12-05 | F1148 |
@@ -775,6 +784,7 @@ Total: 925 rows.
 | Call to action | Not stated | Automated by default; Chosen from a list; Sign up; Subscribe | Automated | Sets the call-to-action button; one is required, and it is automated by default or picked from a list that matches the goal. | Not seen on screen | 2026-12-05 | F1160–F1162 |
 | Call to action | Not stated | Automated by default; Selected from a list | Automated | Each ad needs one call to action, either automated or chosen from a list. | Not seen on screen | 2026-12-05 | F1163 |
 | Call-to-action button type (location assets) | Not stated | Phone calls; Directions; Lead form submissions; Appointments | Not stated | Chooses the call-to-action button shown on ads, depending on business and campaign settings. | Not seen on screen | 2026-12-05 | F1164 |
+| Companion banner (video ad) | Video ad creation | Auto-generated from channel videos; Manual upload | Not stated | Sets the image shown beside the video; companion banners appear on computers only. | Not seen on screen | 2026-12-18 | F2069 |
 | Countdown time zone | Not stated | Ad viewer's time zone; Account time zone | Not stated | Counts down to the end time in each viewer's time zone or in the Google Ads account's time zone. | Not seen on screen | 2026-12-05 | F1165, F1166 |
 | Create a new video asset during Performance Max setup | Performance Max campaign setup | Need a new video | Not stated | Lets you create a video asset during Performance Max campaign setup. | Not seen on screen | 2026-12-05 | F1167 |
 | Dealership locator (lead form qualifying question) | Qualifying questions | — | Not stated | Adds a dealership locator by selecting the preferred dealership qualifying question. | Not seen on screen | 2026-12-05 | F1168 |
@@ -782,6 +792,7 @@ Total: 925 rows.
 | Default text | Not stated | — | Not stated | The default word is used when no ad group keyword can replace the insertion code or the keyword is too long to fit. Variants named in the sources: keyword insertion; location insertion. | Not seen on screen | 2026-12-05 | F1171–F1174 |
 | Descriptions (responsive search ad) | Campaigns > Ads > plus button > Responsive search ad | — | Not stated | Provides the descriptions that Google Ads combines into ads; enter a minimum of 2 descriptions and up to 4. | Not seen on screen | 2026-12-18 | F2029 |
 | Display path (responsive search ad) | Responsive search ad setup > Final URL and display path | — | Only the domain | Adds path text after the domain in the display URL; the path fields support up to 15 each, and paths are not guaranteed to show. | Not seen on screen | 2026-12-18 | F2031, F2032 |
+| Display URL (video ad) | Video ad creation | — | Not stated | Shows a website address in the ad; it can be up to 255 characters. | Not seen on screen | 2026-12-18 | F2066 |
 | Dynamic ad options (promotion text) | More options | — | Not stated | When Dynamic ad options is checked, promotion text can be entered for the ad. | Not seen on screen | 2026-12-05 | F1175 |
 | Dynamic sitelinks | Not stated | Enabled | Not stated | Keeping it enabled gives Google more chances to show assets with your ads. | Not seen on screen | 2026-12-05 | F1176 |
 | Dynamic text type (Ad customizer) | Not stated | IF function; Countdown | Not stated | Typing a brace opens dynamic text types; IF inserts specific text when a device or audience condition is met. | Not seen on screen | 2026-12-05 | F1177–F1180 |
@@ -793,12 +804,14 @@ Total: 925 rows.
 | Keyword insertion | Not stated | Manual method | Not stated | Can correct misspelled keywords or show default text; in the manual method, insert {keyword:default text} where the keyword should appear. | Not seen on screen | 2026-12-05 | F1184–F1186 |
 | Landing page preview | Final URL card | On; Off | On | Shows a landing page preview for new campaigns; turn it off by unchecking the box in the Final URL card. Variants named in the sources: Demand Gen video creative optimizations. | Not seen on screen | 2026-12-05 | F1187–F1189 |
 | Location assets | Campaigns > Assets | — | Not stated | Turns on location assets by linking a verified Business Profile or selecting specific chain locations. Variants named in the sources: Performance Max with Vehicle Feeds. | Not seen on screen | 2026-12-05 | F1190–F1193 |
+| Long headline (video ad) | Video ad creation | — | Not stated | Promotes your product or service; required for multi-format ads, up to 90 characters. | Not seen on screen | 2026-12-18 | F2067 |
 | Messages | Not stated | On | On | Lets prospective customers start text or email conversations through the ad. | Not seen on screen | 2026-12-05 | F1194 |
 | Pin (responsive search ad) | Pin icon to the right of a headline or description | Headline position 1; Headline position 2; Headline position 3; Description position 1; Description position 2 | Headlines and descriptions can appear in any order | Pinning a headline or description makes it show only in the chosen position. | Not seen on screen | 2026-12-18 | F2030 |
 | Promotion type | Not stated | monetary discount; percent discount; up to monetary discount; up to percent discount | Not stated | Chooses the kind of discount a promotion shows. | Not seen on screen | 2026-12-05 | F1195 |
 | Recommended assets (responsive display ad) | Create responsive display ads | Images; Logos; Headlines; Descriptions; Video | Not stated | To improve effectiveness Google suggests uploading 5 or more images, 2 or more logos, 5 headlines and 5 descriptions, and optionally a video. | Not seen on screen | 2026-12-18 | F2061 |
 | Remove automated asset | Assets > Edit dropdown | Remove | Not stated | Removes an automated asset through the Edit dropdown beside its name. | Not seen on screen | 2026-12-05 | F1196 |
 | Reported calls | Not stated | On | Not stated | Reported calls are turned on per ad, not for the whole business. | Not seen on screen | 2026-12-05 | F1197 |
+| Short call-to-action headline (video ad) | Video ad creation | — | Not stated | An optional headline that accompanies the call-to-action, up to 15 characters. | Not seen on screen | 2026-12-18 | F2068 |
 | Store ratings | Not stated | On; Off | On | Can be turned off for ads using the steps on the page; once a store has a rating, it shows by default. | Not seen on screen | 2026-12-05 | F1198, F1199 |
 | Text, image and video assets (asset group) | Build your asset group | — | Not stated | Holds up to 15 images, 5 logos, 5 videos, 15 headlines of up to 30 characters, 5 long headlines of up to 90 characters, one short description of up to 60 characters and up to 4 long descriptions of up to 90 characters. | Not seen on screen | 2026-12-18 | F2048 |
 | Use forwarding number (call asset) | Not stated | Yes; No | No | Chooses whether a call asset uses a forwarding number. | Not seen on screen | 2026-12-05 | F1200 |
