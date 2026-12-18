@@ -1,6 +1,6 @@
 # TikTok Ads limits and rules reference
 
-Verified on: 2026-12-05 to 2026-12-17 · Tags: see [README](../README.md#evidence-tags)
+Verified on: 2026-12-05 to 2026-12-18 · Tags: see [README](../README.md#evidence-tags)
 
 The numbers TikTok sets, in one place: minimums, maximums, thresholds, file and text specs, time windows, account limits and policy limits, one row each. Use this page to look a figure up, and the numbered modules to understand what it does.
 
@@ -1513,7 +1513,7 @@ Sources: F71, F295, F575, F705–F1106
 | Event match rate target | 100% | Catalog event matching; advertiser aims toward this rate | 2026-12-05 | F1187 |
 | Events appear in Events Manager after DataHash setup | 1 to 2 hours | DataHash TikTok Events API setup | 2026-12-05 | F1188 |
 | Events Manager recent event status window | 7 days | App data events status in Events Manager | 2026-12-05 | F1189, F1190 |
-| Events per Events API 1.0 app batch request, maximum | 1,000 events | Legacy Events API 1.0 /app/batch/ endpoint | 2026-12-17 | F1191 |
+| Events per Events API 1.0 app batch request, maximum | 1,000 events | Legacy Events API 1.0 /app/batch/ endpoint; the page also words the batch length as greater than 1 and smaller than 1000, so it gives both | 2026-12-18 | F1191, F1955 |
 | Events per Events API 2.0 request, maximum | 1,000 events | Events API 2.0 requests for web, app, offline and CRM events; whole request rejected above this | 2026-12-17 | F1192–F1196 |
 | Events per Hightouch offline API call, default and maximum | 100 events per API call | Hightouch offline event syncs; default batch and maximum both 100 | 2026-12-05 | F1197, F1198 |
 | Events per Hightouch web event sync API call, maximum | 1,000 events per API call | Hightouch web event syncs; default is one event per call | 2026-12-05 | F1199 |
