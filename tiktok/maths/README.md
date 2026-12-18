@@ -1,6 +1,6 @@
 # The maths behind TikTok advertising
 
-Statistics for TikTok's testing tools, written for a reader who starts with no maths beyond school arithmetic, and checked by a script that the repository's checks re-run. Index last updated: 2026-12-17.
+Statistics for TikTok's testing tools, written for a reader who starts with no maths beyond school arithmetic, and checked by a script that the repository's checks re-run. Index last updated: 2026-12-18.
 
 These pages sit beside the modules, not in the reading order. A module says what a setting does; a maths page asks how to write it as a formula and what follows. The same layout and checks as [Meta's maths pages](../../meta/maths/README.md) apply.
 
@@ -12,6 +12,7 @@ These pages sit beside the modules, not in the reading order. A module says what
 | T-13 | [Retrieval and ranking in ByteDance research](ranking-stack.md) | What 15 ByteDance papers report about retrieving and ranking ads and recommendations, each tagged with the system the paper names (Douyin, Douyin Ads, Douyin Search and others; one TikTok-platform bidding paper); no paper is presented as TikTok's ad ranking |
 | T-06 | [Auction ranking, price, pacing and budget allocation](auction-pacing.md) | What TikTok states about the auction's inputs (bid, quality, context), the billing events, standard and accelerated delivery, daily, lifetime and dynamic daily budgets, the 125% day cap and weekly cap, the partial-day rule, CBO and a spent budget; textbook ranking and pacing theory kept apart, with script-checked examples; states that no formula or price rule was found |
 | T-07 | [Statistics of the learning phase](learning-phase-stats.md) | What a count of 10, 20, 25, 40 and 50 results buys statistically (relative spread, intervals for a count, a rate and a cost per result), how a budget and a window become an expected count, why an edit restarts the count; sets out which TikTok page states which threshold, finds the 40 on the LIVE shopping page and states that no page names a Learning Limited status |
+| T-08 | [Maths of each bid strategy](bid-strategies.md) | What each TikTok bid strategy aims for, what limits it and what it trades away, written as textbook optimisation problems and run on eight toy auctions; settles the strategy names by page and date, finds Bid Cap defined in the glossary (November 2025) and absent from the August and September 2026 strategy pages and from the developer `bid_type` values; gathers the minimum-ROAS rule, the bid-change figures and TikTok's bid-protection examples; states that no formula was found |
 
 A page is linked here only when it exists.
 

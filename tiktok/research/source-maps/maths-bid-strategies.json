@@ -1,0 +1,662 @@
+{
+ "F1": {
+  "fid": "m05-20261215-23",
+  "url": "https://arxiv.org/abs/2302.08530",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F2": {
+  "fid": "m05-20261215-24",
+  "url": "https://arxiv.org/abs/2011.10124",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F3": {
+  "fid": "m05-20261215-25",
+  "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F4": {
+  "fid": "m05-20261215-26",
+  "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F5": {
+  "fid": "m05-20261215-27",
+  "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F6": {
+  "fid": "m05-20261215-31",
+  "url": "https://doi.org/10.1007/978-3-030-35389-6_2",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F7": {
+  "fid": "m05-20261215-32",
+  "url": "https://doi.org/10.1007/978-3-030-35389-6_2",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F8": {
+  "fid": "g03-20261217-25",
+  "url": "https://arxiv.org/abs/2011.10124",
+  "tier": "T",
+  "src": "reference"
+ },
+ "F9": {
+  "fid": "official-9e4dfe-1b6d74",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F10": {
+  "fid": "official-9e4dfe-dded22",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F11": {
+  "fid": "t08-20261218-003",
+  "url": "https://ads.tiktok.com/resources/help/article/new-app-promotion-advertising-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F12": {
+  "fid": "t08-20261218-001",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F13": {
+  "fid": "t08-20261218-007",
+  "url": "https://ads.tiktok.com/resources/help/article/about-enabling-maximum-delivery-for-search-campaigns-in-tiktok-ads-manager?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F14": {
+  "fid": "t08-20261218-004",
+  "url": "https://business-api.tiktok.com/portal/docs/enumerations-appendix/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F15": {
+  "fid": "official-abdbf6-078567",
+  "url": "https://ads.tiktok.com/resources/help/article/available-value-based-optimization-bidding-strategies-compared?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F16": {
+  "fid": "official-125d14-cbf2c3",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F17": {
+  "fid": "official-f49fb3-ca857d",
+  "url": "https://ads.tiktok.com/resources/help/article/temporay_slug?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F18": {
+  "fid": "official-1b4ef7-6e7362",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-interface?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F19": {
+  "fid": "official-9491c3-3dfbc0",
+  "url": "https://ads.tiktok.com/resources/help/article/value-based-optimization-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F20": {
+  "fid": "official-9e4dfe-aa9af6",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F21": {
+  "fid": "official-9e4dfe-eae543",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F22": {
+  "fid": "official-1b4ef7-0850eb",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-interface?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F23": {
+  "fid": "official-125d14-34d696",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F24": {
+  "fid": "t06-20261217-14",
+  "url": "https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies",
+  "tier": "M",
+  "src": "official"
+ },
+ "F25": {
+  "fid": "official-faf5d4-ad7b2d",
+  "url": "https://ads.tiktok.com/resources/help/article/about-stabilized-cpa-delivery?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F26": {
+  "fid": "t08-20261218-008",
+  "url": "https://ads.tiktok.com/resources/help/article/about-stabilized-cpa-delivery?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F27": {
+  "fid": "official-faf5d4-b7c4c6",
+  "url": "https://ads.tiktok.com/resources/help/article/about-stabilized-cpa-delivery?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F28": {
+  "fid": "official-125d14-22fd3e",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F29": {
+  "fid": "official-b53f9d-a0f04d",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-and-bidding-faq?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F30": {
+  "fid": "official-abdbf6-7956fd",
+  "url": "https://ads.tiktok.com/resources/help/article/available-value-based-optimization-bidding-strategies-compared?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F31": {
+  "fid": "official-f669af-93f1f3",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bidding-strategies-for-value-based-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F32": {
+  "fid": "official-abdbf6-67fbb2",
+  "url": "https://ads.tiktok.com/resources/help/article/available-value-based-optimization-bidding-strategies-compared?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F33": {
+  "fid": "official-f669af-b680c2",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bidding-strategies-for-value-based-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F34": {
+  "fid": "official-a396f9-600efe",
+  "url": "https://ads.tiktok.com/business/en/blog/tiktok-works-does-attention-on-tiktok-translate-to-business-impact",
+  "tier": "M",
+  "src": "official"
+ },
+ "F35": {
+  "fid": "official-f669af-1fd737",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bidding-strategies-for-value-based-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F36": {
+  "fid": "official-abdbf6-dc0307",
+  "url": "https://ads.tiktok.com/resources/help/article/available-value-based-optimization-bidding-strategies-compared?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F37": {
+  "fid": "official-a396f9-b06fe4",
+  "url": "https://ads.tiktok.com/business/en/blog/tiktok-works-does-attention-on-tiktok-translate-to-business-impact",
+  "tier": "M",
+  "src": "official"
+ },
+ "F38": {
+  "fid": "official-125d14-95a9ab",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F39": {
+  "fid": "t08-20261218-002",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F40": {
+  "fid": "t08-20261218-016",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-hybrid-bidding-for-performance-auction?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F41": {
+  "fid": "official-b9292f-0ffa31",
+  "url": "https://ads.tiktok.com/resources/help/article/campaign-budget-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F42": {
+  "fid": "official-99b292-58189d",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-duplicate-campaigns-into-smart-plus?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F43": {
+  "fid": "official-e65f62-a97c06",
+  "url": "https://ads.tiktok.com/resources/help/article/about-high-cpa?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F44": {
+  "fid": "official-63e953-cd9135",
+  "url": "https://ads.tiktok.com/resources/help/article/about-google-analytics-optimization-for-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F45": {
+  "fid": "t08-20261218-013",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F46": {
+  "fid": "t13-20261217-109",
+  "url": "https://arxiv.org/html/2603.07721",
+  "tier": "E",
+  "src": "engineering"
+ },
+ "F47": {
+  "fid": "t08-20261218-006",
+  "url": "https://business-api.tiktok.com/portal/docs/create-an-ad-group-reference/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F48": {
+  "fid": "official-115a35-25a071",
+  "url": "https://ads.tiktok.com/resources/help/article/new-app-promotion-advertising-objective?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F49": {
+  "fid": "t02-20261217-223",
+  "url": "https://business-api.tiktok.com/portal/docs/enumerations-appendix/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F50": {
+  "fid": "t02-20261217-156",
+  "url": "https://business-api.tiktok.com/portal/docs/create-an-ad-group-reference/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F51": {
+  "fid": "t06-20261217-01",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F52": {
+  "fid": "t06-20261217-05",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-methods?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F53": {
+  "fid": "official-9698a1-a29adb",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-achieve-cpa-stability-while-scaling-spending-on-tiktok?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F54": {
+  "fid": "t07-20261218-007",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-bidding-strategies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F55": {
+  "fid": "official-faf5d4-beb446",
+  "url": "https://ads.tiktok.com/resources/help/article/about-stabilized-cpa-delivery?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F56": {
+  "fid": "official-faf5d4-60bbe4",
+  "url": "https://ads.tiktok.com/resources/help/article/about-stabilized-cpa-delivery?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F57": {
+  "fid": "official-125d14-335a0c",
+  "url": "https://ads.tiktok.com/resources/help/article/bidding-strategies?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F58": {
+  "fid": "t06-20261217-04",
+  "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F59": {
+  "fid": "official-1afe34-2dc528",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F60": {
+  "fid": "t06-20261217-11",
+  "url": "https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies",
+  "tier": "M",
+  "src": "official"
+ },
+ "F61": {
+  "fid": "t06-20261217-10",
+  "url": "https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies",
+  "tier": "M",
+  "src": "official"
+ },
+ "F62": {
+  "fid": "official-f49fb3-080891",
+  "url": "https://ads.tiktok.com/resources/help/article/temporay_slug?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F63": {
+  "fid": "t08-20261218-009",
+  "url": "https://ads.tiktok.com/resources/help/article/available-value-based-optimization-bidding-strategies-compared?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F64": {
+  "fid": "official-bdfdd1-a7ef85",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-promote-a-website-using-value-based-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F65": {
+  "fid": "t08-20261218-005",
+  "url": "https://business-api.tiktok.com/portal/docs/enumerations-appendix/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F66": {
+  "fid": "t02-20261217-157",
+  "url": "https://business-api.tiktok.com/portal/docs/create-an-ad-group-reference/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F67": {
+  "fid": "t02-20261217-158",
+  "url": "https://business-api.tiktok.com/portal/docs/create-an-ad-group-reference/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F68": {
+  "fid": "t02-20261217-165",
+  "url": "https://business-api.tiktok.com/portal/docs/create-an-ad-group-reference/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F69": {
+  "fid": "official-f669af-e48e00",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bidding-strategies-for-value-based-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F70": {
+  "fid": "official-f669af-b88a1a",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bidding-strategies-for-value-based-optimization-for-app?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F71": {
+  "fid": "official-f1a839-1fe711",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F72": {
+  "fid": "t08-20261218-010",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F73": {
+  "fid": "t08-20261218-012",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-gross-revenue-optimization-for-tiktok-shop-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F74": {
+  "fid": "t08-20261218-011",
+  "url": "https://ads.tiktok.com/business/en/blog/tiktok-works-does-attention-on-tiktok-translate-to-business-impact",
+  "tier": "M",
+  "src": "official"
+ },
+ "F75": {
+  "fid": "official-a396f9-653b53",
+  "url": "https://ads.tiktok.com/business/en/blog/tiktok-works-does-attention-on-tiktok-translate-to-business-impact",
+  "tier": "M",
+  "src": "official"
+ },
+ "F76": {
+  "fid": "official-f1a839-657d9a",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F77": {
+  "fid": "official-f1a839-05d34a",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F78": {
+  "fid": "official-1b58f0-827577",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F79": {
+  "fid": "official-1b58f0-8d5edd",
+  "url": "https://ads.tiktok.com/resources/help/article/available-bid-strategies-for-app-event-optimization?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F80": {
+  "fid": "official-52f41d-5612ff",
+  "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-web-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F81": {
+  "fid": "official-f1a839-5ecc8e",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-value-based-optimization-for-web?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F82": {
+  "fid": "official-b06f7f-b9336c",
+  "url": "https://ads.tiktok.com/resources/help/article/budget-best-practices?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F83": {
+  "fid": "official-a396f9-62adc8",
+  "url": "https://ads.tiktok.com/business/en/blog/tiktok-works-does-attention-on-tiktok-translate-to-business-impact",
+  "tier": "M",
+  "src": "official"
+ },
+ "F84": {
+  "fid": "t06-20261217-12",
+  "url": "https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies",
+  "tier": "M",
+  "src": "official"
+ },
+ "F85": {
+  "fid": "t06-20261217-13",
+  "url": "https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies",
+  "tier": "M",
+  "src": "official"
+ },
+ "F86": {
+  "fid": "t08-20261218-015",
+  "url": "https://ads.tiktok.com/resources/help/article/avoid-suspicious-behaviors-auctions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F87": {
+  "fid": "official-67878b-d9e443",
+  "url": "https://ads.tiktok.com/resources/help/article/avoid-suspicious-behaviors-auctions?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F88": {
+  "fid": "official-479687-f2b97e",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-minis?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F89": {
+  "fid": "official-936f6d-5e5645",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-sales?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F90": {
+  "fid": "official-8a64a3-8d4fd7",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-hybrid-bidding-for-performance-auction?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F91": {
+  "fid": "official-8a64a3-89b540",
+  "url": "https://ads.tiktok.com/resources/help/article/tips-for-hybrid-bidding-for-performance-auction?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F92": {
+  "fid": "t02-20261217-309",
+  "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F93": {
+  "fid": "t02-20261217-310",
+  "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F94": {
+  "fid": "t02-20261217-311",
+  "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F95": {
+  "fid": "official-008a7c-a2713c",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F96": {
+  "fid": "t02-20261217-296",
+  "url": "https://business-api.tiktok.com/portal/docs/create-product-gmv-max-campaigns/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F97": {
+  "fid": "t02-20261217-299",
+  "url": "https://business-api.tiktok.com/portal/docs/create-live-gmv-max-campaigns/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F98": {
+  "fid": "t02-20261217-302",
+  "url": "https://business-api.tiktok.com/portal/docs/create-live-gmv-max-campaigns/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F99": {
+  "fid": "official-54ba95-bb1b89",
+  "url": "https://ads.tiktok.com/resources/help/article/how-to-create-a-live-gmv-max-campaign-in-seller-center?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F100": {
+  "fid": "t02-20261217-155",
+  "url": "https://business-api.tiktok.com/portal/docs/create-an-ad-group-reference/v1.3",
+  "tier": "M",
+  "src": "official"
+ },
+ "F101": {
+  "fid": "official-936f6d-cfef2f",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-sales?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F102": {
+  "fid": "official-d7900b-237ac4",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F103": {
+  "fid": "official-479687-2ec050",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-minis?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F104": {
+  "fid": "official-8de63b-416fbc",
+  "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F105": {
+  "fid": "official-d7900b-80d099",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F106": {
+  "fid": "t08-20261218-018",
+  "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F107": {
+  "fid": "official-8de63b-005716",
+  "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F108": {
+  "fid": "t08-20261218-019",
+  "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F109": {
+  "fid": "official-8de63b-311b25",
+  "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F110": {
+  "fid": "t08-20261218-017",
+  "url": "https://ads.tiktok.com/resources/help/article/copy-a-campaign?lang=en",
+  "tier": "M",
+  "src": "official"
+ }
+}

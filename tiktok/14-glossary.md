@@ -196,7 +196,7 @@ Used in: [01 — How delivery works](01-system-model.md), [04 — Bidding and bu
 
 <a id="bid-cap"></a>
 ### Bid Cap
-A bid strategy where you set the highest cost per result you will bid, which limits what the system can spend per result. [M] *(from [21](21-traffic-engagement.md))*
+A bid strategy where you set the highest cost per result you will bid, which limits what the system can spend per result (glossary entry of November 2025; the 2026 strategy pages read do not name it, and no page says it was removed). [M] *(from [21](21-traffic-engagement.md))*
 Used in: [21 — Traffic and engagement](21-traffic-engagement.md)
 
 <a id="bid-protection"></a>
@@ -884,7 +884,7 @@ Used in: [05 — Audiences](05-audiences.md)
 
 <a id="lowest-cost"></a>
 ### Lowest Cost
-A strategy with no target number that spends the budget to get as many results as possible; also labelled Maximum Delivery, Maximum Results or Highest Volume on different pages. [M] *(from [04](04-bidding-budget.md))*
+A strategy with no target number that spends the budget to get as many results as possible. Maximum Results and Maximum Delivery read as one no-bid setting under a newer and an older name [I]; Highest Volume appears on pages without a definition and no page read says it is the same [M]. *(from [04](04-bidding-budget.md))*
 Used in: [04 — Bidding and budget](04-bidding-budget.md)
 
 ## M

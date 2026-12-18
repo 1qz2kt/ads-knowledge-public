@@ -1,6 +1,6 @@
 # 04 — Bidding and budget
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; dynamic daily budget, CBO and pace setting added, T-06; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (bid strategy names, Bid Cap, minimum-ROAS rule, Catalog Sales note and bid-change figures, T-08; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; dynamic daily budget, CBO and pace setting added, T-06; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** Module 01 explains how an ad wins an auction and gets delivered; this module covers the two numbers you control in that auction, the bid and the budget. It comes after campaign structure (module 03) and before the commerce, measurement and diagnostic modules that depend on those settings.
 **Read first:** [01 — How delivery works](01-system-model.md), [03 — Campaign structure](03-campaign-structure.md)
@@ -56,8 +56,8 @@ Terms used in the table: **CPA** (cost per acquisition) is spend divided by the 
 
 | Strategy (name on the help page) | The number you enter | What the platform is told to prioritize | Where the pages mention it |
 |---|---|---|---|
-| [**Lowest Cost**](14-glossary.md#lowest-cost) (also called Maximum Delivery, Maximum Results or Highest Volume on different pages) | none | Spend the budget and get as many results as possible [M] | Conversion campaigns where spending the full daily budget matters most [M] |
-| [**Cost Cap**](14-glossary.md#cost-cap) (also called Target Cost per Result in campaign budget optimization) | a maximum CPA | Keep cost per result at or under the number you entered [M] | Conversion campaigns where daily cost per result matters most; brand objectives (reach and video view) with the suggested bid; search campaigns; catalog listing ads [M] |
+| [**Lowest Cost**](14-glossary.md#lowest-cost) (by our reading Maximum Results and Maximum Delivery are one no-bid setting under a newer and an older name [I]; Lowest Cost and Highest Volume appear on pages without a definition [M]) | none | Spend the budget and get as many results as possible [M] | Conversion campaigns where spending the full daily budget matters most [M] |
+| [**Cost Cap**](14-glossary.md#cost-cap) (Target Cost per Result is the name on pages dated August and September 2026, for ad group and campaign budget optimization alike, and Cost Cap the name on older pages and the developer field; by our reading one setting under a newer and an older name [I]) | a maximum CPA | Keep cost per result at or under the number you entered [M] | Conversion campaigns where daily cost per result matters most; brand objectives (reach and video view) with the suggested bid; search campaigns; catalog listing ads [M] |
 | Highest Value (Highest Gross Revenue on Shop pages) | none | Fully spend the budget while bidding for the highest purchase value [M] | Web and app VBO; default when no minimum ROAS is entered [M] |
 | [**Minimum ROAS**](14-glossary.md#minimum-roas) (Target ROAS in app VBO) | a ROAS you want to achieve | Aim to stay above the ROAS you set; not guaranteed [M] | Web VBO; app VBO, where you also pick Day 0 or Day 7 ROAS [M] |
 
@@ -68,6 +68,7 @@ How the strategies differ in the facts:
 - Web and app VBO offer Highest Value or a ROAS target. Highest Value is what you get by default when you leave the minimum ROAS box empty. [M]
 - Search campaigns offer Cost Cap or Maximum Delivery at ad group level. Keyword bidding exists only with Cost Cap and can be switched on for traffic objectives. [M]
 - Catalog listing ads: under Bid strategy you enter your cost cap, which the page equates with your maximum CPA. [M]
+- Bid Cap: defined in the glossary (November 2025) and used for the Click goal of app install campaigns (July 2025); the 2026 strategy pages read do not name it and it is not a developer `bid_type` value; no page says it was removed and Ads Manager was not read; see the statement at the end of section 2.2. [M]
 - For app campaigns using attribution source optimization (section 2.9), the supported optimization goals are Install, In-app Event or VBO, and the supported strategies are Cost Cap, Max Delivery, Highest Value or target ROAS. [M]
 - For Shop product ads with Highest Gross Revenue bidding, the help page gives a starting budget of 50 dollars or 20 times the expected cost per purchase, and says to raise the budget by 30% at most once per day while watching ROAS. The page does not say which of the two starting figures applies when they differ. [M]
 
@@ -84,7 +85,7 @@ One brand case published by TikTok compared bidding strategies on Video Shopping
 - Spreading the budget over too many ad groups; the evidence block below shows what practitioners say about that.
 - Giving an ad group too few creatives. The platform recommends 3 to 5 unique creatives per ad group. [M]
 
-Sources: F1, F2, F3, F4, F5, F6, F7, F8, F9, F11, F12, F13, F17, F18, F19, F39, F62, F64, F65, F66
+Sources: F1, F2, F3, F4, F5, F6, F7, F8, F9, F11, F12, F13, F17, F18, F19, F39, F62, F64, F65, F66, F551, F550, F552, F549, F553
 
 ### 2.2 Cost Cap and Lowest Cost
 
@@ -141,6 +142,11 @@ The Smart+ playbook gives one criterion for an outperforming creative as at leas
 
 Sources: F433
 
+#### One statement of the bid strategy names and bid-change figures
+**One statement of the bid strategy names and bid-change figures (checked 2026-12-18).** TikTok's pages name the strategies differently by date. The Available bidding strategies page (September 2026) lists two, Target cost per result and Maximum Results, and mentions Maximum Delivery in its Maximum results note; the glossary (November 2025) and the developer field `bid_type` use Cost Cap and Maximum Delivery for what read as the same two settings, so treat them as an older and a newer name. No page says "renamed" [M] [I]. Bid Cap is defined in the glossary (November 2025) and named for the Click goal of app install campaigns (July 2025). The 2026 strategy pages read do not name it and the API has only `BID_TYPE_CUSTOM` and `BID_TYPE_NO_BID`; no page says Bid Cap was removed, no 2026 page read covers the Click goal of app install, and Ads Manager was not read [M]. Lowest Cost and Highest Volume appear on pages without a definition, and no page read says they equal Maximum Results [M]. Stabilized CPA Delivery is a limited-availability mode of Maximum Results, not a separate strategy [M]. The Minimum ROAS bid: Help Center pages (February 2025) say to base it on the actual ROAS of the past 7 days; "about 80% of that" is from one blog page published on 26 June 2022 [M]. Bid changes: for app event optimization no more than 10% during learning and never over 50% (August 2026); for Smart+ Web up to 15% every 2 days after the first 7 days (April 2025); for Gross Revenue no more than 20% every 2 days after 3 days (February 2025); for Target Cost per Result with low budget use, raise the bid by at least 20% (August 2026), which is a minimum step and not a cap; for web VBO keep each budget edit within 50% and wait for another 20 campaign conversions or one day after each change (February 2025), and the Budget best practices page (August 2026) says within 50% of the previous budget after learning [M]. The auction pages also say not to raise a bid during the day above 5 times the bid at the start of the day, and to keep the ad group daily budget at least 20 times the bid (August 2026) [M]. These limits belong to different campaign types and no page reconciles them; when unsure use the smaller figure [I]. Full table and the toy arithmetic: [maths of each bid strategy](maths/bid-strategies.md).
+
+Sources: F549, F550, F551, F552, F553, F554, F555, F556, F557, F558, F559, F560, F561, F562, F563, F564, F565, F546, F541, F566, F567
+
 ### 2.3 Value-based optimization for web
 
 #### What it is and how it differs from volume optimization
@@ -167,6 +173,7 @@ Why: a ROAS floor limits the auctions the platform will enter to those it predic
 
 #### How to set a minimum ROAS number
 No page found gives a formula for choosing the number. What the pages give:
+- Base it on the actual ROAS of the past 7 days for the same market and goal (Web VBO tips, February 2025). [M] One blog page published on 26 June 2022 adds "about 80% of that"; the Help Center pages give no percentage. [M] Worked example [I]: a last-7-day ROAS of 3.0 gives a floor of 2.4 under the 2022 rule.
 - A brand test in Indonesia compared minimum ROAS bids across a 5x to 10x range and found 8x gave the most consistent and balanced results for that brand; it also compared low versus high floors and a floor versus Lowest Cost. [M]
 - TikTok suggests lowering the minimum ROAS target for high-margin products. [M]
 - Live Shopping guidance: reduce daily budget when GPM is low, or set a minimum ROAS target to protect ROAS. [M] (The page uses GPM without defining it in the material available.)
@@ -181,7 +188,7 @@ The brand ran 15 Video Shopping Ads using VBO for a month, aiming to test VBO wi
 - Treating the floor as a promise; the platform says it is not guaranteed. [M]
 - Switching on VBO before the account has about 20 purchase events carrying values in a 7-day window. [M]
 
-Sources: F12, F42, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F105, F109, F110, F111, F112, F121, F122, F123, F124, F125, F126, F127, F136, F137, F148, F197, F383, F27
+Sources: F12, F42, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F105, F109, F110, F111, F112, F121, F122, F123, F124, F125, F126, F127, F136, F137, F148, F197, F383, F27, F562, F556, F555
 
 ### 2.4 Value-based optimization for app
 
@@ -281,7 +288,7 @@ The pages disagree in scope rather than in value: the custom-events rule carries
 |---|---|
 | Bid strategy | Maximum Results or Target Cost per Result [M] |
 | Delivery type | Always Standard, cannot be changed [M] |
-| Objectives supported | Video View, Traffic, Catalog Sales, Lead Generation, Community interaction, App Promotion, Website Conversions, Reach [M] |
+| Objectives supported | Video View, Traffic, Catalog Sales, Lead Generation, Community interaction, App Promotion, Website Conversions, Reach [M]; the copy a campaign page (November 2025) lists catalog sales among "sunset" objectives, in a sentence that also names app install and conversion, which other pages keep as current objectives; the page does not define sunset; the catalog ads page (October 2026) runs Catalog Ads under the Sales objective; no page read gives a sunset date [M] |
 | Optimization | All ad groups must use the same optimization goal and optimization setting [M] |
 | Budget | Daily or lifetime; all ad groups share it [M] |
 | Budget sum | Campaign budget should equal the total of the ad group budgets under it [M] |
@@ -325,7 +332,7 @@ Bulk import can edit the campaign name and campaign budget at campaign level. Do
 - Reading a day that spends 125% of budget as a fault. [M]
 - Ending a lifetime budget early because daily spend varies. [M]
 
-Sources: F7, F10, F51, F114, F115, F167, F168, F169, F170, F171, F172, F173, F174, F176, F177, F178, F179, F180, F181, F182, F183, F184, F185, F186, F187, F188, F189, F190, F198, F199, F200, F201, F202, F205, F206, F207, F208, F209, F210, F211, F212, F213, F215, F216, F217, F218, F219, F220, F221, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F237, F242, F326, F327, F334, F335, F8, F106, F235, F239, F240
+Sources: F7, F10, F51, F114, F115, F167, F168, F169, F170, F171, F172, F173, F174, F176, F177, F178, F179, F180, F181, F182, F183, F184, F185, F186, F187, F188, F189, F190, F198, F199, F200, F201, F202, F205, F206, F207, F208, F209, F210, F211, F212, F213, F215, F216, F217, F218, F219, F220, F221, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F237, F242, F326, F327, F334, F335, F8, F106, F235, F239, F240, F563
 
 #### Why a budget may not be spent: the account balance
 A **daily budget** (the most a campaign may spend per day) is only a ceiling. Money must also exist in the account. The platform's help pages say that if ads are not spending, the first check is whether the account balance has fallen to $0. They also say to add money when the balance drops below three days of average spending. [M] With monthly invoicing (the platform bills later instead of drawing down a prepaid balance), the account must still have enough credit balance. [M]
@@ -765,6 +772,16 @@ Sources: F24, F25, F26, F79, F80, F81, F82, F83, F84, F85, F255, F256, F257, F25
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. The same rows, with those of the other modules, are in [15 — Sources and changelog](15-sources-changelog.md), section 7.
+
+### 2026-12-18: bid strategy names, Bid Cap, minimum-ROAS rule and bid-change figures (T-08)
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| 04, section 2.1, strategy table and note | Maximum Delivery, Maximum Results, Lowest Cost and Highest Volume treated as one family; Target Cost per Result called the CBO name of Cost Cap | Maximum Delivery and Maximum Results read as one setting (older and newer name); Target Cost per Result is the newer name for ad group and CBO alike; Lowest Cost and Highest Volume undefined | F549, F550, F552, F553 |
+| 04, sections 2.1 and 2.2 | Bid Cap absent | Bid Cap in the glossary (November 2025) and for the Click goal of app install (July 2025); not named on the 2026 strategy pages read; not a `bid_type` value; no page says it was removed | F550, F551, F549, F552 |
+| 04, section 2.3 | "No page found gives a formula" for the minimum ROAS number | Past-7-day ROAS from Help Center pages (February 2025); about 80% from one blog page of 26 June 2022 | F562, F556, F555 |
+| 04, section 2.5 CBO objectives | Catalog Sales listed without a note | Listed among "sunset" objectives (with app install and conversion) on the copy a campaign page (November 2025); Catalog Ads under Sales (October 2026); no date | F563 |
+| 04, section 2.2, new sub-section at the end | Bid-change figures spread over modules | One statement of the names and bid-change figures | F558, F559, F560, F557, F561 |
 
 ### 2026-12-18: learning-phase thresholds and budget steps (T-07)
 
