@@ -1,6 +1,6 @@
 # 12 — Playbooks
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-17 (the order of 2.10 made the same as in 11 and 17; see 15, section 7)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (1 statement that said something was not known corrected from platform pages) · Corrected on: 2026-12-18 (2.7: the 20% budget rule is now given as the geo experiments page's rule, next to the page that says budget changes never trigger Learning; see 15, section 7) and 2026-12-17 (the order of 2.10 made the same as in 11 and 17; see 15, section 7)
 
 **Where this sits:** This is the practical module. It takes the mechanisms explained in modules 00 to 11 and turns them into ordered recipes for the jobs you do most often in Google Ads.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — System model](01-system-model.md), [02 — Signals and conversion tracking](02-signals.md), [04 — Bidding and budget](04-bidding-budget.md)
@@ -311,9 +311,9 @@ How long:
 - Evaluate omnichannel performance over at least 4 to 6 conversion cycles after the learning period ends [M]. A conversion cycle is the typical time from click to conversion [I].
 
 #### Do not touch
-During the learning period avoid changes to conversion settings, high-performing assets, bids, optimization goals, location targeting and app events, and avoid major geographic targeting changes [M]. Do not make any changes to a Smart Bidding campaign during its initial learning period [M]. Frequent changes to budget, bid strategy or campaign status reset learning (see 2.10) [M]. A budget change over 20% triggers a new learning period, while bid modifiers under 20% do not cause a severe reset [M]. Significant budget changes may adjust the learning period and delay full budget use [M]. Duplicating a campaign starts a new learning period, because the copy has no history while the original keeps its own [M]. Experiment note: for a recently created experiment, check whether bid strategy status is Learning [M].
+During the learning period avoid changes to conversion settings, high-performing assets, bids, optimization goals, location targeting and app events, and avoid major geographic targeting changes [M]. Do not make any changes to a Smart Bidding campaign during its initial learning period [M]. Frequent changes to budget, bid strategy or campaign status reset learning (see 2.10) [M]. The geo experiments setup page (answer 18073432, read 2026-12-18, no date shown) says any budget change over 20% needs a new learning period and bid modifiers under 20% can be applied without a severe reset, but it says this for the campaigns of a geo experiment [M]. The Smart Bidding learning page (answer 13020501, read 2026-12-05, no date shown) says budget changes never trigger the Learning status [M] (see 01, 2.5). No page says which applies to an ordinary campaign, so move budgets in small steps and wait before the next one [I]. Significant budget changes may adjust the learning period and delay full budget use [M]. Duplicating a campaign starts a new learning period, because the copy has no history while the original keeps its own [M]. Experiment note: for a recently created experiment, check whether bid strategy status is Learning [M].
 
-Example: a campaign at 100 USD per day moved to 130 USD per day is a 30% rise, over the 20% line, so expect a new learning period; moving to 115 USD (15%) stays under it [I].
+Example: a campaign at 100 USD per day moved to 130 USD per day is a 30% rise, over the 20% line of the experiment page, so it may start a new learning period; moving to 115 USD (15%) stays under it [I].
 
 #### What to watch
 Bid strategy status "Limited" means the set daily budget may limit the strategy; it is caused by one of 4 factors [M]. New campaigns need a fair wait before judging performance, because the ad is being optimized [M]. Before primetime events, run an evergreen ad on a lower budget so the campaign passes learning [M].
@@ -323,7 +323,7 @@ A **seasonality adjustment** tells Smart Bidding a short, known change in conver
 
 A **data exclusion** tells Smart Bidding to ignore a period of bad data, such as a tracking outage. It can target individual campaigns or the whole account, and start and end times use the account's time zone [M]. A set exclusion for future dates typically takes effect within one day [M]. Backfilling for reporting after an exclusion is possible only at least 5 days after it was applied, and the exclusion must not be removed afterwards [M]. After a temporary bid drop from an exclusion, readjust Target ROAS to prevent overspend [M]. During a conversion outage with an exclusion you may turn off Smart Bidding Exploration until performance stabilizes [M].
 
-Sources: F301–F311, F312–F338, F339–F343
+Sources: F301–F311, F312–F338, F339–F343, F485, F486
 
 ### 2.8 Weekly review
 

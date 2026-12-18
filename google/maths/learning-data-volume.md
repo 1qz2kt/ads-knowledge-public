@@ -1,6 +1,6 @@
 # Learning status and conversion volume: the statistics of small counts
 
-Verified on: 2026-12-17 (Google pages read on 2026-12-17) · Card G-04 · Tags: `[M]` Google's own pages, `[T]` cited textbook or peer-reviewed theory (read, venue named), `[I]` our own inference or arithmetic (full list in the [evidence tags](../README.md#evidence-tags)).
+Verified on: 2026-12-18 (Google pages read on 2026-12-17; the geo experiments page read on 2026-12-18) · Card G-04 · Tags: `[M]` Google's own pages, `[T]` cited textbook or peer-reviewed theory (read, venue named), `[I]` our own inference or arithmetic (full list in the [evidence tags](../README.md#evidence-tags)).
 
 This page asks what Google's Smart Bidding **learning status** and its **conversion-volume figures** mean statistically: how precisely a conversion rate and a cost per conversion are known when only a few conversions have been counted, and why more conversions make results steadier. Every number in a worked example comes from a script ([`examples/learning-data-volume.py`](examples/learning-data-volume.py)) that the repository's checks re-run. The only inputs quoted from Google are the four rows of its conversion-volume table; every other input is a plain round number marked "illustrative input, not a benchmark", never a typical value for any account.
 
@@ -36,13 +36,13 @@ This page asks what Google's Smart Bidding **learning status** and its **convers
 | φ | Dispersion factor: variance of the count divided by its mean; 1 for a Poisson count | no unit | `[T]` (F36) |
 | L, U | Lower and upper limits of an exact 95% interval | same as what is measured | `[T]` (F34) |
 
-Sources: F1, F28, F29, F32, F34, F36
+Sources: F1, F28, F29, F32, F34, F36, F41
 
 ## 4. The derivation
 
 ### 4.1 What Google states
 
-**Learning status `[M]`.** A bid strategy shows Learning when it was recently created or reactivated, when campaigns, ad groups or keywords were added or removed, or when the conversion goals or actions it optimizes to changed significantly (F26). It never lasts more than 7 days (F14), ads keep running (F15), and changes to budgets, targets, creatives or targeting do not trigger it (F25).
+**Learning status `[M]`.** A bid strategy shows Learning when it was recently created or reactivated, when campaigns, ad groups or keywords were added or removed, or when the conversion goals or actions it optimizes to changed significantly (F26). It never lasts more than 7 days (F14), ads keep running (F15), and changes to budgets, targets, creatives or targeting do not trigger it (F25). A separate Google page, on geo experiments, applies a 20% budget rule to the campaigns of those experiments: a budget change over 20% there needs a new learning period (F41). Which page governs an ordinary campaign is not stated, so treat budget steps as a judgment call `[I]`.
 
 **The conversion-volume table `[M]`.** Google counts conversions "in ad group or time period" and says the table does not apply to all-time or multi-month periods (F1, F11).
 
