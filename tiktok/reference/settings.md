@@ -39,14 +39,14 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Campaign | [Other](#campaign-other) | 4 |
 | Ad group | [App promotion](#ad-group-app-promotion) | 8 |
 | Ad group | [Audiences and data](#ad-group-audiences-and-data) | 3 |
-| Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 54 |
-| Ad group | [Campaign setup](#ad-group-campaign-setup) | 3 |
+| Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 56 |
+| Ad group | [Campaign setup](#ad-group-campaign-setup) | 7 |
 | Ad group | [Catalog and commerce](#ad-group-catalog-and-commerce) | 8 |
 | Ad group | [Leads](#ad-group-leads) | 7 |
-| Ad group | [Measurement and events](#ad-group-measurement-and-events) | 17 |
-| Ad group | [Placements and brand safety](#ad-group-placements-and-brand-safety) | 36 |
-| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 62 |
-| Ad group | [Other](#ad-group-other) | 4 |
+| Ad group | [Measurement and events](#ad-group-measurement-and-events) | 23 |
+| Ad group | [Placements and brand safety](#ad-group-placements-and-brand-safety) | 40 |
+| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 69 |
+| Ad group | [Other](#ad-group-other) | 6 |
 | Ad | [Ads and creative](#ad-ads-and-creative) | 123 |
 | Ad | [App promotion](#ad-app-promotion) | 3 |
 | Ad | [Catalog and commerce](#ad-catalog-and-commerce) | 9 |
@@ -61,7 +61,7 @@ Use this page to find a control and its choices. Use the numbered modules to dec
 | Tools | [Reporting](#tools-reporting) | 9 |
 | Tools | [Other](#tools-other) | 11 |
 
-Total: 614 rows.
+Total: 639 rows.
 
 ## Account level
 
@@ -321,6 +321,8 @@ Total: 614 rows.
 | Target ROAS | Not stated | Day 0 ROAS; Day 7 ROAS | Not stated | With Target ROAS, you choose Day 0 ROAS or Day 7 ROAS and enter the ROAS bid value to achieve. | 2026-12-05 | F579 |
 | Target ROAS optimization | Not stated | Day 0 ROAS; Day 7 ROAS | Not stated | Sets whether Target ROAS optimizes for Day 0 ROAS or Day 7 ROAS. | 2026-12-05 | F222 |
 | `vbo_window` | /adgroup/create/ | SEVEN_DAYS; ZERO_DAY | SEVEN_DAYS | Sets the value-based optimization window for in-app ads: the first seven days or the current day. | 2026-12-17 | F994, F999 |
+| Upgraded Smart+ bidding strategy `bid_type` and `deep_bid_type` | /smart_plus/adgroup/create/ | BID_TYPE_NO_BID; BID_TYPE_CUSTOM; DEFAULT; AEO; VO_MIN_ROAS; VO_HIGHEST_VALUE | Not stated | BID_TYPE_NO_BID is Maximum Delivery and BID_TYPE_CUSTOM is Cost Cap (or Target CPA); deep_bid_type sets the in-app event strategy. | 2026-12-18 | F1117 |
+| Upgraded Smart+ optimization goal `optimization_goal` | /smart_plus/adgroup/create/ | CLICK; INSTALL; IN_APP_EVENT; VALUE; CONVERT; TRAFFIC_LANDING_PAGE_VIEW; CONVERSATION; LEAD_GENERATION; LEADS; WEBSITE_ENGAGEMENT | Not stated | Sets the result to drive; billing_event is CPC when the goal is CLICK and OCPM otherwise. | 2026-12-18 | F1118 |
 
 ### Ad group: Campaign setup
 
@@ -329,6 +331,10 @@ Total: 614 rows.
 | Ad destination | Ad group level | — | Not stated | For Facebook Messenger, WhatsApp and Zalo the ad destination is filled in automatically and can be edited at the ad group level. | 2026-12-05 | F652 |
 | Destination | Not stated | Other messaging apps | Not stated | Other messaging apps sends potential customers to external apps such as WhatsApp or Messenger; it is available only to select customers and regions. | 2026-12-05 | F638, F640 |
 | iOS 14 Dedicated Campaign | Ad group level | — | Not stated | Turning on this toggle at ad group level makes the campaign an iOS 14 dedicated campaign, when a supported Advertising Objective is selected at campaign level. | 2026-12-05 | F738 |
+| Upgraded Smart+ ad group status `operation_status` | /smart_plus/adgroup/create/ | ENABLE; DISABLE | ENABLE | Sets whether the ad group is on when created. | 2026-12-18 | F1107 |
+| Gaming advertiser compliance agreement (ad group) | /smart_plus/adgroup/create/ | ON; OFF | OFF | Agrees to the Compliance Assurance Policy for Gaming Advertisers; it is allowlist-only. | 2026-12-18 | F1108 |
+| Promotion type `promotion_type` (Upgraded Smart+) | /smart_plus/adgroup/create/ | APP_ANDROID; APP_IOS; WEBSITE; MINI_APP; MINI_GAME; NATIVE_SERIES; LEAD_GENERATION; LEAD_GEN_CLICK_TO_TT_DIRECT_MESSAGE; LEAD_GEN_CLICK_TO_SOCIAL_MEDIA_APP_MESSAGE; LEAD_GEN_CLICK_TO_CALL; LEAD_GENERATION_MULTI_DESTINATION | Not stated | Sets where you promote; the allowed values depend on the campaign objective. | 2026-12-18 | F1109 |
+| Lead optimization location `promotion_target_type` | /smart_plus/adgroup/create/ | INSTANT_PAGE; EXTERNAL_WEBSITE | Not stated | For Lead Generation, INSTANT_PAGE is an Instant Form and EXTERNAL_WEBSITE is a Website Form; the lead optimization_event takes ON_WEB_REGISTER, CONSULT, FORM or ON_WEB_SUBSCRIBE. | 2026-12-18 | F1110 |
 
 ### Ad group: Catalog and commerce
 
@@ -376,6 +382,12 @@ Total: 614 rows.
 | `view_attribution_window` | /adgroup/create/ | OFF; ONE_DAY; SEVEN_DAYS | Not stated | Sets the view-through window for counting conversions; it must be passed together with click_attribution_window. | 2026-12-17 | F997, F1000 |
 | View-through attribution | Not stated | off; 1 day; 7 days | Not stated | Sets the view-through attribution window for the ad group; attribution settings lock after the ad group is published. | 2026-12-05 | F295, F297 |
 | VTA | Not stated | off; 1 day | Not stated | Sets the view-through attribution window for new ad groups after moving to the Self-Attributing Network. | 2026-12-05 | F215 |
+| Upgraded Smart+ deep funnel optimization `deep_funnel_optimization_status` | /smart_plus/adgroup/create/ | ON; OFF | OFF | Valid only for Lead Generation; when ON, the event source is PIXEL, OFFLINE or CRM. | 2026-12-18 | F1111 |
+| Value window `vbo_window` | /smart_plus/adgroup/create/ | SEVEN_DAYS; ZERO_DAY | SEVEN_DAYS | Sets the time window of the bidding strategy for value-based optimization: the first seven days or the current day; it cannot be updated once set. | 2026-12-18 | F1112 |
+| Engaged-view attribution window `engaged_view_attribution_window` | /smart_plus/adgroup/create/ | OFF; ONE_DAY; SEVEN_DAYS; FOURTEEN_DAYS; TWENTY_EIGHT_DAYS | OFF | Sets the engaged view-through window; FOURTEEN_DAYS and TWENTY_EIGHT_DAYS are valid only in Upgraded Smart+ Ads with Website and App Optimization. | 2026-12-18 | F1113 |
+| Click and view attribution windows `click_attribution_window` and `view_attribution_window` | /smart_plus/adgroup/create/; /tool/attribution_window/ | OFF; ONE_DAY; SEVEN_DAYS; FOURTEEN_DAYS; TWENTY_EIGHT_DAYS | Not stated | Click window takes all five values and view window takes OFF, ONE_DAY or SEVEN_DAYS; if you pass none of the attribution settings, default settings, if any, are used, and /tool/attribution_window/ lists the allowed and default values. | 2026-12-18 | F1114 |
+| Attribution event count `attribution_event_count` | /smart_plus/adgroup/create/ | UNSET; EVERY; ONCE | Not stated | EVERY counts multiple events from someone as separate conversions and ONCE counts them as one. | 2026-12-18 | F1115 |
+| App attribution and data source (Upgraded Smart+) | /smart_plus/adgroup/create/ | MMP; SAN; EVENT_SDK; EVENT_API | Not stated | app_attribution_source takes MMP or SAN and app_data_source takes MMP, EVENT_SDK or EVENT_API; neither can be updated once set. | 2026-12-18 | F1116 |
 
 ### Ad group: Placements and brand safety
 
@@ -417,6 +429,10 @@ Total: 614 rows.
 | Vertical sensitivity | Vertical sensitivity step | — | Not stated | Select one vertical to exclude sensitive content your ads should avoid; only one vertical can be selected at a time. | 2026-12-05 | F255, F256 |
 | `vertical_sensitivity_id` | /adgroup/create/ | — | Not stated | Sets the vertical sensitivity ID; valid only on TikTok placement with STANDARD_INVENTORY or LIMITED_INVENTORY brand safety. | 2026-12-17 | F981 |
 | Web VBO placements | Not stated | TikTok; TikTok Pangle; Global App Bundle | Not stated | Lists the placements for Web VBO campaigns. | 2026-12-05 | F819 |
+| Upgraded Smart+ ad comments `comment_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disallows comments on your ads on TikTok; it does not apply if the creator has organic or ad comments turned off, and keeping comments on may help increase impressions and conversions. | 2026-12-18 | F1121, F1122 |
+| Upgraded Smart+ organic comments `organic_comment_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disallows organic comments; valid only with automatic placement or normal placement that includes PLACEMENT_TIKTOK, and it does not apply to Spark videos or if the creator has comments off. | 2026-12-18 | F1123 |
+| Upgraded Smart+ ad sharing `share_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disables sharing of the ad to third-party platforms. | 2026-12-18 | F1121 |
+| Upgraded Smart+ video downloads `video_download_disabled` | /smart_plus/adgroup/create/ | true; false | false | true disallows downloading your video ads on TikTok. | 2026-12-18 | F1121 |
 
 ### Ad group: Targeting and delivery
 
@@ -484,6 +500,13 @@ Total: 614 rows.
 | Minimum iOS version `min_ios_version` | /adgroup/create/; /smart_plus/adgroup/create/ | NONE | Not stated | Sets the lowest iOS version to reach; the values are NONE (no limitation) or a version from 8.0 up to 16.4, and /tool/os_version/ gives the latest list. | 2026-12-18 | F1097, F1098 |
 | Operating systems `operating_systems` (enumeration) | Enumerations | ANDROID; IOS; PC | Not stated | The operating system values; PC is marked deprecated. | 2026-12-18 | F1099 |
 | Upgraded Smart+ device targeting | /smart_plus/adgroup/create/ | — | Not stated | Operating systems, minimum OS versions, device models, connection types, carriers, ISPs and device price ranges are available only under custom targeting; automatic targeting without suggestions allows operating_systems among its audience controls. | 2026-12-18 | F1097, F1100, F1101 |
+| Upgraded Smart+ targeting mode `targeting_optimization_mode` | /smart_plus/adgroup/create/ | AUTOMATIC; MANUAL | AUTOMATIC | AUTOMATIC is automatic targeting and MANUAL is custom targeting, which may limit delivery and campaign performance. | 2026-12-18 | F1102 |
+| Audience suggestions `suggestion_audience_enabled` | /smart_plus/adgroup/create/ | true; false | false | Turns audience suggestions on or off for automatic targeting; it cannot be true if RTA is enabled at campaign level. | 2026-12-18 | F1103 |
+| Upgraded Smart+ audience age `spc_audience_age` | /smart_plus/adgroup/create/ | OVER_EIGHTEEN | OVER_EIGHTEEN | Sets the audience age control for automatic targeting; it is not stated whether other values exist. | 2026-12-18 | F1104 |
+| Shopping ads retargeting `shopping_ads_retargeting_type` | /smart_plus/adgroup/create/ | OFF | OFF | Sets the shopping ads retargeting type; only the default is named. | 2026-12-18 | F1104 |
+| App install status `app_install_status` | /smart_plus/adgroup/create/ | ALL | ALL | Sets which app install status the audience has; only the default is named. | 2026-12-18 | F1104 |
+| App targeting type `app_targeting_type` | /smart_plus/adgroup/create/ | PROSPECT | PROSPECT | Optional with the default PROSPECT for e-commerce catalog campaigns sold to a website or to website and app; iOS 14 dedicated campaigns can use only PROSPECT. | 2026-12-18 | F1105 |
+| HFSS and LHF flags `is_hfss` and `is_lhf_compliance` | /smart_plus/adgroup/create/ | true; false | false | Mark an ad as promoting high fat, salt or sugar products and as meeting the UK Less Healthy Foods regulations. | 2026-12-18 | F1106 |
 
 ### Ad group: Other
 
@@ -493,6 +516,8 @@ Total: 614 rows.
 | `operation_status` | Not stated | ENABLE; DISABLE; FROZEN | Not stated | Turns the ad group on or off; FROZEN means the ad group is terminated and cannot be enabled. | 2026-12-17 | F1001 |
 | Share disabled `share_disabled` | /adgroup/create/ | true; false | false | Set to true, turns off sharing; true is valid only for certain objectives on TikTok or automatic placement. | 2026-12-17 | F967 |
 | Status of duplicated ad group | Not stated | — | enabled by default | Newly duplicated ad groups are enabled by default. | 2026-12-05 | F377 |
+| Instant messaging app type `messaging_app_type` | /smart_plus/adgroup/create/ | MESSENGER; WHATSAPP; ZALO; LINE; IM_URL | IM_URL | Sets the messaging app for an Instant Messaging ad group; the default IM_URL applies when optimization_goal is CLICK. | 2026-12-18 | F1119 |
+| Search keyword match type and automated keywords | /smart_plus/adgroup/create/ | PRECISE_WORD; PHRASE_WORD; BROAD_WORD | false | match_type sets how a search keyword matches; automated_keywords_enabled (true or false) lets the system find extra keywords and defaults to false. | 2026-12-18 | F1120 |
 
 ## Ad level
 
