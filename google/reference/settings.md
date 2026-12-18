@@ -29,48 +29,48 @@ The settings in Google Ads and the tools around it (Merchant Center, Analytics, 
 
 | Level | Section | Rows |
 |---|---|---|
-| Account | [Billing and payments](#account-billing-and-payments) | 55 |
+| Account | [Billing and payments](#account-billing-and-payments) | 54 |
 | Account | [Account settings](#account-account-settings) | 30 |
 | Account | [Access and linked accounts](#account-access-and-linked-accounts) | 22 |
-| Account | [Ads and assets](#account-ads-and-assets) | 8 |
+| Account | [Ads and assets](#account-ads-and-assets) | 7 |
 | Account | [Brand safety and policy](#account-brand-safety-and-policy) | 10 |
 | Account | [Audiences and data](#account-audiences-and-data) | 4 |
 | Account | [Campaign automation](#account-campaign-automation) | 4 |
 | Account | [Keywords and matching](#account-keywords-and-matching) | 3 |
-| Account | [App, lead and video campaigns](#account-app-lead-and-video-campaigns) | 3 |
+| Account | [App, lead and video campaigns](#account-app-lead-and-video-campaigns) | 2 |
 | Account | [Reporting, experiments and planners](#account-reporting-experiments-and-planners) | 3 |
-| Account | [Other](#account-other) | 8 |
-| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 60 |
-| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 65 |
-| Campaign | [Campaign setup](#campaign-campaign-setup) | 52 |
-| Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 24 |
-| Campaign | [Ads and assets](#campaign-ads-and-assets) | 18 |
+| Account | [Other](#account-other) | 6 |
+| Campaign | [Budget and bidding](#campaign-budget-and-bidding) | 59 |
+| Campaign | [Targeting and delivery](#campaign-targeting-and-delivery) | 60 |
+| Campaign | [Campaign setup](#campaign-campaign-setup) | 49 |
+| Campaign | [Shopping and Performance Max](#campaign-shopping-and-performance-max) | 22 |
+| Campaign | [Ads and assets](#campaign-ads-and-assets) | 17 |
 | Campaign | [App, lead and video campaigns](#campaign-app-lead-and-video-campaigns) | 12 |
 | Campaign | [Brand safety and policy](#campaign-brand-safety-and-policy) | 12 |
 | Campaign | [Conversions and goals](#campaign-conversions-and-goals) | 9 |
 | Campaign | [Creative formats](#campaign-creative-formats) | 7 |
 | Campaign | [Keywords and matching](#campaign-keywords-and-matching) | 6 |
-| Campaign | [Campaign automation](#campaign-campaign-automation) | 5 |
+| Campaign | [Campaign automation](#campaign-campaign-automation) | 3 |
 | Campaign | [Merchant Center and feeds](#campaign-merchant-center-and-feeds) | 5 |
 | Campaign | [Reporting, experiments and planners](#campaign-reporting-experiments-and-planners) | 4 |
 | Campaign | [Other](#campaign-other) | 2 |
-| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 33 |
-| Ad group | [Keywords and matching](#ad-group-keywords-and-matching) | 9 |
+| Ad group | [Targeting and delivery](#ad-group-targeting-and-delivery) | 32 |
+| Ad group | [Keywords and matching](#ad-group-keywords-and-matching) | 7 |
 | Ad group | [Shopping and Performance Max](#ad-group-shopping-and-performance-max) | 9 |
 | Ad group | [Budget and bidding](#ad-group-budget-and-bidding) | 10 |
 | Ad group | [Ads and assets](#ad-group-ads-and-assets) | 5 |
-| Ad group | [Campaign setup](#ad-group-campaign-setup) | 7 |
+| Ad group | [Campaign setup](#ad-group-campaign-setup) | 6 |
 | Ad group | [Audiences and data](#ad-group-audiences-and-data) | 6 |
 | Ad group | [Other](#ad-group-other) | 2 |
-| Ad | [Ads and assets](#ad-ads-and-assets) | 61 |
-| Ad | [Creative formats](#ad-creative-formats) | 20 |
+| Ad | [Ads and assets](#ad-ads-and-assets) | 59 |
+| Ad | [Creative formats](#ad-creative-formats) | 18 |
 | Ad | [Shopping and Performance Max](#ad-shopping-and-performance-max) | 11 |
 | Ad | [App, lead and video campaigns](#ad-app-lead-and-video-campaigns) | 5 |
 | Ad | [Other](#ad-other) | 4 |
-| Tools | [Conversions and goals](#tools-conversions-and-goals) | 129 |
-| Tools | [Analytics and tagging](#tools-analytics-and-tagging) | 90 |
+| Tools | [Conversions and goals](#tools-conversions-and-goals) | 126 |
+| Tools | [Analytics and tagging](#tools-analytics-and-tagging) | 89 |
 | Tools | [Reporting, experiments and planners](#tools-reporting-experiments-and-planners) | 59 |
-| Tools | [Audiences and data](#tools-audiences-and-data) | 41 |
+| Tools | [Audiences and data](#tools-audiences-and-data) | 39 |
 | Tools | [Merchant Center and feeds](#tools-merchant-center-and-feeds) | 22 |
 | Tools | [Shared library and automation](#tools-shared-library-and-automation) | 9 |
 | Tools | [Budget and bidding](#tools-budget-and-bidding) | 8 |
@@ -129,8 +129,7 @@ Total: 925 rows.
 | Payer details tax info (Uganda, Zambia) | Billing Settings > Payer details | — | Not stated | Country tax info fields, such as Uganda Tax Info and Zambia tax info, sit in the Payer details section. | Not seen on screen | 2026-12-05 | F77, F78 |
 | Paying manager | Billing settings page | — | Not stated | Shows the manager account that pays for a client account; log in through that manager account. | Not seen on screen | 2026-12-05 | F79 |
 | Payment method | Billing tab > Settings | — | Not stated | Lets you add a new payment method under the Payment methods section. Variants named in the sources: add. | Not seen on screen | 2026-12-05 | F10, F80–F82 |
-| Payment setting | Billing Settings | Postpay; Prepay; Monthly invoicing | Not stated | Changes how the account pays; only Admin or Edit Payments users can change it, and postpay or monthly invoicing applies where prepay is not supported. Variants named in the sources: postpay or prepay; How you pay; how you pay; tax status, address, billing contacts; prepay or postpay. | Not seen on screen | 2026-12-05 | F83–F99 |
-| Payment setting | Settings > Billing menu > How you pay section | Automatically after ads run; Manually before ads run; Monthly | Not stated | Sets when you pay: after ads run, before ads run, or monthly; switching is possible only where you are eligible. | Not seen on screen | 2026-12-05 | F100–F102 |
+| Payment setting | Billing Settings | Postpay; Prepay; Monthly invoicing; Automatically after ads run; Manually before ads run; Monthly | Not stated | Changes how the account pays; only Admin or Edit Payments users can change it, and postpay or monthly invoicing applies where prepay is not supported. Variants named in the sources: postpay or prepay; How you pay; how you pay; tax status, address, billing contacts; prepay or postpay. Sets when you pay: after ads run, before ads run, or monthly; switching is possible only where you are eligible. | Not seen on screen | 2026-12-05 | F83–F102 |
 | Payments profile company name | Settings | — | Not stated | Shown as the interface title; can be edited at any time in Settings. | Not seen on screen | 2026-12-05 | F103 |
 | Payments users: add a new user (billing contact) | Settings > Billing menu > Payments users section | — | Not stated | Adds a billing contact through Add a new user in the Payments users section. | Not seen on screen | 2026-12-05 | F104, F105 |
 | Prepay payment option | Not stated | Prepay | Not stated | Offered only in certain countries. | Not seen on screen | 2026-12-05 | F106 |
@@ -154,7 +153,7 @@ Total: 925 rows.
 | Account negative keywords | Account settings | — | Not stated | Account negative keywords are set under account settings. | Not seen on screen | 2026-12-05 | F135 |
 | Account time zone | Not stated | GMT year-round | Not stated | Sets the account time zone; the GMT year-round option must be selected during account signup. | Not seen on screen | 2026-12-05 | F136 |
 | Account type | Not stated | Organization; Individual | Organization | Chooses the correct account type at setup to avoid later verification and billing restrictions. | Not seen on screen | 2026-12-05 | F137, F138 |
-| Account-level call reporting | Not stated | On; Off | Not stated | Must be on before call details forwarding can be enabled; turning it off also turns forwarding off. | Not seen on screen | 2026-12-05 | F139–F141 |
+| Call reporting | Account settings | On; Off | Not stated | Must be on before call details forwarding can be enabled; turning it off also turns forwarding off. Turns call reporting on or off; when it is off the call details report is unavailable, and call assets need it disabled where forwarding numbers are missing. Variants named in the sources: account settings; needed for call recording. | Not seen on screen | 2026-12-05 | F139–F141, F158, F351–F362 |
 | Ad destination (Business Profile at signup) | First step of Google Ads signup | Business Profile | Not stated | Lets you select Business Profile as the ad destination during signup if you have a Business Profile. | Not seen on screen | 2026-12-05 | F142 |
 | Ad suggestions application | Preferences > Ad suggestions dropdown | Review and apply suggested ads yourself | Not stated | Stops ad suggestions from being applied automatically; the control is available only in Smart Mode. | Not seen on screen | 2026-12-05 | F143, F144 |
 | Bulk upload | Bulk actions drop-down in the section menu | — | Not stated | Bulk uploads are opened from the Bulk actions drop-down in the section menu. | Not seen on screen | 2026-12-05 | F145 |
@@ -212,9 +211,8 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Account level automated assets | Advanced settings | On; Off | Not stated | Lets you turn off each account level automated asset separately; turning one off requires choosing a reason. Variants named in the sources: per asset on/off. | Not seen on screen | 2026-12-05 | F246–F250 |
+| Account level automated assets | Advanced settings | On; Off | Not stated | Lets you turn off each account level automated asset separately; turning one off requires choosing a reason. Variants named in the sources: per asset on/off. Turning it off opts out of dynamic business information assets. | Not seen on screen | 2026-12-05 | F246–F250, F255 |
 | Automated assets | Account-level automated assets menu | — | Account-level automated assets setting | Sets which automated assets are on account-wide; turning one off asks for a reason and optional comments, and specific ones are turned on by choosing them and selecting Turn on. Variants named in the sources: account level; disable unwanted generated assets. | Not seen on screen | 2026-12-05 | F251–F254 |
-| Automated assets setting (account level) | Not stated | Off | Not stated | Turning it off opts out of dynamic business information assets. | Not seen on screen | 2026-12-05 | F255 |
 | Dynamic image assets | Advanced settings in Account-level automated assets > Dynamic image assets section | On | Not stated | Turns on dynamic image assets; the auction picks the format, so advertisers cannot choose it. | Not seen on screen | 2026-12-05 | F256–F258 |
 | Dynamic sitelinks | Account-level automated assets > Advanced settings > Dynamic sitelinks card | Off | Not stated | Turning off stops all dynamic sitelinks in the account; removed sitelinks cannot be re-enabled, while paused ones can. | Not seen on screen | 2026-12-05 | F259–F262 |
 | Google-owned rich media | Location manager > Settings | — | Not stated | Unchecking it and saving opts the account out of Google-owned rich media. | Not seen on screen | 2026-12-05 | F263 |
@@ -250,7 +248,7 @@ Total: 925 rows.
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
 | Auto-apply for brand recommendations | Recommendations screen | — | Not stated | Applies brand recommendations automatically when this option is selected on the Recommendations screen. | Not seen on screen | 2026-12-05 | F296, F297 |
-| Auto-apply recommendations | Recommendations page > Auto Apply | Apply automatically | Not stated | Chooses which recommendation types apply automatically, and the selection can be changed or opted out of at any time. | Not seen on screen | 2026-12-05 | F298, F299 |
+| Auto-apply recommendations | Recommendations page > Auto Apply | Apply automatically; On; Off | Not stated | Chooses which recommendation types apply automatically, and the selection can be changed or opted out of at any time. Turns on automatic application of the chosen recommendations; it can be switched on or off at any time. | Not seen on screen | 2026-12-05 | F298, F299, F319–F321 |
 | Automated promotions | Advanced settings | On; Off | Not stated | On opts in; Off opts out. A promotion can be re-enabled only while Google can verify it is still visible on the website. | Not seen on screen | 2026-12-05 | F300–F302 |
 | Recommendation on or off | Recommendations page | On; Off | Not stated | Settings can be changed, or a specific recommendation turned off, at any time. | Not seen on screen | 2026-12-05 | F303 |
 
@@ -267,8 +265,7 @@ Total: 925 rows.
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
 | High engagement ads (App campaigns) | Admin > Account settings | On; Off | Off | Lets App campaigns in the account use high engagement ad formats; the setting applies to all linked App campaigns. | Not seen on screen | 2026-12-05 | F308–F310 |
-| Lead notifications | Account settings | Email; Text message (US only); Both | Not stated | Sets whether lead notifications are sent by email, by text message, or by both. | Not seen on screen | 2026-12-05 | F311 |
-| Lead notifications (email alerts) | Not stated | Opt in | Opted in | Opts a user in or out of email alerts for call and message leads; at least one active user must stay opted in. | Not seen on screen | 2026-12-05 | F312–F314 |
+| Lead notifications | Account settings | Email; Text message (US only); Both; Opt in | Opted in | Sets whether lead notifications are sent by email, by text message, or by both. Opts a user in or out of email alerts for call and message leads; at least one active user must stay opted in. | Not seen on screen | 2026-12-05 | F311–F314 |
 
 ### Account: Reporting, experiments and planners
 
@@ -282,10 +279,8 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Auto-apply recommendations | Admin > Account settings > Auto-apply | On; Off | Not stated | Turns on automatic application of the chosen recommendations; it can be switched on or off at any time. | Not seen on screen | 2026-12-05 | F319–F321 |
 | Auto-tagging | Account settings | On; Off | On | Turns on automatically for new key event actions unless cross-account tracking is used; with cross-account tracking it must be turned on in each child account. Variants named in the sources: gbraid; Tag the URL that people click through from my ad; manager account. | Not seen on screen | 2026-12-05 | F322–F349 |
 | Automotive model feed upload | Business data > plus button | Automotive model feed | Not stated | Uploads an automotive model feed through the Business data section. | Not seen on screen | 2026-12-05 | F350 |
-| Call reporting | Account settings | On; Off | Not stated | Turns call reporting on or off; when it is off the call details report is unavailable, and call assets need it disabled where forwarding numbers are missing. Variants named in the sources: account settings; needed for call recording. | Not seen on screen | 2026-12-05 | F158, F351–F362 |
 | Channel priority tiers | Account settings | High priority | High priority | Sets a priority tier for each channel; every channel starts at High priority. | Not seen on screen | 2026-12-05 | F363, F364 |
 | Feed data sharing (account level) | Not stated | On (recommended); Off | Not stated | Sets whether Search, Performance Max and Performance Max for Travel Goals campaigns receive feed data by default; for Performance Max only the account-level setting applies. | Not seen on screen | 2026-12-05 | F365, F366 |
 | IP exclusions | Admin menu > Account settings > IP exclusions section | — | Not stated | Account-level IP exclusions are set and managed only in account settings. | Not seen on screen | 2026-12-05 | F367, F368 |
@@ -348,8 +343,7 @@ Total: 925 rows.
 | Smart campaign budget | Budget card > Edit | Google recommended budget; Enter your own | Not stated | Sets the Smart campaign budget to Google's recommended amount or to your own amount. | Not seen on screen | 2026-12-05 | F469, F470 |
 | Target cost per action (Maximize conversions) | Campaign setup > Bidding section | — | Not stated | Checkbox that sets a target cost per action alongside Automatically maximize conversions. | Not seen on screen | 2026-12-05 | F471 |
 | Target CPA | Not stated | — | Not stated | Sets the cost per acquisition the bid strategy aims for; the page suggests lowering the target or choosing a custom one to match goals. Variants named in the sources: bid strategy; in-app actions. | Not seen on screen | 2026-12-17 | F472, F473 |
-| Target Impression Share placement | Not stated | Top of the page; Absolute top of the page | Not stated | Sets the page position the Target Impression Share bid strategy aims for, the top or absolute top of the page. | Not seen on screen | 2026-12-05 | F474 |
-| Target impression share placement | Not stated | Top; Absolute top; Anywhere | Not stated | Chooses the ad placement that the target impression share goal aims for. | Not seen on screen | 2026-12-05 | F475 |
+| Target Impression Share placement | Not stated | Top of the page; Absolute top of the page; Top; Absolute top; Anywhere | Not stated | Sets the page position the Target Impression Share bid strategy aims for, the top or absolute top of the page. Chooses the ad placement that the target impression share goal aims for. | Not seen on screen | 2026-12-05 | F474, F475 |
 | Target ROAS | Not stated | — | Not stated | Set using historical 30-day ROAS as a benchmark; check conversion goals before enabling value-based bidding. Variants named in the sources: bid strategy. | Not seen on screen | 2026-12-05 | F476–F478 |
 | Target ROAS target | Not stated | — | Not stated | Sets the return-on-ad-spend goal for Target ROAS; set it only after reporting enough conversion value, and a target set too high can keep average ROAS below target. | Not seen on screen | 2026-12-05 | F479–F481 |
 | Third-party event in campaign bidding | campaign bidding settings | — | Not stated | Lets you remove a third-party event and add a GA4 event for campaign bidding. | Not seen on screen | 2026-12-05 | F482 |
@@ -398,19 +392,14 @@ Total: 925 rows.
 | Location exclusion option | Campaign settings menu > Locations section | Presence | Presence | Excludes people likely to be located in excluded areas; Presence or Interest is no longer allowed for exclusions on Search, Display, Performance Max or Shopping. | Not seen on screen | 2026-12-05 | F586, F587 |
 | Location exclusions (store goal campaigns) | Campaign settings tab | Zip code; State; Country | Not stated | Locations can still be excluded by zip code, state or country without affecting the chosen store locations. | Not seen on screen | 2026-12-05 | F588 |
 | Location group | Not stated | No location assets; All locations | Account-level location group | Chooses which locations a campaign or ad group uses; an empty group behaves like No location assets. | Not seen on screen | 2026-12-05 | F589–F592 |
-| Location options | Campaign settings menu > Locations section | Presence or interest; Presence or Interest; Presence | Presence or Interest | Chooses whether ads reach people present in, or interested in, targeted locations; the Presence or Interest default cannot be opted out of. Variants named in the sources: Performance Max; Search, Display, Shopping; holdback campaigns; Search. | Not seen on screen | 2026-12-05 | F423, F586, F593–F606 |
-| Location options | Not stated | presence-only targeting | People physically in or frequently visiting the location, plus people interested in it | Targets only people who are in, or regularly in, the targeted locations, so ads do not serve outside them. Variants named in the sources: Demand Gen. | Not seen on screen | 2026-12-05 | F607–F610 |
-| Location options | Not stated | Physical location; Locations of interest; Both | Physical location and/or location of interest | Chooses whether ads appear for a person's physical location, locations of interest, or both. | Not seen on screen | 2026-12-05 | F611–F613 |
+| Location options | Campaign settings menu > Locations section | Presence or interest; Presence; presence-only targeting; Physical location; Locations of interest; Both | Presence or Interest | Chooses whether ads reach people present in, or interested in, targeted locations; the Presence or Interest default cannot be opted out of. Variants named in the sources: Performance Max; Search, Display, Shopping; holdback campaigns; Search. Targets only people who are in, or regularly in, the targeted locations, so ads do not serve outside them. Variants named in the sources: Demand Gen. Chooses whether ads appear for a person's physical location, locations of interest, or both. | Not seen on screen | 2026-12-05 | F423, F586, F593–F613 |
 | Location options (Demand Gen) | Campaign settings menu > Locations section | Location of presence; Location of interest | Location of presence and location of interest | Sets whether Demand Gen ads reach people present in or interested in targeted locations; these are the recommended defaults. | Not seen on screen | 2026-12-05 | F600, F614, F615 |
-| Locations | Audiences, keywords, and content dropdown menu | Include; Exclude | Not stated | Adds a location that is not in the list by name, then sets it to include or exclude. Variants named in the sources: Hotel campaign; other location, Include or Exclude. | Not seen on screen | 2026-12-05 | F616–F618 |
-| Locations | Not stated | countries; areas such as cities or territories; a radius around a location | Not stated | Lets advertisers choose the countries, areas or radius around a location where ads can show. | Not seen on screen | 2026-12-05 | F619 |
+| Locations | Audiences, keywords, and content dropdown menu | Include; Exclude; countries; areas such as cities or territories; a radius around a location | Not stated | Adds a location that is not in the list by name, then sets it to include or exclude. Variants named in the sources: Hotel campaign; other location, Include or Exclude. Lets advertisers choose the countries, areas or radius around a location where ads can show. | Not seen on screen | 2026-12-05 | F616–F619 |
 | Mobile and tablet device targeting | Settings tab > Advanced settings > Device section | — | Not stated | Sets device targeting for mobile and tablet devices. | Not seen on screen | 2026-12-05 | F620 |
 | Network and Devices settings (Travel) | Target Settings page of a Travel campaign | — | Not stated | These settings must not be selected on the Target Settings page of a Travel campaign. | Not seen on screen | 2026-12-05 | F621 |
 | Networks | Networks dropdown | Google TV | Google Search Network and Google search partners | Shopping campaigns show ads on the Google Search Network and Google search partners by default. Variants named in the sources: Video reach; Google TV; Shopping campaign; Search, Video, Shopping. | Not seen on screen | 2026-12-05 | F622–F627 |
 | Networks | Account or campaign settings | Opt in | Entire network | Opt in or out of networks; new campaigns show ads across the entire network by default. | Not seen on screen | 2026-12-05 | F363, F628 |
-| Networks | Not stated | Search Network; Display Network; Both | Not stated | Chooses whether a campaign targets the Search Network, the Display Network, or both. | Not seen on screen | 2026-12-05 | F629, F630 |
-| Networks (Search campaigns) | Not stated | Google search; Search partners; Google display ads | Not stated | Chooses whether Search campaign ads show on Google search, search partners and Google display ads. | Not seen on screen | 2026-12-05 | F631 |
-| Networks (Search) | Campaign settings | Google Search Network; Include Google search partners | Search partners are included | Chooses whether ads show only on Google Search or also on search partner websites. | Not seen on screen | 2026-12-05 | F632–F636 |
+| Networks (Search) | Campaign settings | Search Network; Display Network; Both; Google search; Search partners; Google display ads; Google Search Network; Include Google search partners | Search partners are included | Chooses whether a campaign targets the Search Network, the Display Network, or both. Chooses whether Search campaign ads show on Google search, search partners and Google display ads. Chooses whether ads show only on Google Search or also on search partner websites. | Not seen on screen | 2026-12-05 | F629–F636 |
 | Optimized targeting | Not stated | On | Not stated | Turning it on lets targeting widen when audience selections are too narrow; selections can still be removed or edited. Variants named in the sources: video campaigns. | Not seen on screen | 2026-12-05 | F637, F638 |
 | Page feeds for Dynamic Search Ads | Campaign > Settings > Dynamic Search Ads (under Additional settings) | — | Not stated | Chooses which uploaded page feeds the campaign uses; one or more feeds can be selected. | Not seen on screen | 2026-12-18 | F2027 |
 | Pay-per-lead locations | Campaigns menu > Settings | — | Not stated | Sets the locations a pay-per-lead campaign uses. | Not seen on screen | 2026-12-05 | F459 |
@@ -435,8 +424,7 @@ Total: 925 rows.
 |---|---|---|---|---|---|---|---|
 | Advertising goal (Demand Gen) | Create > Campaign, step 2 | Sales; Leads; Website Traffic; YouTube reach, views, and engagements; Create a campaign without a goal's guidance | Not stated | Sets the objective the Demand Gen campaign works toward, and the conversion goals are then selected based on that goal. | Not seen on screen | 2026-12-18 | F2050 |
 | Advertising objective | Not stated | Leads; Local store visits and promotions | Not stated | Leads shows only the lead form; Local store visits and promotions enables local customer optimization on a new Performance Max campaign. | Not seen on screen | 2026-12-05 | F650, F651 |
-| AI Max | Campaigns menu > Settings > select the campaign > AI Max section | On; Off | On | Turns AI Max on or off for the campaign; turning it off disables its features, and turning it back on restores earlier settings. Variants named in the sources: Search; Search campaign; Search for travel. | Not seen on screen | 2026-12-18 | F652–F660, F2086 |
-| AI Max for Search | Not stated | true | Not stated | Turns AI Max for Search on for a campaign when the API enable field is set to true. Variants named in the sources: API enable field. | Not seen on screen | 2026-12-17 | F661, F662 |
+| AI Max | Campaigns menu > Settings > select the campaign > AI Max section | On; Off | On | Turns AI Max on or off for the campaign; turning it off disables its features, and turning it back on restores earlier settings. Variants named in the sources: Search; Search campaign; Search for travel. Turns AI Max for Search on for a campaign when the API enable field is set to true. Variants named in the sources: API enable field. Turns on AI Max optimization, which is needed to use text customization. | Not seen on screen | 2026-12-18 | F652–F662, F946–F949, F2086 |
 | Bidding goal (Waze ads for store goals) | Not stated | Store visits; Store sales; Local actions (directions) | Not stated | Waze store-goal campaigns bid on these goals, and only in select markets. | Not seen on screen | 2026-12-05 | F663 |
 | Bulk edit campaigns (Edit) | Bulk mode | Enable; Pause; Remove | Not stated | Applies one status change to several selected campaigns at once; the top checkbox selects all campaigns in bulk mode. | Not seen on screen | 2026-12-05 | F664–F666 |
 | Campaign defaults (new Display campaigns) | Not stated | — | Suggested settings | New Display campaigns default to suggested settings that include AI capabilities; Smart Display settings can be replicated with new-campaign defaults. | Not seen on screen | 2026-12-05 | F667, F668 |
@@ -453,8 +441,7 @@ Total: 925 rows.
 | Campaign objective (Video views) | Not stated | YouTube reach, views and engagements | Not stated | Chosen with the Video views goal and Video campaign type to create a Video views campaign. | Not seen on screen | 2026-12-05 | F686 |
 | Campaign objective (Video) | Not stated | YouTube reach, views, and engagements objective; create a campaign without guidance | Not stated | Chooses the objective for a Video campaign, or builds the campaign without guidance. | Not seen on screen | 2026-12-05 | F687 |
 | Campaign start date | Campaigns > gear icon beside the campaign > Settings > Start and end dates (under Additional settings for an existing campaign) | — | Not stated | Sets the date the campaign begins; leaving the start date as today starts the campaign as soon as the first ads are approved, and the date can be edited only until it passes. | Not seen on screen | 2026-12-18 | F2019, F2057, F2081 |
-| Campaign status | Campaigns tab | Enabled; Paused; Removed | Not stated | Can be changed for several campaigns at once on the Campaigns tab; paused stays paused and enabled stays enabled when migrated. Variants named in the sources: pay-per-lead; manager account. | Not seen on screen | 2026-12-05 | F423, F688–F693 |
-| Campaign status | Status icon next to the campaign | Enable; Pause; Remove | Not stated | Turns a campaign on, pauses it while keeping settings and history, or removes it; pausing stops ads and further charges. | Not seen on screen | 2026-12-05 | F665, F694–F697 |
+| Campaign status | Campaigns tab | Enabled; Paused; Removed; Enable; Pause; Remove | Not stated | Can be changed for several campaigns at once on the Campaigns tab; paused stays paused and enabled stays enabled when migrated. Variants named in the sources: pay-per-lead; manager account. Turns a campaign on, pauses it while keeping settings and history, or removes it; pausing stops ads and further charges. | Not seen on screen | 2026-12-05 | F423, F665, F688–F697 |
 | Campaign type (Hotel) | Not stated | Hotel | Not stated | Chosen after selecting a campaign without a goal's guidance to create a hotel campaign. | Not seen on screen | 2026-12-05 | F698 |
 | Campaign type (Performance Max) | Campaign setup | Performance Max | Not stated | Chooses Performance Max as the campaign type during setup. | Not seen on screen | 2026-12-05 | F699 |
 | Campaign type at setup (Shopping) | Not stated | Performance Max campaign; Shopping campaign | Not stated | Lets you choose between creating a Performance Max campaign and continuing with a Shopping campaign. | Not seen on screen | 2026-12-05 | F700 |
@@ -472,7 +459,7 @@ Total: 925 rows.
 | New Demand Gen features (migrated campaigns) | Not stated | Opted out | Opted out | Migrated campaigns start opted out of new Demand Gen features; features with expanded functions default to the closest original setting. | Not seen on screen | 2026-12-05 | F713, F714 |
 | Non-skippable reach subtype | Not stated | Non-skippable reach | Not stated | Choosing this subtype creates a non-skippable reach campaign. | Not seen on screen | 2026-12-05 | F674, F715 |
 | Optimize your campaign for reach and frequency | Not stated | On | Not stated | Ticking this checkbox turns on group optimization for a video campaign group. | Not seen on screen | 2026-12-05 | F716 |
-| Promotion mode (hotel campaigns) | Not stated | On | Not stated | When it is on, you choose the promotion start and end dates. | Not seen on screen | 2026-12-05 | F717 |
+| Promotion mode (hotel campaigns) | Not stated | On; Off | Not stated | When it is on, you choose the promotion start and end dates. Setting for short promotional events lasting 3 to 14 days; turning it off ends the promotion early. | Not seen on screen | 2026-12-05 | F717, F950, F951 |
 | Reach goal (video campaign group) | Not stated | Frequency target; Expand reach | Not stated | Chooses a weekly frequency target between 2 and 7, or expanding reach to as many unique users as possible. | Not seen on screen | 2026-12-05 | F718, F719 |
 | Reach option (YouTube reservation) | Not stated | Standard reach; Premier reach | Not stated | Standard reach reserves YouTube inventory without special features; YouTube Select targeting is available only through premier reach. | Not seen on screen | 2026-12-05 | F720, F721 |
 | Reservation campaign start and end times | Not stated | — | 12 AM on the start date; 11:59 PM on the end date | Sets when a reservation campaign starts and ends; by default it starts at 12 AM on the start date and ends at 11:59 PM on the end date. | Not seen on screen | 2026-12-05 | F722 |
@@ -480,8 +467,7 @@ Total: 925 rows.
 | Smart campaign pause (Paused dropdown) | Campaign dashboard > Paused dropdown | Forever, or until I resume; Temporarily | Not stated | Pauses the Smart campaign until you resume it, or schedules a pause that resumes automatically after a chosen period. | Not seen on screen | 2026-12-05 | F725–F727 |
 | Target frequency range (Video) | General settings > Target frequency drop-down | Weekly; Monthly | Not stated | Sets how many times the same people see your ads; the supported target ranges are 2-7 for weekly and 4-12 for monthly. | Not seen on screen | 2026-12-18 | F2064 |
 | Target language | Campaign settings | — | Not stated | Sets the languages the ads target; advisers suggest selecting all languages so website visitors can be reached. Variants named in the sources: localization. | Not seen on screen | 2026-12-05 | F728–F730 |
-| Traffic destination (commerce media) | Not stated | Partner's website | Not stated | Choose Partner's website to create a commerce media campaign; the option appears only when the account is linked to a commerce partner. | Not seen on screen | 2026-12-05 | F731–F733 |
-| Traffic destination (Sales objective) | Not stated | your own website; a partner's website | Not stated | For a Sales objective, chooses whether traffic goes to your own website or a partner's website. | Not seen on screen | 2026-12-05 | F734 |
+| Traffic destination | Not stated | Partner's website; your own website; a partner's website | Not stated | Choose Partner's website to create a commerce media campaign; the option appears only when the account is linked to a commerce partner. For a Sales objective, chooses whether traffic goes to your own website or a partner's website. | Not seen on screen | 2026-12-05 | F731–F734 |
 | VTC on the Discover feed (Demand Gen) | Not stated | On | Not stated | When VTC is enabled on the Discover feed, all formats are billed at CPM. | Not seen on screen | 2026-12-05 | F735 |
 | Website URL (campaign settings) | Campaign settings | — | Not stated | If your URL only works with www, enter the www version of the URL in the campaign settings. | Not seen on screen | 2026-12-05 | F736 |
 | What are you advertising? (hotel campaigns) | Campaign setup | Hotels | Not stated | Selects Hotels as the advertised category for a Performance Max campaign. | Not seen on screen | 2026-12-05 | F699 |
@@ -493,12 +479,11 @@ Total: 925 rows.
 | Bid higher for loyalty program members | Settings tab > Customer retention section | Bid higher for loyalty program members | Not stated | Bids higher for loyalty program members; choose it only if you want to bid higher for loyalty members. | Not seen on screen | 2026-12-05 | F737, F738 |
 | Campaign priority (Shopping) | Campaigns > Campaigns > select the campaign > Settings tab > Campaign priority section | Low; Medium; High | Low | Sets which Shopping campaign wins the auction when bids are equal; a Shopping campaign must exist first. | Not seen on screen | 2026-12-18 | F739–F741, F2079 |
 | Campaign URL options (Performance Max) | Campaign settings > More settings > Campaign URL options | Account-level tracking template; Campaign-level tracking template | Not stated | Adds tracking information and customizes the landing page URL; Performance Max supports only the account-level or campaign-level tracking template. | Not seen on screen | 2026-12-18 | F2043 |
-| Change text customization settings (Performance Max) | Performance Max campaign settings > Asset Optimization | On; Off | On | Turns text customization on or off; turning it off marks such assets as removed and stops them serving. | Not seen on screen | 2026-12-18 | F742–F744, F2087 |
+| Text customization (Performance Max) | Performance Max campaign settings > Asset Optimization | On; Off | On | Turns text customization on or off; turning it off marks such assets as removed and stops them serving. Turns final URL text customization on or off separately; page feeds need the automatically created text setting on. Variants named in the sources: Performance Max. Turns Google's text generation on or off; it is a separate checkbox from Final URL text customization. | Not seen on screen | 2026-12-18 | F742–F744, F750–F756, F2087–F2089 |
 | Channel (Shopping) | Not stated | Local stores | Online website | Chooses the sales channel for the campaign's products; by default only products sold on the online website are shown. | Not seen on screen | 2026-12-05 | F745–F747 |
 | Channel exclusivity (Shopping) | Not stated | Single-channel | Not stated | Single-channel limits the campaign to products sold only in local stores, not online. | Not seen on screen | 2026-12-05 | F746, F747 |
 | Customer retention (loyalty program members) | Settings tab > Customer retention section | — | Not stated | Targets loyalty program members; it cannot be combined with New Customer Only or Retention Only in one campaign. | Not seen on screen | 2026-12-05 | F738, F748 |
 | Feed label (campaign settings) | Campaign settings | — | Not stated | Accepts several comma-separated label values to match more than one feed label. | Not seen on screen | 2026-12-05 | F749 |
-| Final URL text customization | Performance Max campaign settings > Asset Optimization | On; Off | On | Turns final URL text customization on or off separately; page feeds need the automatically created text setting on. Variants named in the sources: Performance Max. | Not seen on screen | 2026-12-18 | F750–F756, F2088 |
 | Hotel rate source | Not stated | I have a hotel center | Not stated | Selects where hotel rates come from; pick the linked Hotel Center account. | Not seen on screen | 2026-12-05 | F757 |
 | Inventory filters | Not stated | — | Not stated | Filter which products are included; updating filters before the stated date keeps online and local budgets separate. Variants named in the sources: Shopping; separate online and local budgets. | Not seen on screen | 2026-12-05 | F758–F760 |
 | Landing page images | Not stated | — | Not stated | Controls auto-generated landing page images; disable it, with Text Customization, to stop unwanted generated images. Variants named in the sources: Performance Max. | Not seen on screen | 2026-12-05 | F250, F761 |
@@ -510,7 +495,6 @@ Total: 925 rows.
 | Show member benefits | Settings tab > Customer retention section | On | Not stated | Shows loyalty price and shipping benefits on Shopping ads in eligible countries; Google recommends enabling it for all campaigns. | Not seen on screen | 2026-12-05 | F738, F773–F776 |
 | Store locations (Performance Max) | Campaign settings > Store locations | — | Not stated | Location groups are created and selected for targeting under store locations. | Not seen on screen | 2026-12-05 | F777 |
 | Text assets with Final URL (Performance Max) | Not stated | On | Not stated | Must be turned on to use a page feed when creating a Performance Max campaign. | Not seen on screen | 2026-12-05 | F778 |
-| Text customization generation (Performance Max) | Performance Max campaign settings > Asset Optimization | On; Off | On | Turns Google's text generation on or off; it is a separate checkbox from Final URL text customization. | Not seen on screen | 2026-12-18 | F750, F752, F2089 |
 | Tracking template (Shopping campaigns) | Additional settings > Campaign URL options | — | Not stated | Shopping campaign tracking templates and custom parameters are added under Campaign URL options. | Not seen on screen | 2026-12-05 | F779 |
 | URL exclusion rules (Performance Max) | Gear icon > Settings > URL exclusions > Rules tab | — | Not stated | Adds URL exclusion rules from the Rules tab of the URL exclusions settings for the campaign. | Not seen on screen | 2026-12-05 | F780, F781 |
 | Vehicle ads (Performance Max and Standard Shopping) | Not stated | On | Not stated | Turns vehicle ads on in the campaign; Standard Shopping gives more control over which inventory is shown. | Not seen on screen | 2026-12-05 | F782–F784 |
@@ -519,8 +503,7 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Ad rotation | Campaigns tab | Optimize; Do not optimize | Not stated | Optimize favours ads expected to get clicks in each auction; Google does not recommend Do not optimize for most advertisers. Variants named in the sources: Shopping, Search and Display. | Not seen on screen | 2026-12-05 | F423, F785–F789 |
-| Ad rotation | Not stated | Do not optimize: Rotate ads indefinitely; Rotate-evenly | Not stated | Sets how ads rotate; rotate-evenly settings enter ads into auctions evenly, but ads may still not rotate evenly. | Not seen on screen | 2026-12-05 | F790, F791 |
+| Ad rotation | Campaigns tab | Optimize; Do not optimize; Do not optimize: Rotate ads indefinitely; Rotate-evenly | Not stated | Optimize favours ads expected to get clicks in each auction; Google does not recommend Do not optimize for most advertisers. Variants named in the sources: Shopping, Search and Display. Sets how ads rotate; rotate-evenly settings enter ads into auctions evenly, but ads may still not rotate evenly. | Not seen on screen | 2026-12-05 | F423, F785–F791 |
 | Assets added in Search campaign setup | Create a Search campaign > Enhance ads with assets | Sitelink assets; Callout assets; Call assets; Structured snippet assets; App assets; Promotion assets; Lead form asset; Price assets; Location assets; Image assets | Sitelink, callout, and call assets | Adds extra information to Search ads; selecting Ad asset shows all available asset types. | Not seen on screen | 2026-12-18 | F2022 |
 | Auto-generated videos (Performance Max) | Campaign-level creative settings | — | Not stated | A campaign-level setting that helps you generate additional video assets for the campaign. | Not seen on screen | 2026-12-18 | F2044 |
 | Automatically created assets (legacy) | Edit > Change automatically created assets settings | Off | Not stated | Turning Off uses only assets you provide directly; once disabled, this legacy feature cannot be turned back on. | Not seen on screen | 2026-12-05 | F792–F794 |
@@ -614,9 +597,7 @@ Total: 925 rows.
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
 | Asset Optimization | Campaign settings | Off; On | On | Controls automated assets, including AI-generated callouts; turning it off or removing the website URL opts out. Variants named in the sources: AI Max experiment; pay-per-lead. | Not seen on screen | 2026-12-05 | F940–F945 |
-| Optimize your campaign with AI Max | Campaign settings page > AI Max panel | On; Off | Not stated | Turns on AI Max optimization, which is needed to use text customization. | Not seen on screen | 2026-12-05 | F946–F949 |
 | Promotion end date | Campaign settings | — | Not stated | Moving the end date earlier ends a promotion early. | Not seen on screen | 2026-12-05 | F950 |
-| Promotion Mode | Not stated | Off | Not stated | Setting for short promotional events lasting 3 to 14 days; turning it off ends the promotion early. | Not seen on screen | 2026-12-05 | F950, F951 |
 | Target ROAS and budget (during promotion) | Promotion Mode settings | — | Not stated | Target ROAS and budget changes during an active promotion must be made in the Promotion Mode settings. | Not seen on screen | 2026-12-05 | F952 |
 
 ### Campaign: Merchant Center and feeds
@@ -671,8 +652,7 @@ Total: 925 rows.
 | Mobile inventory types | Not stated | Mobile app; Mobile app interstitial; Mobile web | Not stated | Selecting all mobile inventory types makes ads always show on mobile inventory. | Not seen on screen | 2026-12-05 | F1007, F1008 |
 | NFL Lineup (Placement targeting) | Placement targeting | — | Not stated | Selecting it limits you to a restricted set of extra targeting options. | Not seen on screen | 2026-12-05 | F1009 |
 | Observation or Targeting setting | Not stated | Observation; Targeting | Not stated | Observation monitors performance without changing reach; Targeting narrows the ad group or campaign to selected audiences or content. | Not seen on screen | 2026-12-05 | F1010–F1013 |
-| Optimized targeting | Settings tab of an ad group > Optimized targeting section | On; Off | On | Lets Google's AI find high-intent users beyond narrow segments; for strict age or gender rules, use it rather than manual exclusions. Variants named in the sources: Demand Gen; product feed campaign. | Not seen on screen | 2026-12-05 | F1014–F1025 |
-| Optimized targeting | Not stated | Opt out | Not stated | Optimized targeting uses Google AI to find audiences beyond the ones you selected; you can opt out if you are not looking for new audiences. | Not seen on screen | 2026-12-05 | F1026, F1027 |
+| Optimized targeting | Settings tab of an ad group > Optimized targeting section | On; Off; Opt out | On | Lets Google's AI find high-intent users beyond narrow segments; for strict age or gender rules, use it rather than manual exclusions. Variants named in the sources: Demand Gen; product feed campaign. Optimized targeting uses Google AI to find audiences beyond the ones you selected; you can opt out if you are not looking for new audiences. | Not seen on screen | 2026-12-05 | F1014–F1027 |
 | Parental status targeting | Not stated | Parent; Not a parent; Unknown | Unknown | Targets chosen parental statuses; Unknown is selected by default and keeping it reaches sites that opt out of demographic targeting. | Not seen on screen | 2026-12-05 | F973, F975, F1028 |
 | Placement status and bids | Placements page | — | Not stated | Placements can be paused, enabled, removed, edited, or have their bids changed from the Placements page. | Not seen on screen | 2026-12-05 | F1029 |
 | Placement targeting mode (Display) | Not stated | Show only on those placements; Show on all eligible placements | Show only on those placements | Chooses whether ads run only on added placements or on all eligible placements based on other targeting, with placement bids raised. | Not seen on screen | 2026-12-05 | F1030, F1031 |
@@ -692,9 +672,7 @@ Total: 925 rows.
 |---|---|---|---|---|---|---|---|
 | Keyword bid (Max CPC) | Keywords page | — | Not stated | A keyword's own Max CPC overrides the ad group default bid for that keyword. | Not seen on screen | 2026-12-05 | F1047–F1049 |
 | Keyword column (statistics) | Column icon > Attributes | — | Hidden | The Keyword column is hidden by default; check the Keyword box under Attributes and select Apply to show it. | Not seen on screen | 2026-12-05 | F1050, F1051 |
-| Keyword match type | Not stated | Broad match; Exact; Phrase | Broad match | Sets how a keyword matches searches; broad match is the default. Exact or phrase keywords can be switched to broad match in the Match Type column. | Not seen on screen | 2026-12-05 | F1052–F1059 |
-| Keyword match type | Not stated | Broad; Phrase; Exact; Negative | Not stated | Edits the match type of existing keywords to broad, phrase, exact or negative. | Not seen on screen | 2026-12-05 | F1060 |
-| Keyword match type | Not stated | Broad match; Phrase; Exact match | Broad match | Sets how closely a keyword's searches must match; broad match is the default for every keyword. | Not seen on screen | 2026-12-17 | F1061, F1062 |
+| Keyword match type | Not stated | Broad match; Exact; Phrase; Broad; Negative; Exact match | Broad match | Sets how a keyword matches searches; broad match is the default. Exact or phrase keywords can be switched to broad match in the Match Type column. Edits the match type of existing keywords to broad, phrase, exact or negative. Sets how closely a keyword's searches must match; broad match is the default for every keyword. | Not seen on screen | 2026-12-17 | F1052–F1062 |
 | Keyword text and match type (mobile app) | Mobile app keyword edit screen | — | Not stated | Lets you change a keyword's text or match type in the app. | Not seen on screen | 2026-12-05 | F1063 |
 | Negative keyword match type | Not stated | Broad | Broad | A broad negative keyword blocks an ad when the search contains all its terms in any order. Variants named in the sources: Search. | Not seen on screen | 2026-12-17 | F1064–F1066 |
 | Search term matching | Ad groups > Settings > AI Max | On; Off | Turns on | Lets you turn search term matching off for specific ad groups once it is enabled at campaign level. Variants named in the sources: ad group; AI Max experiment; AI Max. | Not seen on screen | 2026-12-05 | F560, F937, F938, F940–F942, F1067–F1069 |
@@ -743,8 +721,7 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Ad group status | Not stated | Paused | Not stated | A paused ad group does not show products; enable the ad group to show them. | Not seen on screen | 2026-12-05 | F1122 |
-| Ad group status | Ad groups list > Edit drop-down | Enable; Pause; Remove | Not stated | Pauses or enables one ad group from its status icon; the Edit drop-down also offers Remove. | Not seen on screen | 2026-12-05 | F1123–F1125 |
+| Ad group status | Ad groups list > Edit drop-down | Paused; Enable; Pause; Remove | Not stated | A paused ad group does not show products; enable the ad group to show them. Pauses or enables one ad group from its status icon; the Edit drop-down also offers Remove. | Not seen on screen | 2026-12-05 | F1122–F1125 |
 | Ad group type | Not stated | Standard | Standard | Standard is the default ad group type. | Not seen on screen | 2026-12-05 | F1126 |
 | Ad group type (hotel campaign) | Not stated | Travel Promotion Ads | Not stated | Selecting Travel Promotion Ads as the ad group type creates Travel Promotion Ads in a hotel campaign. | Not seen on screen | 2026-12-05 | F1127 |
 | Dynamic ad group domain | Create a Search campaign > Set up ad groups > Create dynamic ad groups | — | Not stated | Sets the website domain or subdomain that Google uses to generate dynamic ads. | Not seen on screen | 2026-12-18 | F2024 |
@@ -787,7 +764,7 @@ Total: 925 rows.
 | Asset scheduling (callout asset) | Edit callout window > Advanced options | Start date; End date; Add Schedule | Not stated | Sets when the callout starts and stops appearing, and adds more timeframes for it to appear. | Not seen on screen | 2026-12-18 | F2101 |
 | Asset scheduling (sitelink asset) | Assets > Associations > Edit > Advanced options | Start date; End date; Add Schedule | Not stated | Limits a sitelink to a start and end date, and to chosen days and times. | Not seen on screen | 2026-12-18 | F2097 |
 | Auto-generated assets (asset group) | Asset group page | — | Auto-generate assets | Lets Google create assets when you supply none; Google recommends adding your own assets so the campaign serves across surfaces. | Not seen on screen | 2026-12-18 | F2047 |
-| Auto-generated video ads (Demand Gen) | Not stated | Enable; Disable | Not stated | Turns auto-generated video ads on or off at ad level; App and Performance Max disable them when you upload your own videos. | Not seen on screen | 2026-12-05 | F1149, F1150 |
+| Auto-generated video ads | Ad settings | Enable; Disable; On; Off | On | Turns auto-generated video ads on or off at ad level; App and Performance Max disable them when you upload your own videos. Creates video ads automatically for new campaigns; they turn off once you upload your own videos, and can be turned off in ad settings. | Not seen on screen | 2026-12-05 | F1149, F1150, F1213–F1215 |
 | Automatically created assets (Performance Max) | Performance Max campaign settings | Off | Not stated | Lets you turn off unwanted auto-generated assets in Performance Max campaigns. | Not seen on screen | 2026-12-05 | F1151 |
 | Automatically shown assets | Not stated | Opt out | Not stated | Advertisers can opt out of automatically shown assets. | Not seen on screen | 2026-12-05 | F1152 |
 | Bookings | Not stated | On | On | On by default only for eligible verticals with an active booking integration on the Business Profile. | Not seen on screen | 2026-12-05 | F1153 |
@@ -795,9 +772,7 @@ Total: 925 rows.
 | Bulk edit options (app assets) | Not stated | Edit; Find and replace; Add text; Change case | Not stated | Offers these bulk editing options for app assets. | Not seen on screen | 2026-12-05 | F1155 |
 | Call asset schedule (Advanced options) | Advanced options | — | Not stated | A call asset can be scheduled to show only on set days and hours. | Not seen on screen | 2026-12-05 | F1156 |
 | Call assets (responsive search ads) | More Asset Types | — | Not stated | Adds call assets to responsive search ads. | Not seen on screen | 2026-12-05 | F1157 |
-| Call to action | Not stated | Automated; chosen from a list | Automated | A call to action is required, one per asset group, either automated by default or chosen from a list. Variants named in the sources: asset group; CTA. | Not seen on screen | 2026-12-05 | F1158, F1159 |
-| Call to action | Not stated | Automated by default; Chosen from a list; Sign up; Subscribe | Automated | Sets the call-to-action button; one is required, and it is automated by default or picked from a list that matches the goal. | Not seen on screen | 2026-12-05 | F1160–F1162 |
-| Call to action | Not stated | Automated by default; Selected from a list | Automated | Each ad needs one call to action, either automated or chosen from a list. | Not seen on screen | 2026-12-05 | F1163 |
+| Call to action | Not stated | Automated; chosen from a list; Automated by default; Sign up; Subscribe; Selected from a list | Automated | A call to action is required, one per asset group, either automated by default or chosen from a list. Variants named in the sources: asset group; CTA. Sets the call-to-action button; one is required, and it is automated by default or picked from a list that matches the goal. Each ad needs one call to action, either automated or chosen from a list. | Not seen on screen | 2026-12-05 | F1158–F1163 |
 | Call-to-action button type (location assets) | Not stated | Phone calls; Directions; Lead form submissions; Appointments | Not stated | Chooses the call-to-action button shown on ads, depending on business and campaign settings. | Not seen on screen | 2026-12-05 | F1164 |
 | Companion banner (video ad) | Video ad creation | Auto-generated from channel videos; Manual upload | Not stated | Sets the image shown beside the video; companion banners appear on computers only. | Not seen on screen | 2026-12-18 | F2069 |
 | Countdown time zone | Not stated | Ad viewer's time zone; Account time zone | Not stated | Counts down to the end time in each viewer's time zone or in the Google Ads account's time zone. | Not seen on screen | 2026-12-05 | F1165, F1166 |
@@ -816,7 +791,7 @@ Total: 925 rows.
 | Final URL for mobile (Ad URL options) | Ad URL options | — | Not stated | Separate mobile landing pages, such as AMP pages, are entered in this field. | Not seen on screen | 2026-12-05 | F1182 |
 | Final URL suffix (ad) | Campaigns > Ads > Edit > Ad URL options (advanced) | — | Not stated | Sets a final URL suffix for one ad. | Not seen on screen | 2026-12-18 | F2036 |
 | Headlines (responsive search ad) | Campaigns > Ads > plus button > Responsive search ad | — | Not stated | Provides the headlines that Google Ads combines into ads; enter a minimum of 3 headlines and up to 15. | Not seen on screen | 2026-12-18 | F2028 |
-| Image enhancements | Not stated | Opt out | Not stated | Opting out is advised, because image enhancements can crop your own AI label. | Not seen on screen | 2026-12-05 | F1183 |
+| Image enhancements | Settings > Asset optimization | Opt out; On; Off | On | Opting out is advised, because image enhancements can crop your own AI label. Can be turned off at any time; App campaigns turn it on when a performance opportunity is detected. Variants named in the sources: Performance Max; Demand Gen; App. | Not seen on screen | 2026-12-05 | F1183, F1222–F1228 |
 | Image, logo and video assets (responsive display ad) | Ad assets section > Images, Logos and Videos buttons | Images; Logos; Videos | Not stated | Images can be landscape (1.91:1, 1200 x 628 pixels) or square (1200 x 1200 pixels); logos can be landscape (4:1, 1200 x 300 pixels) or square (1200 x 1200 pixels); a video is added as a YouTube link. | Not seen on screen | 2026-12-18 | F2103 |
 | Keyword insertion | Not stated | Manual method | Not stated | Can correct misspelled keywords or show default text; in the manual method, insert {keyword:default text} where the keyword should appear. | Not seen on screen | 2026-12-05 | F1184–F1186 |
 | Landing page preview | Final URL card | On; Off | On | Shows a landing page preview for new campaigns; turn it off by unchecking the box in the Final URL card. Variants named in the sources: Demand Gen video creative optimizations. | Not seen on screen | 2026-12-05 | F1187–F1189 |
@@ -848,13 +823,11 @@ Total: 925 rows.
 | AI label | Not stated | Label the asset as AI; Not to label it | Not stated | Chooses, when managing AI labels in campaign creation, whether each asset is labelled as AI. Variants named in the sources: asset; YouTube video. | Not seen on screen | 2026-12-05 | F1209–F1211 |
 | Animated images | Not stated | Checked | Checked | Checkbox for animated images; checked by default in existing Demand Gen campaigns. Variants named in the sources: image enhancements; Demand Gen. | Not seen on screen | 2026-12-05 | F1207, F1208 |
 | Audio ad duration | Not stated | Non-skippable at 6-15 seconds; Skippable at 15-30 seconds; Custom at 6-30 seconds | Not stated | Sets the length of an audio ad as non-skippable, skippable or custom. | Not seen on screen | 2026-12-05 | F1212 |
-| Auto-generated video ads | Ad settings | On; Off | On | Creates video ads automatically for new campaigns; they turn off once you upload your own videos, and can be turned off in ad settings. | Not seen on screen | 2026-12-05 | F1213–F1215 |
 | Creative types (Demand Gen) | Not stated | Image; Video | Image and Video | Image and Video creative types are selected by default in Demand Gen ads. | Not seen on screen | 2026-12-05 | F1216 |
 | Description and long headline fields | Not stated | — | Blank | Blank by default in the automatically created multi-format ad; they must be provided when the campaign is changed. | Not seen on screen | 2026-12-05 | F1217, F1218 |
 | Desired video duration (Trim video) | Trim video > Desired video duration section | — | Not stated | Lets you select the desired duration of a trimmed video. | Not seen on screen | 2026-12-05 | F1219 |
 | Display ad format (responsive or uploaded) | Not stated | Responsive; Uploaded Display ads | Responsive | Display ads are responsive unless uploaded Display ads are used. | Not seen on screen | 2026-12-05 | F1220 |
 | Google AI image enhancements | Not stated | Crop; Uncrop; Animate; Blur; Filter | Not stated | Google AI can enhance uploaded images with these options. | Not seen on screen | 2026-12-05 | F1221 |
-| Image Enhancement | Settings > Asset optimization | On; Off | On | Can be turned off at any time; App campaigns turn it on when a performance opportunity is detected. Variants named in the sources: Performance Max; Demand Gen; App. | Not seen on screen | 2026-12-05 | F1222–F1228 |
 | Landing page images | Settings > Asset optimization | On; Off | Enabled (new Performance Max campaigns when opted into Dynamic images) | Lets Google use landing page images in Performance Max ads; set with its checkbox under Asset optimization. Variants named in the sources: Performance Max. | Not seen on screen | 2026-12-05 | F1222, F1224, F1229–F1233 |
 | Optional creative options (Video action) | Not stated | Sitelink assets; Lead form assets; Product feeds from Merchant Center | Not stated | Adds a creative option to Video action ads; only one option can serve at a time, and only on the mobile skippable in-stream format. | Not seen on screen | 2026-12-05 | F1234–F1237 |
 | Product Feed option (CPM Masthead) | Not stated | Product Feed | Not stated | Works only with CPM Masthead on mobile. | Not seen on screen | 2026-12-05 | F1238 |
@@ -930,8 +903,7 @@ Total: 925 rows.
 | Click-through conversion window | Settings tab of the conversion action's Edit settings | — | 30 days | Sets how long after an ad click a conversion can count; applies to web, imported, in-app and phone call conversions and to App campaigns. | Not seen on screen | 2026-12-05 | F1322–F1326 |
 | Click-through window (local actions) | Conversions goal page | — | 30 days | Sets the click-through window for local actions conversions; it can be changed on the conversions goal page. | Not seen on screen | 2026-12-05 | F1327 |
 | Conversion action count (secondary action) | Not stated | Secondary action not used for bidding optimization | Not stated | Keeps the conversion action out of the Conversions column and out of bid optimization. | Not seen on screen | 2026-12-05 | F1328 |
-| Conversion action optimization | Conversion action optimization section of the goal | Primary; Secondary (observe only) | Secondary | Sets whether a conversion action is primary or secondary; wrong settings can stop Smart Bidding optimizing effectively. Variants named in the sources: primary or secondary. | Not seen on screen | 2026-12-05 | F1329–F1334 |
-| Conversion action optimization (Primary or Secondary) | Edit settings (conversion action) | Primary; Secondary | Not stated | Sets a Secondary call conversion action to Primary optimization. | Not seen on screen | 2026-12-05 | F1335 |
+| Conversion action optimization | Conversion action optimization section of the goal | Primary; Secondary (observe only); Secondary | Secondary | Sets whether a conversion action is primary or secondary; wrong settings can stop Smart Bidding optimizing effectively. Variants named in the sources: primary or secondary. Sets a Secondary call conversion action to Primary optimization. | Not seen on screen | 2026-12-05 | F1329–F1335 |
 | Conversion action primary or account default | Not stated | Primary; Account default | Not stated | Marks a conversion action as primary or as the account default, which changes the conversion goal; do this only after reporting is verified. | Not seen on screen | 2026-12-05 | F1336–F1339 |
 | Conversion action primary or secondary | Not stated | Primary; Secondary | Not stated | Sets whether a conversion action is primary or secondary; a wrong choice can stop Smart Bidding from optimizing well. | Not seen on screen | 2026-12-05 | F1340, F1341 |
 | Conversion action sharing | Manager account | — | Not stated | Conversion actions are shared across client accounts only through sharing set up in the manager account. Variants named in the sources: manager account. | Not seen on screen | 2026-12-05 | F1342, F1343 |
@@ -981,9 +953,8 @@ Total: 925 rows.
 | Engaged-view conversion window | Conversion action settings | — | 1 day | Sets how long conversions are tracked after an ad interaction for these campaign types and App Connect in-app actions. Variants named in the sources: Video Action, Demand Gen, Performance Max, App Connect; App campaigns for engagement. | Not seen on screen | 2026-12-05 | F1448, F1451, F1452 |
 | Engaged-view conversion window (App campaigns for installs) | Conversion action settings | — | 2 days | Sets how long conversions are tracked after an ad interaction; for App campaigns for installs the default is this window. | Not seen on screen | 2026-12-05 | F1448, F1453 |
 | Enhanced conversions | Conversion settings | On | Not stated | From April 2026 web and leads enhanced conversions are one combined setting; upgrading offline import for leads also enables engaged-view and cross-device conversions. Variants named in the sources: web; app; account level; account or conversion action; web and leads. | Not seen on screen | 2026-12-05 | F1427, F1454–F1468 |
-| Enhanced conversions for leads | Conversions > Settings | On | Not stated | Requires a Google-default attribution model such as data-driven attribution, and customer data terms accepted in account settings. | Not seen on screen | 2026-12-05 | F1469–F1474 |
-| Enhanced conversions for leads | Goals Settings | Google tag; Google Tag Manager | Not stated | Turns on enhanced conversions for leads, with Google tag or Google Tag Manager as the method. | Not seen on screen | 2026-12-05 | F1475 |
-| Enhanced conversions for leads tag method | Not stated | Google tag; Google Tag Manager | Not stated | Chooses Google tag or Google Tag Manager, depending on how the tag is set up on the website. | Not seen on screen | 2026-12-05 | F1476 |
+| Enhanced conversions for leads | Conversions > Settings | On | Not stated | Requires a Google-default attribution model such as data-driven attribution, and customer data terms accepted in account settings. Ticking the checkbox turns on enhanced conversions for leads. | Not seen on screen | 2026-12-05 | F1469–F1474, F1565 |
+| Enhanced conversions for leads tag method | Goals Settings | Google tag; Google Tag Manager | Not stated | Turns on enhanced conversions for leads, with Google tag or Google Tag Manager as the method. Chooses Google tag or Google Tag Manager, depending on how the tag is set up on the website. | Not seen on screen | 2026-12-05 | F1475, F1476 |
 | Enhanced conversions for web | Settings under the Goals icon > Enhanced conversions for web panel | On; Off | Not stated | Turning it on requires confirming Google Ads policy compliance and accepting the Data Processing Terms; clearing the checkbox turns it off. | Not seen on screen | 2026-12-05 | F1477–F1485 |
 | Enhanced conversions method | Not stated | Google tag | Not stated | Manual or Tag Manager setups must have this method set to Google tag after the app is set up. | Not seen on screen | 2026-12-05 | F1486 |
 | Enhanced conversions setup method | Not stated | Automatic; CSS selector; JavaScript | Not stated | Chooses how user-provided data is set up and managed; URL-set conversions can only use JavaScript, CSS selector or automatic. | Not seen on screen | 2026-12-05 | F1487–F1489 |
@@ -1025,7 +996,6 @@ Total: 925 rows.
 | Store visits conversion goal level | Not stated | Account-default goal | Not stated | Sets whether the store visits goal applies per campaign or as an account default, which Google recommends where possible. | Not seen on screen | 2026-12-05 | F1560, F1561 |
 | Tag account dropdown | Not stated | Skip for now | Not stated | If you lack access to a tag's Google account, unselect the tag or choose Skip for now. | Not seen on screen | 2026-12-05 | F1562 |
 | Tracking method | Not stated | Track conversions from clicks | Not stated | Chooses the tracking method for the Zoho CRM offline conversion import. Variants named in the sources: Oracle conversion import; Zoho CRM offline import. | Not seen on screen | 2026-12-05 | F1563, F1564 |
-| Turn on enhanced conversions for leads | Conversions settings > Enhanced conversions for leads | — | Not stated | Ticking the checkbox turns on enhanced conversions for leads. | Not seen on screen | 2026-12-05 | F1565 |
 | URL for URL-based conversions | Conversion action settings | — | Not stated | The exact URL must be entered in the conversion action settings. | Not seen on screen | 2026-12-05 | F1566 |
 | User data (tag field user_data) | Not stated | null | Not stated | Setting user_data to null opts out of user-data collection on select pages. Variants named in the sources: event tag; event settings. | Not seen on screen | 2026-12-05 | F1567, F1568 |
 | User-provided data setup method | Enhanced conversions panel | — | Not stated | A dropdown in the enhanced conversions panel selects how user-provided data is set up. | Not seen on screen | 2026-12-05 | F1569 |
@@ -1039,7 +1009,7 @@ Total: 925 rows.
 
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
-| Ad user data (tag field ad_user_data) | Not stated | eu_consent_policy; granted; regional default | Not stated | Passes consent choices to Google; eu_consent_policy applies in consent-required regions, granted or regional default elsewhere. | Not seen on screen | 2026-12-05 | F1578, F1579 |
+| Ad user data (tag field ad_user_data) | Not stated | eu_consent_policy; granted; regional default; denied | Unset | Passes consent choices to Google; eu_consent_policy applies in consent-required regions, granted or regional default elsewhere. Denying it disables personal-data use for online advertising, including user_id and user-provided data. Variants named in the sources: consent. | Not seen on screen | 2026-12-05 | F1578, F1579, F1824–F1827 |
 | Add CDN (gateway setup) | Not stated | Add CDN | Not stated | May need to be chosen when the gateway is already set up for another URL. | Not seen on screen | 2026-12-05 | F1580 |
 | Additional Consent Checks | Not stated | Not set; No additional consent required | Not set | Not set means no additional consent checks; No additional consent required tells Tag Manager the tag needs none to fire. | Not seen on screen | 2026-12-05 | F1581–F1583 |
 | Additional Google tag ID (Webflow) | Apps & Integrations | — | Not stated | Adds an additional Google tag ID to the Webflow site. | Not seen on screen | 2026-12-05 | F1584 |
@@ -1072,8 +1042,7 @@ Total: 925 rows.
 | Debug mode (test device) | Not stated | On | Not stated | Turn it on for the test device so purchase parameters can be checked in DebugView. | Not seen on screen | 2026-12-05 | F1631 |
 | Default ad_storage consent state | Not stated | denied | denied | Setting the default ad_storage state to denied stops Google Ads using these cookies and IDs; consent defaults are denied unless configured otherwise. | Not seen on screen | 2026-12-05 | F1632, F1633 |
 | Default consent settings by region or globally | Not stated | By region; Globally | Not stated | Default consent can be set per region or globally, with a second block covering all regions not listed. | Not seen on screen | 2026-12-05 | F1634, F1635 |
-| Default consent state (ad_storage and related) | Not stated | denied | denied | Default script sets ad_storage, ad_user_data, ad_personalization and analytics_storage to denied. | Not seen on screen | 2026-12-05 | F1636–F1638 |
-| Default consent state by consent type | Not stated | Denied | Not stated | Sets the default consent state for ad_storage, analytics_storage, ad_user_data and ad_personalization, before any tags use or update consent. | Not seen on screen | 2026-12-05 | F1639–F1642 |
+| Default consent state | Not stated | denied | denied | Default script sets ad_storage, ad_user_data, ad_personalization and analytics_storage to denied. Sets the default consent state for ad_storage, analytics_storage, ad_user_data and ad_personalization, before any tags use or update consent. Each consent parameter starts as denied in this setup, which Google recommends for compliance. Variants named in the sources: My Agile Privacy setup. | Not seen on screen | 2026-12-05 | F1636–F1642, F1865, F1866 |
 | Default Google consent state (Concord GTM setup) | Not stated | Denied | Not stated | Recommended starting state for the default Google consent settings in the Concord Google Tag Manager setup. | Not seen on screen | 2026-12-05 | F1643 |
 | Destination permissions | External Account Links section of container admin settings | — | Not stated | Lets you change destination permissions at any time. | Not seen on screen | 2026-12-05 | F1644 |
 | Disable Analytics Cookies toggle (Opt In and Out style) | Not stated | On | Not stated | With the Opt In and Out cookie banner style, this toggle is always On. | Not seen on screen | 2026-12-05 | F1645 |
@@ -1199,7 +1168,6 @@ Total: 925 rows.
 | Setting | Where | Options | Default | What it changes | Screen | Checked | Source |
 |---|---|---|---|---|---|---|---|
 | Ad personalization (tag field ad_personalization) | Not stated | denied; Granted; Denied | Unset | Granted sets the desired consent status to grant; Denied sets it to deny and empties the CPS list. Variants named in the sources: consent. | Not seen on screen | 2026-12-05 | F1589, F1822–F1826 |
-| Ad user data (tag field ad_user_data) | Not stated | denied; Granted; Denied | Unset | Denying it disables personal-data use for online advertising, including user_id and user-provided data. Variants named in the sources: consent. | Not seen on screen | 2026-12-05 | F1824–F1827 |
 | Advertising features for opted-out users | Display Features guide | — | Not stated | Advertising features such as remarketing can be disabled for opted-out users, and the Google Ads or Floodlight tag can be made inactive for them. | Not seen on screen | 2026-12-05 | F1828, F1829 |
 | App data collection | App analytics card > Details > 3-dot icon > Edit source | Specific attributes; Standard data | Not stated | Sets the app data used for remarketing; specific attributes tailor ads to user activity, while standard data collects general website visit data. | Not seen on screen | 2026-12-05 | F1830–F1833 |
 | Audience data source options | Tools icon > Data manager | — | Not stated | Audience data source options are managed on the Data manager page. | Not seen on screen | 2026-12-05 | F1834 |
@@ -1217,7 +1185,6 @@ Total: 925 rows.
 | Data manager connection audience segments and conversion actions | Tools > Data manager | — | Not stated | Adds an audience segment or conversion action to an existing Data manager connection. | Menu entry Tools > Data manager seen | 2026-12-05 | F1862 |
 | Data source (Data manager) | Not stated | Google Analytics; Firebase | Not stated | Chooses the data source when connecting a product in Data manager. | Not seen on screen | 2026-12-05 | F1863 |
 | Data source for GA audiences | Not stated | Google Analytics (GA4) and Firebase | Not stated | Sets the data source used when connecting Google Analytics audiences. | Not seen on screen | 2026-12-05 | F1864 |
-| Default consent state | Not stated | Denied | Denied | Each consent parameter starts as denied in this setup, which Google recommends for compliance. Variants named in the sources: My Agile Privacy setup. | Not seen on screen | 2026-12-05 | F1637, F1865, F1866 |
 | Default Firebase segments | Not stated | All users; Purchasers | Not stated | Appear in Google Ads only when the account is linked to a Firebase project. | Not seen on screen | 2026-12-05 | F1867–F1869 |
 | Default personal data settings | Data Manager | — | Not stated | Chooses defaults for personal data received through the website tag and personal data uploaded to Google. | Not seen on screen | 2026-12-05 | F1870 |
 | Disable interest-based ads (YouTube) | YouTube Studio > Settings > Channel > Advanced Settings | — | Not stated | Checkbox in YouTube Studio Advanced Settings that disables interest-based ads. | Not seen on screen | 2026-12-05 | F1871 |
