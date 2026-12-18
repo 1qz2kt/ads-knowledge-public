@@ -574,7 +574,7 @@ Total: 657 rows.
 | Creative format | Not stated | Singular Media Card; Media Card | Not stated | Sets the creative format for Streaming Ads. | 2026-12-05 | F399 |
 | Creative generation | Add optimizations in Manage creatives | — | Not stated | Turns on auto-generated videos. | 2026-12-05 | F34 |
 | Creative source | Not stated | TikTok Post; uploaded video | Not stated | Sets whether the creative is a TikTok Post that belongs to the selected Identity or an uploaded video. | 2026-12-05 | F397 |
-| Creative type `creative_type` | /ad/create/ | SHOP_PDP; SHOP_PLP; SHORT_VIDEO_LIVE; DIRECT_LIVE; PSA; CUSTOM_INSTANT_PAGE; AUTO_INVENTORY_INSTANT_PAGE | Not stated | Sets the creative type for shopping and special scenarios; SHOP_PLP takes 6 to 50 product links and DIRECT_LIVE allows one live room per campaign. | 2026-12-17 | F948 |
+| Creative type `creative_type` | /ad/create/ | SHORT_VIDEO_LIVE; DIRECT_LIVE; PSA; CUSTOM_INSTANT_PAGE; AUTO_INVENTORY_INSTANT_PAGE | Not stated | Sets the creative type for shopping and special scenarios; DIRECT_LIVE allows one live room per campaign; the response also lists SHOP_PDP and SHOP_PLP (6 to 50 product links). | 2026-12-18 | F948 |
 | Creator content sources | Not stated | TikTok One production; Content Suite videos; specific video codes | Not stated | Lists where creator content for auto-selected creatives comes from. | 2026-12-05 | F685 |
 | CTA module | Advanced settings | Dynamic CTA; AIGC CTA | Not stated | The CTA module is set automatically in advanced settings, where CTAs can be deleted or added; Performance Ads other than GMV Max can use Dynamic CTA and AIGC CTA. | 2026-12-05 | F409, F410 |
 | Dark post status `dark_post_status` | /ad/create/ | ON; OFF | ON | A dark post does not appear on the creator's homepage; OFF is allowed only if neither the identity nor the ad account enforces Show through ads only mode. | 2026-12-17 | F930 |
@@ -696,10 +696,10 @@ Total: 657 rows.
 |---|---|---|---|---|---|---|
 | Ad authorization toggle | video settings | — | Not stated | Turning off the ad authorization toggle ends TikTok's licence to Project Content after the initial 2-year period; otherwise it renews automatically for further 2-year periods. | 2026-12-05 | F846, F847 |
 | Automated chat | Not stated | — | automated chat flow | Lets you choose response types, such as collecting user contacts; choosing the Leads goal makes the automated chat flow the default. | 2026-12-05 | F608, F609 |
-| Brand safety post-bid partner | /ad/create/ | UNSET; DOUBLE_VERIFY; IAS; ZEFR | Not stated | Sets the post-bid brand safety verification partner for the ad. | 2026-12-17 | F946 |
+| Brand safety post-bid partner | /ad/create/ | DOUBLE_VERIFY; IAS; ZEFR | Not stated | Sets the post-bid brand safety verification partner for the ad; the response also shows UNSET. | 2026-12-18 | F946 |
 | Bulk Edit fields | Not stated | Ad Status; Name; Creative; Text; Destination Link | Not stated | Sets which ad fields can be changed in bulk with Bulk Edit. | 2026-12-05 | F72 |
 | Instant Form | Destination section | — | Not stated | An Instant Form is created or attached at the ad level after the ad group is set up. | 2026-12-05 | F797 |
-| Viewability post-bid partner `viewability_postbid_partner` | /ad/create/ | UNSET; MOAT; DOUBLE_VERIFY; IAS; ZEFR | Not stated | Sets the post-bid viewability partner; TikTok recommends MOAT over vast_moat_enabled. | 2026-12-17 | F946 |
+| Viewability post-bid partner `viewability_postbid_partner` | /ad/create/ | MOAT; DOUBLE_VERIFY; IAS; ZEFR | Not stated | Sets the post-bid viewability partner; TikTok recommends MOAT over vast_moat_enabled; the response also shows UNSET. | 2026-12-18 | F946 |
 | Upgraded Smart+ ad status `operation_status` | /smart_plus/ad/create/ | ENABLE; DISABLE | ENABLE | Sets whether the ad is on when created. | 2026-12-18 | F1141, F1147 |
 | Upgraded Smart+ AI-generated disclosure `aigc_disclosure_type` | /smart_plus/ad/create/ | SELF_DISCLOSURE; NOT_DECLARED | NOT_DECLARED (valid only when identity_type is CUSTOMIZED_USER) | Declares AI-generated content on the ad; NOT_DECLARED is the default. | 2026-12-18 | F943, F1141 |
 | Ads-only mode `dark_post_status` | /smart_plus/ad/create/ | ON; OFF | ON (valid only for Spark Ads Push) | Valid only for Spark Ads Push; ON limits your posts to paid traffic. | 2026-12-18 | F1142 |

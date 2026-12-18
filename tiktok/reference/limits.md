@@ -1762,7 +1762,7 @@ Sources: F1107–F1329
 | Product feed update recency threshold | 7 days | Catalog product feeds; no update triggers a catalog issue | 2026-12-05 | F1435 |
 | Product image file formats for Pixel Upload | JPG or PNG | Product images in Pixel Upload catalogs | 2026-12-05 | F1436 |
 | Product image or video size, minimum | 500x500 pixels | Catalog product images or videos | 2026-12-05 | F1437 |
-| Product link range, SHOP_PLP creative | 6 to 50 product links | SHOP_PLP creative type in /ad/create/ | 2026-12-17 | F892 |
+| Product link range, SHOP_PLP creative | 6 to 50 product links | SHOP_PLP creative type, listed in the /ad/create/ response | 2026-12-18 | F892 |
 | Product Set SKU list upload, maximum per file | 5,000 SKUs | Product Set SKU list uploads | 2026-12-05 | F1438 |
 | Product sync time, Amazon Buy with Prime or Multi-Channel Fulfillment | 24 to 48 hours | Amazon Buy with Prime and Multi-Channel Fulfillment product sync | 2026-12-05 | F1439, F1440 |
 | Product title length, maximum | 150 characters | Catalog products | 2026-12-05 | F1434 |
