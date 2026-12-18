@@ -184,7 +184,7 @@ TikTok recommends a 24-hour (1 day) view-through window to capture conversions w
 
 #### Counting times and windows in the reporting API (added 2026-12-18, T-02 part 3)
 - Basic reports offer each conversion count twice: by ad impression time (for example conversion, result and app_install) and by the time the conversion happened (real_time_conversion, real_time_result and real_time_app_install) [M]. This matches the Ads Manager Real-time columns above.
-- Without the minis_id dimension, basic report data uses a 32-day attribution window; with minis_id (synchronous mode only) some metrics use 180 days [M].
+- Without the minis_id dimension, basic report data defaults to a 32-day attribution window; with minis_id (synchronous mode only) some metrics use 180 days [M].
 - Attribution metrics are split by touch type: vta_ (view-through, from an ad impression), cta_ (click) and evta_ (engaged view). EVTA fields work only with the dimensions advertiser_id, campaign_id, adgroup_id, ad_id and stat_time_day [M]. The view and click registration and in-app purchase counts are described as based on information from your measurement partner [M].
 - On-site purchase value and ROAS fields count purchases within hours of the click: day 0 is 24 hours, day 1 is 48, day 2 is 72, day 6 is 168, day 13 is 336, day 29 is 720; separate "calendar day" fields run to the end of the day [M]. App day 0, 2 and 6 fields count 24, 72 and 168 hours from app install [M].
 - In DSA reports for Dynamic Showcase Ads, unique in-app events are counted by ad impression time but total counts are counted by when you were billed [M].
@@ -195,13 +195,13 @@ TikTok recommends a 24-hour (1 day) view-through window to capture conversions w
 - Comparing results across ad groups that use different windows without noting it. [I]
 - Forgetting that an ad group's window cannot be edited after publishing. [M]
 
-Sources: F12, F16, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F42, F43, F48, F50, F51, F52, F53, F54, F56, F57, F58, F59, F63, F64, F73, F74, F75, F86, F92, F118, F119, F122, F123, F124, F223, F224, F225, F243, F261, F262, F263, F264, F270, F282, F23, F305, F343, F374, F375, F376, F377, F378, F379, F380, F381, F382
+Sources: F12, F16, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F42, F43, F48, F50, F51, F52, F53, F54, F56, F57, F58, F59, F63, F64, F73, F74, F75, F86, F92, F118, F119, F122, F123, F124, F223, F224, F225, F243, F261, F262, F263, F264, F270, F282, F23, F305, F343, F374, F375, F376, F377, F378, F379, F380, F381, F382, F389
 
 ### 2.3 Engaged view-through attribution
 
 #### What it is
 
-[**Engaged view**](14-glossary.md#engaged-view) means the person watched at least a minimum amount of the ad. Engaged view-through attribution (EVTA) credits an ad for a conversion when the user watched at least 6 seconds of the ad (or the full duration of videos shorter than 6 seconds), without clicking, and then converted within the attribution window. [M] The Self-Attributing Network page (April 2025) describes it as watching more than six seconds; the page about EVTA itself (November 2026) says at least 6 seconds. [M] Use "at least 6 seconds" as the more specific and newer statement. The reporting API defines its engaged_view metric (6-second focused views) more broadly: a play of at least 6 seconds, a full play if the video is shorter, or at least 1 engagement within the first 6 seconds [M]. The page does not say that this metric is what triggers EVTA credit, so the rule above stands, but the engagement alternative is not mentioned on the help pages [M].
+[**Engaged view**](14-glossary.md#engaged-view) means the person watched at least a minimum amount of the ad. Engaged view-through attribution (EVTA) credits an ad for a conversion when the user watched at least 6 seconds of the ad (or the full duration of videos shorter than 6 seconds), without clicking, and then converted within the attribution window. [M] The Self-Attributing Network page (April 2025) describes it as watching more than six seconds; the page about EVTA itself (November 2026) says at least 6 seconds. [M] Use "at least 6 seconds" as the more specific and newer statement. The reporting API defines its engaged_view metric (6-second focused views) more broadly: a play of at least 6 seconds, a full play if the video is shorter, or at least 1 engagement within the first 6 seconds [M]. The page does not say that this metric is what triggers EVTA credit, so the rule above stands; the EVTA help page read on 2026-12-18 does not mention the engagement alternative [I].
 
 Why it exists: plain view-through attribution counts a "view" even when someone scrolled past in a moment. EVTA sets a minimum viewing time, so the credit goes only to people who watched. [I]
 

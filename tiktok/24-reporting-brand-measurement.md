@@ -101,10 +101,10 @@ For Shop Ads, performance must be judged only with Shop events; using ad credits
 The developer pages (the current API pages) split reporting into report types, and each has its own limits; the Ads Manager views above do not carry these rules [M].
 
 - **Basic reports** group metrics by source: app, website, TikTok on-site, offline, messaging, Shop, attribution (view, click and engaged-view conversions), SKAN and Self-Attributing Network. App rates are out of app installs; website, offline and on-site rates are out of clicks. SKAN metrics show 0 for regular and non-SKAN campaigns [M].
-- **Audience reports** are not real-time (10 to 12 hours of processing latency), have no lifetime metrics in v1.3, and cannot filter by buying type [M].
+- **Audience reports** are not real-time (the audience page says 10 to 12 hours of processing latency; the Data latency page gives 16 hours, 24 hours with behavior_id or purchase_intention, or 30 minutes by dimension), have no lifetime metrics in v1.3, and cannot filter by buying type [M].
 - **Playable and DSA reports** work for auction ads; playable reports are synchronous only, and DSA reports for catalog Video Shopping Ads are asynchronous and allowlist-only [M].
 - **Business Center reports** are synchronous only, cover up to 365 days, and give each ad account's currency and time zone [M].
-- **Product GMV Max and LIVE GMV Max ads created from TikTok Shop** are left out of synchronous Auction basic, audience, playable and DSA reports; GMV Max has its own report endpoint [M].
+- **Product GMV Max and LIVE GMV Max ads created from TikTok Shop** are left out of synchronous Auction basic reports and of audience, playable and DSA reports; GMV Max has its own report endpoint [M].
 - **GMV Max report limits**: dates follow the ad account time zone; the range is up to 365 days, 30 days with a daily breakdown and one day with an hourly breakdown; campaign schedule times are in UTC+0; most order and revenue metrics start on 27 September 2024, and net cost on 1 September 2023 [M].
 - **LIVE GMV Max** reports separate "current shop" orders and revenue from "all shops" figures, because one livestream can promote products from other shops [M].
 - **Page inconsistencies**: the LIVE cost-per-view definition is worded in opposite directions at campaign and livestream level, so check the number against cost divided by views [M][I].
@@ -115,7 +115,7 @@ The developer pages (the current API pages) split reporting into report types, a
 - Comparing TikTok reach with another audience measurement; the methods differ [M].
 - Expecting every ad group to carry the Landing Page View metric. After a custom report is set up, Landing Page View can be checked for all ad groups, not only those optimizing for it [M]. Landing Page View needs Auction buying; Split Test cannot be used at campaign level with this goal; the default goal for a website ad group is Clicks unless you change it [M].
 
-Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313, F318, F319, F338, F339, F340, F341, F349, F350, F351, F346, F352, F353, F354, F355, F356, F357, F358, F359
+Sources: F2–F9, F12–F23, F30–F46, F48–F49, F60–F64, F71, F97–F98, F124–F126, F172, F201, F210, F228–F230, F239, F265–F267, F285–F288, F306, F111, F313, F318, F319, F338, F339, F340, F341, F349, F350, F351, F346, F352, F353, F354, F355, F356, F357, F358, F359, F360, F361, F362, F363, F364, F365, F366, F367, F368, F369
 
 ### 2.2 Custom reports
 
@@ -420,7 +420,7 @@ Sources: F65–F67, F92, F142, F174, F175, F240, F314–F317, F302
 - Account tax: the pages found do not say whether tax is included in or added to the spend figure, or which regions use top-up or consumption.
 - Whether a pixel is needed for Landing Page View: platform page says ad-level pixel tracking is optional; a creator says one is needed on the destination page (see Hypotheses).
 - Some View Report tabs, Custom Conversions, Market Scope, enhanced Smart+ reporting and ad group or ad comparison are limited to eligible or select customers; no page found lists the eligibility rules.
-- The ranges for the T-1 delay and TikTok One timestamp lag differ by tool (T-1 for Summary; 24 to 48 hours for TikTok One; about 8 hours for Search ads); no single latency rule exists on the pages found. The developer pages add figures for other reports: audience reports have 10 to 12 hours of processing latency, GMV Max net cost can lag up to 11 hours, and Business Center cash, voucher and tax cost fields are updated within 48 hours of the end of the day (UTC-12) [M].
+- The ranges for the T-1 delay and TikTok One timestamp lag differ by tool (T-1 for Summary; 24 to 48 hours for TikTok One; about 8 hours for Search ads). The developer page Data latency for reports gives a table for the reporting API: usually 30 minutes for most basic, audience, Business Center and GMV max ads report data, 16 hours for UV metrics, voucher and cash spend, playable and DSA reports and most audience targeting dimensions, 24 hours for audience reports with behavior_id or purchase_intention, and 48 hours for Business Center tax spend; a GMV Max Campaign report from /gmv_max/report/get/ can take up to 24 hours [M]. Other developer pages give different hours for the same reports (audience 10 to 12 hours, GMV Max cost up to 11 hours, Business Center cash, voucher and tax within 48 hours of day end), and no page reconciles them, so there is still no single latency rule across tools [M].
 
 ## 6. Check yourself
 
