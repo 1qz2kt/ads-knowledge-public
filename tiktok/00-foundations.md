@@ -1,6 +1,6 @@
 # 00 — Foundations
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (Smart+ Bid Protection thresholds and day rules compared, T-09; bid strategy names, minimum-ROAS rule and bid-change figures, T-08); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (Smart+ Bid Protection thresholds and day rules compared, T-09; bid strategy names, minimum-ROAS rule and bid-change figures, T-08); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This is the first module in the chain. It sets up the accounts, the three levels of a campaign and the metric vocabulary that every later module assumes.
 **Read first:** Nothing. Start here.

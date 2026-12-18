@@ -1,6 +1,6 @@
 # 13 — Policy and privacy
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (8 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (8 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** Every other module assumes your ad is allowed to run. This module sits upstream of them: it covers the checks that decide whether an account, an ad or a product gets to deliver at all, and what data you may send to TikTok.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)

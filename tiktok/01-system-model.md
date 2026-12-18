@@ -1,6 +1,6 @@
 # 01 — How delivery works
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (bid strategy names, Bid Cap, Catalog Sales note and bid-change figures, T-08); earlier: 2026-12-17 (auction inputs named by the glossary and bidding page; three answered items taken out of section 5; dynamic daily budget and pace setting added, T-06); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (bid strategy names, Bid Cap, Catalog Sales note and bid-change figures, T-08); earlier: 2026-12-17 (auction inputs named by the glossary and bidding page; three answered items taken out of section 5; dynamic daily budget and pace setting added, T-06); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module explains what happens between pressing "publish" and an ad reaching a viewer: the auction, budget spending, the learning phase and ad review. It builds on the account and campaign basics in module 00 and feeds the structure, bidding and diagnostic modules that follow.
 **Read first:** [00 — Foundations](00-foundations.md)

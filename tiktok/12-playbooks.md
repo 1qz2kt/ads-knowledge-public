@@ -1,6 +1,6 @@
 # 12 — Playbooks
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (deduplication field and window corrected from TikTok's developer page; 3 statements that said something was not known corrected from platform pages on 2026-12-05)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-17 (deduplication field and window corrected from TikTok's developer page; 3 statements that said something was not known corrected from platform pages on 2026-12-05)
 
 **Where this sits:** This module is where the earlier modules turn into action. Each recipe combines the mechanics of delivery, signals, structure, bidding, audiences, creative, commerce, leads and apps into an ordered list of steps.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)

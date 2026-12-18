@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
+Verified on: 2026-12-06 (2027 API dates: 2026-12-17) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (T-11 changelog rows for modules 10 and 24; earlier on 2026-12-17: catch-all blocks in six modules folded into their topics; Conversion Lift page in module 10; the three 2027 API changes from the breaking-changes page read on 2026-12-17; Pixel and Events API in depth, T-10)
 
 **Where this sits:** This is the reference module behind all the others. It shows where the facts come from, what the platform changed and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -434,6 +434,26 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module's own statements after its first check, newest first, and moves of sections between modules (each moved module also has its own section 8 with its rows). Platform changes are in section 2.
+
+### 2026-12-18: module consistency sweep
+
+Contradictions between modules settled from the library's own facts; where two dated pages differ, both are stated with the advice when unsure marked [I].
+
+| Where | Earlier statement | Now | Source |
+|---|---|---|---|
+| [01, 2.8 and 5](01-system-model.md) | Ad review time and which edits trigger review "not stated" | Most ads reviewed within 24 hours, some longer; only edits to previously approved ads or ad groups trigger review; edit table pointed to 22 section 2.9 | Ad review FAQ, `official-117a32-*`, `official-52419f-*` |
+| [12, step sizes](12-playbooks.md); [00, how much to change](00-foundations.md) | 12 had no bid-change figures and a generic 20% after 3 days in 00; search budget 5 times the bid only | 12 carries the bid-change figures of the module 00 statement; 00 dates the 20% (2022 blog, February 2025 Gross Revenue page) beside the 2026 40/30/50 figures; search budget 5 times (health module) against 20 times (setup and auction pages) both stated | `official-1b58f0-*`, `official-52f41d-5612ff`, `official-cc4c8d-3df5ec`, `official-67878b-*`, `official-86ef70-4cb5c7` |
+| [03, Recommended Creatives](03-campaign-structure.md); [06, Labelling AI content](06-creative.md) | "Where required" against "mandatory" for the AI label | Scopes split: TikTok-generated creatives (03) against advertiser-supplied AI content (06); 06 adds that the AI disclaimer is needed only when the page's conditions are met and Spark Ads are excluded | `official-2cb002-d2c37c`, `-ad0fda`, `official-021e4a-e8f8e5` |
+| [09, 2.6 and 2.7](09-app.md); [22, 2.10](22-placements-brand-safety.md) | iOS dedicated limit 15 campaigns and 5 ad groups against 30 total and 15 TikTok placement; no-edit period 7 days against 72 hours | Both stated with page dates (August and September 2026); plan on 15 and 5, wait 7 days when unsure | `sweep-20261218-001`, `-002` |
+| [13, 2.2](13-policy-privacy.md) | Three ad-level appeal routes only | Account suspension route (Submit Appeal, June 2026) and the older ticket route (April 2025) stated; no One Click Appeals while suspended | `official-14eda2-*`, `official-aa8700-e906f7`, `official-9b89f9-24279f` |
+| [25, 2.4](25-admin-billing.md); [13, credits](13-policy-privacy.md) | Credit activation by expiry date against within 14 days | Both stated; activate within 14 days and never after the expiry [I] | `official-d304d4-e7b469`, `official-08bb5f-30f2f5` |
+| [04, 2.5](04-bidding-budget.md) | CBO budget "should equal" the ad group total | Playbook PDF and the Copy a campaign page both stated; help pages treated as the rule | `official-7d033c-f024b9`, `official-19dc22-c02834` |
+| [22, 2.4](22-placements-brand-safety.md) | Negative keywords "ad group level" only | Account, campaign or ad group level, with the limits | `official-0bd7a3-*` |
+| [04, 2.6](04-bidding-budget.md) | Smart+ "optional manual controls over placements" | Per-type Smart+ pages say placements are not selectable; both stated | `official-68a808-02e7ac`, `official-432985-47908a`, `official-aed8dc-3b3dc8` |
+| [00, 2.2 and 5](00-foundations.md); [25, 2.8](25-admin-billing.md) | Verification required at a threshold only; review 2 business days only | Also required to create an ad account (one page); review up to 2 business days or 1 to 5 business days, both stated | `official-dfe214-da7064`, `official-1b1775-fd9d1a`, `official-6d91e7-1691d3` |
+| [12, section 5](12-playbooks.md); [00, section 5](00-foundations.md); [15, section 6](15-sources-changelog.md) | Unknowns that other modules answer (catalog match rate target, app VBO event counts, SKAN campaign count, review time, Shop linking, 50-conversion rule) | Rewritten as answered, with the facts and a pointer; duplicate and misplaced bullets merged | existing facts, `sweep-20261218-001` |
+| [23, section 5](23-creators-branded-content.md) | Two garbled bullets; Quick Effect placement and eligibility "not found" | Bullets rewritten; Quick Effect countries and campaign types completed | `official-805fab-8afc6d`, `official-b60f19-*`, `official-2efddb-*` |
+| [07](07-catalog-commerce.md), [09](09-app.md), [22](22-placements-brand-safety.md), [14](14-glossary.md), [README](README.md) | Near-repeated sentences; two Smart+ glossary entries; README glossary row; sources-line claim | Repeats replaced by pointers; glossary merged; README row and claim corrected | none (wording only) |
 
 ### 2026-12-18: attribution and modelled conversions (T-11)
 

@@ -1,6 +1,6 @@
 # 09 — App promotion
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module applies the signal, structure and bidding ideas from the earlier modules to one special goal, getting people to install and use a mobile app. It also leads into how reports are compared and what privacy rules allow.
 **Read first:** [01 — How delivery works](01-system-model.md), [02 — Signals and events](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)

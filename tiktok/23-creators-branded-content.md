@@ -1,6 +1,6 @@
 # 23 — Creators and branded content
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the people side of advertising on TikTok: working with creators rather than only with your own ads. It builds on creative (06) and feeds the awareness, engagement and admin modules around it.
 **Read first:** [06 — Creative](06-creative.md), [20 — Awareness and reach](20-awareness-reach.md)

@@ -1,6 +1,6 @@
 # 25 — Admin and billing
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (6 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module covers the business side of advertising on TikTok: how you pay, who may touch the money, and what happens when TikTok stops or questions an account. It builds on the account structure in module 00, and it is the practical companion to the rules on policy (13), leads (08) and creators (23).
 **Read first:** [00 — Foundations](00-foundations.md), [13 — Policy and privacy](13-policy-privacy.md)

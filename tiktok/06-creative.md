@@ -1,6 +1,6 @@
 # 06 — Creative
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8)
 
 **Where this sits:** This module covers the part of an ad people actually see. It comes after the setup modules (how delivery works, how campaigns are built) and feeds the commerce, awareness and creator modules that depend on good ads.
 **Read first:** [01 — How delivery works](01-system-model.md) and [03 — Campaign structure](03-campaign-structure.md)

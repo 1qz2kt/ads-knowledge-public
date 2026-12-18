@@ -1,6 +1,6 @@
 # 07 — Catalog and commerce
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (ROI protection and gross revenue corrected, return figures and LIVE ROI added, T-09; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (ROI protection and gross revenue corrected, return figures and LIVE ROI added, T-09; see section 8); earlier: 2026-12-17 (catch-all blocks folded into their topics, no statement changed; see section 8); earlier: 2026-12-05 (3 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module is where the campaign you built in the earlier modules gets something to sell. It sits after the modules on signals, campaign structure, bidding, audiences and creative, because catalog and shop ads reuse all of them, and it feeds the diagnostics module when numbers look wrong.
 **Read first:** [02 — Signals](02-signals.md), [03 — Campaign structure](03-campaign-structure.md), [04 — Bidding and budget](04-bidding-budget.md)

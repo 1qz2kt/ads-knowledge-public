@@ -1,6 +1,6 @@
 # 03 — Campaign structure
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (ROI protection definition and example, converting a campaign to Smart+, T-09); earlier: 2026-12-05 (9 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (ROI protection definition and example, converting a campaign to Smart+, T-09); earlier: 2026-12-05 (9 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This is the module where you turn "what do I want?" into a campaign you can actually build. It comes after the modules on how delivery works and on signals, and it feeds the modules on bidding, audiences, creative, catalog and commerce, leads and apps, which each go deeper on one part of the setup.
 **Read first:** [00 — Foundations](00-foundations.md), [01 — How delivery works](01-system-model.md), [02 — Signals](02-signals.md)

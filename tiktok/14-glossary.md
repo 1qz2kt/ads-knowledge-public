@@ -1,6 +1,6 @@
 # 14 — Glossary (TikTok)
 
-Verified on: 2026-12-05 (compiled from the verified modules' "Key terms" lists) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (bid protection, ROI and ROI protection entries, T-09)
+Verified on: 2026-12-05 (compiled from the verified modules' "Key terms" lists) · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-18 (bid protection, ROI and ROI protection entries, T-09)
 
 Every term defined in the TikTok modules, A to Z, compiled from each module's "Key terms" list on 2026-12-05. The definition shown first comes from the earliest module that defines the term; other modules' wording follows when it adds something. Tags: [M] platform pages, [P] practitioners, [S] creator videos, [A] AI advisor, [I] our explanation.
 

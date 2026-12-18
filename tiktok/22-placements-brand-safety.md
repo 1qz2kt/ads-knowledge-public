@@ -1,6 +1,6 @@
 # 22 — Placements and brand safety
 
-Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
+Verified on: 2026-12-05 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (module consistency sweep, see the 15 changelog); earlier: 2026-12-05 (4 statements that said something was not known corrected from platform pages)
 
 **Where this sits:** This module comes after you know how a campaign is built and who it targets. It decides where your ad is allowed to appear, and what content may sit next to it.
 **Read first:** [03 — Campaign structure](03-campaign-structure.md), [05 — Audiences](05-audiences.md), [06 — Creative](06-creative.md)
