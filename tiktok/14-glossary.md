@@ -1205,7 +1205,7 @@ Used in: [00 — Foundations](00-foundations.md), [04 — Bidding and budget](04
 
 <a id="roi"></a>
 ### ROI
-How much sales for each unit of ad cost. In GMV Max, gross revenue (paid and organic orders, customer payment minus sales taxes plus platform price discounts) divided by ad cost; an ROI of 5 means US$5 of sales per US$1 spent. [M] *(from [07](07-catalog-commerce.md))*
+How much sales for each unit of ad cost. In GMV Max, gross revenue (paid and organic orders, customer payment minus sales taxes; TikTok's pages word the platform discounts two ways, added back on the gross revenue page of August 2025 and the Product GMV Max reporting page of November 2026, removed on the shop ads reporting page of August 2025 and the Maximize Net Sales page of November 2026, and none reconciles them, so check how your own report defines it) divided by ad cost; an ROI of 5 means US$5 of sales per US$1 spent. [M] *(from [07](07-catalog-commerce.md))*
 Used in: [07 — Catalog and commerce](07-catalog-commerce.md)
 
 <a id="roi-protection"></a>

@@ -46,7 +46,12 @@ RP_FACTOR, RP_ORDERS = 0.9, 20
 RP_DAYS = [("ROI below 90% of target", 5.0, 400.0, 100.0), ("ROI at 90% of target", 5.0, 450.0, 100.0), ("ROI above 90% of target", 5.0, 500.0, 100.0)]
 # ---- TIKTOK: Growth autopilot compensation page (August 2026) example
 GA = dict(budget=1500.0, gi=100.0, target=5.0, spend=1200.0, gmv=4500.0, stated=100.0)
-GA_VARIANTS = [("TikTok's example", 1200.0, 4500.0), ("Spend 1,000, GMV 4,200 (module 04 case)", 1000.0, 4200.0), ("GMV at exactly 90% of target", 1200.0, 5400.0)]
+# (label, spend, GMV, Growth Investment). Only the first row's inputs are TikTok's; the others are ILLUSTRATIVE toy inputs (our assumptions),
+# and rows 2 and 3 reuse the Growth Investment of TikTok's example.
+GA_VARIANTS = [("TikTok's example (Growth Investment 100)", 1200.0, 4500.0, 100.0),
+               ("Toy: spend 1,000, GMV 4,200, Growth Investment 100 (our assumption, the module 04 case)", 1000.0, 4200.0, 100.0),
+               ("Toy: spend 1,000, GMV 4,200, Growth Investment 0 (our assumption)", 1000.0, 4200.0, 0.0),
+               ("Toy: spend 1,200, GMV 5,400 (exactly 90% of target), Growth Investment 100 (our assumption)", 1200.0, 5400.0, 100.0)]
 # ---- TIKTOK: Smart+ Bid Protection pages (August to October 2026)
 BP = dict(bid=10.0, spend=500.0, conv=25, stated=200.0, buffer=1.2)                  # Sales, Lead and App pages, Target Cost per Result
 ROAS_EX = dict(bid=0.8, value=60.0, spend=100.0, app_stated=25.0, iaa_stated=10.0)   # App page and IAA tROAS page
@@ -280,12 +285,16 @@ def compute():
     V["sent_ga"] = (f"In TikTok's example the 7-day ROI is {m(roi7, 2)}, {word(roi7, thr7, 'above', 'below')} the threshold {m(thr7, 1)}; spend {m(ga['spend'], 0)} minus GMV over the threshold ({m(ga['gmv'] / thr7, 0)}) minus Growth Investment {m(ga['gi'], 0)} gives {m(comp, 0)}, "
                     f"which is {word(comp, comp0)} than the {m(comp0, 0)} it would be without the Growth Investment deduction.")
     rows = []
-    for label, s, g in GA_VARIANTS:
-        r = g / s
-        c = ga_comp(s, g, ga["target"], ga["gi"])
-        rows.append([label, m(s, 0), m(g, 0), m(r, 2), "yes" if r < thr7 - 1e-12 else "no", m(c, 2)])
-    T["ga_cases"] = table(["Case", "7-day spend", "7-day GMV", "7-day ROI", "ROI below 4.5 (90% of target 5)", "Compensation"], rows)
-    assert [r[4] for r in rows] == ["yes", "yes", "no"] and rows[1][5] == "0.00"
+    for label, sp_, g, gi in GA_VARIANTS:
+        r = g / sp_
+        c = ga_comp(sp_, g, ga["target"], gi)
+        rows.append([label, m(sp_, 0), m(g, 0), m(gi, 0), m(r, 2), "yes" if r < thr7 - 1e-12 else "no", m(c, 2)])
+    T["ga_cases"] = table(["Case", "7-day spend", "7-day GMV", "Growth Investment", "7-day ROI", "ROI below 4.5 (90% of target 5)", "Compensation"], rows)
+    assert [r[5] for r in rows] == ["yes", "yes", "yes", "no"] and rows[1][6] == "0.00" and float(rows[2][6]) > 0
+    V["ga_toy_noGI"] = rows[2][6]
+    v1 = GA_VARIANTS[1]
+    V["sent_ga2"] = (f"In the toy case of spend {m(v1[1], 0)} and GMV {m(v1[2], 0)} the ROI is {rows[1][4]}, {word(float(rows[1][4]), thr7, 'above', 'below')} the threshold {m(thr7, 1)}, yet with a Growth Investment of {m(v1[3], 0)} the compensation is {rows[1][6]}; "
+                     f"with no Growth Investment it would be {rows[2][6]}, which is {word(float(rows[2][6]), float(rows[1][6]))} (the Growth Investment is subtracted before anything is paid).")
     # ------------------------------------------------ 6. Smart+ bid protection formulas recomputed
     c1 = tcpr_credit(BP["bid"], BP["spend"], BP["conv"])
     ratio1 = BP["spend"] / (BP["bid"] * BP["conv"])
@@ -295,6 +304,7 @@ def compute():
     iaa_credit = ROAS_EX["spend"] - BP["buffer"] * exp
     assert abs(app_credit - ROAS_EX["app_stated"]) < 1e-9 and abs(iaa_credit - ROAS_EX["iaa_stated"]) < 1e-9
     ratio2 = ROAS_EX["spend"] / exp
+    assert round(ratio2, 1) == 1.3, "TikTok prints 1.3 for this example"
     assert ratio2 > BP["buffer"]
     ip_exp = roas_expected(IP["value"], IP["bid"])
     ip_credit = IP["spend"] - ip_exp
@@ -303,7 +313,7 @@ def compute():
     assert abs(c3 - CAP3["stated"]) < 1e-9
     nobuf = tcpr_credit(BP["bid"], BP["spend"], BP["conv"], buffer=1.0)
     rows = [["Smart+ Sales, lead and app pages", f"Target Cost per Result {m(BP['bid'])}; spend {m(BP['spend'])}; {BP['conv']} conversions", m(ratio1, 1), "spend − 1.2 × bid × conversions", m(c1), m(BP["stated"])],
-            ["Smart+ app page, ROAS", f"ROAS bid {m(ROAS_EX['bid'], 1)}; value {m(ROAS_EX['value'])}; spend {m(ROAS_EX['spend'])}", m(ratio2, 2), "spend − value ÷ ROAS bid", m(app_credit), m(ROAS_EX["app_stated"])],
+            ["Smart+ app page, ROAS", f"ROAS bid {m(ROAS_EX['bid'], 1)}; value {m(ROAS_EX['value'])}; spend {m(ROAS_EX['spend'])}", f"{m(ratio2, 2)} (the page prints {m(round(ratio2, 1), 1)})", "spend − value ÷ ROAS bid", m(app_credit), m(ROAS_EX["app_stated"])],
             ["IAA tROAS page, ROAS", f"ROAS bid {m(ROAS_EX['bid'], 1)}; value {m(ROAS_EX['value'])}; spend {m(ROAS_EX['spend'])}", m(ratio2, 2), "spend − 1.2 × value ÷ ROAS bid", m(iaa_credit), m(ROAS_EX["iaa_stated"])],
             ["Incentive offer page, ROAS", f"ROAS bid {m(IP['bid'], 1)}; value {m(IP['value'])}; spend {m(IP['spend'])}", m(IP["spend"] / ip_exp, 2), "spend − value ÷ ROAS bid", m(ip_credit), m(IP["stated"])],
             ["Incentive offer page, Cost Cap", f"Cost Cap {m(CAP3['bid'])}; actual CPA {m(CAP3['cpa'])}; {CAP3['conv']} conversions", m(CAP3["cpa"] / CAP3["bid"], 1), "(CPA − bid) × conversions", m(c3), m(CAP3["stated"])]]

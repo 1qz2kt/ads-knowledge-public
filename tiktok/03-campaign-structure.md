@@ -931,7 +931,7 @@ Worked example [I]: if a product spends 200.00 per day under Target ROI, the sug
 
 Campaigns whose products or LIVE rooms use Max Delivery are listed as ineligible for ROI protection [M]. The ROI protection page (December 2026) states the formula and a worked example; see the sub-section at the end of this section.
 
-Sources: F851, F852, F853, F854, F855, F856, F847, F847, F993
+Sources: F851, F852, F853, F854, F855, F856, F847, F993
 
 #### Campaign Health labels
 

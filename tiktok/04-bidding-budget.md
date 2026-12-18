@@ -497,11 +497,11 @@ Sources: F439, F440, F490–F492
 
 **Daily ROI protection** is separate from the 7-day Growth autopilot compensation above. Its page (last updated December 2026) gives the ad credit as total cost minus total gross revenue divided by (daily ROI target times 0.9), for a day on which the ROI is below 90% of the daily target and the campaign has more than 20 daily orders [M]. TikTok's example (targets 10 and 5, revenue 200 and 100, costs 10 and 50) gives a daily target of 7.5 and a credit of 15.56 [M]. Raising the Target ROI by hand, or lowering it more than once, voids the day for Product GMV Max, and more than 2 manual adjustments void it for LIVE GMV Max; pausing, deleting, editing products and Max delivery also exclude the day [M]. Unlike the 7-day formula, the daily one has no Growth Investment term [I].
 
-**What the ROI counts.** ROI is gross revenue divided by cost; gross revenue is the customer payment minus sales taxes plus platform price discounts, and for Product GMV Max it counts paid and organic orders attributed to the campaign [M]. The reporting page does not say how refunds are treated; the Maximize Net Sales goal counts revenue after refunds [M].
+**What the ROI counts.** ROI is gross revenue divided by cost; gross revenue is the customer payment minus sales taxes, with platform discounts worded as added back on the gross revenue page and the Product GMV Max reporting page and as removed on the shop ads reporting page and the Maximize Net Sales page (no page reconciles them; check how your own report defines the figure) [M] [I], and for Product GMV Max it counts paid and organic orders attributed to the campaign [M]. The reporting page does not say how refunds are treated; the Maximize Net Sales goal counts revenue after refunds [M].
 
 **Recommended ROI and budget.** Recommended ROI is historical non-LIVE GMV divided by historical ad cost, and the recommended budget is 2 times historical non-LIVE GMV divided by the ROI target; keep each ROI setting for at least three full days [M]. A lower target therefore gives a higher recommended budget [I]. The recomputations are in [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md).
 
-Sources: F568, F569, F570, F571, F572, F573, F574, F575, F576, F577, F578
+Sources: F568, F569, F570, F571, F572, F573, F574, F575, F576, F577, F578, F580, F581
 
 ### 2.8 Learning phase and budget changes
 
@@ -788,7 +788,7 @@ What changed in this module after its first check, newest first. The same rows, 
 | Where | Earlier statement | Now | Source |
 |---|---|---|---|
 | 04, section 2.7, new sub-section at the end | ROI protection described only for the 7-day Growth autopilot cycle | Daily ROI protection added: formula, eligibility, voiding edits, TikTok's example; the 7-day formula deducts Growth Investment and the daily one does not | F568, F569, F570, F571, F572 |
-| 04, section 2.7, same sub-section | The ROI definition was "the exact definition is on the Shop pages" | ROI is gross revenue divided by cost; gross revenue counts paid and organic orders, adds platform price discounts back and excludes sales taxes; refunds not stated | F573, F574, F575 |
+| 04, section 2.7, same sub-section | The ROI definition was "the exact definition is on the Shop pages" | ROI is gross revenue divided by cost; gross revenue counts paid and organic orders and excludes sales taxes; two pages add platform price discounts back and two word them as removed, unreconciled; refunds not stated | F573, F574, F575 |
 | 04, key terms | ROI protection defined for the 7-day cycle only | Glossary term also covers the daily programme | F568, F579 |
 
 ### 2026-12-18: bid strategy names, Bid Cap, minimum-ROAS rule and bid-change figures (T-08)

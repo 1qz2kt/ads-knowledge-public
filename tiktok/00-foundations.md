@@ -539,7 +539,7 @@ The Smart+ Bid Protection incentive (compensation paid when results cost more th
 
 A "negative operation" voids that day's payment: pausing or deleting the campaign, all creatives rejected, insufficient balance, risk control or suspension, decreasing campaign or ad group budget or the ad group minimum budget, and (on some pages) manual bid changes, the Minis page naming more than 2 changes. [M] Compared on 2026-12-18 (T-09): the Sales page names manual bid modifications and gives no count; the lead and app installs pages do not list bid changes (the app page says a mid-flight change uses the new, less strict bid); the IAA tROAS page says any bid or targeting change from T to T+3 voids the whole lifecycle and a later one voids that day; GMV Max ROI protection voids a day for raising the target, or lowering it more than once (Product) or adjusting it more than 2 times (LIVE). The counts are not the same across programmes. [M] See [maths/gmv-max-smart-plus](maths/gmv-max-smart-plus.md). Practical rule: while a bid-protection programme applies, treat budget cuts and bid edits as costly. [I]
 
-Sources: F554, F555, F556, F561, F560, F548, F549, F550, F541, F537–F540, F543, F545–F547, F551–F553, F557–F559, F1364, F1365, F1366, F1367, F1368, F1365, F1366, F1369, F1370
+Sources: F554, F555, F556, F561, F560, F548, F549, F550, F541, F537–F540, F543, F545–F547, F551–F553, F557–F559, F1364, F1365, F1366, F1367, F1368, F1369, F1370
 
 #### Copying, duplicating and deleting
 

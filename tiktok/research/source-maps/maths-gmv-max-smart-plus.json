@@ -126,510 +126,522 @@
   "src": "official"
  },
  "F22": {
+  "fid": "t09-20261218-037",
+  "url": "https://ads.tiktok.com/resources/help/article/about-maximize-net-sales-for-shop-ads?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F23": {
+  "fid": "t09-20261218-038",
+  "url": "https://ads.tiktok.com/resources/help/article/view-shop-ads-reporting?lang=en",
+  "tier": "M",
+  "src": "official"
+ },
+ "F24": {
   "fid": "t02-20261217-296",
   "url": "https://business-api.tiktok.com/portal/docs/create-product-gmv-max-campaigns/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F23": {
+ "F25": {
   "fid": "t09-20261218-006",
   "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max-growth-autopilot-roi-protection-and-compensation-rules?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F24": {
+ "F26": {
   "fid": "t09-20261218-028",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F25": {
+ "F27": {
   "fid": "m05-20261215-25",
   "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
   "tier": "T",
   "src": "reference"
  },
- "F26": {
+ "F28": {
   "fid": "t09-20261218-010",
   "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F27": {
+ "F29": {
   "fid": "t09-20261218-023",
   "url": "https://business-api.tiktok.com/portal/docs/create-gmv-max-campaigns/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F28": {
+ "F30": {
   "fid": "t02-20261217-302",
   "url": "https://business-api.tiktok.com/portal/docs/create-live-gmv-max-campaigns/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F29": {
+ "F31": {
   "fid": "t02-20261217-299",
   "url": "https://business-api.tiktok.com/portal/docs/create-live-gmv-max-campaigns/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F30": {
+ "F32": {
   "fid": "t09-20261218-016",
   "url": "https://ads.tiktok.com/resources/help/article/about-live-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F31": {
+ "F33": {
   "fid": "official-5c2f47-096d7f",
   "url": "https://ads.tiktok.com/resources/help/article/differences-between-live-shopping-ads-and-live-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F32": {
+ "F34": {
   "fid": "official-9ada14-2c6af7",
   "url": "https://ads.tiktok.com/resources/help/article/about-max-delivery-optimization-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F33": {
+ "F35": {
   "fid": "official-8c04a9-d8eebc",
   "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-max-delivery-optimization?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F34": {
+ "F36": {
   "fid": "t09-20261218-018",
   "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-max-delivery-optimization?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F35": {
+ "F37": {
   "fid": "official-ca3379-a006b3",
   "url": "https://ads.tiktok.com/resources/help/article/about-roi-protection-for-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F36": {
+ "F38": {
   "fid": "t09-20261218-017",
   "url": "https://ads.tiktok.com/resources/help/article/about-maximize-net-sales-for-shop-ads?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F37": {
+ "F39": {
   "fid": "official-4b8954-e0255a",
   "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-maximizing-net-sales?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F38": {
+ "F40": {
   "fid": "official-ee92c5-253df7",
   "url": "https://ads.tiktok.com/resources/help/article/about-maximize-net-sales-for-shop-ads?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F39": {
+ "F41": {
   "fid": "t02-20261217-309",
   "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F40": {
+ "F42": {
   "fid": "t02-20261217-310",
   "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F41": {
+ "F43": {
   "fid": "t02-20261217-311",
   "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F42": {
+ "F44": {
   "fid": "official-b8983e-78be80",
   "url": "https://ads.tiktok.com/resources/help/article/about-updates-to-smart-plus?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F43": {
+ "F45": {
   "fid": "t02-20261217-313",
   "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F44": {
+ "F46": {
   "fid": "official-008a7c-a2713c",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F45": {
+ "F47": {
   "fid": "official-68a808-bf7180",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-lead-generation-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F46": {
+ "F48": {
   "fid": "t08-20261218-014",
   "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-smart-plus-web-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F47": {
+ "F49": {
   "fid": "official-bae5b2-f9a8bf",
   "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F48": {
+ "F50": {
   "fid": "official-2001e3-2f8fa3",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F49": {
+ "F51": {
   "fid": "official-2001e3-17428a",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F50": {
+ "F52": {
   "fid": "official-2001e3-22a974",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F51": {
+ "F53": {
   "fid": "official-bae5b2-294213",
   "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F52": {
+ "F54": {
   "fid": "official-2001e3-559ca9",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F53": {
+ "F55": {
   "fid": "t09-20261218-012",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F54": {
+ "F56": {
   "fid": "t09-20261218-014",
   "url": "https://ads.tiktok.com/resources/help/article/differences-between-live-shopping-ads-and-live-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F55": {
+ "F57": {
   "fid": "official-2001e3-e43298",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F56": {
+ "F58": {
   "fid": "official-2001e3-b4e185",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F57": {
+ "F59": {
   "fid": "official-2001e3-b121bc",
   "url": "https://ads.tiktok.com/resources/help/article/about-attribution-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F58": {
+ "F60": {
   "fid": "official-4b8954-91c35f",
   "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-maximizing-net-sales?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F59": {
+ "F61": {
   "fid": "official-f0e068-cba9c1",
   "url": "https://ads.tiktok.com/resources/help/article/about-sns-optimization-mode-for-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F60": {
+ "F62": {
   "fid": "official-acceef-f0a8dd",
   "url": "https://ads.tiktok.com/resources/help/article/how-to-evaluate-the-performance-of-product-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F61": {
+ "F63": {
   "fid": "m05-20261215-31",
   "url": "https://doi.org/10.1007/978-3-030-35389-6_2",
   "tier": "T",
   "src": "reference"
  },
- "F62": {
+ "F64": {
   "fid": "t09-20261218-020",
   "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-product-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F63": {
+ "F65": {
   "fid": "t09-20261218-022",
   "url": "https://ads.tiktok.com/resources/help/article/about-roi-recommendation-for-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F64": {
+ "F66": {
   "fid": "official-69e218-e3fb87",
   "url": "https://ads.tiktok.com/resources/help/article/about-commission-savings-via-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F65": {
+ "F67": {
   "fid": "t09-20261218-021",
   "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-product-gmv-max?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F66": {
+ "F68": {
   "fid": "official-1ef312-4dd64a",
   "url": "https://ads.tiktok.com/resources/help/article/troubleshoot-for-live-gmv-max-delivery-optimization?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F67": {
+ "F69": {
   "fid": "official-b47dec-2fd202",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-campaign?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F68": {
+ "F70": {
   "fid": "official-6ba234-e7c8c9",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-paid-and-organic-optimization?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F69": {
+ "F71": {
   "fid": "t02-20261217-305",
   "url": "https://business-api.tiktok.com/portal/docs/create-a-regular-upgraded-smart-web-campaign/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F70": {
+ "F72": {
   "fid": "official-64972c-e9f203",
   "url": "https://ads.tiktok.com/resources/help/article/about-gmv-max-auto-budget-increase?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F71": {
+ "F73": {
   "fid": "official-64972c-a179a8",
   "url": "https://ads.tiktok.com/resources/help/article/about-gmv-max-auto-budget-increase?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F72": {
+ "F74": {
   "fid": "t09-20261218-036",
   "url": "https://ads.tiktok.com/resources/help/article/how-to-duplicate-campaigns-into-smart-plus?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F73": {
+ "F75": {
   "fid": "official-99b292-b15b0e",
   "url": "https://ads.tiktok.com/resources/help/article/how-to-duplicate-campaigns-into-smart-plus?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F74": {
+ "F76": {
   "fid": "official-99b292-76f1e1",
   "url": "https://ads.tiktok.com/resources/help/article/how-to-duplicate-campaigns-into-smart-plus?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F75": {
+ "F77": {
   "fid": "t09-20261218-003",
   "url": "https://ads.tiktok.com/resources/help/article/about-roi-protection-for-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F76": {
+ "F78": {
   "fid": "official-f46064-10d8bb",
   "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max-growth-autopilot-roi-protection-and-compensation-rules?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F77": {
+ "F79": {
   "fid": "official-4aaa08-586bdf",
   "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max-growth-autopilot?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F78": {
+ "F80": {
   "fid": "t09-20261218-027",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-lead-generation?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F79": {
+ "F81": {
   "fid": "t08-20261218-018",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F80": {
+ "F82": {
   "fid": "official-936f6d-c1942d",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-sales?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F81": {
+ "F83": {
   "fid": "official-d7900b-4ef091",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F82": {
+ "F84": {
   "fid": "t09-20261218-029",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-bid-protection-for-iaa-troas?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F83": {
+ "F85": {
   "fid": "t09-20261218-031",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-bid-protection-for-maximum-results-safe-budget-boost?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F84": {
+ "F86": {
   "fid": "t08-20261218-019",
   "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F85": {
+ "F87": {
   "fid": "official-8de63b-09bb5c",
   "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F86": {
+ "F88": {
   "fid": "official-8de63b-268540",
   "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F87": {
+ "F89": {
   "fid": "official-8de63b-cd6cbd",
   "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F88": {
+ "F90": {
   "fid": "official-8de63b-8cff24",
   "url": "https://ads.tiktok.com/resources/help/article/incentive-offer?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F89": {
+ "F91": {
   "fid": "official-28a144-6d29e2",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F90": {
+ "F92": {
   "fid": "official-448e9b-3f6ec8",
   "url": "https://ads.tiktok.com/resources/help/article/about-the-incentive-program-for-new-advertisers?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F91": {
+ "F93": {
   "fid": "official-28a144-8e7615",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F92": {
+ "F94": {
   "fid": "official-ca3379-396da7",
   "url": "https://ads.tiktok.com/resources/help/article/about-roi-protection-for-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F93": {
+ "F95": {
   "fid": "t09-20261218-026",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-sales?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F94": {
+ "F96": {
   "fid": "official-479687-f2b97e",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-minis?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F95": {
+ "F97": {
   "fid": "official-936f6d-5e5645",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-sales?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F96": {
+ "F98": {
   "fid": "t09-20261218-030",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-bid-protection-for-iaa-troas?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F97": {
+ "F99": {
   "fid": "t09-20261218-004",
   "url": "https://ads.tiktok.com/resources/help/article/about-roi-protection-for-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F98": {
+ "F100": {
   "fid": "t09-20261218-005",
   "url": "https://ads.tiktok.com/resources/help/article/about-roi-protection-for-gmv-max-campaigns?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F99": {
+ "F101": {
   "fid": "official-f46064-8ca5a7",
   "url": "https://ads.tiktok.com/resources/help/article/about-product-gmv-max-growth-autopilot-roi-protection-and-compensation-rules?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F100": {
+ "F102": {
   "fid": "official-d7900b-8bef83",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-plus-bid-protection-app-promotion-installs-retargeting?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F101": {
+ "F103": {
   "fid": "official-01c814-74d158",
   "url": "https://ads.tiktok.com/resources/help/article/about-smart-bid-protection-for-iaa-troas?lang=en",
   "tier": "M",
   "src": "official"
  },
- "F102": {
+ "F104": {
   "fid": "t09-20261218-024",
   "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F103": {
+ "F105": {
   "fid": "t03-20261216-03",
   "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F104": {
+ "F106": {
   "fid": "t02-20261217-007",
   "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F105": {
+ "F107": {
   "fid": "t02-20261217-011",
   "url": "https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3",
   "tier": "M",
   "src": "official"
  },
- "F106": {
+ "F108": {
   "fid": "m05-20261215-32",
   "url": "https://doi.org/10.1007/978-3-030-35389-6_2",
   "tier": "T",
