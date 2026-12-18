@@ -1339,11 +1339,11 @@ Used in: [06 — Creative](06-creative.md)
 <a id="split-test"></a>
 ### split test
 Running versions against each other on separate, non-overlapping audiences with one thing different, so a difference in results can be pinned on that one thing. [I] TikTok's pages describe two setup flows, and they test at different levels. [M] *(from [06](06-creative.md), [10](10-measurement.md) and [12](12-playbooks.md))*
-- Ads Manager split test toggle: set when you create a campaign, it compares two ad groups on the Key Metric, and the platform designs it as an A/B test with a 90% confidence rate (Create a Split Test page, January 2026). [M]
+- Ads Manager split test toggle: set when you create a campaign, it compares two ad groups on the Key Metric, and the platform designs it as an A/B test with a 90% confidence rate (Split Testing page, January 2026). [M] The Ads Manager toggle itself is described on the Create a Split Test page (January 2026). [M]
 - Experiment Manager: in the current Alpha (April 2026) it supports only campaign-level split testing; you create two campaigns first and upload their Campaign IDs as Campaign A and Campaign B, and both must be confirmed eligible. [M] The Custom option is also a campaign-level test (Split Testing page, January 2026), and the About custom split testing page (January 2026) starts setup in the campaign list. [M] The pages do not say whether the Alpha Campaign-ID flow is the same as the Custom option. [I]
 - In [12](12-playbooks.md): versions run on separate, non-overlapping audiences, testing one variable only. [I]
 - In [20](20-awareness-reach.md): running two or more versions of one variable against each other with separate audiences, to see which performs better; custom split tests cover auction campaigns. [M]
-Used in: [06 — Creative](06-creative.md), [12 — Playbooks](12-playbooks.md), [20 — Awareness and reach](20-awareness-reach.md)
+Used in: [06 — Creative](06-creative.md), [10 — Measurement](10-measurement.md), [12 — Playbooks](12-playbooks.md), [20 — Awareness and reach](20-awareness-reach.md)
 
 <a id="standard-event"></a>
 ### standard event

@@ -1461,7 +1461,7 @@ Sources: F71, F295, F575, F705–F1106
 | Automotive web campaigns recommended click attribution window | 28 days | Automotive Ads web campaigns | 2026-12-05 | F1134 |
 | Automotive web campaigns recommended view attribution window | 1 day | Automotive Ads web campaigns | 2026-12-05 | F1134 |
 | Basic report attribution window with minis_id | 180 days | Basic reports with minis_id dimension, synchronous mode, some metrics | 2026-12-17 | F1135 |
-| Basic report default attribution window | 32 days | Basic reports without minis_id dimension | 2026-12-17 | F1135 |
+| Basic report default attribution window | 32 days | Basic reports without minis_id dimension; the supported dimensions page states the figure only in the minis_id entry (re-read 2026-12-18) | 2026-12-18 | F1135, F1956 |
 | Click attribution window | 7 days | VSA and PSA shop-level reporting; Tokopedia Product Shopping Ads | 2026-12-05 | F1136, F1137 |
 | Click-based conversion window after return visit | 24 hours | Ads Manager conversions when a user returns and converts | 2026-12-05 | F1138 |
 | Comment Insights sentiment score range | -100 to 100 | TikTok Comment Insights sentiment scores | 2026-12-05 | F1139 |
@@ -1513,7 +1513,7 @@ Sources: F71, F295, F575, F705–F1106
 | Event match rate target | 100% | Catalog event matching; advertiser aims toward this rate | 2026-12-05 | F1187 |
 | Events appear in Events Manager after DataHash setup | 1 to 2 hours | DataHash TikTok Events API setup | 2026-12-05 | F1188 |
 | Events Manager recent event status window | 7 days | App data events status in Events Manager | 2026-12-05 | F1189, F1190 |
-| Events per Events API 1.0 app batch request, maximum | 1,000 events | Legacy Events API 1.0 /app/batch/ endpoint; the page also words the batch length as greater than 1 and smaller than 1000, so it gives both | 2026-12-18 | F1191, F1955 |
+| Events per Events API 1.0 app batch request, maximum | 1,000 events | Legacy Events API 1.0 /app/batch/ endpoint; the page also words the batch length as greater than 1 and smaller than 1000, so it gives both and does not say how the two fit together | 2026-12-18 | F1191, F1955 |
 | Events per Events API 2.0 request, maximum | 1,000 events | Events API 2.0 requests for web, app, offline and CRM events; whole request rejected above this | 2026-12-17 | F1192–F1196 |
 | Events per Hightouch offline API call, default and maximum | 100 events per API call | Hightouch offline event syncs; default batch and maximum both 100 | 2026-12-05 | F1197, F1198 |
 | Events per Hightouch web event sync API call, maximum | 1,000 events per API call | Hightouch web event syncs; default is one event per call | 2026-12-05 | F1199 |
