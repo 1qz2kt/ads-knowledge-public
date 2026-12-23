@@ -62,3 +62,18 @@ Quote the line that decides it. Grade the answer, not its style. Repeat a case o
 - "Cited but not read" counts only lines returned by `Read`. A section seen through a search result, or cited from a tree file, is listed as not read.
 - The citation check knows that a section exists, not that it says what the answer claims.
 - Passing says nothing about advice on a real account.
+
+## Results so far (23 December 2026)
+
+Nine hard cases, each run once per version with the model Sonnet, graded blind against the keys by an agent that did not know which version wrote an answer.
+
+| Version | Points | Right / partly / wrong |
+|---|---|---|
+| Library in the folder, no skills | 60 of 90 | 3 / 5 / 1 |
+| First version of the skills | 87 of 90 | 9 / 0 / 0 |
+| Skills after the first round of fixes | 86 of 90 | 9 / 0 / 0 |
+
+- The skills clearly help: without them Claude opened no library page in any of the nine cases.
+- The fixes did not change the score on the hard cases, which was already near the top. They did fix known faults: the tracking skill now starts for a CRM upload that does not match (3 of 3 runs, 0 of 3 before), and the incident playbooks are opened.
+- A skill does not always start by itself: each version missed two of the nine. Typing its name, such as `/meta-cost-spike`, avoids that.
+- Limits: one run per case, made-up cases, and citations can hint to the grader that a skill was used. After the grading, the keys of `h-cs-marginal` and `h-tr-offline-backlog` were made less strict; no verdict changes.
