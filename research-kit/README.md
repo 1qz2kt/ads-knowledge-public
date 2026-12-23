@@ -26,6 +26,8 @@ tests/                  local fixtures, no network, no model calls
 
 Run any tool with `--help`. Run the tests from this folder: `python3 -m pytest tests` (without pytest, `python3 -m unittest discover -s tests` runs all but the Gemini tests). The commands below are run from this folder too.
 
+`mcp/server.py` is a separate thing for readers of the library: a local, read-only MCP server that lets AI tools search and cite it ([mcp/README.md](mcp/README.md)).
+
 ## Commands
 
 ```bash
