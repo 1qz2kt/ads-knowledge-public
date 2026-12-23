@@ -84,6 +84,22 @@ python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --fid
 
 `--tier M` keeps only the platform's own facts; `--fid` prints one fact in full; `--cite MODULE F-number` resolves a `Sources:` number. Words are combined with AND; use `OR`, `"an exact phrase"` or `prefix*` for more control.
 
+## Skills for Claude Code
+
+The repository carries three [Claude Code skills](https://code.claude.com/docs/en/skills) for Meta ads, in [`.claude/skills/`](.claude/skills). Each asks for your figures once, works through the library in a fixed order, shows its arithmetic, cites module, section and evidence tag, and ends with what to do next.
+
+| Skill | Use it when |
+|---|---|
+| [`meta-cost-spike`](.claude/skills/meta-cost-spike/SKILL.md) | cost per result rose, or results or return on ad spend fell |
+| [`meta-launch-plan`](.claude/skills/meta-launch-plan/SKILL.md) | you are planning a new sales, leads, app or messaging campaign |
+| [`meta-tracking-audit`](.claude/skills/meta-tracking-audit/SKILL.md) | you need to know whether Pixel, Conversions API and CRM events can be trusted |
+
+**Start one.** Start Claude Code in your copy of this repository and describe the problem in your own words ("my cost per purchase doubled this week"), or type the skill's name, for example `/meta-cost-spike`.
+
+**From another folder.** Start Claude Code with `claude --add-dir <path to your copy>`, which loads the skills with the library beside them. You can also copy one skill's folder into `~/.claude/skills/`; on its own it reads the library from GitHub, starting at `llms.txt`.
+
+**They only recommend.** Each skill tells Claude never to change an ad account; you make every change yourself. This is an instruction to the model, not a technical lock: keep your permission prompts on, check your saved allow rules (an allowed tool runs without asking), and do not give a session write access to an ad account you would not want changed.
+
 ## How to refresh it with the research kit
 
 The `research-kit/` folder is the pipeline that built these knowledge bases. Start with [`research-kit/METHOD-v2.md`](research-kit/METHOD-v2.md) (the method, step by step, and how it keeps the AI cost down) and [`research-kit/README.md`](research-kit/README.md) (what each tool does).
