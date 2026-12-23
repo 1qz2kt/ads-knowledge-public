@@ -98,7 +98,7 @@ The repository carries three [Claude Code skills](https://code.claude.com/docs/e
 
 **From another folder.** Start Claude Code with `claude --add-dir <path to your copy>`, which loads the skills with the library beside them. You can also copy one skill's folder into `~/.claude/skills/`; on its own it reads the library from GitHub, starting at `llms.txt`.
 
-**They only recommend.** Each skill tells Claude never to change an ad account; you make every change yourself. This is an instruction to the model, not a technical lock: keep your permission prompts on, and do not give a session write access to an ad account you would not want changed.
+**They only recommend.** Each skill tells Claude never to change an ad account; you make every change yourself. This is an instruction to the model, not a technical lock: keep your permission prompts on, check your saved allow rules (an allowed tool runs without asking), and do not give a session write access to an ad account you would not want changed.
 
 ## How to refresh it with the research kit
 
