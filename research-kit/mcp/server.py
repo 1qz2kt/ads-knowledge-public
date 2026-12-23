@@ -34,6 +34,7 @@ META_SERVER = "io.modelcontextprotocol/serverInfo"
 MAX_RESULT = 20000          # characters in one tool result
 MAX_LINE = 1000000          # bytes in one incoming message
 MAX_QUERY = 500
+MAX_ARG = 500               # characters in one string argument
 RATE_CALLS, RATE_SECONDS = 600, 60.0
 
 INSTRUCTIONS = (
@@ -88,7 +89,7 @@ class Page:
                 n = NUMBER.match(title)
                 self.headings.append((len(m.group(1)), title, n.group(1) if n else None, i))
         self.title = next((t for lv, t, _, _ in self.headings if lv == 1), name)
-        dated = [ln for ln in self.lines[:15] if re.search(r"(Verified|Updated|Checked|Drafted|Corrected) on|^Checked ", ln)]
+        dated = [ln for ln in self.lines[:15] if re.search(r"(Verified|Updated|Checked|Drafted|Corrected) on|Last updated|Facts read on|^Checked ", ln)]
         self.dated = one_line(dated[0]) if dated else "No check date is stated at the top of this page."
 
     def end_of(self, k):
@@ -108,7 +109,7 @@ class Page:
     def find(self, wanted):
         """Heading index for a number, an exact title or L<line>; also the other headings that matched."""
         w = wanted.strip()
-        m = re.match(r"^[Ll](\d+)$", w)
+        m = re.match(r"^[Ll](\d{1,7})$", w)
         if m:
             hits = [k for k, h in enumerate(self.headings) if h[3] + 1 == int(m.group(1))]
         else:
@@ -129,6 +130,34 @@ class Page:
         return hits[0], hits[1:]
 
 
+FTS_TOKEN = re.compile(r'"(?:[^"]|"")*"\*?|[()]|[^\s()"]+|"')
+
+
+def quote_words(query):
+    """Quote only the words FTS5 cannot read bare. AND, OR, NOT, phrases and brackets stay as written.
+
+    Anything that cannot be rewritten without changing its meaning (a leading "-", NEAR, an unmatched
+    quote) is left alone, so it still fails. The same function is in tools/kb_query.py.
+    """
+    if re.search(r"\bNEAR\s*\(", query):
+        return query
+
+    def quote(match):
+        token = match.group(0)
+        if token[0] in '"()-' or token in ("+", "AND", "OR", "NOT"):
+            return token
+        column = re.match(r"(claim|quote|notes):", token)
+        head = column.group(0) if column else ""
+        word, star = token[len(head):], ""
+        if word.endswith("*"):
+            word, star = word[:-1], "*"
+        if word and not re.match(r"\^?[A-Za-z0-9_\u0080-\U0010ffff]+\Z", word):
+            word = '"%s"' % word
+        return head + word + star
+
+    return FTS_TOKEN.sub(quote, query)
+
+
 class Library:
     def __init__(self, root=ROOT):
         self.root = root
@@ -136,6 +165,7 @@ class Library:
         self._pages = {}
         self._facts = {}
         self._smaps = {}
+        self._cited = {}
         self._trees = {}
         self._db = None
         self._indexed = set()
@@ -199,8 +229,33 @@ class Library:
             self._facts[platform] = (rows, {r.get("fid"): r for r in rows})
         return self._facts[platform]
 
+    @staticmethod
+    def map_key(page_name):
+        return page_name.replace("maths/", "maths-").replace("reference/", "")
+
+    def cited_on(self, platform):
+        """Fact ID -> [(page name, F number)], from the source maps; built on first use."""
+        if platform not in self._cited:
+            out = {}
+            folder = os.path.join(self.root, platform, "research", "source-maps")
+            there = set(os.listdir(folder)) if os.path.isdir(folder) else set()
+            # modules first, then reference and maths pages
+            for name in sorted(self.files(platform), key=lambda n: ("/" in n, n)):
+                if self.map_key(name) + ".json" in there:
+                    for number, entry in self.source_map(platform, name).items():
+                        out.setdefault(entry.get("fid"), []).append((name, number))
+            self._cited[platform] = out
+        return self._cited[platform]
+
+    def citation(self, platform, fid, most):
+        hits = self.cited_on(platform).get(fid)
+        if not hits:
+            return "cited on no page"
+        more = " (+%d more)" % (len(hits) - most) if len(hits) > most else ""
+        return "cited on " + ", ".join("%s/%s %s" % (platform, n, f) for n, f in hits[:most]) + more
+
     def source_map(self, platform, page_name):
-        key = page_name.replace("maths/", "maths-").replace("reference/", "")
+        key = self.map_key(page_name)
         if (platform, key) not in self._smaps:
             folder = os.path.join(self.root, platform, "research", "source-maps")
             if not os.path.isdir(folder) or key + ".json" not in os.listdir(folder):
@@ -227,8 +282,8 @@ class Library:
         used = query
         try:
             db.execute("select 1 from %s where %s match ? limit 1" % (table, table), [used]).fetchall()
-        except sqlite3.OperationalError:  # hyphens, colons and the like: quote every word
-            used = " ".join('"%s"' % w.replace('"', "") for w in query.split() if w.upper() not in ("AND", "OR", "NOT"))
+        except sqlite3.OperationalError:  # hyphens, colons and the like
+            used = quote_words(query)
         sql = "select pos from %s where %s match ?" % (table, table)
         args = [used]
         if tier:
@@ -241,7 +296,8 @@ class Library:
         except sqlite3.Error:
             found = None
         if found is None:
-            raise ToolError("Bad search query %r. Use words (all must match), OR, \"an exact phrase\" or prefix*. "
+            raise ToolError("Bad search query %r, so nothing was searched. Use words (all must match), a OR b, "
+                            "a NOT b, \"an exact phrase\" or prefix*. Put quotes round a word that starts with \"-\". "
                             "Example: learning phase OR \"cost per result\"." % query[:100])
         rows = self.facts(platform)[0]
         return [rows[p[0]] for p in found], used
@@ -467,6 +523,62 @@ def table_head(lines, start):
     return "\n".join(lines[i:i + 2]) if start - i >= 2 else None
 
 
+SECTION_LIST = re.compile(r"^(?:sections?\s+|§\s*)?(\d+(?:\.\d+)*(?:\s*(?:,|&|-|–|\band\b|\bto\b)\s*\d+(?:\.\d+)*)+)\.?$", re.I)
+
+
+def split_sections(doc, text):
+    """"2.1 and 2.3" or "2.5 to 2.7" as single section numbers; None if the text is not such a list."""
+    m = SECTION_LIST.match(text)
+    if not m:
+        return None
+    parts = re.split(r"(\d+(?:\.\d+)*)", m.group(1))  # separator, number, separator, ...
+    out = []
+    for i in range(1, len(parts), 2):
+        number = parts[i]
+        if i > 1 and parts[i - 1].strip().lower() in ("to", "-", "–"):
+            head, _, last = number.rpartition(".")
+            first_head, _, first = out[-1].rpartition(".")
+            if head == first_head and 0 < int(last) - int(first) <= 30:
+                out += [(head + "." if head else "") + str(n) for n in range(int(first) + 1, int(last))]
+        out.append(number)
+    return out
+
+
+def find_section(lib, doc, section):
+    """doc.find, after turning the ways other pages write a reference into an exact one or a next call."""
+    node = re.match(r"^node\s+(\S+)$", section, re.I)
+    if node:
+        for tree_id, tree in lib.trees(doc.platform).items():
+            if any(str(n["id"]).casefold() == node.group(1).casefold() for n in tree["nodes"]):
+                raise ToolError("%s is a decision-tree node, not a section. Call walk_tree(%s)." % (section, json.dumps(
+                    {"platform": doc.platform, "tree": tree_id, "node": node.group(1)})))
+        raise ToolError("%s is a decision-tree node, not a section. Find it with walk_tree(%s)."
+                        % (section, json.dumps({"platform": doc.platform})))
+    try:
+        return doc.find(section)
+    except ToolError:
+        one = re.match(r"^(?:section\s+|§\s*)(\S+?)\.?$", section, re.I)
+        if one:
+            return doc.find(one.group(1))
+        several = split_sections(doc, section)
+        if several:
+            calls = ["read_section(%s)" % json.dumps({"platform": doc.platform, "module": doc.name, "section": n})
+                     for n in several]
+            raise ToolError("%r names several sections. One section per call: %s" % (section, "; ".join(calls)))
+        raise
+
+
+def enclosing_sources(doc, k):
+    """The Sources line covering a subsection that has none: the next one inside the section around it."""
+    parent = next((j for j in range(k - 1, -1, -1) if doc.headings[j][0] < doc.headings[k][0]), None)
+    if parent is None:
+        return None
+    for line in doc.lines[doc.end_of(k):doc.end_of(parent)]:
+        if is_sources(line):
+            return doc.headings[parent][1], one_line(line)
+    return None
+
+
 def read_section(lib, platform, module, section=None, page=1):
     platform = lib.platform(platform)
     doc = lib.page(platform, module)
@@ -475,7 +587,7 @@ def read_section(lib, platform, module, section=None, page=1):
     if section is None:
         lines, heading = doc.lines, "whole page"
     else:
-        k, others = doc.find(section)
+        k, others = find_section(lib, doc, section)
         args["section"] = section
         lines, heading = doc.lines[doc.headings[k][3]:doc.end_of(k)], doc.headings[k][1]
     while lines and not lines[-1].strip():
@@ -487,7 +599,12 @@ def read_section(lib, platform, module, section=None, page=1):
     elif sources:
         header.append("Sources: %d lines in this section, each under the text it covers." % len(sources))
     else:
-        header.append("Sources: no Sources line in this section itself; see the enclosing section.")
+        outer = None if section is None else enclosing_sources(doc, k)
+        if outer:
+            header.append("Sources of \"%s\" (this subsection has no line of its own; the next line in that section "
+                          "covers this part): %s" % (outer[0], outer[1][:1500]))
+        else:
+            header.append("Sources: none for this part, here or later in the enclosing section.")
     header.append("F numbers belong to this page: cite(%s)." % json.dumps(
         {"platform": platform, "module": doc.name, "number": "F..."}))
     if others:
@@ -509,7 +626,13 @@ def read_section(lib, platform, module, section=None, page=1):
 
 
 def fact_date(row):
-    return row.get("verified_at") or "no date on the fact; see the citing page's Verified on line"
+    return row.get("verified_at") or "no date on the fact; see the date line of a page that cites it"
+
+
+def fact_url(row):
+    if row.get("url"):
+        return row["url"]
+    return "no link recorded" + (" (source: %s)" % one_line(row["source"]) if row.get("source") else "")
 
 
 def search_facts(lib, query, platform=None, tier=None, limit=15, page=1):
@@ -517,6 +640,9 @@ def search_facts(lib, query, platform=None, tier=None, limit=15, page=1):
         raise ToolError("query is empty. Give words to search for, for example \"learning phase\".")
     if len(query) > MAX_QUERY:
         raise ToolError("query is longer than %d characters. Use a few key words." % MAX_QUERY)
+    if re.search(r"\b(tier|pos)\s*\}?\s*:", re.sub(r'"[^"]*"', "", query)):
+        raise ToolError("tier: and pos: are not search words. Filter by evidence tag with the tier argument, for "
+                        "example {\"query\": \"budget\", \"tier\": \"M\"}.")
     args = {"query": query}
     if platform is not None:
         args["platform"] = platform = lib.platform(platform)
@@ -540,8 +666,9 @@ def search_facts(lib, query, platform=None, tier=None, limit=15, page=1):
     merged = merged[:limit]
     body = []
     for name, r in merged:
-        body.append("%s %s [%s] %s\n  %s\n  %s" % (name, r.get("fid"), r.get("tier"), fact_date(r),
-                                                   one_line(r.get("claim")), r.get("url")))
+        body.append("%s %s [%s] %s\n  %s\n  %s\n  %s" % (name, r.get("fid"), r.get("tier"), fact_date(r),
+                                                         one_line(r.get("claim")), fact_url(r),
+                                                         lib.citation(name, r.get("fid"), 3)))
     if not merged:
         body = ["No fact matched. Try fewer or other words, or OR between them. If nothing fits, the library "
                 "does not answer it: say so."]
@@ -564,10 +691,10 @@ def cite(lib, platform, module=None, number=None, fid=None, page=1):
                             "\"number\": \"F1\"}), or fid.")
         doc_name = lib.page_name(platform, module)
         args.update(module=doc_name, number=number)
-        m = re.match(r"^\s*[Ff]?(\d+)\s*$", number)
+        m = re.match(r"^\s*[Ff]?(\d{1,7})\s*$", number)
         if not m:
             raise ToolError("number must be one source number such as F181. For a range like F7-F9, call once each.")
-        key = "F" + m.group(1)
+        key = "F%d" % int(m.group(1))
         entry = lib.source_map(platform, doc_name).get(key)
         if not entry:
             raise ToolError("%s is not in the source map of %s/%s. F numbers belong to one page: check the page you "
@@ -578,7 +705,7 @@ def cite(lib, platform, module=None, number=None, fid=None, page=1):
     if not row:
         raise ToolError("No fact %r on %s. Find fact IDs with search_facts." % (str(fid)[:100], platform))
     body = lead + ["fid: %s" % fid, "tag: [%s]" % row.get("tier"), "claim: %s" % one_line(row.get("claim")),
-                   "url: %s" % row.get("url"), "date: %s" % fact_date(row)]
+                   "url: %s" % fact_url(row), "date: %s" % fact_date(row), lib.citation(platform, fid, 12)]
     for key in ("quote", "notes"):
         if row.get(key):
             body.append("%s: %s" % (key, one_line(row[key])))
@@ -622,7 +749,8 @@ def walk_tree(lib, platform, tree=None, node=None, page=1):
         raise ToolError("No node %r in tree %s. Nodes: %s. A node with another tree's letter is in that tree." % (
             node[:50], t["id"], ", ".join(str(x["id"]) for x in t["nodes"])))
     args["node"] = str(n["id"])
-    see = "; ".join("%s §%s" % (s.get("module"), s.get("section")) for s in n.get("see", []))
+    see = "; ".join(("%s §%s" % (s.get("module"), s.get("section"))) if s.get("section") else str(s.get("module"))
+                    for s in n.get("see", []))
     body = ["node %s: %s" % (n["id"], n["title"])]
     if n.get("kind"):
         body.append("kind: %s" % n["kind"])
@@ -706,11 +834,14 @@ def check_args(name, spec, args):
             if isinstance(value, float) and value.is_integer():
                 value = args[key] = int(value)
             if not isinstance(value, int) or isinstance(value, bool) or value < 1:
-                raise ToolError("%r must be a whole number, 1 or more." % key)
+                raise ToolError("%r must be a whole number, 1 or more%s." % (
+                    key, ", without quotes" if isinstance(value, str) else ""))
         elif not isinstance(value, str):
             raise ToolError("%r must be a string (text in quotes), for example \"2.4\"." % key)
+        elif len(value) > MAX_ARG:
+            raise ToolError("%r is longer than %d characters. Give a shorter value." % (key, MAX_ARG))
         else:  # a lone surrogate cannot be stored or searched
-            args[key] = value.encode("utf-8", "replace").decode("utf-8")
+            args[key] = value.encode("utf-8", "replace").decode("utf-8").strip()
     return args
 
 
@@ -749,7 +880,9 @@ class Server:
                 type(e).__name__), True
         # A lone surrogate from the input must not travel back into the client.
         text = text.encode("utf-8", "replace").decode("utf-8")
-        return {"content": [{"type": "text", "text": text[:MAX_RESULT]}], "isError": failed}
+        if len(text) > MAX_RESULT:  # paged() keeps results below this; never cut without saying so
+            text = text[:MAX_RESULT - 100] + "\nCUT: the rest of this result is not shown. Ask for less."
+        return {"content": [{"type": "text", "text": text}], "isError": failed}
 
     def modern(self, method, params, meta):
         version = meta[META_VERSION]

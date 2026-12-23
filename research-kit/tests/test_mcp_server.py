@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -90,6 +91,37 @@ class Client:
 
 def body(text):
     return text.split("----- begin library text -----\n", 1)[1].rsplit("\n----- end library text -----", 1)[0]
+
+
+def read_lines(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as f:
+        return f.read().split("\n")
+
+
+def facts_of(platform):
+    return [json.loads(x) for x in read_lines(platform, "research", "facts.jsonl") if x.strip()]
+
+
+def kb_query(platform, query, *extra):
+    return subprocess.run([sys.executable, "-I", os.path.join(ROOT, "research-kit", "tools", "kb_query.py"), "--facts",
+                           os.path.join(ROOT, platform, "research", "facts.jsonl")] + list(extra) + [query],
+                          capture_output=True, text=True)
+
+
+def kb_fids(platform, query, limit=10):
+    out = kb_query(platform, query, "--limit", str(limit))
+    assert out.returncode == 0, out.stderr
+    return [line.split()[1] for line in out.stdout.splitlines()]
+
+
+def page_files(platform):
+    for sub in ("", "reference", "maths"):
+        for path in sorted(glob.glob(os.path.join(ROOT, platform, sub, "*.md"))):
+            yield (sub + "/" if sub else "") + os.path.basename(path)[:-3], path
+
+
+def expected_sections_call(text):
+    return [json.loads(x) for x in re.findall(r"read_section\((\{.*?\})\)", text)]
 
 
 def all_pages(client, name, **args):
@@ -268,29 +300,55 @@ class Tools(Base):
             self.assertTrue(any("continues a table" in t for t in pages))
         self.assertIn("does not exist", self.c.bad("read_section", platform="meta", module="02", page=999))
 
-    def test_search_matches_kb_query(self):
+    def test_search_matches_kb_query_in_order(self):
         for p in PLATFORMS:
-            out = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "research-kit", "tools", "kb_query.py"),
-                                  "--facts", os.path.join(ROOT, p, "research", "facts.jsonl"), "--tier", "M",
-                                  "--limit", "5", "conversion window"], capture_output=True, text=True,
-                                 check=True).stdout
-            want = [line.split()[1] for line in out.splitlines()]
+            for query in ("conversion window", "learning phase", "budget OR bid", '"cost per result"'):
+                want = kb_fids(p, query)
+                text = self.c.ok("search_facts", query=query, platform=p, limit=10)
+                self.assertEqual(re.findall(r"^%s (\S+) \[\w\] " % p, text, re.M), want, (p, query))
             text = self.c.ok("search_facts", query="conversion window", platform=p, tier="M", limit=5)
-            got = re.findall(r"^%s (\S+) \[M\] " % p, text, re.M)
-            self.assertEqual(sorted(got), sorted(want))
-            self.assertEqual(len(got), 5)
-            self.assertIn("https://", text)
+            self.assertEqual(len(re.findall(r"^%s \S+ \[M\] " % p, text, re.M)), 5)
         every = self.c.ok("search_facts", query="learning phase", limit=6)
         self.assertEqual(sorted(re.findall(r"^(meta|google|tiktok) ", every, re.M)),
                          ["google", "google", "meta", "meta", "tiktok", "tiktok"])
         self.assertIn("No fact matched", self.c.ok("search_facts", query="zzzqqqxxx"))
+
+    def test_fallback_keeps_the_meaning_and_matches_kb_query(self):
+        server = load("mcp_server_under_test", SERVER)
+        for query, run_as in (("click-through NOT view", '"click-through" NOT view'),
+                              ("Advantage+ OR manual", '"Advantage+" OR manual'),
+                              ("cost-per-result OR CPA", '"cost-per-result" OR CPA'),
+                              ('"learning phase" OR click-through', '"learning phase" OR "click-through"'),
+                              ("(click-through OR view-through) NOT video*", '("click-through" OR "view-through") NOT video*'),
+                              ("claim:click-through wind*", 'claim:"click-through" wind*')):
+            self.assertEqual(server.quote_words(query), run_as)
+            text = self.c.ok("search_facts", query=query, platform="meta", limit=10)
+            self.assertIn("run as: %s\n" % run_as, text)
+            got = re.findall(r"^meta (\S+) \[\w\] ", text, re.M)
+            self.assertEqual(got, kb_fids("meta", query), query)
+            self.assertEqual(got, kb_fids("meta", run_as), query)
+            self.assertTrue(got, query)
+        rows = {r["fid"]: r for r in facts_of("meta")}
+        for fid in kb_fids("meta", "click-through NOT view", 30):
+            self.assertNotRegex(" ".join(rows[fid].get(k, "") for k in ("claim", "quote", "notes")).lower(), r"\bview\b")
+
+    def test_a_query_that_cannot_keep_its_meaning_is_an_error(self):
+        for query in ("budget -view", "NOT view-through", "budget AND NOT click-through", 'click-through "open',
+                      "NEAR(click-through view, 5)", "AND OR", "click-through OR"):
+            self.assertIn("nothing was searched", self.c.bad("search_facts", query=query, platform="meta"), query)
+            out = kb_query("meta", query)
+            self.assertNotEqual(out.returncode, 0, query)
+            self.assertIn("nothing was searched", out.stderr, query)
+        for query in ("tier:M", "budget pos : 1"):
+            self.assertIn("tier argument", self.c.bad("search_facts", query=query, platform="meta"))
+        self.c.ok("search_facts", query='"tier: M"', platform="meta")
 
     def test_search_syntax(self):
         self.assertIn("run as:", self.c.ok("search_facts", query="click-through: window", platform="meta"))
         for query in ("", "   ", "AND OR", '"', "x" * 600):
             self.assertTrue(self.c.bad("search_facts", query=query, platform="meta"))
         self.c.ok("search_facts", query="bud\udcff get", platform="meta")
-        self.c.ok("search_facts", query="'; drop table f_meta; --", platform="meta")
+        self.c.call("search_facts", query="'; drop table f_meta; --", platform="meta")
         self.c.ok("search_facts", query="budget", platform="meta")
 
     def test_cite(self):
@@ -340,6 +398,182 @@ class Tools(Base):
         self.c.bad("search_facts", query="a", limit=1000)
         self.c.bad("search_facts", query="a", tier="Z")
         self.c.bad("list_contents", module="02")
+
+
+class Attribution(Base):
+    """Exact header lines, dates, URLs and citations, checked against the files."""
+
+    def test_header_lines(self):
+        for p in PLATFORMS:
+            lines = read_lines(p, "02-signals.md")
+            start = next(i for i, x in enumerate(lines) if x.startswith("### 2.2 "))
+            end = next(i for i in range(start + 1, len(lines)) if re.match(r"#{1,3} ", lines[i]))
+            sources = [x for x in lines[start:end] if x.startswith("Sources:")]
+            if len(sources) != 1:
+                start = next(i for i in range(len(lines)) if lines[i].startswith("### 2."))
+                end = next(i for i in range(start + 1, len(lines)) if re.match(r"#{1,3} ", lines[i]))
+                sources = [x for x in lines[start:end] if x.startswith("Sources:")]
+            dated = next(x for x in lines if x.startswith("Verified on:"))
+            title = lines[start].lstrip("# ")
+            head = self.c.ok("read_section", platform=p, module="02-signals", section=title).split("\n")
+            self.assertEqual(head[:3], ["Page: %s/02-signals.md" % p, " ".join(dated.split()), "Section: " + title])
+            if len(sources) == 1:
+                self.assertEqual(head[3], " ".join(sources[0].split()))
+            else:
+                self.assertEqual(head[3], "Sources: %d lines in this section, each under the text it covers."
+                                 % len(sources))
+
+    def test_one_sources_line_is_in_the_header(self):
+        lines = read_lines("meta", "02-signals.md")
+        start = next(i for i, x in enumerate(lines) if x.startswith("### 2.10 "))
+        end = next(i for i in range(start + 1, len(lines)) if re.match(r"#{1,3} ", lines[i]))
+        sources = [x for x in lines[start:end] if x.startswith("Sources:")]
+        self.assertEqual(len(sources), 1)
+        head = self.c.ok("read_section", platform="meta", module="02", section="2.10").split("----- begin")[0]
+        self.assertIn("\n%s\n" % " ".join(sources[0].split()), head)
+
+    def test_a_dated_page_never_says_it_has_no_date(self):
+        server = load("mcp_server_under_test", SERVER)
+        lib = server.Library()
+        dated = re.compile(r"^(Verified on|Updated on|Last updated|Facts read on|Drafted on|Checked)\b.*\d{4}-\d\d-\d\d")
+        seen = 0
+        for p in PLATFORMS:
+            for name, path in page_files(p):
+                with open(path, encoding="utf-8") as f:
+                    top = f.read().split("\n")[:12]
+                want = next((x for x in top if dated.match(x)), None)
+                if want:
+                    seen += 1
+                    self.assertEqual(lib.page(p, name).dated, " ".join(want.split()), "%s/%s" % (p, name))
+                else:
+                    self.assertFalse([x for x in top if re.match(r"[A-Z][\w ]*(on|updated): \d{4}-", x)], (p, name))
+        self.assertGreater(seen, 100)
+
+    def test_fact_date_url_and_citation_lines(self):
+        for p in PLATFORMS:
+            rows = facts_of(p)
+            by_id = {r["fid"]: r for r in rows}
+            longest = max(rows, key=lambda r: len(r.get("url") or ""))
+            linkless = next(r for r in rows if not r.get("url"))
+            want = "url: no link recorded" + (" (source: %s)" % linkless["source"] if linkless.get("source") else "")
+            self.assertIn(want, body(self.c.ok("cite", platform=p, fid=linkless["fid"])).split("\n"))
+            dated = next(r for r in rows if r.get("verified_at"))
+            undated = next((r for r in rows if not r.get("verified_at")), None)
+            self.assertEqual(undated is not None, p == "meta")
+            for row in filter(None, (longest, dated, undated)):
+                lines = body(self.c.ok("cite", platform=p, fid=row["fid"])).split("\n")
+                self.assertIn("url: " + row["url"], lines)
+                self.assertIn("date: " + (row.get("verified_at")
+                              or "no date on the fact; see the date line of a page that cites it"), lines)
+            with open(os.path.join(ROOT, p, "research", "source-maps", "02-signals.json"), encoding="utf-8") as f:
+                fid = json.load(f)["F1"]["fid"]
+            self.assertRegex(self.c.ok("cite", platform=p, fid=fid), r"cited on .*%s/02-signals F1\b" % p)
+            text = self.c.ok("search_facts", query="conversion window", platform=p, limit=5)
+            found = re.findall(r"^%s (\S+) \[(\w)\] (.*)\n  .*\n  (.+)\n  (.*)$" % p, body(text), re.M)
+            self.assertEqual(len(found), 5)
+            for fid, tier, date, url, cited in found:
+                row = by_id[fid]
+                self.assertEqual(tier, row["tier"])
+                if row.get("url"):
+                    self.assertEqual(url, row["url"])
+                self.assertEqual(date, row.get("verified_at")
+                                 or "no date on the fact; see the date line of a page that cites it")
+                hit = re.match(r"cited on %s/(\S+) (F\d+)" % p, cited)
+                if hit:  # the named page and number really lead to this fact
+                    self.assertIn("fid: %s\n" % fid, self.c.ok("cite", platform=p, module=hit.group(1),
+                                                              number=hit.group(2)))
+                else:
+                    self.assertEqual(cited, "cited on no page")
+
+    def test_repeated_number_where_the_main_heading_comes_second(self):
+        lines = read_lines("tiktok", "02-signals.md")
+        first = next(i for i, x in enumerate(lines) if re.match(r"#+ 3\. ", x))
+        main = next(i for i, x in enumerate(lines) if x.startswith("## 3. "))
+        self.assertLess(first, main)
+        text = self.c.ok("read_section", platform="tiktok", module="02-signals", section="3")
+        self.assertEqual(body(text).split("\n")[0], lines[main])
+        self.assertIn("L%d under " % (first + 1), text)
+
+    def test_repeated_table_header_is_the_right_one(self):
+        checked = 0
+        for p in PLATFORMS:
+            source = read_lines(p, "reference", "limits.md")
+            _, pages = all_pages(self.c, "read_section", platform=p, module="reference/limits")
+            at = 0
+            for text in pages:
+                first = body(text).split("\n")[0]
+                note = re.search(r"This page continues a table\. Its header row:\n(.*)\n(.*)\n", text)
+                if note:
+                    top = at
+                    while source[top - 1].startswith("|"):
+                        top -= 1
+                    self.assertTrue(first.startswith("|") and top < at)
+                    self.assertEqual(list(note.groups()), source[top:top + 2], (p, at))
+                    checked += 1
+                at += len(body(text).split("\n"))
+        self.assertGreater(checked, 10)
+
+    def test_subsection_without_its_own_sources_line(self):
+        lines = read_lines("meta", "00-foundations.md")
+        start = next(i for i, x in enumerate(lines) if x.startswith("#### 2.7.3 "))
+        after = next(i for i in range(start + 1, len(lines)) if lines[i].startswith("#"))
+        self.assertFalse([x for x in lines[start:after] if x.startswith("Sources:")])
+        line = next(x for x in lines[start:] if x.startswith("Sources:"))
+        parent = next(x for x in reversed(lines[:start]) if x.startswith("### 2.7 ")).lstrip("# ")
+        head = self.c.ok("read_section", platform="meta", module="00", section="2.7.3").split("----- begin")[0]
+        self.assertIn('Sources of "%s" ' % parent, head)
+        self.assertIn("covers this part): " + " ".join(line.split()), head)
+
+    def test_every_tree_reference_reads_or_says_the_next_call(self):
+        server = load("mcp_server_under_test", SERVER)
+        lib = server.Library()
+        refs = several = 0
+        for p in PLATFORMS:
+            for tree in lib.trees(p).values():
+                for node in tree["nodes"]:
+                    for see in node.get("see", []):
+                        if not see["section"]:
+                            continue
+                        refs += 1
+                        try:
+                            server.read_section(lib, p, see["module"], see["section"])
+                        except server.ToolError as e:
+                            calls = expected_sections_call(str(e))
+                            several += 1
+                            if calls:
+                                for call in calls:
+                                    server.read_section(lib, **call)
+                            else:
+                                self.assertIn("walk_tree(", str(e), see)
+        self.assertGreater(refs, 200)
+        self.assertGreater(several, 30)
+
+    def test_section_word_lists_ranges_and_nodes(self):
+        self.assertEqual(body(self.c.ok("read_section", platform="google", module="04", section="section 5")),
+                         body(self.c.ok("read_section", platform="google", module="04", section="5")))
+        calls = expected_sections_call(self.c.bad("read_section", platform="meta", module="02", section="2.5 to 2.7"))
+        self.assertEqual([c["section"] for c in calls], ["2.5", "2.6", "2.7"])
+        calls = expected_sections_call(self.c.bad("read_section", platform="meta", module="02",
+                                                  section="2.3, 2.5 and 2.6"))
+        self.assertEqual([c["section"] for c in calls], ["2.3", "2.5", "2.6"])
+        self.assertIn('walk_tree({"platform": "tiktok", "tree": "0", "node": "0.4"})',
+                      self.c.bad("read_section", platform="tiktok", module="17", section="node 0.4"))
+
+    def test_very_long_input_gets_a_quick_error(self):
+        start = time.monotonic()
+        for args in ({"section": "L" + "1" * 900000}, {"section": "2" + " " * 25000}, {"section": "1.1 and " * 50000},
+                     {"module": "x" * 500000}):
+            merged = dict({"platform": "meta", "module": "02"}, **args)
+            self.assertIn("longer than 500", self.c.bad("read_section", **merged))
+        self.assertIn("No section", self.c.bad("read_section", platform="meta", module="02", section="L" + "1" * 400))
+        self.assertLess(time.monotonic() - start, 5)
+        text = self.c.ok("read_section", platform="meta", module="02", section="  2.10  ")
+        self.assertIn('"number": "F..."', text)
+
+    def test_number_messages(self):
+        self.assertIn("without quotes", self.c.bad("search_facts", query="a", limit="5"))
+        self.assertEqual(self.c.ok("cite", platform="meta", module="02", number="F007"),
+                         self.c.ok("cite", platform="meta", module="02", number="F7"))
 
 
 class Trees(unittest.TestCase):

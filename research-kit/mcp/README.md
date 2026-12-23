@@ -11,8 +11,10 @@ First get a copy of the library: `git clone https://github.com/1qz2kt/ads-knowle
 ### Claude Code
 
 ```bash
-claude mcp add --transport stdio --scope user ads-knowledge -- python3 -I /path/to/ads-knowledge-public/research-kit/mcp/server.py
+claude mcp add --transport stdio --scope user ads-knowledge -- python3 -I "/path/to/ads-knowledge-public/research-kit/mcp/server.py"
 ```
+
+Keep the quotes round the path: without them a folder name with a space in it breaks the command.
 
 `--scope user` makes it available in all your projects; leave it out to add it to the current project only. Check with `/mcp` inside Claude Code. Remove it with `claude mcp remove ads-knowledge`.
 
@@ -37,7 +39,7 @@ If the file already has `mcpServers`, add only the `ads-knowledge` entry inside 
 
 ### Any other client
 
-Use a **stdio** server: command `python3` (on Windows usually `python`; not tested there), arguments `-I` and the full path of `server.py`. There is no URL, port or key.
+Use a **stdio** server: command `python3` (on Windows usually `python`; not tested there), arguments `-I` and the full path of `server.py` (if you type it as one command line, put the path in quotes). There is no URL, port or key.
 
 ## Ask it something
 
@@ -68,13 +70,15 @@ A heading marked `[L123]` shares its number or title with another; use `L123` to
 
 ### `read_section(platform, module, section?, page?)`
 
-One section with its subsections, by number or exact title. Without `section`, the whole page. Call: `{"platform": "meta", "module": "02-signals", "section": "2.10"}`
+One section with its subsections, by number or exact title. Without `section`, the whole page. A subsection with no `Sources:` line of its own comes with the line of the section around it that covers it. Call: `{"platform": "meta", "module": "02-signals", "section": "2.10"}`
 
 ```text
 Page: meta/02-signals.md
 Verified on: 2026-11-30 · Updated on: 2026-12-05 from later platform pages (...)
 Section: 2.10 Deduplication: counting one purchase once
 Sources: F339–F341, F14, F342–F351, F199, F205, F352–F356; ...
+F numbers belong to this page: cite({"platform": "meta", "module": "02-signals", "number": "F..."}).
+----- begin library text -----
 ### 2.10 Deduplication: counting one purchase once
 
 **What it is.** When the same action is sent by the browser (Pixel or app SDK) and by the server (the API),
@@ -85,13 +89,15 @@ double reporting `[M]`.
 
 ### `search_facts(query, platform?, tier?, limit?)`
 
-Full-text search of the facts behind the pages, with the same query syntax as [`kb_query.py`](../tools/kb_query.py): all words must match; `OR`, `"an exact phrase"` and `prefix*` work. Call: `{"query": "\"learning phase\" 50", "platform": "meta", "tier": "M", "limit": 2}`
+Full-text search of the facts behind the pages, with the same query syntax as [`kb_query.py`](../tools/kb_query.py): all words must match; `OR`, `NOT`, `"an exact phrase"` and `prefix*` work. Words with hyphens or signs, such as `click-through`, are quoted for you; a query that still is not valid is refused, not guessed at. Filter by evidence tag with `tier`. Each fact names the page and F number that cite it. Call: `{"query": "\"learning phase\" 50", "platform": "meta", "tier": "M", "limit": 2}`
 
 ```text
 2 fact(s), best match first (limit 2). Tags: [M] [E] platform's own; [P] [S] [A] are leads.
+...
 meta official-afc4cb-a578c8 [M] 2026-12-05
   Ad sets usually exit the learning phase after about 50 results in the week after the last significant edit.
   https://www.facebook.com/business/help/112167992830700
+  cited on meta/01-system-model F541, meta/reference/limits F23
 ...
 ```
 
@@ -102,13 +108,15 @@ Without `platform` it searches all three and takes the best of each in turn.
 Turns a source number on a page (`Sources: F1`) into the fact behind it. F numbers belong to one page. Call: `{"platform": "meta", "module": "02-signals", "number": "F1"}`
 
 ```text
+...
 F1 on meta/02-signals is fact v1-T02-official-F1-S1
 fid: v1-T02-official-F1-S1
 tag: [M]
 claim: CAPI connects an advertiser's marketing data (...) from its server, website platform, app or CRM to
 Meta systems that optimise targeting, lower cost per result and measure outcomes. Mechanism.
 url: https://developers.facebook.com/documentation/ads-commerce/conversions-api
-date: no date on the fact; see the citing page's Verified on line
+date: no date on the fact; see the date line of a page that cites it
+cited on meta/02-signals F1
 ```
 
 ### `walk_tree(platform, tree?, node?)`
@@ -117,10 +125,15 @@ The decision trees for choosing an objective, goal, structure or bid strategy. N
 
 ```text
 meta, Tree S: Sales (17-project-runbook section 2.2). Verified on: 2026-12-01, updated on: 2026-12-18.
+F numbers belong to module 17-project-runbook. Links in the text are relative to meta/.
+...
 node S2: Which conversion location?
 tags: I, M
 next: S3
+refers_to: none
 see: 03-campaign-structure §2.2; 09-app §2.1; ...
+text:
+...
 [table 1]
 | If the purchase happens… | Choose | Why (tag, link) |
 | On your website | Website | The system can only learn from outcomes it can observe; ... `[I]` ... |
@@ -141,7 +154,7 @@ MCP over stdio. It serves revision `2026-07-28` (every request carries its versi
 
 ## Troubleshooting
 
-- **The server does not connect.** Run `python3 --version` (3.9 or later). Then run `python3 -I /path/to/ads-knowledge-public/research-kit/mcp/server.py`: it should wait silently; press Ctrl+D to leave. Any error it prints is the cause.
+- **The server does not connect.** Run `python3 --version` (3.9 or later). Then run `python3 -I "/path/to/ads-knowledge-public/research-kit/mcp/server.py"`: it should wait silently; press Ctrl+D to leave. Any error it prints is the cause.
 - **Claude Desktop cannot find `python3`.** Desktop apps may not see your terminal's `PATH`. Put the full path in `command` (find it with `which python3`; on Windows `where python`, and write backslashes in JSON twice).
 - **On a new Mac**, `python3` may first ask to install Apple's command line tools. Accept, then try again.
 - **`no such module: fts5`** in an error: your Python's SQLite was built without full-text search. Use another Python (python.org or Homebrew).

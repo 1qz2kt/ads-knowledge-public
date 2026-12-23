@@ -27,9 +27,50 @@ import os as _os, sys as _sys
 # when this script runs without -I; drop this folder from the import path first.
 _HERE = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path[:] = [p for p in _sys.path if _os.path.abspath(p or _os.getcwd()) != _HERE]
-import argparse, json, os, sqlite3, sys
+import argparse, json, os, re, sqlite3, sys
 
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kb.sqlite')
+
+
+FTS_TOKEN = re.compile(r'"(?:[^"]|"")*"\*?|[()]|[^\s()"]+|"')
+
+
+def quote_words(query):
+    """Quote only the words FTS5 cannot read bare. AND, OR, NOT, phrases and brackets stay as written.
+
+    Anything that cannot be rewritten without changing its meaning (a leading "-", NEAR, an unmatched
+    quote) is left alone, so it still fails. The same function is in mcp/server.py.
+    """
+    if re.search(r"\bNEAR\s*\(", query):
+        return query
+
+    def quote(match):
+        token = match.group(0)
+        if token[0] in '"()-' or token in ("+", "AND", "OR", "NOT"):
+            return token
+        column = re.match(r"(claim|quote|notes):", token)
+        head = column.group(0) if column else ""
+        word, star = token[len(head):], ""
+        if word.endswith("*"):
+            word, star = word[:-1], "*"
+        if word and not re.match(r"\^?[A-Za-z0-9_\u0080-\U0010ffff]+\Z", word):
+            word = '"%s"' % word
+        return head + word + star
+
+    return FTS_TOKEN.sub(quote, query)
+
+
+def runnable(c, table, q):
+    """q if FTS5 accepts it, else q with the odd words quoted; exit if that fails too."""
+    for attempt in (q, quote_words(q)):
+        try:
+            c.execute(f'select 1 from {table} where {table} match ? limit 1', [attempt]).fetchall()
+        except sqlite3.OperationalError:
+            continue
+        if attempt == q or re.search(r'\w', attempt):
+            return attempt
+    sys.exit(f'bad query {q!r}: nothing was searched. Use words, a OR b, a NOT b, "an exact phrase" or prefix*; '
+             'put quotes round a word that starts with "-".')
 
 
 def facts_mode(o):
@@ -65,10 +106,7 @@ def facts_mode(o):
     c.executemany('insert into f values(?,?,?,?,?,?,?)',
                   [(r.get('claim', ''), r.get('quote', ''), r.get('notes', ''), r.get('fid', ''),
                     r.get('tier', ''), r.get('topic', ''), r.get('url', '')) for r in rows])
-    try:
-        c.execute('select 1 from f where f match ? limit 1', [q]).fetchall()
-    except sqlite3.OperationalError:  # FTS syntax problem (hyphens, colons): quote every word
-        q = ' '.join('"%s"' % w.replace('"', '') for w in q.split() if w.upper() not in ('AND', 'OR', 'NOT'))
+    q = runnable(c, 'f', q)
     sql, args = 'select topic, fid, tier, claim, url from f where f match ?', [q]
     if o.tier: sql += ' and tier like ?'; args.append(f'%{o.tier}%')
     if o.topic: sql += ' and topic=?'; args.append(o.topic)
@@ -110,10 +148,7 @@ def main():
     q = ' '.join(o.q)
     if not q:
         sys.exit('give a query')
-    try:
-        c.execute('select 1 from facts_fts where facts_fts match ? limit 1', [q]).fetchall()
-    except sqlite3.OperationalError:  # FTS syntax problem (hyphens, colons): quote every word
-        q = ' '.join('"%s"' % w.replace('"', '') for w in q.split() if w.upper() not in ('AND', 'OR', 'NOT'))
+    q = runnable(c, o.where + '_fts', q)
     if o.where == 'facts':
         sql = ('select f.topic, f.lane, f.fid, f.tier, f.src, f.conf, f.claim from facts_fts '
                'join facts f on f.topic=facts_fts.topic and f.lane=facts_fts.lane and f.fid=facts_fts.fid '
