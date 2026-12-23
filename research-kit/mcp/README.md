@@ -41,7 +41,7 @@ Use a **stdio** server: command `python3` (on Windows usually `python`; not test
 
 ## Ask it something
 
-"Using the ads-knowledge tools: how long does a Meta ad set stay in the learning phase? Cite module, section and tag."
+> Using the ads-knowledge tools: how long does a Meta ad set stay in the learning phase? Cite module, section and tag.
 
 ## The five tools
 
