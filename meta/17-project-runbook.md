@@ -973,7 +973,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 | 12 | Sudden cost-per-result spike | all | 24 | Unplanned learning restart | all |
 | 25 | Standard Purchase drifts above a custom order event or the store's orders | shop | | | |
 
-**1. Tracking breaks after a site, theme or app release**
+#### 1. Tracking breaks after a site, theme or app release
 - **Symptom:** Meta-reported purchases, leads or trials fall sharply from one day while store, CRM or partner counts do not; the ratio of Meta to outside count drops (shop: from about 1.12 to under 0.9); cost per result spikes with CPM and CTR flat.
 - **First check:** Events Manager: counts of the event by source (browser, server) day by day; place a test order or test lead. `[M]` (why: [02-signals, 2.17](02-signals.md))
 - **Likely causes:** the browser event no longer fires after a theme or checkout change; the server event stopped; an event name or the `value` and `currency` parameters changed; a consent banner now blocks the tag; an app release renamed an event.
@@ -981,7 +981,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** repeat the phase 1 acceptance tests after every site, theme, checkout or app release; daily check item 4.
 - **Link:** [02-signals, 2.2 and 2.6](02-signals.md); [11-diagnostics, 2.2](11-diagnostics.md).
 
-**2. Deduplication fails (Meta reports more than the store)**
+#### 2. Deduplication fails (Meta reports more than the store)
 - **Symptom:** the ratio of Meta to outside count jumps (shop: 1.12 to 1.49) and cost per result looks too good (USD 23.86 reported against about USD 31.82 true).
 - **First check:** compare the event name and event ID sent by the browser and by the server for the same order; look at event coverage. `[M]` (why: [02-signals, 2.10 and 2.11](02-signals.md))
 - **Likely causes:** event ID missing or in a different format on one side after an integration update; event names that differ in spelling or case; the same event sent by two senders (an app's SDK and its measurement partner). Meta treats two events as one only with the same name and ID within 48 hours.
@@ -989,7 +989,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** acceptance test of the deduplication row; weekly reconciliation (it is the check that found this in the simulated shop).
 - **Link:** [02-signals, 2.10](02-signals.md); [10-measurement, 2.10](10-measurement.md).
 
-**3. Match quality or coverage drops**
+#### 3. Match quality or coverage drops
 - **Symptom:** Event Match Quality falls below 6.0 (developer pages) or event coverage below 75% for the optimised event; attributed results thin out slowly.
 - **First check:** which customer parameters arrive with the event (email and click ID are Meta's highest tier; phone, browser ID and others are medium; the 2026 best-practice page also stresses IP address and user agent). `[M]` (why: [02-signals, 2.8 and 2.11](02-signals.md))
 - **Likely causes:** the form or checkout stopped collecting email or phone; hashing broken; the click ID lost in a redirect; consent choices reducing what may be sent; a gateway or partner setting changed.
@@ -997,7 +997,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** a weekly look at both numbers; keep the parameter list in the build sheet.
 - **Link:** [02-signals, 2.8 and 2.11](02-signals.md).
 
-**4. Catalog feed errors and a match-rate drop**
+#### 4. Catalog feed errors and a match-rate drop
 - **Symptom:** catalog ads show fewer products or none; match rate falls from the 90%-or-higher band to "could be improved" (75% to under 90%) or "very low" (under 75%).
 - **First check:** Commerce Manager: the last upload summary (feed level), then item issues, then policy status. `[M]` (why: [07-catalog-commerce, 2.3](07-catalog-commerce.md))
 - **Likely causes:** the feed file moved or could not be fetched (feed-level error); required fields missing; item IDs in the events differ from feed IDs or `content_type` is wrong; edited titles, descriptions or images sent items back to review (price and availability changes do not); out-of-stock items archived instead of marked out of stock.
@@ -1005,7 +1005,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** compare event IDs with feed IDs after any theme or app change; hourly or daily fetch; read diagnostics weekly.
 - **Link:** [07-catalog-commerce, 2.3 and 2.4](07-catalog-commerce.md).
 
-**5. Ad disapproval**
+#### 5. Ad disapproval
 - **Symptom:** an ad shows "Rejected" and stops delivering; sometimes an email.
 - **First check:** the reason in Business Support Home; then the copy, the image and the destination page (the page is reviewed too). `[M]` (why: [13-policy-privacy, 2.8](13-policy-privacy.md))
 - **Likely causes:** copy that asserts or implies a personal attribute of the viewer; deceptive pricing or claims; a landing page that does not match the ad; a rule for health and wellness offers (18+ targeting); a missing special ad category.
@@ -1013,7 +1013,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** upload ads days before use; check copy against the personal-attributes rule; keep the landing page consistent.
 - **Link:** [13-policy-privacy, 2.8](13-policy-privacy.md); [00-foundations, 2.10](00-foundations.md).
 
-**6. Account or ad-account restriction**
+#### 6. Account or ad-account restriction
 - **Symptom:** a banner or email says an account, Page or portfolio is restricted; ads are disabled.
 - **First check:** Business Support Home: which layer (business portfolio, ad account, Page, personal profile) and what the notice says. `[M]` (why: [13-policy-privacy, 2.9](13-policy-privacy.md))
 - **Likely causes:** policy violations; unusual payment activity or failed payments; a compromised asset; two-factor requirements not met.
@@ -1021,7 +1021,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** two-factor authentication for all admins; a healthy payment method; clean ads; a named second admin.
 - **Link:** [13-policy-privacy, 2.9](13-policy-privacy.md); [11-diagnostics, 2.9](11-diagnostics.md).
 
-**7. Payment failure**
+#### 7. Payment failure
 - **Symptom:** impressions go to zero while campaigns read "Active"; billing shows an unsettled or failed charge.
 - **First check:** Billing and payments: the failed and pending tabs and the account spending limit. `[M]` `[P]` (why: [11-diagnostics, 2.9](11-diagnostics.md))
 - **Likely causes:** card expired, declined, not verified or without funds; the spending limit reached; the method not connected to the phone that receives one-time codes.
@@ -1029,7 +1029,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** a second payment method; calendar the card expiry; raise the spending limit before a peak week; daily check item 3.
 - **Link:** [11-diagnostics, 2.9](11-diagnostics.md); [00-foundations, 2.9](00-foundations.md).
 
-**8. Under-delivery: cost goal too tight**
+#### 8. Under-delivery: cost goal too tight
 - **Symptom:** spend runs at 50% to 60% of budget; results fall; CPM, CTR and conversion rate are unchanged. The shop's week 9 in [2.10](#210-three-simulated-six-month-projects).
 - **First check:** the date and size of the last change to the bid strategy or goal amount. `[M]` (why: [04-bidding-budget, 2.2.7](04-bidding-budget.md))
 - **Likely causes, cheapest first:** the cost per result goal below what winning currently costs; a ROAS goal above what is being achieved; a daily budget under 5 × the goal; a bid cap that is too low.
@@ -1037,7 +1037,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** start every goal from history, not from the target.
 - **Link:** [04-bidding-budget, 2.2.3, 2.2.6 and 2.2.7](04-bidding-budget.md).
 
-**9. Under-delivery: audience too narrow or controls too tight**
+#### 9. Under-delivery: audience too narrow or controls too tight
 - **Symptom:** spend under budget with a rising CPM and a high frequency; the status does not show a fault.
 - **First check:** the hard limits on the ad set: location, minimum age, exclusions, placement exclusions, language. `[M]` (why: [05-audiences, 2.2 and 2.3](05-audiences.md); [11-diagnostics, 2.3](11-diagnostics.md))
 - **Likely causes:** a small location set; long customer-list exclusions; stacked exclusions; Advantage+ audience switched to the original options with narrow detailed targeting; a placement exclusion that removes volume.
@@ -1045,7 +1045,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** the build sheet states a reason for every hard limit.
 - **Link:** [05-audiences, 2.2, 2.3 and 2.8](05-audiences.md).
 
-**10. Spend above the daily budget**
+#### 10. Spend above the daily budget
 - **Symptom:** a day spends well above the daily budget (for a USD 300 budget up to USD 525, which is 300 × 1.75).
 - **First check:** the weekly total (Sunday to Saturday) against 7 × the daily budget. `[M]` (why: [01-system-model, 2.6](01-system-model.md))
 - **Likely causes:** Meta's daily flexibility, up to 75% above the daily budget on one day with the week capped at 7 × the daily budget (since 8 October 2025, rolling out gradually). It is not a fault.
@@ -1053,7 +1053,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** plan cash by the week, not the day. A figure of 25% circulates in some answers; Meta's current page gives 75%.
 - **Link:** [01-system-model, 2.6](01-system-model.md); [04-bidding-budget, 2.6.1](04-bidding-budget.md).
 
-**11. "Learning limited"**
+#### 11. "Learning limited"
 - **Symptom:** the Delivery column shows "Learning limited" for an ad set.
 - **First check:** results per week for the ad set against about 50, and how many ad sets share the budget. `[M]` (why: [11-diagnostics, 2.6](11-diagnostics.md); [01-system-model, 2.7](01-system-model.md))
 - **Likely causes:** a budget below 7.1 × the cost per result a day; too many ad sets; an optimisation event that is too rare; repeated significant edits; a narrow audience.
@@ -1061,7 +1061,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** the volume test in phase 0 and again each quarter.
 - **Link:** [01-system-model, 2.7](01-system-model.md); [04-bidding-budget, 2.6.5](04-bidding-budget.md).
 
-**12. Sudden cost-per-result spike**
+#### 12. Sudden cost-per-result spike
 - **Symptom:** cost per result rises sharply over days (several times normal on day 3 of a launch is common).
 - **First check:** reconcile with the outside record before anything else; then read the dated reporting changes. `[M]` `[I]` (why: [11-diagnostics, 2.2](11-diagnostics.md))
 - **Likely causes:** a tracking break (1) or deduplication fault (2); a payment or status fault (7); a learning restart from an edit (24); a definition change (15); a dearer market (13); fatigue (14); a conversion-rate fall on the site.
@@ -1069,7 +1069,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** a stored reference week with the four-part decomposition.
 - **Link:** [11-diagnostics, 2.1, 2.4 and 2.14](11-diagnostics.md).
 
-**13. CPM surge**
+#### 13. CPM surge
 - **Symptom:** CPM up 20% or more with link CTR and conversion rate flat; cost per result up by the same ratio.
 - **First check:** the decomposition ratio, then the calendar (peak season) and your own log for edits in the last week. `[I]` (why: [11-diagnostics, 2.1 and 2.11](11-diagnostics.md))
 - **Likely causes:** seasonal competition (a vendor panel of more than 1,000 accounts, 2024, reports CPM peaking in November and dropping in mid-December `[P]`; other panels use different samples and cannot be merged); a learning restart; a change of placement mix.
@@ -1077,7 +1077,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** the peak plan names the accepted loss; judge after the peak on actual acquisition cost.
 - **Link:** [01-system-model, 2.13](01-system-model.md); [11-diagnostics, 2.11](11-diagnostics.md); [12, 2.9](12-playbooks.md).
 
-**14. Creative fatigue**
+#### 14. Creative fatigue
 - **Symptom:** a "Creative limited" or "Creative fatigue" label; link CTR falls first, frequency rises, CPM stays flat.
 - **First check:** that signature over the same window. If CPM, CTR and conversion rate are steady while cost rises, fatigue is not the explanation. `[M]` `[I]` (why: [06-creative, 2.8](06-creative.md))
 - **Likely causes:** the same ads for many weeks; a narrow audience; one concept carrying most of the spend.
@@ -1085,7 +1085,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** the weekly batch of phase 6 and a monthly creative audit.
 - **Link:** [06-creative, 2.8](06-creative.md); [11-diagnostics, 2.8](11-diagnostics.md).
 
-**15. Attribution setting changed, or Meta changes a definition**
+#### 15. Attribution setting changed, or Meta changes a definition
 - **Symptom:** a step change in results on one date with no change in spend, creative or tracking; the ratio of Meta to outside count moves.
 - **First check:** the change log for any edit of the attribution setting; then Meta's dated changes: 7-day and 28-day view windows return no data since 12 January 2026; click-through counts link clicks only and other interactions moved to engage-through (rollout from 3 March 2026, varying by account). `[M]` (why: [10-measurement, 2.2](10-measurement.md))
 - **Likely causes:** a person changed the setting; the redefinition reached your account; a script reads a removed window.
@@ -1093,7 +1093,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** monthly check of Meta's changes; a fixed judging setting from phase 0.
 - **Link:** [10-measurement, 2.2, 2.4 and 2.5](10-measurement.md).
 
-**16. Lead quality collapses**
+#### 16. Lead quality collapses
 - **Symptom:** cost per lead steady or lower while the qualified share falls (cleaning company: 50% to 27%); sales say the leads are poor.
 - **First check:** cohort by week (qualified share by the week the lead arrived), then the median time to first call. `[I]` (why: [08-leads-messaging, 2.6 and 2.11](08-leads-messaging.md))
 - **Likely causes, cheapest first:** slow follow-up or no sales capacity; a form made easier (a more-volume form instead of a higher-intent form); a new offer that attracts the wrong people; optimising for the lead rather than a later stage; fake leads (reported by a vendor, not confirmed by any Meta page). `[M]` `[P]`
@@ -1101,7 +1101,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** a weekly cohort table; follow-up speed in the review sheet.
 - **Link:** [08-leads-messaging, 2.3, 2.5, 2.6 and 2.11](08-leads-messaging.md); [12, 2.3](12-playbooks.md).
 
-**17. CRM upload rejected or poorly matched**
+#### 17. CRM upload rejected or poorly matched
 - **Symptom:** stage events are rejected or only a minority of leads match (cleaning company: 38%, against the 60% Meta's requirements list for the qualified-leads goal).
 - **First check:** open ten CRM records and read the Meta lead ID: 15 to 17 digits, intact. `[M]` (why: [08-leads-messaging, 2.5](08-leads-messaging.md))
 - **Likely causes:** the ID passed through a spreadsheet step and became a rounded or exponent number; the ID not stored for leads that arrived by webhook; timestamps outside the allowed range; events sent to a different dataset; a batch with an invalid event (Meta's pages differ on whether the whole batch is then discarded, so test).
@@ -1109,7 +1109,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** an acceptance test with ten real leads before the first upload.
 - **Link:** [02-signals, 2.14](02-signals.md); [08-leads-messaging, 2.5](08-leads-messaging.md).
 
-**18. App postbacks delayed or missing (iOS)**
+#### 18. App postbacks delayed or missing (iOS)
 - **Symptom:** the iOS ad set shows few results for the last days, then the numbers fill in; the cost per result looks high on day 3 and normal on day 9.
 - **First check:** which measurement method the campaign uses (SKAdNetwork or Aggregated Event Measurement) and the event's age. `[M]` (why: [09-app, 2.5 and 2.6](09-app.md))
 - **Likely causes:** SKAdNetwork postbacks arrive after a randomised delay (described by third parties as 24 to 48 hours for the first window and 24 to 144 hours for the others); Ads Manager reports only the first postback that carries a fine value; small campaigns fall into low privacy tiers that carry less; an event not configured within the 63-event limit; an SDK version below the requirement. The 24 to 48 and 24 to 144 hour figures are third-party descriptions `[P]`; Meta's page states only "at least 24 hours"; the postback, privacy-tier and 63-event facts are Meta's `[M]`.
@@ -1117,7 +1117,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** the verdict dates for iOS are set later than for Android.
 - **Link:** [09-app, 2.5, 2.6 and 2.7](09-app.md); [10-measurement, 2.4](10-measurement.md).
 
-**19. Measurement partner and Meta disagree**
+#### 19. Measurement partner and Meta disagree
 - **Symptom:** the partner reports 340 trials in a week, Meta 292 (ratio 1.16).
 - **First check:** attribution window of each event on each side; whether both the SDK and the partner send the same event. `[M]` (why: [09-app, 2.8](09-app.md))
 - **Likely causes:** different windows and credit rules; view-through and engage-through credit; SKAdNetwork delay and thresholding; duplicate events; cross-device installs that a partner can attribute and a link cannot.
@@ -1125,7 +1125,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** decide the judge before launch; align event definitions in both tools.
 - **Link:** [09-app, 2.8](09-app.md); [10-measurement, 2.10](10-measurement.md).
 
-**20. Advantage+ label lost after an exclusion**
+#### 20. Advantage+ label lost after an exclusion
 - **Symptom:** a campaign that was labelled Advantage+ no longer is.
 - **First check:** which of the three automations is off: campaign budget, audience, placements. `[M]` (why: [03-campaign-structure, 2.4](03-campaign-structure.md))
 - **Likely causes:** a placement exclusion (it turns the label off); a switch to ad set budgets; the original audience options chosen.
@@ -1133,7 +1133,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** record the reason for any exclusion in the build sheet.
 - **Link:** [03-campaign-structure, 2.4 and 2.8](03-campaign-structure.md).
 
-**21. API version retirement breaks a tool**
+#### 21. API version retirement breaks a tool
 - **Symptom:** a dashboard, script or connector returns errors, empty rows or stale numbers.
 - **First check:** the API version the tool uses, against Meta's changelog. `[M]` (why: [03-campaign-structure, 2.4](03-campaign-structure.md); [15-sources-changelog, 2](15-sources-changelog.md))
 - **Likely causes:** a retired version; a removed field (7-day and 28-day view windows return no data since 12 January 2026; most "unique" metrics removed on 30 October 2024); a legacy campaign type blocked in stages (v24.0 on 8 October 2025, v25.0 on 18 February 2026, v26.0 on 29 July 2026).
@@ -1141,7 +1141,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** monthly changelog check; list every tool and its version in the account sheet.
 - **Link:** [03-campaign-structure, 2.4](03-campaign-structure.md); [15-sources-changelog, 2](15-sources-changelog.md).
 
-**22. Special ad category misdeclared**
+#### 22. Special ad category misdeclared
 - **Symptom:** an ad is rejected for a category reason, or targeting options you expected are missing.
 - **First check:** read the offer against the four categories: financial products and services, employment, housing, social issues, elections or politics. `[M]` (why: [13-policy-privacy, 2.2](13-policy-privacy.md))
 - **Likely causes:** a new offer that touches a category (for example the cleaning company adding a financing offer through a lender); a category declared in one campaign and not in another.
@@ -1149,7 +1149,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** the phase 2 category check repeated whenever an offer changes.
 - **Link:** [13-policy-privacy, 2.2](13-policy-privacy.md).
 
-**23. Budget increase did not scale**
+#### 23. Budget increase did not scale
 - **Symptom:** spend rose by 10% and results barely moved (shop: spend +USD 210 a week, purchases +4, so USD 52.50 each).
 - **First check:** the marginal cost, (new spend − old spend) ÷ (new results − old results), against break-even. `[I]` (why: [11-diagnostics, 2.12](11-diagnostics.md))
 - **Likely causes:** the step restarted learning; the cheapest results were already taken (the system buys cheapest first); rising frequency or fatigue; a dearer market; noise (four results is inside the noise of a 66-result week).
@@ -1157,7 +1157,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** one change per step; judge on weekly averages; no step before the ad set is out of learning.
 - **Link:** [12, 2.8](12-playbooks.md); [11-diagnostics, 2.12](11-diagnostics.md).
 
-**24. Unplanned learning restart**
+#### 24. Unplanned learning restart
 - **Symptom:** an ad set returns to "Learning" with no planned edit; cost per result rises for a week.
 - **First check:** the change log, then any edits made by tools, partners or accepted recommendations. `[M]` `[I]` (why: [01-system-model, 2.7](01-system-model.md); [13-policy-privacy, 2.10](13-policy-privacy.md))
 - **Likely causes:** someone changed targeting, creative, the optimisation event or the bid strategy; added an ad; paused for seven days or more; made a large budget or goal change; an automatic feature or recommendation applied a change.
@@ -1165,7 +1165,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 - **Prevention:** one person edits; every edit is logged; review which automatic features and recommendations are on, because the advertiser pays for and answers for the ads. `[I]`
 - **Link:** [01-system-model, 2.7](01-system-model.md); [12, 2.5](12-playbooks.md).
 
-**25. Meta's standard Purchase drifts above a custom order event (or the store's orders)**
+#### 25. Meta's standard Purchase drifts above a custom order event (or the store's orders)
 - **Symptom:** the standard Purchase count in Ads Manager runs above a custom event that fires on a later step (for example "order confirmed"), or above the store's own order count, and the gap widens or differs by day.
 - **First check:** Events Manager, by source: which events arrive from the browser and which from the server, and for each its name and event ID; the Event Deduplication and Event coverage tabs; then in Ads Manager use Compare attribution settings to see whether the gap changes between windows; then check on which step the standard Purchase fires (the order form, the thank-you page or the confirmed order). `[M]` (why: [02-signals, 2.10 and 2.11](02-signals.md); [10-measurement, 2.5](10-measurement.md))
 - **Likely causes:** Purchase fires on a different, earlier step than the custom event (the order form submit rather than the confirmed order); browser and server events with different IDs counted twice; the attribution setting counts view-through or engagement conversions that the shop cannot see; in a cash-on-delivery market, placed orders that were later refused or cancelled, which Meta documents no way to reverse ([10-measurement, 2.13](10-measurement.md)); test events left in production.
