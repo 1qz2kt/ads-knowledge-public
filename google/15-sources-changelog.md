@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows; task-index freshness rows; Google Ads API defaults in the settings reference; Google Ads API limits in the limits reference) · Corrected on: 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
+Verified on: 2026-12-06 · Tags: see [README](README.md#evidence-tags) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows; task-index freshness rows; Google Ads API defaults in the settings reference; Google Ads API limits in the limits reference) · Corrected on: 2026-12-23 (one source link; see section 7) and 2026-12-18 (budgets and the Learning status in modules 01 and 12) and 2026-12-17 (G-09 lift-test minimums and certainty wording; G-05 bid-strategy and simulator corrections) and 2026-12-16 (June 2026 pacing, August 2026 change and open questions updated; see section 7)
 
 **Where this sits:** this is the reference module behind all the others. It shows where the knowledge base's facts come from, what changed on Google Ads and when, and what is still open or about to change.
 **Read first:** [README](README.md)
@@ -463,6 +463,14 @@ Full list: [25, section 5](25-admin-billing.md#5-what-is-not-known).
 ## 7. Changelog
 
 What changed in this module after its first check, newest first.
+
+### 2026-12-23: one source link
+
+One `Sources:` number led to a page other than the one its fact was read from. The fact and the page text were right and have not changed. The correct page was opened again on 2026-12-23.
+
+| Date | Where | Earlier link | Now |
+|---|---|---|---|
+| 2026-12-23 | maths/lift-tests F109 (Brand Lift collects results for usually less than 14 days) | [Set up Conversion Lift based on users](https://support.google.com/google-ads/answer/12005564?hl=en) | [Understand Lift measurement statuses and metrics](https://support.google.com/google-ads/answer/12383701?hl=en), Google Ads Help |
 
 ### 2026-12-18: Google Ads API limits (G-11 part 2)
 

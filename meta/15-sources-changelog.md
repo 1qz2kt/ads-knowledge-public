@@ -1,5 +1,5 @@
 # 15 — Sources and changelog
-Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows, task-index freshness row and Marketing API limits rows in section 8) · Corrected on: 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
+Verified on: 2026-12-01 (section 7 added 2026-12-05) · Updated on: 2026-12-18 (front-door freshness rows; runbook freshness rows, task-index freshness row and Marketing API limits rows in section 8) · Corrected on: 2026-12-23 (three source links; see section 8) and 2026-12-16 (section 5; see section 8) · Tags: see [README](README.md#evidence-tags)
 
 ## 1. How this knowledge base was sourced
 
@@ -457,6 +457,16 @@ On 5 December 2026 the knowledge base was extended to the whole funnel (modules 
 Sixty-two Meta developer documentation pages (for example the affiliate partnership API) show no content even to a signed-in visitor; they appear to be open only to approved partners and are not covered. Meta's business news page had no item newer than 27 October 2026 when checked on 5 December 2026, and the items on Meta's Newsroom since 5 November were consumer news. Dated changes found in this round are listed where they belong: in section 0 ("Changes since 1 December 2026") of each update supplement, and, for trade-press reports of the last four weeks, in [27-recent-changes](27-recent-changes.md). The open questions this round could not settle are in each supplement's "What is still not known" list and in section 5 of each new module.
 
 ## 8. Changelog
+
+### 2026-12-23: three source links
+
+Three `Sources:` numbers led to a page other than the one their fact was read from. The facts and the module text were right and have not changed. Each correct page was opened again on 2026-12-23.
+
+| Date | Where | Earlier link | Now |
+|---|---|---|---|
+| 2026-12-23 | 22-placements-brand-safety F25 (value-rule criteria) | A page on lebesgue.io | [Value rules](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/value-rules), Meta's developer documentation |
+| 2026-12-23 | 25-admin-billing F286 (VNPay in Vietnam) | A page on easysellapp.com | [Accepted payment options for Meta ads](https://www.facebook.com/business/help/212763688755026), Meta Business Help Centre |
+| 2026-12-23 | 26-ai-tools-automation F52 (in the source map; no `Sources:` line uses it) | A page on smartads.tech | [Ads that click to Messenger](https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-messenger), Meta's developer documentation |
 
 ### 2026-12-18: Marketing API limits (M-01 part 2)
 
