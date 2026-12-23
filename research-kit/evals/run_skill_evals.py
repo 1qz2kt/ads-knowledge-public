@@ -9,7 +9,9 @@ not grade. Standard library only, Python 3.9.
 import argparse
 import json
 import os
+import random
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -32,7 +34,8 @@ PLAYBOOK_REF = re.compile(r"\bplaybooks?\s+(\d{1,2}(?:\s*(?:,|and)\s*\d{1,2})*)"
 HEADING = re.compile(r"^#{2,4}\s+(\d+(?:\.\d+)*)[.\s]")
 
 
-def make_snapshot(dest):
+def make_snapshot(dest, skills_from=None, no_skills=False):
+    """Copy this repository; optionally swap in another worktree's skills, or drop them."""
     if dest.exists():
         shutil.rmtree(dest)
 
@@ -43,6 +46,57 @@ def make_snapshot(dest):
         return out
 
     shutil.copytree(ROOT, dest, ignore=skip)
+    skills = dest / ".claude" / "skills"
+    if skills_from or no_skills:
+        shutil.rmtree(skills, ignore_errors=True)
+    if skills_from:
+        shutil.copytree(skills_from / ".claude" / "skills", skills)
+
+
+def blind(cases, versions, out_file, key_file):
+    """One file of answers under random codes for grading, and the code-to-version map apart."""
+    dirs = {}
+    for item in versions:
+        name, _, folder = item.partition("=")
+        if not name or name in dirs or not Path(folder).is_dir():
+            sys.exit("--blind takes distinct NAME=existing-folder pairs, not %r" % item)
+        dirs[name] = Path(folder)
+    out_file, key_file = out_file.resolve(), key_file.resolve()
+    for f in (out_file, key_file):
+        if ROOT in f.parents:
+            sys.exit("blind files must be outside the repository")
+    if out_file == key_file:
+        sys.exit("the key must be a separate file")
+    used, mapping, text = set(), {}, ["# Blind grading", ""]
+    for case in cases:
+        found = []
+        for name, folder in dirs.items():
+            runs = sorted(p for p in folder.glob(case["id"] + "*.answer.md")
+                          if p.name[:-len(".answer.md")].split(".")[0] == case["id"])
+            if not runs:
+                print("no answer: %s in %s" % (case["id"], name))
+            found += [(name, p) for p in runs]
+        if not found:
+            continue
+        random.SystemRandom().shuffle(found)
+        text += ["## " + case["id"], "", "Prompt:", "", case["prompt"], "", "Key:", "",
+                 "```json", json.dumps(case["key"], ensure_ascii=False, indent=1), "```", ""]
+        for name, path in found:
+            code = secrets.token_hex(3)
+            while code in used:
+                code = secrets.token_hex(3)
+            used.add(code)
+            mapping[code] = {"version": name, "case": case["id"],
+                             "run": path.name[:-len(".answer.md")]}
+            answer = path.read_text(encoding="utf-8")
+            answer = re.sub(r"meta-(?:cost-spike|launch-plan|tracking-audit)", "[skill]", answer)
+            text += ["### Answer " + code, "", "~~~~", answer, "~~~~", ""]
+    for f in (out_file, key_file):
+        f.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text("\n".join(text), encoding="utf-8")
+    key_file.write_text(json.dumps(mapping, indent=1, sort_keys=True), encoding="utf-8")
+    print("%d answers in %s; key in %s (do not open it until graded)"
+          % (len(mapping), out_file, key_file))
 
 
 def headings(path):
@@ -203,7 +257,19 @@ def check(case, log, snapshot):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", required=True, type=Path, help="folder outside the repository")
+    ap.add_argument("--out", type=Path,
+                    help="folder outside the repository, one per version of the skills")
+    version = ap.add_mutually_exclusive_group()
+    version.add_argument("--skills-from", type=Path,
+                         help="another worktree: use its .claude/skills, this library and cases")
+    version.add_argument("--no-skills", action="store_true",
+                         help="remove .claude/skills from the copy; the library stays")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="build the copy and list the sessions; start none")
+    ap.add_argument("--blind", nargs="+", metavar="NAME=FOLDER",
+                    help="write a shuffled grading file from finished run folders")
+    ap.add_argument("--blind-out", type=Path, help="grading file for --blind")
+    ap.add_argument("--blind-key", type=Path, help="code-to-version map for --blind")
     ap.add_argument("--cases", type=Path, default=HERE / "meta-skills.jsonl")
     ap.add_argument("--only", help="comma-separated case ids")
     ap.add_argument("--split", choices=["dev", "holdout"])
@@ -215,10 +281,6 @@ def main():
     ap.add_argument("--recheck", action="store_true", help="only redo the checks on saved logs")
     args = ap.parse_args()
 
-    out = args.out.resolve()
-    if out == ROOT or ROOT in out.parents:
-        sys.exit("--out must be outside the repository")
-    out.mkdir(parents=True, exist_ok=True)
     cases = [json.loads(x) for x in args.cases.read_text(encoding="utf-8").splitlines() if x.strip()]
     if args.only:
         cases = [c for c in cases if c["id"] in args.only.split(",")]
@@ -226,9 +288,37 @@ def main():
         cases = [c for c in cases if c["split"] == args.split]
     if not cases:
         sys.exit("no cases selected")
+    if args.blind:
+        if not (args.blind_out and args.blind_key):
+            sys.exit("--blind needs --blind-out and --blind-key")
+        blind(cases, args.blind, args.blind_out, args.blind_key)
+        return
+    if not args.out:
+        sys.exit("--out is required")
+    out = args.out.resolve()
+    if out == ROOT or ROOT in out.parents:
+        sys.exit("--out must be outside the repository")
+    skills_from = args.skills_from.resolve() if args.skills_from else None
+    if skills_from and not (skills_from / ".claude" / "skills").is_dir():
+        sys.exit("no .claude/skills in %s" % skills_from)
+    label = "none" if args.no_skills else str(skills_from or ROOT)
+    out.mkdir(parents=True, exist_ok=True)
+    marker = out / "version.txt"
+    if marker.is_file() and marker.read_text(encoding="utf-8") != label and not args.recheck:
+        sys.exit("%s holds runs of another version; use another --out" % out)
     snapshot = out / "repo"
     if not args.recheck:
-        make_snapshot(snapshot)
+        make_snapshot(snapshot, skills_from, args.no_skills)
+    if args.dry_run:
+        found = sorted(p.parent.name for p in snapshot.glob(".claude/skills/*/SKILL.md"))
+        print("dry run, no session started")
+        print("skills in the copy: %s" % (", ".join(found) or "none"))
+        print("answer keys in the copy: %s" % (snapshot / "research-kit" / "evals").exists())
+        print("command: %s" % " ".join(command(args.model, args.max_turns)))
+        print("%d sessions: %s" % (len(cases), ", ".join(c["id"] for c in cases)))
+        return
+    marker.write_text(label, encoding="utf-8")
+    no_skills = marker.read_text(encoding="utf-8") == "none"
 
     def one(case):
         name = case["id"] + ("." + args.tag if args.tag else "")
@@ -242,6 +332,8 @@ def main():
         else:
             info = run_session(case["prompt"], snapshot, log, args)
         info.update(check(case, log, snapshot))
+        if no_skills:
+            info["skill_ok"] = None
         info.update(id=case["id"], split=case["split"], expect_skill=case["expect_skill"])
         meta.write_text(json.dumps(info, indent=1, ensure_ascii=False), encoding="utf-8")
         answer = ""
