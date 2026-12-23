@@ -458,6 +458,12 @@ Sixty-two Meta developer documentation pages (for example the affiliate partners
 
 ## 8. Changelog
 
+### 2026-12-23: playbook headings
+
+| Date | Where | Earlier | Now |
+|---|---|---|---|
+| 2026-12-23 | 17, section 2.9 | Each incident playbook began with a bold line | Each begins with a heading with the same words, so it can be opened and linked on its own. No text or fact changed |
+
 ### 2026-12-23: three source links
 
 Three `Sources:` numbers led to a page other than the one their fact was read from. The facts and the module text were right and have not changed. Each correct page was opened again on 2026-12-23.

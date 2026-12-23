@@ -1034,7 +1034,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 | 12 | Bid strategy stuck on Learning | all | 25 | A lift study contradicts attributed results | all |
 | 13 | Bid strategy Limited or Misconfigured | all | | | |
 
-**1. Tracking breaks after a site, tag or app release**
+#### 1. Tracking breaks after a site, tag or app release
 - **Symptom:** the primary conversion drops sharply for a few days while orders, leads or back-end trials do not (our reading of the pattern [I]); a verified conversion action reads "No recent conversions" until its page receives conversions, or Needs attention; a bid strategy can show Misconfigured, which with a missing Google tag often means no biddable conversions in the last 28 days. [M]
 - **First check:** conversion action status, then Tag Assistant on the converting page (right tag ID and conversion label), then Tag Diagnostics and the coverage summary. Test with a real order, lead or install.
 - **Likely causes:** the thank-you page was replaced; the Google tag sits below or outside the page; a consent banner blocks the tag; a label or ID changed; a custom pixel or an app event was renamed.
@@ -1044,7 +1044,7 @@ Twenty-five incidents, each in the same six lines: what you see, the first check
 
 Sources: F246, F452, F454, F502, F548–F553
 
-**2. Double counting (Google Ads reports more than the store, CRM or back end)**
+#### 2. Double counting (Google Ads reports more than the store, CRM or back end)
 - **Symptom:** Conversions run well above the outside record (25 to 30% in our simulation, not a Google figure [I]; shop: 84 against 66, ratio 1.27) and cost per result looks too good.
 - **First check:** compare Conversions with All conversions and the outside record; in Tag Assistant count how many times the tag fires on one order; read the transaction ID.
 - **Likely causes:** two tags for one event (a plugin on top of the manual tag; an app is our example [I]); a refreshed thank-you page with the count setting Every and no transaction ID; an imported Analytics action and a native action both primary; an old Universal Analytics action not set to secondary. [M] (why: [10-measurement, 2.9](10-measurement.md); [02-signals, 2.1](02-signals.md))
@@ -1054,7 +1054,7 @@ Sources: F246, F452, F454, F502, F548–F553
 
 Sources: F440, F554–F559
 
-**3. Enhanced conversions data quality drops**
+#### 3. Enhanced conversions data quality drops
 - **Symptom:** the status reads "No recent data" (nothing recorded for 7 days), a missing-address-fields alert, or a low match rate. [M]
 - **First check:** the diagnostics report and what customer fields the tag still sends.
 - **Likely causes:** a form or checkout changed and no longer collects email or phone; a field name changed; blank fields left in the script (they must be removed, not left blank); consent now blocks the data.
@@ -1064,7 +1064,7 @@ Sources: F440, F554–F559
 
 Sources: F168, F560–F564
 
-**4. Offline or CRM upload errors**
+#### 4. Offline or CRM upload errors
 - **Symptom:** the offline diagnostics grade falls (Excellent at 90% or more valid rows, Good 70 to 90%, Needs attention below 70%); a "Review row errors" alert (Needs attention when more than 25% and under 75% fail; Urgent at 75% or more). [M]
 - **First check:** download the Results file and read the reason per row.
 - **Likely causes:** no time zone in the conversion time ("conversion date precedes click"); the click is under 6 hours old; a row older than the window (90 days by GCLID, 63 for enhanced conversions for leads). [M] Our own checks [I] (the pages give no list): a template column removed; the conversion name's capital letters differ; a GCLID-only template while enhanced conversions for leads is on; the same file sent by two routes.
@@ -1074,7 +1074,7 @@ Sources: F168, F560–F564
 
 Sources: F193, F198, F565–F575
 
-**5. Product disapprovals and feed errors**
+#### 5. Product disapprovals and feed errors
 - **Symptom:** the Products tab shows Not eligible or Disapproved for many products; Performance Max or Shopping spend concentrates on fewer products; purchases fall within days of a feed or price change.
 - **First check:** Products tab, Issues column, then account-level issues in Merchant Center (they must be resolved before a Shopping campaign can serve at all). [M]
 - **Likely causes:** price or currency in the feed differs from the page (also shipping not set up correctly); a required attribute missing; a product paused more than 14 days (then disapproved); out of stock; a sale price left after the sale.
@@ -1084,7 +1084,7 @@ Sources: F193, F198, F565–F575
 
 Sources: F101, F523, F530, F576–F583
 
-**6. Account or Merchant Center suspension**
+#### 6. Account or Merchant Center suspension
 - **Symptom:** a Suspended notice; ads stop in every location; a banner in Google Ads that Shopping cannot serve. [M]
 - **First check:** the reason in the notice, the Billing summary, Policy manager, Merchant Center account issues.
 - **Likely causes:** unpaid balance, a chargeback or a disabled declined payment method; policy violations (egregious ones suspend at once with no warning); links to a suspended account through the same email, payment method or manager. [M]
@@ -1094,7 +1094,7 @@ Sources: F101, F523, F530, F576–F583
 
 Sources: F470, F473, F539, F584–F599
 
-**7. Ad disapproval**
+#### 7. Ad disapproval
 - **Symptom:** an ad or asset shows Disapproved or Eligible (limited) and stops or narrows serving.
 - **First check:** hover over the status for the reason, then Policy manager.
 - **Likely causes:** the copy or an image (for example "Install" superimposed on an image); the destination (robots.txt not letting AdsBot in, or an HTTP error to AdsBot); a business name that does not match the verified name; an unsupported language. [M]
@@ -1104,7 +1104,7 @@ Sources: F470, F473, F539, F584–F599
 
 Sources: F467, F481, F529, F600–F611
 
-**8. Payment failure**
+#### 8. Payment failure
 - **Symptom:** ads stop; the red bar says no ads are running; the Billing summary shows a declined payment. [M]
 - **First check:** the decline details and reason on the Billing summary.
 - **Likely causes:** card expired or at its limit; insufficient funds; the bank blocks international or online use; a new bank account not yet verified (up to 5 business days); a one-time card that has expired. [M]
@@ -1114,7 +1114,7 @@ Sources: F467, F481, F529, F600–F611
 
 Sources: F456, F459, F532, F587, F612–F620
 
-**9. Under-delivery: the target is too tight**
+#### 9. Under-delivery: the target is too tight
 - **Symptom:** spend well under budget for days; no "Limited by budget"; impressions and click-through rate flat; conversions fall. A target set too high may limit traffic and total conversion value [M]; the rest of the signature is our reading [I].
 - **First check:** was a target changed (Change history; that it records target edits is our reading, [I]) and how does it compare with achieved cost or return over the last 30 days, leaving out the delay window.
 - **Likely causes:** a Target ROAS above history or a Target CPA far below it (shop week 10: ROAS 400% against 259% achieved).
@@ -1124,7 +1124,7 @@ Sources: F456, F459, F532, F587, F612–F620
 
 Sources: F135, F200, F491, F621–F628
 
-**10. Under-delivery: budget or targeting too narrow**
+#### 10. Under-delivery: budget or targeting too narrow
 - **Symptom:** Eligible (limited), Limited by budget, lost impression share (budget) above zero (our reading, [I]); or low volume with budget unspent.
 - **First check:** Budget pacing or the Status column; then keywords, locations, languages and audience size.
 - **Likely causes:** a budget below the recommended amount, so ads do not show for every search [M]; a very narrow audience, location or keyword list (our reading [I]; the pages give no rule); Search keywords on low search volume status, which are inactive until traffic rises [M] (why: [01-system-model, 2.8](01-system-model.md)).
@@ -1134,7 +1134,7 @@ Sources: F135, F200, F491, F621–F628
 
 Sources: F78, F527, F629–F636
 
-**11. Spend above the average daily budget**
+#### 11. Spend above the average daily budget
 - **Symptom:** one day shows about twice the daily budget (cleaning company: USD 287 on a USD 148 budget).
 - **First check:** the month-to-date total against the daily budget × 30.4 (148 × 30.4 = USD 4,499).
 - **Likely causes:** by design, for most campaigns a day may reach 2 times the average and you are not billed above the monthly limit. [M] Other causes: a shared budget used by several campaigns (our reading, [I]), or a budget changed on the same day (that day's limit uses the higher figure) [M] (why: [25-admin-billing, 2.11](25-admin-billing.md)); a second campaign is our guess [I].
@@ -1144,7 +1144,7 @@ Sources: F78, F527, F629–F636
 
 Sources: F130, F223, F427, F637
 
-**12. Bid strategy stuck on Learning**
+#### 12. Bid strategy stuck on Learning
 - **Symptom:** the status says Learning for days and performance swings.
 - **First check:** Change history for recent edits (our rule [I]; the pages give no window); the status page says Learning never lasts more than 7 days at a time. [M]
 - **Likely causes:** repeated edits (budget over 20%, which only the geo experiments page ties to a new learning period, while the Smart Bidding learning page says budget never triggers the Learning status ([01, 2.5](01-system-model.md)); goal, bid strategy, pause and resume, a copy); a new conversion action; too few conversions (a new campaign needs about 50).
@@ -1154,7 +1154,7 @@ Sources: F130, F223, F427, F637
 
 Sources: F43, F73, F136, F482, F638–F643
 
-**13. Bid strategy Limited or Misconfigured**
+#### 13. Bid strategy Limited or Misconfigured
 - **Symptom:** a Limited or Misconfigured label.
 - **First check:** read which; Limited means the daily budget may limit the strategy; Misconfigured means the right conversions are not set up (often a missing tag). [M]
 - **Likely causes:** budget below the target's need; no biddable conversion in 28 days; the action is not primary or not included in Conversions.
@@ -1164,7 +1164,7 @@ Sources: F43, F73, F136, F482, F638–F643
 
 Sources: F78, F548, F644–F647
 
-**14. Sudden rise in cost per result**
+#### 14. Sudden rise in cost per result
 - **Symptom:** cost per result up more than 20% for several complete days.
 - **First check:** the Explanations tool, which names reasons for large changes (open it before manual searching), then the order of 12, 2.10: is the drop real, payment, status, feed, budget limits, location, narrow targeting, competition (Auction insights), measurement, your changes, learning. [M] The order itself is this knowledge base's arrangement [I]. If spend and clicks are steady and only conversions fell, go to measurement first (11, Step 6) [I].
 - **Likely causes:** cheapest first, in the order of 12, 2.10: lag in the last days; a feed problem; competition near a peak; a tracking or double-count change; an edit; learning.
@@ -1174,7 +1174,7 @@ Sources: F78, F548, F644–F647
 
 Sources: F488, F648–F650
 
-**15. Reporting lag mistaken for a drop**
+#### 15. Reporting lag mistaken for a drop
 - **Symptom:** yesterday's conversions look 40% low.
 - **First check:** conversions are reported on the impression date, so the newest days are often incomplete [M]; an illustration [I]: if only 60% of a normal day's conversions have arrived, 12 ÷ 0.60 = 20, the usual figure.
 - **Likely causes:** conversion delay; for the cleaning company, qualified-lead uploads arrive 3 to 10 days after the click.
@@ -1184,7 +1184,7 @@ Sources: F488, F648–F650
 
 Sources: F432, F651
 
-**16. Search terms that waste budget**
+#### 16. Search terms that waste budget
 - **Symptom:** the search terms report shows terms about jobs, free, do-it-yourself or other cities with spend and no result.
 - **First check:** the search terms report sorted by cost, last 14 days.
 - **Likely causes:** broad match with a thin negative list; no account-level negatives.
@@ -1194,7 +1194,7 @@ Sources: F432, F651
 
 Sources: F156, F211, F652
 
-**17. Performance Max takes brand traffic from Search**
+#### 17. Performance Max takes brand traffic from Search
 - **Symptom:** Performance Max returns look very strong while Search brand impressions and conversions fall; the search term categories show brand names.
 - **First check:** Insights and search terms for brand share (our check [I]); the order of priority: an exact-match keyword identical to the term is the first tier, ahead of broad or phrase keywords and Performance Max; phrase and broad keywords (including AI Max) and search themes identical to the term form the second tier, where Ad Rank decides. [M]
 - **Likely causes:** no brand exclusions; brand keywords only phrase or broad; overlap with Standard Shopping on the same products.
@@ -1204,7 +1204,7 @@ Sources: F156, F211, F652
 
 Sources: F120, F125, F376, F653–F656
 
-**18. Creative or asset fatigue**
+#### 18. Creative or asset fatigue
 - **Symptom:** click-through rate falls and asset ratings turn Low while impression share and prices are steady.
 - **First check:** ratings over the last 14 days; asset age.
 - **Likely causes:** the same assets for more than 3 to 4 weeks; a seasonal offer ended.
@@ -1214,7 +1214,7 @@ Sources: F120, F125, F376, F653–F656
 
 Sources: F496–F498
 
-**19. A policy, product or scheduled platform change**
+#### 19. A policy, product or scheduled platform change
 - **Symptom:** a step change on a date with no edit of yours.
 - **First check:** [15-sources-changelog](15-sources-changelog.md) for that date; Change history for applied recommendations.
 - **Likely causes:** dated platform changes, for example the limited-by-budget bidding update that started on August 17, 2026 and finished rolling out worldwide on August 27, 2026 ([Google answer 17125145](https://support.google.com/google-ads/answer/17125145?hl=en)) (Google says it does not change budgets or targets automatically because of the update; reviewing budget-limited campaigns that beat their targets is our advice, [I]); the combined enhanced conversions setting from April 2026; the Data Manager API route for offline conversion import and enhanced conversions for leads uploads from June 15, 2026. [M]
@@ -1224,7 +1224,7 @@ Sources: F496–F498
 
 Sources: F191, F424, F542–F545, F624, F657
 
-**20. App measurement gap on iOS**
+#### 20. App measurement gap on iOS
 - **Symptom:** iOS trials in Google Ads are far below the back end (app example: 76 reported against 126 true in week 2), so iOS looks twice as expensive.
 - **First check:** back-end trials by operating system for the same dates; the conversion value schema and on-device measurement status.
 - **Likely causes:** only SKAdNetwork data (aggregated, 64 values, delayed); no tracking prompt before first open; schema not set; partner events not imported. [M]
@@ -1234,7 +1234,7 @@ Sources: F191, F424, F542–F545, F624, F657
 
 Sources: F263, F282, F292, F322, F659
 
-**21. Partner, Firebase and Google Ads disagree**
+#### 21. Partner, Firebase and Google Ads disagree
 - **Symptom:** the attribution partner reports 15 to 20% fewer trials than Google Ads.
 - **First check:** conversion windows on each side and the date each uses.
 - **Likely causes:** different counting windows (our reading [I]); Google counts modeled conversions that partners do not receive [M]; dating by click against by conversion date (our reading, [I]).
@@ -1244,7 +1244,7 @@ Sources: F263, F282, F292, F322, F659
 
 Sources: F525, F660–F662
 
-**22. Unplanned learning restart**
+#### 22. Unplanned learning restart
 - **Symptom:** a dip with a Learning label right after a copy, a pause and resume, a goal or bid strategy change, or a budget change above 20% (the 20% rule is stated for geo experiment campaigns; the Smart Bidding learning page says budget changes never trigger the Learning status, [01, 2.5](01-system-model.md), [12, 2.7](12-playbooks.md)).
 - **First check:** Change history.
 - **Likely causes:** the edits above; pausing to "reset" spend.
@@ -1254,7 +1254,7 @@ Sources: F525, F660–F662
 
 Sources: F136, F482, F638, F640–F642, F663–F665
 
-**23. Lead quality collapses**
+#### 23. Lead quality collapses
 - **Symptom:** leads stay at USD 30 each but the qualified share falls (assumed 50%, measured 42%) or junk and spam calls rise.
 - **First check:** cohort by week from the CRM; call recording status; search terms.
 - **Likely causes:** bidding on raw forms; call recording off (conversions fall back to call duration); no bot check on the form.
@@ -1264,7 +1264,7 @@ Sources: F136, F482, F638, F640–F642, F663–F665
 
 Sources: F171, F349, F666
 
-**24. A budget step did not scale**
+#### 24. A budget step did not scale
 - **Symptom:** spend up 10%, results up by a few.
 - **First check:** two-week marginal cost against break-even.
 - **Likely causes:** the extra budget buys lower-quality auctions; noise in a small week.
@@ -1272,7 +1272,7 @@ Sources: F171, F349, F666
 - **Prevention:** rules 7 and 8.
 - **Link:** [04-bidding-budget, 2.11](04-bidding-budget.md).
 
-**25. A lift study contradicts attributed results**
+#### 25. A lift study contradicts attributed results
 - **Symptom:** attributed cost per trial USD 15.15; measured incremental cost USD 20.20.
 - **First check:** certainty of lift and the minimum conversions (150 and 65).
 - **Likely causes:** attribution credits conversions that would have happened anyway; an interval wide because volume is low.
@@ -1637,6 +1637,7 @@ What changed in this module after its first check, newest first. F numbers are r
 
 | Date | What changed | Where |
 |---|---|---|
+| 2026-12-23 | Each incident playbook now begins with a heading with the same words as its former bold line, so it can be opened and linked on its own. No text or fact changed | 2.9 |
 | 2026-12-18 | Runbook freshness pass: the 20% budget rule is now given as the geo experiments page's rule next to the Smart Bidding page that says budget changes never trigger Learning (tree A node A7, incidents 12 and 22, section 5); the lift-study minimums name 1,000 observed conversions a month and USD 5,000 for a user-based study and say a geo study gives no number (phase 8, section 5, quiz 7); the Target CPA and Target ROAS names from June 2026 and the AI Max upgrade from September 2026 are noted; pointers to the limits, settings, search-matching, maths and task-index pages added | 2.1, 2.2, 2.7 phase 8, 2.9, 2.11, 5, 7 |
 | 2026-12-17 | Card G-14: the order for diagnosing a drop in results, named in incident 14, in the 2.9 introduction and in quiz answer 10, now follows the one order shared with 11, 2.8 and 12, 2.10 (it was the old order of 12), and incident 14 names the tracking shortcut of 11, Step 6. Incident 14's likely causes follow it too. The decision trees were also published as data files in `trees/`; no tree text changed | 2.9, 6 |
 | 2026-12-16 | Added a Sources line (F numbers) to each tree node, tree part, phase, cadence part, incident, project paragraph and the rules list that rests on a platform fact, and a source map of 707 facts that were already in the library. A list covers the whole block above it, not one sentence. The templates, the week-by-week tables and the closing tables of the three projects hold only our own design and invented arithmetic and have no Sources line | 2 |

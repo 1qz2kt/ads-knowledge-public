@@ -958,7 +958,7 @@ Every incident has the same shape: **symptom** (what you see), **first check** (
 
 #### A. Signals and data
 
-**1. Tracking break after a site change.**
+#### 1. Tracking break after a site change.
 - Symptom: purchases or leads fall to near zero within a day while the store still takes orders; Events Manager shows no recent event.
 - First check: Events Manager for events recording in the last 24 hours, then the Pixel Helper on the checkout and thank-you pages. Remember that status can lag up to 2 hours and full data up to 24 hours (why: [M], [02, 2.2](02-signals.md)); compare with the store before alarming.
 - Causes: a test event code left on server events (events then are not recorded) [M]; and, from our own checklist [I]: the theme or checkout update removed the Pixel code or loaded it twice; an event rule tied to a page address that changed; an expired access token or a disconnected partner integration; a consent banner blocking the Pixel (why: [02, 2.2 and 2.12](02-signals.md)).
@@ -968,7 +968,7 @@ Every incident has the same shape: **symptom** (what you see), **first check** (
 
 Sources: F172, F460, F461, F537, F538, F539, F540
 
-**2. Double counting (the platform reports more than the store or CRM).**
+#### 2. Double counting (the platform reports more than the store or CRM).
 - Symptom: platform purchases exceed total store orders for the same day; cost per result looks too good.
 - First check: take one order number and look for two purchase events in Test Events; compare the event ID of the browser copy and the server copy.
 - Causes: the server made its own event ID instead of reusing the browser's [M]; two Pixels installed (an old integration left on) [M]; a partner integration and a custom server both sending; overlapping URL keywords in an event rule firing twice [M] (why: [02, 2.7](02-signals.md)).
@@ -978,7 +978,7 @@ Sources: F172, F460, F461, F537, F538, F539, F540
 
 Sources: F102, F176, F541, F542
 
-**3. Match or data-quality drop.**
+#### 3. Match or data-quality drop.
 - Symptom: counts look normal but Events Manager diagnostics warn, or CRM and catalog matching falls.
 - First check: Events Manager diagnostics; whether Advanced Matching and first-party cookies are still on.
 - Causes: a settings reset after a partner-integration update; server events without email, phone or IP and user agent; email sent raw or badly formatted instead of normalised and hashed [P, vendor guide]; consent changes (why: [02, 2.7 and 2.8](02-signals.md)). The platform publishes no match-quality score or target, so judge by the trend [I].
@@ -988,7 +988,7 @@ Sources: F102, F176, F541, F542
 
 Sources: F543, F544, F545, F546
 
-**4. Feed or catalog errors.**
+#### 4. Feed or catalog errors.
 - Symptom: products not showing, "unavailable" products, Errors in the Diagnostics tab.
 - First check: Catalog Manager Diagnostics (total, available, active products); download the issue report as CSV.
 - Causes: images under 500 x 500 pixels; image link not ending in .jpeg or .png; image host blocking TikTok's addresses; a link that does not start with http; emoji in text; a feed not updated in 7 days; a catalog frozen because it had no advertising activity for 28 days; missing GTIN; a disapproval (why: [M], [11, 2.5](11-diagnostics.md)).
@@ -998,7 +998,7 @@ Sources: F543, F544, F545, F546
 
 Sources: F507, F533, F547, F548, F549, F550, F551, F552, F553
 
-**5. Catalog match-rate drop.**
+#### 5. Catalog match-rate drop.
 - Symptom: the match rate falls by about 20 points or more against last week; catalog ads under-deliver.
 - First check: Catalog Manager, Event Sources, for which event type fell; export the unmatched content IDs and compare them with the catalog's IDs.
 - Causes: the ID format changed after a theme or platform update (for example SKU-1001 against 1001) [I]; variants sent where the catalog holds product groups; items missing from the catalog; events without a content ID (events built with Event Builder may send none: node S1); products split across several catalogs [M] (why: [07, 2.4](07-catalog-commerce.md)).
@@ -1008,7 +1008,7 @@ Sources: F507, F533, F547, F548, F549, F550, F551, F552, F553
 
 Sources: F109, F111, F129, F464, F554, F555, F556, F557
 
-**6. Offline or CRM upload errors.**
+#### 6. Offline or CRM upload errors.
 - Symptom: matched events show 0; "No recent activity" after a week; leads upload but do not match.
 - First check: file saved as .CSV in UTF-8; each row has an event type, a timestamp in seconds in GMT, and a Lead ID, or email or phone; wait 10 minutes (sync) to 2 hours (full upload) before concluding.
 - Causes: local time instead of GMT; wrong encoding; no identifier; the same event sent by two routes; an event sent before the action happened (why: [M], [08, 2.6](08-leads.md)); statuses not mapped to funnel stages is our own guess [I].
@@ -1018,7 +1018,7 @@ Sources: F109, F111, F129, F464, F554, F555, F556, F557
 
 Sources: F254, F255, F262, F263, F558
 
-**7. App measurement gaps on iOS.**
+#### 7. App measurement gaps on iOS.
 - Symptom: iOS trials near zero or erratic for days; many installs with no conversion value.
 - First check: how many days since the install week (the first postback starts to appear on day 3 and matures on day 4; the second starts day 9 and matures day 14; a conversion can also be delayed by up to 72 hours, and TikTok advises waiting 72 hours after launch and after each adjustment) [M] (why: [10, 2.6](10-measurement.md)); the "SKAN Privacy Withhelds" metric; installs per day for the dedicated campaign.
 - Causes: reading data too early; fewer than 90 installs a day, so Apple withholds the conversion value; a schema not ready for SKAN 4.0; a pause that froze the source identifier; the first week after the move to SKAN 4.0 (4 to 5 days of volatility, no budget changes for a week) [M] (why: [09, 2.6 and 2.7](09-app.md), [10, 2.6](10-measurement.md)).
@@ -1028,7 +1028,7 @@ Sources: F254, F255, F262, F263, F558
 
 Sources: F37, F39, F365, F525, F559, F560, F561, F562, F563
 
-**8. App event break after a release.**
+#### 8. App event break after a release.
 - Symptom: the trial event vanishes from TikTok (and perhaps the measurement partner) after a new app version while installs continue.
 - First check: the measurement partner's event dashboard; Events Manager app event status (recording within the last 7 days, or "No recent event").
 - Causes: the event was renamed or dropped in the build; an SDK upgrade; a TikTok App ID that no longer matches the app ID (the SDK then does not initialise) [M] (why: [09, 2.2 and 2.4](09-app.md), [10, 2.5](10-measurement.md)).
@@ -1040,7 +1040,7 @@ Sources: F296
 
 #### B. Policy, account and payment
 
-**9. Ad disapproval.**
+#### 9. Ad disapproval.
 - Symptom: an ad shows Not approved and does not serve.
 - First check: open the status action card and read the policy reason; a grey star means Smart Fix is available [M] (why: [01, 2.8](01-system-model.md)).
 - Causes: a claim that disagrees with the website ("up to 50% off" against 30%), symbols in place of letters, poor or missing audio, a broken landing page, no return policy, a weight-loss claim [M] (why: [13, 2.2](13-policy-privacy.md), [01, 2.8](01-system-model.md)).
@@ -1050,7 +1050,7 @@ Sources: F296
 
 Sources: F476, F477, F478, F479, F564, F565, F566, F567, F568, F569, F570, F571, F572, F573
 
-**10. Account suspension or restriction.**
+#### 10. Account suspension or restriction.
 - Symptom: account health shows Poor or an alert says the account is suspended; all ads stop.
 - First check: Account health, then Suspension Details for the reason.
 - Causes: repeated violations (Poor health leads to suspension), a severe violation (immediate), a payment-policy breach, suspected takeover, missing Brand Check documents, tax ID validation not finished in 30 days [M] (why: [25, 2.8](25-admin-billing.md)).
@@ -1060,7 +1060,7 @@ Sources: F476, F477, F478, F479, F564, F565, F566, F567, F568, F569, F570, F571,
 
 Sources: F519, F521, F574, F575, F576, F577, F578, F579, F580, F581, F582, F583, F584, F585
 
-**11. Business verification block.**
+#### 11. Business verification block.
 - Symptom: a notice with a countdown, or a rejected verification, with campaigns at risk of pausing.
 - First check: Account Setup, Basic Information, Account Status, for the stated reason.
 - Causes: wrong document type; the legal name or number not matching the profile exactly; a document already linked to another account; two identical submissions; a document valid for fewer than 30 days from upload [M] (why: [25, 2.7](25-admin-billing.md)).
@@ -1070,7 +1070,7 @@ Sources: F519, F521, F574, F575, F576, F577, F578, F579, F580, F581, F582, F583,
 
 Sources: F182, F204, F471, F475, F586, F587, F588, F589, F590, F591, F592
 
-**12. Payment failure.**
+#### 12. Payment failure.
 - Symptom: ads stop with an insufficient-balance or payment-failed message.
 - First check: Payment management: balance against the daily budget, card status, payment limit.
 - Causes: an expired card; a bank authorisation failure; a payment limit reached; a card that does not support 3D Secure, or a VPN or pop-up blocker stopping the 3D Secure page (why: [M], [11, 2.7](11-diagnostics.md), [25, 2.2](25-admin-billing.md)). Under automatic payment, an unpaid balance pauses campaigns and can suspend the account [M].
@@ -1080,7 +1080,7 @@ Sources: F182, F204, F471, F475, F586, F587, F588, F589, F590, F591, F592
 
 Sources: F521, F593, F594, F595, F596, F597, F598, F599, F600, F601
 
-**13. Policy or product change.**
+#### 13. Policy or product change.
 - Symptom: a setting moves or disappears, a new requirement appears, a feature changes name.
 - First check: [15-sources-changelog](15-sources-changelog.md) and the Help Center notice.
 - Causes: a platform change. One example the pages state: from January 2026 new campaigns must link a real TikTok account instead of a custom identity [M] (F602) ([03, 2.9](03-campaign-structure.md)). Not affected for now: the Branded Mission objective, Sales with TikTok Shop, campaigns with Smart Creative on, manual campaigns using a catalog, and campaigns placed only on Pangle or the Global App Bundle (F603) [M].
@@ -1090,7 +1090,7 @@ Sources: F521, F593, F594, F595, F596, F597, F598, F599, F600, F601
 
 Sources: F602, F603
 
-**14. Spark Ads authorization expires or is revoked.**
+#### 14. Spark Ads authorization expires or is revoked.
 - Symptom: an ad stops delivering and shows an error code such as 4025 (expired), 900010 (ends before the ad's end time) or not_public_video.
 - First check: the authorization end date against the ad's end date.
 - Causes: a short duration chosen (7, 30, 60 or 365 days are the options), so the authorization ends before the ad; the post code or video was deleted; the post is not public [M] (why: [06, 2.3](06-creative.md)). A creator revoking the authorization is our assumption, not a platform statement [I].
@@ -1102,7 +1102,7 @@ Sources: F488, F489, F604, F605, F606
 
 #### C. Delivery and cost
 
-**15. Under-delivery.**
+#### 15. Under-delivery.
 - Symptom: spend far below budget; few impressions.
 - First check: the status column, then balance and budget (the checklist in [11, 2.4](11-diagnostics.md) runs in this order).
 - Causes: status or review; balance; schedule with the account time zone [M] (why: [11, 2.4](11-diagnostics.md), [04, 2.2](04-bidding-budget.md)). Other pages add a bid that is too low (F609, F140) and targeting that is too narrow (F612) [M]. Weak creatives, too little budget and a lifetime budget can also limit spending [I]: when spending is low, one page suggests new creatives, a gradually higher budget, or a daily budget instead of a lifetime one (F610, F611) [M].
@@ -1112,7 +1112,7 @@ Sources: F488, F489, F604, F605, F606
 
 Sources: F133, F140, F510, F512, F513, F607, F608, F609, F610, F611, F612
 
-**16. Spend above the daily budget.**
+#### 16. Spend above the daily budget.
 - Symptom: a day's spend of 120% to 150% of the budget.
 - First check: is it inside the 25% band and the weekly cap of 7 times the budget (dynamic daily budget)? Is goal-based budget increase on (20% of the original budget per step, up to 10 steps a day, so up to 3 times the entered budget)? Is Safe Budget Increase, a schedule or a GMV Max auto increase active? [M] (why: [03, 2.4](03-campaign-structure.md), [12, 2.9](12-playbooks.md)).
 - Causes: any of the above; the goal-based increase is on by default for new and copied daily-budget campaigns under CBO [M] (why: [03, 2.4](03-campaign-structure.md)).
@@ -1122,7 +1122,7 @@ Sources: F133, F140, F510, F512, F513, F607, F608, F609, F610, F611, F612
 
 Sources: F151, F152, F153, F156, F414, F504, F613, F614
 
-**17. Learning phase not passed.**
+#### 17. Learning phase not passed.
 - Symptom: weeks of learning status or fewer than 50 conversions in 7 days; volatile cost.
 - First check: conversions in the last 7 days; budget against 10 times the cost per result; the number of ad groups sharing the budget.
 - Causes: budget too small for the event; too many ad groups; a narrow audience; an event too deep in the funnel; repeated edits restarting learning; a cap set too tight (why: [01, 2.6](01-system-model.md), [12, 2.6](12-playbooks.md)).
@@ -1132,7 +1132,7 @@ Sources: F151, F152, F153, F156, F414, F504, F613, F614
 
 Sources: F49, F56, F407, F615, F616, F617
 
-**18. Sudden rise in cost per result.**
+#### 18. Sudden rise in cost per result.
 - Symptom: cost per result up 20% or more against the previous equal period.
 - First check: the change log (what did we change?), then learning status, balance and signal health; then the decomposition.
 - Causes: CPM up (auction, budget or audience change, season) points to delivery settings; CTR down points to creative; CVR down points to the page, price or tracking (why: [11, 2.1](11-diagnostics.md) [I]).
@@ -1140,7 +1140,7 @@ Sources: F49, F56, F407, F615, F616, F617
 - Prevention: weekly decomposition.
 - Link: [11, 2.1](11-diagnostics.md).
 
-**19. Reporting lag mistaken for a drop.**
+#### 19. Reporting lag mistaken for a drop.
 - Symptom: yesterday or the last two days look broken; iOS looks empty; CRM outcomes are missing.
 - First check: is the dip only in the latest 1 to 3 days? Compare complete days only.
 - Causes: event data is not real-time; conversions are dated to the click or impression day, so earlier days gain results later; SKAN postbacks mature in days (why: [M], [02, 2.2](02-signals.md), [10, 2.5 and 2.6](10-measurement.md)).
@@ -1150,7 +1150,7 @@ Sources: F49, F56, F407, F615, F616, F617
 
 Sources: F525, F528, F618
 
-**20. Cannibalisation between campaigns.**
+#### 20. Cannibalisation between campaigns.
 - Symptom: a new campaign "works" while the old one falls, and total results do not rise.
 - First check: total spend and total results for the account before and after.
 - Causes: prospecting and retargeting without exclusions; the same product in two campaign types (a product in an active GMV Max campaign pauses its Video Shopping Ad [M]); the same audience in two Lead campaigns (our own reasoning, not a platform statement [I]) (why: [05, 2.8](05-audiences.md), [12, 2.3](12-playbooks.md)).
@@ -1160,7 +1160,7 @@ Sources: F525, F528, F618
 
 Sources: F119
 
-**21. Creative fatigue.**
+#### 21. Creative fatigue.
 - Symptom: click rate or conversion rate falling over 2 days; cost per result rising; the platform names a cost per result twice the campaign's as a strong sign [M] (why: [00, 2.7](00-foundations.md)).
 - First check: results by creative and the age of the oldest asset.
 - Causes: the same people seeing the same ad; too few assets; a narrow audience.
@@ -1170,7 +1170,7 @@ Sources: F119
 
 Sources: F164, F275, F491, F492, F619, F620
 
-**22. An oversized budget or bid edit resets learning.**
+#### 22. An oversized budget or bid edit resets learning.
 - Symptom: cost jumps within two days of a large edit; status returns to learning.
 - First check: the change log for the step size.
 - Causes: more than 40% in learning or 30% after it (other pages say no change until learning passes and within 50% after, [04, 2.8](04-bidding-budget.md)), or, as practitioners report, several small edits in one day [P]; the platform says to avoid frequent budget changes during delivery (F622) [M] (why: [01, 2.6](01-system-model.md), [04, 2.8](04-bidding-budget.md)). For the bid one page goes further: on App Event Optimization, no change above 10% during learning (F337) [M]. Otherwise no figure below those steps was found, only "significant" [M].
@@ -1180,7 +1180,7 @@ Sources: F164, F275, F491, F492, F619, F620
 
 Sources: F159, F160, F337, F481, F621, F622
 
-**23. GMV Max reporting counts organic orders.** (Applies when the product is also sold through TikTok Shop.)
+#### 23. GMV Max reporting counts organic orders. (Applies when the product is also sold through TikTok Shop.)
 - Symptom: GMV Max shows more orders than a paid-only view; it beats other campaign types on paper.
 - First check: the attribution rule: all orders for the advertised products, including organic and affiliate orders, are credited to Product GMV Max [M] (why: [12, 2.3](12-playbooks.md)).
 - Causes: the counting rule, not an error. Video Shopping Ads and Product Shopping Ads count paid performance only (why: [12, 2.3](12-playbooks.md), [10, 2.10](10-measurement.md)).
@@ -1190,7 +1190,7 @@ Sources: F159, F160, F337, F481, F621, F622
 
 Sources: F120, F121, F122, F195, F623
 
-**24. Scheduled platform change.**
+#### 24. Scheduled platform change.
 - Symptom: none yet; a dated change is announced. Examples in the modules: an agency blog says post-roll placement ended for brand auction reach and video view campaigns on March 31, 2026, which no platform page found confirms [P] ([03, 3](03-campaign-structure.md)); the move to SKAN 4.0 brings 4 to 5 days of volatility [M] ([10, 2.6](10-measurement.md)).
 - First check: the changelog calendar.
 - Action: put the date in the change log; prepare creative or structure ahead; for SKAN, hold the budget steady for a full week [M] (why: [10, 2.6](10-measurement.md)).
@@ -1199,7 +1199,7 @@ Sources: F120, F121, F122, F195, F623
 
 Sources: F561, F624, F625
 
-**25. Leads stop reaching the CRM.**
+#### 25. Leads stop reaching the CRM.
 - Symptom: Leads Center shows leads, the sales team sees none.
 - First check: the CRM connection for the specific form.
 - Causes: the form was replaced (each form has its own page ID and connection); the connection was deleted; an access token expired [I] (why: [12, 2.4](12-playbooks.md), [08, 2.5](08-leads.md)).
@@ -1209,7 +1209,7 @@ Sources: F561, F624, F625
 
 Sources: F240, F626, F627, F628, F629
 
-**26. Lead quality collapses.**
+#### 26. Lead quality collapses.
 - Symptom: cost per lead is fine, few leads qualify.
 - First check: the CRM by form, ad and day.
 - Causes: the More Volume form type; unreachable phone numbers; broad targeting; slow call-back (a business cause, not the platform's) [I].
@@ -1219,7 +1219,7 @@ Sources: F240, F626, F627, F628, F629
 
 Sources: F222, F223, F228, F277, F388, F630, F631
 
-**27. A split test cannot be read.**
+#### 27. A split test cannot be read.
 - Symptom: no winner, or a winner that disappears.
 - First check: the testing-power estimate; whether anyone edited a campaign mid-run; whether both sides used the same attribution window.
 - Causes: low power (the pages give no minimum count; the ad-group tool wants at least 80%, and the campaign-level Experiment Manager page gives no figure [M]); edits during the run; unequal windows or budgets (why: [10, 2.7](10-measurement.md), [06, 2.10](06-creative.md)).
@@ -1545,6 +1545,10 @@ Each line is something the trees and projects had to decide without the platform
 ## 8. Changelog
 
 What changed in this module after its first check, newest first. A statement the module no longer makes is listed with what replaced it, the date of the page reading behind the replacement and its source (F numbers are resolved in `research/source-maps/17-project-runbook.json`).
+
+### 2026-12-23: playbook headings
+
+Each incident playbook in section 2.9 now begins with a heading with the same words as its former bold line, so it can be opened and linked on its own. No text or fact changed.
 
 ### 2026-12-18: runbook freshness
 
