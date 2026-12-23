@@ -58,7 +58,7 @@ Meta modules 00–17 and 19 were first written with references into the research
 
 ## How to use it with AI agents
 
-The modules are plain Markdown text, so any AI assistant can read them. The file [`llms.txt`](llms.txt) at the top is an index in the standard format AI tools look for: every module of every platform, one line on what it covers and a direct link. Give an agent its address first, `https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/llms.txt`, so it can pick the modules a question needs. Three ways that work well:
+The modules are plain Markdown text, so any AI assistant can read them. The file [`llms.txt`](llms.txt) at the top is an index in the standard format AI tools look for: every module of every platform, one line on what it covers and a direct link. Give an agent its address first, `https://raw.githubusercontent.com/1qz2kt/ads-knowledge-public/main/llms.txt`, so it can pick the modules a question needs. Four ways that work well:
 
 **1. Point an agent such as Claude Code at a platform folder.** Download (clone) this repository, open a terminal in it, start Claude Code, and give it a scoped task, for example:
 
@@ -83,6 +83,8 @@ python3 research-kit/tools/kb_query.py --facts google/research/facts.jsonl --fid
 ```
 
 `--tier M` keeps only the platform's own facts; `--fid` prints one fact in full; `--cite MODULE F-number` resolves a `Sources:` number. Words are combined with AND; use `OR`, `"an exact phrase"` or `prefix*` for more control.
+
+**4. Connect it as a tool.** A small local server lets Claude Code, Claude Desktop and other MCP clients search the facts, read sections and walk the decision trees, with citations. Nothing to install: see [research-kit/mcp](research-kit/mcp/README.md).
 
 ## Skills for Claude Code
 
